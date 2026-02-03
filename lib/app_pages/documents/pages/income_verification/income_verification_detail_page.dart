@@ -1,0 +1,597 @@
+import 'dart:developer';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+
+import 'package:path_provider/path_provider.dart';
+import 'package:rypm_app/utils/storage.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
+import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
+import 'package:rypm_app/common_widget/custom_confirmation_dialog.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+import '../flexible_image_widget.dart';
+
+class IncomeVerificationDetailPageView extends StatelessWidget {
+  final String title;
+  final int incomeVerificationIndex;
+  final IncomeVerification incomeVerification;
+
+  const IncomeVerificationDetailPageView({
+    super.key,
+    required this.title,
+    required this.incomeVerificationIndex,
+    required this.incomeVerification,
+  });
+
+  void _handleReplaceTap(BuildContext context) {
+    showDialog(
+      context: context,
+      builder:
+          (context) => CustomConfirmDialog(
+            title: "Replace this item?",
+            description: "Are you sure you want to replace this item?",
+            confirmText: "Replace",
+            onConfirm: () {
+              Navigator.pop(context);
+              context
+                  .read<DocumentsCubit>()
+                  .onClickIncomeVerificationDocUploadIcon(
+                    context,
+                    incomeVerification,
+                  );
+            },
+            cancelText: "Cancel",
+            onCancel: () => Navigator.pop(context),
+          ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: Padding(
+            padding: EdgeInsets.only(left: 4.0),
+            child: SvgPicture.asset(
+              ImagePath.backThemeIcon,
+              height: 40.h,
+              width: 40.w,
+            ),
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        centerTitle: true,
+        title: Text(
+          "Income verification letter",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+      ),
+      body: BlocBuilder<DocumentsCubit, DocumentsState>(
+        builder: (context, state) {
+          // Get the latest income verification data
+          final updatedIncomeVerification =
+              state.incomeVerificationList?[incomeVerificationIndex] ??
+              incomeVerification;
+
+          final documentUrl = updatedIncomeVerification.incomeVerificationDoc;
+          final hasDocument = documentUrl != null && documentUrl.isNotEmpty;
+
+          return ListView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            children: [
+              24.verticalSpace,
+              // Income source title
+              // Padding(
+              //   padding: EdgeInsets.only(bottom: 16.h),
+              //   child: Text(
+              //     title,
+              //     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+              //   ),
+              // ),
+              // 10.verticalSpace,
+              // Income Verification Document Section
+              _IncomeVerificationSection(
+                title: title,
+                hasDocument: hasDocument,
+                documentUrl: documentUrl,
+                incomeVerification: updatedIncomeVerification,
+                onUpload: () {
+                  context
+                      .read<DocumentsCubit>()
+                      .onClickIncomeVerificationDocUploadIcon(
+                        context,
+                        updatedIncomeVerification,
+                      );
+                },
+                onReplace: () => _handleReplaceTap(context),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _IncomeVerificationSection extends StatelessWidget {
+  final bool hasDocument;
+  final String? documentUrl;
+  final String title;
+  final IncomeVerification incomeVerification;
+  final VoidCallback onUpload;
+  final VoidCallback onReplace;
+
+  const _IncomeVerificationSection({
+    required this.title,
+    required this.hasDocument,
+    this.documentUrl,
+    required this.incomeVerification,
+    required this.onUpload,
+    required this.onReplace,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        hasDocument
+            ? _buildDocumentPreview(context, title)
+            : _buildUploadPlaceholder(context, title),
+
+        // Replace and Download buttons (only show when document exists)
+        if (hasDocument) ...[
+          20.verticalSpace,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Replace text with icon
+                InkWell(
+                  onTap: onReplace,
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 8.h,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SvgIcon(
+                          assetPath: ImagePath.replaceIcon2,
+                          height: 20.h,
+                          width: 20.w,
+                          color: AppColors.primaryColor,
+                        ),
+                        8.horizontalSpace,
+                        Text(
+                          "Replace",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                // Download button
+                _DownloadIncomeVerificationButton(documentPath: documentUrl),
+              ],
+            ),
+          ),
+          5.verticalSpace,
+        ],
+      ],
+    );
+  }
+
+  Widget _buildUploadPlaceholder(BuildContext context, String title) {
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: onUpload,
+          child: Container(
+            width: 321.w,
+            height: 204.h,
+            decoration: BoxDecoration(
+              color: AppColors.fieldBorderColor,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+            ),
+            padding: EdgeInsets.all(16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Title
+                Text(
+                  title,
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                ),
+
+                24.verticalSpace,
+
+                // Document icon with pen/pencil (blue)
+                Center(
+                  child: SvgIcon(
+                    assetPath: ImagePath.uploadIcon3,
+                    height: 42.h,
+                    width: 36.w,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+
+                16.verticalSpace,
+
+                // Upload or scan text
+                Center(
+                  child: Text(
+                    "Upload or scan verification letter",
+                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+
+                12.verticalSpace,
+
+                // PDF, JPEG or PNG only text
+                Center(
+                  child: Text(
+                    "PDF, JPEG or PNG only",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+
+                24.verticalSpace,
+              ],
+            ),
+          ),
+        ),
+        30.verticalSpace,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Replace text with icon (disabled)
+              InkWell(
+                onTap: null,
+                borderRadius: BorderRadius.circular(8.r),
+                child: Opacity(
+                  opacity: 0.5,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 8.h,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SvgIcon(
+                          assetPath: ImagePath.replaceIcon2,
+                          height: 20.h,
+                          width: 20.w,
+                          color: AppColors.lightText,
+                        ),
+                        8.horizontalSpace,
+                        Text(
+                          "Replace",
+                          style: AppTextStyleSU.regular18(AppColors.lightText),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              // Upload text with icon
+              InkWell(
+                onTap: onUpload,
+                borderRadius: BorderRadius.circular(8.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SvgPicture.asset(
+                        ImagePath.downloadIcon,
+                        height: 24.h,
+                        width: 24.w,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.primaryText,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      12.horizontalSpace,
+                      Text(
+                        "Upload",
+                        style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        24.verticalSpace,
+      ],
+    );
+  }
+
+  Widget _buildDocumentPreview(BuildContext context, String title) {
+    return Container(
+      height: 204.h,
+      width: 321.w,
+      decoration: BoxDecoration(
+        color: AppColors.textWhiteColor,
+        border: Border.all(color: AppColors.activeBorderColor, width: 1.w),
+        borderRadius: BorderRadius.circular(15.r),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12.r),
+        child: Stack(
+          children: [
+            // Image
+            Center(
+              child: FlexibleImageWidget(
+                imagePath: documentUrl!,
+                fit: BoxFit.cover,
+                // width: context.width - 32.w,
+              ),
+            ),
+            // Bottom blur + text
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 46.h,
+              child: ClipRect(
+                child: BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                  child: Container(
+                    alignment: Alignment.center,
+                    color: Colors.black.withOpacity(0.3),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Text(
+                          title,
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.textWhiteColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DownloadIncomeVerificationButton extends StatefulWidget {
+  final String? documentPath;
+
+  const _DownloadIncomeVerificationButton({this.documentPath});
+
+  bool get hasSource => documentPath != null && documentPath!.isNotEmpty;
+
+  @override
+  State<_DownloadIncomeVerificationButton> createState() =>
+      _DownloadIncomeVerificationButtonState();
+}
+
+class _DownloadIncomeVerificationButtonState
+    extends State<_DownloadIncomeVerificationButton> {
+  static final Dio _dio = Dio();
+  bool _isDownloading = false;
+
+  Future<void> _handleDownload() async {
+    log('📥 Download income verification button tapped');
+    log('  - isDownloading: $_isDownloading');
+    log('  - hasSource: ${widget.hasSource}');
+    log('  - documentPath: ${widget.documentPath}');
+
+    if (_isDownloading || !widget.hasSource) {
+      log(
+        '❌ Download cancelled: isDownloading=$_isDownloading, hasSource=${widget.hasSource}',
+      );
+      return;
+    }
+
+    setState(() => _isDownloading = true);
+    log('✅ Download started');
+
+    String? filePath;
+    bool deleteTempFile = false;
+    bool isRemoteUrl =
+        widget.documentPath != null && widget.documentPath!.startsWith('http');
+
+    try {
+      if (isRemoteUrl) {
+        log('🌐 Downloading remote document');
+        log('  - URL: ${widget.documentPath}');
+        filePath = await _downloadRemoteDocument(widget.documentPath!);
+        deleteTempFile = true;
+        log('  - Downloaded to: $filePath');
+      } else {
+        log('📁 Using local file');
+        filePath = widget.documentPath;
+        log('  - File path: $filePath');
+
+        final fileExists = await File(filePath!).exists();
+        log('  - File exists: $fileExists');
+        if (!fileExists) {
+          throw Exception('Document file not found');
+        }
+      }
+
+      if (filePath.isEmpty) {
+        throw Exception('Document not available');
+      }
+
+      final file = File(filePath);
+      if (!await file.exists()) {
+        throw Exception('Document file not found');
+      }
+
+      // Check if file is PDF or image
+      final fileExtension = filePath.toLowerCase().split('.').last;
+      final isPdf = fileExtension == 'pdf';
+
+      if (isPdf) {
+        log('📄 Sharing PDF document...');
+        await Share.shareXFiles([
+          XFile(filePath),
+        ], text: 'Income Verification Document');
+        log('✅ PDF shared successfully');
+        ShowAppMessage.showToast(
+          "PDF shared successfully",
+          type: ToastType.success,
+        );
+      } else {
+        log('💾 Saving image to gallery...');
+        final saved = await DeviceStorage.saveDocumentToGallery(filePath);
+
+        if (saved) {
+          log('✅ Image saved successfully');
+          ShowAppMessage.showToast(
+            "Image saved to Photos",
+            type: ToastType.success,
+          );
+        } else {
+          log('❌ Failed to save image (returned false)');
+          ShowAppMessage.showToast(
+            "Failed to save image",
+            type: ToastType.error,
+          );
+        }
+      }
+    } catch (e, stackTrace) {
+      log('❌ Error downloading/saving document: $e');
+      log('  - Stack trace: $stackTrace');
+      ShowAppMessage.showToast(
+        "Failed to download document: ${e.toString()}",
+        type: ToastType.error,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isDownloading = false);
+      }
+      if (deleteTempFile && filePath != null) {
+        try {
+          final file = File(filePath);
+          if (await file.exists()) {
+            await file.delete();
+            log('🧹 Temporary file deleted: $filePath');
+          }
+        } catch (e) {
+          log('⚠️ Failed to delete temporary file: $e');
+        }
+      }
+    }
+  }
+
+  Future<String> _downloadRemoteDocument(String url) async {
+    log('📡 Starting remote document download');
+    final tempDir = await getTemporaryDirectory();
+    // Determine file extension from URL or default to pdf
+    final urlLower = url.toLowerCase();
+    String extension = 'pdf';
+    if (urlLower.contains('.jpg') || urlLower.contains('.jpeg')) {
+      extension = 'jpg';
+    } else if (urlLower.contains('.png')) {
+      extension = 'png';
+    }
+    final fileName =
+        'income_verification_${DateTime.now().millisecondsSinceEpoch}.$extension';
+    final targetPath = '${tempDir.path}/$fileName';
+
+    log('  - Temp directory: ${tempDir.path}');
+    log('  - Starting download...');
+    log('  - URL: $url');
+    log('  - Target path: $targetPath');
+
+    await _dio.download(
+      url,
+      targetPath,
+      onReceiveProgress: (received, total) {
+        if (total != -1) {
+          final progress = (received / total * 100).toStringAsFixed(1);
+          log('  - Download progress: $progress% ($received/$total bytes)');
+        }
+      },
+    );
+
+    log('  - Download completed');
+    final fileExists = await File(targetPath).exists();
+    log('  - File exists after download: $fileExists');
+    if (fileExists) {
+      final fileSize = await File(targetPath).length();
+      log('  - Downloaded file size: $fileSize bytes');
+    }
+
+    return targetPath;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.hasSource) {
+      return SizedBox.shrink();
+    }
+
+    return InkWell(
+      onTap: _isDownloading ? null : _handleDownload,
+      borderRadius: BorderRadius.circular(8.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgPicture.asset(
+              ImagePath.downloadIcon,
+              height: 24.h,
+              width: 24.w,
+              colorFilter: ColorFilter.mode(
+                AppColors.primaryText,
+                BlendMode.srcIn,
+              ),
+            ),
+            12.horizontalSpace,
+            Text(
+              "Download",
+              style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+extension on BuildContext {
+  get width => MediaQuery.of(this).size.width;
+}

@@ -1,0 +1,77 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+
+class LocationPermissionWidget extends StatelessWidget {
+  const LocationPermissionWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.expand(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+                margin: EdgeInsets.all(16),
+                padding: EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColor.withOpacity(.5),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      'Your location',
+                      style: AppTextStyleSU.semiBold20(AppColors.textWhiteColor),
+                    ),
+                    20.verticalSpace,
+                    Image.asset(ImagePath.locationPermissionImage,height: 60,width: 60,),
+                    20.verticalSpace,
+                    Text(
+                      'To center the map on your current location, update your settings to “always” or “while using”',
+                      style: AppTextStyleSU.regular16(AppColors.textWhiteColor,textHeight: 1.25),
+                      textAlign: TextAlign.center,
+                    ),
+                    24.verticalSpace,
+                    AppCommonButton(
+                      width: double.infinity,
+                      borderRadius: BorderRadius.circular(16),
+                      backgroundColor: Color(0xFF001D3D),
+                      text: "Go to settings",
+                      onPressed: () async {
+                        await Geolocator.openAppSettings();
+                        Navigator.pop(context);
+                      },
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text("No thanks",
+                        style: AppTextStyleSU.semiBold14(AppColors.textWhiteColor)
+                            .copyWith(
+                          decoration: TextDecoration.underline,
+                          decorationColor: Colors.white,
+                          height: 1.1
+                        ),
+                      ),
+                    )
+                  ],
+                )
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

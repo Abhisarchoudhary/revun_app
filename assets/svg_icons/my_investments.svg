@@ -1,0 +1,21 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-7" y="-7" width="70" height="70"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.5px);clip-path:url(#bgblur_0_15633_127889_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="7">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="23.25" fill="url(#paint0_linear_15633_127889)" fill-opacity="0.3"/>
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="23.25" stroke="url(#paint1_linear_15633_127889)" stroke-width="1.5"/>
+<path d="M28 43C36.2843 43 43 36.2843 43 28C43 19.7157 36.2843 13 28 13C19.7157 13 13 19.7157 13 28C13 36.2843 19.7157 43 28 43Z" stroke="white" stroke-width="1.74312" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.004 39.2697C34.228 39.2697 39.2736 34.2241 39.2736 28.0001C39.2736 21.776 34.228 16.7305 28.004 16.7305C21.7799 16.7305 16.7344 21.776 16.7344 28.0001C16.7344 34.2241 21.7799 39.2697 28.004 39.2697Z" stroke="white" stroke-width="1.74312" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24.1719 30.7515C24.1726 30.7629 24.1732 30.7743 24.1739 30.7857C24.2466 31.9183 24.9583 32.9197 26.0111 33.3436C26.5534 33.5619 27.172 33.6875 27.8287 33.6913C28.7223 33.6965 29.5454 33.4756 30.2014 33.1001C31.4326 32.3954 31.878 31.1582 31.3456 30.0616L31.345 30.0603C30.9951 29.3395 30.2421 28.7668 29.2841 28.4927L27.0117 27.7333C27.0112 27.7331 26.754 27.6264 26.4269 27.4905C25.5557 27.1287 24.908 26.5255 24.6247 25.8122L24.624 25.8107C23.9274 24.0568 25.3111 22.3613 27.7518 22.3135C27.796 22.3126 27.8405 22.3123 27.885 22.3126C29.7541 22.3193 31.5238 23.0621 31.6645 25.2546" stroke="white" stroke-width="1.74312" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.9219 20.4297V35.5785" stroke="white" stroke-width="1.74312" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_15633_127889_clip_path" transform="translate(7 7)"><rect x="0.75" y="0.75" width="54.5" height="54.5" rx="23.25"/>
+</clipPath><linearGradient id="paint0_linear_15633_127889" x1="46" y1="48" x2="-1.28523e-07" y2="-1.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BEBEBE"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="paint1_linear_15633_127889" x1="4" y1="3" x2="47.5" y2="51" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

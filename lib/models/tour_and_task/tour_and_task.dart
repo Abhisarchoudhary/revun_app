@@ -1,0 +1,398 @@
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
+import 'package:rypm_app/utils/constants.dart';
+
+class TourAndTaskResponse {
+  int? statusCode;
+  bool? success;
+  String? message;
+  TourAndTaskData? data;
+
+  TourAndTaskResponse({this.statusCode, this.success, this.message, this.data});
+
+  factory TourAndTaskResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => TourAndTaskResponse(
+    statusCode: json["statusCode"],
+    success: json["success"],
+    message: json["message"],
+    data: json["data"] == null ? null : TourAndTaskData.fromJson(json["data"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "statusCode": statusCode,
+    "success": success,
+    "message": message,
+    "data": data?.toJson(),
+  };
+}
+
+class TourAndTaskData {
+  List<Tour>? tours;
+  List<TaskData>? tasks;
+  int? totalTours;
+  int? totalTasks;
+  int? totalScheduled;
+
+  TourAndTaskData({
+    this.tours,
+    this.tasks,
+    this.totalTours,
+    this.totalTasks,
+    this.totalScheduled,
+  });
+
+  factory TourAndTaskData.fromJson(Map<String, dynamic> json) =>
+      TourAndTaskData(
+        tours:
+            json["tours"] == null
+                ? []
+                : List<Tour>.from(json["tours"]!.map((x) => Tour.fromJson(x))),
+        tasks:
+            json["tasks"] == null
+                ? []
+                : List<TaskData>.from(
+                  json["tasks"]!.map((x) => TaskData.fromJson(x)),
+                ),
+        totalTours: json["total_tours"],
+        totalTasks: json["total_tasks"],
+        totalScheduled: json["total_scheduled"],
+      );
+
+  Map<String, dynamic> toJson() => {
+    "tours":
+        tours == null ? [] : List<dynamic>.from(tours!.map((x) => x.toJson())),
+    "tasks":
+        tasks == null ? [] : List<dynamic>.from(tasks!.map((x) => x.toJson())),
+    "total_tours": totalTours,
+    "total_tasks": totalTasks,
+    "total_scheduled": totalScheduled,
+  };
+}
+
+class Tour {
+  String? id;
+  String? propertyId;
+  dynamic property2Id;
+  String? tenantId;
+  String? agentId;
+  DateTime? date;
+  DateTime? moveInDate;
+  int? monthlyIncome;
+  String? creditScore;
+  String? sourceOfIncome;
+  dynamic occupation;
+  String? status;
+  String? typeOfTour;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  Property? property;
+
+  PropertyScheduleStatus get propertyScheduleStatus {
+    switch (status?.toLowerCase()) {
+      case 'pending':
+        // Check if date is in the past or less than 4 hours away
+        if (date != null) {
+          final DateTime now = DateTime.now();
+          final Duration timeDifference = date!.difference(now);
+
+          // If date is in the past or less than 4 hours from now
+          if (timeDifference.isNegative || timeDifference.inHours < 4) {
+            return PropertyScheduleStatus.cancelled;
+          }
+        }
+        return PropertyScheduleStatus.pending;
+      case 'confirmed':
+        return PropertyScheduleStatus.confirmed;
+      case 'completed':
+        return PropertyScheduleStatus.completed;
+      case 'cancelled':
+        return PropertyScheduleStatus.cancelled;
+      default:
+        return PropertyScheduleStatus.pending;
+    }
+  }
+
+  Tour({
+    this.id,
+    this.propertyId,
+    this.property2Id,
+    this.tenantId,
+    this.agentId,
+    this.date,
+    this.moveInDate,
+    this.monthlyIncome,
+    this.creditScore,
+    this.sourceOfIncome,
+    this.occupation,
+    this.status,
+    this.typeOfTour,
+    this.createdAt,
+    this.updatedAt,
+    this.property,
+  });
+
+  factory Tour.fromJson(Map<String, dynamic> json) => Tour(
+    id: json["id"],
+    propertyId: json["property_id"],
+    property2Id: json["property2_id"],
+    tenantId: json["tenant_id"],
+    agentId: json["agent_id"],
+    date: json["date"] == null ? null : DateTime.parse(json["date"]).toLocal(),
+    moveInDate:
+        json["move_in_date"] == null
+            ? null
+            : DateTime.parse(json["move_in_date"]).toLocal(),
+    monthlyIncome: json["monthly_income"],
+    creditScore: json["credit_score"],
+    sourceOfIncome: json["source_of_income"],
+    occupation: json["occupation"],
+    status: json["status"],
+    typeOfTour: json["type_of_tour"],
+    createdAt:
+        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    updatedAt:
+        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    property:
+        json["property"] == null ? null : Property.fromJson(json["property"]),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "property_id": propertyId,
+    "property2_id": property2Id,
+    "tenant_id": tenantId,
+    "agent_id": agentId,
+    "date": date?.toIso8601String(),
+    "move_in_date": moveInDate?.toIso8601String(),
+    "monthly_income": monthlyIncome,
+    "credit_score": creditScore,
+    "source_of_income": sourceOfIncome,
+    "occupation": occupation,
+    "status": status,
+    "type_of_tour": typeOfTour,
+    "created_at": createdAt?.toIso8601String(),
+    "updated_at": updatedAt?.toIso8601String(),
+    "property": property?.toJson(),
+  };
+}
+
+class TaskData {
+  String? id;
+  dynamic propertyId;
+  String? tenantId;
+  dynamic agentId;
+  String? consultation;
+  String? meetingType;
+  String? meetingPlace;
+  String? location;
+  String? streetAddress;
+  String? unitNumber;
+  String? city;
+  String? postalCode;
+  String? province;
+  String? country;
+  double? latitude;
+  double? longitude;
+  DateTime? date;
+  DateTime? time;
+  String? status;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  dynamic property;
+
+  PropertyScheduleStatus get taskScheduleStatus {
+    switch (status?.toLowerCase()) {
+      case 'pending':
+      // Check if date is in the past or less than 4 hours away
+        if (date != null) {
+          final DateTime now = DateTime.now();
+          final Duration timeDifference = date!.difference(now);
+
+          // If date is in the past or less than 4 hours from now
+          if (timeDifference.isNegative || timeDifference.inHours < 4) {
+            return PropertyScheduleStatus.cancelled;
+          }
+        }
+        return PropertyScheduleStatus.pending;
+      case 'confirmed':
+        return PropertyScheduleStatus.confirmed;
+      case 'completed':
+        return PropertyScheduleStatus.completed;
+      case 'cancelled':
+        return PropertyScheduleStatus.cancelled;
+      default:
+        return PropertyScheduleStatus.pending;
+    }
+  }
+
+  ConsultationType get meetingTypeStatus {
+    switch (meetingType?.toLowerCase()) {
+      case 'financing':
+      // Check if date is in the past or less than 4 hours away
+      //   if (date != null) {
+      //     final DateTime now = DateTime.now();
+      //     final Duration timeDifference = date!.difference(now);
+      //
+      //     // If date is in the past or less than 4 hours from now
+      //     if (timeDifference.isNegative || timeDifference.inHours < 4) {
+      //       return ConsultationType.financing;
+      //     }
+      //   }
+        return ConsultationType.financing;
+      case 'insurance':
+        return ConsultationType.insurance;
+      case 'legal':
+        return ConsultationType.legal;
+      case 'management':
+        return ConsultationType.management;
+      case 'rental guarantee':
+        return ConsultationType.rentalGuarantee;
+      case 'tenant placement':
+        return ConsultationType.tenantPlacement;
+      default:
+        return ConsultationType.financing;
+    }
+  }
+
+
+  TaskData({
+    this.id,
+    this.propertyId,
+    this.tenantId,
+    this.agentId,
+    this.consultation,
+    this.meetingType,
+    this.meetingPlace,
+    this.location,
+    this.streetAddress,
+    this.unitNumber,
+    this.city,
+    this.postalCode,
+    this.province,
+    this.country,
+    this.latitude,
+    this.longitude,
+    this.date,
+    this.time,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.property,
+  });
+
+  factory TaskData.fromJson(Map<String, dynamic> json) => TaskData(
+    id: json["id"],
+    propertyId: json["property_id"],
+    tenantId: json["tenant_id"],
+    agentId: json["agent_id"],
+    consultation: json["consultation"],
+    meetingType: json["meeting_type"],
+    meetingPlace: json["meeting_place"],
+    location: json["location"],
+    streetAddress: json["street_address"],
+    unitNumber: json["unit_number"],
+    city: json["city"],
+    postalCode: json["postal_code"],
+    province: json["province"],
+    country: json["country"],
+    latitude: json["latitude"],
+    longitude: json["longitude"],
+    date: json["date"] == null ? null : DateTime.parse(json["date"]),
+    time: json["time"] == null ? null : DateTime.parse(json["time"]),
+    status: json["status"],
+    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    property: json["property"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "property_id": propertyId,
+    "tenant_id": tenantId,
+    "agent_id": agentId,
+    "consultation": consultation,
+    "meeting_type": meetingType,
+    "meeting_place": meetingPlace,
+    "location": location,
+    "street_address": streetAddress,
+    "unit_number": unitNumber,
+    "city": city,
+    "postal_code": postalCode,
+    "province": province,
+    "country": country,
+    "latitude": latitude,
+    "longitude": longitude,
+    "date": date?.toIso8601String(),
+    "time": time?.toIso8601String(),
+    "status": status,
+    "created_at": createdAt?.toIso8601String(),
+    "updated_at": updatedAt?.toIso8601String(),
+    "property": property,
+  };
+}
+
+class Property {
+  String? id;
+  String? name;
+  String? address;
+  String? city;
+  String? thumbnailImage;
+  String? latitude;
+  String? longitude;
+  bool isTaskScheduled;
+
+  Property({
+    this.id,
+    this.name,
+    this.address,
+    this.city,
+    this.thumbnailImage,
+    this.latitude,
+    this.longitude,
+    this.isTaskScheduled = false,
+  });
+
+  factory Property.fromJson(Map<String, dynamic> json) => Property(
+    id: json["id"],
+    name: json["name"],
+    address: json["address"],
+    city: json["city"],
+    thumbnailImage: json["thumbnail_image"],
+    latitude: json["latitude"],
+    longitude: json["longitude"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "address": address,
+    "city": city,
+    "thumbnail_image": thumbnailImage,
+    "latitude": latitude,
+    "longitude": longitude,
+  };
+}
+
+class UpdatedTourResponse {
+  int? statusCode;
+  bool? success;
+  String? message;
+  Tour? data;
+
+  UpdatedTourResponse({this.statusCode, this.success, this.message, this.data});
+
+  factory UpdatedTourResponse.fromJson(Map<String, dynamic> json) =>
+      UpdatedTourResponse(
+        statusCode: json["statusCode"],
+        success: json["success"],
+        message: json["message"],
+        data: json["data"] == null ? null : Tour.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+    "statusCode": statusCode,
+    "success": success,
+    "message": message,
+    "data": data?.toJson(),
+  };
+}

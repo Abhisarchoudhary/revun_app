@@ -1,0 +1,39 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="mask0_14854_204755" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="26" height="26">
+        <path d="M2 2H28V28H2V2Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask0_14854_204755)">
+        <path d="M10.4297 27.2378H2.76172V8.90576H10.4297" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19.5703 27.2383H27.2383V8.90625H19.5703" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.4297 5.8086H19.5703V27.2383H10.4297V5.8086Z" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.9531 2.76172V5.80859" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.0469 2.76172V5.80859" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.4297 2.76172H19.5703" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M13.4766 8.90674H16.5234" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4766 11.9536H16.5234" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4766 15.0005H16.5234" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4766 18.0474H16.5234" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4766 21.0942H16.5234" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="mask1_14854_204755" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="26" height="26">
+        <path d="M2 2H28V28H2V2Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask1_14854_204755)">
+        <path d="M13.4766 27.2383V24.1406H16.5234V27.2383" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M5.85938 11.9536H7.38281" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.1406 11.9536H22.6172" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.85938 15.0005H7.38281" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.1406 15.0005H22.6172" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.85938 18.0474H7.38281" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.1406 18.0474H22.6172" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.85938 21.0942H7.38281" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24.1406 21.0942H22.6172" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="mask2_14854_204755" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="26" height="26">
+        <path d="M2 2H28V28H2V2Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask2_14854_204755)">
+        <path d="M6.62109 24.1406V27.2383" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23.3789 24.1406V27.2383" stroke="#001D3D" stroke-width="1.5625" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="mask0_14854_204556" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="27" height="26">
+        <path d="M2.00391 2.15755H28.0013V28H2.00391V2.15755Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask0_14854_204556)">
+        <path d="M8.88415 21.1545H2.76562V27.2422H8.88415V21.1545Z" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27.2396 16.5944L24.1804 13.5543L21.1211 16.5944V27.2422H27.2396V16.5944Z" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21.1185 22.6751L18.0593 21.155L15 22.6751V27.2427H21.1185V22.6751Z" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M21.1185 18.1196L18.0593 16.6005L15 18.1196" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="mask1_14854_204556" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="27" height="26">
+        <path d="M2.00391 2.15755H28.0013V28H2.00391V2.15755Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask1_14854_204556)">
+        <path d="M8.88281 7.49623L11.9421 5.95401L15.0013 7.49623V27.2422H8.88281V7.49623Z" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.9414 5.95508V2.91496" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M8.88281 10.5156H10.4124" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.88281 13.5547H10.4124" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.88281 16.5942H10.4124" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.88281 19.6348H10.4124" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.88281 22.6758H10.4124" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4727 10.5156H15.0023" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4727 13.5547H15.0023" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4727 16.5942H15.0023" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4727 19.6348H15.0023" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.4727 22.6758H15.0023" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="mask2_14854_204556" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="27" height="26">
+        <path d="M2.00391 2.15755H28.0013V28H2.00391V2.15755Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask2_14854_204556)">
+        <path d="M2.76562 24.1997H8.88415" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linejoin="round"/>
+        <path d="M18.0625 27.1694V25.7176" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24.1797 27.1694V25.7176" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21.1211 16.5957H27.2396" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linejoin="round"/>
+    </g>
+    <path d="M24.1797 13.5547V10.5146" stroke="#001D3D" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="mask3_14854_204556" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="27" height="26">
+        <path d="M2.00391 2.0044H28.0013V27.8306H2.00391V2.0044Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask3_14854_204556)">
+        <path d="M24.1803 23.2651C24.5786 23.2651 24.9603 22.9171 24.9419 22.5085C24.9234 22.0986 24.6072 21.7519 24.1803 21.7519C23.7819 21.7519 23.4002 22.0999 23.4186 22.5085C23.4371 22.9185 23.7533 23.2651 24.1803 23.2651Z" fill="#001D3D"/>
+        <path d="M24.1803 20.228C24.5786 20.228 24.9603 19.88 24.9419 19.4714C24.9234 19.0615 24.6072 18.7148 24.1803 18.7148C23.7819 18.7148 23.4002 19.0628 23.4186 19.4714C23.4371 19.8813 23.7533 20.228 24.1803 20.228Z" fill="#001D3D"/>
+    </g>
+</svg>

@@ -1,0 +1,851 @@
+import 'package:blur/blur.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
+import 'package:rypm_app/app_pages/add_property/pages/included_furniture/included_furniture_page.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/page_step_navigator.dart';
+import 'package:rypm_app/common_widget/step_indicator.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class DetailedInfoPage extends StatefulWidget {
+  const DetailedInfoPage({super.key});
+
+  @override
+  State<DetailedInfoPage> createState() => _DetailedInfoPageState();
+}
+
+class _DetailedInfoPageState extends State<DetailedInfoPage> {
+  @override
+  void initState() {
+    context.read<AddPropertyCubit>().initDetailedInfo();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppbar(title: "Detailed Info"),
+      body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
+        builder: (context, state) {
+          return Column(
+            children: [
+              // Page step navigator
+              PageStepNavigator(
+                currentStep: DetailedInfoStep.livingRoom,
+                state: state,
+              ),
+              // Fixed header section (title + image)
+              8.verticalSpace,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: RichText(
+                    text: TextSpan(
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.primaryColor,
+                        textHeight: 32 / 24,
+                      ),
+                      children: [
+                        const TextSpan(text: 'Tell us more in '),
+                        TextSpan(
+                          text: 'detail',
+                          style: AppTextStyleSU.semiBold24(
+                            const Color(0xFF2972F5),
+                            textHeight: 32 / 24,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              12.verticalSpace,
+              Stack(
+                children: [
+                  220.verticalSpace,
+                  Image.asset(
+                    ImagePath.livingroomImage,
+                    height: 200.h,
+                    width: MediaQuery.sizeOf(context).width,
+                    fit: BoxFit.cover,
+                  ),
+                  Positioned(
+                    bottom: 0,
+                    child: SizedBox(
+                      height: 60.h,
+                      width: MediaQuery.sizeOf(context).width,
+                    ).blurred(
+                      blur: 15,
+                      colorOpacity: 0.8,
+                      overlay: Column(
+                        children: [
+                          16.verticalSpace,
+                          Text(
+                            "Living Room",
+                            style: AppTextStyleSU.semiBold18(
+                              AppColors.primaryColor,
+                              textHeight: 16 / 18,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              // Scrollable options section
+              Expanded(
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 180.w,
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.flooring,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
+                                12.horizontalSpace,
+                                Text(
+                                  "Flooring",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryColor,
+                                    textHeight: 1.6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: BlocBuilder<
+                              AddPropertyCubit,
+                              AddPropertyState
+                            >(
+                              builder: (context, state) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFFF3F4F6),
+                                    width: 1.5,
+                                  ),
+                                );
+                                return SizedBox(
+                                  height: 40.h,
+                                  child: DropdownButtonFormField2<FlooringType>(
+                                    isExpanded: true,
+                                    iconStyleData: IconStyleData(
+                                      icon: Container(
+                                        margin: EdgeInsets.only(right: 16.w),
+                                        width: 12.w,
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.downArrowIcon,
+                                        ),
+                                      ),
+                                    ),
+                                    decoration: InputDecoration(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 10,
+                                          ),
+                                      border: border,
+                                      enabledBorder: border,
+                                      focusedBorder: border,
+                                      errorBorder: border,
+                                      focusedErrorBorder: border,
+                                    ),
+                                    hint: Text(
+                                      context
+                                              .read<AddPropertyCubit>()
+                                              .state
+                                              .detailedInfo
+                                              ?.flooringType
+                                              ?.displayName ??
+                                          "Select",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.lightText,
+                                      ),
+                                    ),
+                                    items:
+                                        FlooringType.values
+                                            .map(
+                                              (item) => DropdownMenuItem<
+                                                FlooringType
+                                              >(
+                                                value: item,
+                                                child: Text(
+                                                  item.displayName,
+                                                  style:
+                                                      AppTextStyleSU.regular14(
+                                                        AppColors.primaryText,
+                                                      ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return 'Please select flooring type';
+                                      }
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      context
+                                          .read<AddPropertyCubit>()
+                                          .selectFlooringType(value);
+                                    },
+                                    dropdownStyleData: DropdownStyleData(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                    menuItemStyleData: const MenuItemStyleData(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    18.verticalSpace,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 180.w,
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.fireplace,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
+                                12.horizontalSpace,
+                                Text(
+                                  "Fireplace",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryColor,
+                                    textHeight: 1.6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: BlocBuilder<
+                              AddPropertyCubit,
+                              AddPropertyState
+                            >(
+                              builder: (context, state) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFFF3F4F6),
+                                    width: 1.5,
+                                  ),
+                                );
+                                return SizedBox(
+                                  height: 40.h,
+                                  child: DropdownButtonFormField2<
+                                    FireplaceType
+                                  >(
+                                    isExpanded: true,
+                                    iconStyleData: IconStyleData(
+                                      icon: Container(
+                                        margin: EdgeInsets.only(right: 16.w),
+                                        width: 12.w,
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.downArrowIcon,
+                                        ),
+                                      ),
+                                    ),
+                                    decoration: InputDecoration(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 10,
+                                          ),
+                                      border: border,
+                                      enabledBorder: border,
+                                      focusedBorder: border,
+                                      errorBorder: border,
+                                      focusedErrorBorder: border,
+                                    ),
+                                    hint: Text(
+                                      context
+                                              .read<AddPropertyCubit>()
+                                              .state
+                                              .detailedInfo
+                                              ?.fireplaceType
+                                              ?.displayName ??
+                                          "Select",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.lightText,
+                                      ),
+                                    ),
+                                    items:
+                                        FireplaceType.values
+                                            .map(
+                                              (item) => DropdownMenuItem<
+                                                FireplaceType
+                                              >(
+                                                value: item,
+                                                child: Text(
+                                                  item.displayName,
+                                                  style:
+                                                      AppTextStyleSU.regular14(
+                                                        AppColors.primaryText,
+                                                      ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return 'Please select flooring type';
+                                      }
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      context
+                                          .read<AddPropertyCubit>()
+                                          .selectFireplaceType(value);
+                                    },
+                                    dropdownStyleData: DropdownStyleData(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                    menuItemStyleData: const MenuItemStyleData(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    18.verticalSpace,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 180.w,
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.balconyIcon,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
+                                12.horizontalSpace,
+                                Text(
+                                  "Balcony",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryColor,
+                                    textHeight: 1.6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: BlocBuilder<
+                              AddPropertyCubit,
+                              AddPropertyState
+                            >(
+                              builder: (context, state) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFFF3F4F6),
+                                    width: 1.5,
+                                  ),
+                                );
+                                return SizedBox(
+                                  height: 40.h,
+                                  child: DropdownButtonFormField2<BalconyType>(
+                                    isExpanded: true,
+                                    iconStyleData: IconStyleData(
+                                      icon: Container(
+                                        margin: EdgeInsets.only(right: 16.w),
+                                        width: 12.w,
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.downArrowIcon,
+                                        ),
+                                      ),
+                                    ),
+                                    decoration: InputDecoration(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 10,
+                                          ),
+                                      border: border,
+                                      enabledBorder: border,
+                                      focusedBorder: border,
+                                      errorBorder: border,
+                                      focusedErrorBorder: border,
+                                    ),
+                                    hint: Text(
+                                      context
+                                              .read<AddPropertyCubit>()
+                                              .state
+                                              .detailedInfo
+                                              ?.balconyType
+                                              ?.displayName ??
+                                          "Select",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.lightText,
+                                      ),
+                                    ),
+                                    items:
+                                        BalconyType.values
+                                            .map(
+                                              (item) => DropdownMenuItem<
+                                                BalconyType
+                                              >(
+                                                value: item,
+                                                child: Text(
+                                                  item.displayName,
+                                                  style:
+                                                      AppTextStyleSU.regular14(
+                                                        AppColors.primaryText,
+                                                      ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return 'Please select flooring type';
+                                      }
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      context
+                                          .read<AddPropertyCubit>()
+                                          .selectBalconyType(value);
+                                    },
+                                    dropdownStyleData: DropdownStyleData(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                    menuItemStyleData: const MenuItemStyleData(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    18.verticalSpace,
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 180.w,
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.windowsIcon,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
+                                12.horizontalSpace,
+                                Text(
+                                  "Windows",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryColor,
+                                    textHeight: 1.6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: BlocBuilder<
+                              AddPropertyCubit,
+                              AddPropertyState
+                            >(
+                              builder: (context, state) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: const BorderSide(
+                                    color: Color(0xFFF3F4F6),
+                                    width: 1.5,
+                                  ),
+                                );
+                                return SizedBox(
+                                  height: 40.h,
+                                  child: DropdownButtonFormField2<HasWindow>(
+                                    isExpanded: true,
+                                    iconStyleData: IconStyleData(
+                                      icon: Container(
+                                        margin: EdgeInsets.only(right: 16.w),
+                                        width: 12.w,
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.downArrowIcon,
+                                        ),
+                                      ),
+                                    ),
+                                    decoration: InputDecoration(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 10,
+                                          ),
+                                      border: border,
+                                      enabledBorder: border,
+                                      focusedBorder: border,
+                                      errorBorder: border,
+                                      focusedErrorBorder: border,
+                                    ),
+                                    hint: Text(
+                                      context
+                                              .read<AddPropertyCubit>()
+                                              .state
+                                              .detailedInfo
+                                              ?.hasWindow
+                                              ?.displayName ??
+                                          "Select",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.lightText,
+                                      ),
+                                    ),
+                                    items:
+                                        HasWindow.values
+                                            .map(
+                                              (
+                                                item,
+                                              ) => DropdownMenuItem<HasWindow>(
+                                                value: item,
+                                                child: Text(
+                                                  item.displayName,
+                                                  style:
+                                                      AppTextStyleSU.regular14(
+                                                        AppColors.primaryText,
+                                                      ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return 'Please select flooring type';
+                                      }
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      context
+                                          .read<AddPropertyCubit>()
+                                          .selectHasWindow(value);
+                                    },
+                                    dropdownStyleData: DropdownStyleData(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                    menuItemStyleData: const MenuItemStyleData(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    18.verticalSpace,
+                    if (state.detailedInfo?.hasWindow == HasWindow.yes) ...[
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 180.w,
+                              child: Row(
+                                children: [
+                                  SvgIcon(
+                                    assetPath: ImagePath.windowCovering,
+                                    height: 24.h,
+                                    width: 24.w,
+                                  ),
+                                  12.horizontalSpace,
+                                  Text(
+                                    "Window covering",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.primaryColor,
+                                      textHeight: 1.6,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Expanded(
+                              child: BlocBuilder<
+                                AddPropertyCubit,
+                                AddPropertyState
+                              >(
+                                builder: (context, state) {
+                                  var border = OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFFF3F4F6),
+                                      width: 1.5,
+                                    ),
+                                  );
+                                  return SizedBox(
+                                    height: 40.h,
+                                    child: DropdownButtonFormField2<
+                                      WindowCovering
+                                    >(
+                                      isExpanded: true,
+                                      iconStyleData: IconStyleData(
+                                        icon: Container(
+                                          margin: EdgeInsets.only(right: 16.w),
+                                          width: 12.w,
+                                          child: SvgIcon(
+                                            assetPath: ImagePath.downArrowIcon,
+                                          ),
+                                        ),
+                                      ),
+                                      decoration: InputDecoration(
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                              vertical: 10,
+                                            ),
+                                        border: border,
+                                        enabledBorder: border,
+                                        focusedBorder: border,
+                                        errorBorder: border,
+                                        focusedErrorBorder: border,
+                                      ),
+                                      hint: Text(
+                                        context
+                                                .read<AddPropertyCubit>()
+                                                .state
+                                                .detailedInfo
+                                                ?.windowCovering
+                                                ?.displayName ??
+                                            "Select",
+                                        style: AppTextStyleSU.regular14(
+                                          AppColors.lightText,
+                                        ),
+                                      ),
+                                      items:
+                                          WindowCovering.values
+                                              .map(
+                                                (item) => DropdownMenuItem<
+                                                  WindowCovering
+                                                >(
+                                                  value: item,
+                                                  child: Text(
+                                                    item.displayName,
+                                                    style:
+                                                        AppTextStyleSU.regular14(
+                                                          AppColors.primaryText,
+                                                        ),
+                                                  ),
+                                                ),
+                                              )
+                                              .toList(),
+                                      validator: (value) {
+                                        if (value == null) {
+                                          return 'Please select flooring type';
+                                        }
+                                        return null;
+                                      },
+                                      onChanged: (value) {
+                                        context
+                                            .read<AddPropertyCubit>()
+                                            .selectWindowCovering(value);
+                                      },
+                                      dropdownStyleData: DropdownStyleData(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            15,
+                                          ),
+                                        ),
+                                      ),
+                                      menuItemStyleData:
+                                          const MenuItemStyleData(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                            ),
+                                          ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      16.verticalSpace,
+                    ],
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.furniture,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
+                                12.horizontalSpace,
+                                Text(
+                                  "Included furniture",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryColor,
+                                    textHeight: 1.6,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                if (state.furnitureState?.totalSelectedItems !=
+                                        0 &&
+                                    state.furnitureState != null) ...[
+                                  Container(
+                                    height: 24.h,
+                                    width: 24.w,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.backButtonBorderColor,
+                                      borderRadius: BorderRadius.circular(8.r),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        "${state.furnitureState?.totalSelectedItems.addPrefixzero}",
+                                        style: AppTextStyleSU.regular14(
+                                          AppColors.primaryColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  16.horizontalSpace,
+                                ],
+                                InkWell(
+                                  onTap: () {
+                                    context
+                                        .read<AddPropertyCubit>()
+                                        .includedFurnitureClicked();
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 12.h),
+                                    child: SvgIcon(
+                                      assetPath: ImagePath.rightArrow,
+                                      height: 12.h,
+                                      width: 7.w,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  children: [
+                    16.verticalSpace,
+                    Row(
+                      children: [
+                        AppCommonButtonContainer(
+                          height: 50.h,
+                          width: 102.w,
+                          text: "Skip",
+                          onPressed: () {
+                            context
+                                .read<AddPropertyCubit>()
+                                .detailedInfoSkipClicked();
+                          },
+                          borderRadius: BorderRadius.circular(16.r),
+                          backgroundColor: AppColors.textWhiteColor,
+                          borderColor: AppColors.primaryColor,
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.primaryColor,
+                            textHeight: 18 / 16,
+                          ),
+                        ),
+                        16.horizontalSpace,
+                        Expanded(
+                          child: AppCommonButtonContainer(
+                            height: 50.h,
+                            isDisabled:
+                                state.detailedInfo?.flooringType == null ||
+                                state.detailedInfo?.fireplaceType == null ||
+                                state.detailedInfo?.balconyType == null ||
+                                state.detailedInfo?.hasWindow == null,
+                            text: "Save",
+                            onPressed: () {
+                              context
+                                  .read<AddPropertyCubit>()
+                                  .detailedInfoSaveClicked();
+                            },
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                        ),
+                      ],
+                    ),
+                    16.verticalSpace,
+                    PercentageStepIndicator(
+                      totalSteps: 6,
+                      currentStep: 3,
+                      percentageCompleted: 50,
+                    ),
+                    24.verticalSpace,
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

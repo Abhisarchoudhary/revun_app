@@ -1,0 +1,515 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:rypm_app/app_pages/account_details/cubit/account_details_state.dart';
+import 'package:rypm_app/app_pages/properties/properties_view.dart';
+import 'package:rypm_app/common_widget/app_loader.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/custom_bottom_navbar_widget.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+import '../../routes/app_pages.dart';
+import '../pets/cubit/pets_cubit.dart';
+
+part 'widgets/account_details_row.dart';
+
+class AccountDetailsViewWithBottomBar extends StatefulWidget {
+  final int? initialIndex;
+  final List<Widget>? pages;
+
+  const AccountDetailsViewWithBottomBar({
+    super.key,
+    this.initialIndex,
+    this.pages,
+  });
+
+  @override
+  State<AccountDetailsViewWithBottomBar> createState() =>
+      _AccountDetailsViewWithBottomBarState();
+}
+
+class _AccountDetailsViewWithBottomBarState
+    extends State<AccountDetailsViewWithBottomBar> {
+  late int _currentPageIndex;
+
+  final pagesList = [];
+  @override
+  void initState() {
+    _currentPageIndex = widget.initialIndex ?? 0;
+    pagesList.addAll(
+      widget.pages ??
+          [
+            PropertiesView(),
+            Center(child: Text("Page in under build...")),
+            Center(child: Text("Page in under build...")),
+            Center(child: Text("Page in under build...")),
+            AccountDetailsView(),
+          ],
+    );
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: Stack(
+          children: [
+            pagesList[4],
+            if(_currentPageIndex != 0)
+            CustomBottomNavBar(
+              currentIndex: _currentPageIndex,
+              onTap: (index) {
+                setState(() {
+                  _currentPageIndex = index;
+                });
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class AccountDetailsView extends StatefulWidget {
+  const AccountDetailsView({super.key});
+
+  @override
+  State<AccountDetailsView> createState() => _AccountDetailsViewState();
+}
+
+class _AccountDetailsViewState extends State<AccountDetailsView> {
+  bool _hasInitialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Fetch account information from API when dependencies change (after BlocProvider is available)
+    if (!_hasInitialized) {
+      _hasInitialized = true;
+      context.read<AccountDetailsCubit>().fetchAccountInformation();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      onRefresh: () async {
+        await context.read<AccountDetailsCubit>().fetchAccountInformation();
+      },
+
+      child: Scaffold(
+        appBar: CommonAppbar(
+          title: "My Details",
+          actions: [
+            IconButton(
+              onPressed: () {
+                _showProfileMenu(context);
+              },
+              icon: SvgIcon(
+                assetPath: ImagePath.more,
+                height: 16.h,
+                width: 4.w,
+              ),
+            ),
+            12.horizontalSpace,
+          ],
+        ),
+        body: BlocBuilder<AccountDetailsCubit, AccountDetailsState>(
+          builder: (context, state) {
+            print('Current state - isLoading: ${state.isLoading}');
+            print(
+              'Current state - personalInfoProgress: ${state.personalInfoProgress}',
+            );
+
+            if (state.isLoading) {
+              return Center(child: AppLoader());
+            }
+            // Show content when loading is complete
+            print('Showing account details content...');
+            return ListView(
+              padding: EdgeInsets.all(16.w) + EdgeInsets.only(bottom: 80.h),
+              children: [
+                _buildProfileSection(context),
+                30.verticalSpace,
+                AccountDetailsRow(
+                  iconPath: ImagePath.myDetails,
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "Personal information",
+                  value: state.personalInfoProgress,
+                  onTap: () {
+                    context
+                        .read<AccountDetailsCubit>()
+                        .onPersonalInformationTap();
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  iconPath: ImagePath.currentResidence,
+                  title: "Current residence",
+                  value: state.currentResidenceProgress,
+                  onTap: () {
+                    context.read<AccountDetailsCubit>().onCurrentResidenceTap();
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "Source of income",
+                  value: state.sourceOfIncomeProgress,
+                  iconPath: ImagePath.sourceOfIncome,
+                  onTap: () {
+                    print("---${state.sourceOfIncomeProgress}");
+                    if (state.sourceOfIncomeProgress > 0) {
+                      print("-2--${state.sourceOfIncomeProgress}");
+                      NavigationService.navigateTo(
+                        AppRoutes.sourceOfIncomeListView,
+                      );
+                      // context.read<AccountDetailsCubit>().onSourceOfIncomeTap();
+                    } else {
+                      print("-3--${state.sourceOfIncomeProgress}");
+                      // NavigationService.navigateTo(AppRoutes.sourceOfIncomeListView);
+                      context.read<AccountDetailsCubit>().onSourceOfIncomeTap();
+                    }
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "References",
+                  value: state.referencesProgress,
+                  iconPath: ImagePath.references,
+                  onTap: () {
+                    context.read<AccountDetailsCubit>().onReferencesTap();
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "Emergency contact",
+                  value: state.emergencyContactProgress,
+                  iconPath: ImagePath.emergencyContact,
+                  onTap: () {
+                    context.read<AccountDetailsCubit>().onEmergencyContactTap();
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "Vehicles",
+                  value: state.vehiclesProgress,
+                  iconPath: ImagePath.vehicles,
+                  onTap: () {
+                    if (state.vehiclesProgress > 0) {
+                      NavigationService.navigateTo(AppRoutes.vehiclesViewList);
+                      print("-2--${state.petsProgress}");
+                    } else {
+                      BlocProvider<PetsCubit>(create: (_) => PetsCubit());
+                      context.read<AccountDetailsCubit>().onVehiclesTap();
+                    }
+
+                    //
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "Pets",
+                  value: state.petsProgress,
+                  iconPath: ImagePath.pets,
+                  onTap: () {
+                    print("---${state.petsProgress}");
+                    if (state.petsProgress > 0.0) {
+                      NavigationService.navigateTo(AppRoutes.petsViewList);
+                      print("-2--${state.petsProgress}");
+                    } else {
+                      context.read<AccountDetailsCubit>().onPetsTap();
+                    }
+                    //
+                    //
+                  },
+                ),
+                16.verticalSpace,
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  iconPath: ImagePath.bankDetails,
+                  title: "Bank details",
+                  value: state.bankDetailsProgress,
+                  onTap: () {
+                    context.read<AccountDetailsCubit>().onBankDetailsTap();
+                  },
+                ),
+                16.verticalSpace,
+
+                // AccountDetailsRow(
+                //   title: "Documents",
+                //   value: state.documentsProgress,
+                //   onTap: () {
+                //     context.read<AccountDetailsCubit>().onDocumentsTap();
+                //   },
+                // ),
+                AccountDetailsRow(
+                  iconWidth: 32.w,
+                  iconHeight: 32.h,
+                  title: "Introductory video",
+                  iconPath: ImagePath.introductoryVideo,
+                  value: state.introVideoProgress,
+                  onTap: () {
+                    context
+                        .read<AccountDetailsCubit>()
+                        .onIntroductoryVideoTap();
+                  },
+                ),
+                80.verticalSpace,
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileSection(BuildContext context) {
+    return Row(
+      children: [
+        // Profile picture with verification badge
+        Stack(
+          children: [
+            Container(
+              width: 120.w,
+              height: 120.h,
+              clipBehavior: Clip.antiAlias,
+              decoration: const BoxDecoration(shape: BoxShape.circle),
+              child: Image.asset(ImagePath.profile, fit: BoxFit.cover),
+            ),
+          ],
+        ),
+
+        16.horizontalSpace,
+
+        // Name, rating, and edit button
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "John D",
+                style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+              ),
+              12.verticalSpace,
+              // Row(
+              //   children: [
+              //     Text(
+              //       "View profile as user",
+              //       style: AppTextStyleSU.regular18(
+              //         AppColors.subTextColor,
+              //       ).copyWith(letterSpacing: -0.03 * 18),
+              //     ),
+              //     8.horizontalSpace,
+              //     Icon(
+              //       Icons.arrow_forward_ios,
+              //       color: AppColors.primaryColor,
+              //       size: 12.sp,
+              //     ),
+              //   ],
+              // ),
+
+              // 12.verticalSpace,
+
+              // InkWell(
+              //   onTap: () {
+              //     // Handle edit profile
+              //   },
+              //   child: Container(
+              //     height: 40.h,
+              //     width: 137.w,
+              //     alignment: Alignment.center,
+              //     // padding: EdgeInsets.symmetric(
+              //     //   horizontal: 16.w,
+              //     //   vertical: 8.h,
+              //     // ),
+              //     decoration: BoxDecoration(
+              //       color: AppColors.backButtonBGColor,
+              //       borderRadius: BorderRadius.circular(50.r),
+              //       // border: Border.all(color: Colors.grey.shade300, width: 1),
+              //     ),
+              //     child: Row(
+              //       mainAxisSize: MainAxisSize.min,
+              //       children: [
+              //         Icon(
+              //           Icons.edit_outlined,
+              //           color: Colors.black,
+              //           size: 16.sp,
+              //         ),
+              //         8.horizontalSpace,
+              //         Text(
+              //           "Edit Profile",
+              //           style: AppTextStyleSU.regular16(AppColors.primaryText),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showProfileMenu(BuildContext context) {
+    showGeneralDialog(
+      barrierLabel: "Menu",
+      barrierDismissible: true,
+      barrierColor: Colors.transparent,
+      transitionDuration: Duration(milliseconds: 200),
+      context: context,
+      pageBuilder: (_, __, ___) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: EdgeInsets.only(top: 120, right: 16),
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                width: 230,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16.r),
+                  boxShadow: [BoxShadow(blurRadius: 20, color: Colors.black12)],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _menuItem(
+                      "Documents Vault",
+                      ImagePath.documentVault2,
+                      14.17.w,
+                      16.67.h,
+                    ),
+                    _menuItem(
+                      "View profile as user",
+                      ImagePath.eyeIcon2,
+                      16.41.w,
+                      11.67.h,
+                    ),
+
+                    _divider(),
+                    _menuItem(
+                      "My QR code",
+                      ImagePath.myQRCode2,
+                      15.01.w,
+                      15.83.h,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (_, anim, __, child) {
+        return FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _menuItem(
+    String title,
+    String iconPath,
+    double iconWidth,
+    double iconHeight,
+  ) {
+    return InkWell(
+      onTap: () {
+        if (title == "Documents Vault") {
+          Navigator.pop(context);
+          NavigationService.navigateTo(AppRoutes.documentsView);
+        }
+        print("Tapped → $title");
+      },
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            SvgPicture.asset(
+              iconPath,
+              width: iconWidth,
+              height: iconHeight,
+              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+            ),
+            SizedBox(width: 16),
+            Text(title, style: AppTextStyleSU.regular16(AppColors.primaryText)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _divider() {
+    return Container(
+      height: 3.h,
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F4F6), // background: #F3F4F6
+        boxShadow: const [
+          BoxShadow(
+            offset: Offset(3, 6),
+            blurRadius: 14,
+            spreadRadius: 0,
+            color: Color(0x1A505050), // #5050501A
+          ),
+          BoxShadow(
+            offset: Offset(11, 23),
+            blurRadius: 25,
+            spreadRadius: 0,
+            color: Color(0x17505050), // #50505017
+          ),
+          BoxShadow(
+            offset: Offset(25, 51),
+            blurRadius: 34,
+            spreadRadius: 0,
+            color: Color(0x0D505050), // #5050500D
+          ),
+          BoxShadow(
+            offset: Offset(45, 91),
+            blurRadius: 41,
+            spreadRadius: 0,
+            color: Color(0x03505050), // #50505003
+          ),
+          BoxShadow(
+            offset: Offset(71, 142),
+            blurRadius: 45,
+            spreadRadius: 0,
+            color: Color(0x00505050), // #50505000 (transparent)
+          ),
+        ],
+      ),
+    );
+  }
+}

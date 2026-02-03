@@ -1,0 +1,1172 @@
+import 'dart:ui';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/navigation.dart';
+
+import '../../../../common_widget/app_common_button_container.dart';
+import '../../../../common_widget/loading_indicator.dart';
+import '../../../../theme/app_colors.dart';
+import '../../../../utils/app_textstyle_su.dart';
+import '../../cubit/addtetant_sourceIcome_cubit.dart';
+
+enum GenderType {
+  male("Male"),
+  female("Female"),
+  other("Other"),
+  preferNotToSay("Prefer not to say");
+
+  final String label;
+  const GenderType(this.label);
+}
+
+enum MaritalStatusType {
+  single("Single"),
+  married("Married"),
+  divorced("Divorced"),
+  widowed("Widowed"),
+  separated("Separated"),
+  domesticPartner("Domestic Partner");
+
+  final String label;
+  const MaritalStatusType(this.label);
+}
+
+enum CreditScoreType {
+  excellent("Excellent (750+)"),
+  good("Good (700-749)"),
+  fair("Fair (650-699)"),
+  poor("Poor (600-649)"),
+  veryPoor("Very Poor (Below 600)"),
+  unknown("No Credit History");
+
+  final String label;
+  const CreditScoreType(this.label);
+}
+
+class PersonalInformationAdultsState extends Equatable {
+  final GenderType? gender;
+  final MaritalStatusType? maritalStatus;
+  final String? email;
+  final String? phone;
+  final String? countryCode;
+  final CreditScoreType? creditScore;
+  final bool isLoading;
+
+  final String? genderError;
+  final String? maritalStatusError;
+  final String? emailError;
+  final String? phoneError;
+  final String? creditScoreError;
+
+  const PersonalInformationAdultsState({
+    this.gender,
+    this.maritalStatus,
+    this.email,
+    this.phone,
+    this.countryCode,
+    this.creditScore,
+    this.isLoading = false,
+    this.genderError,
+    this.maritalStatusError,
+    this.emailError,
+    this.phoneError,
+    this.creditScoreError,
+  });
+
+  PersonalInformationAdultsState copyWith({
+    GenderType? gender,
+    MaritalStatusType? maritalStatus,
+    String? email,
+    String? phone,
+    String? countryCode,
+    CreditScoreType? creditScore,
+    bool? isLoading,
+    String? genderError,
+    String? maritalStatusError,
+    String? emailError,
+    String? phoneError,
+    String? creditScoreError,
+  }) {
+    return PersonalInformationAdultsState(
+      gender: gender ?? this.gender,
+      maritalStatus: maritalStatus ?? this.maritalStatus,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      countryCode: countryCode ?? this.countryCode,
+      creditScore: creditScore ?? this.creditScore,
+      isLoading: isLoading ?? this.isLoading,
+      genderError: genderError,
+      maritalStatusError: maritalStatusError,
+      emailError: emailError,
+      phoneError: phoneError,
+      creditScoreError: creditScoreError,
+    );
+  }
+
+  bool get isFormValid {
+    return gender != null &&
+        maritalStatus != null &&
+        email?.isNotEmpty == true &&
+        emailError == null &&
+        phone?.isNotEmpty == true &&
+        phoneError == null &&
+        genderError == null &&
+        maritalStatusError == null;
+  }
+
+  bool get isFormValidWithCreditScore {
+    return isFormValid && creditScore != null && creditScoreError == null;
+  }
+
+  @override
+  List<Object?> get props => [
+    gender,
+    maritalStatus,
+    email,
+    phone,
+    countryCode,
+    creditScore,
+    isLoading,
+    genderError,
+    maritalStatusError,
+    emailError,
+    phoneError,
+    creditScoreError,
+  ];
+}
+
+class PersonalInformationAdultsCubit
+    extends Cubit<PersonalInformationAdultsState> {
+  PersonalInformationAdultsCubit()
+    : super(const PersonalInformationAdultsState());
+
+  void onGenderChanged(GenderType? value) {
+    emit(
+      state.copyWith(
+        gender: value,
+        genderError: value == null ? "Please select gender" : null,
+      ),
+    );
+  }
+
+  void onMaritalStatusChanged(MaritalStatusType? value) {
+    emit(
+      state.copyWith(
+        maritalStatus: value,
+        maritalStatusError:
+            value == null ? "Please select marital status" : null,
+      ),
+    );
+  }
+
+  void onEmailChanged(String value) {
+    final isValid = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value);
+    emit(
+      state.copyWith(
+        email: value,
+        emailError:
+            value.isEmpty
+                ? "Email is required"
+                : (isValid ? null : "Invalid email"),
+      ),
+    );
+  }
+
+  void onPhoneChanged({required String countryCode, required String phone}) {
+    final digitsOnly = phone.replaceAll(RegExp(r'\D'), '');
+    final isValid = digitsOnly.length == 10;
+
+    emit(
+      state.copyWith(
+        phone: phone,
+        countryCode: countryCode,
+        phoneError: phone.isEmpty ? "" : (isValid ? null : ""),
+      ),
+    );
+  }
+
+  void onCreditScoreChanged(CreditScoreType? value) {
+    emit(
+      state.copyWith(
+        creditScore: value,
+        creditScoreError: value == null ? "Please select credit score" : null,
+      ),
+    );
+  }
+
+  void setLoading(bool loading) {
+    emit(state.copyWith(isLoading: loading));
+  }
+}
+
+class PersonalInformationAdultsView extends StatelessWidget {
+  final bool isFromAddAdult;
+  const PersonalInformationAdultsView({super.key, this.isFromAddAdult = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => PersonalInformationAdultsCubit(),
+      child: Scaffold(
+        appBar: CommonAppbar(title: "Personal Information"),
+        body: PersonalInformationAdultsForm(isFromAddAdult: isFromAddAdult),
+      ),
+    );
+  }
+}
+
+class PersonalInformationAdultsForm extends StatefulWidget {
+  final bool isFromAddAdult;
+  const PersonalInformationAdultsForm({super.key, required this.isFromAddAdult});
+
+  @override
+  State<PersonalInformationAdultsForm> createState() =>
+      _PersonalInformationAdultsFormState();
+}
+
+class _PersonalInformationAdultsFormState
+    extends State<PersonalInformationAdultsForm> {
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController monthlyIncomeController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+
+  late FocusNode _emailFocusNode;
+  late FocusNode _phoneFocusNode;
+  late FocusNode _monthlyIncomeFocusNode;
+
+  bool creditcard = false;
+
+  final phoneMaskFormatter = MaskTextInputFormatter(
+    mask: '(###) ### - ####',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+  void initState() {
+    super.initState();
+    _emailFocusNode = FocusNode();
+    _phoneFocusNode = FocusNode();
+    _monthlyIncomeFocusNode = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    phoneController.dispose();
+    _emailFocusNode.dispose();
+    _phoneFocusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<
+      PersonalInformationAdultsCubit,
+      PersonalInformationAdultsState
+    >(
+      builder: (context, state) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  children: [
+                    20.verticalSpace,
+                    // Gender and Marital Status
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Gender",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.secondaryText,
+                          ),
+                        ),
+                        4.verticalSpace,
+                        _buildGenderDropdown(state),
+                      ],
+                    ),
+                    24.verticalSpace,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Marital Status",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.secondaryText,
+                          ),
+                        ),
+                        4.verticalSpace,
+                        _buildMaritalStatusDropdown(state),
+                      ],
+                    ),
+                    24.verticalSpace,
+                    // Email
+                    MyAccountTextField(
+                      hasError: state.emailError != null,
+                      focusNode: _emailFocusNode,
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (value) {
+                        _phoneFocusNode.requestFocus();
+                      },
+                      onChanged: (value) {
+                        context
+                            .read<PersonalInformationAdultsCubit>()
+                            .onEmailChanged(value);
+                      },
+                      keyboardType: TextInputType.emailAddress,
+                      controller: emailController,
+                      labelText: "Email",
+                      labelTextSize: 16.sp,
+                    ),
+                    24.verticalSpace,
+                    // Mobile number
+                    Text(
+                      "Mobile number",
+                      style: AppTextStyleSU.regular16(AppColors.secondaryText),
+                    ),
+                    4.verticalSpace,
+                    _buildPhoneField(state),
+
+                    24.verticalSpace,
+
+                    if(widget.isFromAddAdult)
+                      // Monthly income
+                    MyAccountTextField(
+                      hasError: state.emailError != null,
+                      focusNode: _monthlyIncomeFocusNode,
+                      textInputAction: TextInputAction.next,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        DollarThousandFormatter(),
+                      ],
+                      onSubmitted: (value) {
+                        _phoneFocusNode.requestFocus();
+                      },
+                      onChanged: (value) {
+
+                      },
+                      keyboardType: TextInputType.number,
+                      controller: monthlyIncomeController,
+                      labelText: "Monthly income",
+                      labelTextSize: 16.sp,
+                    ),
+                    if(widget.isFromAddAdult)
+                      4.verticalSpace,
+                    if(widget.isFromAddAdult)
+                      Text("Gross income (before tax) CAD",style: AppTextStyleSU.regular14(AppColors.secondaryText),),
+                    if(!widget.isFromAddAdult)
+                    // Credit Score
+                    Text(
+                      "Credit score",
+                      style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                    ),
+                    if(!widget.isFromAddAdult)
+                    12.verticalSpace,
+                    if(!widget.isFromAddAdult)
+                    Text(
+                      "Select your current credit score",
+                      style: AppTextStyleSU.regular14(AppColors.lightText),
+                    ),
+                    if(!widget.isFromAddAdult)
+                    4.verticalSpace,
+                    if(!widget.isFromAddAdult)
+                    Container(
+                      height: 50,
+                      child: Builder(
+                        builder: (context) {
+                          var border = OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                            borderSide: BorderSide(
+                              color:
+                                  state.creditScoreError != null && !creditcard
+                                      ? AppColors.errorColor
+                                      : state.creditScore != null
+                                      ? AppColors.lightText
+                                      : AppColors.backButtonBorderColor,
+                              width: 1.5,
+                            ),
+                          );
+                          return DropdownButtonFormField2<String>(
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 16,
+                              ),
+                              border: border,
+                              enabledBorder: border,
+                              focusedBorder: border,
+                              errorBorder: border,
+                              focusedErrorBorder: border,
+                            ),
+                            hint: Text(
+                              'Select',
+                              style: AppTextStyleSU.regular18(
+                                AppColors.lightText,
+                              ),
+                            ),
+                            value: state.creditScore?.label,
+                            items:
+                                CreditScoreType.values
+                                    .map(
+                                      (item) => DropdownMenuItem<String>(
+                                        value: item.label,
+                                        child: Text(
+                                          item.label,
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.primaryText,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
+                            validator: (value) {
+                              if (value == null && !creditcard) {
+                                return 'Please select credit score or order credit report.';
+                              }
+                              return null;
+                            },
+                            onChanged: (value) {
+                              final creditScoreType = CreditScoreType.values
+                                  .firstWhere((type) => type.label == value);
+                              context
+                                  .read<PersonalInformationAdultsCubit>()
+                                  .onCreditScoreChanged(creditScoreType);
+                            },
+                            buttonStyleData: const ButtonStyleData(
+                              padding: EdgeInsets.only(right: 8),
+                            ),
+                            iconStyleData: const IconStyleData(
+                              icon: Icon(
+                                Icons.keyboard_arrow_down,
+                                color: AppColors.primaryColor,
+                              ),
+                              iconSize: 24,
+                            ),
+                            dropdownStyleData: DropdownStyleData(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                            ),
+                            menuItemStyleData: const MenuItemStyleData(
+                              padding: EdgeInsets.symmetric(horizontal: 16),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    if(!widget.isFromAddAdult)
+                    if (state.creditScoreError != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 4.h),
+                        child: Text(
+                          state.creditScoreError!,
+                          style: AppTextStyleSU.regular12(AppColors.errorColor),
+                        ),
+                      ),
+                    if(!widget.isFromAddAdult)
+                    16.verticalSpace,
+                    if(!widget.isFromAddAdult)
+                    InkWell(
+                      borderRadius: BorderRadius.circular(24.r),
+                      onTap: () {
+                        if (!creditcard) {
+                          // Show generating dialog when Order Report is clicked
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            _showGeneratingDialog();
+                          });
+                        } else {
+                          // Show report pending dialog when credit report is clicked
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            _showReportPendingDialog();
+                          });
+                        }
+                      },
+                      child: Container(
+                        height: 72.h,
+                        padding: EdgeInsets.symmetric(horizontal: 8.w),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: AppColors.disableButtonColor,
+                            width: 1.5.w,
+                          ),
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  "Credit report",
+                                  style: AppTextStyleSU.regular18(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            creditcard
+                                ? Row(
+                                  children: [
+                                    Text(
+                                      "Pending",
+                                      style: AppTextStyleSU.regular12(
+                                        AppColors.lightText,
+                                      ).copyWith(fontStyle: FontStyle.italic),
+                                    ),
+                                    12.horizontalSpace,
+                                    Container(
+                                      height: 35,
+                                      width: 35,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade300,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: IconButton(
+                                        padding: EdgeInsets.all(0),
+                                        icon: Icon(
+                                          Icons.remove_red_eye_rounded,
+                                          color: Colors.black,
+                                          size: 20,
+                                        ),
+                                        onPressed: () {
+                                          if (creditcard) {
+                                            _showReportPendingDialog();
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  ],
+                                )
+                                : Row(
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.only(
+                                        top: 5.h,
+                                        bottom: 5.h,
+                                        left: 10.w,
+                                        right: 6.w,
+                                      ),
+                                      // padding: EdgeInsets.symmetric(
+                                      //   vertical: 5.h,
+                                      //   horizontal: 6.w,
+                                      // ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primaryColor,
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            "Order Report",
+                                            style: AppTextStyleSU.semiBold14(
+                                              AppColors.textWhiteColor,
+                                            ),
+                                          ),
+                                          8.horizontalSpace,
+                                          Container(
+                                            width: 34.w,
+                                            height: 30.h,
+                                            decoration: BoxDecoration(
+                                              color: AppColors.textWhiteColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(8.r),
+                                              // shape: BoxShape.circle, // circular shape
+                                            ),
+                                            alignment:
+                                                Alignment
+                                                    .center, // center text inside
+                                            child: Padding(
+                                              padding: EdgeInsets.all(4.w),
+                                              child: Text(
+                                                "\$19",
+                                                style:
+                                                    AppTextStyleSU.semiBold14(
+                                                      AppColors.blackColor,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                          // Show Skip button only if credit score is selected
+
+                                          //   padding: EdgeInsets.all(4.w),
+                                          //   decoration: BoxDecoration(
+                                          //     color: AppColors.textWhiteColor,
+                                          //     borderRadius: BorderRadius.circular(16.r),
+                                          //   ),
+                                          //   child: Text(
+                                          //     "\$19",
+                                          //     style: AppTextStyleSU.semiBold14(
+                                          //       AppColors.blackColor,
+                                          //     ),
+                                          //   ),
+                                          // ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    16.verticalSpace,
+                    Text(
+                      widget.isFromAddAdult ? "This occupant will receive a link to securely fill out their details. We’ll notify you once the occupant completes their information." :"Unlock your full report today and discover where you stand—your report is 100% yours to use anytime.",
+                      style: AppTextStyleSU.regular16(
+                        AppColors.lightText,
+                        textHeight: 1.4,
+                      ).copyWith(
+                        letterSpacing: -.4
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              16.verticalSpace,
+              AppCommonButtonContainer(
+                height: 50.h,
+                onPressed: () {
+                  print("creditcard: $creditcard");
+
+                  if(widget.isFromAddAdult) {
+                    Navigator.pop(context);
+                    Navigator.pop(context);
+                    Navigator.pop(context);
+                    return;
+                  }
+                  if ((state.isFormValid) && !state.isLoading) {
+                    // Go directly to next page
+                    context
+                        .read<AddTetantSourceOfIncomeCubit>()
+                        .clearSelectedSource();
+                    NavigationService.navigateTo(
+                      AppRoutes.AddtetantssourceOfIncomeView,
+                      arguments: "Add details",
+                    );
+                  }
+                },
+                // backgroundColor:
+                //     (state.isFormValid &&
+                //             (state.creditScore != null || creditcard))
+                //         ? AppColors.primaryColor
+                //         : Colors.grey[300],
+                isDisabled: _isButtonEnable(state),
+                text: 'Save & Next',
+                isLoading: state.isLoading,
+                borderRadius: BorderRadius.circular(16.r),
+                // child:
+                //     state.isLoading
+                //         ? const LoadingIndicator()
+                //         : Text(
+                //           'Save & Next',
+                //           style: AppTextStyleSU.semiBold18(
+                //             AppColors.textWhiteColor,
+                //           ),
+                //         ),
+              ),
+              24.verticalSpace,
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  bool _isButtonEnable(PersonalInformationAdultsState state) {
+    if(widget.isFromAddAdult) {
+      return !state.isFormValid;
+    } else {
+      return !(state.isFormValid && (state.creditScore != null || creditcard));
+    }
+  }
+
+  Widget _buildGenderDropdown(PersonalInformationAdultsState state) {
+    var border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8.r),
+      borderSide: BorderSide(
+        color:
+            state.genderError != null
+                ? AppColors.errorColor
+                : state.gender != null
+                ? AppColors.lightText
+                : AppColors.backButtonBorderColor,
+        width: 1.5,
+      ),
+    );
+
+    return DropdownButtonFormField2<GenderType>(
+      key: ValueKey(state.gender),
+      value: state.gender,
+      isExpanded: true,
+      decoration: InputDecoration(
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border,
+        errorBorder: border,
+        focusedErrorBorder: border,
+        contentPadding: EdgeInsets.only(right: 12.w, top: 0.h),
+      ),
+      hint: Text(
+        'Select',
+        style: AppTextStyleSU.regular16(AppColors.lightText),
+      ),
+      items:
+          GenderType.values
+              .map(
+                (item) =>
+                    DropdownMenuItem(value: item, child: Text(item.label)),
+              )
+              .toList(),
+      onChanged: (value) {
+        context.read<PersonalInformationAdultsCubit>().onGenderChanged(value);
+      },
+      validator: (value) => value == null ? 'Please select gender' : null,
+      iconStyleData: const IconStyleData(
+        icon: Icon(Icons.keyboard_arrow_down, color: AppColors.primaryColor),
+        iconSize: 24,
+      ),
+      selectedItemBuilder: (context) {
+        return GenderType.values.map((item) {
+          return Text(
+            item.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          );
+        }).toList();
+      },
+      style: AppTextStyleSU.regular16(AppColors.textBlackColor),
+      dropdownStyleData: DropdownStyleData(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          color: Colors.white,
+        ),
+        elevation: 4,
+        offset: const Offset(0, 0),
+      ),
+      menuItemStyleData: const MenuItemStyleData(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+      ),
+    );
+  }
+
+  Widget _buildMaritalStatusDropdown(PersonalInformationAdultsState state) {
+    var border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8.r),
+      borderSide: BorderSide(
+        color:
+            state.maritalStatusError != null
+                ? AppColors.errorColor
+                : state.maritalStatus != null
+                ? AppColors.lightText
+                : AppColors.backButtonBorderColor,
+        width: 1.5,
+      ),
+    );
+
+    return DropdownButtonFormField2<MaritalStatusType>(
+      key: ValueKey(state.maritalStatus),
+      value: state.maritalStatus,
+      isExpanded: true,
+      decoration: InputDecoration(
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border,
+        errorBorder: border,
+        focusedErrorBorder: border,
+        contentPadding: EdgeInsets.only(right: 12.w, top: 0.h),
+      ),
+      hint: Text(
+        'Select',
+        style: AppTextStyleSU.regular16(AppColors.lightText),
+      ),
+      items:
+          MaritalStatusType.values
+              .map(
+                (item) =>
+                    DropdownMenuItem(value: item, child: Text(item.label)),
+              )
+              .toList(),
+      onChanged: (value) {
+        context.read<PersonalInformationAdultsCubit>().onMaritalStatusChanged(
+          value,
+        );
+      },
+      selectedItemBuilder: (context) {
+        return MaritalStatusType.values.map((item) {
+          return Text(
+            item.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          );
+        }).toList();
+      },
+      validator:
+          (value) => value == null ? 'Please select marital status' : null,
+      iconStyleData: const IconStyleData(
+        icon: Icon(Icons.keyboard_arrow_down, color: AppColors.primaryColor),
+        iconSize: 24,
+      ),
+      style: AppTextStyleSU.regular16(AppColors.textBlackColor),
+      dropdownStyleData: DropdownStyleData(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15),
+          color: Colors.white,
+        ),
+        elevation: 4,
+        offset: const Offset(0, 0),
+      ),
+      menuItemStyleData: const MenuItemStyleData(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+      ),
+    );
+  }
+
+  Widget _buildPhoneField(PersonalInformationAdultsState state) {
+    var border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(
+        color:
+            state.phoneError != null
+                ? AppColors.errorColor
+                : state.phone != null && state.phone!.isNotEmpty
+                ? AppColors.lightText
+                : AppColors.backButtonBorderColor,
+        width: 1.5,
+      ),
+    );
+
+    return IntlPhoneField(
+      controller: phoneController,
+      focusNode: _phoneFocusNode,
+      textInputAction: TextInputAction.done,
+      onSubmitted: (value) {
+        FocusScope.of(context).unfocus();
+      },
+      inputFormatters: [phoneMaskFormatter],
+      disableLengthCheck: true,
+      showDropdownIcon: false,
+      flagsButtonPadding: EdgeInsets.only(left: 8.w),
+      dropdownTextStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+      dropdownDecoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      initialCountryCode: 'CA',
+      onTap: () {},
+      onChanged: (phone) {
+        final rawNumber = phoneMaskFormatter.getUnmaskedText();
+        context.read<PersonalInformationAdultsCubit>().onPhoneChanged(
+          countryCode: phone.countryCode,
+          phone: rawNumber,
+        );
+      },
+
+      decoration: InputDecoration(
+        hintText: '(416) 943-1910',
+        hintStyle: AppTextStyleSU.regular14(AppColors.lightText),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 16,
+        ),
+        errorBorder: border,
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border,
+      ),
+      style: AppTextStyleSU.regular14(AppColors.primaryText),
+    );
+  }
+
+  void _showGeneratingDialog() {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+
+      barrierLabel: '',
+      barrierColor: Colors.black.withOpacity(0.2), // dim background
+      transitionDuration: const Duration(milliseconds: 200),
+      pageBuilder: (context, anim1, anim2) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3), // background blur
+          child: Center(
+            child: Dialog(
+              insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24.r),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Header with close button
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: 24.h,
+                      right: 16.w,
+                      left: 16.w,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(width: 24.w, height: 24.h),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 8.0),
+                            child: Text(
+                              "Generating....!",
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.primaryText,
+                              ),
+                              textAlign:
+                                  TextAlign.center, // centers text in Expanded
+                            ),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Container(
+                            width: 24.w,
+                            height: 24.h,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF001D3D4D).withOpacity(0.3),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.close,
+                              size: 16.sp,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Content
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 24.h),
+                    child: Column(
+                      children: [
+                        RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                            style: AppTextStyleSU.regular16(
+                              const Color(0xFF001D3D),
+                              textHeight: 1.25,
+                            ),
+                            children: [
+                              const TextSpan(text: "Your"),
+                              TextSpan(
+                                text: " credit report",
+                                style: AppTextStyleSU.semiBold16(
+                                  const Color(0xFF001D3D),
+                                ), // bold
+                              ),
+                              const TextSpan(
+                                text:
+                                    " is being generated. This may take a few moments. You can proceed, and once ready, it will be available in the ",
+                              ),
+                              TextSpan(
+                                text: '"My Details"',
+                                style: AppTextStyleSU.semiBold16(
+                                  const Color(0xFF001D3D),
+                                ), // bold
+                              ),
+                              const TextSpan(text: ' page.'),
+                            ],
+                          ),
+                        ),
+                        24.verticalSpace,
+                        // Property image in dialog
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: Image.asset(
+                            "assets/my_stays/creadit_report.png",
+                            height: 239.h,
+                            width: double.infinity,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        24.verticalSpace,
+                        AppCommonButton(
+                          height: 50,
+                          width: double.infinity,
+                          text: "Continue",
+                          onPressed: () {
+                            setState(() {
+                              creditcard = true;
+                            });
+                            Navigator.of(context).pop();
+                          },
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.textWhiteColor,
+                          ),
+                          backgroundColor: AppColors.primaryColor,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showReportPendingDialog() {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+
+      barrierLabel: '',
+      barrierColor: Colors.black.withOpacity(0.2), // dim background
+      transitionDuration: const Duration(milliseconds: 200),
+      pageBuilder: (context, anim1, anim2) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3), // background blur
+          child: Center(
+            child: Dialog(
+              insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24.r),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Header with close button
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: 24.h,
+                      right: 16.w,
+                      left: 16.w,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(width: 24.w, height: 24.h),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 8.0),
+                            child: Text(
+                              "Credit Report Pending",
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.primaryText,
+                              ),
+                              textAlign:
+                                  TextAlign.center, // centers text in Expanded
+                            ),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Container(
+                            width: 24.w,
+                            height: 24.h,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF001D3D4D).withOpacity(0.3),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.close,
+                              size: 16.sp,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Content
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 24.h),
+                    child: Column(
+                      children: [
+                        RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                            style: AppTextStyleSU.regular16(
+                              const Color(0xFF001D3D),
+                              textHeight: 1.25,
+                            ),
+                            children: [
+                              const TextSpan(text: "Your"),
+                              TextSpan(
+                                text: " credit report",
+                                style: AppTextStyleSU.semiBold16(
+                                  const Color(0xFF001D3D),
+                                ), // bold
+                              ),
+                              const TextSpan(
+                                text:
+                                    " is still Pending\nverification. It will be available in the",
+                              ),
+                              TextSpan(
+                                text: ' "My\nDetails"',
+                                style: AppTextStyleSU.semiBold16(
+                                  const Color(0xFF001D3D),
+                                ), // bold
+                              ),
+                              const TextSpan(
+                                text:
+                                    ' section. You can continue with\nproperty reservation.',
+                              ),
+                            ],
+                          ),
+                        ),
+                        24.verticalSpace,
+                        // Property image in dialog
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: Image.asset(
+                            "assets/my_stays/creadit_report.png",
+                            height: 239.h,
+                            width: double.infinity,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        24.verticalSpace,
+                        AppCommonButton(
+                          height: 50,
+                          width: double.infinity,
+                          text: "Continue",
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.textWhiteColor,
+                          ),
+                          backgroundColor: AppColors.primaryColor,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

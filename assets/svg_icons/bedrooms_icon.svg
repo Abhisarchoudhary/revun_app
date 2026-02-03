@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="12" fill="#F6F7F8"/>
+    <mask id="mask0_2414_8817" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="16" height="16">
+        <path d="M4 4H20V20H4V4Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask0_2414_8817)">
+        <path d="M19.5313 17.2391V19.5312H17.6328V17.8139" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.36725 17.814V19.5312H4.46875V17.2391" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.16406 11.6074V6.78445C5.16406 5.50545 6.20091 4.46864 7.47991 4.46864H16.52C17.799 4.46864 18.8358 5.50545 18.8358 6.78445V11.6074" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 11.1582V9.67195C12 9.0022 12.543 8.45927 13.2127 8.45927H15.6255C16.2952 8.45927 16.8382 9.0022 16.8382 9.67195V11.1582" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7.16211 11.1582V9.67195C7.16211 9.0022 7.70508 8.45927 8.37483 8.45927H10.7876C11.4574 8.45927 12.0003 9.0022 12.0003 9.67195" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19.5345 15.3574H4.4668V13.0982C4.4668 12.0267 5.33545 11.158 6.40698 11.158H17.5943C18.6658 11.158 19.5345 12.0267 19.5345 13.0982V15.3574Z" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4.4668 15.3573L4.46939 17.3643C5.72458 17.3643 5.72458 17.8643 6.97973 17.8643C8.23492 17.8643 8.23492 17.3643 9.49011 17.3643C10.7453 17.3643 10.7453 17.8643 12.0005 17.8643C13.2556 17.8643 13.2556 17.3643 14.5109 17.3643C15.7661 17.3643 15.7661 17.8643 17.0214 17.8643C18.2766 17.8643 18.2766 17.3643 19.5319 17.3643V15.3573" stroke="#001D3D" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+</svg>

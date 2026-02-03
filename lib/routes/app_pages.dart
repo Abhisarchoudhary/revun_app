@@ -1,0 +1,1137 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
+import 'package:rypm_app/app_pages/add_event/add_event_view.dart';
+import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/listing_property/listing_property_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/add_property/what_kind_of_property_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/add_property/what_part_of_house_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/add_property_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/bathroom/bathroom_furniture_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/bathroom/bathroom_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/bathroom/en_suite_bathroom_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/bedroom/bedroom_furniture_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/bedroom/bedroom_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/den/den_furniture_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/den/den_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/detailed_info/detailed_info_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/essential_info/essential_info_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/included_furniture/included_furniture_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/keys_provided_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/lockbox_photo_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/upload_image_for_keys_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/kitchen/kitchen_appliances_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/kitchen/kitchen_detailed_info_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/kitchen/kitchen_furniture_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/laundry/laundry_extra_appliances_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/laundry/laundry_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/outdoor_amenities/outdoor_amenities_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/parking/parking_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/add_photos_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/add_video_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/select_image_option_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/progress_preview/progress_preview_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_assessment/payment_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_assessment/property_assessment_just_check_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_assessment/property_assessment_owner_be_present_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_assessment/property_assessment_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_assessment/property_assessment_pick_a_date_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_status/property_status_details_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_status/property_status_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/recreational_amenities/recreational_amenities_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/set_pricing/set_pricing_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/tour_setting/pending_payment_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/tour_setting/select_tour_schedule_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/tour_setting/select_your_tour_setting_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/utilities_info/utilities_info_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/terms_and_conditions/terms_and_conditions_page.dart';
+import 'package:rypm_app/app_pages/auth/check_your_email_view.dart';
+import 'package:rypm_app/app_pages/auth/choose_language_view.dart';
+import 'package:rypm_app/app_pages/auth/create_password_view.dart';
+import 'package:rypm_app/app_pages/auth/login_with_email_view.dart';
+import 'package:rypm_app/app_pages/auth/otp_view.dart';
+import 'package:rypm_app/app_pages/auth/sign_up_email_view.dart';
+import 'package:rypm_app/app_pages/auth/signup_view.dart';
+import 'package:rypm_app/app_pages/bank_details/bank_details_view.dart';
+import 'package:rypm_app/app_pages/bank_details/introductory_video_view.dart';
+import 'package:rypm_app/app_pages/bank_details/widgets/video_record_widget.dart';
+import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
+import 'package:rypm_app/app_pages/common_pages/error_page_view.dart';
+import 'package:rypm_app/app_pages/current_residence/add_location_view.dart';
+import 'package:rypm_app/app_pages/current_residence/current_residence_view1.dart';
+import 'package:rypm_app/app_pages/current_residence/current_residence_view2.dart';
+import 'package:rypm_app/app_pages/current_residence/current_residence_view3.dart';
+import 'package:rypm_app/app_pages/current_residence/property-type1.dart';
+import 'package:rypm_app/app_pages/current_residence/property-type2.dart';
+import 'package:rypm_app/app_pages/documents/documents_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/bank_statements/bank_statements_preview_page_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/immigration/immigration_page.dart';
+import 'package:rypm_app/app_pages/documents/pages/income_verification/income_verification_preview_page_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/new_government/govt_id_verification.dart';
+import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_preview_page_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/vehicle/vehicle_preview_page_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/add_property/add_property_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/almost_done/almost_done_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/consultation/consultation_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/meet_your_way/meet_your_way_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/pick_date/pick_date_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/pick_location/pick_location_view.dart';
+import 'package:rypm_app/app_pages/event_scheduling/screens/where_should_we_meet/where_should_we_meet_view.dart';
+import 'package:rypm_app/app_pages/identity_verification/face_verification_view.dart';
+import 'package:rypm_app/app_pages/identity_verification/id_selection_view.dart';
+import 'package:rypm_app/app_pages/identity_verification/id_upload_view.dart';
+import 'package:rypm_app/app_pages/identity_verification/selfie_onboard_view.dart';
+import 'package:rypm_app/app_pages/identity_verification/verification_onboard_screen.dart';
+import 'package:rypm_app/app_pages/identity_verification/you_are_verified_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/add_occupants_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/add_existing_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/addtetants_sourceIncome.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/invite_option_page.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_to_lease_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/source_of_income_selection_page.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/terms_and_condition_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/token_amount_view.dart';
+import 'package:rypm_app/app_pages/my_stays/view/my_stays_details_view.dart';
+import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
+import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
+import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart'
+    show PersonalInformationView, PersonalInformationView2;
+import 'package:rypm_app/app_pages/pets/pets_view.dart';
+import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
+import 'package:rypm_app/app_pages/photos_and_videos/photos_and_videos_view.dart';
+import 'package:rypm_app/app_pages/profile/profile_view.dart';
+import 'package:rypm_app/app_pages/properties/properties_view.dart';
+import 'package:rypm_app/app_pages/properties/rental_preferences_view.dart';
+import 'package:rypm_app/app_pages/properties/widgets/google_map_widget.dart';
+import 'package:rypm_app/app_pages/property_details/cubit/property_detail_cubit.dart';
+import 'package:rypm_app/app_pages/property_details/property_details_view.dart';
+import 'package:rypm_app/app_pages/property_details/widgets/properties_google_map_widget.dart';
+import 'package:rypm_app/app_pages/roomates/screens/occupants_details_page.dart';
+import 'package:rypm_app/app_pages/roomates/screens/occupants_information_page.dart';
+import 'package:rypm_app/app_pages/roomates/screens/property_preferences_step1.dart';
+import 'package:rypm_app/app_pages/roomates/screens/roommate_page.dart';
+import 'package:rypm_app/app_pages/roomates/screens/roommate_profile_page.dart';
+import 'package:rypm_app/app_pages/roomates/screens/roommate_profile_success_page.dart';
+import 'package:rypm_app/app_pages/roomates/screens/roommate_source_of_income_page.dart';
+import 'package:rypm_app/app_pages/roomates/screens/roommates_edit_profile.dart';
+import 'package:rypm_app/app_pages/roomates/screens/upload_picture_page.dart';
+import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart'
+    show
+        ScheduleTourView,
+        ScheduleTourArguments,
+        ScheduledTourArguments,
+        ScheduledTourWidget,
+        TourDetailsView;
+import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
+import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_success_widget.dart';
+import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_widget.dart';
+import 'package:rypm_app/app_pages/settings/account_detail_page.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/account_phone_details_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_section_home_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/user_feedback_page.dart';
+import 'package:rypm_app/app_pages/settings/help_feedback_page.dart';
+import 'package:rypm_app/app_pages/settings/media_setting_page.dart';
+import 'package:rypm_app/app_pages/settings/notification/notification_page.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/2factor_authenticator.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_page.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/login_activity.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security_page.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/export_data_page.dart';
+import 'package:rypm_app/app_pages/settings/settings_page.dart';
+import 'package:rypm_app/app_pages/splash/splash_view.dart';
+import 'package:rypm_app/app_pages/vehicles/vehicles_view.dart';
+import 'package:rypm_app/app_pages/wishlist/property_comparison_page.dart';
+import 'package:rypm_app/app_pages/wishlist/wishlist_list_page.dart';
+import 'package:rypm_app/app_pages/wishlist/wishlist_view.dart';
+import 'package:rypm_app/app_pages/your_tour/explore_map_view.dart';
+import 'package:rypm_app/app_pages/your_tour/running_late_view.dart';
+import 'package:rypm_app/app_pages/your_tour/task_view.dart';
+import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
+import 'package:rypm_app/utils/constants.dart';
+
+import '../app_pages/auth/login_view.dart';
+import '../app_pages/auth/turnon_notification_view.dart';
+import '../app_pages/emergency_contact/emergency_contact_view.dart';
+import '../app_pages/my_stays/transaction.dart';
+import '../app_pages/pets/pets_list_view.dart';
+import '../app_pages/references/references_view.dart';
+import '../app_pages/source_of_income/source_of_income_view.dart';
+import '../app_pages/source_of_income/widgets/source_of_income_list.dart';
+import '../app_pages/vehicles/vehicle_view_List.dart';
+
+part './app_routes.dart';
+
+abstract class AppPages {
+  static Route<dynamic> generateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case AppRoutes.splash:
+        return MaterialPageRoute(
+          builder: (_) => SplashView(),
+          settings: settings,
+        );
+      case AppRoutes.loginView:
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              LoginView(args: settings.arguments as Map<String, dynamic>?),
+          settings: settings,
+        );
+      case AppRoutes.chooseLanguageView:
+        return MaterialPageRoute(
+          builder: (_) => ChooseLanguageView(),
+          settings: settings,
+        );
+      case AppRoutes.signUpEmail:
+        return MaterialPageRoute(
+          builder: (_) => SignUpEmailView(),
+          settings: settings,
+        );
+      case AppRoutes.loginWithEmailView:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+          builder: (_) => LoginWithEmailView(comingFrom: args['comingFrom']),
+          settings: settings,
+        );
+      case AppRoutes.exploreMapView:
+        return MaterialPageRoute(
+          builder: (_) => ExploreMapView(),
+          settings: settings,
+        );
+      case AppRoutes.otpView:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              OTPView(
+                phoneNumber: args['phoneNumber'],
+                email: args['email'],
+                countryCode: args['countryCode'],
+                comingFrom: args['comingFrom'],
+              ),
+          settings: settings,
+        );
+      case AppRoutes.checkYourEmail:
+        return MaterialPageRoute(
+          builder: (_) => CheckYourEmailView(),
+          settings: settings,
+        );
+      case AppRoutes.createPasswardView:
+        return MaterialPageRoute(
+          builder: (_) => CreatePasswordView(),
+          settings: settings,
+        );
+      case AppRoutes.turnOnNotifications:
+        return MaterialPageRoute(
+          builder: (_) => TurnOnNotificationView(),
+          settings: settings,
+        );
+      case AppRoutes.signUpView:
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              SignUpView(
+                arguments: settings.arguments as Map<String, dynamic>?,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.propertiesView:
+        return MaterialPageRoute(
+          builder: (_) => PropertiesView(),
+          settings: settings,
+        );
+      case AppRoutes.propertiesMapView:
+        return MaterialPageRoute(
+          builder: (_) => GoogleMapWidget(),
+          settings: settings,
+        );
+      case AppRoutes.bottomNavigationBarView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              BottomNavigationBarView(
+                initialIndex: args?['initialIndex'],
+                pages: args?['pages'],
+              ),
+          settings: settings,
+        );
+      case AppRoutes.consultationView:
+        return MaterialPageRoute(
+          builder: (_) => ConsultationView(),
+          settings: settings,
+        );
+      case AppRoutes.meetYourWayView:
+        return MaterialPageRoute(
+          builder: (_) => MeetYourWayView(),
+          settings: settings,
+        );
+      case AppRoutes.whereShouldWeMeetView:
+        return MaterialPageRoute(
+          builder: (_) => WhereShouldWeMeetView(),
+          settings: settings,
+        );
+      case AppRoutes.pickLocationView:
+        return MaterialPageRoute(
+          builder: (_) => PickLocationView(),
+          settings: settings,
+        );
+      case AppRoutes.pickDateView:
+        return MaterialPageRoute(
+          builder: (_) => PickDateView(),
+          settings: settings,
+        );
+      case AppRoutes.almostDoneView:
+        return MaterialPageRoute(
+          builder: (_) => AlmostDoneView(),
+          settings: settings,
+        );
+      case AppRoutes.taskView:
+        final appointment = settings.arguments as TaskData;
+        return MaterialPageRoute(
+          builder: (_) => TaskView(taskDetails: appointment),
+          settings: settings,
+        );
+      case AppRoutes.propertyDetailsView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        String? id = staticPropertyID;
+        if (args?.containsKey("id") == true) {
+          id = args?['id'];
+        }
+        // if (args?.containsKey("scheduled") == true) {
+        final scheduled = args?['scheduled'];
+        // }
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              BlocProvider(
+                create: (context) => PropertyDetailCubit(),
+                child: PropertyDetailsView(
+                  isShowReserveDetails: scheduled as Tour?,
+                  propertyId: id ?? '',
+                ),
+              ),
+          settings: settings,
+        );
+      case AppRoutes.rentalPreferencesView:
+        return MaterialPageRoute(
+          builder: (_) => RentalPreferencesView(),
+          settings: settings,
+        );
+      case AppRoutes.photosAndVideosView:
+        return MaterialPageRoute(
+          builder: (_) => PhotosAndVideosView(),
+          settings: settings,
+        );
+      case AppRoutes.photoDetailsView:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              PhotoDetailsView(
+                photoUrl: args['photo'],
+                title: args['title'],
+              ),
+          settings: settings,
+        );
+      case AppRoutes.wishlistView:
+        return MaterialPageRoute(
+          builder: (_) => WishlistView(),
+          settings: settings,
+        );
+      case AppRoutes.wishlistListView:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              WishlistListPage(
+                id: args['id'],
+                title: args['title'],
+                wishListIndex: args['wishListIndex'],
+              ),
+          settings: settings,
+        );
+      case AppRoutes.propertyGoogleMapView:
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+              BlocProvider(
+                create: (context) => PropertyDetailCubit(),
+                child: PropertiesGoogleMapWidget(),
+              ),
+          settings: settings,
+        );
+      case AppRoutes.propertyComparisonPage:
+        final args = settings.arguments as List<String>;
+        return MaterialPageRoute(
+          builder: (_) => PropertyComparisonPage(comparePropertyIds: args),
+          settings: settings,
+        );
+      case AppRoutes.scheduleTourView:
+        final args = settings.arguments as ScheduleTourArguments;
+        print("settings.arguments ==> ${settings.arguments}");
+        return MaterialPageRoute(
+          builder: (_) => ScheduleTourView(arguments: args),
+          settings: settings,
+        );
+      case AppRoutes.addEventView:
+        return MaterialPageRoute(
+          builder: (_) => AddEventView(),
+          settings: settings,
+        );
+      case AppRoutes.personalInformationView:
+        return MaterialPageRoute(
+          builder: (_) => PersonalInformationView(),
+          settings: settings,
+        );
+      case AppRoutes.personalInformationView2:
+        final args = settings.arguments as bool?;
+        return MaterialPageRoute(
+          builder: (_) => PersonalInformationView2(showStepIndicator: args),
+          settings: settings,
+        );
+      case AppRoutes.currentResidenceView1:
+        return MaterialPageRoute(
+          builder: (_) => CurrentResidenceView1(),
+          settings: settings,
+        );
+      case AppRoutes.currentResidenceView2:
+        return MaterialPageRoute(
+          builder: (_) => CurrentResidenceView2(),
+          settings: settings,
+        );
+      case AppRoutes.currentResidenceView3:
+        return MaterialPageRoute(
+          builder: (_) => CurrentResidenceView3(),
+          settings: settings,
+        );
+      case AppRoutes.vehiclesView:
+        return MaterialPageRoute(
+          builder: (_) => VehiclesView(),
+          settings: settings,
+        );
+      case AppRoutes.vehiclesViewList:
+        return MaterialPageRoute(
+          builder: (_) => VehicleListView(),
+          settings: settings,
+        );
+      case AppRoutes.petsView:
+        return MaterialPageRoute(
+          builder: (_) => PetsView(),
+          settings: settings,
+        );
+      case AppRoutes.petsViewList:
+        return MaterialPageRoute(
+          builder: (_) => PetListView(),
+          settings: settings,
+        );
+      case AppRoutes.accountDetailsView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        int initialIndex = 4;
+        if (args != null) {
+          if (args.containsKey("initialIndex")) {
+            initialIndex = args['initialIndex'];
+          }
+        }
+        return MaterialPageRoute(
+          builder: (_) => AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
+          settings: settings,
+        );
+      case AppRoutes.documentsView:
+        return MaterialPageRoute(
+          builder: (_) => DocumentsView(),
+          settings: settings,
+        );
+      case AppRoutes.payStubsPreviewPageView:
+        return MaterialPageRoute(
+          builder: (_) => PayStubsPreviewPageView(),
+          settings: settings,
+        );
+      case AppRoutes.vehiclePreviewPageView:
+        return MaterialPageRoute(
+          builder: (_) => VehiclePreviewPageView(),
+          settings: settings,
+        );
+      case AppRoutes.incomeVerificationPreviewPageView:
+        return MaterialPageRoute(
+          builder: (_) => IncomeVerificationPreviewPageView(),
+          settings: settings,
+        );
+      case AppRoutes.bankStatementsPreviewPageView:
+        return MaterialPageRoute(
+          builder: (_) => BankStatementsPreviewPageView(),
+          settings: settings,
+        );
+      case AppRoutes.scheduledTourWidgetView:
+        final args = settings.arguments as ScheduledTourArguments?;
+        return MaterialPageRoute(
+          builder: (_) => ScheduledTourWidget(args: args),
+          settings: settings,
+        );
+      case AppRoutes.yourTourView:
+        return MaterialPageRoute(
+          builder: (_) => YourTourView(),
+          settings: settings,
+        );
+      case AppRoutes.addPropertyView:
+        return MaterialPageRoute(
+          builder: (_) => AddPropertyView(),
+          settings: settings,
+        );
+      case AppRoutes.runningLateView:
+        final args = settings.arguments as Tour;
+        return MaterialPageRoute(
+          builder: (_) => RunningLateView(tour: args),
+          settings: settings,
+        );
+      // case AppRoutes.yourTourDetailsView:
+      //   final args = settings.arguments as Appointment;
+      //   return MaterialPageRoute(
+      //     builder: (_) => YourTourDetailsView(appointment: args),
+      //     settings: settings,
+      //   );
+      case AppRoutes.verificationOnboardView:
+        return MaterialPageRoute(
+          builder: (_) => VerificationOnboardView(),
+          settings: settings,
+        );
+      case AppRoutes.idSelectionView:
+        // return MaterialPageRoute(builder: (_) => BlocProvider(create: (context) => IdentityCubit(),child: IdSelectionView(),));
+        return MaterialPageRoute(
+          builder: (_) => IdSelectionView(),
+          settings: settings,
+        );
+      case AppRoutes.idUploadView:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute(
+          builder:
+              (_) => IdUploadView(
+                isMultipleUpload: args['isMultiple'],
+                idName: args['idName'],
+              ),
+          settings: settings,
+        );
+      case AppRoutes.selfieOnboardView:
+        return MaterialPageRoute(
+          builder: (_) => SelfieOnboardView(),
+          settings: settings,
+        );
+      // case AppRoutes.iDVerificationView:
+      //   return MaterialPageRoute(
+      //     builder: (_) => IDVerificationView(),
+      //     settings: settings,
+      //   );
+      case AppRoutes.faceVerificationView:
+        return MaterialPageRoute(
+          builder: (_) => FaceVerificationView(),
+          settings: settings,
+        );
+      case AppRoutes.youAreVerifiedView:
+        return MaterialPageRoute(
+          builder: (_) => YouAreVerifiedView(),
+          settings: settings,
+        );
+      case AppRoutes.profileView:
+        return MaterialPageRoute(
+          builder: (_) => ProfileView(),
+          settings: settings,
+        );
+      case AppRoutes.sourceOfIncomeView:
+        final args = settings.arguments as bool?;
+        return MaterialPageRoute(
+          builder: (_) => SourceOfIncomeView(showStepIndicator: args),
+          settings: settings,
+        );
+      case AppRoutes.AddtetantssourceOfIncomeView:
+        final args = settings.arguments;
+        return MaterialPageRoute(
+          builder:
+              (_) => AddTetantSourceOfIncomeView(
+                showStepIndicator: args is bool ? args : true,
+                passedArgument: args is String ? args : null,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.AddtetantssourceOfIncomeView2:
+        final args = settings.arguments as bool?;
+        return MaterialPageRoute(
+          builder: (_) => AddTetantSourceOfIncomeView2(showStepIndicator: args),
+          settings: settings,
+        );
+      case AppRoutes.AddtetantssourceOfIncomeView3:
+        final args = settings.arguments;
+
+        return MaterialPageRoute(
+          builder:
+              (_) => AddTetantSourceOfIncomeView3(
+                passedArgument: args is String ? args : null,
+                showStepIndicator: args is bool ? args : true,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.sourceOfIncomeListView:
+        return MaterialPageRoute(
+          builder: (_) => SourceOfIncomeListView(),
+          settings: settings,
+        );
+      case AppRoutes.referencesView:
+        return MaterialPageRoute(
+          builder: (_) => ReferencesView(),
+          settings: settings,
+        );
+      case AppRoutes.sourceOfIncomeView2:
+        final args = settings.arguments as bool?;
+        return MaterialPageRoute(
+          builder: (_) => SourceOfIncomeView2(showStepIndicator: args),
+          settings: settings,
+        );
+      case AppRoutes.sourceOfIncomeView3:
+        final args = settings.arguments as bool?;
+        return MaterialPageRoute(
+          builder: (_) => SourceOfIncomeView3(showStepIndicator: args),
+          settings: settings,
+        );
+      case AppRoutes.emergencyContactView:
+        return MaterialPageRoute(
+          builder: (_) => EmergencyContactView(),
+          settings: settings,
+        );
+      case AppRoutes.errorPageView:
+        final args = settings.arguments as FlutterErrorDetails?;
+        return MaterialPageRoute(
+          builder: (_) => ErrorPageView(errorDetails: args),
+          settings: settings,
+        );
+      case AppRoutes.bankDetailsView:
+        return MaterialPageRoute(
+          builder: (_) => BankDetailsView(),
+          settings: settings,
+        );
+      case AppRoutes.introductoryVideoView:
+        return MaterialPageRoute(
+          builder: (_) => IntroductoryVideoView(),
+          settings: settings,
+        );
+      case AppRoutes.videoRecordWidget:
+        return MaterialPageRoute(
+          builder: (_) => VideoRecordWidget(),
+          settings: settings,
+        );
+      case AppRoutes.myStaysView:
+        return MaterialPageRoute(
+          builder: (_) => MyStaysView(),
+          settings: settings,
+        );
+      case AppRoutes.transactionView:
+        return MaterialPageRoute(
+          builder: (_) => TransactionView(),
+          settings: settings,
+        );
+      case AppRoutes.myStaysDetailsView:
+        return MaterialPageRoute(
+          builder: (_) => MyStaysDetailsView(),
+          settings: settings,
+        );
+      case AppRoutes.inviteTenantView:
+        final shouldShow =
+            settings.arguments as bool? ?? false; // default false
+        return MaterialPageRoute(
+          builder: (_) => InviteTenantView(shouldShowBottomSheet: shouldShow),
+          settings: settings,
+        );
+      case AppRoutes.offerToLeaseView:
+        return MaterialPageRoute(
+          builder: (_) => OfferToLeaseView(),
+          settings: settings,
+        );
+      case AppRoutes.offerMoveInSelectionView:
+        return MaterialPageRoute(
+          builder: (_) => OfferMoveInSelection(),
+          settings: settings,
+        );
+      case AppRoutes.offerRentSelectionView:
+        return MaterialPageRoute(
+          builder: (_) => OfferRentSelection(),
+          settings: settings,
+        );
+      case AppRoutes.offerInformationView:
+        return MaterialPageRoute(
+          builder: (_) => OfferInformationView(buttonshow: false),
+          settings: settings,
+        );
+      case AppRoutes.termsAndConditionView:
+        final args = settings.arguments as TermAndConditionArgs?;
+        return MaterialPageRoute(
+          builder: (_) => TermsAndConditionView(args: args),
+          settings: settings,
+        );
+      case AppRoutes.tokenAmountView:
+        return MaterialPageRoute(
+          builder: (_) => TokenAmountView(),
+          settings: settings,
+        );
+      case AppRoutes.addOccupantsView:
+        return MaterialPageRoute(
+          builder: (_) => AddOccupantsView(),
+          settings: settings,
+        );
+      case AppRoutes.inviteOptionPage:
+        return MaterialPageRoute(
+          builder: (_) => InviteOptionPage(),
+          settings: settings,
+        );
+      case AppRoutes.addExistingView:
+        return MaterialPageRoute(
+          builder: (_) => AddExistingView(),
+          settings: settings,
+        );
+      case AppRoutes.sourceOfIncomeSelectionPage:
+        return MaterialPageRoute(
+          builder: (_) => SourceOfIncomeSelectionPage(sourceOfIncomeList: [],),
+          settings: settings,
+        );
+      case AppRoutes.findARoommateView:
+        return MaterialPageRoute(
+          builder: (_) => FindARoomate(),
+          settings: settings,
+        );
+      case AppRoutes.roommateProfileView:
+        return MaterialPageRoute(
+          builder: (_) => RoommateProfilePage(),
+          settings: settings,
+        );
+      case AppRoutes.RoommateEditProfilePage:
+        return MaterialPageRoute(
+          builder: (_) => RoommateEditProfilePage(),
+          settings: settings,
+        );
+      case AppRoutes.roommateProfileSuccessView:
+        return MaterialPageRoute(
+          builder: (_) => RoommateProfile(),
+          settings: settings,
+        );
+      case AppRoutes.roommateSourceOfIncomeView:
+        return MaterialPageRoute(
+          builder:
+              (_) =>
+                  RoommateSourceOfIncomePage(isEdit: false, showPopUp: false),
+          settings: settings,
+        );
+      case AppRoutes.occupantsInformationView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => OccupantsInformationPage(arguments: args),
+          settings: settings,
+        );
+      case AppRoutes.occupantsDetailsView:
+        return MaterialPageRoute(
+          builder: (_) => OccupantsDetailsPage(),
+          settings: settings,
+        );
+      case AppRoutes.uploadPictureView:
+        return MaterialPageRoute(
+          builder: (_) => UploadPicturePage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyPreferencesView:
+        return MaterialPageRoute(
+          builder: (context) => PropertyPreferencesPage(isEdit: false),
+          settings: settings,
+        );
+      case AppRoutes.addPropertyPage:
+        return MaterialPageRoute(
+          builder: (_) => AddPropertyPage(),
+          settings: settings,
+        );
+      case AppRoutes.whatKindOfPropertyPage:
+        return MaterialPageRoute(
+          builder: (_) => WhatKindOfPropertyPage(),
+          settings: settings,
+        );
+      case AppRoutes.whatPartOfHousePage:
+        return MaterialPageRoute(
+          builder: (_) => WhatPartOfHousePage(),
+          settings: settings,
+        );
+      case AppRoutes.pinYourPropertyPage:
+        return MaterialPageRoute(
+          builder: (_) => PinYourPropertyPage(),
+          settings: settings,
+        );
+      case AppRoutes.essentialInfoPage:
+        return MaterialPageRoute(
+          builder: (_) => EssentialInfoPage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyAssessmentPage:
+        return MaterialPageRoute(
+          builder: (_) => PropertyAssessmentPage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyAssessmentPickADatePage:
+        return MaterialPageRoute(
+          builder: (_) => PropertyAssessmentPickADatePage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyAssessmentJustCheckPage:
+        return MaterialPageRoute(
+          builder: (_) => PropertyAssessmentJustCheckPage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyAssessmentOwnerBePresentPage:
+        return MaterialPageRoute(
+          builder: (_) => PropertyAssessmentOwnerBePresentPage(),
+          settings: settings,
+        );
+      case AppRoutes.paymentPage:
+        return MaterialPageRoute(
+          builder: (_) => PaymentPage(),
+          settings: settings,
+        );
+      case AppRoutes.termsAndConditionsPage:
+        return MaterialPageRoute(
+          builder: (_) => TermsAndConditionsPage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyStatusPage:
+        return MaterialPageRoute(
+          builder: (_) => PropertyStatusPage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyStatusDetailsPage:
+        return MaterialPageRoute(
+          builder: (_) => PropertyStatusDetailsPage(),
+          settings: settings,
+        );
+      case AppRoutes.utilitiesInfoPage:
+        return MaterialPageRoute(
+          builder: (_) => UtilitiesInfoPage(),
+          settings: settings,
+        );
+      case AppRoutes.utilityInfoNewPage:
+        return MaterialPageRoute(
+          builder: (_) => const UtilityInfoNewPage(),
+          settings: settings,
+        );
+      case AppRoutes.addMoreDetailsPage:
+        return MaterialPageRoute(
+          builder: (_) => AddMoreDetailsPage(),
+          settings: settings,
+        );
+      case AppRoutes.detailedInfoPage:
+        return MaterialPageRoute(
+          builder: (_) => DetailedInfoPage(),
+          settings: settings,
+        );
+      case AppRoutes.includedFurniturePage:
+        return MaterialPageRoute(
+          builder: (_) => IncludedFurniturePage(),
+          settings: settings,
+        );
+      case AppRoutes.kitchenDetailedInfoPage:
+        return MaterialPageRoute(
+          builder: (_) => KitchenDetailedInfoPage(),
+          settings: settings,
+        );
+      case AppRoutes.kitchenAppliancesPage:
+        return MaterialPageRoute(
+          builder: (_) => KitchenAppliancesPage(),
+          settings: settings,
+        );
+      case AppRoutes.kitchenFurniturePage:
+        return MaterialPageRoute(
+          builder: (_) => KitchenFurniturePage(),
+          settings: settings,
+        );
+      case AppRoutes.bedroomPage:
+        return MaterialPageRoute(
+          builder: (_) => BedroomPage(),
+          settings: settings,
+        );
+      case AppRoutes.bedroomFurniturePage:
+        return MaterialPageRoute(
+          builder: (_) => BedroomFurniturePage(),
+          settings: settings,
+        );
+      case AppRoutes.bathroomPage:
+        return MaterialPageRoute(
+          builder:
+              (_) => BathroomPage(isFromDenPage: settings.arguments as bool?),
+          settings: settings,
+        );
+      case AppRoutes.enSuiteBathroomPage:
+        return MaterialPageRoute(
+          builder: (_) => const EnSuiteBathroomPage(),
+          settings: settings,
+        );
+      case AppRoutes.bathroomFurniturePage:
+        return MaterialPageRoute(
+          builder: (_) => BathroomFurniturePage(),
+          settings: settings,
+        );
+      case AppRoutes.denPage:
+        return MaterialPageRoute(builder: (_) => DenPage(), settings: settings);
+      case AppRoutes.denFurniturePage:
+        return MaterialPageRoute(
+          builder: (_) => DenFurniturePage(),
+          settings: settings,
+        );
+      case AppRoutes.laundryPage:
+        return MaterialPageRoute(
+          builder: (_) => LaundryPage(),
+          settings: settings,
+        );
+      case AppRoutes.laundryExtraAppliancesPage:
+        return MaterialPageRoute(
+          builder: (_) => LaundryExtraAppliancesPage(),
+          settings: settings,
+        );
+      case AppRoutes.parkingPage:
+        return MaterialPageRoute(
+          builder: (_) => ParkingPage(),
+          settings: settings,
+        );
+      case AppRoutes.outdoorAmenitiesPage:
+        return MaterialPageRoute(
+          builder: (_) => OutdoorAmenitiesPage(),
+          settings: settings,
+        );
+      case AppRoutes.recreationalAmenitiesPage:
+        return MaterialPageRoute(
+          builder: (_) => RecreationalAmenitiesPage(),
+          settings: settings,
+        );
+      case AppRoutes.selectYourTourSettingPage:
+        return MaterialPageRoute(
+          builder: (_) => SelectYourTourSettingPage(),
+          settings: settings,
+        );
+      case AppRoutes.selectTourSchedulePage:
+        return MaterialPageRoute(
+          builder: (_) => SelectTourSchedulePage(),
+          settings: settings,
+        );
+      case AppRoutes.keyAccessPage:
+        return MaterialPageRoute(
+          builder: (_) => KeyAccessPage(),
+          settings: settings,
+        );
+      case AppRoutes.keysProvidedPage:
+        return MaterialPageRoute(
+          builder: (_) => KeysProvidedPage(),
+          settings: settings,
+        );
+      case AppRoutes.uploadImageForKeysPage:
+        return MaterialPageRoute(
+          builder: (_) => UploadImageForKeysPage(),
+          settings: settings,
+        );
+      case AppRoutes.lockboxPhotoPage:
+        return MaterialPageRoute(
+          builder: (_) => LockboxPhotoPage(),
+          settings: settings,
+        );
+      case AppRoutes.setPricingPage:
+        return MaterialPageRoute(
+          builder: (_) => SetPricingPage(),
+          settings: settings,
+        );
+      case AppRoutes.creditReportWidget:
+        return MaterialPageRoute(
+          builder:
+              (_) => CreditReportWidget(
+                arguments: settings.arguments as Map<String, dynamic>?,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.paymentWidget:
+        return MaterialPageRoute(
+          builder:
+              (_) => PaymentWidget(
+                arguments: settings.arguments as Map<String, dynamic>?,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.paymentSuccessWidget:
+        return MaterialPageRoute(
+          builder:
+              (_) => PaymentSuccessWidget(
+                arguments: settings.arguments as Map<String, dynamic>?,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.progressPreviewPage:
+        return MaterialPageRoute(
+          builder: (_) => ProgressPreviewPage(),
+          settings: settings,
+        );
+      case AppRoutes.selectImageOptionPage:
+        return MaterialPageRoute(
+          builder: (_) => SelectImageOptionPage(),
+          settings: settings,
+        );
+      case AppRoutes.addPhotosPage:
+        return MaterialPageRoute(
+          builder: (_) => AddPhotosPage(),
+          settings: settings,
+        );
+      case AppRoutes.addVideoPage:
+        return MaterialPageRoute(
+          builder: (_) => AddVideoPage(),
+          settings: settings,
+        );
+      case AppRoutes.propertyStepOne:
+        return MaterialPageRoute(
+          builder: (_) => PropertyStepOne(),
+          settings: settings,
+        );
+      case AppRoutes.propertyStepTwo:
+        return MaterialPageRoute(
+          builder:
+              (_) => PropertyStepTwo(
+                arguments: settings.arguments as Map<String, dynamic>?,
+              ),
+        );
+      case AppRoutes.addLocationView:
+        return MaterialPageRoute(
+          builder: (_) => AddLocationView(),
+          settings: settings,
+        );
+      case AppRoutes.tourDetailsView:
+        final args = settings.arguments as Map<String, dynamic>;
+        // Navigator.push(context, MaterialPageRoute(builder: (context) => TourDetailsView(tourId: tourData.id!,tourStatus: tourData.status,propertyId: tourData.propertyId,),));
+        return MaterialPageRoute(
+          builder:
+              (_) => TourDetailsView(
+                // latitude: args['latitude'] as double,
+                // longitude: args['longitude'] as double,
+                imagePath: args['imagePath'] as String?,
+                propertyId: args['propertyId'] as String?,
+                tourStatus: args['tourStatus'] as String?,
+                tourId: args['id'] as String,
+                isCancelButtonActive: args['isCancelButtonActive'] as bool?,
+              ),
+          settings: settings,
+        );
+      case AppRoutes.immigrationPage:
+        return MaterialPageRoute(
+          builder: (_) => ImmigrationPage(),
+          settings: settings,
+        );
+      case AppRoutes.tenantsDetailsView:
+        return MaterialPageRoute(
+          builder: (_) => TenantsDetailsView(),
+          settings: settings,
+        );
+      case AppRoutes.pendingPaymentPage:
+        return MaterialPageRoute(
+          builder: (_) => PendingPaymentPage(),
+          settings: settings,
+        );
+      case AppRoutes.govtIdSelectionView:
+        return MaterialPageRoute(
+          builder: (_) => GovtIdSelectionView(),
+          settings: settings,
+        );
+      case AppRoutes.utilityInfoNewPage:
+        return MaterialPageRoute(
+          builder: (_) => UtilityInfoNewPage(),
+          settings: settings,
+        );
+      case AppRoutes.listingPropertyPage:
+        return MaterialPageRoute(
+          builder: (_) => ListingPropertyPage(),
+          settings: settings,
+        );
+      case AppRoutes.settingsPage:
+        return MaterialPageRoute(
+          builder: (_) => SettingsPage(),
+          settings: settings,
+        );
+      case AppRoutes.notificationPage:
+        return MaterialPageRoute(
+          builder: (_) => NotificationPage(),
+          settings: settings,
+        );
+      case AppRoutes.accountDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => AccountDetailPage(),
+          settings: settings,
+        );
+      case AppRoutes.accountDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => NotificationPage(),
+          settings: settings,
+        );
+      case AppRoutes.privacyPage:
+        return MaterialPageRoute(
+          builder: (_) => PrivacySecurityScreen(),
+          settings: settings,
+        );
+      case AppRoutes.helpAndFeedbackPage:
+        return MaterialPageRoute(
+          builder: (_) => HelpFeedbackPage(),
+          settings: settings,
+        );
+      case AppRoutes.mediaSettingsPage:
+        return MaterialPageRoute(
+          builder: (_) => MediaSettingPage(),
+          settings: settings,
+        );
+      case AppRoutes.exportDataPage:
+        return MaterialPageRoute(
+          builder: (_) => ExportDataScreen(),
+          settings: settings,
+        );
+      case AppRoutes.loginActivityPage:
+        return MaterialPageRoute(
+          builder: (_) => LoginActivityScreen(),
+          settings: settings,
+        );
+      case AppRoutes.twoFAPage:
+        return MaterialPageRoute(
+          builder: (_) => TwoFAScreen(),
+          settings: settings,
+        );
+      case AppRoutes.appLockDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => AppLockSetupPage(),
+          settings: settings,
+        );
+      case AppRoutes.userFeedbackPage:
+        return MaterialPageRoute(
+          builder: (_) => FeedbackWizardScreen(),
+          settings: settings,
+        );
+      case AppRoutes.helpSectionHomePage:
+        return MaterialPageRoute(
+          builder: (_) => HelpSectionHomePage(),
+          settings: settings,
+        );
+             case AppRoutes.phoneDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => PhoneNumberScreen(),
+          settings: settings,
+        );
+      default:
+        return MaterialPageRoute(
+          builder:
+              (_) => Scaffold(
+                body: Center(
+                  child: Text(
+                    'This screen is under development: ${settings.name}',
+                  ),
+                ),
+              ),
+          settings: settings,
+        );
+    }
+  }
+}

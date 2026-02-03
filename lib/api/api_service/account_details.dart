@@ -1,0 +1,259 @@
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:rypm_app/api/api_url.dart';
+import 'package:rypm_app/api/base_service.dart';
+import 'package:rypm_app/models/account_details/account_information_model.dart';
+import 'package:rypm_app/models/account_details/current_residence_model.dart';
+import 'package:rypm_app/models/account_details/personal_information_step1_model.dart';
+import 'package:rypm_app/models/account_details/personal_information_step2_model.dart';
+import 'package:rypm_app/models/all_account_detail_model.dart';
+
+import '../../models/account_details/bank_details_model.dart';
+import '../../models/account_details/emergency_contact_model.dart';
+import '../../models/account_details/pets_model.dart';
+import '../../models/account_details/refereance_model.dart';
+import '../../models/account_details/vehicle_model.dart';
+
+class AccountDetailsService {
+  static Future<GetAllAccountDeatils?> getAccountDetails(
+    PersonalInformationStep1Model model,
+  ) async {
+    var data = await BaseService().post(
+      ApiUrl.getAccountDetails,
+      data: model.toJson(),
+    );
+    if (data != null) {
+      return GetAllAccountDeatils.fromJson(data);
+    }
+    return null;
+  }
+
+  /// Save personal information step 2 data
+  static Future<Map<String, dynamic>?> savePersonalInformationStep2(
+    PersonalInformationStep2Model model,
+  ) async {
+    try {
+      var data = await BaseService().post(
+        ApiUrl.getAccountDetails,
+        data: model.toJson(),
+        isShowMessage: true,
+      );
+
+      if (data != null) {
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error saving personal information step 2: $e');
+      return null;
+    }
+  }
+
+  /// Save current residence data
+  static Future<Map<String, dynamic>?> saveCurrentResidence(
+    CurrentResidenceModel model,
+  ) async {
+    try {
+      var data = await BaseService().post(
+        ApiUrl.getAccountDetails,
+        data: model.toJson(),
+        isShowMessage: true,
+      );
+
+      if (data != null) {
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error saving current residence: $e');
+      return null;
+    }
+  }
+
+  /// Load dropdown options for credit score
+  static Future<List<String>?> getCreditScoreOptions() async {
+    try {
+      // For now, return the static list. In the future, this can be replaced with an API call
+      return [
+        '350 - 399',
+        '400 - 449',
+        '450 - 499',
+        '500 - 549',
+        '550 - 599',
+        '600 - 649',
+        '650 - 699',
+        '700 - 749',
+        '750 - 799',
+        '800+',
+      ];
+    } catch (e) {
+      print('Error loading credit score options: $e');
+      return null;
+    }
+  }
+
+  /// Get account information progress
+  static Future<AccountInfoResponse?> getAccountInformation() async {
+    try {
+      var data = await BaseService().get(ApiUrl.getAccountDetails);
+      log('Account information data: $data');
+
+      if (data != null) {
+        return AccountInfoResponse.fromJson(data);
+      }
+      return null;
+    } catch (e) {
+      print('Error getting account information: $e');
+      return null;
+    }
+  }
+
+  static Future<GetAllAccountDeatils?> saveReferenceDetails(
+    ReferenceModel model,
+  ) async {
+    var data = await BaseService().post(
+      ApiUrl.getAccountDetails,
+      data: model.toJson(),
+    );
+
+    if (data != null) {
+      return GetAllAccountDeatils.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<GetAllAccountDeatils?> saveEmergencyContactDetails(
+    EmergencyContactModel model,
+  ) async {
+    var data = await BaseService().post(
+      ApiUrl.getAccountDetails,
+      data: model.toJson(),
+    );
+
+    if (data != null) {
+      return GetAllAccountDeatils.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<dynamic> saveBankDetails(BankDetailsModel model) async {
+    final data = await BaseService().post(
+      ApiUrl.getAccountDetails,
+      data: model.toJson(),
+    );
+    if (data != null) {
+      return data; // you can wrap in response model if needed
+    }
+    return null;
+  }
+
+  static Future<Map<String, dynamic>?> savePets(PetsModel model) async {
+    try {
+      final data = await BaseService().post(
+        ApiUrl.getAccountDetails, // same endpoint: /api/v2/account-information
+        data: model.toJson(),
+        isShowMessage: true,
+      );
+
+      if (data != null) {
+        return data;
+      }
+      return null;
+    } catch (e) {
+      log("Error saving pets: $e");
+      return null;
+    }
+  }
+
+  /// Save source of income
+  static Future<Map<String, dynamic>?> saveSourceOfIncome(List<Map<String, dynamic>> saveData) async {
+    try {
+      final data = await BaseService().post(
+        ApiUrl.getAccountDetails, // same endpoint: /api/v2/account-information
+        data: {
+          "type": "SOURCE_OF_INCOME",
+          "data": saveData
+        },
+        isShowMessage: true,
+      );
+
+      if (data != null) {
+        return data;
+      }
+      return null;
+    } catch (e) {
+      log("Error saving pets: $e");
+      return null;
+    }
+  }
+
+  /// Save roommate personal information data
+
+  static Future<Map<String, dynamic>?> saveVehicles(VehiclesModel model) async {
+    try {
+      final data = await BaseService().post(
+        ApiUrl.getAccountDetails, // /api/v2/account-information
+        data: model.toJson(),
+        isShowMessage: true,
+      );
+
+      if (data != null) {
+        return data;
+      }
+      return null;
+    } catch (e) {
+      log("Error saving vehicles: $e");
+      return null;
+    }
+  }
+
+  static Future<Map<String, dynamic>?> uploadIntroductoryVideo(
+    File videoFile,
+  ) async {
+    // Prepare form data
+    final formData = {
+      'video': await MultipartFile.fromFile(
+        videoFile.path,
+        filename: videoFile.path.split('/').last,
+        contentType: DioMediaType('video', 'mp4'),
+      ),
+    };
+
+    return await BaseService().postWithFormData(
+      ApiUrl.introductoryVideo,
+      data: formData,
+    );
+  }
+
+  static Future<Map<String, dynamic>?> uploadGovernmentDocuments({
+    required String filePath,
+    required String type,
+    required String subType,
+  }) async {
+    try {
+      final Map<String, dynamic> dataMap = {
+        'type': type,
+        'sub_type': subType,
+        'file': await MultipartFile.fromFile(
+          filePath,
+          filename: filePath.split('/').last,
+        ),
+      };
+
+      print(
+        'Uploading: type=$type, sub_type=$subType, file=${filePath.split('/').last}',
+      );
+
+      // Make API call using your existing BaseService
+      return await BaseService().postWithFormData(
+        ApiUrl.uploadDocuments,
+        data: dataMap,
+      );
+    } catch (e) {
+      print('Error uploading document: $e');
+      return null;
+    }
+  }
+}

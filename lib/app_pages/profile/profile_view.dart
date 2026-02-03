@@ -1,0 +1,819 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/add_property/pages/list_property/list_property_page.dart';
+import 'package:rypm_app/app_pages/profile/cubit/profile_cubit.dart';
+import 'package:rypm_app/app_pages/profile/login_first.dart';
+import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
+import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/roommate_loading_dialog.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+import '../../theme/app_colors.dart';
+import '../../utils/app_textstyle_su.dart';
+import '../../utils/image_path.dart';
+
+class ProfileView extends StatefulWidget {
+  const ProfileView({super.key});
+
+  @override
+  State<ProfileView> createState() => _ProfileViewState();
+}
+
+class _ProfileViewState extends State<ProfileView> {
+  String? _selectedCard;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(
+        title: "Profile",
+        leading: Container(),
+        actions: [
+          IconButton(
+            onPressed: () {
+              // Handle notification
+            },
+            icon: SvgIcon(
+              assetPath: ImagePath.notifications,
+              height: 20.h,
+              width: 17.48.w,
+            ),
+          ),
+          IconButton(
+            onPressed: () {
+              _showProfileMenu(context);
+            },
+            icon: SvgIcon(
+              assetPath: ImagePath.more,
+              height: 18.h,
+              width: 4.w,
+              color: AppColors.primaryText,
+            ),
+          ),
+          12.horizontalSpace,
+        ],
+      ),
+
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              24.verticalSpace,
+
+              // Profile section
+              _buildProfileSection(context),
+
+              40.verticalSpace,
+
+              // Five cards grid
+              _buildFiveCardsGrid(context),
+
+              32.verticalSpace,
+
+              // Personal Info section
+              _buildPersonalInfoSection(context),
+
+              24.verticalSpace,
+              Text(
+                "Services",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+              ),
+              16.verticalSpace,
+              // Services section
+              _buildHorizontalServiceList(context),
+
+              165.verticalSpace,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileSection(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        if (token == null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => LoginToContinue(title: "My Details"),
+            ),
+          );
+        } else {
+          context.read<ProfileCubit>().clickedMyAccount();
+        }
+      },
+      child: Row(
+        children: [
+          // Profile picture with verification badge
+          token == null
+              ? Container(
+                width: 120.w,
+                height: 120.h,
+                clipBehavior: Clip.antiAlias,
+                decoration: const BoxDecoration(shape: BoxShape.circle),
+                child: SizedBox(
+                  height: 108.h,
+                  width: 108.w,
+                  child: SvgIcon(assetPath: ImagePath.addDetails),
+                ),
+              )
+              : Stack(
+                children: [
+                  Container(
+                    width: 120.w,
+                    height: 120.h,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: const BoxDecoration(shape: BoxShape.circle),
+                    child: Image.asset(
+                      ImagePath.profileImage2,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 10,
+                    right: 5,
+                    child: SvgIcon(
+                      assetPath: ImagePath.blueVerifyTickIcon,
+                      height: 24.h,
+                      width: 24.w,
+                    ),
+                  ),
+                ],
+              ),
+
+          16.horizontalSpace,
+
+          // Name, rating, and edit button
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  token == null ? "Your Name" : 'John D',
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                ),
+                8.verticalSpace,
+                Center(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: 5),
+                        child: Text(
+                          token == null ? "0" : "4.7",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.subTextColor,
+                          ).copyWith(letterSpacing: -0.03 * 18),
+                        ),
+                      ),
+                      8.horizontalSpace,
+                      SvgIcon(
+                        assetPath: ImagePath.ratingIcon,
+                        height: 16.h,
+                        width: 16.w,
+                      ),
+                      4.horizontalSpace,
+                      Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: Text(
+                          "Rating",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.subTextColor2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                12.verticalSpace,
+
+                // InkWell(
+                //   onTap: () {
+                //     // Handle edit profile
+                //   },
+                //   child: Container(
+                //     height: 40.h,
+                //     width: 137.w,
+                //     alignment: Alignment.center,
+                //     // padding: EdgeInsets.symmetric(
+                //     //   horizontal: 16.w,
+                //     //   vertical: 8.h,
+                //     // ),
+                //     decoration: BoxDecoration(
+                //       color: AppColors.backButtonBGColor,
+                //       borderRadius: BorderRadius.circular(50.r),
+                //       // border: Border.all(color: Colors.grey.shade300, width: 1),
+                //     ),
+                //     child: Row(
+                //       mainAxisSize: MainAxisSize.min,
+                //       children: [
+                //         Icon(
+                //           Icons.edit_outlined,
+                //           color: Colors.black,
+                //           size: 16.sp,
+                //         ),
+                //         8.horizontalSpace,
+                //         Text(
+                //           "Edit Profile",
+                //           style: AppTextStyleSU.regular16(AppColors.primaryText),
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                // ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFiveCardsGrid(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            _buildCard(
+              context,
+              icon: ImagePath.myStays,
+              width: 110.w,
+              title: "My stays",
+
+              onTap: () {
+                if (token == null) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LoginToContinue(title: "My stays"),
+                    ),
+                  );
+                } else {
+                  NavigationService.navigateTo(AppRoutes.myStaysView);
+                }
+              },
+            ),
+
+            12.horizontalSpace,
+            _buildCard(
+              context,
+              icon: ImagePath.myEvents,
+              width: 110.w,
+              title: "My Events",
+              isSelected: _selectedCard == "My Events",
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.yourTourView);
+              },
+            ),
+            12.horizontalSpace,
+            _buildCard(
+              context,
+              icon: ImagePath.roommates,
+              width: 110.w,
+              title: "Roommates",
+
+              onTap: () async {
+                if (token == null) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LoginToContinue(title: "Roommates"),
+                    ),
+                  );
+                } else {
+                  RoommateLoadingDialogHelper.show(context);
+                  final cubit = context.read<RoommateProfileCubit>();
+                  await cubit.fetchRoommatePreferences();
+                  RoommateLoadingDialogHelper.hide(context);
+
+                  if (cubit.state.fetchedPreferences?.isCompleted == true) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const RoommateDashboardPage(),
+                      ),
+                    );
+                  } else {
+                    NavigationService.navigateTo(AppRoutes.findARoommateView);
+                  }
+                }
+              },
+            ),
+          ],
+        ),
+        18.verticalSpace,
+        Row(
+          children: [
+            _buildCard(
+              context,
+              icon: ImagePath.myInvestments,
+              width: 173.w,
+              title: "My Investments",
+
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.addPropertyPage);
+              },
+            ),
+
+            10.horizontalSpace,
+            _buildCard(
+              context,
+              icon: ImagePath.listAProperty,
+              width: 173.w,
+              title: "List a property",
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ListPropertyPage(),
+                  ),
+                );
+              },
+            ),
+            // Expanded(
+            //   flex: 2,
+            //   child: _buildCard(
+            //     context,
+            //     icon: ImagePath.listAPropertyIcon,
+            //     title: "List a property",
+            //     isHighlighted: true,
+            //     onTap:
+            //         () =>
+            //             NavigationService.navigateTo(AppRoutes.addPropertyPage),
+            //   ),
+            // ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCard(
+    BuildContext context, {
+    required String icon,
+    required String title,
+    required double width,
+    required VoidCallback onTap,
+    bool isSelected = false,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color:
+                title == "List a property"
+                    ? AppColors.primaryColor
+                    : AppColors.fieldBorderColor,
+            width: title == "List a property" ? 2.w : 1.5.w,
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16.r),
+          child: SizedBox(
+            width: width.w,
+            height: 104.h,
+            child: Stack(
+              children: [
+                // Background with blur
+
+                // Center content
+                Positioned.fill(
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        if (title == "My Events")
+                          GestureDetector(
+                            onTap: () {
+                              NavigationService.navigateTo(
+                                AppRoutes.yourTourView,
+                              );
+                            },
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                _iconButton(ImagePath.calenderOutlineIcon, () {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.yourTourView,
+                                  );
+                                }),
+                                Padding(
+                                  padding: EdgeInsets.only(top: 6.h),
+                                  child: Text(
+                                    DateTime.now().day.toString(),
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.primaryColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        if (title != "My Events")
+                          SvgIcon(
+                            width: title == "My Investments" ? 45.w : 30.w,
+                            height: title == "My Investments" ? 45.h : 30.h,
+                            assetPath: icon,
+                          ),
+
+                        title == "My Investments"
+                            ? 10.verticalSpace
+                            : 20.verticalSpace,
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                        15.verticalSpace,
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPersonalInfoSection(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Personal Info",
+          style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+        ),
+        20.verticalSpace,
+
+        _buildPersonalInfoItem(
+          context,
+          icon: ImagePath.myDetails,
+          title: "My Details",
+          onTap: () {
+            if (token == null) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => LoginToContinue(title: "My Details"),
+                ),
+              );
+            } else {
+              context.read<ProfileCubit>().clickedMyAccount();
+            }
+          },
+        ),
+
+        _buildPersonalInfoItem(
+          context,
+          icon: ImagePath.documentsVault,
+          title: "Documents Vault",
+          onTap: () {
+            if (token == null) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder:
+                      (context) => LoginToContinue(title: "Documents Vault"),
+                ),
+              );
+            } else {
+              NavigationService.navigateTo(AppRoutes.documentsView);
+            }
+            // Handle Documents Vault
+          },
+        ),
+        _buildPersonalInfoItem(
+          context,
+          icon: ImagePath.getPreApproved,
+          title: "Get Pre Approved",
+          onTap: () {
+            isGetPreApprovedTileTapped = true;
+            NavigationService.navigateTo(AppRoutes.idSelectionView);
+            // Handle Get Pre Approved
+          },
+        ),
+        _buildPersonalInfoItem(
+          context,
+          icon: ImagePath.referralsAndRewards,
+          title: "Referrals & Rewards",
+          onTap: () {
+            // Handle Referrals & Rewards
+          },
+        ),
+        _buildPersonalInfoItem(
+          context,
+          icon: ImagePath.wallet,
+          title: "Wallet",
+          onTap: () {
+            // Handle Wallet
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPersonalInfoItem(
+    BuildContext context, {
+    required String icon,
+    required String title,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Row(
+          children: [
+            SvgIcon(width: 30.w, height: 30.h, assetPath: icon),
+            16.horizontalSpace,
+            Expanded(
+              child: Text(
+                title,
+                style: AppTextStyleSU.regular18(AppColors.primaryText),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHorizontalServiceList(BuildContext context) {
+    final List<Map<String, String>> services = [
+      {"img": ImagePath.tenantPlacement, "title": "Tenant Placement"},
+      {"img": ImagePath.propertyManagement, "title": "Property Management"},
+      {"img": ImagePath.maintenance, "title": "Maintenance"},
+      {"img": ImagePath.rentalGuarantee, "title": "Rental Guarantee"},
+      {"img": ImagePath.financing, "title": "Financing"},
+      {"img": ImagePath.insurance, "title": "Insurance"},
+      {"img": ImagePath.legal, "title": "Legal"},
+      {"img": ImagePath.movers, "title": "Movers"},
+      {"img": ImagePath.phoneInternetCable, "title": "Phone, Internet & Cable"},
+      {"img": ImagePath.profileFurniture, "title": "Furniture"},
+    ];
+
+    return SizedBox(
+      height: 235.h, // height of each card to match Figma
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: services.length,
+        // padding: EdgeInsets.symmetric(horizontal: 16.w),
+        separatorBuilder: (_, __) => 8.horizontalSpace,
+        itemBuilder: (context, index) {
+          return _buildFigmaServiceCard(
+            image: services[index]["img"]!,
+            title: services[index]["title"]!,
+            onTap: () {},
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildFigmaServiceCard({
+    required String image,
+    required String title,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12.r),
+        child: SizedBox(
+          width: 337.w, // Figma width
+          height: 235.h, // Figma height
+          child: Stack(
+            children: [
+              // Background image with left: -4px shift
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                child: SizedBox(
+                  width: 337.w,
+                  height: 235.h,
+                  child: Image.asset(image, fit: BoxFit.cover),
+                ),
+              ),
+
+              // Bottom blur bar
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(12.r),
+                    bottomRight: Radius.circular(12.r),
+                  ),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                    child: Container(
+                      height: 48.h,
+                      padding: EdgeInsets.symmetric(horizontal: 4.w),
+                      alignment: Alignment.centerLeft,
+
+                      // background: #001D3D4D
+                      color: const Color(0x4D001D3D),
+
+                      child: Center(
+                        child: Text(
+                          title,
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.textWhiteColor,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showProfileMenu(BuildContext context) {
+    showGeneralDialog(
+      barrierLabel: "Menu",
+      barrierDismissible: true,
+      barrierColor: Colors.black.withOpacity(0.2),
+      transitionDuration: Duration(milliseconds: 200),
+      context: context,
+      pageBuilder: (_, __, ___) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: EdgeInsets.only(top: 120, right: 8),
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                width: 250,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [BoxShadow(blurRadius: 20, color: Colors.black12)],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _menuItem("My QR code", ImagePath.myQrCodeIcon),
+                    _divider(),
+                    _menuItem(
+                      "Settings",
+                      ImagePath.settingsIcon2,
+                      onTap: () {
+                        NavigationService.navigateTo(AppRoutes.settingsPage);
+                      },
+                    ),
+                    _menuItem("Security", ImagePath.securityIcon),
+                    _menuItem("Privacy", ImagePath.privacyIcon),
+                    _divider(),
+                    _menuItem("Services", ImagePath.servicesIcon2),
+                    _menuItem("Careers", ImagePath.careersIcon2),
+                    _divider(),
+                    _menuItem("Support", ImagePath.supportIcon),
+                    _menuItem("About RYPM", ImagePath.aboutRYPMIcon),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (_, anim, __, child) {
+        return FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _menuItem(
+    String title,
+    String iconPath, {
+    VoidCallback? onTap,
+  }) {
+    return InkWell(
+      onTap: () {
+        onTap?.call();
+        print("Tapped → $title");
+      },
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            SvgPicture.asset(
+              iconPath,
+              width: 22,
+              height: 22,
+              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+            ),
+            SizedBox(width: 16),
+            Text(title, style: AppTextStyleSU.regular16(AppColors.primaryText)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _divider() {
+    return Container(
+      height: 3.h,
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F4F6), // background: #F3F4F6
+        boxShadow: const [
+          BoxShadow(
+            offset: Offset(3, 6),
+            blurRadius: 14,
+            spreadRadius: 0,
+            color: Color(0x1A505050), // #5050501A
+          ),
+          BoxShadow(
+            offset: Offset(11, 23),
+            blurRadius: 25,
+            spreadRadius: 0,
+            color: Color(0x17505050), // #50505017
+          ),
+          BoxShadow(
+            offset: Offset(25, 51),
+            blurRadius: 34,
+            spreadRadius: 0,
+            color: Color(0x0D505050), // #5050500D
+          ),
+          BoxShadow(
+            offset: Offset(45, 91),
+            blurRadius: 41,
+            spreadRadius: 0,
+            color: Color(0x03505050), // #50505003
+          ),
+          BoxShadow(
+            offset: Offset(71, 142),
+            blurRadius: 45,
+            spreadRadius: 0,
+            color: Color(0x00505050), // #50505000 (transparent)
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _iconButton(
+    String iconPath,
+    final GestureTapCallback? onTap, {
+    final GestureLongPressCallback? onLongPress,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      child: Container(
+        // width: 48.h,
+        // height: 48.w,
+        alignment: Alignment.center,
+        // padding: const EdgeInsets.all(12),
+        // decoration: BoxDecoration(
+        //   shape: BoxShape.circle,
+        //   color: AppColors.backButtonBGColor,
+        //   // border: Border.all(color: AppColors.lightGrayBorderColor, width: 1.5),
+        // ),
+        child: SvgPicture.asset(
+          iconPath,
+          height: 28.h,
+          width: 28.w,
+          colorFilter: const ColorFilter.mode(
+            AppColors.primaryColor,
+            BlendMode.srcIn,
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 
+	NOTE: Sign in with Apple and Push Notifications capabilities are disabled
+	because personal development teams don't support these features.
+	
+	To enable these features:
+	1. Enroll in the Apple Developer Program ($99/year)
+	2. Configure capabilities in Apple Developer Portal
+	3. Uncomment the keys below
+	-->
+	
+	<!--
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	-->
+</dict>
+</plist>

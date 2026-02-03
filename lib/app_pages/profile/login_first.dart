@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class LoginToContinue extends StatelessWidget {
+  final String title;
+
+  const LoginToContinue({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        iconHeight: 40,
+        titleText: title,
+        onBack: () {
+          Navigator.pop(context, false);
+        },
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: [
+            100.verticalSpace,
+            SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
+            16.verticalSpace,
+            Text(
+              'Log in to RYPM',
+              style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+            ),
+            16.verticalSpace,
+            Text(
+              'You need to be logged in to see your',
+              style: AppTextStyleSU.regular14(AppColors.lightText),
+              textAlign: TextAlign.center,
+            ),
+            5.verticalSpace,
+            Text(
+              'Account details.',
+              style: AppTextStyleSU.regular14(AppColors.lightText),
+              textAlign: TextAlign.center,
+            ),
+            32.verticalSpace,
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: AppCommonButton(
+                text: '',
+                elevation: 0,
+                onPressed: () async {
+                  NavigationService.navigateToAndRemoveAll(AppRoutes.loginView);
+                },
+                child: Text(
+                  'Log in to continue',
+                  style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+                ),
+              ),
+            ),
+            32.verticalSpace,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "Don't have an account?",
+                  style: AppTextStyleSU.regular12(AppColors.primaryText),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    NavigationService.navigateToAndRemoveAll(
+                      AppRoutes.bottomNavigationBarView,
+                    );
+                  },
+                  child: Text(
+                    " Sign up",
+                    style: AppTextStyleSU.bold12(AppColors.primaryText),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

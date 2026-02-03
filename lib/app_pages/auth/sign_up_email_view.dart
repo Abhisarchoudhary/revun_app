@@ -1,0 +1,415 @@
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
+import 'package:rypm_app/app_pages/auth/services/social_services.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_common_dialog.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+import '../../common_widget/app_common_button.dart';
+import '../../common_widget/app_textfield.dart';
+import '../../routes/app_pages.dart';
+import '../../theme/app_colors.dart';
+import '../../utils/app_textstyle_su.dart';
+import '../../utils/image_path.dart';
+import '../../utils/navigation.dart';
+import 'cubit/auth_cubit.dart';
+import 'cubit/auth_state.dart';
+
+class SignUpEmailView extends StatefulWidget {
+  const SignUpEmailView({super.key});
+
+  @override
+  State<SignUpEmailView> createState() => _SignUpEmailViewState();
+}
+
+class _SignUpEmailViewState extends State<SignUpEmailView> {
+  String currentOtp = '';
+  final TextEditingController emailController = TextEditingController();
+  @override
+  void initState() {
+    context.read<AuthCubit>().onEmailChanged("");
+    super.initState();
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        iconHeight: 40,
+        titleText: '',
+      ),
+      resizeToAvoidBottomInset: true,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  MediaQuery.of(context).size.height -
+                  MediaQuery.of(context).padding.top,
+            ),
+            child: IntrinsicHeight(
+              child: BlocBuilder<AuthCubit, AuthState>(
+                builder: (context, state) {
+                  final isActive = state.isEmailValid;
+                  final areEmailPasswordEntered = state.areEmailPasswordEntered;
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      24.verticalSpace,
+                      RichText(text: TextSpan(children: [
+                        TextSpan(text: 'Sign up with ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
+                        TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
+                      ],
+                      ),
+                      ),
+                      32.verticalSpace,
+                      Text(
+                        'Email',
+                        textAlign: TextAlign.left,
+                        style: AppTextStyleSU.regular16(AppColors.secondaryText),
+                      ),
+                      8.verticalSpace,
+                      SizedBox(
+                        height: 50.h,
+                        child: AppTextField(
+                          focusedColor: AppColors.lightText,
+                          controller: emailController,
+                          hintText: '',
+                          hintStyle: AppTextStyleSU.regular16(
+                            AppColors.lightText,
+                          ),
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                          keyboardType: TextInputType.emailAddress,
+                          onChanged: (email) {
+                            context.read<AuthCubit>().onEmailChanged(email);
+                          },
+                          borderColor: AppColors.backButtonBorderColor,
+                        ),
+                      ),
+                      4.verticalSpace,
+                      Text(
+                        ' You’ll need to confirm this email later',
+                        textAlign: TextAlign.left,
+                        style: AppTextStyleSU.regular14(AppColors.lightText).copyWith(letterSpacing: 0.38),
+                      ),
+                      32.verticalSpace,
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50.h,
+                        child: AppCommonButton(
+                          text: 'Verify',
+                          isDisabled: !isActive,
+                          isLoading: state.isLoading,
+                          onPressed: () async {
+                            if (isActive && !state.isLoading) {
+                              // prevent double clicks during loading
+                              print('clicked');
+                              FocusScope.of(context).unfocus();
+                              context.read<AuthCubit>().onEmailChanged(
+                                emailController.text,
+                              );
+                              final result = await context
+                                  .read<AuthCubit>()
+                                  .sendOtpApiCall(
+                                    type: 'email',
+                                    checkExists: true,
+                                  );
+                              if (result.success) {
+                                NavigationService.navigateTo(
+                                  AppRoutes.otpView,
+                                  arguments: {
+                                    'phoneNumber': '',
+                                    'countryCode':'',
+                                    'email': emailController.text,
+                                    'comingFrom': AuthType.signupWithEmail.name,
+                                  },
+                                );
+                              } else {
+                                showEmailExistsDialog(context);
+                                // handle failure if needed
+                              }
+                            }
+                          },
+                          // backgroundColor:
+                          //     isActive
+                          //         ? AppColors.primaryColor
+                          //         : AppColors.lightGrayBorderColor,
+                          disabledBackgroundColor:
+                              AppColors.lightGrayBorderColor,
+                          borderRadius: BorderRadius.circular(16),
+                          borderColor: AppColors.lightGrayBorderColor,
+                          // child: state.isLoading
+                          //     ? SizedBox(
+                          //   width: 24,
+                          //   height: 24,
+                          //   child: CircularProgressIndicator(
+                          //     color: AppColors.textWhiteColor,
+                          //     strokeWidth: 2,
+                          //   ),
+                          // )
+                          //     : Text(
+                          //   'Verify',
+                          //   style: AppTextStyleSU.semiBold18(
+                          //     AppColors.textWhiteColor,
+                          //   ),
+                          // ),
+                        ),
+                      ),
+                      40.verticalSpace,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Divider(
+                              color: AppColors.backButtonBorderColor,
+                              thickness: 1,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                            ),
+                            child: Text(
+                              "OR",
+                              style: AppTextStyleSU.regular12(
+                                AppColors.lightText,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Divider(
+                              color: AppColors.backButtonBorderColor,
+                              thickness: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                      22.verticalSpace,
+                      BlocBuilder<AuthCubit, AuthState>(
+                        builder: (context, state) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.0.w),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                GestureDetector(
+                                  onTap: () async {
+                                    context
+                                        .read<AuthCubit>()
+                                        .updateSocialIndex(0);
+                                    final authService = SocialAuthService();
+                                    final userCredential =
+                                    await authService.signInWithGoogle();
+                                    if (userCredential != null) {
+                                      apiCalls(
+                                        userCredential,
+                                        authService,
+                                        AuthProviderType.google.name,
+                                      );
+                                    }
+                                  },
+                                  child: Container(
+                                    child: SvgIcon(
+                                      assetPath: ImagePath.googleIcon,
+                                      width: 50.w,
+                                      height: 50.w,
+                                    ),
+                                  ),
+                                ),
+                                20.horizontalSpace,
+                                GestureDetector(
+                                  onTap: () async {
+                                    context
+                                        .read<AuthCubit>()
+                                        .updateSocialIndex(1);
+                                    final authService = SocialAuthService();
+                                    final userCredential =
+                                    await authService.signInWithApple();
+                                    if (userCredential != null) {
+                                      apiCalls(
+                                        userCredential,
+                                        authService,
+                                        AuthProviderType.apple.name,
+                                      );
+                                    }
+                                  },
+                                  child: Container(
+                                    child: SvgIcon(
+                                      assetPath: ImagePath.appleIcon,
+                                      width: 50.w,
+                                      height: 50.w,
+                                    ),
+                                  ),
+                                ),
+                                20.horizontalSpace,
+                                GestureDetector(
+                                  onTap: () async {
+                                    context
+                                        .read<AuthCubit>()
+                                        .updateSocialIndex(2);
+                                    if (Platform.isIOS) {
+                                      showDialog(
+                                        context: NavigationService.context,
+                                        builder:
+                                            (_) => AlertDialog(
+                                          contentTextStyle:
+                                          AppTextStyleSU.regular14(
+                                            AppColors.primaryText,
+                                          ),
+                                          title: Text("Facebook Signin"),
+                                          content: Text(
+                                            "This feature will work once app is live on Appstore.",
+                                          ),
+                                          actions: [
+                                            TextButton(
+                                              onPressed:
+                                                  () =>
+                                              NavigationService
+                                                  .goBack,
+                                              child: Text("OK"),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                      return;
+                                    }
+                                    final authService = SocialAuthService();
+                                    final userCredential =
+                                    await authService
+                                        .signInWithFacebook();
+                                    if (userCredential != null) {
+                                      apiCalls(
+                                        userCredential,
+                                        authService,
+                                        AuthProviderType.facebook.name,
+                                      );
+                                    }
+                                  },
+                                  child: Container(
+                                    child: SvgIcon(
+                                      assetPath: ImagePath.facebookIcon,
+                                      width: 50.w,
+                                      height: 50.w,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                      Spacer(),
+                      Align(
+                        alignment: Alignment.center,
+                        child: InkWell(
+                          onTap: () {
+                            NavigationService.navigateTo(AppRoutes.chooseLanguageView);
+                          },
+                          child: Container(
+                            height: 40.h,
+                            // width: 165.w,
+                            padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 7.h),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.r),
+                                border: Border.all(color: AppColors.fieldBorderColor)
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(ImagePath.englishLanguageIcon,height: 24.h,width: 24.w),
+                                8.horizontalSpace,
+                                Text(
+                                  'English',
+                                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      98.verticalSpace,
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void showEmailExistsDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false, // disable outside tap to dismiss
+      barrierColor: Colors.black.withOpacity(0.4), // blur bg
+      builder:
+          (_) => AppCommonDialog(
+            title: "This email is already connected to an account",
+            titleStyle: AppTextStyleSU.semiBold20(
+              AppColors.primaryText,
+            ).copyWith(height: 1.35),
+            description: "Do you want to login instead?",
+            primaryButtonText: "Go to login",
+            bottomText: 'Close',
+            bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
+            onPrimaryPressed: () {
+              Navigator.of(context).pop();
+              // NavigationService.navigateTo(AppRoutes.loginView);
+              NavigationService.navigateTo(
+                AppRoutes.loginWithEmailView,
+                // arguments: false
+                arguments: {
+                  'comingFrom':
+                  AuthType.loginWithEmail.name
+                      .toString(),
+                  'email': emailController.text.trim(),
+                },
+              );
+            },
+            isDivider: false,
+            onClose: () => Navigator.of(context).pop(),
+          ),
+    );
+  }
+
+  Future<void> apiCalls(
+      UserCredential userCredential,
+      SocialAuthService authService,
+      String provider,
+      ) async {
+    print('User email: ${userCredential.user!.email}');
+    print('Display name: ${userCredential.user!.displayName}');
+    await authService.requestNotificationPermission();
+    final fcmToken = await authService.getFCMToken();
+    print('fcmToken: $fcmToken');
+
+    final model = SignUpModel(
+      firstName: userCredential.user?.displayName,
+      email: userCredential.user?.email,
+      authType: AuthType.googleSignup.name,
+      deviceToken: fcmToken,
+    );
+
+    context.read<AuthCubit>().onEmailChanged(userCredential.user?.email ?? '');
+    context.read<AuthCubit>().setSocialData(
+      userCredential.user?.email ?? '',
+      provider,
+      userCredential.user!.uid,
+      userCredential.user?.displayName ?? '',
+    );
+
+    context.read<AuthCubit>().setSignUpModel(model);
+
+    await context.read<AuthCubit>().socialLoginApiCall(context);
+  }
+}

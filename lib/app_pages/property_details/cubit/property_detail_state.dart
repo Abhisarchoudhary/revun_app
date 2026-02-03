@@ -1,0 +1,94 @@
+
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:rypm_app/models/google_place_detail_model.dart';
+import 'package:rypm_app/models/property_details_model.dart';
+import 'package:rypm_app/models/similar_properties_model.dart';
+
+class PropertyDetailState {
+  static const _unset = Object();
+
+
+  final LatLng propertyLocation;
+  final LatLng currentLocation;
+  final int selectedIndex;
+  final String selectedId;
+  final int selectedPlaceIndex;
+  final String selectedMarkerId;
+  final bool showNearBySheet;
+  final Set<Marker> displayMarkers;
+  final Set<Marker> markers;
+  final List<GooglePlaceDetailsModel> places;
+  final bool locationEnable;
+  final PropertyDetailsModel? propertyDetailsModel;
+  final SimilarPropertiesModel? similarPropertiesModel;
+  const PropertyDetailState({
+    this.propertyLocation = const LatLng(43.6643, -79.4992),
+    this.currentLocation = const LatLng(43.6532, -79.3832),
+    this.selectedIndex = 0,
+    this.selectedPlaceIndex = 0,
+    this.selectedId = '',
+    this.places = const [],
+    required this.displayMarkers,
+    required this.markers,
+     this.selectedMarkerId ='' ,
+    this.locationEnable = false,
+    this.showNearBySheet = true,
+    this.propertyDetailsModel,
+    this.similarPropertiesModel
+  });
+
+  factory PropertyDetailState.initial() {
+    return PropertyDetailState(
+      selectedIndex: 0,
+        selectedPlaceIndex: 0,
+        selectedId: '',
+        displayMarkers: {},
+        propertyLocation: const LatLng(43.6643, -79.4992),
+        currentLocation: const LatLng(43.6532, -79.3832),
+        places: [],
+        showNearBySheet: false,
+        selectedMarkerId: '',
+        locationEnable: false,
+        markers: {},
+        propertyDetailsModel: null,
+        similarPropertiesModel: null
+    );
+  }
+
+  PropertyDetailState copyWith({
+    LatLng? propertyLocation,
+    LatLng? currentLocation,
+    int? selectedIndex,
+    int? selectedPlaceIndex,
+    String? selectedId,
+    Set<Marker>? displayMarkers,
+    String? selectedMarkerId,
+    bool? showNearBySheet,
+    bool? locationEnable,
+    List<GooglePlaceDetailsModel>? places,
+    Set<Marker>? markers,
+    Object? propertyDetailsModel = _unset,
+    // PropertyDetailsModel? propertyDetailsModel,
+    SimilarPropertiesModel? similarPropertiesModel
+  }) {
+    return PropertyDetailState(
+      displayMarkers: displayMarkers ?? this.displayMarkers,
+      propertyLocation: propertyLocation ?? this.propertyLocation,
+      currentLocation: currentLocation ?? this.currentLocation,
+      selectedIndex: selectedIndex ?? this.selectedIndex,
+      selectedPlaceIndex: selectedPlaceIndex ?? this.selectedPlaceIndex,
+      selectedId: selectedId ?? this.selectedId,
+      markers: markers ?? this.markers,
+      places: places ?? this.places,
+      locationEnable: locationEnable ?? this.locationEnable,
+      showNearBySheet: showNearBySheet ?? this.showNearBySheet,
+      selectedMarkerId: selectedMarkerId ?? this.selectedMarkerId,
+      // propertyDetailsModel: propertyDetailsModel ?? this.propertyDetailsModel,
+      propertyDetailsModel: identical(propertyDetailsModel, _unset)
+          ? this.propertyDetailsModel
+          : propertyDetailsModel as PropertyDetailsModel?,
+      similarPropertiesModel: similarPropertiesModel ?? this.similarPropertiesModel,
+
+    );
+  }
+}

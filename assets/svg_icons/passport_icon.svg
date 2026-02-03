@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="mask0_22966_361472" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <path d="M0 0H24V24H0V0Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask0_22966_361472)">
+        <path d="M23.2969 12C23.2969 18.2132 18.2132 23.2969 12 23.2969C5.78681 23.2969 0.703125 18.2132 0.703125 12C0.703125 5.78681 5.78681 0.703125 12 0.703125C18.2132 0.703125 23.2969 5.78681 23.2969 12Z" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23.2969 12H0.703125" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3.32031 19.1562C5.58634 18.2067 8.64072 17.6247 12.001 17.6247C15.3611 17.6247 18.4155 18.2067 20.6815 19.1562" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.6815 4.79658C18.4155 5.74612 15.3611 6.32812 12.0009 6.32812C8.64072 6.32812 5.58634 5.74612 3.32031 4.79658" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23.2969 12H0.703125" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14.875 1.07402C16.5212 3.28202 17.6239 7.37463 17.6239 11.9999C17.6239 16.6252 16.5212 20.7178 14.875 22.9258" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.12389 22.9258C7.47773 20.7178 6.375 16.6252 6.375 11.9999C6.375 7.37462 7.47773 3.28202 9.12389 1.07402" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 23.2969V0.703125" stroke="#001D3D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+</svg>

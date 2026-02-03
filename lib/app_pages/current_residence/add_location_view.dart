@@ -1,0 +1,462 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/place_type.dart';
+import 'package:google_places_flutter/model/prediction.dart';
+import 'package:widget_to_marker/widget_to_marker.dart';
+import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_cubit.dart';
+import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_state.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart' show googleApiKey;
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class AddLocationView extends StatefulWidget {
+  const AddLocationView({super.key});
+
+  @override
+  State<AddLocationView> createState() => _AddLocationViewState();
+}
+
+class _AddLocationViewState extends State<AddLocationView> {
+  final TextEditingController _locationController = TextEditingController();
+  final TextEditingController _aptOrUnitController = TextEditingController();
+  late FocusNode _googlePlacesFocusNode;
+  GoogleMapController? _mapController;
+  final LatLng _defaultLatLng = const LatLng(43.6668, -79.3852);
+  late LatLng _selectedLatLng;
+  final Set<Marker> _markers = {};
+  bool _hasSelectedLocation = false;
+  String? _selectedLocationDescription;
+
+  // Check if Apt/Unit field should be shown
+  bool _shouldShowAptOrUnit(CurrentResidenceState state) {
+    // Hide if Detached + Full House
+    if (state.selectedPropertyType == "Detached" &&
+        state.selectedPropertyType2 == "Full House") {
+      return false;
+    }
+    // Show for all other cases
+    return true;
+  }
+
+  // Check if Apt/Unit is required (mandatory)
+  bool _isAptOrUnitRequired(CurrentResidenceState state) {
+    // Required for all cases except Detached + Full House
+    return _shouldShowAptOrUnit(state);
+  }
+
+  bool _isSaveEnabled(CurrentResidenceState state) {
+    final locationValid =
+        _hasSelectedLocation && _locationController.text.trim().isNotEmpty;
+
+    // If Apt/Unit is required, check if it's filled
+    if (_isAptOrUnitRequired(state)) {
+      final aptOrUnitValid = _aptOrUnitController.text.trim().isNotEmpty;
+      return locationValid && aptOrUnitValid;
+    }
+
+    return locationValid;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _googlePlacesFocusNode = FocusNode();
+    _selectedLatLng = _defaultLatLng;
+    _initializeMarker();
+    _locationController.addListener(_onLocationTextChanged);
+    _aptOrUnitController.addListener(_onAptOrUnitTextChanged);
+  }
+
+  void _onAptOrUnitTextChanged() {
+    final cubit = context.read<CurrentResidenceCubit>();
+    final state = cubit.state;
+
+    // If field should be hidden, clear the value
+    if (!_shouldShowAptOrUnit(state)) {
+      cubit.onAptOrUnitChanged('');
+      _aptOrUnitController.clear();
+      return;
+    }
+
+    final value = _aptOrUnitController.text.trim();
+    cubit.onAptOrUnitChanged(value);
+  }
+
+  Future<void> _initializeMarker() async {
+    final marker = await _createMarker(_defaultLatLng);
+    if (mounted) {
+      setState(() {
+        _markers.add(marker);
+      });
+    }
+  }
+
+  void _onLocationTextChanged() {
+    setState(() {});
+  }
+
+  Future<BitmapDescriptor> _createCustomMarkerIcon() async {
+    return await Container(
+      // width: 50,
+      // height: 50,
+      decoration: BoxDecoration(
+        // color: AppColors.primaryColor,
+        // shape: BoxShape.circle,
+        // border: Border.all(color: Colors.white, width: 3),
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: Colors.black.withOpacity(0.3),
+        //     blurRadius: 4,
+        //     offset: const Offset(0, 2),
+        //   ),
+        // ],
+      ),
+      child: Icon(
+        Icons.location_on,
+        color: AppColors.primaryButtonColor,
+        size: 50.sp,
+      ),
+    ).toBitmapDescriptor(
+      logicalSize: const Size(50, 50),
+      imageSize: const Size(150, 150),
+    );
+  }
+
+  Future<Marker> _createMarker(LatLng position) async {
+    final icon = await _createCustomMarkerIcon();
+    return Marker(
+      markerId: const MarkerId('selected-location'),
+      position: position,
+      icon: icon,
+    );
+  }
+
+  void _handlePredictionSelection(Prediction prediction) {
+    final description = prediction.description ?? '';
+    _locationController.text = description;
+    _locationController.selection = TextSelection.fromPosition(
+      TextPosition(offset: description.length),
+    );
+    _selectedLocationDescription = description;
+    context.read<CurrentResidenceCubit>().onSelectGooglePlace(prediction);
+    setState(() {
+      _hasSelectedLocation = false;
+    });
+  }
+
+  void _handlePlaceDetail(Prediction prediction) {
+    final latLng = _extractLatLng(prediction);
+    if (latLng != null) {
+      _updateSelectedLocation(latLng);
+    }
+  }
+
+  LatLng? _extractLatLng(Prediction prediction) {
+    final lat = double.tryParse(prediction.lat ?? '');
+    final lng = double.tryParse(prediction.lng ?? '');
+    if (lat != null && lng != null) {
+      return LatLng(lat, lng);
+    }
+    return null;
+  }
+
+  Future<void> _updateSelectedLocation(LatLng nextLatLng) async {
+    final marker = await _createMarker(nextLatLng);
+    if (mounted) {
+      setState(() {
+        _selectedLatLng = nextLatLng;
+        _markers
+          ..clear()
+          ..add(marker);
+        _hasSelectedLocation = true;
+      });
+      _mapController?.animateCamera(CameraUpdate.newLatLngZoom(nextLatLng, 15));
+    }
+  }
+
+  Future<void> _resetLocationSelection() async {
+    _locationController.clear();
+    final marker = await _createMarker(_defaultLatLng);
+    if (mounted) {
+      setState(() {
+        _hasSelectedLocation = false;
+        _selectedLatLng = _defaultLatLng;
+        _markers
+          ..clear()
+          ..add(marker);
+      });
+      _mapController?.animateCamera(
+        CameraUpdate.newLatLngZoom(_defaultLatLng, 14.7),
+      );
+    }
+  }
+
+  void _onSavePressed() {
+    final cubit = context.read<CurrentResidenceCubit>();
+    final state = cubit.state;
+
+    if (!_isSaveEnabled(state)) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    NavigationService.navigateTo(
+      AppRoutes.currentResidenceView3,
+      // arguments: {
+      //   'selectedLocation':
+      //       _selectedLocationDescription ?? _locationController.text,
+      //   'fromAddLocationView':
+      //       true, // Flag to indicate data is from AddLocationView
+      //   'latitude': _selectedLatLng.latitude,
+      //   'longitude': _selectedLatLng.longitude,
+      // },
+    );
+  }
+
+  @override
+  void dispose() {
+    _locationController.removeListener(_onLocationTextChanged);
+    _aptOrUnitController.removeListener(_onAptOrUnitTextChanged);
+    _locationController.dispose();
+    _aptOrUnitController.dispose();
+    _googlePlacesFocusNode.dispose();
+    _mapController?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: const BorderSide(
+        color: AppColors.backButtonBorderColor,
+        width: 1.5,
+      ),
+    );
+
+    return BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
+      builder: (context, state) {
+        final shouldShowAptOrUnit = _shouldShowAptOrUnit(state);
+        final isAptOrUnitRequired = _isAptOrUnitRequired(state);
+        final isSaveEnabled = _isSaveEnabled(state);
+
+        // Clear apt/unit field if it should be hidden
+        if (!shouldShowAptOrUnit && _aptOrUnitController.text.isNotEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            _aptOrUnitController.clear();
+            context.read<CurrentResidenceCubit>().onAptOrUnitChanged('');
+          });
+        }
+
+        return Scaffold(
+          // backgroundColor: const Color(0xFFF5F6FA),
+          appBar: CommonAppbar(
+            title: "Current Residence",
+            onBackPressed: () => Navigator.of(context).maybePop(),
+          ),
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Your location",
+                    style: AppTextStyleSU.regular16(AppColors.subTextColor2),
+                  ),
+                  SizedBox(height: 8.h),
+                  GooglePlaceAutoCompleteTextField(
+                    focusNode: _googlePlacesFocusNode,
+
+                    showError: false,
+                    // ignore: void_checks
+                    clearData: () {
+                      _resetLocationSelection();
+                    },
+                    textEditingController: _locationController,
+                    googleAPIKey: googleApiKey,
+                    textStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+                    inputDecoration: InputDecoration(
+                      hintText: "",
+
+                      hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: border,
+                      disabledBorder: border,
+                      focusedBorder: border,
+                      enabledBorder: border,
+                      errorBorder: border,
+                      focusedErrorBorder: border,
+                      suffixIcon:
+                          _locationController.text.isNotEmpty
+                              ? IconButton(
+                                onPressed: () {
+                                  _locationController.clear();
+                                  _resetLocationSelection();
+                                },
+                                icon: Icon(
+                                  Icons.close,
+                                  color: AppColors.lightText,
+                                ),
+                              )
+                              : SizedBox(
+                                height: 38.h,
+                                width: 38.w,
+                                child: Center(
+                                  child: SvgIcon(
+                                    assetPath: ImagePath.googleMapPinIcon,
+                                    height: 38.h,
+                                    width: 38.w,
+                                  ),
+                                ),
+                              ),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 16.h,
+                      ),
+                    ),
+                    boxDecoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14.r),
+                      border: Border.all(
+                        color: AppColors.backButtonBorderColor,
+                        width: 1,
+                      ),
+                    ),
+                    itemClick: (prediction) {
+                      _handlePredictionSelection(prediction);
+                    },
+                    getPlaceDetailWithLatLng: (prediction) {
+                      _handlePredictionSelection(prediction);
+                      _handlePlaceDetail(prediction);
+                    },
+
+                    itemBuilder: (context, index, prediction) {
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 10.h,
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.location_on,
+                              color: AppColors.primaryColor,
+                            ),
+                            SizedBox(width: 8.w),
+                            Expanded(
+                              child: Text(
+                                prediction.description ?? "",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.primaryText,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                    seperatedBuilder: const Divider(height: 0, thickness: 0.5),
+                    placeType: PlaceType.geocode,
+                    isLatLngRequired: true,
+                    isCrossBtnShown: false,
+                  ),
+                  SizedBox(height: 24.h),
+                  if (shouldShowAptOrUnit) ...[
+                    Text(
+                      "Apt/Unit number",
+                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
+                    ),
+                    SizedBox(height: 8.h),
+                    TextField(
+                      controller: _aptOrUnitController,
+                      decoration: InputDecoration(
+                        hintText: "",
+                        hintStyle: AppTextStyleSU.regular16(
+                          AppColors.lightText,
+                        ),
+                        filled: true,
+                        fillColor: Colors.white,
+                        border: border,
+                        disabledBorder: border,
+                        focusedBorder: border,
+                        enabledBorder: border,
+                        errorBorder: border,
+                        focusedErrorBorder: border,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 16.h,
+                        ),
+                      ),
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    ),
+                    SizedBox(height: 24.h),
+                  ],
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Container(
+                      height: 402.h,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: GoogleMap(
+                        initialCameraPosition: CameraPosition(
+                          target: _selectedLatLng,
+                          zoom: 14.7,
+                        ),
+                        markers: _markers,
+                        onMapCreated:
+                            (controller) => _mapController = controller,
+                        myLocationButtonEnabled: false,
+                        zoomControlsEnabled: false,
+                        compassEnabled: false,
+                        mapToolbarEnabled: false,
+                        tiltGesturesEnabled: false,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 24.h),
+                ],
+              ),
+            ),
+          ),
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  16.verticalSpace,
+                  AppCommonButtonContainer(
+                    height: 50.h,
+                    borderRadius: BorderRadius.circular(16.r),
+                    onPressed: _onSavePressed,
+                    isDisabled: !isSaveEnabled,
+                    backgroundColor: AppColors.primaryColor,
+                    text: "Next",
+                    fontStyle: AppTextStyleSU.semiBold18(
+                      isSaveEnabled
+                          ? AppColors.textWhiteColor
+                          : AppColors.buttonDisabledColor,
+                    ),
+                  ),
+                  10.verticalSpace,
+                  // HalfStepIndicator(index: 1, totalSteps: 10),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,140 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/app_common_dialog.dart';
+
+import '../../common_widget/app_bar_common.dart';
+import '../../routes/app_pages.dart';
+import '../../theme/app_colors.dart';
+import '../../utils/app_textstyle_su.dart';
+import '../../utils/image_path.dart';
+import '../../utils/navigation.dart';
+import 'cubit/auth_cubit.dart';
+import 'cubit/auth_state.dart';
+
+class CheckYourEmailView extends StatelessWidget {
+  const CheckYourEmailView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final String email =
+        (ModalRoute.of(context)?.settings.arguments as String?) ?? '';
+    print("CheckYourEmail email: $email");
+
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        iconHeight: 40,
+        titleText: '',
+      ),
+      resizeToAvoidBottomInset: true,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(),
+              Column(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  16.verticalSpace,
+                  RichText(text: TextSpan(children: [
+                    TextSpan(text: 'Check your ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
+                    TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
+                      ],
+                    ),
+                  ),
+                  24.verticalSpace,
+                  Center(
+                    child: Image.asset(
+                      ImagePath.emailLinkImage,
+                      height: 150.h,
+                      width: 220.w,
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                  24.verticalSpace,
+                  Text(
+                    'We sent you an email with a link that will log you in at $email',
+                    textAlign: TextAlign.left,
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                    ).copyWith(height: 1.25),
+                  ),
+                  20.verticalSpace,
+                  BlocBuilder<AuthCubit, AuthState>(
+                    builder: (context, state) {
+                      final isActive = state.isButtonEnabled;
+                      return SizedBox(
+                        width: double.infinity,
+                        height: 50.h,
+                        child: AppCommonButton(
+                          text: 'Open email',
+                          fontStyle: AppTextStyleSU.semiBold18(
+                            AppColors.textWhiteColor,
+                          ),
+                          onPressed: () {
+                            // if (isActive) {
+                            showLinkExpireDialog(context);
+                            //   NavigationService.navigateTo(
+                            //     AppRoutes.loginWithEmailView,
+                            //
+                            //     arguments: {
+                            //   'comingFrom' : AuthType.withoutPassword.name,
+                            //   },
+                            //
+                            //   );
+                            // }
+                          },
+                          backgroundColor: AppColors.primaryColor,
+                          disabledBackgroundColor:
+                              AppColors.lightGrayBorderColor,
+                          borderRadius: BorderRadius.circular(16),
+                          borderColor: AppColors.lightGrayBorderColor,
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void showLinkExpireDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false, // disable outside tap to dismiss
+      barrierColor: Colors.black.withOpacity(0.4), // blur bg
+      builder:
+          (_) => AppCommonDialog(
+            title: "Link expired",
+            titleStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
+            description: "This link has expired",
+            primaryButtonText: "Send new link",
+            bottomText: 'Close',
+            isDivider: false,
+            bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
+            onPrimaryPressed: () {
+              Navigator.of(context).pop();
+              // NavigationService.navigateTo(
+              //   AppRoutes.loginWithEmailView,
+              //
+              //   arguments: {'comingFrom': AuthType.withoutPassword.name},
+              // );
+              NavigationService.navigateToAndRemoveAll(
+                AppRoutes.bottomNavigationBarView,
+              );
+            },
+            onClose: () => Navigator.of(context).pop(),
+          ),
+    );
+  }
+}

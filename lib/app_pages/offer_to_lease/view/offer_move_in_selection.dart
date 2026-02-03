@@ -1,0 +1,132 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/step_indicator.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class OfferMoveInSelection extends StatefulWidget {
+  const OfferMoveInSelection({super.key});
+
+  @override
+  State<OfferMoveInSelection> createState() => _OfferMoveInSelectionState();
+}
+
+class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
+
+  DateTime? preferredMoveInDate;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        titleText: "Offer to lease",
+        iconHeight: 40,
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: RichText(
+              text: TextSpan(
+                text: "Reserve your new",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                children: [
+                  TextSpan(
+                    text: " Home!",
+                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Image.asset(
+            ImagePath.moveInDateImage,
+            height: 300.h,
+            width: double.infinity,
+            fit: BoxFit.cover,
+          ),
+          32.verticalSpace,
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: MyAccountTextField(
+              labelTextSize: 16,
+              labelWidget: Text("Choose your move-in date.",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+              labelText: "Choose your move-in date.",
+              labelSpace: 16.verticalSpace,
+              readOnly: true,
+              hintText: "Choose date",
+              // hasError: moveInDateError != null &&
+              //     state.moveInDateError!.isError == true,
+              suffixIcon: SizedBox(
+                height: 24.h,
+                width: 24.w,
+                child: Center(
+                  child: Icon(Icons.calendar_today_sharp),
+                ),
+              ),
+              // suffixIcon: SizedBox(
+              //   height: 16.h,
+              //   width: 16.w,
+              //   child: Icon(Icons.keyboard_arrow_down),
+              // ),
+              onTap: () {
+                showCustomDatePicker(
+                    context: context,
+                    initialDate: DateTime(DateTime.now().year, DateTime.now().month + 1, 1),
+                    firstDate: DateTime.now(),
+                    lastDate: DateTime.now().add(Duration(days: 30))
+                ).then((value) {
+                  if (value != null) {
+                    setState(() {
+                      preferredMoveInDate = value;
+                    });
+                  }
+                });
+
+              },
+              controller: TextEditingController(
+                text: preferredMoveInDate != null
+                    ? DateFormat(
+                  'EEE, MMM, d yyyy',
+                ).format(preferredMoveInDate!)
+                    : '',
+              ),
+            ),
+          ),
+          Spacer(),
+          12.verticalSpace,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: AppCommonButtonContainer(
+              onPressed: () async {
+                NavigationService.navigateTo(AppRoutes.offerRentSelectionView);
+              },
+              text: "Continue",
+              isDisabled: preferredMoveInDate == null,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+          ),
+          10.verticalSpace,
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
+            child: StepIndicator(
+              index: 1,
+              totalSteps: 5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

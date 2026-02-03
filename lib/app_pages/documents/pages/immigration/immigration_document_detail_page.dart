@@ -1,0 +1,767 @@
+import 'dart:developer';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:photo_view/photo_view.dart';
+import 'package:rypm_app/utils/storage.dart';
+import 'package:saver_gallery/saver_gallery.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
+import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
+import 'package:rypm_app/common_widget/custom_confirmation_dialog.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+import '../flexible_image_widget.dart';
+
+class ImmigrationDocumentDetailPageView extends StatefulWidget {
+  final String documentTitle;
+  final ImmigrationDocument immigrationDocument;
+
+  const ImmigrationDocumentDetailPageView({
+    super.key,
+    required this.documentTitle,
+    required this.immigrationDocument,
+  });
+
+  @override
+  State<ImmigrationDocumentDetailPageView> createState() =>
+      _ImmigrationDocumentDetailPageViewState();
+}
+
+class _ImmigrationDocumentDetailPageViewState
+    extends State<ImmigrationDocumentDetailPageView> {
+  bool _isExpanded = false;
+
+  final List<String> _sampleImages = [
+    ImagePath.immigrationDummyImg12,
+    ImagePath.immigrationDummyImg13,
+    ImagePath.immigrationDummyImg14,
+  ];
+
+  void _showFullscreenImage([String? imagePath]) {
+    final image = imagePath ?? _sampleImages[0];
+    showDialog(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.zero,
+          child: Stack(
+            children: [
+              PhotoView(
+                imageProvider: AssetImage(image),
+                backgroundDecoration: BoxDecoration(color: Colors.black),
+                minScale: PhotoViewComputedScale.contained,
+                maxScale: PhotoViewComputedScale.covered * 3,
+                initialScale: PhotoViewComputedScale.contained,
+              ),
+              Positioned(
+                top: MediaQuery.of(context).padding.top + 8.h,
+                right: 8.w,
+                child: InkWell(
+                  onTap: () => Navigator.pop(context),
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.close, color: Colors.white, size: 24.w),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _handleReplaceTap(BuildContext context) {
+    showDialog(
+      context: context,
+      builder:
+          (context) => CustomConfirmDialog(
+            title: "Replace this item?",
+            description: "Are you sure you want to replace this item?",
+            confirmText: "Replace",
+            onConfirm: () {
+              Navigator.pop(context);
+              context
+                  .read<DocumentsCubit>()
+                  .onClickImmigrationDocumentUploadIcon(
+                    context,
+                    widget.immigrationDocument,
+                  );
+            },
+            cancelText: "Cancel",
+            onCancel: () => Navigator.pop(context),
+          ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: Padding(
+            padding: EdgeInsets.only(left: 4.0),
+            child: SvgPicture.asset(
+              ImagePath.backThemeIcon,
+              height: 40.h,
+              width: 40.w,
+            ),
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        centerTitle: true,
+        title: Text(
+          "Immigration",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+      ),
+      body: BlocBuilder<DocumentsCubit, DocumentsState>(
+        builder: (context, state) {
+          final updatedImmigrationDocument =
+              state.immigrationDocument ?? widget.immigrationDocument;
+
+          final documentUrl = updatedImmigrationDocument.immigrationDoc;
+          final hasDocument = documentUrl != null && documentUrl.isNotEmpty;
+
+          return SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  24.verticalSpace,
+                  // Sample Document Preview Section
+                  _buildSampleDocumentPreview(),
+                  24.verticalSpace,
+                  // Instructions
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        RichText(
+                          text: TextSpan(
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryText,
+                              textHeight: 24 / 16,
+                            ),
+                            children: [
+                              TextSpan(
+                                text:
+                                    "This letter is issued by your employer to confirm your ",
+                              ),
+                              TextSpan(
+                                text: "current employment status, income,",
+                                style: AppTextStyleSU.semiBold16(
+                                  AppColors.primaryText,
+                                  textHeight: 24 / 16,
+                                ),
+                              ),
+                              if (!_isExpanded)
+                                TextSpan(
+                                  text: " a",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                    textHeight: 24 / 16,
+                                  ),
+                                ),
+                              if (!_isExpanded) TextSpan(text: "...."),
+                            ],
+                          ),
+                        ),
+                        if (_isExpanded) ...[
+                          Text(
+                            "and any government assistance programs, if applicable. Date — Written within the last 60 days.Employer Contact — Name, phone number, and email of HR, manager, supervisor, or any authorized person.Income — How much you earn (any format: hourly, weekly, monthly, yearly). Must show gross pay before taxes, not take-home pay.Start Date — When you began working.Employment Status — State if you are full-time or part-time. If paid hourly, include hours scheduled per week or month.",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryText,
+                              textHeight: 24 / 16,
+                            ),
+                          ),
+                        ],
+                        16.verticalSpace,
+                        Center(
+                          child: InkWell(
+                            onTap: () {
+                              setState(() {
+                                _isExpanded = !_isExpanded;
+                              });
+                            },
+                            child: Text(
+                              _isExpanded ? "Read less" : "Read more",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.primaryColor,
+                              ).copyWith(decoration: TextDecoration.underline),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  32.verticalSpace,
+                  // Immigration Document Upload Section
+                  _ImmigrationDocumentSection(
+                    hasDocument: hasDocument,
+                    documentUrl: documentUrl,
+                    documentTitle: widget.documentTitle,
+                    immigrationDocument: updatedImmigrationDocument,
+                    onUpload: () {
+                      context
+                          .read<DocumentsCubit>()
+                          .onClickImmigrationDocumentUploadIcon(
+                            context,
+                            updatedImmigrationDocument,
+                          );
+                    },
+                    onReplace: () => _handleReplaceTap(context),
+                  ),
+                  24.verticalSpace,
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildSampleDocumentPreview() {
+    return SizedBox(
+      height: 227.h,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: _sampleImages.length,
+        itemBuilder: (context, index) {
+          final imagePath = _sampleImages[index];
+          return Container(
+            margin: EdgeInsets.only(
+              left: index == 0 ? 0 : 8.w,
+              right: index == _sampleImages.length - 1 ? 0 : 8.w,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.fieldBorderColor,
+              border: Border.all(
+                color: AppColors.activeBorderColor,
+                width: 1.w,
+              ),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16.r),
+              child: GestureDetector(
+                onTap: () {
+                  _showFullscreenImage(imagePath);
+                },
+                child: Container(
+                  width: 321.w,
+                  height: 227.h,
+                  decoration: BoxDecoration(
+                    color: AppColors.dividerColor,
+                    image: DecorationImage(
+                      image: AssetImage(imagePath),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        top: 8.h,
+                        right: 8.w,
+                        child: InkWell(
+                          onTap: () {
+                            _showFullscreenImage(imagePath);
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(8.w),
+                            // decoration: BoxDecoration(
+                            //   color: Colors.black.withOpacity(0.3),
+                            //   borderRadius: BorderRadius.circular(8.r),
+                            // ),
+                            child: SvgIcon(
+                              assetPath: ImagePath.expanded1,
+                              height: 20.h,
+                              width: 20.w,
+                              // color: AppColors.textWhiteColor,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 32.h,
+                        child: ClipRect(
+                          child: BackdropFilter(
+                            filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                            child: Container(
+                              alignment: Alignment.center,
+                              color: AppColors.primaryColor.withOpacity(0.3),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w,
+                                  ),
+                                  child: Text(
+                                    "Sample document",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.textWhiteColor,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ImmigrationDocumentSection extends StatelessWidget {
+  final bool hasDocument;
+  final String? documentUrl;
+  final String documentTitle;
+  final ImmigrationDocument immigrationDocument;
+  final VoidCallback onUpload;
+  final VoidCallback onReplace;
+
+  const _ImmigrationDocumentSection({
+    required this.hasDocument,
+    this.documentUrl,
+    required this.documentTitle,
+    required this.immigrationDocument,
+    required this.onUpload,
+    required this.onReplace,
+  });
+
+  Widget _buildUploadPlaceholder(BuildContext context) {
+    return GestureDetector(
+      onTap: onUpload,
+      child: Container(
+        height: 204.h,
+        width: 321.w,
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: AppColors.dividerColor,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: AppColors.fieldBorderColor, width: 1.w),
+        ),
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                documentTitle,
+                style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                textAlign: TextAlign.center,
+              ),
+            ),
+            30.verticalSpace,
+            SvgIcon(
+              assetPath: ImagePath.uploadIcon3,
+              height: 42.h,
+              width: 36.w,
+              color: AppColors.primaryColor,
+            ),
+            24.verticalSpace,
+            Text(
+              "Upload or scan Document",
+              style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+              textAlign: TextAlign.center,
+            ),
+            12.verticalSpace,
+            Text(
+              "PDF, JPEG or PNG only",
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDocumentPreview(BuildContext context) {
+    return GestureDetector(
+      onTap: onReplace,
+      child: Container(
+        height: 204.h,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: AppColors.textWhiteColor,
+          border: Border.all(color: AppColors.activeBorderColor, width: 1.w),
+          borderRadius: BorderRadius.circular(15.r),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12.r),
+          child: Stack(
+            children: [
+              Center(
+                child: FlexibleImageWidget(
+                  imagePath: documentUrl,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 46.h,
+                child: ClipRect(
+                  child: BackdropFilter(
+                    filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      alignment: Alignment.center,
+                      color: Colors.black.withOpacity(0.3),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Text(
+                            documentTitle,
+                            style: AppTextStyleSU.semiBold16(
+                              AppColors.textWhiteColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEnabled = hasDocument;
+    final textColor = isEnabled ? AppColors.primaryColor : AppColors.lightText;
+    final iconColor = textColor;
+
+    return Column(
+      children: [
+        hasDocument
+            ? _buildDocumentPreview(context)
+            : _buildUploadPlaceholder(context),
+        24.verticalSpace,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 44.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                borderRadius: BorderRadius.circular(8.r),
+                onTap:
+                    isEnabled
+                        ? () {
+                          showDialog(
+                            context: context,
+                            builder:
+                                (context) => CustomConfirmDialog(
+                                  title: "Replace this item?",
+                                  description:
+                                      "Are you sure you want to replace this item?",
+                                  confirmText: "Replace",
+                                  onConfirm: () {
+                                    Navigator.pop(context);
+                                    onReplace();
+                                  },
+                                  cancelText: "Cancel",
+                                  onCancel: () => Navigator.pop(context),
+                                ),
+                          );
+                        }
+                        : null,
+                child: Opacity(
+                  opacity: isEnabled ? 1 : 0.5,
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        ImagePath.replaceIcon2,
+                        color: iconColor,
+                        height: 20.h,
+                        width: 20.w,
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        "Replace",
+                        style: AppTextStyleSU.regular18(textColor),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (!hasDocument)
+                InkWell(
+                  onTap: onUpload,
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        ImagePath.uploadIcon2,
+                        height: 20.h,
+                        width: 20.w,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.primaryColor,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        "Upload",
+                        style: AppTextStyleSU.semiBold18(
+                          AppColors.primaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                _DownloadImmigrationDocumentButton(documentPath: documentUrl),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DownloadImmigrationDocumentButton extends StatefulWidget {
+  final String? documentPath;
+
+  const _DownloadImmigrationDocumentButton({this.documentPath});
+
+  bool get hasSource => documentPath != null && documentPath!.isNotEmpty;
+
+  @override
+  State<_DownloadImmigrationDocumentButton> createState() =>
+      _DownloadImmigrationDocumentButtonState();
+}
+
+class _DownloadImmigrationDocumentButtonState
+    extends State<_DownloadImmigrationDocumentButton> {
+  static final Dio _dio = Dio();
+  bool _isDownloading = false;
+
+  Future<void> _handleDownload() async {
+    log('📥 Download immigration document button tapped');
+    log('  - isDownloading: $_isDownloading');
+    log('  - hasSource: ${widget.hasSource}');
+    log('  - documentPath: ${widget.documentPath}');
+
+    if (_isDownloading || !widget.hasSource) {
+      log(
+        '❌ Download cancelled: isDownloading=$_isDownloading, hasSource=${widget.hasSource}',
+      );
+      return;
+    }
+
+    setState(() => _isDownloading = true);
+    log('✅ Download started');
+
+    String? filePath;
+    bool deleteTempFile = false;
+    bool isRemoteUrl =
+        widget.documentPath != null && widget.documentPath!.startsWith('http');
+
+    try {
+      if (isRemoteUrl) {
+        log('🌐 Downloading remote document');
+        log('  - URL: ${widget.documentPath}');
+        filePath = await _downloadRemoteDocument(widget.documentPath!);
+        deleteTempFile = true;
+        log('  - Downloaded to: $filePath');
+      } else {
+        log('📁 Using local file');
+        filePath = widget.documentPath;
+        log('  - File path: $filePath');
+
+        final fileExists = await File(filePath!).exists();
+        log('  - File exists: $fileExists');
+        if (!fileExists) {
+          throw Exception('Document file not found');
+        }
+      }
+
+      if (filePath == null || filePath.isEmpty) {
+        throw Exception('Document not available');
+      }
+
+      final file = File(filePath);
+      if (!await file.exists()) {
+        throw Exception('Document file not found');
+      }
+
+      final isPdf = filePath.toLowerCase().endsWith('.pdf');
+      log('  - Is PDF: $isPdf');
+
+      if (isPdf) {
+        log('📄 Sharing PDF document...');
+        await Share.shareXFiles([
+          XFile(filePath),
+        ], text: 'Immigration Document');
+        log('✅ PDF shared successfully');
+        ShowAppMessage.showToast(
+          "PDF shared successfully",
+          type: ToastType.success,
+        );
+      } else {
+        log('💾 Saving image to gallery...');
+        final saved = await DeviceStorage.saveDocumentToGallery(filePath);
+
+        if (saved) {
+          log('✅ Document saved successfully');
+          ShowAppMessage.showToast(
+            "Document saved to Photos",
+            type: ToastType.success,
+          );
+        } else {
+          log('❌ Failed to save document (returned false)');
+          ShowAppMessage.showToast(
+            "Unable to save the document",
+            type: ToastType.error,
+          );
+        }
+      }
+    } on DioException catch (e) {
+      log('❌ DioException: ${e.type}');
+      log('  - Message: ${e.message}');
+      ShowAppMessage.showToast(
+        "Failed to download document: ${e.message ?? 'Network error'}",
+        type: ToastType.error,
+      );
+    } catch (e, stackTrace) {
+      log('❌ Unexpected error: $e');
+      log('  - Stack trace: $stackTrace');
+      ShowAppMessage.showToast(
+        "Document download failed: ${e.toString()}",
+        type: ToastType.error,
+      );
+    } finally {
+      if (deleteTempFile && filePath != null) {
+        log('🧹 Cleaning up temporary file: $filePath');
+        try {
+          final file = File(filePath);
+          if (await file.exists()) {
+            await file.delete();
+            log('  - Temporary file deleted');
+          }
+        } catch (e) {
+          log('  - Error deleting temp file: $e');
+        }
+      }
+
+      if (mounted) {
+        setState(() => _isDownloading = false);
+        log('✅ Download process completed');
+      }
+    }
+  }
+
+  Future<String?> _downloadRemoteDocument(String url) async {
+    log('📡 Starting remote document download');
+    log('  - URL: $url');
+
+    try {
+      final directory = await getTemporaryDirectory();
+      log('  - Temp directory: ${directory.path}');
+
+      final extension = url.split('.').last.split('?').first;
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final target = File(
+        '${directory.path}/immigration_document_$timestamp.$extension',
+      );
+      log('  - Target path: ${target.path}');
+
+      log('  - Starting download...');
+      await _dio.download(
+        url,
+        target.path,
+        onReceiveProgress: (received, total) {
+          if (total > 0) {
+            final progress = (received / total * 100).toStringAsFixed(1);
+            log('  - Download progress: $progress% ($received/$total bytes)');
+          }
+        },
+      );
+      log('  - Download completed');
+
+      final exists = await target.exists();
+      log('  - File exists after download: $exists');
+
+      if (!exists) {
+        log('❌ Downloaded file not found at: ${target.path}');
+        throw Exception('Downloaded file not found');
+      }
+
+      final fileSize = await target.length();
+      log('  - Downloaded file size: $fileSize bytes');
+      log('✅ Remote document download successful');
+
+      return target.path;
+    } catch (e, stackTrace) {
+      log('❌ Error downloading remote document: $e');
+      log('  - Stack trace: $stackTrace');
+      throw Exception('Failed to download document: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEnabled = widget.hasSource && !_isDownloading;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(8.r),
+      onTap: isEnabled ? _handleDownload : null,
+      child: Row(
+        children: [
+          SvgPicture.asset(
+            ImagePath.downloadIcon,
+            height: 20.h,
+            width: 20.w,
+            colorFilter: ColorFilter.mode(
+              AppColors.primaryColor,
+              BlendMode.srcIn,
+            ),
+          ),
+          8.horizontalSpace,
+          Text(
+            "Download",
+            style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
+          ),
+        ],
+      ),
+    );
+  }
+}

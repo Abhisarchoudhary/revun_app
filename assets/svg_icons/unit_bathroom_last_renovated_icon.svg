@@ -1,0 +1,21 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="mask0_14635_263271" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="26" height="26">
+        <path d="M2.5 2.5H27.5V27.5H2.5V2.5Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask0_14635_263271)">
+        <path d="M25.7422 23.8379H4.25781V26.7676H25.7422V23.8379Z" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.9062 3.23242H6.21094V23.8379H18.9062V3.23242Z" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23.7891 3.23242H18.9062V23.8379H23.7891V3.23242Z" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M17.4414 13.4863H20.3711" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="mask1_14635_263271" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="26" height="26">
+        <path d="M2.5 2.5H27.5V27.5H2.5V2.5Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask1_14635_263271)">
+        <path d="M12.0703 6.16211C10.4523 6.16211 9.14062 7.47378 9.14062 9.0918H15C15 7.47378 13.6883 6.16211 12.0703 6.16211Z" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.0703 6.16211V3.23242" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.62891 12.0215V13.4863" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14.5117 12.0215V13.4863" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.0703 13.9746V15.4395" stroke="#001D3D" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+</svg>

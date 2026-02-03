@@ -1,0 +1,176 @@
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:rypm_app/app_pages/chat/widgets/audio_call/audio_call_screen.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:stream_video_flutter/stream_video_flutter.dart';
+
+/// Service to handle incoming calls globally
+/// This service listens to the StreamVideo client for incoming calls
+/// and shows the incoming call screen when a call is received
+class IncomingCallService {
+  static IncomingCallService? _instance;
+
+  StreamSubscription<Call?>? _incomingCallSubscription;
+  StreamVideo? _videoClient;
+  bool _isShowingIncomingCall = false;
+
+  IncomingCallService._();
+
+  static IncomingCallService get instance {
+    _instance ??= IncomingCallService._();
+    return _instance!;
+  }
+
+  /// Initialize the service with the StreamVideo client
+  void initialize(StreamVideo videoClient) {
+    _videoClient = videoClient;
+    _startListening();
+    log('IncomingCallService initialized');
+  }
+
+  /// Start listening for incoming calls
+  void _startListening() {
+    _incomingCallSubscription?.cancel();
+
+    if (_videoClient == null) {
+      log('IncomingCallService: VideoClient is null, cannot start listening');
+      return;
+    }
+
+    // Listen to incoming call state changes
+    _incomingCallSubscription = _videoClient!.state.incomingCall.listen(
+      _handleIncomingCall,
+    );
+
+    log('IncomingCallService: Started listening for incoming calls');
+  }
+
+  /// Handle incoming call
+  void _handleIncomingCall(Call? call) {
+    if (call == null) {
+      log('IncomingCallService: Incoming call cleared');
+      _isShowingIncomingCall = false;
+      return;
+    }
+
+    log('IncomingCallService: Received incoming call: ${call.id}');
+
+    // Prevent showing multiple incoming call screens
+    if (_isShowingIncomingCall) {
+      log('IncomingCallService: Already showing incoming call screen');
+      return;
+    }
+
+    _showIncomingCallScreen(call);
+  }
+
+  /// Show the incoming call screen
+  void _showIncomingCallScreen(Call call) {
+    final context = NavigationService.context;
+    if (context == null) {
+      log('IncomingCallService: No context available to show incoming call');
+      return;
+    }
+
+    _isShowingIncomingCall = true;
+
+    // Get caller information from the call
+    final callState = call.state.value;
+    final callerInfo = _getCallerInfo(callState);
+
+    log('IncomingCallService: Showing incoming call from ${callerInfo.name}');
+
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder:
+                (ctx) => AudioCallScreen(
+                  participant: AudioCallParticipant(
+                    id: callerInfo.id,
+                    name: callerInfo.name,
+                    avatarUrl: callerInfo.avatarUrl,
+                  ),
+                  isOutgoing: false, // This is an incoming call
+                  videoClient: _videoClient!,
+                  callId: call.id,
+                  existingCall: call, // Pass the existing call object
+                  onDeclineWithMessage: () {
+                    // Optionally handle decline with message
+                    log('IncomingCallService: Call declined with message');
+                  },
+                ),
+          ),
+        )
+        .then((_) {
+          _isShowingIncomingCall = false;
+        });
+  }
+
+  /// Extract caller information from call state
+  _CallerInfo _getCallerInfo(CallState callState) {
+    final currentUserId = _videoClient?.currentUser?.id;
+
+    // Try to get the caller from createdByUser
+    final createdByUser = callState.createdByUser;
+    if (createdByUser.id.isNotEmpty && createdByUser.id != currentUserId) {
+      return _CallerInfo(
+        id: createdByUser.id,
+        name:
+            createdByUser.name.isNotEmpty
+                ? createdByUser.name
+                : createdByUser.id,
+        avatarUrl: createdByUser.image,
+      );
+    }
+
+    // Try to get from participants (exclude current user)
+    final participants = callState.callParticipants;
+    for (final participant in participants) {
+      if (participant.userId != currentUserId) {
+        return _CallerInfo(
+          id: participant.userId,
+          name:
+              participant.name.isNotEmpty
+                  ? participant.name
+                  : participant.userId,
+          avatarUrl: participant.image,
+        );
+      }
+    }
+
+    // Fallback to callMembers
+    final members = callState.callMembers;
+    for (final member in members) {
+      if (member.userId != currentUserId) {
+        return _CallerInfo(
+          id: member.userId,
+          name: member.name.isNotEmpty ? member.name : member.userId,
+          avatarUrl: member.image,
+        );
+      }
+    }
+
+    // Default fallback
+    return _CallerInfo(id: 'unknown', name: 'Unknown Caller', avatarUrl: null);
+  }
+
+  /// Stop listening and clean up
+  void dispose() {
+    _incomingCallSubscription?.cancel();
+    _incomingCallSubscription = null;
+    _videoClient = null;
+    _isShowingIncomingCall = false;
+    log('IncomingCallService disposed');
+  }
+}
+
+class _CallerInfo {
+  final String id;
+  final String name;
+  final String? avatarUrl;
+
+  _CallerInfo({required this.id, required this.name, this.avatarUrl});
+}

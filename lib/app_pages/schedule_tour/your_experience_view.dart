@@ -1,0 +1,627 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
+import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
+import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
+import 'package:rypm_app/common_widget/app_cache_image.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/common_overlay_icon.dart';
+import 'package:rypm_app/config/static_function.dart';
+import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class YourExperienceView extends StatefulWidget {
+  const YourExperienceView({super.key});
+
+  @override
+  State<YourExperienceView> createState() => _YourExperienceViewState();
+}
+
+class _YourExperienceViewState extends State<YourExperienceView> {
+
+  int rating = 0;
+  List<int> selectedReviews = [];
+  bool isReviewSubmitted = false;
+  bool isCompareActive = false;
+  List<PropertiesListData> compareProperty = [];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text("Your experience", style: AppTextStyleSU.semiBold16(AppColors.primaryText)),
+        actions: [
+          GestureDetector(
+            onTap: () => Navigator.pop(context,rating),
+            child: Padding(
+              padding: const EdgeInsets.all(7.0),
+              child: SvgIcon(
+                assetPath: ImagePath.closeIcon,
+                height: 14.h,
+                width: 14.w,
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ),
+          16.horizontalSpace,
+        ],
+      ),
+      body: SingleChildScrollView(
+        // padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            24.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerProfileScreen(),));
+                    },
+                    child: Stack(
+                      children: [
+                        // CircleAvatar(
+                        //   backgroundImage: AssetImage(ImagePath.profileImage1),
+                        //   radius: 60,
+                        // ),
+                        Container(
+                          height: 120.h,
+                          width: 120.w,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(
+                              image: AssetImage(ImagePath.profileImage1),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 10,
+                          right: 4,
+                          child: SvgIcon(
+                            assetPath: ImagePath.verifiedBlueIcon,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  16.horizontalSpace,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      22.verticalSpace,
+                      Text("Mark A.",style: AppTextStyleSU.semiBold20(AppColors.primaryColor),),
+                      8.verticalSpace,
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 11.h),
+                        decoration: BoxDecoration(
+                            color: AppColors.backButtonBGColor,
+                            borderRadius: BorderRadius.circular(50.r)
+                        ),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              ImagePath.chatBottomIcon, height: 21.h, width: 21.w,
+                              colorFilter: const ColorFilter.mode(
+                                AppColors.primaryColor,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            11.horizontalSpace,
+                            Text("Chat",style: AppTextStyleSU.regular16(AppColors.primaryColor),),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+            32.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: IntrinsicHeight(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerProfileScreen(isReviews: true,),));
+                        },
+                        child: Column(
+                          children: [
+                            Text("4.7",style: AppTextStyleSU.regular18(AppColors.primaryText),),
+                            8.verticalSpace,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              textBaseline: TextBaseline.ideographic,
+                              children: [
+                                SvgPicture.asset(ImagePath.starOutLineIcon,
+                                  height: 14.h,
+                                  width: 14.w,
+                                ),
+                                4.horizontalSpace,
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 3.0),
+                                  child: Text("Rating",style: AppTextStyleSU.regular16(AppColors.lightText),),
+                                )
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 12),
+                      width: 1,
+                      color: AppColors.lightGrayBorderColor,
+                    ),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text("1358",style: AppTextStyleSU.regular18(AppColors.primaryText),),
+                          8.verticalSpace,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              SvgPicture.asset(ImagePath.pointIcon,
+                                height: 16,
+                                width: 16,
+                              ),
+                              4.horizontalSpace,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 3.0),
+                                child: Text("Points",style: AppTextStyleSU.regular16(AppColors.lightText),),
+                              )
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(horizontal: 12),
+                      width: 1,
+                      color: AppColors.lightGrayBorderColor,
+                    ),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Text("6",style: AppTextStyleSU.regular18(AppColors.primaryText),),
+                          8.verticalSpace,
+                          Row(
+                            children: [
+                              SvgPicture.asset(ImagePath.homeBottomIcon,
+                                height: 16,
+                                width: 16,
+                                colorFilter: const ColorFilter.mode(
+                                  Color(0xFF99A1AF),
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                              4.horizontalSpace,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 3.0),
+                                child: Text("Properties",style: AppTextStyleSU.regular16(AppColors.lightText),),
+                              )
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            32.verticalSpace,
+            Column(
+              children: isReviewSubmitted ? [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text("Reserve this property",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
+                ),
+                12.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text("Lock in your interest and start the next steps.",style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),),
+                ),
+                16.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: AppCommonButton(
+                    text: "Reserve",
+                    width: double.infinity,
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            "This will be work after Api integration",
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                24.verticalSpace,
+                BlocBuilder<ScheduleTourCubit,ScheduleTourState>(builder: (context, state) {
+                  return Column(
+                    children: [
+                      if(state.similarPropertiesResponse?.data?.similarProperties?.length != 0)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Align(alignment: AlignmentGeometry.centerLeft,child: Text("Similar units",style: AppTextStyleSU.semiBold20(AppColors.primaryText),)),
+                        ),
+                      if(state.similarPropertiesResponse?.data?.similarProperties?.length != 0)
+                        24.verticalSpace,
+                      if(state.similarPropertiesResponse?.data?.similarProperties?.length != 0)
+                        SizedBox(
+                          height: 338.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            itemCount: state.similarPropertiesResponse?.data?.similarProperties?.length??0,
+                            physics: BouncingScrollPhysics(),
+                            separatorBuilder: (context, index) => 8.horizontalSpace,
+                            itemBuilder: (context, index) {
+                              final property = state.similarPropertiesResponse?.data?.similarProperties?[index];
+                              bool isLiked = false;
+                              return GestureDetector(
+                                onTap: () {
+                                  if(isCompareActive) {
+                                    setState(() {
+                                      if (compareProperty.contains(property)) {
+                                        // compareProperty.remove(property);
+                                      } else {
+                                        // compareProperty.add(property!);
+                                      }
+                                    });
+                                  } else {
+                                    NavigationService.navigateTo(
+                                      AppRoutes.propertyDetailsView,
+                                      arguments: {"id": property?.id},
+                                    );
+                                  }
+                                },
+                                child: SizedBox(
+                                  width: 338.w,
+                                  child: Stack(
+                                    children: [
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(12),
+                                        child: AppCacheImage(
+                                          url: property?.thumbnailUrl??'',
+                                          // tempImage[getRandomBedUpTo3()],
+                                          // ImagePath.homeImage,
+                                          fit: BoxFit.cover,
+                                          width: double.infinity,
+                                          height: double.infinity,
+                                        ),
+                                      ),
+                                      Positioned(
+                                        bottom: 0,
+                                        right: 0,
+                                        left: 0,
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.vertical(
+                                            bottom: Radius.circular(12),
+                                          ),
+                                          child: BackdropFilter(
+                                            filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 10.h,
+                                                vertical: 10.h,
+                                              ),
+                                              width: MediaQuery.of(context).size.width * 0.8,
+                                              decoration: BoxDecoration(
+                                                color: AppColors.iconOverlayColor,
+                                              ),
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          "\$${removeTrailingZeros(property?.price??0)}",
+                                                          style: AppTextStyleSU.semiBold18(
+                                                            AppColors.textWhiteColor,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      SvgPicture.asset(
+                                                        ImagePath.propertyBadIcon,
+                                                        height: 24,
+                                                        width: 24,
+                                                      ),
+                                                      2.horizontalSpace,
+                                                      Text(
+                                                        removeTrailingZeros(property?.bedrooms),
+                                                        style: AppTextStyleSU.regular13(
+                                                          AppColors.textWhiteColor,
+                                                        ),
+                                                      ),
+                                                      5.horizontalSpace,
+                                                      SvgPicture.asset(
+                                                        ImagePath.propertyBathIcon,
+                                                        height: 24,
+                                                        width: 24,
+                                                      ),
+                                                      2.horizontalSpace,
+                                                      Text(
+                                                        removeTrailingZeros(property?.bathrooms),
+                                                        style: AppTextStyleSU.regular13(
+                                                          AppColors.textWhiteColor,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  4.verticalSpace,
+                                                  Row(
+                                                    children: [
+                                                      SvgPicture.asset(
+                                                        ImagePath.mapOutlinePinIcon,
+                                                        height: 16.h,
+                                                        width: 16.w,
+                                                        colorFilter: ColorFilter.mode(
+                                                          Colors.white,
+                                                          BlendMode.srcIn,
+                                                        ),
+                                                      ),
+                                                      4.horizontalSpace,
+                                                      Expanded(
+                                                        child: Text(
+                                                          property?.address??'',
+                                                          // "Portland St. Mississauga, ON",
+                                                          style: AppTextStyleSU.regular16(
+                                                            AppColors.textWhiteColor,
+                                                          ),
+                                                          overflow: TextOverflow.ellipsis,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Positioned(
+                                        right: 16,
+                                        top: 16,
+                                        child: ClipRRect(
+                                          child: BackdropFilter(
+                                            filter: ImageFilter.blur(
+                                              sigmaX: 15,
+                                              sigmaY: 15,
+                                            ),
+                                            child: CommonOverlayIcon(
+                                              padding: EdgeInsets.all(9),
+                                              iconPath: ImagePath.propertyShareIcon,
+                                              backgroundColor: AppColors.primaryText.withOpacity(.3),
+                                              size: 40,
+                                              onTap: () {
+                                                setState(() {
+                                                  isCompareActive = !isCompareActive;
+                                                  compareProperty.add(state.similarPropertiesResponse!.data!.referenceProperty!);
+                                                  compareProperty.add(property!);
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Visibility(
+                                        visible: isCompareActive,
+                                        child: Positioned(
+                                          left: 8.w,
+                                          top: 8.h,
+                                          child: Container(
+                                            padding: EdgeInsets.zero,
+                                            child: Transform.scale(
+                                              scale: 1.5,
+                                              child: Checkbox(
+                                                value: compareProperty.contains(property),
+                                                checkColor: Colors.white, // check mark color
+                                                fillColor: WidgetStateProperty.resolveWith<Color>((
+                                                    Set<WidgetState> states,
+                                                    ) {
+                                                  if (states.contains(WidgetState.selected)) {
+                                                    return AppColors.primaryColor; // filled when checked
+                                                  }
+                                                  return Colors.white; // white background before selected
+                                                }),
+                                                side: const BorderSide(
+                                                  color: Colors.black,
+                                                  width: 2,
+                                                ), // border for white box
+                                                onChanged: (value) {
+                                                  setState(() {
+                                                    if (value!) {
+                                                      compareProperty.add(property!);
+                                                    } else {
+                                                      compareProperty.remove(property);
+                                                    }
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      24.verticalSpace,
+                    ],
+                  );
+                },)
+
+              ] : [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text("Tell us your experience!",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
+                ),
+                12.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text("Was the owner polite, respectful, and professionally presented?",style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),),
+                ),
+                24.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    spacing: 16,
+                    children: List.generate(5, (index) {
+                      if (index < rating) {
+                        return GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              rating = index + 1;
+                            });
+                          },
+                          child: SvgIcon(assetPath: ImagePath.starFilledIcon,height: 44.h,width: 46.w,),
+                        );
+                      }
+                      return GestureDetector( onTap: () {
+                        setState(() {
+                          rating = index + 1;
+                        });
+                      },child: SvgIcon(assetPath: ImagePath.starOutLineIcon,height: 44.h,width: 46.w,));
+                      // return Icon(Icons.star_border_rounded,size: 52,color: AppColors.activeBorderColor,);
+                    },),
+                  ),
+                ),
+                32.verticalSpace,
+                GridView.builder(
+                  shrinkWrap: true,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  itemCount: 6,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisExtent: 48.h,
+                      crossAxisSpacing: 15,
+                      mainAxisSpacing: 8), itemBuilder: (context, index) {
+                  bool isSelected = selectedReviews.contains(index);
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        if (selectedReviews.contains(index)) {
+                          selectedReviews.remove(index);
+                        } else {
+                          selectedReviews.add(index);
+                        }
+                      });
+                    },
+                    child: Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(48.r),
+                        color: isSelected ? AppColors.selectedBGColor : null,
+                        border: isSelected ? Border.all(color: AppColors.activeBorderColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5),
+                      ),
+                      child: Text("Friendly & Helpful",style: AppTextStyleSU.regular14(AppColors.primaryText,textHeight: 20/14),),
+                    ),
+                  );
+                },)
+              ],
+            )
+          ],
+        ),
+      ),
+      bottomNavigationBar: isReviewSubmitted ? null : Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 42),
+        child: AppCommonButton(
+          isDisabled: selectedReviews.isEmpty,
+          text: "Submit your review", onPressed: () {
+            setState(() {
+              isReviewSubmitted = true;
+            });
+            // ToDO: replace with actual property ID
+            context.read<ScheduleTourCubit>().fetchSimilarProperties(staticPropertyID??'');
+            showDialog(context: context, builder: (context) => _ThankReviewDialog(),);
+            // Navigator.pop(context,rating);
+        },),
+      ),
+    );
+  }
+}
+
+class _ThankReviewDialog extends StatelessWidget {
+  const _ThankReviewDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.expand(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 16.w),
+              padding: EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24.r),
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: Text("Thanks for sharing your feedback!",style: AppTextStyleSU.semiBold20(AppColors.primaryText,textHeight: 24/20),)),
+                      70.horizontalSpace,
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(7.0),
+                          child: SvgIcon(
+                            assetPath: ImagePath.closeIcon,
+                            height: 14.h,
+                            width: 14.w,
+                            color: AppColors.primaryColor,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  16.verticalSpace,
+                  Text("Your ratings help us connect tenants with better hosts and properties.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 24/16),)
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+

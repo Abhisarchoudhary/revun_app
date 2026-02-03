@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+
+class ChooseLanguageView extends StatefulWidget {
+  ChooseLanguageView({super.key});
+
+  @override
+  State<ChooseLanguageView> createState() => _ChooseLanguageViewState();
+}
+
+class _ChooseLanguageViewState extends State<ChooseLanguageView> {
+  final List languageList = [
+    {
+      "language": "English",
+      "icon": ImagePath.englishLanguageIcon,
+    },
+    {
+      "language": "Spanish",
+      "icon": ImagePath.spanishLanguageIcon,
+    },
+    {
+      "language": "French",
+      "icon": ImagePath.frenchLanguageIcon,
+    },
+    {
+      "language": "German",
+      "icon": ImagePath.germanLanguageIcon,
+    },
+    {
+      "language": "Chinese",
+      "icon": ImagePath.chineseLanguageIcon,
+    },
+    {
+      "language": "Japanese",
+      "icon": ImagePath.japaneseLanguageIcon,
+    },
+  ];
+
+  int? selectedLanguageIndex;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppbar(title: "Choose Language"),
+      bottomNavigationBar: Visibility(
+        visible: selectedLanguageIndex != null,
+        replacement: SizedBox.shrink(),
+        child: SafeArea(
+            child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.h),
+          child: AppCommonButton(text: "Save", onPressed: () => NavigationService.goBack),
+          ),
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            24.verticalSpace,
+            // Text("Choose Preferred Language",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
+            RichText(text: TextSpan(
+              text: "Choose Preferred ",
+              style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+              children: [
+                TextSpan(
+                  text: "Language",
+                  style: AppTextStyleSU.semiBold24(AppColors.blueSegment)
+                )
+              ]
+            ),),
+
+            16.verticalSpace,
+            Text("Select your language and RYPM will update chat, help, and listings so it feels just like home.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.5),),
+            Visibility(visible: selectedLanguageIndex != null,replacement: 24.verticalSpace,child:12.verticalSpace),
+            Visibility(visible: selectedLanguageIndex != null,child: Text("Your Selection",style: AppTextStyleSU.semiBold18(AppColors.primaryText),)),
+            Visibility(visible: selectedLanguageIndex != null,child: 12.verticalSpace),
+            selectedLanguageIndex != null ? Container(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.primaryText),
+                borderRadius: BorderRadius.circular(48.r),
+              ),
+              child: Row(
+                children: [
+                  Image.asset(languageList[selectedLanguageIndex!]['icon'],height: 32.h,width: 32.h,),
+                  12.horizontalSpace,
+                  Text(languageList[selectedLanguageIndex!]['language'],style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+                  const Spacer(),
+                  Container(
+                    height: 16.h,
+                    width: 16.w,
+                    decoration: BoxDecoration(
+                        color: AppColors.primaryText,
+                        border: Border.all(color: AppColors.primaryText),
+                        shape: BoxShape.circle
+                    ),
+                    child: Icon(Icons.check,color: Colors.white,size: 13.sp),
+                  ),
+                  8.horizontalSpace
+                ],
+              ),
+            ) : SizedBox.shrink(),
+            Visibility(visible: selectedLanguageIndex != null,child: 24.verticalSpace),
+            Text("All Language",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+            12.verticalSpace,
+            AppTextField(
+              hintText: "Search Here",
+              borderRadius: 8.r,
+              borderColor: AppColors.fieldBorderColor,
+              hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
+              prefixIcon: Padding(
+                padding: EdgeInsets.only(left: 16.w),
+                child: SvgPicture.asset(ImagePath.newSearchIcon,height: 16.h,width: 15.h,fit: BoxFit.fill,),
+              ),
+              prefixIconConstraints: BoxConstraints(maxHeight: 24, maxWidth: 40.w),
+            ),
+            16.verticalSpace,
+            Expanded(
+              child: ListView.separated(
+                shrinkWrap: true,
+                itemCount: languageList.length,
+                separatorBuilder: (context, index) => 4.verticalSpace,
+                itemBuilder: (context, index) {
+                  final isSelected = selectedLanguageIndex == index;
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedLanguageIndex = index;
+                      });
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        border: isSelected ? Border.all(color: AppColors.primaryText) : null,
+                        borderRadius: BorderRadius.circular(48.r),
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset(languageList[index]['icon'],height: 32.h,width: 32.h,),
+                          12.horizontalSpace,
+                          Text(languageList[index]['language'],style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+                          const Spacer(),
+                          Container(
+                            height: 16.h,
+                            width: 16.w,
+                            decoration: BoxDecoration(
+                                color: isSelected ? AppColors.primaryText : null,
+                              border: Border.all(color: AppColors.primaryText),
+                              shape: BoxShape.circle
+                            ),
+                            child: isSelected ? Icon(Icons.check,color: Colors.white,size: 13.sp,) : null,
+                          ),
+                          8.horizontalSpace
+                        ],
+                      ),
+                    ),
+                  );
+                },),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

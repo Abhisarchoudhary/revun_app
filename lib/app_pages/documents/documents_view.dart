@@ -1,0 +1,825 @@
+import 'dart:ui';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
+import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
+import 'package:rypm_app/app_pages/documents/pages/bank_statements/bank_statements_image_editor_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/direct_deposit_from/direct_deposit_form_page.dart'
+    hide DeleteDialog;
+import 'package:rypm_app/app_pages/documents/pages/flexible_image_widget.dart';
+import 'package:rypm_app/app_pages/documents/pages/government/government_camera_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/income_verification/income_newPage.dart';
+import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_newPage.dart';
+import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/step_indicator.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+import '../../common_widget/app_loader.dart';
+import '../source_of_income/cubit/source_of_icome_cubit.dart';
+import '../source_of_income/cubit/source_of_income_state.dart';
+
+part 'pages/government/canadian_id_info_dialog.dart';
+part 'pages/government/government_ids_dialog.dart';
+part 'pages/government/secondary_id_info_dialog.dart';
+part 'widgets/doc_dialog_row.dart';
+part 'widgets/doc_row.dart';
+
+class DocumentsView extends StatefulWidget {
+  const DocumentsView({super.key});
+
+  @override
+  State<DocumentsView> createState() => _DocumentsViewState();
+}
+
+class _DocumentsViewState extends State<DocumentsView> {
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeDocuments();
+  }
+
+  Future<void> _initializeDocuments() async {
+    // First, initialize the documents structure
+    context.read<DocumentsCubit>().init();
+
+    // Then load documents from API
+    await context.read<DocumentsCubit>().loadDocumentsFromAPI(context);
+    await context.read<SourceOfIncomeCubit>().loadAllIncomeData();
+    setState(() {
+      _isLoading = false;
+    });
+  }
+
+  bool _hasSelfEmployedIncome() {
+    try {
+      final sourceOfIncomeCubit = context.read<SourceOfIncomeCubit>();
+      final incomeList = sourceOfIncomeCubit.state.sourceOfIncomeList ?? [];
+
+      print("-----${incomeList}");
+      return incomeList.any(
+        (income) =>
+            income.sourceOfIncomeType == SourceOfIncomeType.selfEmployed,
+      );
+    } catch (e) {
+      print('Error checking self-employed income: $e');
+      return false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Scaffold(
+        appBar: CommonAppbar(title: "Documents Vault"),
+        body: Center(child: AppLoader()),
+      );
+    }
+    return Scaffold(
+      appBar: CommonAppbar(
+        title: "Documents Vault",
+        // actions: [
+        //   TextButton(
+        //     onPressed: () {
+        //       Navigator.pop(context);
+        //       NavigationService.navigateTo(AppRoutes.introductoryVideoView);
+        //     },
+        //     child: Text(
+        //       "Skip",
+        //       style: AppTextStyleSU.regular14(
+        //         AppColors.primaryColor,
+        //         isUnderline: true,
+        //       ),
+        //     ),
+        //   ),
+        // ],
+      ),
+      body: BlocBuilder<DocumentsCubit, DocumentsState>(
+        builder: (context, state) {
+          // Calculate document counts
+          int governmentIdCount = _getGovernmentIdCount(state);
+          int payStubsCount = _getPayStubsCount(state);
+          int vehicleCount = _getVehicleDocsCount(state);
+          int incomeVerificationCount = _getIncomeVerificationCount(state);
+          int bankStatementsCount = _getBankStatementsCount(state);
+
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                20.verticalSpace,
+                Image.asset(
+                  ImagePath.personalDocumentsImage,
+                  height: 220.h,
+                  width: double.infinity,
+                  // width: 393.w,
+                  fit: BoxFit.cover,
+                ),
+
+                32.verticalSpace,
+
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Personal",
+                        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                      ),
+
+                      20.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        assetPath: ImagePath.governmentIdIcon,
+                        iconHeight: 32.h,
+                        iconWidth: 32.w,
+                        // currentStep: 0,
+                        totalSteps: 2,
+                        currentStep: (governmentIdCount / 2).round(),
+                        status:
+                            governmentIdCount == 4
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Government ID",
+                        onTileTap: () {
+                          isGovernmentIdTileTapped = true;
+                          NavigationService.navigateTo(
+                            AppRoutes.idSelectionView,
+                          );
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return DocumentsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                        },
+                        onIconTap: () {
+                          // context.read<DocumentsCubit>().openGovernmentIDsDialog(
+                          //   context,
+                          // );
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return DocumentsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        assetPath: ImagePath.immigrationDocumentIcon,
+                        iconHeight: 32.h,
+                        iconWidth: 32.w,
+                        // currentStep: 0,
+                        totalSteps: 2,
+                        currentStep: (governmentIdCount / 2).round(),
+                        status:
+                            governmentIdCount == 4
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Immigration",
+                        onTileTap: () {
+                          NavigationService.navigateTo(
+                            AppRoutes.immigrationPage,
+                          );
+                        },
+                        onIconTap: () {
+                          // context.read<DocumentsCubit>().openGovernmentIDsDialog(
+                          //   context,
+                          // );
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return DocumentsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        assetPath: ImagePath.creditReportIcon,
+                        iconHeight: 32.h,
+                        iconWidth: 32.w,
+                        // currentStep: 0,
+                        totalSteps: 2,
+                        currentStep: (governmentIdCount / 2).round(),
+                        status:
+                            governmentIdCount == 4
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Credit report",
+                        onTileTap: () {},
+                        onIconTap: () {
+                          // context.read<DocumentsCubit>().openGovernmentIDsDialog(
+                          //   context,
+                          // );
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return DocumentsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                        },
+                      ),
+                      16.verticalSpace,
+
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        assetPath: ImagePath.incomeVerificationLetterIcon,
+                        iconHeight: 28.h,
+                        iconWidth: 28.w,
+                        currentStep: incomeVerificationCount,
+                        totalSteps: 2,
+                        status:
+                            incomeVerificationCount == 2
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Income verification letter",
+                        onTileTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return IncomeNewPageView();
+                              },
+                            ),
+                          );
+                          // context
+                          //     .read<DocumentsCubit>()
+                          //     .openIncomeVerificationPreviewPage(context);
+                        },
+                        onIconTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return IncomeNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          // context
+                          //     .read<DocumentsCubit>()
+                          //     .openIncomeVerificationDialog(context);
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        assetPath: ImagePath.payStubs,
+                        iconHeight: 32.h,
+                        iconWidth: 32.w,
+                        currentStep: (payStubsCount / 2).round(),
+                        totalSteps: 3,
+                        status:
+                            payStubsCount == 6
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Pay stubs",
+                        onTileTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return PayStubsNewPageView();
+                              },
+                            ),
+                          );
+                          // context.read<DocumentsCubit>().openPayStubsPreviewPage(
+                          //   context,
+                          // );
+                        },
+                        onIconTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return PayStubsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          // context.read<DocumentsCubit>().openPayStubsDialog(
+                          //   context,
+                          // );
+                        },
+                      ),
+
+                      16.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        iconHeight: 21.33.h,
+                        iconWidth: 26.67.w,
+                        assetPath: ImagePath.ownershipVehicle,
+                        currentStep: vehicleCount,
+                        totalSteps: 2,
+                        status:
+                            vehicleCount == 2
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Ownership of vehicle",
+                        onIconTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return VehicleNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          // context.read<DocumentsCubit>().openVehicleIDsDialog(
+                          //   context,
+                          // );
+                        },
+                        onTileTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return VehicleNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          context.read<DocumentsCubit>().openVehiclePreviewPage(
+                            context,
+                          );
+                        },
+                      ),
+
+                      16.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        iconHeight: 24.h,
+                        iconWidth: 24.w,
+                        assetPath: ImagePath.bankDetailsIcon,
+                        currentStep: bankStatementsCount,
+                        totalSteps: 3,
+                        status:
+                            bankStatementsCount == 3
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Bank statements",
+                        onTileTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return BankStatementsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          context
+                              .read<DocumentsCubit>()
+                              .openBankStatementsPreviewPage(context);
+                        },
+                        onIconTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return BankStatementsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          // context.read<DocumentsCubit>().openBankStatementsDialog(
+                          //   context,
+                          // );
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color: AppColors.primaryColor,
+                        iconHeight: 28.67.h,
+                        iconWidth: 27.39.w,
+                        assetPath: ImagePath.directDepositIcon,
+                        currentStep: bankStatementsCount,
+                        totalSteps: 3,
+                        status:
+                            bankStatementsCount == 3
+                                ? DocumentStatus.verified
+                                : DocumentStatus.required,
+                        title: "Direct deposit form",
+                        onTileTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return DirectDepositFormPage();
+                              },
+                            ),
+                          );
+                          // context
+                          //     .read<DocumentsCubit>()
+                          //     .openBankStatementsPreviewPage(context);
+                        },
+                        onIconTap: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) {
+                          //       return BankStatementsNewPageView();
+                          //     },
+                          //   ),
+                          // );
+                          // context.read<DocumentsCubit>().openBankStatementsDialog(
+                          //   context,
+                          // );
+                        },
+                      ),
+                      40.verticalSpace,
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          RichText(
+                            text: TextSpan(
+                              text: "Corporate",
+                              style: AppTextStyleSU.semiBold24(
+                                _hasSelfEmployedIncome()
+                                    ? AppColors.primaryColor
+                                    : AppColors.activeBorderColor,
+                              ),
+                              children: [],
+                            ),
+                          ),
+                          // SvgIcon(assetPath: ImagePath.downIcon),
+                        ],
+                      ),
+                      30.verticalSpace,
+                      // InkWell(
+                      //   borderRadius: BorderRadius.circular(24.r),
+                      //   onTap: () {
+                      //     ScaffoldMessenger.of(context).showSnackBar(
+                      //       SnackBar(
+                      //         content: const Text(
+                      //           "This feature is under development",
+                      //           style: TextStyle(color: Colors.white),
+                      //         ),
+                      //         backgroundColor: Colors.black, // you can change color
+                      //         behavior: SnackBarBehavior.floating,
+                      //         shape: RoundedRectangleBorder(
+                      //           borderRadius: BorderRadius.circular(8.r),
+                      //         ),
+                      //         duration: const Duration(seconds: 2),
+                      //       ),
+                      //     );
+                      //     // Handle document tap
+                      //   },
+                      //   child: Container(
+                      //     height: 62.h,
+                      //     padding: EdgeInsets.symmetric(horizontal: 8.w),
+                      //     decoration: BoxDecoration(
+                      //       border: Border.all(
+                      //         color: AppColors.disableButtonColor,
+                      //         width: 1.5.w,
+                      //       ),
+                      //       borderRadius: BorderRadius.circular(24.r),
+                      //     ),
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //       crossAxisAlignment: CrossAxisAlignment.center,
+                      //       children: [
+                      //         Row(
+                      //           children: [
+                      //             Text(
+                      //               "Credit report",
+                      //               style: AppTextStyleSU.regular18(
+                      //                 AppColors.primaryText,
+                      //               ),
+                      //             ),
+                      //           ],
+                      //         ),
+                      //         Row(
+                      //           children: [
+                      //             Text(
+                      //               "Required",
+                      //               style: AppTextStyleSU.regular12(
+                      //                 AppColors.errorColor,
+                      //               ).copyWith(fontStyle: FontStyle.italic),
+                      //             ),
+                      //             12.horizontalSpace,
+                      //             Container(
+                      //               padding: EdgeInsets.only(
+                      //                 top: 5.h,
+                      //                 bottom: 5.h,
+                      //                 left: 10.w,
+                      //                 right: 6.w,
+                      //               ),
+                      //               // padding: EdgeInsets.symmetric(
+                      //               //   vertical: 5.h,
+                      //               //   horizontal: 6.w,
+                      //               // ),
+                      //               decoration: BoxDecoration(
+                      //                 color: AppColors.primaryColor,
+                      //                 borderRadius: BorderRadius.circular(24.r),
+                      //               ),
+                      //               child: Row(
+                      //                 children: [
+                      //                   Text(
+                      //                     "Order Report",
+                      //                     style: AppTextStyleSU.semiBold14(
+                      //                       AppColors.textWhiteColor,
+                      //                     ),
+                      //                   ),
+                      //                   8.horizontalSpace,
+                      //                   Container(
+                      //                     width: 34.w,
+                      //                     height: 30.h,
+                      //                     decoration: BoxDecoration(
+                      //                       color: AppColors.textWhiteColor,
+                      //                       borderRadius: BorderRadius.circular(
+                      //                         16.r,
+                      //                       ),
+                      //                       // shape: BoxShape.circle, // circular shape
+                      //                     ),
+                      //                     alignment: Alignment.center,
+                      //                     // center text inside
+                      //                     child: Padding(
+                      //                       padding: EdgeInsets.all(4.w),
+                      //                       child: Text(
+                      //                         "\$19",
+                      //                         style: AppTextStyleSU.semiBold14(
+                      //                           AppColors.blackColor,
+                      //                         ),
+                      //                       ),
+                      //                     ),
+                      //                   ),
+                      //                 ],
+                      //               ),
+                      //             ),
+                      //           ],
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+
+                      // 16.verticalSpace,
+                      DocRow(
+                        iconHeight: 26.67.h,
+                        iconWidth: 24.w,
+                        assetPath: ImagePath.vehicleDocs,
+                        currentStep: 0,
+                        totalSteps: 1,
+                        color:
+                            _hasSelfEmployedIncome()
+                                ? AppColors.primaryColor
+                                : AppColors.activeBorderColor,
+                        status: DocumentStatus.required,
+                        title: "Articles of Incorporation",
+                        onIconTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        onTileTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color:
+                            _hasSelfEmployedIncome()
+                                ? AppColors.primaryColor
+                                : AppColors.activeBorderColor,
+                        iconHeight: 26.67.h,
+                        iconWidth: 24.w,
+                        assetPath: ImagePath.hSTTaxNumber,
+                        currentStep: 0,
+                        totalSteps: 1,
+                        status: DocumentStatus.required,
+                        title: "HST/tax number",
+                        onIconTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        onTileTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color:
+                            _hasSelfEmployedIncome()
+                                ? AppColors.primaryColor
+                                : AppColors.activeBorderColor,
+                        iconHeight: 32.h,
+                        iconWidth: 32.w,
+                        assetPath: ImagePath.financialStatements,
+                        currentStep: 1,
+                        totalSteps: 2,
+                        status: DocumentStatus.required,
+                        title: "Financial statements",
+                        onIconTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        onTileTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                      16.verticalSpace,
+                      DocRow(
+                        color:
+                            _hasSelfEmployedIncome()
+                                ? AppColors.primaryColor
+                                : AppColors.activeBorderColor,
+                        iconHeight: 24.h,
+                        iconWidth: 24.w,
+                        assetPath: ImagePath.bankDetails,
+                        currentStep: 1,
+                        totalSteps: 3,
+                        status: DocumentStatus.required,
+                        title: "Bank statements",
+                        onIconTap: () {},
+                        onTileTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                "This feature is under development",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              backgroundColor:
+                                  Colors.black, // you can change color
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                      45.verticalSpace,
+                      // Padding(
+                      //   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                      //   child: AppCommonButtonContainer(
+                      //     height: 50.h,
+                      //     onPressed: () {
+                      //       Navigator.pop(context);
+                      //       NavigationService.navigateTo(
+                      //         AppRoutes.introductoryVideoView,
+                      //       );
+                      //     },
+                      //     text: "Save & Next",
+                      //     borderRadius: BorderRadius.circular(16.r),
+                      //     backgroundColor: AppColors.primaryColor,
+                      //     textColor: AppColors.textWhiteColor,
+                      //   ),
+                      // ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  int _getGovernmentIdCount(DocumentsState state) {
+    int count = 0;
+    if (state.governmentIds?.canadianIdFront != null) count++;
+    if (state.governmentIds?.canadianIdBack != null) count++;
+    if (state.governmentIds?.secondaryIdFront != null) count++;
+    if (state.governmentIds?.secondaryIdBack != null) count++;
+    return count;
+  }
+
+  int _getPayStubsCount(DocumentsState state) {
+    int count = 0;
+    for (var doc in state.payStubsDocsList ?? []) {
+      if (doc.payStubs1 != null) count++;
+      if (doc.payStubs2 != null) count++;
+      if (doc.payStubs3 != null) count++;
+    }
+    return count;
+  }
+
+  int _getVehicleDocsCount(DocumentsState state) {
+    int count = 0;
+    for (var doc in state.vehicleDocsList ?? []) {
+      if (doc.vehicleDoc != null) count++;
+    }
+    return count;
+  }
+
+  int _getIncomeVerificationCount(DocumentsState state) {
+    int count = 0;
+    for (var doc in state.incomeVerificationList ?? []) {
+      if (doc.incomeVerificationDoc != null) count++;
+    }
+    return count;
+  }
+
+  int _getBankStatementsCount(DocumentsState state) {
+    int count = 0;
+    for (var doc in state.bankStatementsList ?? []) {
+      if (doc.bankStatementDoc != null) count++;
+    }
+    return count;
+  }
+}

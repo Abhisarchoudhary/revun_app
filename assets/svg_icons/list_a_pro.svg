@@ -1,0 +1,23 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.75" y="0.75" width="30.5" height="30.5" rx="15.25" fill="#001D3D" fill-opacity="0.3"/>
+<rect x="0.75" y="0.75" width="30.5" height="30.5" rx="15.25" stroke="url(#paint0_linear_7432_14180)" stroke-width="1.5"/>
+<mask id="mask0_7432_14180" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="8" width="16" height="16">
+<path d="M23.9844 23.9844V8.01562H8.01562V23.9844H23.9844Z" fill="white" stroke="white" stroke-width="0.03125"/>
+</mask>
+<g mask="url(#mask0_7432_14180)">
+<path d="M21.625 11.6338V22.6245C21.625 23.1222 21.2215 23.5256 20.7239 23.5256H11.2761C10.7785 23.5256 10.375 23.1222 10.375 22.6245V9.36426C10.375 8.86657 10.7785 8.46313 11.2761 8.46313H18.4543C18.6933 8.46313 18.9225 8.55807 19.0915 8.72704L21.3611 10.9966C21.5301 11.1656 21.625 11.3948 21.625 11.6338Z" stroke="white" stroke-width="0.9375" stroke-miterlimit="10"/>
+<path d="M21.5631 11.3555H19.2618C18.9878 11.3555 18.7656 11.1333 18.7656 10.8593V8.55806" stroke="white" stroke-width="0.9375" stroke-miterlimit="10"/>
+<path d="M17.8232 18.4941H14.1731C13.7971 18.4941 13.4922 18.1892 13.4922 17.8132V15.1015C13.4922 15.0654 13.5078 15.031 13.535 15.0073L15.9158 12.929C15.963 12.8879 16.0333 12.8879 16.0804 12.929L18.4613 15.0073C18.4885 15.031 18.5041 15.0654 18.5041 15.1015V17.8132C18.5041 18.1892 18.1993 18.4941 17.8232 18.4941Z" stroke="white" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round"/>
+<path d="M15.2188 16.1654V18.4941" stroke="white" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round"/>
+<path d="M16.7812 16.1656V16.8926" stroke="white" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round"/>
+<path d="M17.6719 14.3242V12.673" stroke="white" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round"/>
+<path d="M13.4922 20.2207H18.5041" stroke="white" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round"/>
+<path d="M14.4297 21.627H17.5666" stroke="white" stroke-width="0.9375" stroke-miterlimit="10" stroke-linecap="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_7432_14180" x1="1.11719" y1="6.22222" x2="16" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

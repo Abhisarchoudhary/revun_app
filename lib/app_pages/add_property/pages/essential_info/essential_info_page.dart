@@ -1,0 +1,561 @@
+import 'dart:ui';
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/add_property/pages/parking_storage/parking_storage_page.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/app_toast.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+
+class EssentialInfoPage extends StatefulWidget {
+  const EssentialInfoPage({super.key});
+
+  @override
+  State<EssentialInfoPage> createState() => _EssentialInfoPageState();
+}
+
+class _EssentialInfoPageState extends State<EssentialInfoPage> {
+  String? _selectedBedrooms;
+  String? _selectedBathrooms;
+  final TextEditingController _squareFeetController = TextEditingController();
+  DateTime? _selectedDate;
+
+  final List<String> _bedroomOptions = [
+    '1',
+    '1 + Den',
+    '2',
+    '2 + Den',
+    '3',
+    '3 + Den',
+    '4',
+    '4 + Den',
+    '5',
+    '5 + Den',
+    '6',
+    '6 + Den',
+    '7',
+    '7 + Den',
+    '8',
+    '8 + Den',
+    '9',
+    '9 + Den',
+    '10',
+    '10 + Den',
+  ];
+  final List<String> _bathroomOptions = [
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '10',
+  ];
+
+  bool get _isFormValid =>
+      _selectedBedrooms != null &&
+      _selectedBathrooms != null &&
+      _squareFeetController.text.isNotEmpty &&
+      _selectedDate != null;
+
+  @override
+  void dispose() {
+    _squareFeetController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(title: "Essential Info"),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Title Section
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        24.verticalSpace,
+                        _buildTitleSection(),
+                        24.verticalSpace,
+                      ],
+                    ),
+                  ),
+                  // Hero Image with overlapping form
+                  _buildHeroWithForm(),
+                ],
+              ),
+            ),
+          ),
+          _buildBottomSection(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTitleSection() {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: RichText(
+        text: TextSpan(
+          style: AppTextStyleSU.semiBold24(
+            AppColors.primaryColor,
+            textHeight: 1.2, // 120% as per Figma
+          ),
+          children: [
+            const TextSpan(text: "Basic info of "),
+            TextSpan(
+              text: "property",
+              style: AppTextStyleSU.semiBold24(
+                AppColors.blueSegment,
+                textHeight: 1.2, // 120% as per Figma
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeroWithForm() {
+    return Stack(
+      children: [
+        // Hero Image
+        Column(
+          children: [
+            SizedBox(
+              width: double.infinity,
+              height: 200.h,
+              child: Image.asset(
+                ImagePath.bedroomBasicInfo,
+                fit: BoxFit.cover,
+              ),
+            ),
+            // Spacer for form section
+            SizedBox(height: 280.h),
+          ],
+        ),
+        // Frosted glass form section overlapping the image
+        Positioned(
+          top: 160.h,
+          left: 0,
+          right: 0,
+          child: _buildFormSection(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFormSection() {
+    return ClipRRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 7.5, sigmaY: 7.5),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.w),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.8),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "You will add more details later.",
+                style: AppTextStyleSU.regular16(
+                  const Color(0xFF6A7282),
+                  textHeight: 16 / 16,
+                ),
+              ),
+              24.verticalSpace,
+              // Bedrooms
+              _buildFormField(
+                iconPath: ImagePath.newBedroom,
+                label: "Bedrooms",
+                child: _buildDropdown(
+                  value: _selectedBedrooms,
+                  hint: "Select",
+                  items: _bedroomOptions,
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedBedrooms = value;
+                    });
+                  },
+                ),
+              ),
+              16.verticalSpace,
+              // Bathrooms
+              _buildFormField(
+                iconPath: ImagePath.newBathroom,
+                label: "Bathrooms",
+                child: _buildDropdown(
+                  value: _selectedBathrooms,
+                  hint: "Select",
+                  items: _bathroomOptions,
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedBathrooms = value;
+                    });
+                  },
+                ),
+              ),
+              16.verticalSpace,
+              // Square Feet
+              _buildFormField(
+                iconPath: ImagePath.newSquareFeet,
+                label: "Square feet",
+                child: _buildTextField(
+                  controller: _squareFeetController,
+                  hint: "Enter",
+                  suffix: "sqft.",
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+              16.verticalSpace,
+              // Available Date
+              _buildFormField(
+                iconPath: ImagePath.newCalendar,
+                label: "Available Date",
+                child: _buildDatePicker(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFormField({
+    required String iconPath,
+    required String label,
+    required Widget child,
+  }) {
+    return Row(
+      children: [
+        SizedBox(
+          height: 40.h,
+          width: 40.w,
+          child: Center(
+            child: Image.asset(
+              iconPath,
+              height: 32.h,
+              width: 32.w,
+            ),
+          ),
+        ),
+        12.horizontalSpace,
+        SizedBox(
+          width: 100.w, // Increased to fit "Available Date"
+          child: Text(
+            label,
+            style: AppTextStyleSU.regular16(
+              AppColors.primaryColor,
+              textHeight: 26 / 16,
+            ),
+          ),
+        ),
+        16.horizontalSpace, // Space between label and input
+        Expanded(child: child),
+      ],
+    );
+  }
+
+  Widget _buildDropdown({
+    required String? value,
+    required String hint,
+    required List<String> items,
+    required ValueChanged<String?> onChanged,
+  }) {
+    // Shared border style for consistency
+    var border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(
+        color: const Color(0xFFF3F4F6),
+        width: 1.5,
+      ),
+    ); 
+    
+    // Focused border style - keep same color to avoid "weird blue border"
+    var focusedBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(
+        color: const Color(0xFFF3F4F6), // Keep same as enabled
+        width: 1.5,
+      ),
+    );
+
+    return SizedBox(
+      height: 50.h,
+      child: DropdownButtonFormField2<String>(
+        isExpanded: true,
+        value: value,
+        iconStyleData: IconStyleData(
+          icon: Container(
+            margin: EdgeInsets.only(right: 16.w),
+            width: 12.w,
+            child: SvgIcon(
+              assetPath: ImagePath.downArrowIcon,
+            ),
+          ),
+        ),
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+          border: border,
+          enabledBorder: border,
+          focusedBorder: focusedBorder,
+          filled: true,
+          fillColor: Colors.white,
+        ),
+        hint: Text(
+          hint,
+          style: AppTextStyleSU.regular16(
+            const Color(0xFF9AA2B0),
+            textHeight: 16 / 16,
+          ),
+        ),
+        items: items.map((item) {
+          return DropdownMenuItem<String>(
+            value: item,
+            child: Text(
+              item,
+              style: AppTextStyleSU.regular16(
+                AppColors.primaryColor,
+                textHeight: 16 / 16,
+              ),
+            ),
+          );
+        }).toList(),
+        onChanged: onChanged,
+        dropdownStyleData: DropdownStyleData(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(15.r),
+            color: Colors.white,
+          ),
+        ),
+        menuItemStyleData: MenuItemStyleData(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String hint,
+    String? suffix,
+    TextInputType? keyboardType,
+  }) {
+    return Container(
+      height: 50.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: const Color(0xFFF3F4F6),
+          width: 1.5,
+        ),
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: controller,
+              keyboardType: keyboardType,
+              style: AppTextStyleSU.regular16(
+                AppColors.primaryColor,
+                textHeight: 16 / 16,
+              ),
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                hintText: hint,
+                hintStyle: AppTextStyleSU.regular16(
+                  const Color(0xFF9AA2B0),
+                  textHeight: 16 / 16,
+                ),
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+              onChanged: (_) => setState(() {}),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
+              ],
+            ),
+          ),
+          if (suffix != null)
+            Text(
+              suffix,
+              style: AppTextStyleSU.regular14(
+                const Color(0xFF6A7282),
+                textHeight: 16 / 14,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDatePicker() {
+    return GestureDetector(
+      onTap: () async {
+        final date = await showDatePicker(
+          context: context,
+          initialDate: _selectedDate ?? DateTime.now().add(const Duration(days: 1)),
+          firstDate: DateTime.now().add(const Duration(days: 1)), // Only future dates, not today
+          lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
+          builder: (context, child) {
+            return Theme(
+              data: Theme.of(context).copyWith(
+                colorScheme: ColorScheme.light(
+                  primary: AppColors.primaryColor,
+                  onPrimary: Colors.white,
+                  surface: Colors.white,
+                  onSurface: AppColors.primaryColor,
+                ),
+              ),
+              child: child!,
+            );
+          },
+        );
+        if (date != null) {
+          setState(() {
+            _selectedDate = date;
+          });
+        }
+      },
+      child: Container(
+        height: 50.h,
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: const Color(0xFFF3F4F6),
+            width: 1.5,
+          ),
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                _selectedDate != null
+                    ? DateFormat('dd/MM/yyyy').format(_selectedDate!)
+                    : "Choose date",
+                style: AppTextStyleSU.regular16(
+                  _selectedDate != null
+                      ? AppColors.primaryColor
+                      : const Color(0xFF9AA2B0),
+                  textHeight: 16 / 16,
+                ),
+              ),
+            ),
+            SvgIcon(
+              assetPath: ImagePath.calenderIcon,
+              height: 20.w,
+              width: 20.w,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottomSection() {
+    return Container(
+      height: 110.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+      ),
+      child: Column(
+        children: [
+          12.verticalSpace,
+          AppCommonButtonContainer(
+            text: "Next",
+            height: 50.h,
+            onPressed: _isFormValid
+                ? () {
+                    context.read<AddPropertyCubit>().saveEssentialInfo(
+                          selectedNumberOfBedrooms: _selectedBedrooms,
+                          selectedNumberOfBathrooms: _selectedBathrooms,
+                          squareFeet: _squareFeetController.text,
+                          availableDate: _selectedDate,
+                        );
+                    // Check if property type requires manual parking input
+                    final cubit = context.read<AddPropertyCubit>();
+                    final propertyType = cubit.state.selectedPropertyType?.displayName ?? '';
+                    final showManualParkingInput = propertyType == 'Room' ||
+                        propertyType.contains('Laneway') ||
+                        propertyType.contains('Coach') ||
+                        propertyType == 'Condominium' ||
+                        propertyType.contains('Apartment');
+                    // Navigate to next step
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ParkingStoragePage(
+                          showManualParkingInput: showManualParkingInput,
+                        ),
+                      ),
+                    );
+                  }
+                : () {
+                    ToastUtil.showToast(
+                      "Please fill all fields",
+                      type: ToastType.info,
+                    );
+                  },
+            borderRadius: BorderRadius.circular(16.r),
+            borderColor: Colors.transparent,
+            backgroundColor: _isFormValid
+                ? AppColors.primaryColor
+                : const Color(0xFFE5E7EB),
+            textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
+          ),
+          12.verticalSpace,
+          _buildProgressBar(),
+          16.verticalSpace,
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProgressBar() {
+    return Row(
+      children: List.generate(6, (index) {
+        final isFirstSegment = index == 0;
+        return Expanded(
+          child: Container(
+            height: 4.h,
+            margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
+            decoration: BoxDecoration(
+              color: isFirstSegment
+                  ? AppColors.primaryColor
+                  : const Color(0xFFE5E7EB),
+              borderRadius: BorderRadius.circular(4.75.r),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+}

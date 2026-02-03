@@ -1,0 +1,79 @@
+class ApiUrl {
+  const ApiUrl._();
+  static String domain = 'http://3.99.189.70:3000';
+  // static String imageBaseUrl = 'https://tenantportal.royalyorkpropertymanagement.ca/';
+  static String midUrl = '/api/v2';
+
+  static String get baseUrl => domain + midUrl;
+
+  // static createAPIUrl(String endPoint) => baseUrl + endPoint;
+
+  /// -------------------------  Property -------------------------
+  // static String get propertiesUrl => '/properties';
+  static String get propertiesUrl => '/properties2';
+  static String get propertyDetailsUrl => '/properties2';
+  static String get propertyOccupancyUrl => '/properties2/occupancy';
+  static String get similarPropertiesUrl => '/properties2/similar';
+
+  /// -------------------------  Likes -------------------------
+  static String get addToLikedUrl => '/liked';
+  static String get removeFromLikedUrl => '/liked';
+  static String get getAllLikedUrl => '/liked';
+
+  /// --------------------------- Rental preferences
+  static String get rentalPreferencesUrl => '/properties/rental-preferences';
+
+  /// --------------------------- Roommate preferences
+  static String get roommatePreferencesUrl => '/roommates/preferences';
+
+  /// --------------------------- Occupants
+  /// 'http://localhost:3000/api/v2/roommates/occupants'
+  static String get occupantsUrl => '/roommates/occupants';
+
+  /// -------------------------  Wishlist -------------------------
+  static String get wishlistUrl => '/wishlist';
+  static String get moveWishlistUrl => '/wishlist/move';
+  static String get comparePropertyUrl => '/compare';
+
+  /// -------------------------  Wishlist -------------------------
+  static String get accountInformation => '/account-information';
+
+  /// -------------------------  Authentication -------------------------
+  static var turnOnNotificationUrl = "/auth/toggle-notifications";
+  static var sendOtpUrl = "/auth/send-otp";
+  static var verifyOtpUrl = "/auth/verify-otp";
+  static var signUpUrl = "/auth/complete-onboarding";
+  static var socialLoginUrl = "/auth/social-login";
+  static var createPasswordUrl = "/auth/create-password";
+  static var emailPasswordLoginUrl = "/auth/login/email-password";
+  static var me = "/auth/me";
+  static var profilePhotoUrl = "/auth/profile-photo";
+
+  /// -------------------------  Authentication -------------------------
+
+  static var getAccountDetails = "/account-information";
+
+  static String createTourUrl = "/tour-scheduling/scheduled";
+
+  /// -------------------------  Tour and Task -------------------------
+  static String getTourSlotsUrl(String propertyId) =>
+      '/tour-scheduling/$propertyId/available-slots';
+  static String get tourScheduleAvailableDaysUrl => '/tour-scheduling/available-days';
+
+  static String getUserDetailsUrl = '/tour-scheduling';
+  static String fetchTourAndTaskList = '/tour-scheduling/scheduled';
+
+  static String updateTour(String propertyId) =>
+      '/tour-scheduling/scheduled/$propertyId';
+  static var getIntroductoryDetails = "/account-information/";
+
+  static var introductoryVideo = "/account-information/introductory-video";
+  static var uploadDocuments = "/account-information/documents";
+  static var taskScheduling = "/task-scheduling";
+
+  /// -------------------------  Notification Settings -------------------------
+  static String get notificationSettingsUrl => '/notification-settings';
+
+  /// -------------------------  Chat -------------------------
+  static String get chatToken => '/chat/token';
+}

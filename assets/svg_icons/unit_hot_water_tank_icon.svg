@@ -1,0 +1,15 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="mask0_14635_404272" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="26" height="26">
+        <path d="M2 1.9999H28.0001V28H2V1.9999Z" fill="white"/>
+    </mask>
+    <g mask="url(#mask0_14635_404272)">
+        <path d="M23.6329 17.9961H6.36719V4.79292C6.36719 3.67106 7.27663 2.76166 8.39844 2.76166H21.6016C22.7235 2.76166 23.6329 3.67106 23.6329 4.79292V17.9961Z" stroke="#001D3D" stroke-width="1.50001" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21.6016 24.0898H8.39844C7.27663 24.0898 6.36719 23.1804 6.36719 22.0586V17.9961H23.6329V22.0586C23.6329 23.1804 22.7235 24.0898 21.6016 24.0898Z" stroke="#001D3D" stroke-width="1.50001" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.8399 27.2383H17.793V24.0898H20.8399V27.2383Z" stroke="#001D3D" stroke-width="1.50001" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.207 27.2383H9.16016V24.0898H12.207V27.2383Z" stroke="#001D3D" stroke-width="1.50001" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5547 9.36327C18.5547 11.3265 16.9632 12.918 15 12.918C13.0368 12.918 11.4453 11.3265 11.4453 9.36327C11.4453 7.40006 13.0368 5.80857 15 5.80857C16.9632 5.80857 18.5547 7.40006 18.5547 9.36327Z" stroke="#001D3D" stroke-width="1.50001" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15 5.80858V8.34766" stroke="#001D3D" stroke-width="1.50001" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.1758 21.043C10.1758 21.4636 9.83474 21.8047 9.41407 21.8047C8.99339 21.8047 8.65234 21.4636 8.65234 21.043C8.65234 20.6223 8.99339 20.2812 9.41407 20.2812C9.83474 20.2812 10.1758 20.6223 10.1758 21.043Z" fill="#001D3D"/>
+        <path d="M13.2227 21.043C13.2227 21.4636 12.8816 21.8047 12.4609 21.8047C12.0403 21.8047 11.6992 21.4636 11.6992 21.043C11.6992 20.6223 12.0403 20.2812 12.4609 20.2812C12.8816 20.2812 13.2227 20.6223 13.2227 21.043Z" fill="#001D3D"/>
+    </g>
+</svg>

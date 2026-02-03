@@ -1,0 +1,693 @@
+part of '../source_of_income_view.dart';
+
+class Step3SourceOfIncomeView extends StatefulWidget {
+  final bool showStepIndicator;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onComplete;
+  const Step3SourceOfIncomeView({
+    super.key,
+    this.showStepIndicator = true,
+    this.onPrevious,
+    this.onComplete,
+  });
+
+  @override
+  State<Step3SourceOfIncomeView> createState() =>
+      _Step3SourceOfIncomeViewState();
+}
+
+class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
+  final TextEditingController employerController = TextEditingController();
+  final TextEditingController managerNameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+
+  // Add FocusNodes for text fields
+  final FocusNode employerFocusNode = FocusNode();
+  final FocusNode managerNameFocusNode = FocusNode();
+  final FocusNode phoneFocusNode = FocusNode();
+  final FocusNode emailFocusNode = FocusNode();
+
+  // FocusNodes for other income types
+  final FocusNode businessRegFocusNode = FocusNode();
+  final FocusNode programRefFocusNode = FocusNode();
+  final FocusNode studentIdFocusNode = FocusNode();
+
+  // Add flag to track if submit was attempted
+  bool hasAttemptedSubmit = false;
+
+  final phoneMaskFormatter = MaskTextInputFormatter(
+    mask: '(###) ### - ####',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize controllers with existing values if available
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _updateControllersWithData();
+    });
+  }
+
+  void _updateControllersWithData() {
+    final state = context.read<SourceOfIncomeCubit>().state;
+    if (state.employer != null) {
+      employerController.text = state.employer!;
+    }
+    if (state.manager != null) {
+      managerNameController.text = state.manager!;
+    }
+    if (state.email != null) {
+      emailController.text = state.email!;
+    }
+
+    if (state.phoneNumber?.isNotEmpty == true) {
+      phoneController.text = state.phoneNumber!;
+      _applyPhoneFormatting();
+      context.read<SourceOfIncomeCubit>().onPhoneChanged(
+        phoneController.text,
+        isButtonEnabled: true,
+        showError:
+            false
+                ? 'Invalid mobile number. Please enter a valid 10-digit phone number.'
+                : null,
+        countryCode: state.countryCode,
+      );
+    }
+  }
+
+  void _applyPhoneFormatting() {
+    if (phoneController.text.isNotEmpty) {
+      final formattedValue = phoneMaskFormatter.formatEditUpdate(
+        TextEditingValue.empty,
+        TextEditingValue(text: phoneController.text),
+      );
+      phoneController.value = formattedValue;
+    }
+  }
+
+  // Helper method to handle form submission
+  void _handleFormSubmit() async {
+    final state = context.read<SourceOfIncomeCubit>().state;
+
+    // Prevent action if loading
+    if (state.isLoading == true) return;
+
+    FocusScope.of(context).unfocus();
+
+    // Set flag that submit was attempted
+    setState(() {
+      hasAttemptedSubmit = true;
+    });
+
+    // Validate step 3 fields
+    if (!context.read<SourceOfIncomeCubit>().validateStep3()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Please fill all required fields")),
+      );
+      return;
+    }
+
+    // Save data to API
+    final success = await context.read<SourceOfIncomeCubit>().updateIncomeData(
+      context,
+    );
+
+    if (success) {
+      // Clear form data for next income entry
+      context.read<SourceOfIncomeCubit>().clearFormData();
+
+      if (widget.onComplete != null) {
+        // Use the provided onComplete callback
+        widget.onComplete!();
+      } else if (widget.showStepIndicator) {
+        // Show additional income dialog
+
+        context.read<SourceOfIncomeCubit>().showAdditionalIncomeDialog(
+          context,isGotoInvite: widget.showStepIndicator,
+          navigate: 1,
+        );
+      } else {
+        // Show additional income dialog
+        context.read<SourceOfIncomeCubit>().showAdditionalIncomeDialog(
+          context,
+          navigate: 1,
+          isGotoInvite: widget.showStepIndicator,
+        );
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Failed to save data. Please try again.")),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    employerController.dispose();
+    managerNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+
+    // Dispose FocusNodes
+    employerFocusNode.dispose();
+    managerNameFocusNode.dispose();
+    phoneFocusNode.dispose();
+    emailFocusNode.dispose();
+
+    // Dispose other income type FocusNodes
+    businessRegFocusNode.dispose();
+    programRefFocusNode.dispose();
+    studentIdFocusNode.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<SourceOfIncomeCubit, SourceOfIncomeState>(
+      listener: (context, state) {
+        // Update controllers when state changes (for prefilled data)
+        if (state.employer != null &&
+            employerController.text != state.employer) {
+          employerController.text = state.employer!;
+        }
+        if (state.manager != null &&
+            managerNameController.text != state.manager) {
+          managerNameController.text = state.manager!;
+        }
+        if (state.email != null && emailController.text != state.email) {
+          emailController.text = state.email!;
+        }
+        if (state.phoneNumber != null &&
+            phoneController.text != state.phoneNumber) {
+          // Set phone number and apply formatting
+          phoneController.text = state.phoneNumber!;
+          _applyPhoneFormatting();
+        }
+      },
+      child: BlocBuilder<SourceOfIncomeCubit, SourceOfIncomeState>(
+        buildWhen: (previous, current) {
+          // Only rebuild when these specific properties change
+          return previous.employer != current.employer ||
+              previous.manager != current.manager ||
+              previous.phoneNumber != current.phoneNumber ||
+              previous.email != current.email ||
+              previous.isLoading != current.isLoading ||
+              previous.isEmailValid != current.isEmailValid ||
+              previous.isPhoneButtonEnabled != current.isPhoneButtonEnabled ||
+              previous.sourceOfIncomeType != current.sourceOfIncomeType ||
+              hasAttemptedSubmit; // Also rebuild when submit is attempted
+        },
+        builder: (context, state) {
+          var phoneBorder = OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(
+              color:
+                  (state.phoneNumber != null &&
+                              state.phoneNumber!.isNotEmpty &&
+                              state.isPhoneButtonEnabled == false) ||
+                          (hasAttemptedSubmit &&
+                              (state.phoneNumber == null ||
+                                  state.isPhoneButtonEnabled == false))
+                      ? AppColors
+                          .errorColor // Error state - red border
+                      // : state.phoneNumber != null &&
+                      //     state.phoneNumber!.isNotEmpty
+                      // ? AppColors
+                      //     .lightText // Filled state color
+                      : AppColors.backButtonBorderColor, // Empty state color
+              width: 1.5,
+            ),
+          );
+          return Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  children: [
+                    24.verticalSpace,
+                    Builder(
+                      builder: (context) {
+                        switch (state.sourceOfIncomeType) {
+                          case SourceOfIncomeType.employed:
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Text(
+                                //   "Employer",
+                                //   style: AppTextStyleSU.semiBold18(
+                                //     AppColors.primaryText,
+                                //   ),
+                                // ),
+                                // 12.verticalSpace,
+                                MyAccountTextField(
+                                  hasError:
+                                      hasAttemptedSubmit &&
+                                      (state.employer == null ||
+                                          state.employer!.isEmpty),
+                                  controller: employerController,
+                                  focusNode: employerFocusNode,
+                                  labelTextSize: 14.sp,
+                                  textInputAction: TextInputAction.next,
+                                  onSubmitted: (_) {
+                                    // Move focus to manager name field
+                                    FocusScope.of(
+                                      context,
+                                    ).requestFocus(managerNameFocusNode);
+                                  },
+                                  labelWidget: RichText(
+                                    text: TextSpan(
+                                      text: "Employer (Who you work for?)",
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.subTextColor2,
+                                      ),
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    context
+                                        .read<SourceOfIncomeCubit>()
+                                        .onEmployerChanged(value);
+                                  },
+                                ),
+                                24.verticalSpace,
+                                // Text(
+                                //   "Manager's name",
+                                //   style: AppTextStyleSU.semiBold18(
+                                //     AppColors.primaryText,
+                                //   ),
+                                // ),
+                                // 12.verticalSpace,
+                                MyAccountTextField(
+                                  hasError:
+                                      hasAttemptedSubmit &&
+                                      (state.manager == null ||
+                                          state.manager!.isEmpty),
+                                  controller: managerNameController,
+                                  focusNode: managerNameFocusNode,
+                                  labelText: "Manager's name",
+                                  labelTextSize: 16.sp,
+                                  textInputAction: TextInputAction.next,
+                                  onSubmitted: (_) {
+                                    // Move focus to phone field
+                                    FocusScope.of(
+                                      context,
+                                    ).requestFocus(phoneFocusNode);
+                                  },
+                                  onChanged: (value) {
+                                    context
+                                        .read<SourceOfIncomeCubit>()
+                                        .onNameChanged(value);
+                                  },
+                                ),
+                                24.verticalSpace,
+                                // Text(
+                                //   "Manager's phone number",
+                                //   style: AppTextStyleSU.semiBold18(
+                                //     AppColors.primaryText,
+                                //   ),
+                                // ),
+                                // 12.verticalSpace,
+                                RichText(
+                                  text: TextSpan(
+                                    style: AppTextStyleSU.regular14(
+                                      AppColors.lightText,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: "Manager's phone number",
+                                        style: AppTextStyleSU.regular16(
+                                          AppColors.subTextColor2,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: '',
+                                        style: AppTextStyleSU.regular14(
+                                          AppColors.lightText,
+                                        ).copyWith(fontStyle: FontStyle.italic),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                4.verticalSpace,
+                                IntlPhoneField(
+                                  controller: phoneController,
+                                  focusNode: phoneFocusNode,
+                                  inputFormatters: [phoneMaskFormatter],
+                                  disableLengthCheck: true,
+                                  showDropdownIcon: false,
+                                  textInputAction: TextInputAction.next,
+                                  onSubmitted: (_) {
+                                    // Move focus to email field
+                                    FocusScope.of(
+                                      context,
+                                    ).requestFocus(emailFocusNode);
+                                  },
+                                  flagsButtonPadding: EdgeInsets.only(
+                                    left: 8.w,
+                                  ),
+                                  dropdownTextStyle: AppTextStyleSU.regular18(
+                                    AppColors.primaryText,
+                                  ),
+                                  dropdownDecoration: BoxDecoration(
+                                    color: Colors.transparent,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  initialCountryCode: 'CA',
+
+                                  onChanged: (phone) {
+                                    final rawNumber =
+                                        phoneMaskFormatter
+                                            .getUnmaskedText(); // removes mask
+                                    final isValid = constants
+                                        .isValidPhoneNumber(rawNumber);
+                                    final isTenDigits = rawNumber.length == 10;
+
+                                    context
+                                        .read<SourceOfIncomeCubit>()
+                                        .onPhoneChanged(
+                                          rawNumber,
+                                          isButtonEnabled:
+                                              isTenDigits && isValid,
+                                          showError:
+                                              isTenDigits && !isValid
+                                                  ? 'Invalid mobile number. Please enter a valid 10-digit phone number.'
+                                                  : null,
+                                          countryCode: phone.countryCode,
+                                        );
+                                  },
+                                  decoration: InputDecoration(
+                                    hintText: '(XXX) XXX-XXXX',
+                                    hintStyle: AppTextStyleSU.regular16(
+                                      AppColors.buttonDisabledColor,
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 16,
+                                    ),
+                                    errorBorder: phoneBorder,
+                                    border: phoneBorder,
+                                    enabledBorder: phoneBorder,
+                                    focusedBorder: phoneBorder,
+                                  ),
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                                24.verticalSpace,
+                                // Text(
+                                //   "Managers email ID",
+                                //   style: AppTextStyleSU.semiBold18(
+                                //     AppColors.primaryText,
+                                //   ),
+                                // ),
+                                // 12.verticalSpace,
+                                MyAccountTextField(
+                                  hasError:
+                                      (state.email != null &&
+                                          state.email!.isNotEmpty &&
+                                          state.isEmailValid == false) ||
+                                      (hasAttemptedSubmit &&
+                                          (state.email == null ||
+                                              state.email!.isEmpty ||
+                                              state.isEmailValid == false)),
+                                  controller: emailController,
+                                  focusNode: emailFocusNode,
+                                  keyboardType: TextInputType.emailAddress,
+                                  textInputAction: TextInputAction.done,
+                                  onSubmitted: (_) {
+                                    // Submit form when done is pressed on last field
+                                    _handleFormSubmit();
+                                  },
+                                  labelWidget: RichText(
+                                    text: TextSpan(
+                                      text: "Manager’s email",
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.subTextColor2,
+                                      ),
+                                      children: [
+                                        TextSpan(
+                                          text: "",
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.lightText,
+                                          ).copyWith(
+                                            fontStyle: FontStyle.italic,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    context
+                                        .read<SourceOfIncomeCubit>()
+                                        .onEmailChanged(value);
+                                  },
+                                ),
+                              ],
+                            );
+                          case SourceOfIncomeType.selfEmployed:
+                            return selfEmployedAdditionalWidget(state);
+                          case SourceOfIncomeType.governmentAssistance:
+                            return governmentAssistanceAdditionalWidget(state);
+                          case SourceOfIncomeType.studentNoIncome:
+                            return studentAdditionalWidget(state);
+                          case SourceOfIncomeType.studentSupported:
+                            return studentAdditionalWidget(state);
+                          default:
+                            return Container();
+                        }
+                      },
+                    ),
+                    16.verticalSpace,
+                  ],
+                ),
+              ),
+              36.verticalSpace,
+
+              AppCommonButtonContainer(
+                onPressed: () async {
+                  if (!context.read<SourceOfIncomeCubit>().validateStep3()) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text("Please fill all required fields"),
+                      ),
+                    );
+                    return;
+                  }
+
+                  // Save data to API
+                  final success = await context
+                      .read<SourceOfIncomeCubit>()
+                      .updateIncomeData(context);
+                  if (success) {
+                    Navigator.pop(context);
+                    Navigator.pop(context);
+
+                    context.read<SourceOfIncomeCubit>().clearSelectedSource();
+                    context.read<SourceOfIncomeCubit>().selectSourceOfIncome(
+                      SourceOfIncomeType.governmentAssistance,
+                    );
+                    // Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) =>
+                                SourceOfIncomeView2(showStepIndicator: true),
+                      ),
+                    );
+                  }
+                  ;
+                },
+                borderRadius: BorderRadius.circular(16.r),
+                text: 'Additional Income',
+                height: 40.h,
+                width: 188.w,
+                borderWidth: 1.5,
+                fontStyle: AppTextStyleSU.semiBold14(AppColors.primaryColor),
+                borderColor: AppColors.primaryColor,
+                textColor: AppColors.primaryColor,
+                backgroundColor: AppColors.textWhiteColor,
+                prefixIcon: SvgPicture.asset(
+                  ImagePath.additionalIcon,
+                  height: 16.h,
+                  width: 16.w,
+                ),
+              ),
+              30.verticalSpace,
+
+              // Navigation buttons
+              AppCommonButtonContainer(
+                backgroundColor:
+                    context.read<SourceOfIncomeCubit>().validateStep3()
+                        ? AppColors.primaryColor
+                        : AppColors.lightWhiteTextColor,
+                onPressed: () {
+                  if (context.read<SourceOfIncomeCubit>().validateStep3()) {
+                    _handleFormSubmit();
+                  }
+                },
+                text: '',
+                borderRadius: BorderRadius.circular(16.r),
+                child:
+                    (state.isLoading == true)
+                        ? LoadingIndicator()
+                        : Text(
+                          'Save',
+                          style: AppTextStyleSU.semiBold18(
+                            context.read<SourceOfIncomeCubit>().validateStep3()
+                                ? AppColors.textWhiteColor
+                                : AppColors.buttonDisabledColor,
+                          ),
+                        ),
+              ),
+              16.verticalSpace,
+              // Visibility(
+              //   visible: widget.showStepIndicator,
+              //   child: HalfStepIndicator(index: 5, totalSteps: 10),
+              // ),
+              // Add Additional Income Button
+              24.verticalSpace,
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget selfEmployedAdditionalWidget(SourceOfIncomeState state) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Business Information",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        Text(
+          "Additional details about your business",
+          style: AppTextStyleSU.regular12(AppColors.lightText),
+        ),
+        16.verticalSpace,
+        Text(
+          "Business registration number (if applicable)",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        MyAccountTextField(
+          focusNode: businessRegFocusNode,
+          labelText: "Business registration number",
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            // Submit form when done is pressed
+            _handleFormSubmit();
+          },
+          onChanged: (value) {
+            // Handle business registration number
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget governmentAssistanceAdditionalWidget(SourceOfIncomeState state) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Program Details",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        Text(
+          "Additional information about your assistance program",
+          style: AppTextStyleSU.regular12(AppColors.lightText),
+        ),
+        16.verticalSpace,
+        Text(
+          "Program reference number",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        MyAccountTextField(
+          focusNode: programRefFocusNode,
+          labelText: "Enter your program reference number",
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            // Submit form when done is pressed
+            _handleFormSubmit();
+          },
+          onChanged: (value) {
+            // Handle program reference number
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget studentAdditionalWidget(SourceOfIncomeState state) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Student Information",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        Text(
+          "Additional details about your student status",
+          style: AppTextStyleSU.regular12(AppColors.lightText),
+        ),
+        16.verticalSpace,
+        Text(
+          "Student ID number",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        MyAccountTextField(
+          focusNode: studentIdFocusNode,
+          labelText: "Enter your student ID number",
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            // Submit form when done is pressed
+            _handleFormSubmit();
+          },
+          onChanged: (value) {
+            // Handle student ID number
+          },
+        ),
+      ],
+    );
+  }
+
+  bool isAdditionalFormDisabled(SourceOfIncomeState state) {
+    switch (state.sourceOfIncomeType) {
+      case SourceOfIncomeType.employed:
+        return state.employer == null ||
+            state.employer!.isEmpty ||
+            state.manager == null ||
+            state.manager!.isEmpty ||
+            state.phoneNumber == null ||
+            state.phoneNumber!.isEmpty ||
+            state.email == null ||
+            state.email!.isEmpty ||
+            state.isEmailValid == false;
+
+      case SourceOfIncomeType.selfEmployed:
+        // Add validation for self-employed additional fields
+        return false;
+
+      case SourceOfIncomeType.governmentAssistance:
+        // Add validation for government assistance additional fields
+        return false;
+
+      case SourceOfIncomeType.studentNoIncome:
+      case SourceOfIncomeType.studentSupported:
+        // Add validation for student additional fields
+        return false;
+
+      default:
+        return true;
+    }
+  }
+}

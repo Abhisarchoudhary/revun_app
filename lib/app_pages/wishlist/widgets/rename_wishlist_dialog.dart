@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_common_text_button.dart';
+import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/navigation.dart';
+
+class RenameWishlistDialog extends StatefulWidget {
+  final Function(String?) onCreatePressed;
+  final String wishlistName;
+  const RenameWishlistDialog({
+    super.key,
+    required this.onCreatePressed,
+    required this.wishlistName,
+  });
+
+  @override
+  State<RenameWishlistDialog> createState() => _RenameWishlistDialogState();
+}
+
+class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
+  late TextEditingController wishListNameController;
+
+  bool isButtonEnabled = true;
+
+  @override
+  void initState() {
+    wishListNameController = TextEditingController(text: widget.wishlistName);
+      wishListNameController.addListener(() {
+        setState(() {
+          isButtonEnabled = wishListNameController.text.isNotEmpty;
+        });
+      });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 16.w),
+              padding: EdgeInsets.all(24.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    "Rename this wishlist",
+                    style: AppTextStyleSU.semiBold20(
+                      AppColors.textBlackColor,
+                    ),
+                  ),
+                  40.verticalSpace,
+                  // SizedBox(
+                  //   height: 40.h,
+                  //   child: AppTextField(
+                  //     controller: wishListNameController,
+                  //     hintText: 'Wishlist name',
+                  //     borderColor: AppColors.backButtonBorderColor,
+                  //   ),
+                  // ),
+                  AppTextField(
+                    autoFocus: true,
+                    controller: wishListNameController,
+                    hintText: 'Rename Wishlist',
+                    borderColor: AppColors.backButtonBorderColor,
+                    focusedColor: AppColors.backButtonBGColor,
+                    fillColor: AppColors.textWhiteColor,
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return 'Please enter wishlist name';
+                      }
+                      return null;
+                    },
+                  ),
+                  24.verticalSpace,
+
+                  Row(
+                    children: [
+                      Expanded(child: AppCommonTextButton(
+                        borderRadius: BorderRadius.circular(16.r),
+                        fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+                        text: "Cancel", onPressed: () => NavigationService.goBack,)),
+                      16.horizontalSpace,
+                      Expanded(
+                        child: AppCommonTextButton(
+                          text: "Rename",
+                          onPressed: () {
+                            if (wishListNameController.text.isNotEmpty) {
+                              widget.onCreatePressed(wishListNameController.text.trim());
+                            } else {
+                              ShowAppMessage.showToast(
+                                "Please enter wishlist name",
+                                type: ToastType.error,
+                              );
+                            }
+                          },
+                          isDisabled: !isButtonEnabled,
+                          width: double.infinity,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

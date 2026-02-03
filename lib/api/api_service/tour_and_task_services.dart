@@ -1,0 +1,146 @@
+import 'dart:developer';
+
+import 'package:rypm_app/api/api_url.dart';
+import 'package:rypm_app/api/base_service.dart';
+import 'package:rypm_app/models/tour_and_task/create_tour_model.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
+import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
+import 'package:rypm_app/models/tour_and_task/tour_user_details.dart';
+import 'package:rypm_app/models/tour_details_model.dart';
+
+class TourAndTaskServices {
+  static Future<TourSlotsResponse?> fetchTourSlots(String propertyId) async {
+    var data = await BaseService().get(ApiUrl.getTourSlotsUrl(propertyId));
+    if (data != null) {
+      return TourSlotsResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<TourUserDataResponse?> fetchUserData() async {
+    var data = await BaseService().get(ApiUrl.getUserDetailsUrl);
+    if (data != null) {
+      return TourUserDataResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<UpdatedTourResponse?> createTour(
+    CreateTourRequest request,
+  ) async {
+    var data = await BaseService().post(
+      ApiUrl.createTourUrl,
+      data: request.toJson(),
+    );
+    if (data != null) {
+      return UpdatedTourResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<UpdatedTourResponse?> rescheduleTour(
+    String tourId,
+    DateTime date,
+  ) async {
+    var data = await BaseService().put(
+      ApiUrl.updateTour(tourId),
+      data: {
+        "status": "pending".toUpperCase(),
+        "date": date.toUtc().toIso8601String(),
+      },
+    );
+    if (data != null) {
+      return UpdatedTourResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<UpdatedTourResponse?> cancelTour(String tourId) async {
+    var data = await BaseService().put(
+      ApiUrl.updateTour(tourId),
+      data: {"status": "cancelled".toUpperCase()},
+    );
+    if (data != null) {
+      return UpdatedTourResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<UpdatedTourResponse?> confirmTour(String tourId) async {
+    var data = await BaseService().put(
+      ApiUrl.updateTour(tourId),
+      data: {"status": "confirmed".toUpperCase()},
+    );
+    if (data != null) {
+      return UpdatedTourResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<UpdatedTourResponse?> runningLateTourUpdate(
+    String tourId,
+    DateTime newDateTime,
+  ) async {
+    var data = await BaseService().put(
+      ApiUrl.updateTour(tourId),
+      data: {"date": newDateTime.toUtc().toIso8601String()},
+    );
+    if (data != null) {
+      return UpdatedTourResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<TourAndTaskResponse?> fetchTourAndTaskList(
+    DateTime? date,
+  ) async {
+    print("date ==> ${date}");
+    print("date utc ==> ${(date)?.toUtc().toIso8601String()}");
+    var data = await BaseService().get(
+      ApiUrl.fetchTourAndTaskList,
+      queryParameters: date != null ? {
+        "date": (date).toUtc().toIso8601String(),
+      } : null,
+    );
+    if (data != null) {
+      return TourAndTaskResponse.fromJson(data);
+    }
+    return null;
+  }
+
+  static Future<TaskData?> fetchTaskDetails(
+    String taskId,
+  ) async {
+    var data = await BaseService().get(
+      "${ApiUrl.taskScheduling}/$taskId",
+    );
+    if (data != null) {
+      return TaskData.fromJson(data['data']);
+    }
+    return null;
+  }
+
+  static Future<TourDetailsData?> fetchTourDetails(String tourId) async {
+    var data = await BaseService().get(
+      "${ApiUrl.fetchTourAndTaskList}/$tourId",
+    );
+    if (data != null) {
+      return TourDetailsData.fromJson(data['data']);
+    }
+    return null;
+  }
+
+
+  static Future<bool> createTask({postData}) async {
+    // return await BaseService().post(ApiUrl.taskScheduling);
+    var data = await BaseService().post(
+      ApiUrl.taskScheduling,
+      data: postData,
+    );
+    log("create event data ==> ${data}");
+    if (data != null) {
+      return true;
+    }
+    return false;
+  }
+}

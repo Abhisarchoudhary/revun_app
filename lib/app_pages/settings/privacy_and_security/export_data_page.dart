@@ -1,0 +1,376 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart' as intl;
+import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/authenticate_page.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class ExportDataScreen extends StatefulWidget {
+  const ExportDataScreen({super.key});
+
+  @override
+  State<ExportDataScreen> createState() => _ExportDataScreenState();
+}
+
+class _ExportDataScreenState extends State<ExportDataScreen> {
+  TextEditingController fromDateController = TextEditingController();
+  TextEditingController toDateController = TextEditingController();
+  bool isShowFilter = false;
+  DateTime? _visibleDate;
+  // State for Date Pickers
+  DateTime? _fromDate;
+  DateTime? _toDate;
+
+  // State for Checkboxes
+  final Map<String, bool> _exportOptions = {
+    'Profile & account info': true, // Default checked
+    'Financial records': true,
+    'Documents': true,
+    'Chat history and media': false,
+  };
+
+  // Helper to pick date
+  Future<void> _pickDate(bool isFromDate) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2030),
+      builder: (context, child) {
+        // Theme customization to match app colors inside the picker
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.primaryColor,
+              onPrimary: Colors.white,
+              onSurface: AppColors.primaryColor,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      setState(() {
+        if (isFromDate) {
+          _fromDate = picked;
+        } else {
+          _toDate = picked;
+        }
+      });
+    }
+  }
+
+  // Helper to format date string
+  String _formatDate(DateTime? date) {
+    if (date == null) return '--/--/----';
+    return "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppbar(title: "Export data"),
+      // Use Column + Expanded to push the button to the bottom
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 1. Header & Description
+            Text(
+              'Request data archive',
+              style: AppTextStyleSU.bold24(AppColors.primaryColor),
+            ),
+            16.verticalSpace,
+            Text(
+              'Download a copy of your personal information, financial records, and documents stored on HomeSwipe.',
+              style: AppTextStyleSU.regular16(
+                AppColors.subTextColor2,
+              ).copyWith(height: 1.5),
+            ),
+            30.verticalSpace,
+            Padding(
+              padding: EdgeInsets.all(0),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 60,
+                        child: Text(
+                          "From",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryColor,
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        width: 170.w,
+                        child: MyAccountTextField(
+                          labelTextSize: 16,
+                          labelWidget: SizedBox.shrink(),
+                          labelSpace: 0.verticalSpace,
+                          readOnly: true,
+                          hintText: "--/--/----",
+                          suffixIcon: SizedBox(
+                            height: 24.h,
+                            width: 24.w,
+                            child: Center(
+                              child: SvgIcon(
+                                assetPath: ImagePath.calenderIcon,
+                                height: 24.h,
+                                width: 24.w,
+                              ),
+                            ),
+                          ),
+                          onTap: () async {
+                            final picked = await showCustomDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime.now().subtract(
+                                const Duration(days: 365),
+                              ),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                            );
+                            if (picked != null) {
+                              // context.read<RentalPreferencesCubit>().updateMoveInDate(
+                              //   picked,
+                              // );
+                              fromDateController.text = intl.DateFormat(
+                                'dd/MM/yyyy',
+                              ).format(picked);
+                              setState(() {});
+                            }
+                          },
+                          controller: fromDateController,
+                        ),
+                      ),
+                    ],
+                  ),
+                  16.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                        width: 60,
+                        child: Text(
+                          "To",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryColor,
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(
+                        width: 170.w,
+                        child: MyAccountTextField(
+                          labelTextSize: 16,
+                          labelWidget: SizedBox.shrink(),
+                          labelSpace: 0.verticalSpace,
+                          readOnly: true,
+                          hintText: "--/--/----",
+                          suffixIcon: SizedBox(
+                            height: 24.h,
+                            width: 24.w,
+                            child: Center(
+                              child: SvgIcon(
+                                assetPath: ImagePath.calenderIcon,
+                                height: 24.h,
+                                width: 24.w,
+                              ),
+                            ),
+                          ),
+                          onTap: () async {
+                            final picked = await showCustomDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime.now().subtract(
+                                const Duration(days: 365),
+                              ),
+                              lastDate: DateTime.now().add(
+                                const Duration(days: 365),
+                              ),
+                            );
+                            if (picked != null) {
+                              // context.read<RentalPreferencesCubit>().updateMoveInDate(
+                              //   picked,
+                              // );
+                              toDateController.text = intl.DateFormat(
+                                'dd/MM/yyyy',
+                              ).format(picked);
+                              setState(() {});
+                            }
+                          },
+                          controller: toDateController,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // 2. Date Pickers
+            // _buildDateRow('From', _fromDate, () => _pickDate(true)),
+            // const SizedBox(height: 16),
+            // _buildDateRow('To', _toDate, () => _pickDate(false)),
+            const SizedBox(height: 30),
+
+            // 3. Checkbox Options
+            // Using Expanded here allows the list to take available space,
+            // but since the list is small, we can just iterate.
+            ..._exportOptions.keys.map((key) {
+              return _buildCheckboxOption(
+                label: key,
+                value: _exportOptions[key]!,
+                onChanged: (bool? newValue) {
+                  setState(() {
+                    _exportOptions[key] = newValue ?? false;
+                  });
+                },
+              );
+            }),
+
+            const Spacer(), // Pushes the button to the bottom
+
+            // 4. Next Button
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+              child: AppCommonButtonContainer(
+                text: "Next",
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => AuthenticationScreen(),
+                    ),
+                  );
+                },
+                height: 50.h,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Widget for Date Row (Label + Input Box)
+  Widget _buildDateRow(String label, DateTime? date, VoidCallback onTap) {
+    return Row(
+      children: [
+        // Label width fixed to align boxes
+        SizedBox(
+          width: 60,
+          child: Text(
+            label,
+            style: AppTextStyleSU.regular16(AppColors.primaryColor),
+          ),
+        ),
+        const SizedBox(width: 16),
+        // Input Box
+        Expanded(
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.disableButtonColor),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    _formatDate(date),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color:
+                          date == null
+                              ? AppColors.subTextColor2
+                              : AppColors.primaryColor,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const Icon(
+                    Icons.calendar_today_outlined,
+                    size: 20,
+                    color: AppColors.primaryColor,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Widget for Custom Checkbox Row
+  Widget _buildCheckboxOption({
+    required String label,
+    required bool value,
+    required Function(bool?) onChanged,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
+      child: InkWell(
+        onTap: () => onChanged(!value), // Allow tapping the whole row
+        overlayColor: WidgetStateProperty.all(Colors.transparent),
+        child: Row(
+          children: [
+            // Custom sized Checkbox with custom shape
+            SizedBox(
+              height: 24.sp,
+              width: 24.sp,
+              child: Transform.scale(
+                scale: 1.1,
+                child: Checkbox(
+                  materialTapTargetSize:
+                      MaterialTapTargetSize.shrinkWrap, // Removes extra padding
+                  visualDensity: VisualDensity.compact, // R
+                  value: value,
+                  onChanged: onChanged,
+                  activeColor: AppColors.primaryColor,
+                  checkColor: AppColors.textWhiteColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      4,
+                    ), // Square with slight radius
+                  ),
+                  side: const BorderSide(
+                    color:
+                        AppColors.primaryColor, // Border color when unchecked
+                    width: 2,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              label,
+              style: AppTextStyleSU.regular16(AppColors.primaryColor).copyWith(
+                fontWeight: FontWeight.w400, // Slightly lighter than headers
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

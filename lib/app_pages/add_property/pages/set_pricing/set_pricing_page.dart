@@ -1,0 +1,262 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/step_indicator.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class SetPricingPage extends StatefulWidget {
+  const SetPricingPage({super.key});
+
+  @override
+  State<SetPricingPage> createState() => _SetPricingPageState();
+}
+
+class _SetPricingPageState extends State<SetPricingPage> {
+  @override
+  initState() {
+    super.initState();
+    context.read<AddPropertyCubit>().setPricingPageInit();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppbar(title: "Set Pricing"),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              8.verticalSpace,
+              Text(
+                "Now, Let’s set your\nproperty price",
+                style: AppTextStyleSU.semiBold24(
+                  AppColors.primaryColor,
+                  textHeight: 32 / 24,
+                ),
+              ),
+              8.verticalSpace,
+              Text(
+                "You can change it anytime.",
+                style: AppTextStyleSU.regular14(AppColors.lightText),
+              ),
+              32.verticalSpace,
+              Center(
+                child: SizedBox(
+                  height: 96.h,
+                  width: 208.w,
+                  child: TextField(
+                    inputFormatters: [TextFormatterWithCommaAndDollar()],
+                    decoration: InputDecoration(
+                      contentPadding:
+                          EdgeInsets.zero + EdgeInsets.only(top: 19.h),
+                      prefixStyle: AppTextStyleSU.semiBold(
+                        AppColors.primaryColor,
+                        48,
+                        textHeight: 1.2,
+                      ),
+                      hintText: "\$ 00",
+                      hintStyle: AppTextStyleSU.semiBold(
+                        AppColors.primaryColor,
+                        48,
+                        textHeight: 1.2,
+                      ),
+                      border: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                    ),
+                    style: AppTextStyleSU.semiBold(
+                      AppColors.primaryColor,
+                      48,
+                      textHeight: 1.2,
+                    ),
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.center,
+                    onChanged: (value) {
+                      context
+                          .read<AddPropertyCubit>()
+                          .setPricingPagePriceChanged(value);
+                    },
+                  ),
+                ),
+              ),
+              Center(
+                child: SizedBox(
+                  height: 36.h,
+                  width: double.infinity,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Recommended",
+                        style: AppTextStyleSU.semiBold14(
+                          AppColors.blueSegment,
+                          textHeight: 1.2,
+                        ).copyWith(fontStyle: FontStyle.italic),
+                      ),
+                      Text(
+                        " \$1650",
+                        style: AppTextStyleSU.semiBold16(
+                          AppColors.blueSegment,
+                          textHeight: 1.2,
+                        ).copyWith(fontStyle: FontStyle.italic),
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        "CAD",
+                        style: AppTextStyleSU.semiBold14(
+                          AppColors.primaryColor,
+                          textHeight: 1.2,
+                        ),
+                      ),
+                      4.horizontalSpace,
+                      SvgIcon(assetPath: ImagePath.downArrowIcon, height: 7.h),
+                    ],
+                  ),
+                ),
+              ),
+              37.verticalSpace,
+              Text(
+                "Check similar listings for recommended price",
+                style: AppTextStyleSU.semiBold16(
+                  AppColors.primaryColor,
+                  textHeight: 1.2,
+                ),
+              ),
+              16.verticalSpace,
+              SizedBox(
+                height: 240.h,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: 10,
+                  separatorBuilder: (context, index) => 12.horizontalSpace,
+                  itemBuilder: (context, index) {
+                    return Image.asset(
+                      index.isEven
+                          ? ImagePath.tempSetPriceImage1
+                          : ImagePath.tempSetPriceImage2,
+                    );
+                  },
+                ),
+              ),
+              16.verticalSpace,
+              Row(
+                children: [
+                  Text(
+                    "Utilities Included",
+                    style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+                  ),
+                  Spacer(),
+                  BlocBuilder<AddPropertyCubit, AddPropertyState>(
+                    builder: (context, state) {
+                      return InkWell(
+                        onTap: () {
+                          context
+                              .read<AddPropertyCubit>()
+                              .setPricingPageUtilityIncludedToggle();
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 4.h,
+                          ),
+                          child: SvgIcon(
+                            assetPath:
+                                state.pricingInfoState?.utilityIncluded == false
+                                    ? ImagePath.switchOff
+                                    : ImagePath.switchOn,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+              Spacer(),
+              16.verticalSpace,
+              BlocBuilder<AddPropertyCubit, AddPropertyState>(
+                builder: (context, state) {
+                  return AppCommonButtonContainer(
+                    height: 50.h,
+                    text: "Save",
+                    isDisabled: state.pricingInfoState?.price == null,
+                    onPressed: () {
+                      context
+                          .read<AddPropertyCubit>()
+                          .setPricingPageSaveClicked();
+                    },
+                    borderRadius: BorderRadius.circular(16.r),
+                  );
+                },
+              ),
+              16.verticalSpace,
+              PercentageStepIndicator(
+                totalSteps: 6,
+                currentStep: 5,
+                percentageCompleted: 100,
+              ),
+              24.verticalSpace,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class TextFormatterWithCommaAndDollar extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    String newText = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+    if (newText.isEmpty) {
+      return newValue.copyWith(text: '');
+    }
+
+    double value = double.parse(newText);
+    final formatter = NumberFormat('#,###');
+    String formattedText = '\$ ${formatter.format(value)}';
+
+    return TextEditingValue(
+      text: formattedText,
+      selection: TextSelection.collapsed(offset: formattedText.length),
+    );
+  }
+}
+
+class TextFormatterWithComma extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    String newText = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+    if (newText.isEmpty) {
+      return newValue.copyWith(text: '');
+    }
+
+    double value = double.parse(newText);
+    final formatter = NumberFormat('#,###');
+    String formattedText = '${formatter.format(value)}';
+
+    return TextEditingValue(
+      text: formattedText,
+      selection: TextSelection.collapsed(offset: formattedText.length),
+    );
+  }
+}

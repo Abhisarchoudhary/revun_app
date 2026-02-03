@@ -1,0 +1,55 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+class PreferencesKeys {
+  static const String accessToken = 'accessToken';
+  static const String isUserFaceVerified = 'isUserFaceVerified';
+  static const String recentSearch = 'recentSearch';
+  static const String recentSearchPlaceId = 'recentSearchPlaceId';
+
+}
+
+class PreferencesManager {
+  static late SharedPreferences _preferences;
+
+  static Future<void> init() async {
+    _preferences = await SharedPreferences.getInstance();
+  }
+
+  static Future<bool> setBool(String key, bool value) =>
+      _preferences.setBool(key, value);
+
+  static Future<bool> setString(String key, String value) =>
+      _preferences.setString(key, value);
+
+  static Future<bool> setInt(String key, int value) =>
+      _preferences.setInt(key, value);
+
+  static Future<bool> setDouble(String key, double value) =>
+      _preferences.setDouble(key, value);
+
+  static Future<bool> setStringList(String key, List<String> value) =>
+      _preferences.setStringList(key, value);
+
+  static bool getBool(String key) => _preferences.getBool(key) ?? false;
+
+  static String? getString(String key) => _preferences.getString(key);
+
+  static int getInt(String key) => _preferences.getInt(key) ?? 0;
+
+  static double getDouble(String key) => _preferences.getDouble(key) ?? 0.0;
+
+  static List<String> getStringList(String key) =>
+      _preferences.getStringList(key) ?? [];
+
+  static Future<bool> containsKey(String key) async =>
+      _preferences.containsKey(key);
+
+  static Future<bool> remove(String key) => _preferences.remove(key);
+
+  static Future<bool> clear() => _preferences.clear();
+
+  static Future<bool> saveAccessToken(String token) =>
+      _preferences.setString(PreferencesKeys.accessToken, token);
+
+  static String? getAccessToken() => _preferences.getString(PreferencesKeys.accessToken);
+}

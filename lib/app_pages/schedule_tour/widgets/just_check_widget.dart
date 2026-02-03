@@ -1,0 +1,428 @@
+part of '../schedule_tour_view.dart';
+
+class JustCheckWidget extends StatelessWidget {
+  const JustCheckWidget({super.key, required this.useThreeStep, this.tourId});
+  final bool useThreeStep;
+  final String? tourId;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<ScheduleTourCubit, ScheduleTourState>(
+      listenWhen: (previous, current) {
+        return previous.justCheckLoading != current.justCheckLoading;
+      },
+      listener: (context, state) async {
+        if (state.justCheckLoading) {
+          // Show loading indicator
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (context) {
+              return _Dialog(
+                selectedDate: state.selectedDate,
+                propertyImage: state.propertyDetails?.data?.thumbnailUrl,
+              );
+            },
+          );
+        } else {
+          final data = state.propertyDetails?.data;
+          final addressLine1 = data?.address ?? '';
+          final List<dynamic> addressParts =
+              [
+                data?.city.toString(),
+                data?.province.toString(),
+                data?.country.toString(),
+              ].where((e) => e != null && e.trim().isNotEmpty).toList();
+          final addressLine2 = addressParts.join(', ');
+          await NavigationService.navigateToReplacementAndRemove(
+            AppRoutes.scheduledTourWidgetView,
+            argument: ScheduledTourArguments(
+              propertyId: state.propertyId!,
+              tourId: state.createTourResponse?.data?.id,
+              propertyAddress: "$addressLine1, $addressLine2",
+              selectedDateTimeSlot: state.selectedTimeSlot,
+              tourStatus: state.createTourResponse?.data?.status,
+              propertyImage: data?.thumbnailUrl,
+              latitude: data?.latitude,
+              longitude: data?.longitude,
+            ),
+          );
+          NavigationService.navigateTo(AppRoutes.yourTourView);
+        }
+      },
+      builder: (context, state) {
+        final data = state.propertyDetails?.data;
+        final addressLine1 = data?.address ?? '';
+        final List<dynamic> addressParts =
+            [
+              data?.city.toString(),
+              data?.province.toString(),
+              data?.postalCode.toString(),
+            ].where((e) => e != null && e.trim().isNotEmpty).toList();
+        final addressLine2 = addressParts.join(', ');
+        return Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  12.verticalSpace,
+                  Row(
+                    children: [
+                      SvgIcon(
+                        assetPath:
+                            state.selectedTourType == TourType.inPerson
+                                ? ImagePath.personIcon
+                                : ImagePath.virtualIcon,
+                        width: 16.w,
+                        height: 16.h,
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        state.selectedTourType == TourType.inPerson
+                            ? "In Person Tour"
+                            : "Virtual Tour",
+                        style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                  10.verticalSpace,
+                  Row(
+                    children: [
+                      SvgIcon(
+                        assetPath: ImagePath.calenderIcon,
+                        width: 16.w,
+                        height: 16.h,
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        DateFormat(
+                          "EEEE, MMMM d, y",
+                        ).format(state.selectedDate!),
+                        style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                  10.verticalSpace,
+                  Row(
+                    children: [
+                      SvgIcon(
+                        assetPath: ImagePath.clockIcon,
+                        width: 16.w,
+                        height: 16.h,
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        DateFormat("h:mm a").format(state.selectedTimeSlot!),
+                        style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                  24.verticalSpace,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Stack(
+                      children: [
+                        Image(
+                          image:
+                              data?.thumbnailUrl != null
+                                  ? NetworkImage(data?.thumbnailUrl!)
+                                  : AssetImage(ImagePath.propertyTempImage2),
+                          height: 256.h,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                        Positioned(
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          child: ClipRRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 10,
+                                ),
+                                width: MediaQuery.of(context).size.width,
+                                decoration: BoxDecoration(color: AppColors.iconOverlayColor),
+                                child: Row(
+                                  children: [
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: Text(
+                                        "\$${data?.price??''}",
+                                        // "\$${NumberFormat('#,###').format(data.price)}",
+                                        style: AppTextStyleSU.semiBold24(
+                                          AppColors.textWhiteColor,
+                                        ),
+                                      ),
+                                    ),
+                                    Spacer(),
+                                    SvgPicture.asset(
+                                      ImagePath.propertyBadIcon,
+                                      height: 32.h,
+                                      width: 32.w,
+                                    ),
+                                    4.horizontalSpace,
+                                    Text(
+                                      removeTrailingZeros(data?.bedrooms.toString()),
+                                      style: AppTextStyleSU.regular18(
+                                        AppColors.textWhiteColor,
+                                      ),
+                                    ),
+                                    16.horizontalSpace,
+                                    SvgPicture.asset(
+                                      ImagePath.propertyBathIcon,
+                                      height: 32.h,
+                                      width: 32.w,
+                                    ),
+                                    4.horizontalSpace,
+                                    Text(
+                                      removeTrailingZeros(data?.bathrooms.toString()),
+                                      style: AppTextStyleSU.regular18(
+                                        AppColors.textWhiteColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  24.verticalSpace,
+                  Text("Location details:",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+                  12.verticalSpace,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: 3.h),
+                        child: SvgIcon(
+                          assetPath: ImagePath.mapOutlinePinIcon,
+                          color: AppColors.primaryColor,
+                          width: 14.w,
+                          height: 14.h,
+                        ),
+                      ),
+                      6.horizontalSpace,
+                      Expanded(
+                        child: Text(
+                          "$addressLine1, $addressLine2",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryText,
+                            textHeight: 1.33,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  24.verticalSpace,
+                  Text("Meeting with:",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
+                  12.verticalSpace,
+                  Row(
+                    children: [
+                      Stack(
+                        alignment: Alignment.bottomRight,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.all(1),
+                            height: 40.h,
+                            width: 40.w,
+                            clipBehavior: Clip.hardEdge,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.blueSegment2.withAlpha(150),
+                            ),
+                            child: Image.network(
+                              //TODO: fix owner image
+                              // data?.propertyDetails2?.owner?.ownerImage ??
+                              "https://images.unsplash.com/flagged/photo-1570612861542-284f4c12e75f",
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          //TODO: fix verified icon
+                          // if (data?.propertyDetails2?.owner?.verified == true)
+                          SvgIcon(
+                            assetPath: ImagePath.verifiedBlueIcon,
+                            width: 16.w,
+                            height: 16.h,
+                          ),
+                        ],
+                      ),
+                      8.horizontalSpace,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            data?.propertyDetails2?.owner?.name ?? '-',
+                            style: AppTextStyleSU.semiBold16(
+                              AppColors.primaryText,
+                            ),
+                          ),
+                          4.verticalSpace,
+                          Text(
+                            // data?.propertyDetails2?.owner?.type ??
+                            'Owner',
+                            style: AppTextStyleSU.regular14(
+                              AppColors.subTextColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  10.verticalSpace,
+                ],
+              ),
+            ),
+            AppCommonButtonContainer(
+              onPressed: () {
+                context.read<ScheduleTourCubit>().continueToNextStep4(
+                  context,
+                  useThreeStep,
+                  tourId: tourId,
+                );
+              },
+              text: "Schedule",
+              fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _Dialog extends StatelessWidget {
+  final DateTime? selectedDate;
+  final String? propertyImage;
+
+  const _Dialog({this.selectedDate, this.propertyImage});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.expand(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+        child: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.primaryColor.withAlpha(25),
+          ),
+          child: Center(
+            child: Container(
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(
+                color: AppColors.textWhiteColor,
+                borderRadius: BorderRadius.circular(24.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x4D20364D),
+                    blurRadius: 20.r,
+                    offset: Offset.zero,
+                  ),
+                ],
+              ),
+              margin: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(20.h),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "Woohoo!!!",
+                    style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  ),
+                  16.verticalSpace,
+                  Text(
+                    "Tour Scheduled Successfully",
+                    style: AppTextStyleSU.semiBold18(
+                      AppColors.primaryText,
+                      textHeight: 20 / 16,
+                    ),
+                  ),
+                  24.verticalSpace,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16.r),
+                    child: Image(
+                      image:
+                          propertyImage.isNullOrEmpty == true
+                              ? AssetImage(ImagePath.propertyTempImage2)
+                              : NetworkImage(propertyImage!) as ImageProvider,
+                      height: 100.h,
+                      width: 120.w,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  24.verticalSpace,
+                  RichText(
+                    text: TextSpan(
+                      text:
+                          "Confirm your tour within 24 hours of your scheduled appointment.",
+                      style: AppTextStyleSU.semiBold16(
+                        AppColors.primaryText,
+                        textHeight: 20 / 16,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: "\n\nStarting ",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                            textHeight: 20 / 16,
+                          ),
+                        ),
+                        TextSpan(
+                          text: DateFormat(
+                            "EEEE, MMMM d, yyyy",
+                          ).format(selectedDate!),
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.primaryText,
+                            textHeight: 20 / 16,
+                          ),
+                        ),
+                        TextSpan(
+                          text:
+                              " you'll receive a push notification and a text reminder—based on your app settings—to make sure you’re all set!",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                            textHeight: 20 / 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  24.verticalSpace,
+                  Material(
+                    child: AppCommonTextButton(
+                      onPressed: () {
+                        context
+                            .read<ScheduleTourCubit>()
+                            .closeJustCheckLoading();
+                      },
+                      height: 50.h,
+                      width: double.infinity,
+                      text: "Done",
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+extension StringExtensions on String? {
+  get isNullOrEmpty => this == null || this!.isEmpty;
+}
