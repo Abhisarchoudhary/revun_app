@@ -9,7 +9,6 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
 import 'package:rypm_app/theme/app_colors.dart';
-import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 import '../audio_call/audio_call_screen.dart';
 import 'custom_message_input.dart';
