@@ -57,28 +57,28 @@ class ChatCubit extends Cubit<ChatState> {
         ),
       );
 
-      // Initialize background service for handling calls in background
-      stream_video.StreamBackgroundService.init(
-        videoClient,
-        onNotificationClick: (call) async {
-          // Handle notification tap - navigation should be handled by the app
-          log('Call notification tapped: ${call.id}');
-        },
-        onButtonClick: (call, type, serviceType) async {
-          // Handle notification button actions
-          if (serviceType == stream_video.ServiceType.call) {
-            if (type == 'hangup' || type == 'decline') {
-              await call.leave();
-              await call.reject(reason: stream_video.CallRejectReason.cancel());
-            }
-          } else if (serviceType == stream_video.ServiceType.screenSharing) {
-            StreamVideoFlutterBackground.stopService(
-              stream_video.ServiceType.screenSharing,
-            );
-            call.setScreenShareEnabled(enabled: false);
-          }
-        },
-      );
+      // TODO: Initialize background service for handling calls in background
+      // stream_video.StreamBackgroundService.init(
+      //   videoClient,
+      //   onNotificationClick: (call) async {
+      //     // Handle notification tap - navigation should be handled by the app
+      //     log('Call notification tapped: ${call.id}');
+      //   },
+      //   onButtonClick: (call, type, serviceType) async {
+      //     // Handle notification button actions
+      //     if (serviceType == stream_video.ServiceType.call) {
+      //       if (type == 'hangup' || type == 'decline') {
+      //         await call.leave();
+      //         await call.reject(reason: stream_video.CallRejectReason.cancel());
+      //       }
+      //     } else if (serviceType == stream_video.ServiceType.screenSharing) {
+      //       StreamVideoFlutterBackground.stopService(
+      //         stream_video.ServiceType.screenSharing,
+      //       );
+      //       call.setScreenShareEnabled(enabled: false);
+      //     }
+      //   },
+      // );
 
       // Initialize incoming call service to listen for incoming calls
       IncomingCallService.instance.initialize(videoClient);

@@ -3,7 +3,6 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 import 'audio_call_state.dart';
@@ -15,6 +14,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
   Timer? _callTimer;
   StreamSubscription<CallState>? _callStateSubscription;
+  StreamSubscription<StreamCallEvent>? _callEventsSubscription;
 
   AudioCallCubit({
     required AudioCallParticipant participant,
@@ -30,18 +30,22 @@ class AudioCallCubit extends Cubit<AudioCallState> {
          ),
        );
 
+  /// Safe emit that checks if cubit is closed
+  void _safeEmit(AudioCallState newState) {
+    if (!isClosed) {
+      emit(newState);
+    }
+  }
+
   /// Initialize the call
   Future<void> initializeCall() async {
-    final uuid = Uuid().v4();
-    emit(
-      state.copyWith(phase: CallPhase.initializing, callId: uuid.toString()),
-    );
+    _safeEmit(state.copyWith(phase: CallPhase.initializing));
 
     try {
       Call call;
 
       if (isOutgoing) {
-        // Random UUID Generator
+        debugPrint("Call ID: ${state.callId}");
 
         // Outgoing call: create a new call
         call = videoClient.makeCall(
@@ -49,44 +53,50 @@ class AudioCallCubit extends Cubit<AudioCallState> {
           id: state.callId,
         );
 
-        // Subscribe to call state changes BEFORE joining
-        // to ensure we don't miss any state change events
-        _subscribeToCallState(call);
-
         final currentUserId = videoClient.currentUser.id;
 
-        // Create the call with ringing enabled
-        await call.getOrCreate(
-          memberIds: [currentUserId, state.participant.id],
+        // Create the call with ringing enabled and set the current user as host
+        final result = await call.getOrCreate(
+          memberIds: [state.participant.id],
           ringing: true,
-          video: false, // Audio call only
+          members: [MemberRequest(userId: currentUserId, role: 'host')],
         );
 
-        debugPrint("Call created");
+        if (isClosed) return;
 
-        // Join the call after creating
-        await call.join();
+        if (result.isSuccess) {
+          debugPrint("Call created successfully, ringing recipient...");
 
-        debugPrint("Joined call... Waiting for other party to accept");
+          // Subscribe to call state changes to detect when callee accepts
+          _subscribeToCallState(call);
 
-        // Check if call is already connected (other party already accepted)
-        final currentStatus = call.state.value.status;
-        debugPrint('Outgoing call status after join: $currentStatus');
+          // Also subscribe to call events for ringing-specific events
+          _subscribeToCallEvents(call);
 
-        if (currentStatus.isConnected) {
-          debugPrint('Call already connected, transitioning to active');
-          emit(state.copyWith(phase: CallPhase.active, call: call));
-          _startCallTimer();
+          // Stay in outgoing phase - DO NOT call join() here!
+          // For ringing calls, the caller should NOT call join() after getOrCreate().
+          // The SDK handles the connection automatically when the callee accepts.
+          // Calling join() here will block/hang indefinitely.
+          _safeEmit(state.copyWith(phase: CallPhase.outgoing, call: call));
+
+          debugPrint("Waiting for other party to accept...");
         } else {
-          emit(state.copyWith(phase: CallPhase.outgoing, call: call));
+          debugPrint('Failed to create call: ${result.getDataOrNull()}');
+          _safeEmit(
+            state.copyWith(
+              phase: CallPhase.error,
+              errorMessage: 'Failed to create call',
+            ),
+          );
         }
       } else {
         // Incoming call: use existing call from SDK or get it
         if (existingCall != null) {
           call = existingCall!;
-          log('Using existing incoming call: ${call.id}');
+          debugPrint('Using existing incoming call: ${call.id}');
         } else {
-          // Fallback: try to get the call from SDK
+          debugPrint("Fallback: try to get the call from SDK");
+
           call = videoClient.makeCall(
             callType: StreamCallType.defaultType(),
             id: state.callId,
@@ -95,13 +105,16 @@ class AudioCallCubit extends Cubit<AudioCallState> {
           await call.get();
         }
 
-        emit(state.copyWith(phase: CallPhase.incoming, call: call));
-      }
+        if (isClosed) return;
 
-      log('Call initialized: ${call.id}');
+        // Subscribe to state changes for incoming calls too
+        _subscribeToCallState(call);
+
+        _safeEmit(state.copyWith(phase: CallPhase.incoming, call: call));
+      }
     } catch (e) {
       debugPrint('Error initializing call: $e');
-      emit(
+      _safeEmit(
         state.copyWith(
           phase: CallPhase.error,
           errorMessage: 'Failed to initialize call: $e',
@@ -119,8 +132,74 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     });
   }
 
+  /// Subscribe to call events (for ringing calls)
+  void _subscribeToCallEvents(Call call) {
+    _callEventsSubscription?.cancel();
+    _callEventsSubscription = call.callEvents.asStream().listen((event) {
+      debugPrint("Call Event: ${event.runtimeType}");
+      _handleCallEvent(event);
+    });
+  }
+
+  /// Handle call events from Stream Video SDK
+  void _handleCallEvent(StreamCallEvent event) {
+    if (isClosed) return;
+
+    debugPrint('Call event received: ${event.runtimeType}');
+
+    if (event is StreamCallAcceptedEvent) {
+      // Callee accepted the call - now we need to join
+      debugPrint('Call accepted by recipient, joining call...');
+      _joinCallAfterAccepted();
+    } else if (event is StreamCallRejectedEvent) {
+      // Callee rejected the call
+      debugPrint('Call rejected by recipient');
+      _handleCallEnded();
+    } else if (event is StreamCallEndedEvent) {
+      // Call ended
+      debugPrint('Call ended event received');
+      _handleCallEnded();
+    }
+  }
+
+  /// Join the call after callee accepts (for outgoing ringing calls)
+  Future<void> _joinCallAfterAccepted() async {
+    if (state.call == null || isClosed) return;
+
+    try {
+      _safeEmit(state.copyWith(phase: CallPhase.connecting));
+
+      final connectOptions = CallConnectOptions(
+        microphone: TrackOption.enabled(),
+      );
+
+      await state.call!.join(connectOptions: connectOptions);
+
+      if (isClosed) return;
+
+      debugPrint('Caller joined after acceptance');
+
+      // Check current status
+      final currentStatus = state.call!.state.value.status;
+      if (currentStatus.isConnected && state.phase != CallPhase.active) {
+        _safeEmit(state.copyWith(phase: CallPhase.active));
+        _startCallTimer();
+      }
+    } catch (e) {
+      debugPrint('Error joining call after acceptance: $e');
+      _safeEmit(
+        state.copyWith(
+          phase: CallPhase.error,
+          errorMessage: 'Failed to join call: $e',
+        ),
+      );
+    }
+  }
+
   /// Handle call state changes from Stream Video SDK
   void _handleCallStateChange(CallState callState) {
+    if (isClosed) return;
+
     final status = callState.status;
 
     log('Call status changed: $status');
@@ -128,7 +207,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     if (status.isConnected) {
       // Call is connected - transition to active state
       if (state.phase != CallPhase.active) {
-        emit(state.copyWith(phase: CallPhase.active));
+        _safeEmit(state.copyWith(phase: CallPhase.active));
         _startCallTimer();
       }
     } else if (status.isDisconnected) {
@@ -146,16 +225,18 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
   /// Accept an incoming call
   Future<void> acceptCall() async {
-    if (state.call == null) return;
+    if (state.call == null || isClosed) return;
 
     try {
-      emit(state.copyWith(phase: CallPhase.connecting));
+      _safeEmit(state.copyWith(phase: CallPhase.connecting));
 
       // Accept the incoming call
       await state.call!.accept();
 
       // Join the call
       await state.call!.join();
+
+      if (isClosed) return;
 
       log('Call accepted and joined');
 
@@ -166,12 +247,12 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
       if (currentStatus.isConnected && state.phase != CallPhase.active) {
         log('Call already connected, transitioning to active');
-        emit(state.copyWith(phase: CallPhase.active));
+        _safeEmit(state.copyWith(phase: CallPhase.active));
         _startCallTimer();
       }
     } catch (e) {
       debugPrint('Error accepting call: $e');
-      emit(
+      _safeEmit(
         state.copyWith(
           phase: CallPhase.error,
           errorMessage: 'Failed to accept call: $e',
@@ -189,12 +270,12 @@ class AudioCallCubit extends Cubit<AudioCallState> {
         // Leave the call
         await state.call!.leave();
       }
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
       log('Call ended');
     } catch (e) {
       debugPrint('Error ending call: $e');
       // Still mark as ended even if there's an error
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
     }
   }
 
@@ -204,11 +285,11 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       if (state.call != null) {
         await state.call!.reject(reason: CallRejectReason.decline());
       }
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
       log('Call rejected');
     } catch (e) {
       debugPrint('Error rejecting call: $e');
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
     }
   }
 
@@ -219,11 +300,11 @@ class AudioCallCubit extends Cubit<AudioCallState> {
         await state.call!.reject(reason: CallRejectReason.cancel());
         await state.call!.leave();
       }
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
       log('Call cancelled');
     } catch (e) {
       debugPrint('Error cancelling call: $e');
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
     }
   }
 
@@ -231,18 +312,18 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   void _handleCallEnded() {
     _stopCallTimer();
     if (state.phase != CallPhase.ended) {
-      emit(state.copyWith(phase: CallPhase.ended));
+      _safeEmit(state.copyWith(phase: CallPhase.ended));
     }
   }
 
   /// Toggle microphone mute state
   Future<void> toggleMute() async {
-    if (state.call == null) return;
+    if (state.call == null || isClosed) return;
 
     try {
       final newMuteState = !state.isMuted;
       await state.call!.setMicrophoneEnabled(enabled: !newMuteState);
-      emit(state.copyWith(isMuted: newMuteState));
+      _safeEmit(state.copyWith(isMuted: newMuteState));
       log('Mute toggled: $newMuteState');
     } catch (e) {
       debugPrint('Error toggling mute: $e');
@@ -251,6 +332,8 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
   /// Toggle speaker state
   Future<void> toggleSpeaker() async {
+    if (isClosed) return;
+
     try {
       final newSpeakerState = !state.isSpeakerOn;
 
@@ -285,23 +368,23 @@ class AudioCallCubit extends Cubit<AudioCallState> {
         }
       }
 
-      emit(state.copyWith(isSpeakerOn: newSpeakerState));
+      _safeEmit(state.copyWith(isSpeakerOn: newSpeakerState));
       log('Speaker toggled: $newSpeakerState');
     } catch (e) {
       debugPrint('Error toggling speaker: $e');
       // Still toggle the UI state
-      emit(state.copyWith(isSpeakerOn: !state.isSpeakerOn));
+      _safeEmit(state.copyWith(isSpeakerOn: !state.isSpeakerOn));
     }
   }
 
   /// Toggle video state
   Future<void> toggleVideo() async {
-    if (state.call == null) return;
+    if (state.call == null || isClosed) return;
 
     try {
       final newVideoState = !state.isVideoOn;
       await state.call!.setCameraEnabled(enabled: newVideoState);
-      emit(state.copyWith(isVideoOn: newVideoState));
+      _safeEmit(state.copyWith(isVideoOn: newVideoState));
       log('Video toggled: $newVideoState');
     } catch (e) {
       debugPrint('Error toggling video: $e');
@@ -310,9 +393,16 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
   /// Start the call duration timer
   void _startCallTimer() {
+    if (isClosed) return;
     _callTimer?.cancel();
     _callTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      emit(state.copyWith(callDurationSeconds: state.callDurationSeconds + 1));
+      if (isClosed) {
+        timer.cancel();
+        return;
+      }
+      _safeEmit(
+        state.copyWith(callDurationSeconds: state.callDurationSeconds + 1),
+      );
     });
   }
 
@@ -326,6 +416,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   Future<void> close() {
     _stopCallTimer();
     _callStateSubscription?.cancel();
+    _callEventsSubscription?.cancel();
     return super.close();
   }
 }
