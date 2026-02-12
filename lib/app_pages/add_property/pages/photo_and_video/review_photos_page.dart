@@ -1,5 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:reorderable_grid_view/reorderable_grid_view.dart';
@@ -40,16 +44,20 @@ class _ReviewPhotosPageState extends State<ReviewPhotosPage> {
   }
 
   Future<void> _onConfirm() async {
-    final result = await Navigator.push(
+    // Save to Cubit
+    context.read<AddPropertyCubit>().updatePhotoList(_photos);
+    
+    // Navigate to AllPhotosPage and remove previous photo-related pages from stack
+    // This allows the user to go back from subsequent pages directly to AllPhotosPage
+    // bypassing the CameraPage/AddPhotosPage which might be causing issues.
+    Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
         builder: (context) => AllPhotosPage(allPhotos: _photos),
+        settings: const RouteSettings(name: AppRoutes.allPhotosPage),
       ),
+      (route) => route.settings.name == AppRoutes.selectTourSchedulePage,
     );
-
-    if (result != null && mounted) {
-      Navigator.pop(context, result);
-    }
   }
 
   Future<void> _onAddMore() async {

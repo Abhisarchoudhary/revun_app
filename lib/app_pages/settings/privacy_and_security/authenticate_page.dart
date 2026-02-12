@@ -38,7 +38,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
               // 1. Header
               Text(
                 'Authentication',
-                style: AppTextStyleSU.bold24(AppColors.primaryColor),
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               16.verticalSpace,
 
@@ -162,7 +162,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
               const Spacer(), // Pushes button to bottom
               // 6. Export Button
               Padding(
-                padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+                padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
                 child: AppCommonButtonContainer(
                   text: "Export",
                   onPressed: () {},

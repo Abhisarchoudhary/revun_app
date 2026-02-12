@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_pin.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/navigation.dart';
 
 class AppLockSetupPage extends StatefulWidget {
   const AppLockSetupPage({super.key});
@@ -14,43 +16,77 @@ class AppLockSetupPage extends StatefulWidget {
 }
 
 class _AppLockSetupPageState extends State<AppLockSetupPage> {
-  bool _appLock = true;
-  bool _faceUnlock = true;
+  final bool _faceUnlock = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final cubit = context.read<LoginActivityCubit>();
+      if (cubit.state.privacySettings == null) {
+        cubit.fetchPrivacySecuritySettings();
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(title: "App lock"),
-      body: Padding(
-        padding: EdgeInsets.all(16.sp),
-        child: Column(
-          children: [
-            16.verticalSpace,
+      body: BlocBuilder<LoginActivityCubit, LoginActivityState>(
+        buildWhen:
+            (a, b) =>
+                a.privacySettings?.accountSecurity?.appLock !=
+                b.privacySettings?.accountSecurity?.appLock,
+        builder: (context, state) {
+          final appLock =
+              state.privacySettings?.accountSecurity?.appLock ?? false;
 
-            // --- Toggle Item ---
-            _buildToggleItem(
-              title: 'App lock',
-              subtitle: 'It will add a layer of security to the app.',
-              value: _appLock,
-              onChanged: (val) => setState(() => _appLock = val),
-            ),
-            16.verticalSpace,
-            _buildNavItem2(
-              title: 'Change PIN',
-              onTap: () {
-                NavigationService.navigateTo(AppRoutes.appLockDetailPage);
-              },
-            ),
-            16.verticalSpace,
+          return Padding(
+            padding: EdgeInsets.all(16.sp),
+            child: Column(
+              children: [
+                16.verticalSpace,
 
-            _buildToggleItem(
-              title: 'Unlock with face/finger',
-              subtitle:
-                  'Your phone’s face or/and finger ID would be used to unlock HomeSwipe.',
-              value: _faceUnlock,
-              onChanged: (val) => setState(() => _faceUnlock = val),
+                // --- Toggle Item ---
+                _buildToggleItem(
+                  title: 'App lock',
+                  subtitle: 'It will add a layer of security to the app.',
+                  value: appLock,
+                  onChanged: (val) async {
+                    await context
+                        .read<LoginActivityCubit>()
+                        .updatePrivacySecuritySettings({
+                          'account_security': {'app_lock': val},
+                        });
+                  },
+                ),
+                16.verticalSpace,
+                _buildNavItem2(
+                  title: 'Change PIN',
+                  
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => CreatePinScreen(),
+                      ),
+                    );
+                  },
+                ),
+                // 16.verticalSpace,
+
+                // _buildToggleItem(
+                //   title: 'Unlock with face/finger',
+                //   subtitle:
+                //       'Your phone’s face or/and finger ID would be used to unlock HomeSwipe.',
+                //   value: _faceUnlock,
+                //   onChanged: (val) => setState(() => _faceUnlock = val),
+                // ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

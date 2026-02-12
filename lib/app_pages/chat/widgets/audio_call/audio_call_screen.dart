@@ -27,8 +27,8 @@ class AudioCallScreen extends StatelessWidget {
   /// Existing call object (for incoming calls)
   final Call? existingCall;
 
-  /// Callback when user wants to decline with a message
-  final VoidCallback? onDeclineWithMessage;
+  /// Callback when user declines with a message – receives the selected text
+  final ValueChanged<String>? onDeclineWithMessage;
 
   const AudioCallScreen({
     super.key,
@@ -57,7 +57,7 @@ class AudioCallScreen extends StatelessWidget {
 }
 
 class _AudioCallScreenBody extends StatelessWidget {
-  final VoidCallback? onDeclineWithMessage;
+  final ValueChanged<String>? onDeclineWithMessage;
 
   const _AudioCallScreenBody({this.onDeclineWithMessage});
 
@@ -142,7 +142,7 @@ class _AudioCallScreenBody extends StatelessWidget {
 
 /// UI for incoming calls
 class _IncomingCallUI extends StatelessWidget {
-  final VoidCallback? onDeclineWithMessage;
+  final ValueChanged<String>? onDeclineWithMessage;
 
   const _IncomingCallUI({this.onDeclineWithMessage});
 
@@ -175,9 +175,13 @@ class _IncomingCallUI extends StatelessWidget {
         const Spacer(flex: 3),
         // Decline with message button
         _DeclineWithMessageButton(
-          onTap: () {
-            cubit.rejectCall();
-            onDeclineWithMessage?.call();
+          onTap: () async {
+            final message = await showDeclineMessageDialog(context);
+            if (message != null && context.mounted) {
+              cubit.rejectCall();
+              onDeclineWithMessage?.call(message);
+              Navigator.of(context).pop();
+            }
           },
         ),
         SizedBox(height: 32.h),
@@ -492,4 +496,158 @@ class _CallActionButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Shows a bottom-sheet dialog for selecting a decline message.
+/// Returns the selected/typed message, or null if the user dismissed it.
+Future<String?> showDeclineMessageDialog(BuildContext context) {
+  const presetMessages = [
+    "I'll call you right back.",
+    "Can't talk now. Call me later?",
+    "I'm in a meeting.",
+    "I'm busy right now.",
+  ];
+
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: Colors.white,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+    ),
+    isScrollControlled: true,
+    builder: (ctx) {
+      return Padding(
+        padding: EdgeInsets.only(
+          left: 24.w,
+          right: 24.w,
+          top: 24.h,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24.h,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Text(
+                'Select a message',
+                style: AppTextStyleSU.bold18(AppColors.primaryColor),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            for (final msg in presetMessages)
+              InkWell(
+                onTap: () => Navigator.of(ctx).pop(msg),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  child: Text(
+                    msg,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ),
+              ),
+            SizedBox(height: 4.h),
+            InkWell(
+              onTap: () async {
+                final custom = await _showCustomMessageInput(ctx);
+                if (custom != null && ctx.mounted) {
+                  Navigator.of(ctx).pop(custom);
+                }
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 14.h),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.edit_outlined,
+                      size: 20.sp,
+                      color: AppColors.primaryColor,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      'Write a custom message',
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+Future<String?> _showCustomMessageInput(BuildContext context) {
+  final controller = TextEditingController();
+
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: Colors.white,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+    ),
+    isScrollControlled: true,
+    builder: (ctx) {
+      return Padding(
+        padding: EdgeInsets.only(
+          left: 24.w,
+          right: 24.w,
+          top: 24.h,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24.h,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Write a message',
+              style: AppTextStyleSU.bold18(AppColors.primaryColor),
+            ),
+            SizedBox(height: 16.h),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              maxLines: 3,
+              minLines: 1,
+              decoration: InputDecoration(
+                hintText: 'Type your message...',
+                hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: BorderSide(color: AppColors.outlineBorderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: BorderSide(color: AppColors.primaryColor),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  final text = controller.text.trim();
+                  if (text.isNotEmpty) {
+                    Navigator.of(ctx).pop(text);
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryColor,
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                ),
+                child: Text(
+                  'Send',
+                  style: AppTextStyleSU.medium14(Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }

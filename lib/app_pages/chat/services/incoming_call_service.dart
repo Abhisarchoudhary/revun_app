@@ -4,7 +4,9 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:rypm_app/app_pages/chat/widgets/audio_call/audio_call_screen.dart';
+import 'package:rypm_app/app_pages/chat/widgets/video_call/video_call_screen.dart';
 import 'package:rypm_app/utils/navigation.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart' as chat;
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 /// Service to handle incoming calls globally
@@ -15,6 +17,7 @@ class IncomingCallService {
 
   StreamSubscription<Call?>? _incomingCallSubscription;
   StreamVideo? _videoClient;
+  chat.StreamChatClient? _chatClient;
   bool _isShowingIncomingCall = false;
 
   IncomingCallService._();
@@ -24,9 +27,13 @@ class IncomingCallService {
     return _instance!;
   }
 
-  /// Initialize the service with the StreamVideo client
-  void initialize(StreamVideo videoClient) {
+  /// Initialize the service with the StreamVideo client and chat client
+  void initialize(
+    StreamVideo videoClient, {
+    chat.StreamChatClient? chatClient,
+  }) {
     _videoClient = videoClient;
+    _chatClient = chatClient;
     _startListening();
     log('IncomingCallService initialized');
   }
@@ -67,6 +74,25 @@ class IncomingCallService {
     _showIncomingCallScreen(call);
   }
 
+  /// Detect if an incoming call is a video call
+  bool _isVideoCall(CallState callState) {
+    // Check if the call settings have video enabled
+    final videoSettings = callState.settings.video;
+    if (videoSettings.cameraDefaultOn) {
+      return true;
+    }
+
+    // Check if any remote participant has video enabled
+    final participants = callState.callParticipants;
+    for (final participant in participants) {
+      if (!participant.isLocal && participant.isVideoEnabled) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   /// Show the incoming call screen
   void _showIncomingCallScreen(Call call) {
     final context = NavigationService.context;
@@ -80,33 +106,70 @@ class IncomingCallService {
     // Get caller information from the call
     final callState = call.state.value;
     final callerInfo = _getCallerInfo(callState);
+    final isVideo = _isVideoCall(callState);
 
-    log('IncomingCallService: Showing incoming call from ${callerInfo.name}');
+    log(
+      'IncomingCallService: Showing incoming ${isVideo ? 'video' : 'audio'} call from ${callerInfo.name}',
+    );
 
-    Navigator.of(context)
-        .push(
-          MaterialPageRoute(
-            builder:
-                (ctx) => AudioCallScreen(
-                  participant: AudioCallParticipant(
-                    id: callerInfo.id,
-                    name: callerInfo.name,
-                    avatarUrl: callerInfo.avatarUrl,
-                  ),
-                  isOutgoing: false, // This is an incoming call
-                  videoClient: _videoClient!,
-                  callId: call.id,
-                  existingCall: call, // Pass the existing call object
-                  onDeclineWithMessage: () {
-                    // Optionally handle decline with message
-                    log('IncomingCallService: Call declined with message');
-                  },
-                ),
-          ),
-        )
-        .then((_) {
-          _isShowingIncomingCall = false;
-        });
+    final participant = AudioCallParticipant(
+      id: callerInfo.id,
+      name: callerInfo.name,
+      avatarUrl: callerInfo.avatarUrl,
+    );
+
+    // Extract channel ID from call ID (format: call_<channelId>_<timestamp> or vcall_<channelId>_<timestamp>)
+    String? channelId;
+    final parts = call.id.split('_');
+    if (parts.length >= 3) {
+      // Skip the prefix (call or vcall) and drop the last part (timestamp)
+      channelId = parts.sublist(1, parts.length - 1).join('_');
+    }
+
+    void sendDeclineMessage(String message) {
+      if (_chatClient == null || channelId == null) {
+        log(
+          'IncomingCallService: Cannot send decline message – no chat client or channel ID',
+        );
+        return;
+      }
+      final channel = _chatClient!.channel('messaging', id: channelId);
+      channel.sendMessage(chat.Message(text: message));
+      log('IncomingCallService: Sent decline message to channel $channelId');
+    }
+
+    final Widget screen;
+    if (isVideo) {
+      screen = VideoCallScreen(
+        participant: participant,
+        isOutgoing: false,
+        videoClient: _videoClient!,
+        callId: call.id,
+        existingCall: call,
+        onDeclineWithMessage: (message) {
+          log('IncomingCallService: Video call declined with message');
+          sendDeclineMessage(message);
+        },
+      );
+    } else {
+      screen = AudioCallScreen(
+        participant: participant,
+        isOutgoing: false,
+        videoClient: _videoClient!,
+        callId: call.id,
+        existingCall: call,
+        onDeclineWithMessage: (message) {
+          log('IncomingCallService: Call declined with message');
+          sendDeclineMessage(message);
+        },
+      );
+    }
+
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (ctx) => screen)).then((_) {
+      _isShowingIncomingCall = false;
+    });
   }
 
   /// Extract caller information from call state
@@ -162,6 +225,7 @@ class IncomingCallService {
     _incomingCallSubscription?.cancel();
     _incomingCallSubscription = null;
     _videoClient = null;
+    _chatClient = null;
     _isShowingIncomingCall = false;
     log('IncomingCallService disposed');
   }

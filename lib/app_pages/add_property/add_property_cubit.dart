@@ -24,6 +24,10 @@ import 'package:rypm_app/utils/navigation.dart';
 class AddPropertyCubit extends Cubit<AddPropertyState> {
   AddPropertyCubit() : super(AddPropertyState());
 
+  /// Set to true to enable API calls, false to use mock data for testing
+  static const bool _enableApiCalls = false;
+
+
   /// ADD PROPERTY FLOW METHODS - START
 
   void addPropertyPage1ContinueButtonClicked() {
@@ -389,38 +393,42 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       // Show loading dialog
       showLoadingDialog();
 
-      // TODO: API temporarily disabled for testing
-      // Call API to add property
-      // final response = await PropertyServices.addProperty(
-      //   request: AddPropertyRequest(
-      //     propertyType: state.selectedPropertyType!.value,
-      //     houseType: state.selectedPartOfHouse!.displayName,
-      //     address: state.addPropertyData!.streetAddress!,
-      //     streetAddress: state.addPropertyData!.streetAddress!,
-      //     city: state.addPropertyData!.city!,
-      //     province: state.addPropertyData!.province!,
-      //     postalCode: state.addPropertyData!.postalCode!,
-      //     country: state.addPropertyData!.country!,
-      //     latitude: state.addPropertyData!.lat!,
-      //     longitude: state.addPropertyData!.lng!,
-      //     bedrooms: state.essentialInfoData!.selectedNumberOfBedrooms!,
-      //     bathrooms: double.parse(
-      //       state.essentialInfoData!.selectedNumberOfBathrooms!,
-      //     ),
-      //     squareFeet: int.parse(state.essentialInfoData!.squareFeet!),
-      //     availableDate: state.essentialInfoData!.availableDate!.toUtc(),
-      //     parkingGarage: int.parse(
-      //       state.essentialInfoData!.selectedNumberOfParking!,
-      //     ),
-      //     lockerStorage: int.parse(
-      //       state.essentialInfoData!.selectedNumberOfLocker!,
-      //     ),
-      //   ),
-      // );
-      // final propertyID = response["data"]["property"]["id"];
+      String? propertyID;
       
-      // Mock property ID for testing
-      final propertyID = "mock-property-id-${DateTime.now().millisecondsSinceEpoch}";
+      if (_enableApiCalls) {
+        // Call API to add property
+        final response = await PropertyServices.addProperty(
+          request: AddPropertyRequest(
+            propertyType: state.selectedPropertyType!.value,
+            houseType: state.selectedPartOfHouse!.displayName,
+            address: state.addPropertyData!.streetAddress!,
+            streetAddress: state.addPropertyData!.streetAddress!,
+            city: state.addPropertyData!.city!,
+            province: state.addPropertyData!.province!,
+            postalCode: state.addPropertyData!.postalCode!,
+            country: state.addPropertyData!.country!,
+            latitude: state.addPropertyData!.lat!,
+            longitude: state.addPropertyData!.lng!,
+            bedrooms: state.essentialInfoData!.selectedNumberOfBedrooms!,
+            bathrooms: double.parse(
+              state.essentialInfoData!.selectedNumberOfBathrooms!,
+            ),
+            squareFeet: int.parse(state.essentialInfoData!.squareFeet!),
+            availableDate: state.essentialInfoData!.availableDate!.toUtc(),
+            parkingGarage: int.parse(
+              state.essentialInfoData!.selectedNumberOfParking!,
+            ),
+            lockerStorage: int.parse(
+              state.essentialInfoData!.selectedNumberOfLocker!,
+            ),
+          ),
+        );
+        propertyID = response["data"]["property"]["id"];
+      } else {
+        // Mock property ID for testing
+        propertyID = "mock-property-id-${DateTime.now().millisecondsSinceEpoch}";
+      }
+      
       emit(state.copyWith(propertyId: propertyID));
     } catch (e) {
       log("Error showing loading dialog: $e");
@@ -493,18 +501,19 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       ),
     );
     try {
-      // TODO: API temporarily disabled for testing
-      // await TourAndTaskServices.fetchTourSlots(state.propertyId!).then((value) {
-      //   if (value != null) {
-      //     emit(
-      //       state.copyWith(
-      //         propertyAssessmentData: state.propertyAssessmentData?.copyWith(
-      //           tourSlotsData: value.data,
-      //         ),
-      //       ),
-      //     );
-      //   }
-      // });
+      if (_enableApiCalls) {
+        await TourAndTaskServices.fetchTourSlots(state.propertyId!).then((value) {
+          if (value != null) {
+            emit(
+              state.copyWith(
+                propertyAssessmentData: state.propertyAssessmentData?.copyWith(
+                  tourSlotsData: value.data,
+                ),
+              ),
+            );
+          }
+        });
+      }
     } catch (e) {
       log("Error fetching tour slots: $e");
     }
@@ -611,19 +620,20 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     try {
       showLoadingDialog();
       log("Property ID: ${state.propertyId}");
-      // TODO: API temporarily disabled for testing
-      // await PropertyServices.addProperty(
-      //   request: AddPropertyRequest(
-      //     propertyId: state.propertyId!,
-      //     propertyStatus:
-      //         state.propertyStatusData?.selectedPropertyStatus?.name.firstUpper,
-      //     propertyAssessmentSetting:
-      //         state
-      //             .propertyAssessmentData
-      //             ?.selectedPropertyAssessmentType
-      //             ?.displayName,
-      //   ),
-      // );
+      if (_enableApiCalls) {
+        await PropertyServices.addProperty(
+          request: AddPropertyRequest(
+            propertyId: state.propertyId!,
+            propertyStatus:
+                state.propertyStatusData?.selectedPropertyStatus?.name.firstUpper,
+            propertyAssessmentSetting:
+                state
+                    .propertyAssessmentData
+                    ?.selectedPropertyAssessmentType
+                    ?.displayName,
+          ),
+        );
+      }
     } catch (e) {
       log("Error in propertyStatusSaveClicked: $e");
     } finally {
@@ -694,22 +704,23 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   Future<void> propertyStatusDetailsSaveClicked() async {
     try {
       showLoadingDialog();
-      // TODO: API temporarily disabled for testing
-      // final response = await PropertyServices.addPropertyOccupancy(
-      //   request: AddPropertyOccupancyRequest(
-      //     noticePeriod:
-      //         state.propertyStatusData?.selectedNoticePeriod?.displayName,
-      //     occupancyStatus: "Occupied",
-      //     occupantEmail: state.propertyStatusData?.tenantEmail,
-      //     occupantFirstName: state.propertyStatusData?.tenantFirstName,
-      //     occupantLastName: state.propertyStatusData?.tenantLastName,
-      //     occupantPhone:
-      //         state.propertyStatusData?.tenantPhoneNumber?.completeNumber,
-      //     propertyId: state.propertyId!,
-      //     whoOccupied: state.propertyStatusData?.selectedOccupantType?.name,
-      //   ),
-      // );
-      // log("Add Property Occupancy Response: $response");
+      if (_enableApiCalls) {
+        final response = await PropertyServices.addPropertyOccupancy(
+          request: AddPropertyOccupancyRequest(
+            noticePeriod:
+                state.propertyStatusData?.selectedNoticePeriod?.displayName,
+            occupancyStatus: "Occupied",
+            occupantEmail: state.propertyStatusData?.tenantEmail,
+            occupantFirstName: state.propertyStatusData?.tenantFirstName,
+            occupantLastName: state.propertyStatusData?.tenantLastName,
+            occupantPhone:
+                state.propertyStatusData?.tenantPhoneNumber?.completeNumber,
+            propertyId: state.propertyId!,
+            whoOccupied: state.propertyStatusData?.selectedOccupantType?.name,
+          ),
+        );
+        log("Add Property Occupancy Response: $response");
+      }
     } catch (e) {
       log("Error showing loading dialog: $e");
       return;
@@ -804,25 +815,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
 
       log("Saving Occupant Details: ${request.toJson()}");
       
-      // TODO: API temporarily disabled for testing
-      // final response = await PropertyServices.addPropertyOccupancy(request: request);
-      
-      Navigator.of(NavigationService.context).pop(); // Close loading
+      if (_enableApiCalls) {
+        final response = await PropertyServices.addPropertyOccupancy(request: request);
+        
+        Navigator.of(NavigationService.context).pop(); // Close loading
 
-      // Mock success for testing
-      return true;
-      
-      // if (response != null && response.success == true) {
-      //    // Optionally update state if we want to track this locally, though not strictly needed for flow if we just move on.
-      //    // But for consistency let's assume we might need it.
-      //    // For now, just return true to proceed.
-      //    return true;
-      // } else {
-      //   ScaffoldMessenger.of(NavigationService.context).showSnackBar(
-      //     SnackBar(content: Text(response?.message ?? "Failed to save occupant details")),
-      //   );
-      //   return false;
-      // }
+        if (response != null && response.success == true) {
+           return true;
+        } else {
+          ScaffoldMessenger.of(NavigationService.context).showSnackBar(
+            SnackBar(content: Text(response?.message ?? "Failed to save occupant details")),
+          );
+          return false;
+        }
+      } else {
+        Navigator.of(NavigationService.context).pop(); // Close loading
+        // Mock success for testing
+        return true;
+      }
     } catch (e) {
       Navigator.of(NavigationService.context).pop(); // Close loading
       log("Error saving occupant details: $e");
@@ -882,8 +892,9 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         ),
       );
       log("Utilities Info Request: ${request.toJson()}");
-      // TODO: API temporarily disabled for testing
-      // await PropertyServices.addProperty(request: request);
+      if (_enableApiCalls) {
+        await PropertyServices.addProperty(request: request);
+      }
     } catch (e) {
       log("Error saving utilities info: $e");
     } finally {
@@ -2943,8 +2954,9 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         );
 
         log("Saving Tour Schedule: ${request.toJson()}");
-        // TODO: API temporarily disabled for testing
-        // await PropertyServices.saveTourSchedule(request: request);
+        if (_enableApiCalls) {
+          await PropertyServices.saveTourSchedule(request: request);
+        }
       }
       
       Navigator.of(NavigationService.context).pop(); // Close loading
@@ -3340,6 +3352,45 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
+  Future<void> updatePhotoList(List<String> photos) async {
+    // 1. Update state with local paths for immediate UI feedback
+    emit(
+      state.copyWith(
+        photoAndVideoState: (state.photoAndVideoState ?? PhotoAndVideoState())
+            .copyWith(photoUrls: photos),
+      ),
+    );
+
+    // 2. Upload images to server
+    if (photos.isNotEmpty && state.propertyId != null) {
+      try {
+        // Only show loader if we have photos to upload
+        showLoadingDialog();
+        log("DEBUG: Uploading ${photos.length} images for property ${state.propertyId}");
+        
+        if (_enableApiCalls) {
+            final response = await PropertyServices.uploadPropertyImages(
+                filePaths: photos,
+                propertyId: state.propertyId!,
+            );
+            log("Upload response: $response");
+            
+            // TODO: Parse response and update state with server URLs if needed
+            // For now, we assume success using local paths for preview
+        } else {
+             log("Mock upload successful");
+        }
+      } catch (e) {
+        log("Upload failed: $e");
+        ScaffoldMessenger.of(NavigationService.context).showSnackBar(
+          SnackBar(content: Text("Failed to upload images: $e")),
+        );
+      } finally {
+        Navigator.of(NavigationService.context).pop(); // Close loading
+      }
+    }
+  }
+
   void addPhotosSaveClicked() {
     NavigationService.navigateTo(AppRoutes.addVideoPage);
   }
@@ -3415,6 +3466,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   ///
   Future<void> createDraftProperty() async {
+    log("DEBUG: createDraftProperty called. propertyId: ${state.propertyId}, _enableApiCalls: $_enableApiCalls");
+    
     // Only fetch a new ID if we don't already have one to avoid breaking the flow
     if (state.propertyId != null) {
       log("Property ID already exists: ${state.propertyId}. Skipping draft creation.");
@@ -3423,20 +3476,25 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
 
     try {
       log("Creating draft property to initialize ID...");
-      // TODO: API temporarily disabled for testing
-      // Send empty request as requested
-      // final response = await PropertyServices.addProperty(request: AddPropertyRequest());
       
-      // if (response != null && response["data"] != null && response["data"]["property"] != null) {
-      //   final newId = response["data"]["property"]["id"];
-      //   log("Draft Property Created. ID: $newId");
-      //   emit(state.copyWith(propertyId: newId));
-      // }
+      String? newId;
+      if (_enableApiCalls) {
+        // Send empty request as requested
+        final response = await PropertyServices.addProperty(request: AddPropertyRequest());
+        
+        if (response != null && response["data"] != null && response["data"]["property"] != null) {
+          newId = response["data"]["property"]["id"];
+          log("Draft Property Created. ID: $newId");
+        }
+      } else {
+        // Mock property ID for testing
+        newId = "mock-draft-property-${DateTime.now().millisecondsSinceEpoch}";
+        log("Mock Draft Property Created. ID: $newId");
+      }
       
-      // Mock property ID for testing
-      final newId = "mock-draft-property-${DateTime.now().millisecondsSinceEpoch}";
-      log("Mock Draft Property Created. ID: $newId");
-      emit(state.copyWith(propertyId: newId));
+      if (newId != null) {
+        emit(state.copyWith(propertyId: newId));
+      }
     } catch (e) {
       log("Error creating draft property: $e");
       // Silently fail or log, as blocking flow might be annoying if ID is created later anyway
@@ -3509,9 +3567,10 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       log("Full Payload: ${fullRequest.toJson()}");
 
       // 5. Send to API
-      // TODO: API temporarily disabled for testing
-      // Using addProperty as the main upsert endpoint based on previous findings
-      // await PropertyServices.addProperty(request: fullRequest);
+      if (_enableApiCalls) {
+        // Using addProperty as the main upsert endpoint based on previous findings
+        await PropertyServices.addProperty(request: fullRequest);
+      }
       
       Navigator.of(NavigationService.context).pop(); // Close loading
       return true;

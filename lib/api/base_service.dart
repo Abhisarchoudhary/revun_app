@@ -84,6 +84,30 @@ class BaseService {
     }
   }
 
+  /// Post with FormData (for multiple files with same key, etc.)
+  Future<Map<String, dynamic>?> postFormData(
+    String url, {
+    required FormData formData,
+    bool isShowMessage = true,
+  }) async {
+    Dio dio = getDio();
+    try {
+      final Response response = await dio.post(
+        url,
+        data: formData,
+        options: Options(
+          headers: {
+            "Content-Type": "multipart/form-data",
+            if (token != null) "Authorization": "Bearer $token",
+          },
+        ),
+      );
+      return _handleResponse(response, isShowMessage: isShowMessage);
+    } on DioException catch (ex) {
+      return _handleError(ex);
+    }
+  }
+
 
   Future<Map<String, dynamic>?> put(String url, {dynamic data, bool isShowMessage = true}) async {
     Dio dio = getDio();

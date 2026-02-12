@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
@@ -24,7 +25,7 @@ class OfferInformationView extends StatefulWidget {
 class _OfferInformationViewState extends State<OfferInformationView> with TickerProviderStateMixin {
 
   late TabController _tabController;
-
+  bool isSigned = false;
   @override
   void initState() {
     _tabController = TabController(length: 3, vsync: this);
@@ -527,14 +528,13 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                       ),
                       32.verticalSpace,
                       InkWell(
-                        onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                "This will be working after Integration",
-                              ),
-                            ),
-                          );
+                        onTap: () async {
+                          bool? isDone = await Navigator.push(context, MaterialPageRoute(builder: (context) => OfferSignAgreementPage(),));
+                          if(isDone != null) {
+                            setState(() {
+                              isSigned = true;
+                            });
+                          }
                         },
                         child: Row(
                           children: [
@@ -556,166 +556,171 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                           ],
                         ),
                       ),
-//                       24.verticalSpace,
-//                       InkWell(
-//                         onTap: () {
-//                           ScaffoldMessenger.of(context).showSnackBar(
-//                             SnackBar(
-//                               content: Text(
-//                                 "This will be working after Integration",
-//                               ),
-//                             ),
-//                           );
-//                         },
-//                         child: Row(
-//                           children: [
-//                             SvgPicture.string('''
-//                           <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-// <path d="M25.3333 15.9987V10.6654C25.3333 6.89473 25.3333 5.00806 24.1613 3.8374C22.9907 2.66406 21.104 2.66406 17.3333 2.66406H12C8.22933 2.66406 6.34267 2.66406 5.172 3.8374C4 5.00806 4 6.89473 4 10.6641V21.3307C4 25.1041 4 26.9894 5.172 28.1601C6.34267 29.3321 8.22933 29.3321 12 29.3321H14.6667" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-// <path d="M9.33594 19.9974H14.6693M9.33594 14.6641H20.0026M19.3359 2.66406H10.0026C10.0026 4.5494 10.0026 5.49206 10.5893 6.0774C11.1733 6.66406 12.1159 6.66406 14.0026 6.66406H15.3359C17.2213 6.66406 18.1639 6.66406 18.7493 6.0774C19.3359 5.49206 19.3359 4.5494 19.3359 2.66406ZM20.9853 28.8681L18.6693 29.3307L19.1319 27.0147C19.2253 26.5441 19.4573 26.1134 19.7973 25.7747L25.2173 20.3534C25.33 20.2405 25.4638 20.151 25.6112 20.0899C25.7585 20.0288 25.9164 19.9973 26.0759 19.9973C26.2354 19.9973 26.3934 20.0288 26.5407 20.0899C26.6881 20.151 26.8219 20.2405 26.9346 20.3534L27.6466 21.0654C27.7595 21.1781 27.849 21.3119 27.9101 21.4593C27.9712 21.6066 28.0027 21.7646 28.0027 21.9241C28.0027 22.0836 27.9712 22.2415 27.9101 22.3889C27.849 22.5362 27.7595 22.67 27.6466 22.7827L22.2266 28.2027C21.8887 28.5437 21.4563 28.7754 20.9853 28.8681Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-// </svg>
-// '''),
-//                             12.horizontalSpace,
-//                             Text(
-//                               "Lease Agreement",
-//                               style: AppTextStyleSU.regular18(AppColors.primaryText),
-//                             ),
-//                             Spacer(),
-//                             Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
-//                             8.horizontalSpace,
-//                             Icon(Icons.arrow_forward_ios_outlined,size: 16,),
-//                           ],
-//                         ),
-//                       ),
-//                       24.verticalSpace,
-//                       InkWell(
-//                         onTap: () {
-//                           Navigator.push(context, MaterialPageRoute(builder: (context) => TenantInsuranceOnboarding(),));
-//                         },
-//                         child: Row(
-//                           children: [
-//                             SvgPicture.string('''
-//                           <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-// <path d="M1.33203 24.6396L6.91832 29.2956C7.73983 29.9795 8.77506 30.354 9.84403 30.3539H24.5709C25.6223 30.3539 26.4749 29.5013 26.4749 28.4498C26.4749 26.347 24.7697 24.6396 22.6646 24.6396H12.4269M19.0052 2.35385C18.7021 2.35385 18.4114 2.47426 18.1971 2.68858C17.9827 2.90291 17.8623 3.1936 17.8623 3.49671V6.71271H14.6486C14.3455 6.71271 14.0548 6.83311 13.8405 7.04744C13.6262 7.26177 13.5057 7.55246 13.5057 7.85556V11.5698C13.5057 11.873 13.6262 12.1636 13.8405 12.378C14.0548 12.5923 14.3455 12.7127 14.6486 12.7127H17.8623V15.9264C17.8623 16.2295 17.9827 16.5202 18.1971 16.7345C18.4114 16.9489 18.7021 17.0693 19.0052 17.0693H22.7195C23.0226 17.0693 23.3133 16.9489 23.5276 16.7345C23.7419 16.5202 23.8623 16.2295 23.8623 15.9264V12.7127H27.076C27.3791 12.7127 27.6698 12.5923 27.8842 12.378C28.0985 12.1636 28.2189 11.873 28.2189 11.5698V7.85556C28.2189 7.55246 28.0985 7.26177 27.8842 7.04744C27.6698 6.83311 27.3791 6.71271 27.076 6.71271H23.8623V3.49442C23.8623 3.19132 23.7419 2.90062 23.5276 2.6863C23.3133 2.47197 23.0226 2.35156 22.7195 2.35156L19.0052 2.35385Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-// <path d="M8.18917 22.3549L9.90346 24.0692C10.1286 24.2943 10.3958 24.4729 10.69 24.5947C10.9841 24.7166 11.2994 24.7793 11.6177 24.7793C11.9361 24.7793 12.2514 24.7166 12.5455 24.5947C12.8396 24.4729 13.1069 24.2943 13.332 24.0692C13.5572 23.8441 13.7357 23.5768 13.8576 23.2827C13.9794 22.9885 14.0421 22.6733 14.0421 22.3549C14.0421 22.0365 13.9794 21.7213 13.8576 21.4271C13.7357 21.133 13.5572 20.8657 13.332 20.6406L10.6715 17.9801C9.81435 17.1227 8.65178 16.6409 7.43946 16.6406H1.33203" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-// </svg>
-// '''),
-//                             12.horizontalSpace,
-//                             Text(
-//                               "Tenant Insurance",
-//                               style: AppTextStyleSU.regular18(AppColors.primaryText),
-//                             ),
-//                             Spacer(),
-//                             Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
-//                             8.horizontalSpace,
-//                             Icon(Icons.arrow_forward_ios_outlined,size: 16,),
-//                           ],
-//                         ),
-//                       ),
-                      // 24.verticalSpace,
-                      // InkWell(
-                      //   onTap: () {
-                      //     ScaffoldMessenger.of(context).showSnackBar(
-                      //       SnackBar(
-                      //         content: Text(
-                      //           "This will be working after Integration",
-                      //         ),
-                      //       ),
-                      //     );
-                      //   },
-                      //   child: Row(
-                      //     children: [
-                      //       SvgPicture.asset(ImagePath.electricityIcon),
-                      //       12.horizontalSpace,
-                      //       Text(
-                      //         "Electricity",
-                      //         style: AppTextStyleSU.regular18(AppColors.primaryText),
-                      //       ),
-                      //       Spacer(),
-                      //       Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
-                      //       8.horizontalSpace,
-                      //       Icon(Icons.arrow_forward_ios_outlined,size: 16,),
-                      //     ],
-                      //   ),
-                      // ),
-//                       24.verticalSpace,
-//                       InkWell(
-//                         onTap: () {
-//                           ScaffoldMessenger.of(context).showSnackBar(
-//                             SnackBar(
-//                               content: Text(
-//                                 "This will be working after Integration",
-//                               ),
-//                             ),
-//                           );
-//                         },
-//                         child: Row(
-//                           children: [
-//                             SvgPicture.asset(ImagePath.unitWaterIcon),
-//                             12.horizontalSpace,
-//                             Text(
-//                               "Water",
-//                               style: AppTextStyleSU.regular18(AppColors.primaryText),
-//                             ),
-//                             Spacer(),
-//                             Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
-//                             8.horizontalSpace,
-//                             Icon(Icons.arrow_forward_ios_outlined,size: 16,),
-//                           ],
-//                         ),
-//                       ),
-//                       24.verticalSpace,
-//                       InkWell(
-//                         onTap: () {
-//                           ScaffoldMessenger.of(context).showSnackBar(
-//                             SnackBar(
-//                               content: Text(
-//                                 "This will be working after Integration",
-//                               ),
-//                             ),
-//                           );
-//                         },
-//                         child: Row(
-//                           children: [
-//                             SvgPicture.asset(ImagePath.unitGasIcon),
-//                             12.horizontalSpace,
-//                             Text(
-//                               "Gas",
-//                               style: AppTextStyleSU.regular18(AppColors.primaryText),
-//                             ),
-//                             Spacer(),
-//                             Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
-//                             8.horizontalSpace,
-//                             Icon(Icons.arrow_forward_ios_outlined,size: 16,),
-//                           ],
-//                         ),
-//                       ),
-//                       24.verticalSpace,
-//                       InkWell(
-//                         onTap: () {
-//                           ScaffoldMessenger.of(context).showSnackBar(
-//                             SnackBar(
-//                               content: Text(
-//                                 "This will be working after Integration",
-//                               ),
-//                             ),
-//                           );
-//                         },
-//                         child: Row(
-//                           children: [
-//                             SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
-//                             12.horizontalSpace,
-//                             Text(
-//                               "Hot water tank",
-//                               style: AppTextStyleSU.regular18(AppColors.primaryText),
-//                             ),
-//                             Spacer(),
-//                             Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
-//                             8.horizontalSpace,
-//                             Icon(Icons.arrow_forward_ios_outlined,size: 16,),
-//                           ],
-//                         ),
-//                       ),
+                      if(isSigned)
+                      Column(
+                        children: [
+                                                24.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "This will be working after Integration",
+                              ),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.string('''
+                          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M25.3333 15.9987V10.6654C25.3333 6.89473 25.3333 5.00806 24.1613 3.8374C22.9907 2.66406 21.104 2.66406 17.3333 2.66406H12C8.22933 2.66406 6.34267 2.66406 5.172 3.8374C4 5.00806 4 6.89473 4 10.6641V21.3307C4 25.1041 4 26.9894 5.172 28.1601C6.34267 29.3321 8.22933 29.3321 12 29.3321H14.6667" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.33594 19.9974H14.6693M9.33594 14.6641H20.0026M19.3359 2.66406H10.0026C10.0026 4.5494 10.0026 5.49206 10.5893 6.0774C11.1733 6.66406 12.1159 6.66406 14.0026 6.66406H15.3359C17.2213 6.66406 18.1639 6.66406 18.7493 6.0774C19.3359 5.49206 19.3359 4.5494 19.3359 2.66406ZM20.9853 28.8681L18.6693 29.3307L19.1319 27.0147C19.2253 26.5441 19.4573 26.1134 19.7973 25.7747L25.2173 20.3534C25.33 20.2405 25.4638 20.151 25.6112 20.0899C25.7585 20.0288 25.9164 19.9973 26.0759 19.9973C26.2354 19.9973 26.3934 20.0288 26.5407 20.0899C26.6881 20.151 26.8219 20.2405 26.9346 20.3534L27.6466 21.0654C27.7595 21.1781 27.849 21.3119 27.9101 21.4593C27.9712 21.6066 28.0027 21.7646 28.0027 21.9241C28.0027 22.0836 27.9712 22.2415 27.9101 22.3889C27.849 22.5362 27.7595 22.67 27.6466 22.7827L22.2266 28.2027C21.8887 28.5437 21.4563 28.7754 20.9853 28.8681Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''),
+                            12.horizontalSpace,
+                            Text(
+                              "Lease Agreement",
+                              style: AppTextStyleSU.regular18(AppColors.primaryText),
+                            ),
+                            Spacer(),
+                            Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
+                            8.horizontalSpace,
+                            Icon(Icons.arrow_forward_ios_outlined,size: 16,),
+                          ],
+                        ),
+                      ),
+                      24.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => TenantInsuranceOnboarding(),));
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.string('''
+                          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.33203 24.6396L6.91832 29.2956C7.73983 29.9795 8.77506 30.354 9.84403 30.3539H24.5709C25.6223 30.3539 26.4749 29.5013 26.4749 28.4498C26.4749 26.347 24.7697 24.6396 22.6646 24.6396H12.4269M19.0052 2.35385C18.7021 2.35385 18.4114 2.47426 18.1971 2.68858C17.9827 2.90291 17.8623 3.1936 17.8623 3.49671V6.71271H14.6486C14.3455 6.71271 14.0548 6.83311 13.8405 7.04744C13.6262 7.26177 13.5057 7.55246 13.5057 7.85556V11.5698C13.5057 11.873 13.6262 12.1636 13.8405 12.378C14.0548 12.5923 14.3455 12.7127 14.6486 12.7127H17.8623V15.9264C17.8623 16.2295 17.9827 16.5202 18.1971 16.7345C18.4114 16.9489 18.7021 17.0693 19.0052 17.0693H22.7195C23.0226 17.0693 23.3133 16.9489 23.5276 16.7345C23.7419 16.5202 23.8623 16.2295 23.8623 15.9264V12.7127H27.076C27.3791 12.7127 27.6698 12.5923 27.8842 12.378C28.0985 12.1636 28.2189 11.873 28.2189 11.5698V7.85556C28.2189 7.55246 28.0985 7.26177 27.8842 7.04744C27.6698 6.83311 27.3791 6.71271 27.076 6.71271H23.8623V3.49442C23.8623 3.19132 23.7419 2.90062 23.5276 2.6863C23.3133 2.47197 23.0226 2.35156 22.7195 2.35156L19.0052 2.35385Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.18917 22.3549L9.90346 24.0692C10.1286 24.2943 10.3958 24.4729 10.69 24.5947C10.9841 24.7166 11.2994 24.7793 11.6177 24.7793C11.9361 24.7793 12.2514 24.7166 12.5455 24.5947C12.8396 24.4729 13.1069 24.2943 13.332 24.0692C13.5572 23.8441 13.7357 23.5768 13.8576 23.2827C13.9794 22.9885 14.0421 22.6733 14.0421 22.3549C14.0421 22.0365 13.9794 21.7213 13.8576 21.4271C13.7357 21.133 13.5572 20.8657 13.332 20.6406L10.6715 17.9801C9.81435 17.1227 8.65178 16.6409 7.43946 16.6406H1.33203" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''),
+                            12.horizontalSpace,
+                            Text(
+                              "Tenant Insurance",
+                              style: AppTextStyleSU.regular18(AppColors.primaryText),
+                            ),
+                            Spacer(),
+                            Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
+                            8.horizontalSpace,
+                            Icon(Icons.arrow_forward_ios_outlined,size: 16,),
+                          ],
+                        ),
+                      ),
+                          24.verticalSpace,
+                          InkWell(
+                            onTap: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    "This will be working after Integration",
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Row(
+                              children: [
+                                SvgPicture.asset(ImagePath.electricityIcon),
+                                12.horizontalSpace,
+                                Text(
+                                  "Electricity",
+                                  style: AppTextStyleSU.regular18(AppColors.primaryText),
+                                ),
+                                Spacer(),
+                                Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
+                                8.horizontalSpace,
+                                Icon(Icons.arrow_forward_ios_outlined,size: 16,),
+                              ],
+                            ),
+                          ),
+                      24.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "This will be working after Integration",
+                              ),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(ImagePath.unitWaterIcon),
+                            12.horizontalSpace,
+                            Text(
+                              "Water",
+                              style: AppTextStyleSU.regular18(AppColors.primaryText),
+                            ),
+                            Spacer(),
+                            Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
+                            8.horizontalSpace,
+                            Icon(Icons.arrow_forward_ios_outlined,size: 16,),
+                          ],
+                        ),
+                      ),
+                      24.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "This will be working after Integration",
+                              ),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(ImagePath.unitGasIcon),
+                            12.horizontalSpace,
+                            Text(
+                              "Gas",
+                              style: AppTextStyleSU.regular18(AppColors.primaryText),
+                            ),
+                            Spacer(),
+                            Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
+                            8.horizontalSpace,
+                            Icon(Icons.arrow_forward_ios_outlined,size: 16,),
+                          ],
+                        ),
+                      ),
+                      24.verticalSpace,
+                      InkWell(
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "This will be working after Integration",
+                              ),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
+                            12.horizontalSpace,
+                            Text(
+                              "Hot water tank",
+                              style: AppTextStyleSU.regular18(AppColors.primaryText),
+                            ),
+                            Spacer(),
+                            Text("Required",style: AppTextStyleSU.regular12(AppColors.errorTextColor),),
+                            8.horizontalSpace,
+                            Icon(Icons.arrow_forward_ios_outlined,size: 16,),
+                          ],
+                        ),
+                      ),
+                        ],
+                      ),
                       42.verticalSpace,
                       Text(
                         "Tenants’ Documents",

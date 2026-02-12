@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/api/api_service/auth_services.dart';
@@ -34,7 +35,7 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<ApiResult> signUpApiCall() async {
-    emit(state.copyWith(phoneErrorText: null,isLoading: true));
+    emit(state.copyWith(phoneErrorText: null, isLoading: true));
 
     try {
       final model = SignUpModel(
@@ -55,7 +56,9 @@ class AuthCubit extends Cubit<AuthState> {
       if (response?.status == true) {
         return ApiResult(success: true, message: response!.message!);
       } else {
-        emit(state.copyWith(phoneErrorText: response?.message, isLoading: false,));
+        emit(
+          state.copyWith(phoneErrorText: response?.message, isLoading: false),
+        );
         return ApiResult(success: false, message: response!.message!);
       }
     } catch (e) {
@@ -71,11 +74,7 @@ class AuthCubit extends Cubit<AuthState> {
         message: 'Something went wrong. Please try again.',
       );
     } finally {
-      emit(
-        state.copyWith(
-          isLoading: false,
-        ),
-      );
+      emit(state.copyWith(isLoading: false));
     }
   }
 
@@ -136,9 +135,69 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  /// Fetches device_id, device_name, device_type for verify-OTP / session.
+  static Future<({String deviceId, String deviceName, String deviceType})>
+  getDeviceInfo() async {
+    final deviceInfo = DeviceInfoPlugin();
+    if (Platform.isIOS) {
+      final ios = await deviceInfo.iosInfo;
+      final id =
+          ios.identifierForVendor ??
+          'ios-${DateTime.now().millisecondsSinceEpoch}';
+      final name =
+          ios.utsname.machine.isNotEmpty
+              ? _iosDeviceName(ios.utsname.machine)
+              : 'iOS Device';
+      return (deviceId: id, deviceName: name, deviceType: 'ios');
+    } else {
+      final android = await deviceInfo.androidInfo;
+      final id = android.id;
+      final name = android.model.isNotEmpty ? android.model : 'Android Device';
+      return (deviceId: id, deviceName: name, deviceType: 'android');
+    }
+  }
+
+  static String _iosDeviceName(String machine) {
+    const map = {
+      'iPhone17,1': 'iPhone 16 Pro',
+      'iPhone17,2': 'iPhone 16 Pro Max',
+      'iPhone17,3': 'iPhone 16',
+      'iPhone17,4': 'iPhone 16 Plus',
+      'iPhone16,1': 'iPhone 15 Pro',
+      'iPhone16,2': 'iPhone 15 Pro Max',
+      'iPhone16,3': 'iPhone 15',
+      'iPhone16,4': 'iPhone 15 Plus',
+      'iPhone15,2': 'iPhone 14 Pro',
+      'iPhone15,3': 'iPhone 14 Pro Max',
+      'iPhone15,4': 'iPhone 15',
+      'iPhone15,5': 'iPhone 15 Plus',
+      'iPhone14,2': 'iPhone 13 Pro',
+      'iPhone14,3': 'iPhone 13 Pro Max',
+      'iPhone14,4': 'iPhone 13 mini',
+      'iPhone14,5': 'iPhone 13',
+      'iPhone13,1': 'iPhone 12 mini',
+      'iPhone13,2': 'iPhone 12',
+      'iPhone13,3': 'iPhone 12 Pro',
+      'iPhone13,4': 'iPhone 12 Pro Max',
+      'iPhone12,1': 'iPhone 11',
+      'iPhone12,3': 'iPhone 11 Pro',
+      'iPhone12,5': 'iPhone 11 Pro Max',
+      'iPhone11,2': 'iPhone XS',
+      'iPhone11,4': 'iPhone XS Max',
+      'iPhone11,6': 'iPhone XS Max',
+      'iPhone10,3': 'iPhone X',
+      'iPhone10,6': 'iPhone X',
+      'iPhone14,7': 'iPhone 14',
+      'iPhone14,8': 'iPhone 14 Plus',
+    };
+    return map[machine] ??
+        (machine.startsWith('iPhone') ? 'iPhone' : 'iOS Device');
+  }
+
   Future<AuthDataResponseModel?> verifyOtpApiCall(String type) async {
     emit(state.copyWith(phoneErrorText: null, isLoadingVerify: true));
     try {
+      final device = await getDeviceInfo();
       final isEmail = type == 'email';
       final model = VerifyOTPModel(
         otp: state.otp,
@@ -147,6 +206,9 @@ class AuthCubit extends Cubit<AuthState> {
         phoneNumber: !isEmail ? formatPhoneNumber(state.phoneNumber) : null,
         countryISOCode: !isEmail ? state.countryISOCode : null,
         countryCode: !isEmail ? state.countryCode : null,
+        deviceId: device.deviceId,
+        deviceName: device.deviceName,
+        deviceType: device.deviceType,
       );
 
       AuthDataResponseModel? authDataResponseModel =
@@ -167,8 +229,7 @@ class AuthCubit extends Cubit<AuthState> {
             phoneErrorText: authDataResponseModel?.message,
             otpTextColor: AppColors.errorTextColor,
             isLoadingVerify: false,
-            otpMessage:
-                'This code is invalid. Please check and try again.',
+            otpMessage: 'This code is invalid. Please check and try again.',
           ),
         );
         return null;
@@ -219,7 +280,10 @@ class AuthCubit extends Cubit<AuthState> {
                   (state.openingPage ?? AppRoutes.scheduleTourView),
             );
             if (state.openingPage == AppRoutes.propertyDetailsView) {
-              NavigationService.navigateTo(AppRoutes.inviteTenantView,arguments: true);
+              NavigationService.navigateTo(
+                AppRoutes.inviteTenantView,
+                arguments: true,
+              );
             }
           }
         }
@@ -293,7 +357,10 @@ class AuthCubit extends Cubit<AuthState> {
         );
         debugPrint("Response state.email----- ${state.email}");
         emit(state.copyWith(signUpModel: model));
-        NavigationService.navigateTo(AppRoutes.signUpView, arguments: model.toJson());
+        NavigationService.navigateTo(
+          AppRoutes.signUpView,
+          arguments: model.toJson(),
+        );
         // NavigationService.navigateTo(AppRoutes.signUpView);
         // showDialog(
         //   context: NavigationService.context,

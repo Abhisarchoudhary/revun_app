@@ -27,6 +27,10 @@ class _SourceOfIncomeSelectionPageState extends State<SourceOfIncomeSelectionPag
     return Scaffold(
       appBar: CommonAppbar(
         title: "Source of Income",
+        actions: [
+          SvgIcon(assetPath: ImagePath.deleteIcon),
+          16.horizontalSpace
+        ],
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 42),

@@ -324,7 +324,7 @@ class _ProfileViewState extends State<ProfileView> {
               title: "My Investments",
 
               onTap: () {
-                NavigationService.navigateTo(AppRoutes.addPropertyPage);
+                NavigationService.navigateTo(AppRoutes.myInvestmentsView);
               },
             ),
 

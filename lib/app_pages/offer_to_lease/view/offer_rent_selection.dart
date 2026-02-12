@@ -119,7 +119,7 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
               child: Text("Enter the monthly rent you’d like to offer for this home.",style: AppTextStyleSU.semiBold18(AppColors.primaryText,textHeight: 22/18),),
             ),
             Padding(
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: MyAccountTextField(
                 labelTextSize: 16,
                 labelWidget: Text("Recent offer range for similar units: \nCA \$1,600–\$1,750.",style: AppTextStyleSU.regular16(AppColors.secondaryText,textHeight: 22/16),),

@@ -173,7 +173,49 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             topRight: Radius.circular(16),
           ),
         ),color: AppColors.primaryColor.withOpacity(.5)),
-        child: BottomTourButton(tourDetails: tourDetailsData!),
+        child: widget.isCancelButtonActive == true ? Row(
+          children: [
+            AppCommonOutlineButton(
+              borderWidth: 1.5,
+              borderRadius: BorderRadius.circular(16),
+              borderColor: AppColors.activeBorderColor,
+              textColor: AppColors.activeBorderColor,
+              text: "Cancel", onPressed: () {},),
+            16.horizontalSpace,
+            Expanded(
+              child: AppCommonButton(text: "Reserve", onPressed: () async {
+                final timeDifference = tourDetailsData?.date?.difference(DateTime.now());
+                if(!isUserFaceVerified) {
+                  await showDialog(
+                    context: NavigationService.context,
+                    builder: (context) => ConfirmTourDialogWidget(),
+                  );
+                  return;
+                }
+                if (timeDifference!.inHours >= 24 ||
+                    timeDifference.inHours <= 4) {
+                  showDialog(
+                    context: NavigationService.context,
+                    builder: (context) => DonnotMissTourWidget(date: tourDetailsData?.date),
+                  );
+                  return;
+                }
+                NavigationService.navigateTo(
+                  AppRoutes.offerMoveInSelectionView,
+                );
+                // final tour = Tour(
+                //   id: tourDetailsData?.id,
+                //   propertyId: tourDetailsData?.propertyId ?? staticPropertyID!,
+                //   date: tourDetailsData?.date,
+                //   property: Property(thumbnailImage: tourDetailsData?.property?.thumbnailUrl,id: tourDetailsData?.property?.id,latitude: tourDetailsData?.property?.latitude,longitude: tourDetailsData?.property?.longitude,address: tourDetailsData?.property?.address),
+                //   // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+                // );
+                // context.read<YourTourCubit>().confirmTour(tour, context);
+              },),
+            ),
+          ],
+        )
+          : BottomTourButton(tourDetails: tourDetailsData!),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

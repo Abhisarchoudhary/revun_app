@@ -17,106 +17,113 @@ class ChatListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentUser = StreamChat.of(context).currentUser;
-    final channelState = channel.state;
 
-    // Get other members (excluding current user)
-    final otherMembers =
-        channelState?.members
-            .where((m) => m.userId != currentUser?.id)
-            .toList() ??
-        [];
+    return StreamBuilder<ChannelState>(
+      stream: channel.state?.channelStateStream,
+      initialData: channel.state?.channelState,
+      builder: (context, snapshot) {
+        final channelState = channel.state;
 
-    final displayName = _getDisplayName(channel, otherMembers);
-    final avatarUrl = _getAvatarUrl(channel, otherMembers);
-    final lastMessage = channelState?.lastMessage;
-    final unreadCount = channelState?.unreadCount ?? 0;
-    final isPinned = channel.extraData['pinned'] == true;
-    final memberCount = otherMembers.length;
+        // Get other members (excluding current user)
+        final otherMembers =
+            channelState?.members
+                .where((m) => m.userId != currentUser?.id)
+                .toList() ??
+            [];
 
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        child: Row(
-          children: [
-            _buildAvatar(avatarUrl, memberCount, displayName),
-            SizedBox(width: 12.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+        final displayName = _getDisplayName(channel, otherMembers);
+        final avatarUrl = _getAvatarUrl(channel, otherMembers);
+        final lastMessage = channelState?.lastMessage;
+        final unreadCount = channelState?.unreadCount ?? 0;
+        final isPinned = channel.extraData['pinned'] == true;
+        final memberCount = otherMembers.length;
+
+        return InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            child: Row(
+              children: [
+                _buildAvatar(avatarUrl, memberCount, displayName),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                displayName,
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.blackColor,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    displayName,
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.blackColor,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                                if (isPinned) ...[
+                                  SizedBox(width: 4.w),
+                                  Icon(
+                                    Icons.push_pin,
+                                    size: 14.sp,
+                                    color: AppColors.primaryColor,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                          Text(
+                            _formatTimestamp(lastMessage?.createdAt),
+                            style:
+                                unreadCount > 0
+                                    ? AppTextStyleSU.semiBold12(
+                                      AppColors.primaryColor,
+                                    )
+                                    : TextStyle(
+                                      fontSize: 12.sp,
+                                      color: AppColors.secondaryText,
+                                    ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 4.h),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _getLastMessageText(lastMessage, currentUser),
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: AppColors.secondaryText,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (unreadCount > 0)
+                            _buildUnreadBadge(unreadCount)
+                          else if (_isMessageSeen(lastMessage, currentUser))
+                            Text(
+                              'Seen',
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: AppColors.secondaryText,
                               ),
                             ),
-                            if (isPinned) ...[
-                              SizedBox(width: 4.w),
-                              Icon(
-                                Icons.push_pin,
-                                size: 14.sp,
-                                color: AppColors.primaryColor,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                      Text(
-                        _formatTimestamp(lastMessage?.createdAt),
-                        style:
-                            unreadCount > 0
-                                ? AppTextStyleSU.semiBold12(
-                                  AppColors.primaryColor,
-                                )
-                                : TextStyle(
-                                  fontSize: 12.sp,
-                                  color: AppColors.secondaryText,
-                                ),
+                        ],
                       ),
                     ],
                   ),
-                  SizedBox(height: 4.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          _getLastMessageText(lastMessage, currentUser),
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: AppColors.secondaryText,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (unreadCount > 0)
-                        _buildUnreadBadge(unreadCount)
-                      else if (_isMessageSeen(lastMessage, currentUser))
-                        Text(
-                          'Seen',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: AppColors.secondaryText,
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 

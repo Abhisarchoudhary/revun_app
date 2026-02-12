@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/add_event/cubit/add_event_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
@@ -42,7 +43,10 @@ import 'app_pages/bank_details/cubit/introductory_video_cubit.dart';
 import 'app_pages/emergency_contact/cubit/emergency_contact_cubit.dart';
 import 'app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
 import 'app_pages/invite_tenant/cubit/addtetant_information1_cubit.dart';
+import 'app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_cubit.dart';
+import 'app_pages/settings/media/cubit/media_settings_cubit.dart';
 import 'app_pages/settings/notification/cubit/notification_settings_cubit.dart';
+import 'app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
 
 late final FirebaseApp app;
 late final FirebaseAuth auth;
@@ -184,6 +188,10 @@ class MyApp extends StatelessWidget {
         BlocProvider<NotificationSettingsCubit>(
           create: (_) => NotificationSettingsCubit(),
         ),
+        BlocProvider<MediaSettingsCubit>(create: (_) => MediaSettingsCubit()),
+        BlocProvider<LoginActivityCubit>(create: (_) => LoginActivityCubit()),
+        BlocProvider<SupportTicketCubit>(create: (_) => SupportTicketCubit()),
+        BlocProvider<AccountDetailCubit>(create: (_) => AccountDetailCubit()),
       ],
       child: ScreenUtilInit(
         // designSize: const Size(360, 690),

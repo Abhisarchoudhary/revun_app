@@ -80,14 +80,14 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
       appBar: CommonAppbar(title: "Export data"),
       // Use Column + Expanded to push the button to the bottom
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 1. Header & Description
             Text(
               'Request data archive',
-              style: AppTextStyleSU.bold24(AppColors.primaryColor),
+              style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             16.verticalSpace,
             Text(
@@ -247,7 +247,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
 
             // 4. Next Button
             Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+              padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
               child: AppCommonButtonContainer(
                 text: "Next",
                 onPressed: () {

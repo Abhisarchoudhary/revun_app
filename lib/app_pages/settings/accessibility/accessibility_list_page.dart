@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/navigation.dart';
 
 class AccessibilityScreen extends StatefulWidget {
   const AccessibilityScreen({super.key});
@@ -18,21 +21,7 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            size: 20,
-            color: AppColors.primaryColor,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          'Accessibility',
-          style: AppTextStyleSU.bold18(AppColors.primaryColor),
-        ),
-        centerTitle: true,
-      ),
+      appBar: CommonAppbar(title: 'Accessibility'),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 10),
         children: [
@@ -45,7 +34,11 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
           ),
 
           // 2. Text Size (Nav)
-          _buildNavRow(title: 'Text size', subtitle: 'Default', onTap: () {}),
+          _buildNavRow(
+            title: 'Text size',
+            subtitle: 'Default',
+            onTap: () => NavigationService.navigateTo(AppRoutes.textSizePage),
+          ),
 
           // 3. Contrast (Nav)
           _buildNavRow(title: 'Contrast', subtitle: 'Default', onTap: () {}),
@@ -107,7 +100,7 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
   }) {
     return InkWell(
       onTap: onTap,
-      overlayColor: MaterialStateProperty.all(Colors.grey.shade50),
+      overlayColor: WidgetStateProperty.all(Colors.grey.shade50),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Row(
@@ -118,9 +111,9 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
                 children: [
                   Text(
                     title,
-                    style: AppTextStyleSU.medium16(AppColors.primaryColor),
+                    style: AppTextStyleSU.regular18(AppColors.primaryColor),
                   ),
-                  const SizedBox(height: 4),
+                  8.verticalSpace,
                   Text(
                     subtitle,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor2),
@@ -151,7 +144,7 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
       child: Row(
         crossAxisAlignment:
-            CrossAxisAlignment.start, // Align top for multi-line text
+            CrossAxisAlignment.center, // Align top for multi-line text
         children: [
           Expanded(
             child: Column(
@@ -159,9 +152,9 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
               children: [
                 Text(
                   title,
-                  style: AppTextStyleSU.medium16(AppColors.primaryColor),
+                  style: AppTextStyleSU.regular18(AppColors.primaryColor),
                 ),
-                const SizedBox(height: 4),
+                8.verticalSpace,
                 Text(
                   subtitle,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor2),
@@ -177,14 +170,14 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
             child: Switch(
               value: value,
               onChanged: onChanged,
-              activeColor: Colors.white, // Thumb color when ON
+              activeThumbColor: Colors.white, // Thumb color when ON
               activeTrackColor: AppColors.primaryColor, // Track color when ON
               inactiveThumbColor: Colors.white, // Thumb color when OFF
               inactiveTrackColor: Colors.grey.shade300,
-              trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
+              trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
               // Custom thumb icon to show checkmark only when selected
-              thumbIcon: MaterialStateProperty.resolveWith<Icon?>((states) {
-                if (states.contains(MaterialState.selected)) {
+              thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
+                if (states.contains(WidgetState.selected)) {
                   return const Icon(
                     Icons.check,
                     color: AppColors.primaryColor,

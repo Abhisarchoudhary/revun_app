@@ -93,14 +93,30 @@ class TourAndTaskServices {
 
   static Future<TourAndTaskResponse?> fetchTourAndTaskList(
     DateTime? date,
+    String? status,
+    String? startDate,
+    String? endDate,
   ) async {
-    print("date ==> ${date}");
+    print("date ==> ${startDate}");
     print("date utc ==> ${(date)?.toUtc().toIso8601String()}");
+    String date1 = "";
+    String date2 = "";
+
+    if(startDate != null) {
+      date1 = DateTime.parse(startDate).toUtc().toIso8601String();
+    }
+    log("date1 ==> $date1");
+    if(endDate != null) {
+      date2 = DateTime.parse(endDate).toUtc().toIso8601String();
+    }
     var data = await BaseService().get(
       ApiUrl.fetchTourAndTaskList,
-      queryParameters: date != null ? {
-        "date": (date).toUtc().toIso8601String(),
-      } : null,
+      queryParameters: /*date != null ?*/ {
+        // "date": (date).toUtc().toIso8601String(),
+        "status": status == 'All' ? null : status?.toUpperCase(),
+        "start_date": date1,
+        "end_date": date2,
+      } /*: null*/,
     );
     if (data != null) {
       return TourAndTaskResponse.fromJson(data);

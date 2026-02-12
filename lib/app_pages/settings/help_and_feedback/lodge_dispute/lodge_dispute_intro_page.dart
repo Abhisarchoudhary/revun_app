@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/lodgeDispute_detail_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -21,11 +22,11 @@ class DisputeCaseScreen extends StatelessWidget {
             // 1. Rich Text Header
             RichText(
               text: TextSpan(
-                style: AppTextStyleSU.bold24(AppColors.primaryColor),
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor).copyWith(height: 1.2),
                 children: [
                   TextSpan(
                     text: 'Resolve disputes ',
-                    style: AppTextStyleSU.bold24(AppColors.blueSegment),
+                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                   ),
                   const TextSpan(text: 'with\nprofessional clarity'),
                 ],
@@ -40,7 +41,7 @@ class DisputeCaseScreen extends StatelessWidget {
             // Replace this Container with: Image.asset('assets/dispute_illustration.png')
             Center(
               child: Container(
-                height: 150,
+                height: 150.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   image: DecorationImage(
@@ -57,7 +58,7 @@ class DisputeCaseScreen extends StatelessWidget {
             // 3. Sub-header
             Text(
               'Fair, Fast, Transparent',
-              style: AppTextStyleSU.bold16(AppColors.subTextColor2),
+              style: AppTextStyleSU.semiBold18(AppColors.subTextColor2),
             ),
             const SizedBox(height: 12),
 
@@ -172,7 +173,15 @@ class DisputeCaseScreen extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
               child: AppCommonButtonContainer(
                 text: "Lodge a case",
-                onPressed: () {},
+                fontStyle: AppTextStyleSU.semiBold18(Colors.white),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const LodgeDisputeDetailsScreen(),
+                    ),
+                  );
+                },
                 height: 50.h,
                 borderRadius: BorderRadius.circular(16.r),
               ),

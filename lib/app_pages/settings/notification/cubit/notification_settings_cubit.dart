@@ -56,19 +56,19 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     try {
 
       // Optimistically update the local state
-      final updatedSettings = _updateSettingLocally(
-        previousSettings,
-        category,
-        key,
-        value,
-      );
+      // final updatedSettings = _updateSettingLocally(
+      //   previousSettings,
+      //   category,
+      //   key,
+      //   value,
+      // );
 
-      emit(
-        state.copyWith(
-          settings: updatedSettings,
-          errorMessage: null,
-        ),
-      );
+      // emit(
+      //   state.copyWith(
+      //     settings: updatedSettings,
+      //     errorMessage: null,
+      //   ),
+      // );
 
       // Build the partial update payload for PATCH request
       final updatePayload = _buildUpdatePayload(category, key, value);

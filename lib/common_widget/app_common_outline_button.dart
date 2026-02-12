@@ -49,7 +49,7 @@ class AppCommonOutlineButton extends StatelessWidget {
           fixedSize: Size(width ?? double.infinity, height ?? 48.h),
           textStyle: fontStyle ?? AppTextStyleSU.semiBold16(textColor ?? Colors.white),
           padding: padding,
-          side: BorderSide(color: isDisabled ? AppColors.disableButtonColor : borderColor),
+          side: BorderSide(color: isDisabled ? AppColors.disableButtonColor : borderColor, width: borderWidth),
           shape: RoundedRectangleBorder(
             side: BorderSide(color: borderColor,width: borderWidth),
             borderRadius: borderRadius ?? BorderRadius.circular(8),

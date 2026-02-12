@@ -71,6 +71,7 @@ abstract class AppRoutes {
   static const videoRecordWidget = '/video_record_widget';
   static const errorPageView = '/error_page_view';
   static const myStaysView = '/my_stays_view';
+  static const myInvestmentsView = '/my_investments_view';
   static const transactionView = '/transaction';
 
   static const myStaysDetailsView = '/my_stays_details_view';
@@ -157,6 +158,7 @@ abstract class AppRoutes {
   static const addPhotosPage = '/add_photos_page';
   static const pendingPaymentPage = '/pending_payment_page';
   static const addVideoPage = '/add_video_page';
+  static const allPhotosPage = '/all_photos_page';
   static const exploreMapView = '/explore_map_view';
   static const propertyStepOne = '/property_step_one';
   static const propertyStepTwo = '/property_step_two';
@@ -182,4 +184,11 @@ abstract class AppRoutes {
   static const userFeedbackPage = '/userFeedbackPage';
   static const helpSectionHomePage = '/helpSectionHomePage';
   static const phoneDetailPage = '/phoneDetailPage';
+  static const aboutRYPMPage = '/aboutRYPMPage';
+  static const assessibilityPage = '/assessibilityPage';
+  static const textSizePage = '/textSizePage';
+  static const aboutPage = '/aboutPage';
+  static const privacyDetailPage = '/privacyDetailPage';
+  static const termsDetailPage = '/termsDetailPage';
+  static const feedbackListPage = '/feedbackListPage';
 }

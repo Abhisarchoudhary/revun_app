@@ -78,34 +78,37 @@ class _NotificationPageState extends State<NotificationPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 10.sp),
+                  SizedBox(height: 20.sp),
 
                   // --- Header Section ---
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Notifications',
-                        style: AppTextStyleSU.regular18(AppColors.primaryColor),
-                      ),
-
-                      // Custom Switch with Checkmark
-                    ],
-                  ),
-                  8.verticalSpace,
-                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
-                        width: 280.w,
-                        child: Text(
-                          'By enabling the notifications, you will receive updates via email, sms, and push notifications. You can turn them off.',
-                          style: AppTextStyleSU.regular16(
-                            AppColors.subTextColor2,
-                            textHeight: 1.4,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Notifications',
+                            style: AppTextStyleSU.regular18(
+                              AppColors.primaryColor,
+                            ),
                           ),
-                        ),
+                          8.verticalSpace,
+                          SizedBox(
+                            width: 280.w,
+                            child: Text(
+                              'By enabling the notifications, you will receive updates via email, sms, and push notifications. You can turn them off.',
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor2,
+                                textHeight: 1.4,
+                              ),
+                            ),
+                          ),
+                          // Custom Switch with Checkmark
+                        ],
                       ),
+
                       Spacer(),
                       _buildCustomSwitch(
                         value: masterNotification,
@@ -129,7 +132,7 @@ class _NotificationPageState extends State<NotificationPage> {
                   _buildMenuItem(context, 'My details', settings),
                   _buildMenuItem(context, 'Chats', settings),
 
-                  SizedBox(height: 40.sp),
+                  SizedBox(height: 30.sp),
 
                   // --- Bottom Toggles ---
                   Padding(
@@ -137,16 +140,18 @@ class _NotificationPageState extends State<NotificationPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        _buildBottomToggle('Email', emailNotification, (val) {
-                          context
+                        _buildBottomToggle('Email', emailNotification, (
+                          val,
+                        ) async {
+                          await context
                               .read<NotificationSettingsCubit>()
                               .toggleSetting('email', null, val);
                         }),
                         const SizedBox(
                           width: 40,
                         ), // Space between the two toggles
-                        _buildBottomToggle('SMS', smsNotification, (val) {
-                          context
+                        _buildBottomToggle('SMS', smsNotification, (val) async {
+                          await context
                               .read<NotificationSettingsCubit>()
                               .toggleSetting('sms', null, val);
                         }),
@@ -414,17 +419,15 @@ class _NotificationPageState extends State<NotificationPage> {
             ),
             NotificationOption(
               title: "Message",
-              subtitle: "Get notified about messages.",
+              subtitle:
+                  "You will still receive notifications of direct messages and group mentions.",
               value: settings?.chats?.message ?? false,
             ),
-            NotificationOption(
-              title: "Schedules",
-              subtitle: "Get notified about schedules.",
-              value: settings?.chats?.schedules ?? false,
-            ),
+
             NotificationOption(
               title: "Support",
-              subtitle: "Get notified about support.",
+              subtitle:
+                  "Get support related notifications, for e.g. support tickets, legal dispute case, etc.",
               value: settings?.chats?.support ?? false,
             ),
           ];
@@ -453,18 +456,18 @@ class _NotificationPageState extends State<NotificationPage> {
         );
       },
       child: Padding(
-        padding:  EdgeInsets.symmetric(vertical: 20.h),
+        padding: EdgeInsets.symmetric(vertical: 20.h),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               title,
-                 style: AppTextStyleSU.regular18(AppColors.primaryColor),
+              style: AppTextStyleSU.regular18(AppColors.primaryColor),
             ),
-             Icon(
+            Icon(
               Icons.arrow_forward_ios,
               size: 16.sp,
-              color: AppColors.primaryColor
+              color: AppColors.primaryColor,
             ),
           ],
         ),
@@ -481,10 +484,7 @@ class _NotificationPageState extends State<NotificationPage> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-           style: AppTextStyleSU.regular18(AppColors.primaryColor),
-        ),
+        Text(label, style: AppTextStyleSU.regular18(AppColors.primaryColor)),
         const SizedBox(width: 12),
         _buildCustomSwitch(value: value, onChanged: onChanged),
       ],

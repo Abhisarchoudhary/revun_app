@@ -1,6 +1,6 @@
 class ApiUrl {
   const ApiUrl._();
-  static String domain = 'http://3.99.189.70:3000';
+  static String domain = 'https://apis.royalyorkpropertymanagement.ca';
   // static String imageBaseUrl = 'https://tenantportal.royalyorkpropertymanagement.ca/';
   static String midUrl = '/api/v2';
 
@@ -14,6 +14,7 @@ class ApiUrl {
   static String get propertyDetailsUrl => '/properties2';
   static String get propertyOccupancyUrl => '/properties2/occupancy';
   static String get similarPropertiesUrl => '/properties2/similar';
+  static String get propertyAttachmentsUploadBulkUrl => '/property-attachments/upload-bulk';
 
   /// -------------------------  Likes -------------------------
   static String get addToLikedUrl => '/liked';
@@ -74,6 +75,22 @@ class ApiUrl {
   /// -------------------------  Notification Settings -------------------------
   static String get notificationSettingsUrl => '/notification-settings';
 
+  /// -------------------------  Media Settings -------------------------
+  static String get mediaSettingsUrl => '/media-settings';
+
+  /// -------------------------  Privacy & Security Settings -------------------------
+  static String get privacySecuritySettingsUrl => '/privacy-security-settings';
+
+  /// -------------------------  Session / Login Activity -------------------------
+  static String get authSessionsUrl => '/auth/sessions';
+  static String authSessionByIdUrl(String sessionId) => '/auth/sessions/$sessionId';
+  static String get authLogoutUrl => '/auth/logout';
+
+  /// -------------------------  Support Ticket (User) -------------------------
+  static String get supportTicketUrl => '/support-ticket';
+  static String supportTicketByIdUrl(String id) => '/support-ticket/$id';
+  static String supportTicketCancelUrl(String id) => '/support-ticket/$id/cancel';
+  static String supportTicketResolveUrl(String id) => '/support-ticket/$id/resolve';
   /// -------------------------  Chat -------------------------
   static String get chatToken => '/chat/token';
 }

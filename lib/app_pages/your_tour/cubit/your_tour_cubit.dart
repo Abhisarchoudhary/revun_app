@@ -42,13 +42,16 @@ class YourTourCubit extends Cubit<YourTourState> {
     fetchTour();
   }
 
-  Future<void> fetchTour() async {
+  Future<void> fetchTour({String? status,String? startDate, String? endDate}) async {
     if (token == null) {
       return;
     }
     emit(state.copyWith(isLoading: true));
     final response = await TourAndTaskServices.fetchTourAndTaskList(
       state.selectedDate,
+      status,
+      startDate,
+      endDate
     );
     if (response != null) {
       emit(state.copyWith(tourAndTaskResponse: response));

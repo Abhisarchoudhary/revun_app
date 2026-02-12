@@ -90,6 +90,7 @@ class _YourTourViewState extends State<YourTourView> {
         InkResponse(
           // onTap: () => setState(() => isShowFilter = false),
           onTap: () {
+            setState(() => isShowFilter = false);
             fromDateController.clear();
             toDateController.clear();
             context.read<YourTourCubit>().resetFilterAndDate();
@@ -104,7 +105,10 @@ class _YourTourViewState extends State<YourTourView> {
         ),
         16.horizontalSpace,
         InkResponse(
-          onTap: () => setState(() => isShowFilter = false),
+          onTap: () {
+            context.read<YourTourCubit>().fetchTour(status: context.read<YourTourCubit>().state.selectedFilter.displayName,startDate: fromDateController.text,endDate: toDateController.text,);
+            setState(() => isShowFilter = false);
+          },
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -234,9 +238,10 @@ class _YourTourViewState extends State<YourTourView> {
                                 // context.read<RentalPreferencesCubit>().updateMoveInDate(
                                 //   picked,
                                 // );
-                                fromDateController.text = intl.DateFormat(
-                                  'dd/MM/yyyy',
-                                ).format(picked);
+                                // fromDateController.text = intl.DateFormat(
+                                //   'dd/MM/yyyy',
+                                // ).format(picked);
+                                fromDateController.text = picked.toString();
                                 setState(() {});
                               }
                             },
@@ -272,9 +277,10 @@ class _YourTourViewState extends State<YourTourView> {
                                 // context.read<RentalPreferencesCubit>().updateMoveInDate(
                                 //   picked,
                                 // );
-                                toDateController.text = intl.DateFormat(
-                                  'dd/MM/yyyy',
-                                ).format(picked);
+                                // toDateController.text = intl.DateFormat(
+                                //   'dd/MM/yyyy',
+                                // ).format(picked);
+                                toDateController.text = picked.toString();
                                 setState(() {});
                               }
                             },

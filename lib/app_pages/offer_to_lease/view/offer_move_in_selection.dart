@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
@@ -68,11 +69,14 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
               hintText: "Choose date",
               // hasError: moveInDateError != null &&
               //     state.moveInDateError!.isError == true,
-              suffixIcon: SizedBox(
-                height: 24.h,
-                width: 24.w,
-                child: Center(
-                  child: Icon(Icons.calendar_today_sharp),
+              suffixIcon: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16,vertical: 13),
+                child: SvgPicture.asset(
+                  // ImagePath.calenderIcon,
+                  "assets/svg_icons/rented_calender.svg",
+                  fit: BoxFit.contain,
+                  height: 24,
+                  width: 24,
                 ),
               ),
               // suffixIcon: SizedBox(

@@ -31,7 +31,7 @@ class _CommonNotificationPageState extends State<CommonNotificationPage> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: widget.pageTitle),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: ListView.separated(
           itemCount: widget.options.length,
           separatorBuilder: (context, index) =>  SizedBox(height: 30.h),
@@ -54,7 +54,7 @@ class _CommonNotificationPageState extends State<CommonNotificationPage> {
                         option.subtitle,
                         style: AppTextStyleSU.regular14(
                           AppColors.subTextColor2,
-                        ),
+                        ).copyWith(height: 1.4),
                       ),
                     ],
                   ),

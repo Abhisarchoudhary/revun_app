@@ -47,9 +47,9 @@ class _GenericSelectionScreenState extends State<GenericSelectionScreen> {
               20.verticalSpace,
               Text(
                 widget.headingText ?? '',
-                style: AppTextStyleSU.regular14(AppColors.subTextColor2),
+                style: AppTextStyleSU.regular14(AppColors.subTextColor2).copyWith(height: 1.4),
               ),
-              20.verticalSpace,
+              30.verticalSpace,
             ],
             ListView.separated(
               itemCount: widget.options.length,
@@ -75,12 +75,31 @@ class _GenericSelectionScreenState extends State<GenericSelectionScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              option.title,
-                              style: AppTextStyleSU.regular18(
-                                AppColors.primaryColor,
+                            RichText(
+                              text: TextSpan(
+                                style: AppTextStyleSU.regular18(
+                                  AppColors.primaryColor,
+                                ),
+                                children: [
+                                  TextSpan(text: option.title.split("(")[0]),
+                                  TextSpan(
+                                    text:
+                                        option.title.contains("(default)")
+                                            ? "(default)"
+                                            : "",
+                                    style: AppTextStyleSU.regular14(
+                                      AppColors.subTextColor2,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
+                            // Text(
+                            //   option.title,
+                            //   style: AppTextStyleSU.regular18(
+                            //     AppColors.primaryColor,
+                            //   ),
+                            // ),
                             if (option.subtitle.isNotEmpty) ...[
                               8.verticalSpace,
                               Text(

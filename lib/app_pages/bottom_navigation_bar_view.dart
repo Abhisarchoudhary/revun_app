@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 
 import 'package:rypm_app/app_pages/chat/chat_view.dart';
 import 'package:rypm_app/app_pages/profile/profile_view.dart';
@@ -44,37 +45,41 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      bottom: false,
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        body: Stack(
-          children: [
-            pagesList[_currentPageIndex],
-            BlocBuilder<MapCubit, MapState>(
-              builder: (context, state) {
-                if (state.enableCompareSelection) {
-                  return Positioned(
-                    bottom: 0,
-                    child: CompareBottomSelection(
-                      propertiesList: state.selectedProperties,
-                    ),
-                  );
-                } else {
-                  return CustomBottomNavBar(
-                    currentIndex: _currentPageIndex,
-                    onTap: (index) {
-                      FocusScope.of(context).unfocus();
-                      setState(() {
-                        _currentPageIndex = index;
-                      });
-                    },
-                  );
-                }
-              },
-            ),
-          ],
+    return BlocProvider(
+      lazy: false,
+      create: (context) => ChatCubit()..initializeChat(context),
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: Scaffold(
+          resizeToAvoidBottomInset: false,
+          body: Stack(
+            children: [
+              pagesList[_currentPageIndex],
+              BlocBuilder<MapCubit, MapState>(
+                builder: (context, state) {
+                  if (state.enableCompareSelection) {
+                    return Positioned(
+                      bottom: 0,
+                      child: CompareBottomSelection(
+                        propertiesList: state.selectedProperties,
+                      ),
+                    );
+                  } else {
+                    return CustomBottomNavBar(
+                      currentIndex: _currentPageIndex,
+                      onTap: (index) {
+                        FocusScope.of(context).unfocus();
+                        setState(() {
+                          _currentPageIndex = index;
+                        });
+                      },
+                    );
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

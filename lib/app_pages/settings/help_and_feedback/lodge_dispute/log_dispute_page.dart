@@ -2,11 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/case_confirmation.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
 
 class IncidentModel {
   TimeOfDay? time;
@@ -180,41 +183,26 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            size: 20,
-            color: AppColors.primaryColor,
-          ),
-          onPressed: () {},
-        ),
-        title: Text(
-          'Dispute case',
-          style: AppTextStyleSU.bold18(AppColors.primaryColor),
-        ),
-        centerTitle: true,
-      ),
+      appBar: CommonAppbar(title: 'Dispute case'),
       body: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 10,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 24.0, vertical: 30.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // 1. Header
                   RichText(
                     text: TextSpan(
-                      style: AppTextStyleSU.bold24(AppColors.primaryColor),
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                       children: [
                         const TextSpan(text: 'Lodge legal '),
                         TextSpan(
                           text: 'dispute',
-                          style: AppTextStyleSU.bold24(AppColors.blueSegment),
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.blueSegment,
+                          ),
                         ),
                         const TextSpan(text: ' case'),
                       ],
@@ -248,7 +236,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     icon: const Icon(Icons.add, color: AppColors.blueSegment),
                     label: Text(
                       'Add incident',
-                      style: AppTextStyleSU.bold16(AppColors.blueSegment),
+                      style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
                     ),
                     style: TextButton.styleFrom(
                       padding: EdgeInsets.zero,
@@ -279,37 +267,58 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                       onTap: _pickEvidence,
                       child: Container(
                         width: double.infinity,
-                        height: 140,
+                        height: 200.h,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.dividerColor,
                           border: Border.all(
                             color: AppColors.backButtonBorderColor,
                           ),
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.edit_note_outlined,
-                              size: 40,
-                              color: AppColors.primaryColor,
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              'Upload or capture evidence',
-                              style: AppTextStyleSU.bold16(
-                                AppColors.primaryColor,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 32.0,
+                            vertical: 16.0,
+                          ),
+                          child: Column(
+                            // mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Evidence',
+                                    // textAlign: TextAlign.left,
+                                    style: AppTextStyleSU.semiBold18(
+                                      AppColors.primaryColor,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Photos, Videos Or Audios only',
-                              style: AppTextStyleSU.regular14(
-                                AppColors.subTextColor2,
+                              32.verticalSpace,
+                              SvgPicture.asset(
+                                ImagePath.uploadImageIcon,
+                                height: 40.h,
+                                width: 40.w,
+                                color: AppColors.primaryColor,
                               ),
-                            ),
-                          ],
+                              16.verticalSpace,
+                              Text(
+                                'Upload or capture evidence',
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.primaryColor,
+                                ),
+                              ),
+                              8.verticalSpace,
+                              Text(
+                                'Photos, Videos Or Audios only',
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.subTextColor2,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     )
@@ -438,7 +447,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           // Incident Label
           RichText(
             text: TextSpan(
-              style: AppTextStyleSU.bold16(
+              style: AppTextStyleSU.regular16(
                 AppColors.blueSegment,
               ).copyWith(fontSize: 14),
               children: [
@@ -453,29 +462,26 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           Row(
             children: [
               // Time Picker
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => _selectTime(incident),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 14,
+              GestureDetector(
+                onTap: () => _selectTime(incident),
+                child: Container(
+                  width: 120.w,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 14,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.backButtonBorderColor),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    incident.time?.format(context) ?? '00:00 AM',
+                    style: AppTextStyleSU.regular16(
+                      incident.time == null
+                          ? AppColors.subTextColor2
+                          : AppColors.primaryColor,
                     ),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppColors.backButtonBorderColor,
-                      ),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      incident.time?.format(context) ?? '00:00 AM',
-                      style: AppTextStyleSU.regular16(
-                        incident.time == null
-                            ? AppColors.subTextColor2
-                            : AppColors.primaryColor,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
@@ -524,37 +530,65 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           const SizedBox(height: 12),
 
           // Description Text Field
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.backButtonBorderColor),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: TextField(
-              controller: incident.controller,
-              maxLines: 4,
-              maxLength: 200, // Enforce limit
-              onChanged:
-                  (_) =>
-                      setState(() {}), // Trigger rebuild to update validation
-              style: AppTextStyleSU.regular16(AppColors.primaryColor),
-              decoration: InputDecoration(
-                hintText: 'Describe the incident',
-                hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                border: InputBorder.none,
-                counterText:
-                    '', // Hide default counter to build custom one below if needed
+          Stack(
+            alignment: Alignment.bottomRight,
+            children: [
+              Container(
+                padding:  EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 14,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.backButtonBorderColor),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: TextField(
+                  controller: incident.controller,
+                  maxLines: 4,
+                  maxLength: 200, // Enforce limit
+                  onChanged:
+                      (_) => setState(
+                        () {},
+                      ), // Trigger rebuild to update validation
+                  style: AppTextStyleSU.regular18(AppColors.primaryColor),
+
+                  decoration: InputDecoration(
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    hintText: 'Describe the incident',
+                    hintStyle: AppTextStyleSU.regular16(
+                      AppColors.subTextColor2,
+                    ),
+                    border: InputBorder.none,
+                    counterText:
+                        '', // Hide default counter to build custom one below if needed
+                  ),
+                ),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.all(
+                  2.0,
+                ), // Spacing from the corner edges
+                child: Transform.rotate(
+                  angle:
+                      -0.785, // Rotates 45 degrees to look like a resize handle
+                  child: const Icon(
+                    Icons.filter_list, // Use your specific logo/icon here
+                    size: 20,
+                    color: AppColors.subTextColor2,
+                  ),
+                ),
+              ),
+            ],
           ),
 
           // Character Counter
-          const SizedBox(height: 4),
+          8.verticalSpace,
           Text(
             '${incident.controller.text.length}/200 characters',
-            style: AppTextStyleSU.regular14(
-              AppColors.subTextColor2,
-            ).copyWith(fontSize: 12),
+            style: AppTextStyleSU.regular14(AppColors.subTextColor2),
           ),
         ],
       ),

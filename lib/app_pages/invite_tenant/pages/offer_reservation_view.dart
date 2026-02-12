@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -27,7 +28,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     {"image": "assets/my_stays/profile1.png", "name": "John D."},
     {"image": "assets/my_stays/name.png", "name": "Emily C."},
   ];
-
+bool isSigned = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -308,14 +309,20 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           width: double.infinity,
                           borderRadius: BorderRadius.circular(12),
                           borderWidth: 1.5,
-                          text: "Sign Now", onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                "This will be working after Api Integration",
-                              ),
-                            ),
-                          );
+                          text: "Sign Now", onPressed: () async {
+                          bool? isDone = await Navigator.push(context, MaterialPageRoute(builder: (context) => OfferSignAgreementPage(),));
+                          if(isDone != null) {
+                            setState(() {
+                              isSigned = true;
+                            });
+                          }
+                          // ScaffoldMessenger.of(context).showSnackBar(
+                          //   SnackBar(
+                          //     content: Text(
+                          //       "This will be working after Api Integration",
+                          //     ),
+                          //   ),
+                          // );
                             // NavigationService.navigateTo(AppRoutes.signDocument);
                         },)
                       ],

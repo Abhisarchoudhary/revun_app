@@ -44,7 +44,7 @@ class AudioCallParticipant extends Equatable {
   List<Object?> get props => [id, name, avatarUrl];
 }
 
-/// State class for audio call
+/// State class for audio/video call
 class AudioCallState extends Equatable {
   final CallPhase phase;
   final AudioCallParticipant participant;
@@ -53,6 +53,8 @@ class AudioCallState extends Equatable {
   final bool isMuted;
   final bool isSpeakerOn;
   final bool isVideoOn;
+  final bool isVideoCall;
+  final bool isCameraFlipped;
   final int callDurationSeconds;
   final String? errorMessage;
 
@@ -64,6 +66,8 @@ class AudioCallState extends Equatable {
     this.isMuted = false,
     this.isSpeakerOn = false,
     this.isVideoOn = false,
+    this.isVideoCall = false,
+    this.isCameraFlipped = false,
     this.callDurationSeconds = 0,
     this.errorMessage,
   });
@@ -95,6 +99,8 @@ class AudioCallState extends Equatable {
     bool? isMuted,
     bool? isSpeakerOn,
     bool? isVideoOn,
+    bool? isVideoCall,
+    bool? isCameraFlipped,
     int? callDurationSeconds,
     String? errorMessage,
   }) {
@@ -106,6 +112,8 @@ class AudioCallState extends Equatable {
       isMuted: isMuted ?? this.isMuted,
       isSpeakerOn: isSpeakerOn ?? this.isSpeakerOn,
       isVideoOn: isVideoOn ?? this.isVideoOn,
+      isVideoCall: isVideoCall ?? this.isVideoCall,
+      isCameraFlipped: isCameraFlipped ?? this.isCameraFlipped,
       callDurationSeconds: callDurationSeconds ?? this.callDurationSeconds,
       errorMessage: errorMessage,
     );
@@ -120,6 +128,8 @@ class AudioCallState extends Equatable {
     isMuted,
     isSpeakerOn,
     isVideoOn,
+    isVideoCall,
+    isCameraFlipped,
     callDurationSeconds,
     errorMessage,
   ];

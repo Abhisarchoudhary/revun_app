@@ -12,7 +12,7 @@ class HelpSectionHomePage extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppbar(title: "Help center"),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 30.0),
+        padding:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -36,7 +36,7 @@ class HelpSectionHomePage extends StatelessWidget {
             TextField(
               decoration: InputDecoration(
                 hintText: 'Search',
-                hintStyle: AppTextStyleSU.regular16(
+                hintStyle: AppTextStyleSU.semiBold16(
                   AppColors.buttonDisabledColor,
                 ).copyWith(fontWeight: FontWeight.w400),
                 prefixIcon: const Icon(
@@ -159,13 +159,14 @@ class HelpSectionHomePage extends StatelessWidget {
   // Helper for the Blue Link Questions
   Widget _buildLinkText(String text) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 15.h),
+      padding: EdgeInsets.symmetric(vertical: 12.h),
       child: InkWell(
         onTap: () {},
         child: Text(
           text,
           style: AppTextStyleSU.regular16(
             AppColors.blueSegment,
+            textHeight: 1.4,
           ).copyWith(fontWeight: FontWeight.w700),
         ),
       ),

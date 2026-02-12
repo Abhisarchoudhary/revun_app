@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
 import 'package:rypm_app/app_pages/add_event/add_event_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/listing_property/listing_property_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/what_kind_of_property_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/what_part_of_house_page.dart';
@@ -27,6 +26,7 @@ import 'package:rypm_app/app_pages/add_property/pages/kitchen/kitchen_detailed_i
 import 'package:rypm_app/app_pages/add_property/pages/kitchen/kitchen_furniture_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/laundry/laundry_extra_appliances_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/laundry/laundry_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/listing_property/listing_property_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/outdoor_amenities/outdoor_amenities_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/parking/parking_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/add_photos_page.dart';
@@ -42,12 +42,12 @@ import 'package:rypm_app/app_pages/add_property/pages/property_status/property_s
 import 'package:rypm_app/app_pages/add_property/pages/property_status/property_status_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/recreational_amenities/recreational_amenities_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/set_pricing/set_pricing_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/terms_and_conditions/terms_and_conditions_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/tour_setting/pending_payment_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/tour_setting/select_tour_schedule_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/tour_setting/select_your_tour_setting_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/utilities_info/utilities_info_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/terms_and_conditions/terms_and_conditions_page.dart';
 import 'package:rypm_app/app_pages/auth/check_your_email_view.dart';
 import 'package:rypm_app/app_pages/auth/choose_language_view.dart';
 import 'package:rypm_app/app_pages/auth/create_password_view.dart';
@@ -96,6 +96,7 @@ import 'package:rypm_app/app_pages/invite_tenant/pages/offer_to_lease_view.dart'
 import 'package:rypm_app/app_pages/invite_tenant/pages/source_of_income_selection_page.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/terms_and_condition_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/token_amount_view.dart';
+import 'package:rypm_app/app_pages/my_investments/my_investments_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_details_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
@@ -132,18 +133,24 @@ import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart'
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_success_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_widget.dart';
-import 'package:rypm_app/app_pages/settings/account_detail_page.dart';
+import 'package:rypm_app/app_pages/settings/about/about_page.dart';
+import 'package:rypm_app/app_pages/settings/about/privacy_detail_page.dart';
+import 'package:rypm_app/app_pages/settings/about/terms_detail_page.dart';
+import 'package:rypm_app/app_pages/settings/accessibility/accessibility_list_page.dart';
+import 'package:rypm_app/app_pages/settings/accessibility/text_size_page.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/account_detail_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/account_phone_details_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/feedback_list_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_feedback_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_section_home_page.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/user_feedback_page.dart';
-import 'package:rypm_app/app_pages/settings/help_feedback_page.dart';
-import 'package:rypm_app/app_pages/settings/media_setting_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/user_feedback_page.dart';
+import 'package:rypm_app/app_pages/settings/media/media_setting_page.dart';
 import 'package:rypm_app/app_pages/settings/notification/notification_page.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/2factor_authenticator.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_page.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/login_activity.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security_page.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/export_data_page.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/login_activity.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/privacy_and_security_page.dart';
 import 'package:rypm_app/app_pages/settings/settings_page.dart';
 import 'package:rypm_app/app_pages/splash/splash_view.dart';
 import 'package:rypm_app/app_pages/vehicles/vehicles_view.dart';
@@ -181,7 +188,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-              LoginView(args: settings.arguments as Map<String, dynamic>?),
+                  LoginView(args: settings.arguments as Map<String, dynamic>?),
           settings: settings,
         );
       case AppRoutes.chooseLanguageView:
@@ -209,8 +216,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              OTPView(
+              (_) => OTPView(
                 phoneNumber: args['phoneNumber'],
                 email: args['email'],
                 countryCode: args['countryCode'],
@@ -236,8 +242,7 @@ abstract class AppPages {
       case AppRoutes.signUpView:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              SignUpView(
+              (_) => SignUpView(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -256,8 +261,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BottomNavigationBarView(
+              (_) => BottomNavigationBarView(
                 initialIndex: args?['initialIndex'],
                 pages: args?['pages'],
               ),
@@ -310,8 +314,7 @@ abstract class AppPages {
         // }
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BlocProvider(
+              (_) => BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertyDetailsView(
                   isShowReserveDetails: scheduled as Tour?,
@@ -334,8 +337,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              PhotoDetailsView(
+              (_) => PhotoDetailsView(
                 photoUrl: args['photo'],
                 title: args['title'],
               ),
@@ -350,8 +352,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              WishlistListPage(
+              (_) => WishlistListPage(
                 id: args['id'],
                 title: args['title'],
                 wishListIndex: args['wishListIndex'],
@@ -361,8 +362,7 @@ abstract class AppPages {
       case AppRoutes.propertyGoogleMapView:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BlocProvider(
+              (_) => BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertiesGoogleMapWidget(),
               ),
@@ -441,7 +441,9 @@ abstract class AppPages {
           }
         }
         return MaterialPageRoute(
-          builder: (_) => AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
+          builder:
+              (_) =>
+                  AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
           settings: settings,
         );
       case AppRoutes.documentsView:
@@ -629,6 +631,11 @@ abstract class AppPages {
           builder: (_) => MyStaysView(),
           settings: settings,
         );
+      case AppRoutes.myInvestmentsView:
+        return MaterialPageRoute(
+          builder: (_) => MyInvestmentsView(),
+          settings: settings,
+        );
       case AppRoutes.transactionView:
         return MaterialPageRoute(
           builder: (_) => TransactionView(),
@@ -694,7 +701,7 @@ abstract class AppPages {
         );
       case AppRoutes.sourceOfIncomeSelectionPage:
         return MaterialPageRoute(
-          builder: (_) => SourceOfIncomeSelectionPage(sourceOfIncomeList: [],),
+          builder: (_) => SourceOfIncomeSelectionPage(sourceOfIncomeList: []),
           settings: settings,
         );
       case AppRoutes.findARoommateView:
@@ -1115,9 +1122,44 @@ abstract class AppPages {
           builder: (_) => HelpSectionHomePage(),
           settings: settings,
         );
-             case AppRoutes.phoneDetailPage:
+      case AppRoutes.phoneDetailPage:
         return MaterialPageRoute(
           builder: (_) => PhoneNumberScreen(),
+          settings: settings,
+        );
+      // case AppRoutes.aboutRYPMPage:
+      //   return MaterialPageRoute(
+      //     builder: (_) => AboutRYPMPage(),
+      //     settings: settings,
+      //   );
+      case AppRoutes.assessibilityPage:
+        return MaterialPageRoute(
+          builder: (_) => AccessibilityScreen(),
+          settings: settings,
+        );
+      case AppRoutes.textSizePage:
+        return MaterialPageRoute(
+          builder: (_) => const TextSizeScreen(),
+          settings: settings,
+        );
+      case AppRoutes.aboutPage:
+        return MaterialPageRoute(
+          builder: (_) => AboutScreen(),
+          settings: settings,
+        );
+      case AppRoutes.privacyDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => PrivacyCookiesScreen(),
+          settings: settings,
+        );
+      case AppRoutes.termsDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => TermsOfUseScreen(),
+          settings: settings,
+        );
+      case AppRoutes.feedbackListPage:
+        return MaterialPageRoute(
+          builder: (_) => FeedbackListPage(),
           settings: settings,
         );
       default:

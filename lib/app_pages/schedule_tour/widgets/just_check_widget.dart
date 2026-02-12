@@ -211,7 +211,8 @@ class JustCheckWidget extends StatelessWidget {
                       6.horizontalSpace,
                       Expanded(
                         child: Text(
-                          "$addressLine1, $addressLine2",
+                          // "$addressLine1, $addressLine2",
+                          "$addressLine2",
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryText,
                             textHeight: 1.33,

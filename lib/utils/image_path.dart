@@ -155,6 +155,7 @@ class ImagePath {
   static const String imagePro = '$_imagePath/add_property/image_pro.png';
   static const String imageSelf = '$_imagePath/add_property/image_self.png';
   static const String lockbox = '$_imagePath/add_property/lockbox.png';
+  static const String leaseAgreementImage = '$_imagePath/lease_agreement_image.png';
   static const String doItYourself1 =
       '$_imagePath/add_property/do_it_yourself_1.png';
   static const String utilitiesInfo =
@@ -266,6 +267,8 @@ class ImagePath {
   static const String eyeVisibilityIcon = '$_svgIconPath/eye_visibility.svg';
   static const String eyeVisibilityOffIcon =
       '$_svgIconPath/eye_visibility_off.svg';
+  static const String missed_video_call = '$_svgIconPath/missed_video_call.svg';
+  static const String missed_call = '$_svgIconPath/missed_call.svg';
   static const String logoIcon = '$_svgIconPath/logo_icon.svg';
   static const String newYorkLogo = '$_svgIconPath/new_york.svg';
   static const String leaseInfoIcon = '$_svgIconPath/lease_info_icon.svg';
@@ -1294,6 +1297,14 @@ class ImagePath {
   static const String roommatePreferencesImage2 =
       '$_tempImagePath/RYPM App V2 (13).png';
 
+  // Attachment
+  static const String document = '$_svgIconPath/attachment/document.svg';
+  static const String events = '$_svgIconPath/attachment/events.svg';
+  static const String location = '$_svgIconPath/attachment/location.svg';
+  static const String media = '$_svgIconPath/attachment/media.svg';
+  static const String meeting = '$_svgIconPath/attachment/meeting.svg';
+  static const String payment = '$_svgIconPath/attachment/payment.svg';
+
   static const String dummyperson =
       '$_tempImagePath/RYPM App V2 Frame 1410089700.png';
   static const String roommatePreferencesImage =
@@ -1360,4 +1371,12 @@ class ImagePath {
   static const String settingsWalletIcon = '$_settingsSvgIconPath/wallet.svg';
   static const String settingsPhoneIcon = '$_settingsSvgIconPath/phone.svg';
   static const String disputeIcon = '$_settingsSvgIconPath/dispute.png';
+  static const String settingChatIcon = '$_settingsSvgIconPath/chat_icon.svg';
+  static const String noTicketIcon = '$_settingsSvgIconPath/noFile.svg';
+  static const String facebookIcon2 = '$_settingsSvgIconPath/facebook.svg';
+  static const String instagramIcon = '$_settingsSvgIconPath/instagram.svg';
+  static const String whatsappIcon = '$_settingsSvgIconPath/whatsapp.svg';
+  static const String xIcon = '$_settingsSvgIconPath/x.svg';
+  static const String fallSurveyIcon = '$_settingsSvgIconPath/fall.svg';
+  static const String uploadImageIcon = '$_settingsSvgIconPath/upload_image.svg';
 }

@@ -1,5 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -32,10 +34,13 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
   final TextEditingController _featureDetailController =
       TextEditingController();
   final List<String> _featureOptions = [
-    'Search',
-    'Chat',
-    'Payments',
-    'Profile',
+    'Property search',
+    'Roommate search & management',
+    'In-app chats',
+    'Wallet & payments',
+    'User authenticity',
+    'Maintenance report & service',
+    'Customer support',
   ];
 
   // Step 3
@@ -79,27 +84,27 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
           children: [
             // --- HEADER SECTION (Static across all steps) ---
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 10,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.sp),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  16.verticalSpace,
                   Text(
-                    'May we read you heart?', // Kept text exactly as in image
-                    style: AppTextStyleSU.bold20(AppColors.primaryColor),
+                    'Winter Survey (2026)', // Kept text exactly as in image
+                    style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                   ),
-                  const SizedBox(height: 20),
+                  16.verticalSpace,
                   Text(
                     'Your invaluable feedback will help us improve the product experience.',
-                    style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                    style: AppTextStyleSU.regular16(
+                      AppColors.subTextColor,
+                    ).copyWith(height: 1.4),
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 10),
+            12.verticalSpace,
 
             // --- DYNAMIC CONTENT (PageView) ---
             Expanded(
@@ -123,37 +128,52 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
 
             // --- BOTTOM BAR SECTION ---
             Container(
-              padding: const EdgeInsets.fromLTRB(24, 10, 24, 20),
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   // End/Submit Button
-                  SizedBox(
+                  AppCommonOutlineButton(
                     width: double.infinity,
                     height: 50,
-                    child: OutlinedButton(
-                      onPressed: () {
-                        // This button seems to act as "Submit" or "Close" based on context
-                        // For this demo, let's treat it as Next/Finish
-                        _nextStep();
-                      },
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                          color: AppColors.primaryColor,
-                          width: 1.5,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
+                    borderRadius: BorderRadius.circular(12),
+                    borderWidth: 1.5,
+                    text:
                         _currentStep == _totalSteps - 1
                             ? 'Submit feedback'
                             : 'End feedback form',
-                        style: AppTextStyleSU.bold16(AppColors.primaryColor),
-                      ),
-                    ),
+                    onPressed: () {
+                      _nextStep();
+                    },
                   ),
+                  // SizedBox(
+                  //   width: double.infinity,
+                  //   height: 50,
+                  //   child: OutlinedButton(
+                  //     onPressed: () {
+                  //       // This button seems to act as "Submit" or "Close" based on context
+                  //       // For this demo, let's treat it as Next/Finish
+                  //       _nextStep();
+                  //     },
+                  //     style: OutlinedButton.styleFrom(
+                  //       side: const BorderSide(
+                  //         color: AppColors.primaryColor,
+                  //         width: 1.5,
+                  //       ),
+                  //       shape: RoundedRectangleBorder(
+                  //         borderRadius: BorderRadius.circular(12),
+                  //       ),
+                  //     ),
+                  //     child: Text(
+                  //       _currentStep == _totalSteps - 1
+                  //           ? 'Submit feedback'
+                  //           : 'End feedback form',
+                  //       style: AppTextStyleSU.semiBold16(
+                  //         AppColors.primaryColor,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                   const SizedBox(height: 20),
 
                   // Progress Indicators
@@ -186,7 +206,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
   // --- STEP 1: RATING & CHIPS ---
   Widget _buildCardContainer({required Widget child}) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -210,11 +230,19 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
+              'What your heart says?',
+              textAlign: TextAlign.center,
+              style: AppTextStyleSU.regular16(AppColors.primaryColor),
+            ),
+            16.verticalSpace,
+            Text(
               'How is your experience with HomeSwipe?',
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.bold16(AppColors.primaryColor),
+              style: AppTextStyleSU.semiBold20(
+                AppColors.primaryColor,
+              ).copyWith(height: 1.2),
             ),
-            const SizedBox(height: 20),
+            30.verticalSpace,
 
             // Star Rating
             Row(
@@ -226,29 +254,30 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                     index < _rating
                         ? Icons.star_rounded
                         : Icons.star_border_rounded,
-                    color: AppColors.warningColor,
-                    size: 36,
+                    color: AppColors.yellowColor,
+
+                    size: 40.sp,
                   ),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                 );
               }),
             ),
-            const SizedBox(height: 30),
+            30.verticalSpace,
 
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
                 'What did you like the most?',
-                style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                style: AppTextStyleSU.regular18(AppColors.subTextColor),
               ),
             ),
-            const SizedBox(height: 12),
+            16.verticalSpace,
 
             // Filter Chips
             Wrap(
-              spacing: 8,
-              runSpacing: 10,
+              spacing: 8.w,
+              runSpacing: 8.w,
               children:
                   _chipOptions.map((option) {
                     final isSelected = _selectedChips.contains(option);
@@ -263,14 +292,15 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                         });
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 8.h,
                         ),
                         decoration: BoxDecoration(
                           color: isSelected ? Colors.white : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(20.r),
                           border: Border.all(
+                            width: 1.5,
                             color:
                                 isSelected
                                     ? AppColors.primaryColor
@@ -279,21 +309,17 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                         ),
                         child: Text(
                           option,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color:
-                                isSelected
-                                    ? AppColors.primaryColor
-                                    : AppColors.subTextColor,
-                            fontWeight:
-                                isSelected ? FontWeight.w600 : FontWeight.w400,
+                          style: AppTextStyleSU.regular16(
+                            isSelected
+                                ? AppColors.primaryColor
+                                : AppColors.subTextColor,
                           ),
                         ),
                       ),
                     );
                   }).toList(),
             ),
-            const SizedBox(height: 30),
+            16.verticalSpace,
 
             // Skip Button
             _buildSkipButton(),
@@ -310,13 +336,21 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
+              'What your heart says?',
+              textAlign: TextAlign.center,
+              style: AppTextStyleSU.regular16(AppColors.primaryColor),
+            ),
+            16.verticalSpace,
+            Text(
               'Which feature do you find most helpful?',
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.bold16(AppColors.primaryColor),
+              style: AppTextStyleSU.semiBold20(
+                AppColors.primaryColor,
+              ).copyWith(height: 1.2),
             ),
             const SizedBox(height: 30),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.backButtonBorderColor),
@@ -343,8 +377,10 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                   focusedErrorBorder: InputBorder.none,
                 ),
                 hint: Text(
-                  'Select',
-                  style: AppTextStyleSU.regular16(AppColors.lightText),
+                  '-- Select --',
+                  style: AppTextStyleSU.regular18(
+                    AppColors.buttonDisabledColor,
+                  ),
                 ),
                 value: _selectedFeature,
                 items:
@@ -356,7 +392,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                     }).toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select gender.';
+                    return 'Please select feature.';
                   }
                   return null;
                 },
@@ -371,13 +407,18 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                 iconStyleData: const IconStyleData(
                   icon: Icon(
                     Icons.keyboard_arrow_down,
-                    color: AppColors.primaryColor,
+                    color: AppColors.subTextColor2,
                   ),
                   iconSize: 24,
                 ),
                 dropdownStyleData: DropdownStyleData(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(0),
+                      topRight: Radius.circular(0),
+                      bottomLeft: Radius.circular(12),
+                      bottomRight: Radius.circular(12),
+                    ),
                     color: Colors.white,
                   ),
                   elevation: 4,
@@ -424,7 +465,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
             //     ),
             //   ),
             // ),
-            const SizedBox(height: 20),
+            16.verticalSpace,
 
             // Optional Text Input
             TextField(
@@ -432,9 +473,8 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
               maxLines: 4,
               decoration: InputDecoration(
                 hintText: 'Add more details (optional)',
-                hintStyle: TextStyle(
-                  color: AppColors.subTextColor.withOpacity(0.5),
-                  fontSize: 14,
+                hintStyle: AppTextStyleSU.regular18(
+                  AppColors.buttonDisabledColor,
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -455,7 +495,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                 contentPadding: const EdgeInsets.all(16),
               ),
             ),
-            const SizedBox(height: 30),
+            16.verticalSpace,
 
             _buildSkipButton(),
           ],
@@ -471,20 +511,25 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
+              'What your heart says?',
+              textAlign: TextAlign.center,
+              style: AppTextStyleSU.regular16(AppColors.primaryColor),
+            ),
+            16.verticalSpace,
+            Text(
               'What should we improve on our app?',
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.bold16(AppColors.primaryColor),
+              style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 30),
 
             TextField(
               controller: _improvementController,
-              maxLines: 5,
+              maxLines: 3,
               decoration: InputDecoration(
                 hintText: 'Specific features, design, services,...',
-                hintStyle: TextStyle(
-                  color: AppColors.subTextColor.withOpacity(0.5),
-                  fontSize: 14,
+                hintStyle: AppTextStyleSU.regular18(
+                  AppColors.buttonDisabledColor,
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -505,7 +550,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                 contentPadding: const EdgeInsets.all(16),
               ),
             ),
-            const SizedBox(height: 30),
+            16.verticalSpace,
 
             _buildSkipButton(),
           ],
@@ -521,61 +566,101 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
+              'What your heart says?',
+              textAlign: TextAlign.center,
+              style: AppTextStyleSU.regular16(AppColors.primaryColor),
+            ),
+            16.verticalSpace,
+            Text(
               'How likely are you to recommend us?',
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.bold16(AppColors.primaryColor),
+              style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 40),
 
             // Slider with Labels
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10.0),
-              child: Row(
+              child: Column(
                 children: [
-                  Text(
-                    '1',
-                    style: AppTextStyleSU.bold16(AppColors.subTextColor),
-                  ),
-                  Expanded(
-                    child: SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        activeTrackColor: AppColors.primaryColor,
-                        inactiveTrackColor: AppColors.backButtonBorderColor,
-                        thumbColor: AppColors.primaryColor,
-                        trackHeight: 4.0,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 10.0,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '1',
+                        style: AppTextStyleSU.semiBold14(
+                          AppColors.subTextColor,
                         ),
-                        overlayColor: AppColors.primaryColor.withOpacity(0.2),
                       ),
-                      child: Slider(
-                        value: _recommendationScore,
-                        min: 1,
-                        max: 5,
-                        divisions: 4,
-                        label: _recommendationScore.round().toString(),
-                        onChanged: (double value) {
-                          setState(() {
-                            _recommendationScore = value;
-                          });
-                        },
+                      Text(
+                        '5',
+                        style: AppTextStyleSU.semiBold14(
+                          AppColors.subTextColor,
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                  Text(
-                    '5',
-                    style: AppTextStyleSU.bold16(AppColors.subTextColor),
+                  8.verticalSpace,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SliderTheme(
+                          data: SliderTheme.of(context).copyWith(
+                            activeTrackColor: AppColors.primaryColor,
+                            inactiveTrackColor: AppColors.backButtonBorderColor,
+                            thumbColor: AppColors.selectedBGColor,
+                            trackHeight: 5.0,
+                            overlayShape: const RoundSliderOverlayShape(
+                              overlayRadius: 0,
+                            ),
+                            trackShape: const RectangularSliderTrackShape(),
+                            thumbShape: const RoundSliderThumbShape(
+                              enabledThumbRadius: 10.0,
+                            ),
+                            // overlayColor: AppColors.primaryColor.withOpacity(
+                            //   0.2,
+                            // ),
+                          ),
+                          child: Slider(
+                            value: _recommendationScore,
+                            min: 1,
+                            max: 5,
+                            divisions: 4,
+                            // label: _recommendationScore.round().toString(),
+                            onChanged: (double value) {
+                              setState(() {
+                                _recommendationScore = value;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  16.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Not likely',
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                      ),
+                      Text(
+                        'Very likely',
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 20),
+            30.verticalSpace,
             Text(
               'And the last one!',
-              style: AppTextStyleSU.regular14(AppColors.subTextColor),
+              style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
-            const SizedBox(height: 30),
+            20.verticalSpace,
 
             _buildSkipButton(),
           ],
@@ -586,19 +671,15 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
 
   // Helper for the "Skip" button found in every step
   Widget _buildSkipButton() {
-    return OutlinedButton(
-      onPressed: _skipStep,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
-        side: const BorderSide(color: AppColors.primaryColor),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-      child: Text(
-        'Skip',
-        style: AppTextStyleSU.bold16(
-          AppColors.primaryColor,
-        ).copyWith(fontSize: 14),
-      ),
+    return AppCommonOutlineButton(
+      height: 36.h,
+      width: 80.w,
+      borderRadius: BorderRadius.circular(12),
+      borderWidth: 1.5,
+      text: 'Skip',
+      onPressed: () {
+        _nextStep();
+      },
     );
   }
 }

@@ -286,7 +286,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    24.verticalSpace,
+                    20.verticalSpace,
                     Text(
                       "At what time will you reach on the destination?",
                       style: AppTextStyleSU.semiBold18(AppColors.primaryText,textHeight: 1.15),

@@ -10,10 +10,7 @@ class ChatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ChatCubit()..initializeChat(),
-      child: const ChatViewBody(),
-    );
+    return const ChatViewBody();
   }
 }
 
@@ -46,7 +43,7 @@ class ChatViewBody extends StatelessWidget {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () {
-                          context.read<ChatCubit>().initializeChat();
+                          context.read<ChatCubit>().initializeChat(context);
                         },
                         child: const Text('Retry'),
                       ),

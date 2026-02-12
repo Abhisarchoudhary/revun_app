@@ -395,10 +395,11 @@ class IdUploadView extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                SvgPicture.asset(
-                                  state.backSideImage != null ? ImagePath.downloadIcon:ImagePath.uploadIcon,
+                                SvgIcon(
+                                  assetPath: state.backSideImage != null ? ImagePath.downloadIcon:ImagePath.uploadIcon,
                                   height: 24.h,
                                   width: 24.h,
+                                  color: AppColors.primaryColor,
                                 ),
                                 4.horizontalSpace,
                                 Text(state.backSideImage != null ? "Download" : "Upload",style: AppTextStyleSU.semiBold18(AppColors.primaryText),)

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -41,7 +42,14 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                 const Spacer(),
                 // Change Button
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => UpdatePhoneNumber(),
+                      ),
+                    );
+                  },
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.zero,
                     minimumSize: Size.zero,
@@ -49,13 +57,13 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                   ),
                   child: Text(
                     'Change',
-                    style: AppTextStyleSU.bold14(AppColors.primaryColor),
+                    style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 30),
+            30.verticalSpace,
 
             // --- SECTION 2: Recovery Number ---
             Row(
@@ -125,13 +133,13 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
             ),
 
             const SizedBox(height: 30),
-            const Divider(color: AppColors.subTextColor2, thickness: 1),
+            const Divider(color: AppColors.backButtonBorderColor, thickness: 1),
             const SizedBox(height: 30),
 
             // --- SECTION 3: History ---
             Text(
               'History',
-              style: AppTextStyleSU.bold16(AppColors.subTextColor2),
+              style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
             20.verticalSpace,
 
@@ -157,7 +165,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
     String label = 'Updated to',
   }) {
     return Padding(
-      padding:  EdgeInsets.only(bottom: 30.h),
+      padding: EdgeInsets.only(bottom: 30.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -170,7 +178,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
               ],
             ),
           ),
-        8.verticalSpace,
+          8.verticalSpace,
           Text(date, style: AppTextStyleSU.regular16(AppColors.subTextColor2)),
         ],
       ),

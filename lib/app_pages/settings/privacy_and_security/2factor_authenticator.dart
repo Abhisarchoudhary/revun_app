@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -48,7 +49,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
       // ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           // Conditionally render the view based on state
           child:
               _showInstructions ? _buildInstructionsView() : _buildIntroView(),
@@ -62,15 +63,16 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        16.verticalSpace,
         // Rich Text Title: "Enable" (Black) + "2-Factor Authentication" (Blue)
         RichText(
           text: TextSpan(
-            style: AppTextStyleSU.bold24(AppColors.primaryColor),
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
               const TextSpan(text: 'Enable '),
               TextSpan(
                 text: '2-Factor Authentication',
-                style: AppTextStyleSU.bold24(AppColors.blueSegment),
+                style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
               ),
             ],
           ),
@@ -78,39 +80,52 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
         20.verticalSpace,
         Text(
           '2FA adds an extra layer of security to avoid unauthorized access to your account.',
-          style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 1.4),
+          style: AppTextStyleSU.regular16(
+            AppColors.subTextColor,
+            textHeight: 1.4,
+          ),
         ),
 
         const Spacer(),
 
         // Enable Button
-        SizedBox(
-          width: double.infinity,
-          height: 56,
-          child: ElevatedButton(
+        Padding(
+          padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
+          child: AppCommonButtonContainer(
+            text: "Enable",
+            fontStyle: AppTextStyleSU.semiBold18(Colors.white),
             onPressed: () {
-              // Switch to the Instructions view
               setState(() {
                 _showInstructions = true;
               });
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              elevation: 0,
-            ),
-            child: const Text(
-              'Enable',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
+            height: 50.h,
+            borderRadius: BorderRadius.circular(16.r),
           ),
         ),
+        // SizedBox(
+        //   width: double.infinity,
+        //   height: 56,
+        //   child: ElevatedButton(
+        //     onPressed: () {
+        //       // Switch to the Instructions view
+        //       setState(() {
+        //         _showInstructions = true;
+        //       });
+        //     },
+        //     style: ElevatedButton.styleFrom(
+        //       backgroundColor: AppColors.primaryColor,
+        //       shape: RoundedRectangleBorder(
+        //         borderRadius: BorderRadius.circular(16),
+        //       ),
+        //       elevation: 0,
+        //     ),
+        //     child: Text(
+        //       'Enable',
+        //       style: AppTextStyleSU.semiBold18(Colors.white),
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }
@@ -120,9 +135,10 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        16.verticalSpace,
         Text(
           'Instructions',
-          style: AppTextStyleSU.bold24(AppColors.primaryColor),
+          style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
         ),
         40.verticalSpace,
 
@@ -132,7 +148,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
               Text(
                 _secretKey,
                 textAlign: TextAlign.center,
-                style: AppTextStyleSU.bold24(
+                style: AppTextStyleSU.semiBold24(
                   AppColors.primaryColor,
                 ).copyWith(fontSize: 24, letterSpacing: 1.2),
               ),
@@ -162,7 +178,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
                 ),
                 child: Text(
                   'Copy Key',
-                  style: AppTextStyleSU.bold16(AppColors.primaryColor),
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                 ),
               ),
             ],
@@ -192,29 +208,18 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
         const Spacer(),
 
         // Next Button
-        SizedBox(
-          width: double.infinity,
-          height: 56,
-          child: ElevatedButton(
+         Padding(
+          padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
+          child: AppCommonButtonContainer(
+            text: "Next",
+            fontStyle: AppTextStyleSU.semiBold18(Colors.white),
             onPressed: () {
-        
-              // Handle next logic (e.g. Verify Code)
+              // setState(() {
+              //   _showInstructions = true;
+              // });
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              elevation: 0,
-            ),
-            child: const Text(
-              'Next',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
+            height: 50.h,
+            borderRadius: BorderRadius.circular(16.r),
           ),
         ),
       ],

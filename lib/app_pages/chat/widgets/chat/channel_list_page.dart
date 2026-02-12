@@ -21,7 +21,7 @@ class ChannelListPage extends StatefulWidget {
 class _ChannelListPageState extends State<ChannelListPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  late StreamChannelListController _channelListController;
+  StreamChannelListController? _channelListController;
   int _selectedFilter = 0; // 0 = All, 1 = Unread
 
   @override
@@ -36,7 +36,9 @@ class _ChannelListPageState extends State<ChannelListPage>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _initChannelListController();
+    if (_channelListController == null) {
+      _initChannelListController();
+    }
   }
 
   void _initChannelListController() {
@@ -53,7 +55,7 @@ class _ChannelListPageState extends State<ChannelListPage>
   @override
   void dispose() {
     _tabController.dispose();
-    _channelListController.dispose();
+    _channelListController?.dispose();
     super.dispose();
   }
 
@@ -175,7 +177,7 @@ class _ChannelListPageState extends State<ChannelListPage>
         _buildFilterChips(),
         Expanded(
           child: StreamChannelListView(
-            controller: _channelListController,
+            controller: _channelListController!,
             itemBuilder: (context, channels, index, defaultWidget) {
               // On first item, check if any channel has unread messages
               if (_selectedFilter == 1 && index == 0) {

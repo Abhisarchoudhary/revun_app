@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/lodge_dispute_intro_page.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket_home_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_home_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -28,7 +28,7 @@ class HelpFeedbackPage extends StatelessWidget {
             _buildNavItem2(
               title: 'Send feedback',
               onTap: () {
-                NavigationService.navigateTo(AppRoutes.userFeedbackPage);
+                NavigationService.navigateTo(AppRoutes.feedbackListPage);
               },
             ),
             _buildNavItem2(

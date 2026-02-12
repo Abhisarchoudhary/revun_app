@@ -33,7 +33,7 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                   // 1. Rich Text Header
                   RichText(
                     text: TextSpan(
-                      style: AppTextStyleSU.bold24(AppColors.primaryColor),
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                       children: [
                         const TextSpan(text: 'Lodge legal '),
                         TextSpan(
@@ -56,8 +56,8 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                           top: 4.0,
                         ), // Align with first line of text
                         child: SizedBox(
-                          height: 24,
-                          width: 24,
+                          height: 25.h,
+                          width: 25.w,
                           child: Checkbox(
                             value: _isDeclarationChecked,
                             onChanged: (bool? value) {
@@ -66,6 +66,7 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                               });
                             },
                             activeColor: AppColors.primaryColor,
+                            checkColor: AppColors.textWhiteColor,
                             side: const BorderSide(
                               color: AppColors.primaryColor,
                               width: 2,
@@ -91,7 +92,7 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                             'I hereby declare that the facts and evidence submitted in this case are true and accurate to the best of my knowledge and belief. I understand that this submission initiates a formal, recorded dispute process mediated by Royal York Property Management, and that submitted evidence may be shared with the opposing party.',
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
-                            ),
+                            ).copyWith(height: 1.5),
                           ),
                         ),
                       ),
@@ -108,7 +109,6 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
               onPressed:
                   _isDeclarationChecked
                       ? () {
-                        
                         print("Form Submitted");
                       }
                       : () {},

@@ -1,0 +1,571 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/chat/utils.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+
+import 'custom_attachments/custom_attachment_types.dart';
+import 'custom_attachments/custom_attachment_widgets.dart';
+
+class CustomMessageWidget extends StatelessWidget {
+  const CustomMessageWidget({
+    super.key,
+    required this.message,
+    required this.isMyMessage,
+    required this.isLastUser,
+    required this.isNextUser,
+    this.isLastSentMessage = false,
+    this.searchQuery = '',
+    this.isSelectionMode = false,
+    this.isSelected = false,
+    this.onTap,
+    this.onLongPress,
+    this.onEventsTap,
+    this.onMeetingTap,
+    this.onPaymentTap,
+    this.onLocationTap,
+    this.onDocumentTap,
+  });
+
+  final Message message;
+  final bool isMyMessage;
+
+  /// True if the next message in the list is from the same user.
+  final bool isLastUser;
+
+  /// True if the previous message in the list is from the same user.
+  final bool isNextUser;
+
+  /// True only for the most recent message sent by the current user.
+  final bool isLastSentMessage;
+
+  /// Current search query to highlight in the message text.
+  final String searchQuery;
+
+  final bool isSelectionMode;
+  final bool isSelected;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final void Function(Attachment attachment)? onEventsTap;
+  final void Function(Attachment attachment)? onMeetingTap;
+  final void Function(Attachment attachment)? onPaymentTap;
+  final void Function(Attachment attachment)? onLocationTap;
+  final void Function(Attachment attachment)? onDocumentTap;
+
+  /// Show avatar only on the last message in a consecutive group.
+  bool get _showAvatar => !isMyMessage && !isLastUser;
+
+  /// Show sender name on the first message in a group from other user.
+  bool get _showSenderName => !isMyMessage && !isNextUser;
+
+  /// Show status text only below the last sent message.
+  bool get _showStatus => isMyMessage && isLastSentMessage;
+
+  bool get _isDeleted => message.isDeleted;
+
+  static final _customTypes = {
+    CustomAttachmentTypes.events,
+    CustomAttachmentTypes.meeting,
+    CustomAttachmentTypes.payment,
+    CustomAttachmentTypes.location,
+    CustomAttachmentTypes.documents,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      child: Container(
+        color:
+            isSelected
+                ? AppColors.primaryColor.withValues(alpha: 0.08)
+                : Colors.transparent,
+        padding: EdgeInsets.only(
+          top: isNextUser ? 2.h : 10.h,
+          bottom: !isLastUser ? 2.h : 2.h,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (isSelectionMode) ...[
+              SizedBox(width: 8.w),
+              _buildCheckbox(),
+              SizedBox(width: 8.w),
+            ] else
+              SizedBox(width: 16.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment:
+                    isMyMessage
+                        ? CrossAxisAlignment.end
+                        : CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment:
+                        isMyMessage
+                            ? MainAxisAlignment.end
+                            : MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      if (!isMyMessage) ...[
+                        _buildAvatarSlot(),
+                        SizedBox(width: 8.w),
+                      ],
+                      Flexible(child: _buildBubble(context)),
+                    ],
+                  ),
+                  if (_showStatus) _buildStatusLabel(context),
+                ],
+              ),
+            ),
+            SizedBox(width: 16.w),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCheckbox() {
+    return Container(
+      width: 22.r,
+      height: 22.r,
+      decoration: BoxDecoration(
+        color: isSelected ? AppColors.primaryColor : Colors.white,
+        borderRadius: BorderRadius.circular(4.r),
+        border: Border.all(
+          color: isSelected ? AppColors.primaryColor : AppColors.secondaryText,
+          width: 1.5,
+        ),
+      ),
+      child:
+          isSelected
+              ? Icon(Icons.check, size: 16.sp, color: Colors.white)
+              : null,
+    );
+  }
+
+  Widget _buildAvatarSlot() {
+    if (!_showAvatar) return SizedBox(width: 32.r);
+
+    final user = message.user;
+    final name = user?.name ?? '';
+    final imageUrl = user?.image;
+    final initials = getInitials(name);
+
+    return CircleAvatar(
+      radius: 16.r,
+      backgroundColor: AppColors.searchFieldBGColor,
+      backgroundImage:
+          imageUrl != null ? CachedNetworkImageProvider(imageUrl) : null,
+      child:
+          imageUrl == null
+              ? Text(
+                initials,
+                style: AppTextStyleSU.semiBold10(AppColors.primaryColor),
+              )
+              : null,
+    );
+  }
+
+  Widget _buildBubble(BuildContext context) {
+    final borderRadius = BorderRadius.only(
+      topLeft: Radius.circular(12.r),
+      topRight: Radius.circular(12.r),
+      bottomLeft: Radius.circular(12.r),
+      bottomRight: Radius.circular(12.r),
+    );
+
+    return Container(
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.of(context).size.width * 0.72,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.selectedBGColor,
+        borderRadius: borderRadius,
+        border: Border.all(color: AppColors.selectedBGColor, width: 1),
+      ),
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // NOTE: We can show sender name also.
+            // if (_showSenderName) _buildSenderName(),
+            if (_isDeleted)
+              _buildDeletedMessage()
+            else ...[
+              if (message.quotedMessage != null) _buildQuotedMessage(),
+              ..._buildAttachments(),
+              if (message.text?.isNotEmpty == true) _buildText(),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSenderName() {
+    return Padding(
+      padding: EdgeInsets.only(left: 14.w, right: 14.w, top: 10.h),
+      child: Text(
+        message.user?.name ?? '',
+        style: AppTextStyleSU.medium12(AppColors.primaryColor),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+
+  Widget _buildDeletedMessage() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.block, size: 14.sp, color: AppColors.secondaryText),
+          SizedBox(width: 4.w),
+          Text(
+            'This message was deleted',
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontStyle: FontStyle.italic,
+              color: AppColors.secondaryText,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuotedMessage() {
+    final quoted = message.quotedMessage!;
+    final senderName = quoted.user?.name ?? 'Unknown';
+    final quotedText =
+        quoted.text?.isNotEmpty == true
+            ? quoted.text!
+            : quoted.attachments.isNotEmpty
+            ? 'Attachment'
+            : '';
+
+    return Container(
+      margin: EdgeInsets.only(left: 10.w, right: 10.w, top: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(8.r),
+        border: Border(
+          left: BorderSide(color: AppColors.primaryColor, width: 3.w),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            senderName,
+            style: AppTextStyleSU.semiBold12(AppColors.primaryColor),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          SizedBox(height: 2.h),
+          Text(
+            quotedText,
+            style: AppTextStyleSU.regular12(AppColors.secondaryText),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Status label shown below the bubble ("Seen", "Delivered", etc.)
+  Widget _buildStatusLabel(BuildContext context) {
+    final statusText = _getStatusText(context);
+
+    return Padding(
+      padding: EdgeInsets.only(
+        top: 4.h,
+        right: isMyMessage ? 0 : 0,
+        left: isMyMessage ? 0 : 40.w,
+      ),
+      child: Text(
+        statusText,
+        style: AppTextStyleSU.regular12(AppColors.secondaryText),
+      ),
+    );
+  }
+
+  String _getStatusText(BuildContext context) {
+    if (message.state.isOutgoing) return 'Sending...';
+    if (message.state.isFailed) return 'Failed';
+
+    final currentUserId = StreamChat.of(context).currentUser?.id;
+    final channelState = StreamChannel.of(context).channel.state;
+    final isRead =
+        channelState?.read
+            .where((r) => r.user.id != currentUserId)
+            .any(
+              (r) =>
+                  r.lastRead.isAfter(message.createdAt) ||
+                  r.lastRead.isAtSameMomentAs(message.createdAt),
+            ) ??
+        false;
+
+    if (isRead) return 'Seen';
+    return 'Delivered';
+  }
+
+  List<Widget> _buildAttachments() {
+    if (message.attachments.isEmpty) return [];
+
+    final widgets = <Widget>[];
+
+    final grouped = <String, List<Attachment>>{};
+    for (final att in message.attachments) {
+      final type = att.type ?? 'unknown';
+      grouped.putIfAbsent(type, () => []).add(att);
+    }
+
+    for (final type in _customTypes) {
+      final atts = grouped.remove(type);
+      if (atts == null || atts.isEmpty) continue;
+      for (final att in atts) {
+        widgets.add(
+          Padding(
+            padding: EdgeInsets.only(top: 4.h),
+            child: _buildCustomAttachmentWidget(type, att),
+          ),
+        );
+      }
+    }
+
+    for (final att in grouped.remove('image') ?? <Attachment>[]) {
+      widgets.add(_buildImageAttachment(att));
+    }
+
+    for (final att in grouped.remove('video') ?? <Attachment>[]) {
+      widgets.add(_buildVideoAttachment(att));
+    }
+
+    for (final att in grouped.remove('file') ?? <Attachment>[]) {
+      widgets.add(_buildFileAttachment(att));
+    }
+
+    for (final att in grouped.remove('giphy') ?? <Attachment>[]) {
+      widgets.add(_buildImageAttachment(att));
+    }
+
+    return widgets;
+  }
+
+  Widget _buildCustomAttachmentWidget(String type, Attachment attachment) {
+    final onTap = switch (type) {
+      CustomAttachmentTypes.events =>
+        onEventsTap != null ? () => onEventsTap!(attachment) : null,
+      CustomAttachmentTypes.meeting =>
+        onMeetingTap != null ? () => onMeetingTap!(attachment) : null,
+      CustomAttachmentTypes.payment =>
+        onPaymentTap != null ? () => onPaymentTap!(attachment) : null,
+      CustomAttachmentTypes.location =>
+        onLocationTap != null ? () => onLocationTap!(attachment) : null,
+      CustomAttachmentTypes.documents =>
+        onDocumentTap != null ? () => onDocumentTap!(attachment) : null,
+      _ => null,
+    };
+
+    return switch (type) {
+      CustomAttachmentTypes.events => EventsAttachmentWidget(
+        attachment: attachment,
+        onTap: onTap,
+      ),
+      CustomAttachmentTypes.meeting => MeetingAttachmentWidget(
+        attachment: attachment,
+        onTap: onTap,
+      ),
+      CustomAttachmentTypes.payment => PaymentAttachmentWidget(
+        attachment: attachment,
+        onTap: onTap,
+      ),
+      CustomAttachmentTypes.location => LocationAttachmentWidget(
+        attachment: attachment,
+        onTap: onTap,
+      ),
+      CustomAttachmentTypes.documents => DocumentAttachmentWidget(
+        attachment: attachment,
+        onTap: onTap,
+      ),
+      _ => const SizedBox.shrink(),
+    };
+  }
+
+  Widget _buildImageAttachment(Attachment attachment) {
+    final imageUrl =
+        attachment.imageUrl ?? attachment.thumbUrl ?? attachment.assetUrl;
+    if (imageUrl == null) return const SizedBox.shrink();
+
+    return Padding(
+      padding: EdgeInsets.only(top: 4.h),
+      child: CachedNetworkImage(
+        imageUrl: imageUrl,
+        fit: BoxFit.cover,
+        placeholder:
+            (_, __) => Container(
+              height: 150.h,
+              color: AppColors.searchFieldBGColor,
+              child: Center(
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: AppColors.primaryColor,
+                ),
+              ),
+            ),
+        errorWidget:
+            (_, __, ___) => Container(
+              height: 150.h,
+              color: AppColors.searchFieldBGColor,
+              child: Icon(
+                Icons.broken_image,
+                size: 40.sp,
+                color: AppColors.secondaryText,
+              ),
+            ),
+      ),
+    );
+  }
+
+  Widget _buildVideoAttachment(Attachment attachment) {
+    final thumbUrl = attachment.thumbUrl ?? attachment.imageUrl;
+
+    return Padding(
+      padding: EdgeInsets.only(top: 4.h),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (thumbUrl != null)
+            CachedNetworkImage(
+              imageUrl: thumbUrl,
+              height: 150.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            )
+          else
+            Container(height: 150.h, color: AppColors.searchFieldBGColor),
+          Container(
+            width: 48.r,
+            height: 48.r,
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.5),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.play_arrow, color: Colors.white, size: 28.sp),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFileAttachment(Attachment attachment) {
+    final fileName = attachment.title ?? 'File';
+    final fileSize = attachment.extraData['file_size'] as int?;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.insert_drive_file,
+            size: 20.sp,
+            color: AppColors.primaryColor,
+          ),
+          SizedBox(width: 8.w),
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  fileName,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.primaryText,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (fileSize != null)
+                  Text(
+                    _formatFileSize(fileSize),
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: AppColors.secondaryText,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildText() {
+    final text = message.text!;
+    final baseStyle = TextStyle(
+      fontSize: 14.sp,
+      fontWeight: FontWeight.w400,
+      color: AppColors.primaryText,
+      height: 1.4,
+    );
+
+    if (searchQuery.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        child: Text(text, style: baseStyle),
+      );
+    }
+
+    final lowerText = text.toLowerCase();
+    final lowerQuery = searchQuery.toLowerCase();
+    final spans = <TextSpan>[];
+    var start = 0;
+
+    while (true) {
+      final index = lowerText.indexOf(lowerQuery, start);
+      if (index < 0) {
+        spans.add(TextSpan(text: text.substring(start)));
+        break;
+      }
+      if (index > start) {
+        spans.add(TextSpan(text: text.substring(start, index)));
+      }
+      spans.add(
+        TextSpan(
+          text: text.substring(index, index + searchQuery.length),
+          style: baseStyle.copyWith(
+            backgroundColor: const Color(0xFFFFEB3B),
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      );
+      start = index + searchQuery.length;
+    }
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      child: RichText(text: TextSpan(style: baseStyle, children: spans)),
+    );
+  }
+
+  String _formatFileSize(int bytes) {
+    if (bytes < 1024) return '$bytes B';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+}

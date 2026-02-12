@@ -81,6 +81,7 @@ dependencies:
   #  google_mlkit_object_detection:
   permission_handler:
   country_picker: ^2.0.27
+  device_info_plus: ^12.3.0
   percent_indicator: ^4.2.5
   flutter_rating_bar: ^4.0.1
   dropdown_button2: ^2.3.9
@@ -105,6 +106,9 @@ dependencies:
   saver_gallery: ^4.1.0
   stream_video_flutter: ^1.2.3
   stream_chat_flutter: ^9.23.0
+  syncfusion_flutter_pdfviewer: ^32.2.3
+  syncfusion_flutter_signaturepad: ^32.2.3
+  syncfusion_flutter_pdf: ^32.2.3
 #  mapbox_maps_flutter:
 #  mapbox_maps_flutter_draw:
 
@@ -140,6 +144,7 @@ flutter:
     - assets/svg_icons/
     - assets/svg_icons/roomates/
     - assets/svg_icons/settings/
+    - assets/svg_icons/attachment/
     - assets/profile/Svg/
     - assets/profile/tempPngImg/
     - assets/image_icons/
@@ -147,6 +152,7 @@ flutter:
     - assets/office/
     - assets/language/
     - assets/my_stays/
+    - assets/legal/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

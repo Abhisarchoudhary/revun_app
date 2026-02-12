@@ -67,4 +67,5 @@ class AppColors {
 
   static const Color dividerColor = Color(0xFFF9FAFB);
   static const Color unselectedStar = Color(0xFFB1B1B1);
+    static const Color darkYellowColor = Color(0xFFE8B931);
 }

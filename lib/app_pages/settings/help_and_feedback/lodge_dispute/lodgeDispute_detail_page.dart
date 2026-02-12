@@ -1,8 +1,10 @@
 // --- MODELS ---
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/log_dispute_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -37,11 +39,10 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
   // 1. Dropdown State
   String? _selectedCoreIssue;
   final List<String> _issueOptions = [
+    'Financial Discrepancy',
     'Service Non-Delivery/Quality',
-    'Payment Dispute',
-    'Lease Violation',
-    'Property Damage',
-    'Other',
+    'Contractual Misrepresentation',
+    'Professional Conduct',
   ];
 
   // 2. Property Selection State
@@ -113,28 +114,14 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            size: 20,
-            color: AppColors.primaryColor,
-          ),
-          onPressed: () {},
-        ),
-        title: Text(
-          'Dispute case',
-          style: AppTextStyleSU.bold18(AppColors.primaryColor),
-        ),
-        centerTitle: true,
-      ),
+      appBar: CommonAppbar(title: 'Dispute case'),
       body: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(
                 horizontal: 24.0,
-                vertical: 10,
+                vertical: 30,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,60 +129,99 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                   // 1. Header
                   RichText(
                     text: TextSpan(
-                      style: AppTextStyleSU.bold24(AppColors.primaryColor),
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                       children: [
                         const TextSpan(text: 'Lodge legal '),
                         TextSpan(
                           text: 'dispute',
-                          style: AppTextStyleSU.bold24(AppColors.blueSegment),
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.blueSegment,
+                          ),
                         ),
                         const TextSpan(text: ' case'),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 30),
+                  30.verticalSpace,
 
                   // 2. Dropdown Section
                   _buildLabel('What is the core issue?', isRequired: true),
                   const SizedBox(height: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
                     decoration: BoxDecoration(
                       border: Border.all(
                         color: AppColors.backButtonBorderColor,
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: _selectedCoreIssue,
-                        hint: Text(
-                          '-- Select --',
-                          style: AppTextStyleSU.regular16(
-                            AppColors.subTextColor2,
-                          ),
+                    child: DropdownButtonFormField2<String>(
+                      isExpanded: true,
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      decoration: InputDecoration(
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16,
                         ),
-                        isExpanded: true,
-                        icon: const Icon(
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        focusedErrorBorder: InputBorder.none,
+                      ),
+                      hint: Text(
+                        '-- Select --',
+                        style: AppTextStyleSU.regular18(
+                          AppColors.buttonDisabledColor,
+                        ),
+                      ),
+                      value: _selectedCoreIssue,
+                      items:
+                          _issueOptions
+                              .map(
+                                (e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Text(
+                                    e,
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.primaryColor,
+                                    ),
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                      validator: (value) {
+                        if (value == null) {
+                          return 'Please select feature.';
+                        }
+                        return null;
+                      },
+                      onChanged:
+                          (val) => setState(() => _selectedCoreIssue = val),
+                      buttonStyleData: const ButtonStyleData(
+                        padding: EdgeInsets.only(right: 8),
+                      ),
+                      iconStyleData: const IconStyleData(
+                        icon: Icon(
                           Icons.keyboard_arrow_down,
                           color: AppColors.subTextColor2,
                         ),
-                        items:
-                            _issueOptions
-                                .map(
-                                  (e) => DropdownMenuItem(
-                                    value: e,
-                                    child: Text(
-                                      e,
-                                      style: AppTextStyleSU.regular16(
-                                        AppColors.primaryColor,
-                                      ),
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                        onChanged:
-                            (val) => setState(() => _selectedCoreIssue = val),
+                        iconSize: 24,
+                      ),
+                      dropdownStyleData: DropdownStyleData(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(0),
+                            topRight: Radius.circular(0),
+                            bottomLeft: Radius.circular(12),
+                            bottomRight: Radius.circular(12),
+                          ),
+                          color: Colors.white,
+                        ),
+                        elevation: 4,
+                        offset: const Offset(0, 0),
+                      ),
+                      menuItemStyleData: const MenuItemStyleData(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
                       ),
                     ),
                   ),
@@ -384,7 +410,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(
-                                  25,
+                                  16.r,
                                 ), // Pill shape
                                 border: Border.all(
                                   color:
@@ -396,7 +422,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                               child: Row(
                                 children: [
                                   CircleAvatar(
-                                    radius: 18,
+                                    radius: 18.r,
                                     backgroundImage: NetworkImage(
                                       user.avatarUrl,
                                     ),
@@ -405,7 +431,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                                   const SizedBox(width: 8),
                                   Text(
                                     user.name,
-                                    style: AppTextStyleSU.bold16(
+                                    style: AppTextStyleSU.regular16(
                                       AppColors.primaryColor,
                                     ),
                                   ),
@@ -466,7 +492,10 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
         children: [
           TextSpan(text: text),
           if (isRequired)
-            const TextSpan(text: '*', style: TextStyle(color: Colors.red)),
+            const TextSpan(
+              text: '*',
+              style: TextStyle(color: Colors.red, fontSize: 20),
+            ),
         ],
       ),
     );

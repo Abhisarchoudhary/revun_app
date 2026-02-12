@@ -1,7 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -16,6 +20,7 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: CommonAppbar(title: "Settings"),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           _menuItem(
             "Account Details",
@@ -53,8 +58,33 @@ class SettingsPage extends StatelessWidget {
               NavigationService.navigateTo(AppRoutes.helpAndFeedbackPage);
             },
           ),
-          _menuItem("About RYPM", ImagePath.logoIcon),
-          _menuItem("Refer a Friend", ImagePath.settingsReferIcon),
+          // _menuItem(
+          //   "Accessibility",
+          //   ImagePath.settingsSupportIcon,
+          //   onTap: () {
+          //     NavigationService.navigateTo(AppRoutes.assessibilityPage);
+          //   },
+          // ),
+          _menuItem(
+            "About RYPM",
+            ImagePath.logoIcon,
+            onTap: () {
+              NavigationService.navigateTo(AppRoutes.aboutPage);
+            },
+          ),
+          _menuItem(
+            "Invite a Friend",
+            ImagePath.settingsReferIcon,
+            onTap: () {
+              showDialog(
+                context: context,
+                barrierColor: Colors.black.withValues(alpha: 0.7),
+                builder: (context) => ReferEarnDialog(),
+              );
+            },
+          ),
+          14.verticalSpace,
+          Text("Logout", style: AppTextStyleSU.regular18(AppColors.errorColor)),
         ],
       ),
     );
@@ -89,4 +119,145 @@ Widget _menuItem(String title, String iconPath, {VoidCallback? onTap}) {
       ),
     ),
   );
+}
+
+class ReferEarnDialog extends StatelessWidget {
+  const ReferEarnDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BackdropFilter(
+      // Adjust sigmaX and sigmaY to increase/decrease blur
+      filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
+      child: Dialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.0), // Large rounded corners
+        ),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min, // Shrink wrap height
+            children: [
+              // Title
+              Text(
+                "Refer & earn",
+                style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+              ),
+              16.verticalSpace,
+
+              // Body Text
+              Text(
+                "Send your unique referral link to your friend and you both earn 10% discount on your first month rent and 100 points.",
+                textAlign: TextAlign.center,
+                style: AppTextStyleSU.regular16(
+                  AppColors.primaryColor,
+                ).copyWith(height: 1.4),
+              ),
+              24.verticalSpace,
+
+              // Copy Link Box
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.fieldBorderColor,
+                    width: 1.5,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    // The Link
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: Text(
+                          "https://join.homeswipe/re...",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    // Copy Button
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                        Clipboard.setData(
+                          ClipboardData(text: "https://join.homeswipe/re..."),
+                        );
+                        ShowAppMessage.showToast(
+                          "Link copied",
+                          type: ToastType.success,
+                        );
+                        // Handle Copy Action
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.selectedBGColor,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          "Copy",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 32),
+
+              // Social Icons Row
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  SvgPicture.asset(
+                    ImagePath.whatsappIcon,
+                    width: 28.sp,
+                    height: 28.sp,
+                  ),
+                  // 24.horizontalSpace,
+                  SvgPicture.asset(
+                    ImagePath.facebookIcon2,
+                    width: 28.sp,
+                    height: 28.sp,
+                  ),
+                  // 24.horizontalSpace,
+                  SvgPicture.asset(
+                    ImagePath.instagramIcon,
+                    width: 28.sp,
+                    height: 28.sp,
+                  ),
+                  // 24.horizontalSpace,
+                  SvgPicture.asset(
+                    ImagePath.xIcon,
+                    width: 28.sp,
+                    height: 28.sp,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSocialIcon(IconData icon) {
+    return GestureDetector(
+      onTap: () {},
+      child: Icon(icon, size: 28, color: AppColors.primaryText),
+    );
+  }
 }

@@ -22,11 +22,14 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     required this.videoClient,
     required this.isOutgoing,
     this.existingCall,
+    bool isVideoCall = false,
   }) : super(
          AudioCallState(
            participant: participant,
            callId: callId,
            phase: CallPhase.initial,
+           isVideoCall: isVideoCall,
+           isVideoOn: isVideoCall,
          ),
        );
 
@@ -171,6 +174,8 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
       final connectOptions = CallConnectOptions(
         microphone: TrackOption.enabled(),
+        camera:
+            state.isVideoCall ? TrackOption.enabled() : TrackOption.disabled(),
       );
 
       await state.call!.join(connectOptions: connectOptions);
@@ -233,8 +238,13 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       // Accept the incoming call
       await state.call!.accept();
 
-      // Join the call
-      await state.call!.join();
+      // Join the call with camera enabled for video calls
+      final connectOptions = CallConnectOptions(
+        microphone: TrackOption.enabled(),
+        camera:
+            state.isVideoCall ? TrackOption.enabled() : TrackOption.disabled(),
+      );
+      await state.call!.join(connectOptions: connectOptions);
 
       if (isClosed) return;
 
@@ -388,6 +398,19 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       log('Video toggled: $newVideoState');
     } catch (e) {
       debugPrint('Error toggling video: $e');
+    }
+  }
+
+  /// Flip between front and back camera
+  Future<void> flipCamera() async {
+    if (state.call == null || isClosed) return;
+
+    try {
+      await state.call!.flipCamera();
+      _safeEmit(state.copyWith(isCameraFlipped: !state.isCameraFlipped));
+      log('Camera flipped: ${!state.isCameraFlipped}');
+    } catch (e) {
+      debugPrint('Error flipping camera: $e');
     }
   }
 

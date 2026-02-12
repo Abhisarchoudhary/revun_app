@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:rypm_app/api/api_url.dart';
 import 'package:rypm_app/api/base_service.dart';
@@ -232,5 +233,37 @@ class PropertyServices {
       data: request.toJson(),
     );
     return data;
+  }
+
+  static Future<Map<String, dynamic>?> uploadPropertyImages({
+    required List<String> filePaths,
+    required String propertyId,
+    bool autoClassify = true,
+  }) async {
+    try {
+      if (filePaths.isEmpty) return null;
+
+      List<MultipartFile> files = [];
+      for (var path in filePaths) {
+        files.add(await MultipartFile.fromFile(path));
+      }
+
+      Map<String, dynamic> formDataMap = {
+        'files': files,
+        'property_id': propertyId,
+        'auto_classify': autoClassify,
+      };
+
+      var data = await BaseService().postWithFormData(
+        ApiUrl.propertyAttachmentsUploadBulkUrl,
+        data: formDataMap,
+        isShowMessage: true,
+      );
+      
+      return data;
+    } catch (e) {
+      print('Error uploading property images: $e');
+      return null;
+    }
   }
 }

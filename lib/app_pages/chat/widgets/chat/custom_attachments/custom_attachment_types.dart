@@ -1,0 +1,134 @@
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+
+/// Custom attachment type identifiers for Stream Chat
+class CustomAttachmentTypes {
+  static const String events = 'custom_events';
+  static const String meeting = 'custom_meeting';
+  static const String payment = 'custom_payment';
+  static const String location =
+      'location'; // Standard location type as per Stream docs
+  static const String media = 'custom_media';
+  static const String documents = 'custom_documents';
+}
+
+/// Helper class to create custom attachments
+class CustomAttachmentBuilder {
+  /// Create an events attachment
+  static Attachment createEventsAttachment({
+    required String eventId,
+    required String eventTitle,
+    required String eventDate,
+    String? eventTime,
+    String? eventLocation,
+    String? eventDescription,
+    String? imageUrl,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.events,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'event_id': eventId,
+        'event_title': eventTitle,
+        'event_date': eventDate,
+        if (eventTime != null) 'event_time': eventTime,
+        if (eventLocation != null) 'event_location': eventLocation,
+        if (eventDescription != null) 'event_description': eventDescription,
+        if (imageUrl != null) 'image_url': imageUrl,
+      },
+    );
+  }
+
+  /// Create a meeting attachment
+  static Attachment createMeetingAttachment({
+    required String meetingId,
+    required String meetingTitle,
+    required String meetingDate,
+    required String meetingTime,
+    String? meetingLink,
+    String? meetingDescription,
+    int? durationMinutes,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.meeting,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'meeting_id': meetingId,
+        'meeting_title': meetingTitle,
+        'meeting_date': meetingDate,
+        'meeting_time': meetingTime,
+        if (meetingLink != null) 'meeting_link': meetingLink,
+        if (meetingDescription != null)
+          'meeting_description': meetingDescription,
+        if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      },
+    );
+  }
+
+  /// Create a payment attachment
+  static Attachment createPaymentAttachment({
+    required String paymentId,
+    required double amount,
+    required String currency,
+    String? description,
+    String? status,
+    String? paymentLink,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.payment,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'payment_id': paymentId,
+        'amount': amount,
+        'currency': currency,
+        if (description != null) 'description': description,
+        if (status != null) 'status': status,
+        if (paymentLink != null) 'payment_link': paymentLink,
+      },
+    );
+  }
+
+  /// Create a location attachment (as per Stream Chat docs)
+  /// Latitude and longitude are stored as strings in extraData
+  static Attachment createLocationAttachment({
+    required double latitude,
+    required double longitude,
+    String? address,
+    String? placeName,
+    String? staticMapUrl,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.location,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'latitude': latitude.toString(),
+        'longitude': longitude.toString(),
+        if (address != null) 'address': address,
+        if (placeName != null) 'place_name': placeName,
+        if (staticMapUrl != null) 'static_map_url': staticMapUrl,
+      },
+    );
+  }
+
+  /// Create a document attachment (for custom document types)
+  static Attachment createDocumentAttachment({
+    required String documentId,
+    required String documentName,
+    required String documentType,
+    String? documentUrl,
+    int? fileSizeBytes,
+    String? previewUrl,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.documents,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'document_id': documentId,
+        'document_name': documentName,
+        'document_type': documentType,
+        if (documentUrl != null) 'document_url': documentUrl,
+        if (fileSizeBytes != null) 'file_size_bytes': fileSizeBytes,
+        if (previewUrl != null) 'preview_url': previewUrl,
+      },
+    );
+  }
+}
