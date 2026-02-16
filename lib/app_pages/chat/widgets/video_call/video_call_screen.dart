@@ -83,7 +83,8 @@ class _VideoCallScreenBody extends StatelessWidget {
         }
 
         return Scaffold(
-          backgroundColor: const Color(0xFF111111),
+          // backgroundColor: const Color(0xFF111111),
+          backgroundColor: Colors.white,
           body: SafeArea(
             child:
                 state.phase == CallPhase.incoming
