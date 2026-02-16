@@ -30,6 +30,15 @@ class AudioCallScreen extends StatelessWidget {
   /// Callback when user declines with a message – receives the selected text
   final ValueChanged<String>? onDeclineWithMessage;
 
+  /// Whether this is a group call
+  final bool isGroupCall;
+
+  /// Display name for group calls
+  final String? groupName;
+
+  /// All participants for group calls
+  final List<AudioCallParticipant> groupParticipants;
+
   const AudioCallScreen({
     super.key,
     required this.participant,
@@ -38,6 +47,9 @@ class AudioCallScreen extends StatelessWidget {
     required this.callId,
     this.existingCall,
     this.onDeclineWithMessage,
+    this.isGroupCall = false,
+    this.groupName,
+    this.groupParticipants = const [],
   });
 
   @override
@@ -50,6 +62,9 @@ class AudioCallScreen extends StatelessWidget {
             videoClient: videoClient,
             isOutgoing: isOutgoing,
             existingCall: existingCall,
+            isGroupCall: isGroupCall,
+            groupName: groupName,
+            groupParticipants: groupParticipants,
           )..initializeCall(),
       child: _AudioCallScreenBody(onDeclineWithMessage: onDeclineWithMessage),
     );
@@ -151,27 +166,38 @@ class _IncomingCallUI extends StatelessWidget {
     final state = context.watch<AudioCallCubit>().state;
     final cubit = context.read<AudioCallCubit>();
 
+    final displayName =
+        state.isGroupCall
+            ? (state.groupName ?? 'Group Call')
+            : state.participant.name;
+
     return Column(
       children: [
         const Spacer(flex: 2),
         // Incoming call text
         Text(
-          'Incoming voice call',
+          state.isGroupCall
+              ? 'Incoming group voice call'
+              : 'Incoming voice call',
           style: AppTextStyleSU.medium16(AppColors.primaryColor),
         ),
         SizedBox(height: 24.h),
         // Avatar
         _CallAvatar(
-          name: state.participant.name,
-          avatarUrl: state.participant.avatarUrl,
+          name: displayName,
+          avatarUrl: state.isGroupCall ? null : state.participant.avatarUrl,
           size: 160,
         ),
         SizedBox(height: 24.h),
         // Name
-        Text(
-          state.participant.name,
-          style: AppTextStyleSU.bold24(AppColors.primaryColor),
-        ),
+        Text(displayName, style: AppTextStyleSU.bold24(AppColors.primaryColor)),
+        if (state.isGroupCall) ...[
+          SizedBox(height: 8.h),
+          Text(
+            'from ${state.participant.name}',
+            style: AppTextStyleSU.regular14(AppColors.secondaryText),
+          ),
+        ],
         const Spacer(flex: 3),
         // Decline with message button
         _DeclineWithMessageButton(
@@ -226,6 +252,11 @@ class _OutgoingOrActiveCallUI extends StatelessWidget {
     final isConnecting = state.phase == CallPhase.connecting;
     final isOutgoing = state.phase == CallPhase.outgoing;
 
+    final displayName =
+        state.isGroupCall
+            ? (state.groupName ?? 'Group Call')
+            : state.participant.name;
+
     return Column(
       children: [
         // Top bar with participants icon (only in active state)
@@ -240,6 +271,20 @@ class _OutgoingOrActiveCallUI extends StatelessWidget {
                   color: AppColors.primaryColor,
                   size: 24.sp,
                 ),
+                if (state.isGroupCall && state.call != null) ...[
+                  SizedBox(width: 4.w),
+                  StreamBuilder<CallState>(
+                    stream: state.call!.state.valueStream,
+                    initialData: state.call!.state.value,
+                    builder: (context, snapshot) {
+                      final count = snapshot.data?.callParticipants.length ?? 0;
+                      return Text(
+                        '$count',
+                        style: AppTextStyleSU.medium14(AppColors.primaryColor),
+                      );
+                    },
+                  ),
+                ],
               ],
             ),
           ),
@@ -275,18 +320,34 @@ class _OutgoingOrActiveCallUI extends StatelessWidget {
             style: AppTextStyleSU.medium16(AppColors.primaryColor),
           ),
         SizedBox(height: 24.h),
-        // Avatar
-        _CallAvatar(
-          name: state.participant.name,
-          avatarUrl: state.participant.avatarUrl,
-          size: 180,
-        ),
+        // Avatar(s) - show group avatars for active group calls, single for 1-on-1
+        if (state.isGroupCall && isActive && state.call != null)
+          _GroupAudioAvatars(call: state.call!)
+        else if (state.isGroupCall && state.groupParticipants.isNotEmpty)
+          _GroupAvatarRow(participants: state.groupParticipants)
+        else
+          _CallAvatar(
+            name: state.participant.name,
+            avatarUrl: state.participant.avatarUrl,
+            size: 180,
+          ),
         SizedBox(height: 24.h),
         // Name
-        Text(
-          state.participant.name,
-          style: AppTextStyleSU.bold24(AppColors.primaryColor),
-        ),
+        Text(displayName, style: AppTextStyleSU.bold24(AppColors.primaryColor)),
+        if (state.isGroupCall && isActive && state.call != null) ...[
+          SizedBox(height: 8.h),
+          StreamBuilder<CallState>(
+            stream: state.call!.state.valueStream,
+            initialData: state.call!.state.value,
+            builder: (context, snapshot) {
+              final count = snapshot.data?.callParticipants.length ?? 0;
+              return Text(
+                '$count participants',
+                style: AppTextStyleSU.regular14(AppColors.secondaryText),
+              );
+            },
+          ),
+        ],
         const Spacer(flex: 3),
         // Call controls
         _CallControls(
@@ -298,6 +359,100 @@ class _OutgoingOrActiveCallUI extends StatelessWidget {
         ),
         SizedBox(height: 48.h),
       ],
+    );
+  }
+}
+
+/// Shows a row of participant avatars for outgoing group calls
+class _GroupAvatarRow extends StatelessWidget {
+  final List<AudioCallParticipant> participants;
+
+  const _GroupAvatarRow({required this.participants});
+
+  @override
+  Widget build(BuildContext context) {
+    final displayParticipants = participants.take(4).toList();
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children:
+          displayParticipants.map((p) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 4.w),
+              child: _CallAvatar(
+                name: p.name,
+                avatarUrl: p.avatarUrl,
+                size: 72,
+              ),
+            );
+          }).toList(),
+    );
+  }
+}
+
+/// Shows avatars of active participants in a group audio call
+class _GroupAudioAvatars extends StatelessWidget {
+  final Call call;
+
+  const _GroupAudioAvatars({required this.call});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<CallState>(
+      stream: call.state.valueStream,
+      initialData: call.state.value,
+      builder: (context, snapshot) {
+        final callState = snapshot.data;
+        if (callState == null) return const SizedBox.shrink();
+
+        final remoteParticipants =
+            callState.callParticipants
+                .where((p) => !p.isLocal)
+                .take(4)
+                .toList();
+
+        if (remoteParticipants.isEmpty) {
+          return Icon(Icons.phone, color: AppColors.secondaryText, size: 48.sp);
+        }
+
+        return Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12.w,
+          runSpacing: 12.h,
+          children:
+              remoteParticipants.map((p) {
+                final name = p.name.isNotEmpty ? p.name : p.userId;
+                final isMuted = !p.isAudioEnabled;
+
+                return Stack(
+                  children: [
+                    _CallAvatar(
+                      name: name,
+                      avatarUrl: (p.image ?? '').isNotEmpty ? p.image : null,
+                      size: 80,
+                    ),
+                    if (isMuted)
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: Container(
+                          padding: EdgeInsets.all(4.r),
+                          decoration: const BoxDecoration(
+                            color: AppColors.errorColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.mic_off,
+                            color: Colors.white,
+                            size: 12.sp,
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              }).toList(),
+        );
+      },
     );
   }
 }

@@ -58,6 +58,15 @@ class AudioCallState extends Equatable {
   final int callDurationSeconds;
   final String? errorMessage;
 
+  /// Whether this is a group call (more than 2 participants)
+  final bool isGroupCall;
+
+  /// Display name for the group call (channel name)
+  final String? groupName;
+
+  /// All participants in the group call (used for outgoing group calls)
+  final List<AudioCallParticipant> groupParticipants;
+
   const AudioCallState({
     this.phase = CallPhase.initial,
     required this.participant,
@@ -70,6 +79,9 @@ class AudioCallState extends Equatable {
     this.isCameraFlipped = false,
     this.callDurationSeconds = 0,
     this.errorMessage,
+    this.isGroupCall = false,
+    this.groupName,
+    this.groupParticipants = const [],
   });
 
   /// Whether the call is in an active/connected state
@@ -103,6 +115,9 @@ class AudioCallState extends Equatable {
     bool? isCameraFlipped,
     int? callDurationSeconds,
     String? errorMessage,
+    bool? isGroupCall,
+    String? groupName,
+    List<AudioCallParticipant>? groupParticipants,
   }) {
     return AudioCallState(
       phase: phase ?? this.phase,
@@ -116,6 +131,9 @@ class AudioCallState extends Equatable {
       isCameraFlipped: isCameraFlipped ?? this.isCameraFlipped,
       callDurationSeconds: callDurationSeconds ?? this.callDurationSeconds,
       errorMessage: errorMessage,
+      isGroupCall: isGroupCall ?? this.isGroupCall,
+      groupName: groupName ?? this.groupName,
+      groupParticipants: groupParticipants ?? this.groupParticipants,
     );
   }
 
@@ -132,5 +150,8 @@ class AudioCallState extends Equatable {
     isCameraFlipped,
     callDurationSeconds,
     errorMessage,
+    isGroupCall,
+    groupName,
+    groupParticipants,
   ];
 }

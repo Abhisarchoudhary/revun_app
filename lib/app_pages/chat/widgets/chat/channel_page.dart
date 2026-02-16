@@ -987,9 +987,30 @@ class _ChannelPageState extends State<ChannelPage> {
             .toList() ??
         [];
 
-    // Get the other user's ID (for 1-on-1 chats)
-    final otherUserId =
-        otherMembers.isNotEmpty ? otherMembers.first.userId ?? '' : '';
+    final isGroup = otherMembers.length > 1;
+
+    // For 1-on-1: use the single other user. For group: use first member as primary.
+    final primaryParticipant =
+        otherMembers.isNotEmpty
+            ? AudioCallParticipant(
+              id: otherMembers.first.userId ?? '',
+              name:
+                  otherMembers.first.user?.name ??
+                  otherMembers.first.userId ??
+                  'Unknown',
+              avatarUrl: otherMembers.first.user?.image,
+            )
+            : const AudioCallParticipant(id: '', name: 'Unknown');
+
+    // Build group participants list
+    final groupParticipants =
+        otherMembers.map((m) {
+          return AudioCallParticipant(
+            id: m.userId ?? '',
+            name: m.user?.name ?? m.userId ?? 'Unknown',
+            avatarUrl: m.user?.image,
+          );
+        }).toList();
 
     // Generate a unique call ID using channel ID
     final callId =
@@ -999,14 +1020,13 @@ class _ChannelPageState extends State<ChannelPage> {
       MaterialPageRoute(
         builder:
             (ctx) => AudioCallScreen(
-              participant: AudioCallParticipant(
-                id: otherUserId,
-                name: displayName,
-                avatarUrl: avatarUrl,
-              ),
+              participant: primaryParticipant,
               isOutgoing: true,
               videoClient: videoClient,
               callId: callId,
+              isGroupCall: isGroup,
+              groupName: isGroup ? displayName : null,
+              groupParticipants: isGroup ? groupParticipants : const [],
               onDeclineWithMessage: (message) {
                 channel.sendMessage(Message(text: message));
               },
@@ -1040,8 +1060,30 @@ class _ChannelPageState extends State<ChannelPage> {
             .toList() ??
         [];
 
-    final otherUserId =
-        otherMembers.isNotEmpty ? otherMembers.first.userId ?? '' : '';
+    final isGroup = otherMembers.length > 1;
+
+    // For 1-on-1: use the single other user. For group: use first member as primary.
+    final primaryParticipant =
+        otherMembers.isNotEmpty
+            ? AudioCallParticipant(
+              id: otherMembers.first.userId ?? '',
+              name:
+                  otherMembers.first.user?.name ??
+                  otherMembers.first.userId ??
+                  'Unknown',
+              avatarUrl: otherMembers.first.user?.image,
+            )
+            : const AudioCallParticipant(id: '', name: 'Unknown');
+
+    // Build group participants list
+    final groupParticipants =
+        otherMembers.map((m) {
+          return AudioCallParticipant(
+            id: m.userId ?? '',
+            name: m.user?.name ?? m.userId ?? 'Unknown',
+            avatarUrl: m.user?.image,
+          );
+        }).toList();
 
     final callId =
         'vcall_${channel.id}_${DateTime.now().millisecondsSinceEpoch}';
@@ -1050,14 +1092,13 @@ class _ChannelPageState extends State<ChannelPage> {
       MaterialPageRoute(
         builder:
             (ctx) => VideoCallScreen(
-              participant: AudioCallParticipant(
-                id: otherUserId,
-                name: displayName,
-                avatarUrl: avatarUrl,
-              ),
+              participant: primaryParticipant,
               isOutgoing: true,
               videoClient: videoClient,
               callId: callId,
+              isGroupCall: isGroup,
+              groupName: isGroup ? displayName : null,
+              groupParticipants: isGroup ? groupParticipants : const [],
               onDeclineWithMessage: (message) {
                 channel.sendMessage(Message(text: message));
               },

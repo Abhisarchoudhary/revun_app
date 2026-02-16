@@ -23,6 +23,9 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     required this.isOutgoing,
     this.existingCall,
     bool isVideoCall = false,
+    bool isGroupCall = false,
+    String? groupName,
+    List<AudioCallParticipant> groupParticipants = const [],
   }) : super(
          AudioCallState(
            participant: participant,
@@ -30,6 +33,9 @@ class AudioCallCubit extends Cubit<AudioCallState> {
            phase: CallPhase.initial,
            isVideoCall: isVideoCall,
            isVideoOn: isVideoCall,
+           isGroupCall: isGroupCall,
+           groupName: groupName,
+           groupParticipants: groupParticipants,
          ),
        );
 
@@ -58,9 +64,17 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
         final currentUserId = videoClient.currentUser.id;
 
+        // Build member IDs list: for group calls use all participants, otherwise just the single participant
+        final List<String> memberIds;
+        if (state.isGroupCall && state.groupParticipants.isNotEmpty) {
+          memberIds = state.groupParticipants.map((p) => p.id).toList();
+        } else {
+          memberIds = [state.participant.id];
+        }
+
         // Create the call with ringing enabled and set the current user as host
         final result = await call.getOrCreate(
-          memberIds: [state.participant.id],
+          memberIds: memberIds,
           ringing: true,
           members: [MemberRequest(userId: currentUserId, role: 'host')],
         );

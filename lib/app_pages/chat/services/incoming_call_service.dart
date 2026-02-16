@@ -93,6 +93,21 @@ class IncomingCallService {
     return false;
   }
 
+  /// Detect if an incoming call is a group call (more than 2 members)
+  bool _isGroupCall(CallState callState) {
+    return callState.callMembers.length > 2;
+  }
+
+  /// Get the group/channel name from the call state
+  String? _getGroupName(CallState callState) {
+    // Try to get from custom data if available
+    final custom = callState.custom;
+    if (custom.containsKey('channelName')) {
+      return custom['channelName'] as String?;
+    }
+    return null;
+  }
+
   /// Show the incoming call screen
   void _showIncomingCallScreen(Call call) {
     final context = NavigationService.context;
@@ -107,9 +122,11 @@ class IncomingCallService {
     final callState = call.state.value;
     final callerInfo = _getCallerInfo(callState);
     final isVideo = _isVideoCall(callState);
+    final isGroup = _isGroupCall(callState);
+    final groupName = _getGroupName(callState);
 
     log(
-      'IncomingCallService: Showing incoming ${isVideo ? 'video' : 'audio'} call from ${callerInfo.name}',
+      'IncomingCallService: Showing incoming ${isVideo ? 'video' : 'audio'} ${isGroup ? 'group ' : ''}call from ${callerInfo.name}',
     );
 
     final participant = AudioCallParticipant(
@@ -146,6 +163,8 @@ class IncomingCallService {
         videoClient: _videoClient!,
         callId: call.id,
         existingCall: call,
+        isGroupCall: isGroup,
+        groupName: groupName,
         onDeclineWithMessage: (message) {
           log('IncomingCallService: Video call declined with message');
           sendDeclineMessage(message);
@@ -158,6 +177,8 @@ class IncomingCallService {
         videoClient: _videoClient!,
         callId: call.id,
         existingCall: call,
+        isGroupCall: isGroup,
+        groupName: groupName,
         onDeclineWithMessage: (message) {
           log('IncomingCallService: Call declined with message');
           sendDeclineMessage(message);
