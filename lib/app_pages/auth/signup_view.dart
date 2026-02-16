@@ -81,8 +81,8 @@ class _SignUpViewState extends State<SignUpView> {
     emailController.text = authState.email ?? '';
     isFromScheduleTour =
         widget.arguments?['isFromScheduleTour'] ??
-            authState.isFromScheduleTour ??
-            false;
+        authState.isFromScheduleTour ??
+        false;
     if (isFromScheduleTour == true) {
       final signUpModel = context.read<AuthCubit>().state.signUpModel;
       if (signUpModel?.authType == AuthType.loginWithMobile.name) {
@@ -133,7 +133,7 @@ class _SignUpViewState extends State<SignUpView> {
             final nameParts = signUpModel.firstName!.trim().split(" ");
             final firstName = nameParts.isNotEmpty ? nameParts[0] : '';
             final lastName =
-            nameParts.length > 1 ? nameParts.sublist(1).join(" ") : '';
+                nameParts.length > 1 ? nameParts.sublist(1).join(" ") : '';
             _firstNameController.text = firstName;
             _lastNameController.text = lastName;
             context.read<AuthCubit>().onFirstNameChanged(firstName);
@@ -188,12 +188,14 @@ class _SignUpViewState extends State<SignUpView> {
         final bool isOtpClickable =
             state.isEmailValid && !state.isResendClicked;
         final Color textColor =
-        isOtpClickable ? AppColors.primaryText : AppColors.lightText;
+            isOtpClickable ? AppColors.primaryText : AppColors.lightText;
         final hasAgreement = state.toggleAgreement;
-        final hasVerification = signUpModel?.authType == AuthType.loginWithMobile.name || (state.isVerifyPhoneClicked || state.isVerifyEmailClicked);
+        final hasVerification =
+            signUpModel?.authType == AuthType.loginWithMobile.name ||
+            (state.isVerifyPhoneClicked || state.isVerifyEmailClicked);
         final hasName =
             (state.firstName?.isNotEmpty ?? false) &&
-                (state.lastName?.isNotEmpty ?? false);
+            (state.lastName?.isNotEmpty ?? false);
 
         bool isVerified = hasAgreement && hasVerification && hasName;
 
@@ -219,8 +221,7 @@ class _SignUpViewState extends State<SignUpView> {
                       value: state.toggleAgreement,
                       activeColor: AppColors.primaryColor,
                       checkColor: Colors.white,
-                      materialTapTargetSize:
-                      MaterialTapTargetSize.shrinkWrap,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       visualDensity: VisualDensity.compact,
                       onChanged: (value) {
                         if (value != null) {
@@ -238,36 +239,41 @@ class _SignUpViewState extends State<SignUpView> {
                             //     textHeight: 1.6
                             // ),
                             children: [
-                              TextSpan(text: 'By selecting ',
+                              TextSpan(
+                                text: 'By selecting ',
                                 style: AppTextStyleSU.regular14(
-                                    AppColors.primaryText,
-                                    textHeight: 1.6
-                                ),),
+                                  AppColors.primaryText,
+                                  textHeight: 1.6,
+                                ),
+                              ),
                               TextSpan(
                                 text: 'Agree and Continue',
                                 style: AppTextStyleSU.semiBold14(
-                                    AppColors.primaryText,
-                                    textHeight: 1.6
+                                  AppColors.primaryText,
+                                  textHeight: 1.6,
                                 ),
                               ),
-                              TextSpan(text: ', I agree to RYPM’s ',
+                              TextSpan(
+                                text: ', I agree to RYPM’s ',
                                 style: AppTextStyleSU.regular14(
-                                    AppColors.primaryText,
-                                    textHeight: 1.6
-                                ),),
+                                  AppColors.primaryText,
+                                  textHeight: 1.6,
+                                ),
+                              ),
                               TextSpan(
                                 text: 'Terms of Services',
                                 style: AppTextStyleSU.semiBold14(
-                                    AppColors.primaryText,
-                                    textHeight: 1.6
+                                  AppColors.primaryText,
+                                  textHeight: 1.6,
                                 ),
                                 recognizer:
-                                TapGestureRecognizer()..onTap = () {},
+                                    TapGestureRecognizer()..onTap = () {},
                               ),
-                              TextSpan(text: ' and ',
+                              TextSpan(
+                                text: ' and ',
                                 style: AppTextStyleSU.regular14(
-                                    AppColors.primaryText,
-                                    textHeight: 1.6
+                                  AppColors.primaryText,
+                                  textHeight: 1.6,
                                 ),
                               ),
                               TextSpan(
@@ -276,7 +282,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   AppColors.primaryText,
                                 ).copyWith(height: 1.6),
                                 recognizer:
-                                TapGestureRecognizer()..onTap = () {},
+                                    TapGestureRecognizer()..onTap = () {},
                               ),
                             ],
                           ),
@@ -333,11 +339,11 @@ class _SignUpViewState extends State<SignUpView> {
 
                     context.read<AuthCubit>().setFCMToken(fcmToken ?? '');
                     final result =
-                    await context.read<AuthCubit>().signUpApiCall();
+                        await context.read<AuthCubit>().signUpApiCall();
                     if (isFromScheduleTour == true) {
                       Navigator.of(context).popUntil(
-                            (route) =>
-                        route.settings.name ==
+                        (route) =>
+                            route.settings.name ==
                             (state.openingPage ?? AppRoutes.scheduleTourView),
                       );
                       // if (state.openingPage ==
@@ -356,35 +362,35 @@ class _SignUpViewState extends State<SignUpView> {
                           MaterialPageRoute(
                             builder:
                                 (context) => Scaffold(
-                              appBar: CommonAppbar(
-                                title: "Personal Information",
-                                leading: InkWell(
-                                  onTap: () {
-                                    NavigationService.goBack;
-                                  },
-                                  borderRadius: BorderRadius.circular(50),
-                                  child: SizedBox(
-                                    height: 30.h,
-                                    width: 30.w,
-                                    child: Center(
-                                      child: SvgIcon(
-                                        assetPath: ImagePath.backThemeIcon,
+                                  appBar: CommonAppbar(
+                                    title: "Personal Information",
+                                    leading: InkWell(
+                                      onTap: () {
+                                        NavigationService.goBack;
+                                      },
+                                      borderRadius: BorderRadius.circular(50),
+                                      child: SizedBox(
                                         height: 30.h,
                                         width: 30.w,
+                                        child: Center(
+                                          child: SvgIcon(
+                                            assetPath: ImagePath.backThemeIcon,
+                                            height: 30.h,
+                                            width: 30.w,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
+                                  body: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Step2PersonalInformation(
+                                      showStepIndicator: false,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                              body: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16.0,
-                                ),
-                                child: Step2PersonalInformation(
-                                  showStepIndicator: false,
-                                ),
-                              ),
-                            ),
                           ),
                         );
                         // NavigationService.navigateTo(AppRoutes.personalInformationView2);
@@ -400,11 +406,14 @@ class _SignUpViewState extends State<SignUpView> {
                   borderColor: AppColors.lightGrayBorderColor,
                 ),
               ),
-              state.openingPage != AppRoutes.propertyDetailsView && isFromScheduleTour == true ? 16.verticalSpace : 42.verticalSpace,
+              state.openingPage != AppRoutes.propertyDetailsView &&
+                      isFromScheduleTour == true
+                  ? 16.verticalSpace
+                  : 42.verticalSpace,
               // 42.verticalSpace,
               Visibility(
                 visible:
-                state.openingPage != AppRoutes.propertyDetailsView &&
+                    state.openingPage != AppRoutes.propertyDetailsView &&
                     isFromScheduleTour == true,
                 child: Padding(
                   padding: EdgeInsetsGeometry.symmetric(horizontal: 16.w),
@@ -462,9 +471,9 @@ class _SignUpViewState extends State<SignUpView> {
                       Text(
                         'First name (as per ID)',
                         textAlign: TextAlign.left,
-                        style: AppTextStyleSU.regular16(AppColors.lightText).copyWith(
-                          letterSpacing: 0.32
-                        ),
+                        style: AppTextStyleSU.regular16(
+                          AppColors.lightText,
+                        ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
                       SizedBox(
@@ -483,17 +492,17 @@ class _SignUpViewState extends State<SignUpView> {
                               },
                               onChanged:
                                   (value) => context
-                                  .read<AuthCubit>()
-                                  .onFirstNameChanged(value),
+                                      .read<AuthCubit>()
+                                      .onFirstNameChanged(value),
                               focusedColor: AppColors.lightText,
                               hintText: '',
                               hintStyle: AppTextStyleSU.regular14(
                                 AppColors.primaryText,
                               ),
                               borderColor:
-                              hasValue
-                                  ? AppColors.lightText
-                                  : AppColors.backButtonBorderColor,
+                                  hasValue
+                                      ? AppColors.lightText
+                                      : AppColors.backButtonBorderColor,
                             );
                           },
                         ),
@@ -503,7 +512,9 @@ class _SignUpViewState extends State<SignUpView> {
                       Text(
                         'Last name (as per ID)',
                         textAlign: TextAlign.left,
-                        style: AppTextStyleSU.regular16(AppColors.lightText).copyWith(letterSpacing: 0.32),
+                        style: AppTextStyleSU.regular16(
+                          AppColors.lightText,
+                        ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
                       SizedBox(
@@ -522,17 +533,17 @@ class _SignUpViewState extends State<SignUpView> {
                               },
                               onChanged:
                                   (value) => context
-                                  .read<AuthCubit>()
-                                  .onLastNameChanged(value),
+                                      .read<AuthCubit>()
+                                      .onLastNameChanged(value),
                               focusedColor: AppColors.lightText,
                               hintText: '',
                               hintStyle: AppTextStyleSU.regular14(
                                 AppColors.primaryText,
                               ),
                               borderColor:
-                              hasValue
-                                  ? AppColors.lightText
-                                  : AppColors.backButtonBorderColor,
+                                  hasValue
+                                      ? AppColors.lightText
+                                      : AppColors.backButtonBorderColor,
                             );
                           },
                         ),
@@ -541,10 +552,9 @@ class _SignUpViewState extends State<SignUpView> {
                       Text(
                         'Make sure it matches with your government ID name',
                         // textAlign: TextAlign.left,
-                        style: AppTextStyleSU.regular14(AppColors.lightText).copyWith(
-                          letterSpacing: 0.38
-                        ),
-
+                        style: AppTextStyleSU.regular14(
+                          AppColors.lightText,
+                        ).copyWith(letterSpacing: 0.38),
                       ),
 
                       // 24.verticalSpace,
@@ -948,12 +958,13 @@ class _SignUpViewState extends State<SignUpView> {
                       //     ],
                       //   ),
                       // ),
-
                       32.verticalSpace,
                       Text(
                         'Mobile number',
                         textAlign: TextAlign.left,
-                        style: AppTextStyleSU.regular16(AppColors.lightText).copyWith(letterSpacing: 0.32),
+                        style: AppTextStyleSU.regular16(
+                          AppColors.lightText,
+                        ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
 
@@ -969,15 +980,15 @@ class _SignUpViewState extends State<SignUpView> {
                             if (signUpModel?.authType == null) {
                               return false;
                             } else if (signUpModel?.authType ==
-                                AuthType.signupWithEmail.name &&
+                                    AuthType.signupWithEmail.name &&
                                 state.isVerifyPhoneClicked) {
                               return true;
                             } else if (signUpModel?.authType ==
-                                AuthType.googleSignup.name &&
+                                    AuthType.googleSignup.name &&
                                 state.isVerifyPhoneClicked) {
                               return true;
                             } else if (!(signUpModel?.authType ==
-                                AuthType.signupWithEmail.name ||
+                                    AuthType.signupWithEmail.name ||
                                 signUpModel?.authType ==
                                     AuthType.googleSignup.name)) {
                               return true;
@@ -991,42 +1002,71 @@ class _SignUpViewState extends State<SignUpView> {
                             child: Container(
                               decoration: BoxDecoration(
                                 color:
-                                (signUpModel?.authType ==
-                                    AuthType
-                                        .signupWithEmail
-                                        .name ||
-                                    signUpModel?.authType ==
-                                        AuthType.googleSignup.name)
-                                    ? AppColors.textWhiteColor
-                                    : AppColors.lightGrayBorderColor
-                                    .withOpacity(0.3),
+                                    (signUpModel?.authType ==
+                                                AuthType.signupWithEmail.name ||
+                                            signUpModel?.authType ==
+                                                AuthType.googleSignup.name)
+                                        ? AppColors.textWhiteColor
+                                        : AppColors.lightGrayBorderColor
+                                            .withOpacity(0.3),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: IntlPhoneField(
                                 pickerDialogStyle: PickerDialogStyle(
-                                    backgroundColor: AppColors.textWhiteColor,
-                                    countryCodeStyle: AppTextStyleSU.regular16(
-                                      AppColors.primaryText,
-                                    ),
-                                    countryNameStyle: AppTextStyleSU.regular16(
-                                      AppColors.primaryText,
-                                    ),
-                                    listTileDivider: Container(),
-                                    listTilePadding: EdgeInsets.symmetric(horizontal: 8,vertical: 10),
-                                    searchFieldCursorColor: AppColors.primaryColor,
-                                    padding: EdgeInsets.symmetric(horizontal: 16,vertical: 16),
-                                    searchFieldInputDecoration: InputDecoration(
-                                      border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.fieldBorderColor)),
-                                      hintText: 'Search',
-                                      hintStyle: AppTextStyleSU.regular18(AppColors.primaryText.withOpacity(.3)),
-                                      prefixIcon: Padding(
-                                        padding: const EdgeInsets.only(left: 16.0,bottom: 2),
-                                        child: SvgIcon(assetPath: ImagePath.searchGreyIcon,height: 16.h,width: 16.w),
+                                  backgroundColor: AppColors.textWhiteColor,
+                                  countryCodeStyle: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                  ),
+                                  countryNameStyle: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                  ),
+                                  listTileDivider: Container(),
+                                  listTilePadding: EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 10,
+                                  ),
+                                  searchFieldCursorColor:
+                                      AppColors.primaryColor,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 16,
+                                  ),
+                                  searchFieldInputDecoration: InputDecoration(
+                                    border: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: AppColors.fieldBorderColor,
                                       ),
-                                      prefixIconConstraints: BoxConstraints(maxWidth: 42,minWidth: 38),
-                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: AppColors.fieldBorderColor)),
-                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: AppColors.fieldBorderColor)),
-                                    )
+                                    ),
+                                    hintText: 'Search',
+                                    hintStyle: AppTextStyleSU.regular18(
+                                      AppColors.primaryText.withOpacity(.3),
+                                    ),
+                                    prefixIcon: Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 16.0,
+                                        bottom: 2,
+                                      ),
+                                      child: SvgIcon(
+                                        assetPath: ImagePath.searchGreyIcon,
+                                        height: 16.h,
+                                        width: 16.w,
+                                      ),
+                                    ),
+                                    prefixIconConstraints: BoxConstraints(
+                                      maxWidth: 42,
+                                      minWidth: 38,
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: AppColors.fieldBorderColor,
+                                      ),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: AppColors.fieldBorderColor,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                                 controller: phoneController,
                                 focusNode: _phoneFocusNode,
@@ -1036,36 +1076,35 @@ class _SignUpViewState extends State<SignUpView> {
                                   FocusScope.of(context).unfocus();
                                 },
                                 readOnly:
-                                signUpModel?.authType ==
+                                    signUpModel?.authType ==
                                     AuthType.loginWithMobile.name,
                                 inputFormatters: [phoneMaskFormatter],
                                 disableLengthCheck: true,
                                 showDropdownIcon: false,
-                                flagsButtonPadding: EdgeInsets.only(
-                                  left: 8.w,
-                                ),
+                                flagsButtonPadding: EdgeInsets.only(left: 8.w),
                                 dropdownTextStyle: AppTextStyleSU.regular14(
                                   signUpModel?.authType ==
-                                      AuthType.loginWithMobile.name
+                                          AuthType.loginWithMobile.name
                                       ? AppColors.lightText
                                       : AppColors.primaryColor,
                                 ),
                                 initialCountryCode:
-                                isFromScheduleTour == true
-                                    ? context
-                                    .read<AuthCubit>()
-                                    .state
-                                    .userData
-                                    ?.countryISOCode
-                                    ?.valueOrNull ??
-                                    state.countryISOCode ??
-                                    'CA'
-                                    : state.countryISOCode,
+                                    isFromScheduleTour == true
+                                        ? context
+                                                .read<AuthCubit>()
+                                                .state
+                                                .userData
+                                                ?.countryISOCode
+                                                ?.valueOrNull ??
+                                            state.countryISOCode ??
+                                            'CA'
+                                        : state.countryISOCode,
                                 onChanged: (phone) {
                                   final rawNumber =
-                                  phoneMaskFormatter.getUnmaskedText();
-                                  final isValid =
-                                  Constants.isValidPhoneNumber(rawNumber);
+                                      phoneMaskFormatter.getUnmaskedText();
+                                  final isValid = Constants.isValidPhoneNumber(
+                                    rawNumber,
+                                  );
                                   context.read<AuthCubit>().onPhoneChanged(
                                     phone.number,
                                     isButtonEnabled: isValid,
@@ -1113,114 +1152,111 @@ class _SignUpViewState extends State<SignUpView> {
                                     ),
                                   ),
                                   suffixIcon:
-                                  ((signUpModel?.authType ==
-                                      AuthType
-                                          .signupWithEmail
-                                          .name &&
-                                      state
-                                          .isVerifyPhoneClicked) ||
-                                      (signUpModel?.authType ==
-                                          AuthType
-                                              .googleSignup
-                                              .name &&
-                                          state.isVerifyPhoneClicked))
-                                      ? Container(
-                                    width: 120.w,
-                                    alignment: Alignment.centerRight,
-                                    padding: EdgeInsets.all(12.w),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.end,
-                                      children: [
-                                        Text(
-                                          'Verified',
-                                          style:
-                                          AppTextStyleSU.semiBold16(
-                                            AppColors.verifyColor,
-                                          ),
-                                        ),
-                                        12.horizontalSpace,
-                                        SvgIcon(
-                                          height: 16.h,
-                                          width: 16.w,
-                                          assetPath:
-                                          ImagePath.verifiedIcon,
-                                        ),
-                                        8.horizontalSpace,
-                                      ],
-                                    ),
-                                  )
-                                      : (signUpModel?.authType == null ||
-                                      signUpModel?.authType ==
-                                          AuthType
-                                              .signupWithEmail
-                                              .name ||
-                                      signUpModel?.authType ==
-                                          AuthType.googleSignup.name)
-                                      ? GestureDetector(
-                                    onTap: () async {
-                                      FocusScope.of(
-                                        context,
-                                      ).unfocus();
-                                      _otpPhoneController =
-                                          TextEditingController(
-                                            text: '',
-                                          );
+                                      ((signUpModel?.authType ==
+                                                      AuthType
+                                                          .signupWithEmail
+                                                          .name &&
+                                                  state.isVerifyPhoneClicked) ||
+                                              (signUpModel?.authType ==
+                                                      AuthType
+                                                          .googleSignup
+                                                          .name &&
+                                                  state.isVerifyPhoneClicked))
+                                          ? Container(
+                                            width: 120.w,
+                                            alignment: Alignment.centerRight,
+                                            padding: EdgeInsets.all(12.w),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                Text(
+                                                  'Verified',
+                                                  style:
+                                                      AppTextStyleSU.semiBold16(
+                                                        AppColors.verifyColor,
+                                                      ),
+                                                ),
+                                                12.horizontalSpace,
+                                                SvgIcon(
+                                                  height: 16.h,
+                                                  width: 16.w,
+                                                  assetPath:
+                                                      ImagePath.verifiedIcon,
+                                                ),
+                                                8.horizontalSpace,
+                                              ],
+                                            ),
+                                          )
+                                          : (signUpModel?.authType == null ||
+                                              signUpModel?.authType ==
+                                                  AuthType
+                                                      .signupWithEmail
+                                                      .name ||
+                                              signUpModel?.authType ==
+                                                  AuthType.googleSignup.name)
+                                          ? GestureDetector(
+                                            onTap: () async {
+                                              FocusScope.of(context).unfocus();
+                                              _otpPhoneController =
+                                                  TextEditingController(
+                                                    text: '',
+                                                  );
 
-                                      final result = await context
-                                          .read<AuthCubit>()
-                                          .sendOtpApiCall(
-                                        type: 'phone',
-                                      );
-                                      if (result.success) {
-                                        context
-                                            .read<AuthCubit>()
-                                            .sendOTPMobile(true);
-                                      }
-                                    },
-                                    child: Container(
-                                      padding: EdgeInsets.only(
-                                        right: 16.w,
-                                      ),
-                                      width: 120.w,
-                                      child: Align(
-                                        alignment:
-                                        Alignment.centerRight,
-                                        child:
-                                        state.isLoading
-                                            ? SizedBox(
-                                          width: 24,
-                                          height: 24,
-                                          child: CircularProgressIndicator(
-                                            color:
-                                            AppColors
-                                                .primaryColor,
-                                            strokeWidth: 2,
-                                          ),
-                                        )
-                                            : Text(
-                                          state.isSendOtpClickedMobile
-                                              ? 'Re-Send'
-                                              : 'Send OTP',
-                                          style: AppTextStyleSU.semiBold14(
-                                            isActive
-                                                ? AppColors
-                                                .primaryText
-                                                : AppColors
-                                                .lightText,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                      : SizedBox(),
+                                              final result = await context
+                                                  .read<AuthCubit>()
+                                                  .sendOtpApiCall(
+                                                    type: 'phone',
+                                                  );
+                                              if (result.success) {
+                                                context
+                                                    .read<AuthCubit>()
+                                                    .sendOTPMobile(true);
+                                              }
+                                            },
+                                            child: Container(
+                                              padding: EdgeInsets.only(
+                                                right: 16.w,
+                                              ),
+                                              width: 120.w,
+                                              child: Align(
+                                                alignment:
+                                                    Alignment.centerRight,
+                                                child:
+                                                    state.isLoading
+                                                        ? SizedBox(
+                                                          width: 24,
+                                                          height: 24,
+                                                          child: CircularProgressIndicator(
+                                                            color:
+                                                                AppColors
+                                                                    .primaryColor,
+                                                            strokeWidth: 2,
+                                                          ),
+                                                        )
+                                                        : Text(
+                                                          state.isSendOtpClickedMobile
+                                                              ? 'Re-Send'
+                                                              : 'Send OTP',
+                                                          style: AppTextStyleSU.semiBold14(
+                                                            isActive
+                                                                ? AppColors
+                                                                    .primaryText
+                                                                : AppColors
+                                                                    .lightText,
+                                                          ),
+                                                        ),
+                                              ),
+                                            ),
+                                          )
+                                          : SizedBox(),
                                 ),
                                 style: AppTextStyleSU.regular14(
                                   (signUpModel?.authType == null ||
-                                      signUpModel?.authType ==
-                                          AuthType.signupWithEmail.name ||
-                                      signUpModel?.authType ==
-                                          AuthType.googleSignup.name)
+                                          signUpModel?.authType ==
+                                              AuthType.signupWithEmail.name ||
+                                          signUpModel?.authType ==
+                                              AuthType.googleSignup.name)
                                       ? AppColors.primaryText
                                       : AppColors.lightText,
                                 ),
@@ -1233,20 +1269,23 @@ class _SignUpViewState extends State<SignUpView> {
                       4.verticalSpace,
 
                       Visibility(
-                        visible: !state.isSendOtpClickedMobile && !state.isVerifyPhoneClicked,
+                        visible:
+                            !state.isSendOtpClickedMobile &&
+                            !state.isVerifyPhoneClicked,
                         child: Text(
                           'Get your phone number verified',
                           textAlign: TextAlign.left,
-                          style: AppTextStyleSU.regular14(AppColors.lightText,textHeight: 1.40).copyWith(
-                            letterSpacing: 0.38
-                          ),
+                          style: AppTextStyleSU.regular14(
+                            AppColors.lightText,
+                            textHeight: 1.40,
+                          ).copyWith(letterSpacing: 0.38),
                         ),
                       ),
 
                       Visibility(
                         visible:
-                        (state
-                            .isSendOtpClickedMobile /* &&
+                            (state
+                                .isSendOtpClickedMobile /* &&
                                 signUpModel?.authType ==
                                     AuthType.signupWithEmail.name*/ ) ||
                             (state.isSendOtpClickedMobile &&
@@ -1276,11 +1315,14 @@ class _SignUpViewState extends State<SignUpView> {
                                   FilteringTextInputFormatter.digitsOnly,
                                   Constants.OtpSpacingFormatter(),
                                 ],
-                                onSubmitted: (_) => FocusScope.of(context).unfocus(),
+                                onSubmitted:
+                                    (_) => FocusScope.of(context).unfocus(),
                                 hintText: '-   -   -   -   -   -',
                                 // maxLength: 11, // because spaces increase count (6 digits + 5*3 spaces)
                                 keyboardType: TextInputType.number,
-                                hintStyle: AppTextStyleSU.regular14(AppColors.primaryText),
+                                hintStyle: AppTextStyleSU.regular14(
+                                  AppColors.primaryText,
+                                ),
 
                                 onChanged: (value) {
                                   // backend should receive digits only
@@ -1292,29 +1334,38 @@ class _SignUpViewState extends State<SignUpView> {
                                 suffixIcon: GestureDetector(
                                   onTap: () async {
                                     FocusScope.of(context).unfocus();
-                                    final model = await context.read<AuthCubit>().verifyOtpApiCall('phone');
+                                    final model = await context
+                                        .read<AuthCubit>()
+                                        .verifyOtpApiCall('phone');
                                     if (model != null) {
-                                      context.read<AuthCubit>().isVerifiedPhone(true);
-                                      context.read<AuthCubit>().sendOTPMobile(false);
+                                      context.read<AuthCubit>().isVerifiedPhone(
+                                        true,
+                                      );
+                                      context.read<AuthCubit>().sendOTPMobile(
+                                        false,
+                                      );
                                     }
                                   },
                                   child: Container(
                                     alignment: Alignment.centerRight,
                                     padding: EdgeInsets.only(right: 14.w),
                                     width: 70.w,
-                                    child: state.isLoadingVerify
-                                        ? SizedBox(
-                                      width: 24,
-                                      height: 24,
-                                      child: CircularProgressIndicator(
-                                        color: AppColors.primaryColor,
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                        : Text(
-                                      'Verify',
-                                      style: AppTextStyleSU.semiBold14(AppColors.primaryText),
-                                    ),
+                                    child:
+                                        state.isLoadingVerify
+                                            ? SizedBox(
+                                              width: 24,
+                                              height: 24,
+                                              child: CircularProgressIndicator(
+                                                color: AppColors.primaryColor,
+                                                strokeWidth: 2,
+                                              ),
+                                            )
+                                            : Text(
+                                              'Verify',
+                                              style: AppTextStyleSU.semiBold14(
+                                                AppColors.primaryText,
+                                              ),
+                                            ),
                                   ),
                                 ),
                               ),

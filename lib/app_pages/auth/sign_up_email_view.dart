@@ -35,6 +35,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
     context.read<AuthCubit>().onEmailChanged("");
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,17 +64,31 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       24.verticalSpace,
-                      RichText(text: TextSpan(children: [
-                        TextSpan(text: 'Sign up with ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
-                        TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
-                      ],
-                      ),
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Sign up with ',
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.primaryText,
+                              ),
+                            ),
+                            TextSpan(
+                              text: 'Email',
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.blueSegment,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       32.verticalSpace,
                       Text(
                         'Email',
                         textAlign: TextAlign.left,
-                        style: AppTextStyleSU.regular16(AppColors.secondaryText),
+                        style: AppTextStyleSU.regular16(
+                          AppColors.secondaryText,
+                        ),
                       ),
                       8.verticalSpace,
                       SizedBox(
@@ -99,7 +114,9 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                       Text(
                         ' You’ll need to confirm this email later',
                         textAlign: TextAlign.left,
-                        style: AppTextStyleSU.regular14(AppColors.lightText).copyWith(letterSpacing: 0.38),
+                        style: AppTextStyleSU.regular14(
+                          AppColors.lightText,
+                        ).copyWith(letterSpacing: 0.38),
                       ),
                       32.verticalSpace,
                       SizedBox(
@@ -128,7 +145,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                   AppRoutes.otpView,
                                   arguments: {
                                     'phoneNumber': '',
-                                    'countryCode':'',
+                                    'countryCode': '',
                                     'email': emailController.text,
                                     'comingFrom': AuthType.signupWithEmail.name,
                                   },
@@ -174,9 +191,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Text(
                               "OR",
                               style: AppTextStyleSU.regular12(
@@ -202,12 +217,12 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                               children: [
                                 GestureDetector(
                                   onTap: () async {
-                                    context
-                                        .read<AuthCubit>()
-                                        .updateSocialIndex(0);
+                                    context.read<AuthCubit>().updateSocialIndex(
+                                      0,
+                                    );
                                     final authService = SocialAuthService();
                                     final userCredential =
-                                    await authService.signInWithGoogle();
+                                        await authService.signInWithGoogle();
                                     if (userCredential != null) {
                                       apiCalls(
                                         userCredential,
@@ -227,12 +242,12 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                 20.horizontalSpace,
                                 GestureDetector(
                                   onTap: () async {
-                                    context
-                                        .read<AuthCubit>()
-                                        .updateSocialIndex(1);
+                                    context.read<AuthCubit>().updateSocialIndex(
+                                      1,
+                                    );
                                     final authService = SocialAuthService();
                                     final userCredential =
-                                    await authService.signInWithApple();
+                                        await authService.signInWithApple();
                                     if (userCredential != null) {
                                       apiCalls(
                                         userCredential,
@@ -252,39 +267,38 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                 20.horizontalSpace,
                                 GestureDetector(
                                   onTap: () async {
-                                    context
-                                        .read<AuthCubit>()
-                                        .updateSocialIndex(2);
+                                    context.read<AuthCubit>().updateSocialIndex(
+                                      2,
+                                    );
                                     if (Platform.isIOS) {
                                       showDialog(
                                         context: NavigationService.context,
                                         builder:
                                             (_) => AlertDialog(
-                                          contentTextStyle:
-                                          AppTextStyleSU.regular14(
-                                            AppColors.primaryText,
-                                          ),
-                                          title: Text("Facebook Signin"),
-                                          content: Text(
-                                            "This feature will work once app is live on Appstore.",
-                                          ),
-                                          actions: [
-                                            TextButton(
-                                              onPressed:
-                                                  () =>
-                                              NavigationService
-                                                  .goBack,
-                                              child: Text("OK"),
+                                              contentTextStyle:
+                                                  AppTextStyleSU.regular14(
+                                                    AppColors.primaryText,
+                                                  ),
+                                              title: Text("Facebook Signin"),
+                                              content: Text(
+                                                "This feature will work once app is live on Appstore.",
+                                              ),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed:
+                                                      () =>
+                                                          NavigationService
+                                                              .goBack,
+                                                  child: Text("OK"),
+                                                ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
                                       );
                                       return;
                                     }
                                     final authService = SocialAuthService();
                                     final userCredential =
-                                    await authService
-                                        .signInWithFacebook();
+                                        await authService.signInWithFacebook();
                                     if (userCredential != null) {
                                       apiCalls(
                                         userCredential,
@@ -311,24 +325,37 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                         alignment: Alignment.center,
                         child: InkWell(
                           onTap: () {
-                            NavigationService.navigateTo(AppRoutes.chooseLanguageView);
+                            NavigationService.navigateTo(
+                              AppRoutes.chooseLanguageView,
+                            );
                           },
                           child: Container(
                             height: 40.h,
                             // width: 165.w,
-                            padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 7.h),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12.w,
+                              vertical: 7.h,
+                            ),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8.r),
-                                border: Border.all(color: AppColors.fieldBorderColor)
+                              borderRadius: BorderRadius.circular(8.r),
+                              border: Border.all(
+                                color: AppColors.fieldBorderColor,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Image.asset(ImagePath.englishLanguageIcon,height: 24.h,width: 24.w),
+                                Image.asset(
+                                  ImagePath.englishLanguageIcon,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
                                 8.horizontalSpace,
                                 Text(
                                   'English',
-                                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                  ),
                                 ),
                               ],
                             ),
@@ -369,9 +396,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                 AppRoutes.loginWithEmailView,
                 // arguments: false
                 arguments: {
-                  'comingFrom':
-                  AuthType.loginWithEmail.name
-                      .toString(),
+                  'comingFrom': AuthType.loginWithEmail.name.toString(),
                   'email': emailController.text.trim(),
                 },
               );
@@ -383,10 +408,10 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
   }
 
   Future<void> apiCalls(
-      UserCredential userCredential,
-      SocialAuthService authService,
-      String provider,
-      ) async {
+    UserCredential userCredential,
+    SocialAuthService authService,
+    String provider,
+  ) async {
     print('User email: ${userCredential.user!.email}');
     print('Display name: ${userCredential.user!.displayName}');
     await authService.requestNotificationPermission();
