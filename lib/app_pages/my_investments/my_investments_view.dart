@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/my_investments/offers/offers_view.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_list.dart';
 import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/my_investments/tours/tours_view.dart';
+import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -829,25 +830,30 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                SvgPicture.string(
-                  '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        GestureDetector(
+          onTap: (){
+            Navigator.of(context).push(TransactionsScreen.route());
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  SvgPicture.string(
+                    '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M29 29H12.6C12.0399 29 11.7599 29 11.546 28.891C11.3578 28.7951 11.2049 28.6422 11.109 28.454C11 28.2401 11 27.9601 11 27.4V11M29 15L23.5657 20.4343C23.3677 20.6323 23.2687 20.7313 23.1545 20.7684C23.0541 20.8011 22.9459 20.8011 22.8455 20.7684C22.7313 20.7313 22.6323 20.6323 22.4343 20.4343L20.5657 18.5657C20.3677 18.3677 20.2687 18.2687 20.1545 18.2316C20.0541 18.1989 19.9459 18.1989 19.8455 18.2316C19.7313 18.2687 19.6323 18.3677 19.4343 18.5657L15 23M29 15H25M29 15V19" stroke="#001D3D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-                ),
-                8.horizontalSpace,
-                Text(
-                  "Transactions",
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                ),
-              ],
-            ),
-            Icon(Icons.arrow_forward_ios, size: 16),
-          ],
+                  ),
+                  8.horizontalSpace,
+                  Text(
+                    "Transactions",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                ],
+              ),
+              Icon(Icons.arrow_forward_ios, size: 16),
+            ],
+          ),
         ),
         16.verticalSpace,
         if (income == 0 && expenses == 0)
