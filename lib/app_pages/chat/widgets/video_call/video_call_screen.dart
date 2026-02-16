@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -331,8 +333,100 @@ class _GroupAvatarRow extends StatelessWidget {
 // Active Video Call UI
 // ---------------------------------------------------------------------------
 
-class _ActiveVideoCallUI extends StatelessWidget {
+class _ActiveVideoCallUI extends StatefulWidget {
   const _ActiveVideoCallUI();
+
+  @override
+  State<_ActiveVideoCallUI> createState() => _ActiveVideoCallUIState();
+}
+
+class _ActiveVideoCallUIState extends State<_ActiveVideoCallUI> {
+  /// Users who left the group call (available for re-invite)
+  final List<_LeftUser> _leftUsers = [];
+
+  /// User IDs currently being re-invited (to show loading state)
+  final Set<String> _reinvitingUsers = {};
+
+  /// Track previous participant IDs to detect who left
+  Set<String> _previousParticipantIds = {};
+
+  StreamSubscription<CallState>? _participantTrackingSub;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final state = context.read<AudioCallCubit>().state;
+    if (state.isGroupCall &&
+        state.call != null &&
+        _participantTrackingSub == null) {
+      _startTrackingParticipants(state.call!);
+    }
+  }
+
+  void _startTrackingParticipants(Call call) {
+    _participantTrackingSub?.cancel();
+    _participantTrackingSub = call.state.valueStream.listen((callState) {
+      final currentIds =
+          callState.callParticipants
+              .where((p) => !p.isLocal)
+              .map((p) => p.userId)
+              .toSet();
+
+      // Detect who left
+      for (final id in _previousParticipantIds) {
+        if (!currentIds.contains(id)) {
+          // Find their info from call members
+          String name = id;
+          String? image;
+          for (final m in callState.callMembers) {
+            if (m.userId == id) {
+              name = m.name.isNotEmpty ? m.name : m.userId;
+              image = m.image;
+              break;
+            }
+          }
+
+          if (!_leftUsers.any((u) => u.id == id)) {
+            setState(() {
+              _leftUsers.add(_LeftUser(id: id, name: name, image: image));
+            });
+          }
+        }
+      }
+
+      // Remove from leftUsers if they rejoined
+      if (_leftUsers.isNotEmpty) {
+        setState(() {
+          _leftUsers.removeWhere((u) => currentIds.contains(u.id));
+        });
+      }
+
+      _previousParticipantIds = currentIds;
+    });
+  }
+
+  Future<void> _reinviteUser(String userId) async {
+    final cubit = context.read<AudioCallCubit>();
+    setState(() => _reinvitingUsers.add(userId));
+
+    await cubit.sendRejoinRequest(toUserId: userId);
+
+    // Remove from left users after a short delay
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) {
+        setState(() {
+          _leftUsers.removeWhere((u) => u.id == userId);
+          _reinvitingUsers.remove(userId);
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _participantTrackingSub?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -350,6 +444,15 @@ class _ActiveVideoCallUI extends StatelessWidget {
       children: [
         // ── Top bar ──
         _TopBar(state: state, call: call),
+
+        // ── Left users banner (group calls only) ──
+        if (state.isGroupCall && _leftUsers.isNotEmpty)
+          _LeftUsersBanner(
+            leftUsers: _leftUsers,
+            reinvitingUsers: _reinvitingUsers,
+            onReinvite: _reinviteUser,
+            onDismiss: () => setState(() => _leftUsers.clear()),
+          ),
 
         // ── Video area (takes all remaining space) ──
         Expanded(
@@ -380,6 +483,163 @@ class _ActiveVideoCallUI extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Simple model for a user who left the group call
+class _LeftUser {
+  final String id;
+  final String name;
+  final String? image;
+  const _LeftUser({required this.id, required this.name, this.image});
+}
+
+/// Banner showing users who left the group call with re-invite buttons
+class _LeftUsersBanner extends StatelessWidget {
+  final List<_LeftUser> leftUsers;
+  final Set<String> reinvitingUsers;
+  final ValueChanged<String> onReinvite;
+  final VoidCallback onDismiss;
+
+  const _LeftUsersBanner({
+    required this.leftUsers,
+    required this.reinvitingUsers,
+    required this.onReinvite,
+    required this.onDismiss,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF3E0),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: const Color(0xFFFFCC80)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.person_add,
+                color: const Color(0xFFE65100),
+                size: 16.sp,
+              ),
+              SizedBox(width: 6.w),
+              Expanded(
+                child: Text(
+                  '${leftUsers.length} ${leftUsers.length == 1 ? 'participant' : 'participants'} left',
+                  style: TextStyle(
+                    color: const Color(0xFFE65100),
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: onDismiss,
+                child: Icon(
+                  Icons.close,
+                  color: const Color(0xFFE65100),
+                  size: 16.sp,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 6.h),
+          Wrap(
+            spacing: 6.w,
+            runSpacing: 4.h,
+            children:
+                leftUsers.map((user) {
+                  final isInviting = reinvitingUsers.contains(user.id);
+                  return Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16.r),
+                      border: Border.all(color: const Color(0xFFFFCC80)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CircleAvatar(
+                          radius: 10.r,
+                          backgroundColor: AppColors.secondaryText,
+                          backgroundImage:
+                              (user.image ?? '').isNotEmpty
+                                  ? CachedNetworkImageProvider(user.image!)
+                                  : null,
+                          child:
+                              (user.image ?? '').isEmpty
+                                  ? Text(
+                                    getInitials(user.name),
+                                    style: TextStyle(
+                                      fontSize: 8.sp,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                  : null,
+                        ),
+                        SizedBox(width: 4.w),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 60.w),
+                          child: Text(
+                            user.name,
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: Colors.black87,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        SizedBox(width: 4.w),
+                        GestureDetector(
+                          onTap: isInviting ? null : () => onReinvite(user.id),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                              vertical: 2.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFF3E0),
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child:
+                                isInviting
+                                    ? SizedBox(
+                                      width: 12.r,
+                                      height: 12.r,
+                                      child: const CircularProgressIndicator(
+                                        strokeWidth: 1.5,
+                                        color: Color(0xFFE65100),
+                                      ),
+                                    )
+                                    : Text(
+                                      'Re-invite',
+                                      style: TextStyle(
+                                        fontSize: 10.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: const Color(0xFFE65100),
+                                      ),
+                                    ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+          ),
+        ],
+      ),
     );
   }
 }

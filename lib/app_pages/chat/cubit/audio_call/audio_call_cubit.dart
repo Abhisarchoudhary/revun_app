@@ -290,6 +290,14 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     _stopCallTimer();
 
     try {
+      // Stop screen share foreground service if active
+      if (state.isScreenSharing &&
+          CurrentPlatform.isAndroid &&
+          state.call != null) {
+        await StreamBackgroundService().stopScreenSharingNotificationService(
+          state.call!.callCid.value,
+        );
+      }
       if (state.call != null) {
         // Leave the call
         await state.call!.leave();
@@ -415,17 +423,92 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     }
   }
 
+  /// Send a rejoin request custom event to a user who left the group call
+  Future<void> sendRejoinRequest({required String toUserId}) async {
+    if (state.call == null || isClosed) return;
+
+    try {
+      final currentUserId = videoClient.currentUser.id;
+      final callerName = state.participant.name;
+      final isVideoCall = state.isVideoCall;
+      final groupName = state.groupName ?? 'Group Call';
+
+      await state.call!.sendCustomEvent(
+        eventType: 'rejoin_request',
+        custom: {
+          'callId': state.call!.id,
+          'callType': 'default',
+          'fromUserId': currentUserId,
+          'fromUserName': callerName,
+          'toUserId': toUserId,
+          'isVideoCall': isVideoCall,
+          'groupName': groupName,
+        },
+      );
+
+      log('Rejoin request sent to $toUserId');
+    } catch (e) {
+      debugPrint('Error sending rejoin request: $e');
+    }
+  }
+
   /// Toggle screen sharing
   Future<void> toggleScreenShare() async {
     if (state.call == null || isClosed) return;
 
     try {
-      final newState = !state.isScreenSharing;
-      await state.call!.setScreenShareEnabled(enabled: newState);
-      _safeEmit(state.copyWith(isScreenSharing: newState));
-      log('Screen share toggled: $newState');
+      if (state.isScreenSharing) {
+        // Stop screen sharing
+        await state.call!.setScreenShareEnabled(enabled: false);
+        if (CurrentPlatform.isAndroid) {
+          await StreamBackgroundService().stopScreenSharingNotificationService(
+            state.call!.callCid.value,
+          );
+        }
+        _safeEmit(state.copyWith(isScreenSharing: false));
+        log('Screen share stopped');
+      } else {
+        // Start screen sharing
+        if (CurrentPlatform.isAndroid) {
+          // Request permission (required on Android 14+)
+          final granted = await state.call!.requestScreenSharePermission();
+          if (!granted) {
+            log('Screen share permission denied');
+            return;
+          }
+          // Start the foreground service before enabling screen share
+          await StreamBackgroundService().startScreenSharingNotificationService(
+            state.call!,
+          );
+        }
+
+        final result = await state.call!.setScreenShareEnabled(enabled: true);
+
+        if (result.isFailure) {
+          // Clean up foreground service if screen share failed
+          if (CurrentPlatform.isAndroid) {
+            await StreamBackgroundService()
+                .stopScreenSharingNotificationService(
+                  state.call!.callCid.value,
+                );
+          }
+          log(
+            'Screen share failed: ${result.fold(success: (_) => '', failure: (e) => e)}',
+          );
+          return;
+        }
+
+        _safeEmit(state.copyWith(isScreenSharing: true));
+        log('Screen share started');
+      }
     } catch (e) {
       debugPrint('Error toggling screen share: $e');
+      // Clean up foreground service on error
+      if (CurrentPlatform.isAndroid) {
+        await StreamBackgroundService().stopScreenSharingNotificationService(
+          state.call!.callCid.value,
+        );
+      }
     }
   }
 

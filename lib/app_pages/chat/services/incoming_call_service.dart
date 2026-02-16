@@ -11,14 +11,17 @@ import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 /// Service to handle incoming calls globally
 /// This service listens to the StreamVideo client for incoming calls
-/// and shows the incoming call screen when a call is received
+/// and shows the incoming call screen when a call is received.
+/// Also listens for rejoin-request custom events for group calls.
 class IncomingCallService {
   static IncomingCallService? _instance;
 
   StreamSubscription<Call?>? _incomingCallSubscription;
+  StreamSubscription<CoordinatorEvent>? _customEventSubscription;
   StreamVideo? _videoClient;
   chat.StreamChatClient? _chatClient;
   bool _isShowingIncomingCall = false;
+  bool _isShowingRejoinDialog = false;
 
   IncomingCallService._();
 
@@ -38,9 +41,10 @@ class IncomingCallService {
     log('IncomingCallService initialized');
   }
 
-  /// Start listening for incoming calls
+  /// Start listening for incoming calls and custom events
   void _startListening() {
     _incomingCallSubscription?.cancel();
+    _customEventSubscription?.cancel();
 
     if (_videoClient == null) {
       log('IncomingCallService: VideoClient is null, cannot start listening');
@@ -51,6 +55,14 @@ class IncomingCallService {
     _incomingCallSubscription = _videoClient!.state.incomingCall.listen(
       _handleIncomingCall,
     );
+
+    // Listen for custom events (rejoin requests) globally
+    _customEventSubscription = _videoClient!.events.listen((event) {
+      if (event is CoordinatorCallCustomEvent &&
+          event.eventType == 'rejoin_request') {
+        _handleRejoinRequest(event);
+      }
+    });
 
     log('IncomingCallService: Started listening for incoming calls');
   }
@@ -193,6 +205,173 @@ class IncomingCallService {
     });
   }
 
+  /// Handle a rejoin-request custom event
+  void _handleRejoinRequest(CoordinatorCallCustomEvent event) {
+    final custom = event.custom;
+    if (custom == null) return;
+
+    final toUserId = custom['toUserId'] as String?;
+    final currentUserId = _videoClient?.currentUser.id;
+
+    // Only handle if this request is for the current user
+    if (toUserId == null || toUserId != currentUserId) return;
+
+    // Don't show if already showing an incoming call or rejoin dialog
+    if (_isShowingIncomingCall || _isShowingRejoinDialog) return;
+
+    final callId = custom['callId'] as String? ?? '';
+    final callType = custom['callType'] as String? ?? 'default';
+    final fromUserName = custom['fromUserName'] as String? ?? 'Someone';
+    final isVideoCall = custom['isVideoCall'] == true;
+    final groupName = custom['groupName'] as String? ?? 'Group Call';
+
+    log(
+      'IncomingCallService: Received rejoin request from $fromUserName for call $callId',
+    );
+
+    _showRejoinDialog(
+      callId: callId,
+      callType: callType,
+      fromUserName: fromUserName,
+      isVideoCall: isVideoCall,
+      groupName: groupName,
+    );
+  }
+
+  /// Show a dialog asking the user to rejoin a group call
+  void _showRejoinDialog({
+    required String callId,
+    required String callType,
+    required String fromUserName,
+    required bool isVideoCall,
+    required String groupName,
+  }) {
+    final context = NavigationService.context;
+    if (context == null) {
+      log('IncomingCallService: No context available for rejoin dialog');
+      return;
+    }
+
+    _isShowingRejoinDialog = true;
+
+    showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Row(
+            children: [
+              Icon(
+                isVideoCall ? Icons.videocam : Icons.call,
+                color: const Color(0xFF4CAF50),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  groupName,
+                  style: const TextStyle(fontSize: 18),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          content: Text(
+            '$fromUserName is inviting you to rejoin the ${isVideoCall ? 'video' : 'audio'} call',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Decline'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF4CAF50),
+              ),
+              child: const Text(
+                'Rejoin',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    ).then((accepted) {
+      _isShowingRejoinDialog = false;
+      if (accepted == true) {
+        _rejoinCall(
+          callId: callId,
+          isVideoCall: isVideoCall,
+          groupName: groupName,
+        );
+      }
+    });
+  }
+
+  /// Rejoin a call after accepting a rejoin request
+  Future<void> _rejoinCall({
+    required String callId,
+    required bool isVideoCall,
+    required String groupName,
+  }) async {
+    if (_videoClient == null) return;
+
+    final context = NavigationService.context;
+    if (context == null) return;
+
+    try {
+      final call = _videoClient!.makeCall(
+        callType: StreamCallType.defaultType(),
+        id: callId,
+      );
+
+      // Fetch the call state
+      await call.get();
+
+      final callState = call.state.value;
+      final callerInfo = _getCallerInfo(callState);
+
+      final participant = AudioCallParticipant(
+        id: callerInfo.id,
+        name: callerInfo.name,
+        avatarUrl: callerInfo.avatarUrl,
+      );
+
+      _isShowingIncomingCall = true;
+
+      final Widget screen;
+      if (isVideoCall) {
+        screen = VideoCallScreen(
+          participant: participant,
+          isOutgoing: false,
+          videoClient: _videoClient!,
+          callId: callId,
+          existingCall: call,
+          isGroupCall: true,
+          groupName: groupName,
+        );
+      } else {
+        screen = AudioCallScreen(
+          participant: participant,
+          isOutgoing: false,
+          videoClient: _videoClient!,
+          callId: callId,
+          existingCall: call,
+          isGroupCall: true,
+          groupName: groupName,
+        );
+      }
+
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => screen)).then((_) {
+        _isShowingIncomingCall = false;
+      });
+    } catch (e) {
+      log('IncomingCallService: Error rejoining call: $e');
+    }
+  }
+
   /// Extract caller information from call state
   _CallerInfo _getCallerInfo(CallState callState) {
     final currentUserId = _videoClient?.currentUser?.id;
@@ -245,9 +424,12 @@ class IncomingCallService {
   void dispose() {
     _incomingCallSubscription?.cancel();
     _incomingCallSubscription = null;
+    _customEventSubscription?.cancel();
+    _customEventSubscription = null;
     _videoClient = null;
     _chatClient = null;
     _isShowingIncomingCall = false;
+    _isShowingRejoinDialog = false;
     log('IncomingCallService disposed');
   }
 }
