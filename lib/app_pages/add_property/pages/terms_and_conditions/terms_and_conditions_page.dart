@@ -43,7 +43,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                       Container(
                         width: double.infinity,
                         constraints: BoxConstraints(
-                          maxHeight: _isExpanded ? double.infinity : 510.h,
+                          maxHeight: _isExpanded ? double.infinity : 560.h,
                         ),
                         margin: EdgeInsets.only(bottom: 24.h),
                         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
