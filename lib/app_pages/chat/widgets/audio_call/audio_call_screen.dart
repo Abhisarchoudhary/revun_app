@@ -97,7 +97,7 @@ class _AudioCallScreenBody extends StatelessWidget {
         }
 
         return Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.black,
           body: SafeArea(
             child:
                 state.phase == CallPhase.incoming
@@ -179,7 +179,7 @@ class _IncomingCallUI extends StatelessWidget {
           state.isGroupCall
               ? 'Incoming group voice call'
               : 'Incoming voice call',
-          style: AppTextStyleSU.medium16(AppColors.primaryColor),
+          style: AppTextStyleSU.medium16(AppColors.backButtonBGColor),
         ),
         SizedBox(height: 24.h),
         // Avatar
@@ -190,12 +190,15 @@ class _IncomingCallUI extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         // Name
-        Text(displayName, style: AppTextStyleSU.bold24(AppColors.primaryColor)),
+        Text(
+          displayName,
+          style: AppTextStyleSU.bold24(AppColors.backButtonBGColor),
+        ),
         if (state.isGroupCall) ...[
           SizedBox(height: 8.h),
           Text(
             'from ${state.participant.name}',
-            style: AppTextStyleSU.regular14(AppColors.secondaryText),
+            style: AppTextStyleSU.regular14(AppColors.backButtonBGColor),
           ),
         ],
         const Spacer(flex: 3),
