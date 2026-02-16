@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -498,29 +496,12 @@ class _VideoContentArea extends StatelessWidget {
 
         if (remoteParticipants.isEmpty) return _buildWaitingScreen();
 
-        // Group call OR multiple remote participants → grid
-        if (remoteParticipants.length > 1 || isGroupCall) {
-          return _GroupVideoGrid(
-            call: call,
-            remoteParticipants: remoteParticipants,
-            localParticipant: localParticipant,
-            isMuted: isMuted,
-          );
-        }
-
-        // 1-on-1: full-screen remote + floating PIP
-        return Stack(
-          children: [
-            Positioned.fill(
-              child: _RemoteVideoView(call: call, participant: participant),
-            ),
-            if (isVideoOn && localParticipant != null)
-              Positioned(
-                top: 8.h,
-                right: 12.w,
-                child: _LocalVideoPreview(call: call),
-              ),
-          ],
+        // Always use grid layout — for both 1-on-1 and group calls
+        return _GroupVideoGrid(
+          call: call,
+          remoteParticipants: remoteParticipants,
+          localParticipant: localParticipant,
+          isMuted: isMuted,
         );
       },
     );
@@ -570,21 +551,10 @@ class _VideoContentArea extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Group video grid – proper row/column layout
+// Spotlight layout – one large + thumbnails at the bottom (Discord-style)
 // ---------------------------------------------------------------------------
 
-/// Calculates (columns, rows) for [count] participants.
-(int cols, int rows) _gridDimensions(int count) {
-  if (count <= 1) return (1, 1);
-  if (count == 2) return (2, 1);
-  if (count <= 4) return (2, 2);
-  if (count <= 6) return (3, 2);
-  if (count <= 9) return (3, 3);
-  // 10+: 4 columns
-  return (4, (count / 4).ceil());
-}
-
-class _GroupVideoGrid extends StatelessWidget {
+class _GroupVideoGrid extends StatefulWidget {
   final Call call;
   final List<CallParticipantState> remoteParticipants;
   final CallParticipantState? localParticipant;
@@ -598,82 +568,119 @@ class _GroupVideoGrid extends StatelessWidget {
   });
 
   @override
+  State<_GroupVideoGrid> createState() => _GroupVideoGridState();
+}
+
+class _GroupVideoGridState extends State<_GroupVideoGrid> {
+  /// Index into _allParticipants that is currently spotlighted.
+  /// null = auto (first remote participant).
+  int? _pinnedIndex;
+
+  List<CallParticipantState> get _allParticipants => [
+    ...widget.remoteParticipants,
+    if (widget.localParticipant != null) widget.localParticipant!,
+  ];
+
+  @override
   Widget build(BuildContext context) {
-    final allParticipants = <CallParticipantState>[
-      ...remoteParticipants,
-      if (localParticipant != null) localParticipant!,
+    final all = _allParticipants;
+    if (all.isEmpty) return const SizedBox.shrink();
+
+    // If only one participant, just show them full-screen
+    if (all.length == 1) {
+      final p = all.first;
+      return Padding(
+        padding: EdgeInsets.all(4.r),
+        child: _ParticipantTile(
+          call: widget.call,
+          participant: p,
+          name: p.isLocal ? 'You' : (p.name.isNotEmpty ? p.name : p.userId),
+          isLocal: p.isLocal,
+          isAudioMuted: !p.isAudioEnabled,
+          isSelfMuted: p.isLocal && widget.isMuted,
+        ),
+      );
+    }
+
+    // Determine who is spotlighted
+    final pinnedIdx =
+        (_pinnedIndex != null && _pinnedIndex! < all.length)
+            ? _pinnedIndex!
+            : 0;
+    final spotlighted = all[pinnedIdx];
+    final others = <CallParticipantState>[
+      for (var i = 0; i < all.length; i++)
+        if (i != pinnedIdx) all[i],
     ];
-    final total = allParticipants.length;
-    final (cols, rows) = _gridDimensions(total);
+
     const double gap = 6;
+    const double thumbHeight = 100;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final w = constraints.maxWidth;
-        final h = constraints.maxHeight;
-        final tileW = (w - gap * (cols + 1)) / cols;
-        final tileH = (h - gap * (rows + 1)) / rows;
+    return Padding(
+      padding: EdgeInsets.all(gap),
+      child: Column(
+        children: [
+          // ── Spotlight area (takes remaining space) ──
+          Expanded(
+            child: GestureDetector(
+              onTap: () {}, // absorb taps on the spotlight
+              child: _ParticipantTile(
+                call: widget.call,
+                participant: spotlighted,
+                name:
+                    spotlighted.isLocal
+                        ? 'You'
+                        : (spotlighted.name.isNotEmpty
+                            ? spotlighted.name
+                            : spotlighted.userId),
+                isLocal: spotlighted.isLocal,
+                isAudioMuted: !spotlighted.isAudioEnabled,
+                isSelfMuted: spotlighted.isLocal && widget.isMuted,
+              ),
+            ),
+          ),
 
-        // Build row-by-row so we can center the last (possibly incomplete) row
-        final List<Widget> rowWidgets = [];
-        for (var r = 0; r < rows; r++) {
-          final start = r * cols;
-          final end = min(start + cols, total);
-          final rowItems = allParticipants.sublist(start, end);
-          final isLastRow = r == rows - 1;
-          final isIncomplete = rowItems.length < cols;
+          SizedBox(height: gap),
 
-          final tiles =
-              rowItems.map((p) {
-                final isLocal = p.isLocal;
-                final name =
-                    isLocal ? 'You' : (p.name.isNotEmpty ? p.name : p.userId);
+          // ── Thumbnail strip at the bottom ──
+          SizedBox(
+            height: thumbHeight,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: others.length,
+              separatorBuilder: (_, __) => SizedBox(width: gap),
+              itemBuilder: (context, index) {
+                final p = others[index];
+                // Find the original index so we can pin it
+                final originalIndex = all.indexOf(p);
 
-                return SizedBox(
-                  width: tileW,
-                  height: tileH,
-                  child: _ParticipantTile(
-                    call: call,
-                    participant: p,
-                    name: name,
-                    isLocal: isLocal,
-                    isAudioMuted: !p.isAudioEnabled,
-                    isSelfMuted: isLocal && isMuted,
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _pinnedIndex = originalIndex;
+                    });
+                  },
+                  child: AspectRatio(
+                    aspectRatio: 4 / 3,
+                    child: _ParticipantTile(
+                      call: widget.call,
+                      participant: p,
+                      name:
+                          p.isLocal
+                              ? 'You'
+                              : (p.name.isNotEmpty ? p.name : p.userId),
+                      isLocal: p.isLocal,
+                      isAudioMuted: !p.isAudioEnabled,
+                      isSelfMuted: p.isLocal && widget.isMuted,
+                    ),
                   ),
                 );
-              }).toList();
-
-          rowWidgets.add(
-            Row(
-              mainAxisAlignment:
-                  isLastRow && isIncomplete
-                      ? MainAxisAlignment.center
-                      : MainAxisAlignment.center,
-              children: _interleave(tiles, SizedBox(width: gap)),
+              },
             ),
-          );
-        }
-
-        return Padding(
-          padding: EdgeInsets.all(gap),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: _interleave(rowWidgets, SizedBox(height: gap)),
           ),
-        );
-      },
+        ],
+      ),
     );
-  }
-
-  /// Inserts [separator] between every element of [items].
-  List<Widget> _interleave(List<Widget> items, Widget separator) {
-    if (items.length <= 1) return items;
-    final result = <Widget>[];
-    for (var i = 0; i < items.length; i++) {
-      result.add(items[i]);
-      if (i < items.length - 1) result.add(separator);
-    }
-    return result;
   }
 }
 
@@ -713,7 +720,7 @@ class _ParticipantTile extends StatelessWidget {
                 call: call,
                 participant: participant,
                 videoTrackType: SfuTrackType.video,
-                videoFit: VideoFit.cover,
+                videoFit: VideoFit.contain,
                 placeholderBuilder: (_) => _buildAvatarFallback(),
               )
             else
@@ -799,118 +806,6 @@ class _ParticipantTile extends StatelessWidget {
                   : null,
         ),
       ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 1-on-1 helpers (remote full-screen + local PIP)
-// ---------------------------------------------------------------------------
-
-class _RemoteVideoView extends StatelessWidget {
-  final Call call;
-  final AudioCallParticipant participant;
-
-  const _RemoteVideoView({required this.call, required this.participant});
-
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<CallState>(
-      stream: call.state.valueStream,
-      initialData: call.state.value,
-      builder: (context, snapshot) {
-        final callState = snapshot.data;
-        if (callState == null) return _buildAvatarFallback();
-
-        final remoteParticipant = callState.callParticipants
-            .cast<CallParticipantState?>()
-            .firstWhere((p) => p != null && !p.isLocal, orElse: () => null);
-
-        if (remoteParticipant == null || !remoteParticipant.isVideoEnabled) {
-          return _buildAvatarFallback();
-        }
-
-        return StreamVideoRenderer(
-          call: call,
-          participant: remoteParticipant,
-          videoTrackType: SfuTrackType.video,
-          videoFit: VideoFit.cover,
-          placeholderBuilder: (_) => _buildAvatarFallback(),
-        );
-      },
-    );
-  }
-
-  Widget _buildAvatarFallback() {
-    return Container(
-      color: const Color(0xFF1A1A2E),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _CallAvatar(
-              name: participant.name,
-              avatarUrl: participant.avatarUrl,
-              size: 160,
-            ),
-            SizedBox(height: 16.h),
-            Text(participant.name, style: AppTextStyleSU.bold20(Colors.white)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _LocalVideoPreview extends StatelessWidget {
-  final Call call;
-  const _LocalVideoPreview({required this.call});
-
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<CallState>(
-      stream: call.state.valueStream,
-      initialData: call.state.value,
-      builder: (context, snapshot) {
-        final callState = snapshot.data;
-        if (callState == null) return const SizedBox.shrink();
-
-        final localParticipant = callState.callParticipants
-            .cast<CallParticipantState?>()
-            .firstWhere((p) => p != null && p.isLocal, orElse: () => null);
-
-        if (localParticipant == null) return const SizedBox.shrink();
-
-        return Container(
-          width: 100.w,
-          height: 140.h,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.white24, width: 1),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.4),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: StreamVideoRenderer(
-            call: call,
-            participant: localParticipant,
-            videoTrackType: SfuTrackType.video,
-            videoFit: VideoFit.cover,
-            placeholderBuilder:
-                (_) => Container(
-                  color: Colors.grey[800],
-                  child: const Center(
-                    child: Icon(Icons.person, color: Colors.white54, size: 36),
-                  ),
-                ),
-          ),
-        );
-      },
     );
   }
 }
