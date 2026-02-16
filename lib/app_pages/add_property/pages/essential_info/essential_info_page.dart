@@ -187,7 +187,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               24.verticalSpace,
               // Bedrooms
               _buildFormField(
-                iconPath: ImagePath.newBedroom,
+                iconPath: ImagePath.unitBedIcon,
                 label: "Bedrooms",
                 child: _buildDropdown(
                   value: _selectedBedrooms,
@@ -203,7 +203,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               16.verticalSpace,
               // Bathrooms
               _buildFormField(
-                iconPath: ImagePath.newBathroom,
+                iconPath: ImagePath.unitBathroomIcon,
                 label: "Bathrooms",
                 child: _buildDropdown(
                   value: _selectedBathrooms,
@@ -219,7 +219,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               16.verticalSpace,
               // Square Feet
               _buildFormField(
-                iconPath: ImagePath.newSquareFeet,
+                iconPath: ImagePath.squareFeetIcon,
                 label: "Square feet",
                 child: _buildTextField(
                   controller: _squareFeetController,
@@ -231,7 +231,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               16.verticalSpace,
               // Available Date
               _buildFormField(
-                iconPath: ImagePath.newCalendar,
+                iconPath: ImagePath.availableDateIcon,
                 label: "Available Date",
                 child: _buildDatePicker(),
               ),
@@ -253,8 +253,8 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
           height: 40.h,
           width: 40.w,
           child: Center(
-            child: Image.asset(
-              iconPath,
+            child: SvgIcon(
+              assetPath: iconPath,
               height: 32.h,
               width: 32.w,
             ),
@@ -539,17 +539,22 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
     );
   }
 
+
+ 
   Widget _buildProgressBar() {
+    // CSS: 5 segments, 56px each, 4px height, gap: 5px
+    // border-radius: 4.75832px (use ~5)
+    // Inactive: #E5E7EB, Active (first): #001D3D
     return Row(
-      children: List.generate(6, (index) {
-        final isFirstSegment = index == 0;
+      children: List.generate(5, (index) {
+        final isActive = index < 2; // First 2 segments active
         return Expanded(
           child: Container(
             height: 4.h,
             margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: isFirstSegment
-                  ? AppColors.primaryColor
+              color: isActive
+                  ? AppColors.primaryColor // #001D3D
                   : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),

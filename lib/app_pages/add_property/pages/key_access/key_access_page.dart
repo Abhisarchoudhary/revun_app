@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/app_pages/add_property/pages/property_status/property_status_page.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/keys_provided_page.dart';
 
 class KeyAccessPage extends StatefulWidget {
   const KeyAccessPage({super.key});
@@ -19,135 +16,408 @@ class KeyAccessPage extends StatefulWidget {
 }
 
 class _KeyAccessPageState extends State<KeyAccessPage> {
+  String? _selectedLocation;
+  final TextEditingController _codeController = TextEditingController();
+
+  final List<String> _locationOptions = [
+    'Owner',
+    'Door Code',
+    'Front desk',
+    'Lockbox',
+  ];
+
+  // Code field is shown only for Door Code and Lockbox
+  bool get _showCodeField =>
+      _selectedLocation == 'Door Code' || _selectedLocation == 'Lockbox';
+
+  // Next is enabled based on selection:
+  // - Owner / Front desk: just selecting is enough
+  // - Door Code / Lockbox: also need a code
+  bool get _isNextEnabled {
+    if (_selectedLocation == null) return false;
+    if (_showCodeField) {
+      return _codeController.text.isNotEmpty;
+    }
+    return true;
+  }
+
   @override
-  void initState() {
-    context.read<AddPropertyCubit>().initKeyAccess();
-    super.initState();
+  void dispose() {
+    _codeController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Keys Access"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: BlocBuilder<AddPropertyCubit, AddPropertyState>(
-          builder: (context, state) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                8.verticalSpace,
-                Text(
-                  "Please tell us the key\nlocation",
-                  style: AppTextStyleSU.semiBold24(
-                    AppColors.primaryColor,
-                    textHeight: 32 / 24,
-                  ),
-                ),
-                16.verticalSpace,
-                Text(
-                  "Select the location of the key provided to the tenant",
-                  style: AppTextStyleSU.regular14(AppColors.lightText),
-                ),
-                8.verticalSpace,
-                RadioTile(
-                  isSelected:
-                      state.keyAccessState?.ownerAvailableOrNot ==
-                      OwnerAvailableOrNot.no,
-                  title: "Lockbox & Front desk",
-                  subTitle: "",
-                  onTap: () {
-                    context.read<AddPropertyCubit>().keyAccessChanged(
-                      OwnerAvailableOrNot.no,
-                    );
-                  },
-                ),
-                24.verticalSpace,
-                RadioTile(
-                  isSelected:
-                      state.keyAccessState?.ownerAvailableOrNot ==
-                      OwnerAvailableOrNot.yes,
-                  title: "Owner",
-                  subTitle: "",
-                  onTap: () {
-                    context.read<AddPropertyCubit>().keyAccessChanged(
-                      OwnerAvailableOrNot.yes,
-                    );
-                  },
-                ),
-                Spacer(),
-                Container(
-                  padding: EdgeInsets.all(16.w),
-                  height: 168.h,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.backButtonBorderColor),
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Don’t have a lockbox yet, Get yours Now!",
-                        style: AppTextStyleSU.semiBold16(
-                          AppColors.primaryColor,
-                        ),
-                      ),
-                      Spacer(),
-                      Row(
-                        children: [
-                          Image.asset(
-                            ImagePath.lockbox,
-                            height: 108.h,
-                            width: 108.w,
+      body: Column(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  16.verticalSpace,
+
+                  // Title: "Please tell us the key location"
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Please tell us the key ",
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.primaryColor,
+                            textHeight: 32 / 24,
                           ),
-                          12.horizontalSpace,
-                          Expanded(
-                            child: Column(
-                              children: [
-                                Text(
-                                  "Order a lockbox now and have it shipped right to your home or rental unit!",
-                                  style: AppTextStyleSU.regular14(
-                                    AppColors.primaryColor,
-                                    textHeight: 20 / 14,
-                                  ),
+                        ),
+                        TextSpan(
+                          text: "location",
+                          style: AppTextStyleSU.semiBold24(
+                            const Color(0xFF005CE6),
+                            textHeight: 32 / 24,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  16.verticalSpace,
+
+                  // Subtitle
+                  Text(
+                    "Select where the agent can access the key for this property.",
+                    style: AppTextStyleSU.regular16(
+                      const Color(0xFF6A7282),
+                      textHeight: 20 / 16,
+                    ),
+                  ),
+
+                  16.verticalSpace,
+
+                  // Keys location row
+                  _buildKeysLocationRow(),
+
+                  // Code row — only shown for Door Code / Lockbox
+                  if (_showCodeField) ...[
+                    16.verticalSpace,
+                    _buildCodeRow(),
+                  ],
+
+                  const Spacer(),
+
+                  // Lockbox card
+                  _buildLockboxCard(),
+
+                  32.verticalSpace,
+                ],
+              ),
+            ),
+          ),
+
+          // Bottom section
+          _buildBottomSection(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildKeysLocationRow() {
+    return Row(
+      children: [
+        // Key icon (solar:key-linear from SVG assets)
+        SizedBox(
+          width: 40.w,
+          height: 40.h,
+          child: Center(
+            child: SvgPicture.asset(
+              ImagePath.solarKeyLinear,
+              width: 32.w,
+              height: 32.h,
+              colorFilter: const ColorFilter.mode(
+                AppColors.primaryColor,
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
+        ),
+        12.horizontalSpace,
+        // Label
+        Text(
+          "Keys location",
+          style: AppTextStyleSU.regular16(
+            AppColors.primaryColor,
+            textHeight: 26 / 16,
+          ),
+        ),
+        const Spacer(),
+        // Dropdown
+        SizedBox(
+          width: 180.w,
+          height: 50.h,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8.r),
+              border: Border.all(
+                color: const Color(0xFFF3F4F6),
+                width: 1.5,
+              ),
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: _selectedLocation,
+                hint: Text(
+                  "Select",
+                  style: AppTextStyleSU.regular16(
+                    const Color(0xFF9AA2B0),
+                  ),
+                ),
+                icon: Icon(
+                  Icons.keyboard_arrow_down,
+                  color: AppColors.primaryColor,
+                  size: 24.r,
+                ),
+                isExpanded: true,
+                style: AppTextStyleSU.regular16(
+                  AppColors.primaryColor,
+                ),
+                onChanged: (String? value) {
+                  setState(() {
+                    _selectedLocation = value;
+                    // Clear code when switching to non-code options
+                    if (!_showCodeField) {
+                      _codeController.clear();
+                    }
+                  });
+                },
+                items: _locationOptions.map((String option) {
+                  return DropdownMenuItem<String>(
+                    value: option,
+                    child: Text(option),
+                  );
+                }).toList(),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCodeRow() {
+    return Row(
+      children: [
+        // Shield-key icon (hugeicons:shield-key)
+        SizedBox(
+          width: 40.w,
+          height: 40.h,
+          child: Center(
+            child: SvgPicture.asset(
+              ImagePath.solarGroup,
+              width: 32.w,
+              height: 32.h,
+            ),
+          ),
+        ),
+        12.horizontalSpace,
+        // Label
+        Text(
+          "Code",
+          style: AppTextStyleSU.regular16(
+            AppColors.primaryColor,
+            textHeight: 26 / 16,
+          ),
+        ),
+        const Spacer(),
+        // Text input
+        SizedBox(
+          width: 180.w,
+          height: 50.h,
+          child: TextField(
+            controller: _codeController,
+            onChanged: (_) => setState(() {}),
+            style: AppTextStyleSU.regular16(
+              AppColors.primaryColor,
+            ),
+            decoration: InputDecoration(
+              hintText: "Enter the code",
+              hintStyle: AppTextStyleSU.regular16(
+                const Color(0xFF9AA2B0),
+              ),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 16.w,
+                vertical: 14.h,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.r),
+                borderSide: const BorderSide(
+                  color: Color(0xFFF3F4F6),
+                  width: 1.5,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.r),
+                borderSide: BorderSide(
+                  color: AppColors.primaryColor,
+                  width: 1.5,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLockboxCard() {
+    return Container(
+      width: double.infinity,
+      height: 168.h,
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: const Color(0xFFF3F4F6),
+          width: 1,
+        ),
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Title
+            Text(
+              "Don't have a lockbox?",
+              style: AppTextStyleSU.semiBold16(
+                AppColors.primaryColor,
+                textHeight: 16 / 16,
+              ),
+            ),
+            12.verticalSpace,
+            Expanded(
+              child: Row(
+                children: [
+                  // Lockbox image
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8.r),
+                    child: Image.asset(
+                      ImagePath.lockbox,
+                      height: 108.h,
+                      width: 108.w,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  12.horizontalSpace,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Order one now and have it delivered directly to your property.",
+                          style: AppTextStyleSU.regular14(
+                            AppColors.primaryColor,
+                            textHeight: 20 / 14,
+                          ),
+                        ),
+                        const Spacer(),
+                        // Order Now - outlined button
+                        GestureDetector(
+                          onTap: () {
+                            // TODO: Handle order now
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            height: 40.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.r),
+                              border: Border.all(
+                                color: AppColors.primaryColor,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                "Order Now",
+                                style: AppTextStyleSU.semiBold16(
+                                  AppColors.primaryColor,
+                                  textHeight: 16 / 16,
                                 ),
-                                8.verticalSpace,
-                                AppCommonButtonContainer(
-                                  height: 40.h,
-                                  text: "Order Now",
-                                  onPressed: () {},
-                                  borderRadius: BorderRadius.circular(16.r),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
-                        ],
-                      ),
-                    ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                32.verticalSpace,
-                AppCommonButtonContainer(
-                  text: "Save",
-                  isDisabled: state.keyAccessState?.ownerAvailableOrNot == null,
-                  onPressed: () {
-                    context.read<AddPropertyCubit>().onTapSaveKeyAccess();
-                  },
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                16.verticalSpace,
-                PercentageStepIndicator(
-                  totalSteps: 6,
-                  currentStep: 5,
-                  percentageCompleted: 50,
-                ),
-                24.verticalSpace,
-              ],
-            );
-          },
+                ],
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildBottomSection() {
+    return Container(
+      height: 110.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+      ),
+      child: Column(
+        children: [
+          12.verticalSpace,
+          // Next Button
+          AppCommonButtonContainer(
+            text: "Next",
+            height: 50.h,
+            onPressed: () {
+              if (_isNextEnabled) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const KeysProvidedPage(),
+                  ),
+                );
+              }
+            },
+            borderRadius: BorderRadius.circular(16.r),
+            borderColor: Colors.transparent,
+            backgroundColor: _isNextEnabled
+                ? AppColors.primaryColor
+                : const Color(0xFFE5E7EB),
+            textColor:
+                _isNextEnabled ? Colors.white : const Color(0xFF9AA2B0),
+          ),
+          12.verticalSpace,
+          // Progress bar
+          _buildProgressBar(),
+          16.verticalSpace,
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProgressBar() {
+    // 5 segments, all 5 active
+    return Row(
+      children: List.generate(5, (index) {
+        return Expanded(
+          child: Container(
+            height: 4.h,
+            margin: EdgeInsets.only(right: index < 4 ? 5.w : 0),
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor,
+              borderRadius: BorderRadius.circular(4.75.r),
+            ),
+          ),
+        );
+      }),
     );
   }
 }

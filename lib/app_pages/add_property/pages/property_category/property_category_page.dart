@@ -334,10 +334,10 @@ class _PropertyCategoryPageState extends State<PropertyCategoryPage> {
   }
 
   Widget _buildProgressBar() {
-    const double progressPercent = 0.05; // ~5% progress for this step
+    const double progressPercent = 1; // ~5% progress for this step
 
     return Row(
-      children: List.generate(6, (index) {
+      children: List.generate(5, (index) {
         final isFirstSegment = index == 0;
         return Expanded(
           child: Container(

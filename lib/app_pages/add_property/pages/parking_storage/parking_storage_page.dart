@@ -7,7 +7,7 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/app_pages/add_property/pages/rent_manage/rent_manage_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/listing_option/listing_option_page.dart';
 
 class ParkingStoragePage extends StatefulWidget {
   /// When true, shows manual input fields (Enter Level + Parking spot) instead of dropdown
@@ -21,91 +21,19 @@ class ParkingStoragePage extends StatefulWidget {
 }
 
 class _ParkingStoragePageState extends State<ParkingStoragePage> {
-  // Use the widget's showManualParkingInput to determine input type
-  bool get _isParkingSpaceDropdown => !widget.showManualParkingInput;
-
-  // Dropdown options - Parking Type
-  final List<String> _parkingTypeOptions = [
-    'Building Parking',
-    'Garage Parking',
-    'Garage & Outdoor',
-    'Street parking',
-    'Outdoor parking lot',
-    'Full driveway & Garage',
-    'Full driveway',
+  // Dropdown options for parking spaces and locker/storage (0–10)
+  final List<String> _countOptions = [
+    '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
   ];
 
-  // Logic lists - Start empty (0, 0)
-  final List<Map<String, String>> _parkingRows = [];
-  final List<Map<String, String>> _storageRows = [];
+  // Selected dropdown values
+  String? _selectedParkingSpaces;
+  String? _selectedLockerStorage;
 
-  // Counters
-  int get _parkingCount => _parkingRows.length;
-  int get _storageCount => _storageRows.length;
-
-  void _updateParkingCount(int newCount) {
-    setState(() {
-      if (newCount > _parkingRows.length) {
-        int diff = newCount - _parkingRows.length;
-        for (int i = 0; i < diff; i++) {
-          _parkingRows.add({'type': '', 'details': ''});
-        }
-      } else if (newCount < _parkingRows.length) {
-        int diff = _parkingRows.length - newCount;
-        for (int i = 0; i < diff; i++) {
-          _parkingRows.removeLast();
-        }
-      }
-    });
-  }
-
-  void _removeParkingRow(int index) {
-    setState(() {
-      _parkingRows.removeAt(index);
-    });
-  }
-
-  void _updateStorageCount(int newCount) {
-    setState(() {
-      if (newCount > _storageRows.length) {
-        int diff = newCount - _storageRows.length;
-        for (int i = 0; i < diff; i++) {
-          _storageRows.add({'type': '', 'details': ''});
-        }
-      } else if (newCount < _storageRows.length) {
-        int diff = _storageRows.length - newCount;
-        for (int i = 0; i < diff; i++) {
-          _storageRows.removeLast();
-        }
-      }
-    });
-  }
-
-  void _removeStorageRow(int index) {
-    setState(() {
-      _storageRows.removeAt(index);
-    });
-  }
 
   bool get _isFormValid {
-    // Validation: Parking rows (if any) must be filled
-    // if (_parkingRows.isEmpty) return false; // Removed to make optional
-
-    // Check validation for all parking rows
-    for (final row in _parkingRows) {
-      if ((row['type']?.isEmpty ?? true) || (row['details']?.isEmpty ?? true)) {
-        return false;
-      }
-    }
-
-    // Optional: Check validation for storage rows if any exist
-    for (final row in _storageRows) {
-      if ((row['type']?.isEmpty ?? true) || (row['details']?.isEmpty ?? true)) {
-        return false;
-      }
-    }
-
-    return true;
+    // Both dropdowns must have a selection
+    return _selectedParkingSpaces != null && _selectedLockerStorage != null;
   }
 
   @override
@@ -210,47 +138,37 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
               _buildHelperText(),
               24.verticalSpace, // gap: 24px
 
-              // Parking Section
-              _buildSectionRow(
+              // Parking Section - Figma: dropdown "Select" with options 1–10
+              _buildFormField(
                 iconPath: ImagePath.newParking,
-                title: "Parking Spaces",
-                count: _parkingCount,
-                onAdd: () => _updateParkingCount(_parkingCount + 1),
-                onRemove: () => _updateParkingCount(_parkingCount - 1),
+                label: "Parking Spaces",
+                child: _buildCountDropdown(
+                  value: _selectedParkingSpaces,
+                  hint: "Select",
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedParkingSpaces = val;
+                    });
+                  },
+                ),
               ),
 
-              // Dynamic Parking Rows
-              if (_parkingCount > 0) ...[
-                8.verticalSpace,
-                ...List.generate(_parkingRows.length, (index) {
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: 6.h),
-                    child: _buildParkingRow(index),
-                  );
-                }),
-              ],
+              16.verticalSpace,
 
-              16.verticalSpace, // Reduced gap to match Figma
-
-              // Storage Section
-              _buildSectionRow(
+              // Storage Section - Figma: dropdown "Select" with options 1–10
+              _buildFormField(
                 iconPath: ImagePath.newLocker,
-                title: "Locker/Storage",
-                count: _storageCount,
-                onAdd: () => _updateStorageCount(_storageCount + 1),
-                onRemove: () => _updateStorageCount(_storageCount - 1),
+                label: "Locker/Storage",
+                child: _buildCountDropdown(
+                  value: _selectedLockerStorage,
+                  hint: "Select",
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedLockerStorage = val;
+                    });
+                  },
+                ),
               ),
-
-              // Dynamic Storage Rows
-              if (_storageCount > 0) ...[
-                8.verticalSpace,
-                ...List.generate(_storageRows.length, (index) {
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: 8.h),
-                    child: _buildStorageRow(index),
-                  );
-                }),
-              ],
             ],
           ),
         ),
@@ -269,17 +187,16 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
     );
   }
 
-  Widget _buildSectionRow({
+  /// Form field layout matching Essential Info page pattern
+  /// Icon (40×40) | Label | Child widget (dropdown)
+  Widget _buildFormField({
     required String iconPath,
-    required String title,
-    required int count,
-    required VoidCallback onAdd,
-    required VoidCallback onRemove,
+    required String label,
+    required Widget child,
   }) {
-    // CSS: Component layout - icon 40x40, text, counter 148x40
     return Row(
       children: [
-        // Icon Container - CSS: 40x40, icon inside 32x32
+        // Icon Container - 40x40, icon inside 32x32
         SizedBox(
           width: 40.w,
           height: 40.h,
@@ -291,310 +208,100 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
             ),
           ),
         ),
-        8.horizontalSpace, // gap: 8px from CSS
+        12.horizontalSpace,
 
-        // Title - CSS: font-size: 16px, color: #001D3D
-        Expanded(
+        // Label
+        SizedBox(
+          width: 120.w,
           child: Text(
-            title,
+            label,
             style: AppTextStyleSU.regular16(
               AppColors.primaryColor, // #001D3D
-              textHeight: 16 / 16,
+              textHeight: 26 / 16,
             ),
           ),
         ),
+        16.horizontalSpace,
 
-        // Counter Container - CSS: 148x40, border-radius: 8px
-        Container(
-          width: 148.w,
-          height: 40.h,
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.r),
-            // No background/border as per CSS (transparent)
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Minus Button - CSS: 32x32, border-radius: 30px
-              _buildCounterButton(
-                icon: Icons.remove,
-                isActive: count > 0,
-                onTap: count > 0 ? onRemove : null,
-              ),
-
-              // Count - CSS: font-size: 14px, color: #001D3D
-              Text(
-                "$count",
-                style: AppTextStyleSU.regular14(
-                  AppColors.primaryColor,
-                  textHeight: 22 / 14,
-                ),
-              ),
-
-              // Plus Button - CSS: 32x32, border-radius: 30px
-              _buildCounterButton(
-                icon: Icons.add,
-                isActive: true,
-                onTap: onAdd,
-              ),
-            ],
-          ),
-        ),
+        // Dropdown
+        Expanded(child: child),
       ],
     );
   }
 
-  Widget _buildCounterButton({
-    required IconData icon,
-    required bool isActive,
-    VoidCallback? onTap,
-  }) {
-    // CSS: 32x32, border-radius: 30px (circle)
-    // Active: #001D3D, Inactive: #99A1AF
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 32.w,
-        height: 32.h,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: isActive
-                ? AppColors.primaryColor // #001D3D
-                : const Color(0xFF99A1AF),
-            width: 1.5,
-          ),
-        ),
-        child: Icon(
-          icon,
-          size: 18.r,
-          color: isActive
-              ? AppColors.primaryColor // #001D3D
-              : const Color(0xFF99A1AF),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildParkingRow(int index) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 1,
-          child: _isParkingSpaceDropdown
-              ? _buildDropdownField(
-                  hint: "Select option",
-                  items: _parkingTypeOptions,
-                  onChanged: (val) {
-                    setState(() {
-                      _parkingRows[index]['type'] = val ?? '';
-                    });
-                  },
-                )
-              : _buildTextField(
-                  hint: "Enter Level",
-                  onChanged: (val) {
-                    setState(() {
-                      _parkingRows[index]['type'] = val;
-                    });
-                  },
-                ),
-        ),
-        8.horizontalSpace,
-        Expanded(
-          flex: 1,
-          child: _buildTextField(
-            hint: _isParkingSpaceDropdown ? "Enter details" : "Parking spot",
-            onChanged: (val) {
-              setState(() {
-                _parkingRows[index]['details'] = val;
-              });
-            },
-          ),
-        ),
-        8.horizontalSpace,
-        Padding(
-          padding: EdgeInsets.only(top: 12.h),
-          child: GestureDetector(
-            onTap: () => _removeParkingRow(index),
-            child: Container(
-              height: 24.h,
-              width: 24.h,
-              decoration: BoxDecoration(
-                color: Colors.red,
-                borderRadius: BorderRadius.circular(4.r),
-              ),
-              alignment: Alignment.center,
-              child: Icon(Icons.remove, color: Colors.white, size: 16.r),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStorageRow(int index) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 1,
-          child: _buildDropdownField(
-            hint: "Select option",
-            items: const ["Locker", "Storage Unit"],
-            onChanged: (val) {
-              setState(() {
-                _storageRows[index]['type'] = val ?? '';
-              });
-            },
-          ),
-        ),
-        8.horizontalSpace,
-        Expanded(
-          flex: 1,
-          child: _buildTextField(
-            hint: "Enter details",
-            onChanged: (val) {
-              setState(() {
-                _storageRows[index]['details'] = val;
-              });
-            },
-          ),
-        ),
-        8.horizontalSpace,
-        Padding(
-          padding: EdgeInsets.only(top: 12.h),
-          child: GestureDetector(
-            onTap: () => _removeStorageRow(index),
-            child: Container(
-              height: 24.h,
-              width: 24.h,
-              decoration: BoxDecoration(
-                color: Colors.red,
-                borderRadius: BorderRadius.circular(4.r),
-              ),
-              alignment: Alignment.center,
-              child: Icon(Icons.remove, color: Colors.white, size: 16.r),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTextField({
+  /// Dropdown matching Figma design — "Select" hint, options 1–10, down arrow icon
+  Widget _buildCountDropdown({
+    required String? value,
     required String hint,
-    required ValueChanged<String> onChanged,
-  }) {
-    // Figma CSS: border: 1px solid #F3F4F6, border-radius: 8px
-    var border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8.r),
-      borderSide: BorderSide(
-        color: const Color(0xFFF3F4F6),
-        width: 1,
-      ),
-    );
-
-    // Figma CSS: height: 40px
-    return SizedBox(
-      height: 40.h,
-      child: TextField(
-        style: AppTextStyleSU.regular14(Colors.black),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: AppTextStyleSU.regular14(const Color(0xFF9CA3AF)),
-          // Figma CSS: padding: 8px 8px 8px 16px
-          contentPadding: EdgeInsets.only(left: 16.w, right: 8.w),
-          filled: true,
-          fillColor: Colors.white,
-          border: border,
-          enabledBorder: border,
-          focusedBorder: border.copyWith(
-            borderSide: const BorderSide(color: Color(0xFFF3F4F6)),
-          ),
-        ),
-        onChanged: onChanged,
-      ),
-    );
-  }
-
-  Widget _buildDropdownField({
-    required String hint,
-    required List<String> items,
     required ValueChanged<String?> onChanged,
   }) {
-    // Figma CSS: border: 1px solid #F3F4F6, border-radius: 8px
     var border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8.r),
+      borderRadius: BorderRadius.circular(12.r),
       borderSide: BorderSide(
         color: const Color(0xFFF3F4F6),
-        width: 1,
+        width: 1.5,
       ),
     );
 
-    // Figma CSS: height: 40px
     return SizedBox(
-      height: 40.h,
+      height: 50.h,
       child: DropdownButtonFormField2<String>(
         isExpanded: true,
+        value: value,
+        iconStyleData: IconStyleData(
+          icon: Container(
+            margin: EdgeInsets.only(right: 16.w),
+            width: 12.w,
+            child: Icon(
+              Icons.keyboard_arrow_down,
+              color: const Color(0xFF001D3D),
+              size: 20.r,
+            ),
+          ),
+        ),
         decoration: InputDecoration(
-          // Reduced padding to 40%
-          contentPadding: EdgeInsets.only(left: 1.w, right: 1.w),
+          contentPadding: EdgeInsets.symmetric(vertical: 10.h),
           border: border,
           enabledBorder: border,
           focusedBorder: border.copyWith(
-            borderSide: const BorderSide(color: Color(0xFFF3F4F6)),
+            borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
           ),
           filled: true,
           fillColor: Colors.white,
         ),
         hint: Text(
           hint,
-          style: AppTextStyleSU.regular14(const Color(0xFF9CA3AF)),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        items: items
-            .map((item) => DropdownMenuItem<String>(
-                  value: item,
-                  child: Text(
-                    item,
-                    style: AppTextStyleSU.regular14(Colors.black),
-                  ),
-                ))
-            .toList(),
-        onChanged: onChanged,
-        selectedItemBuilder: (context) {
-          return items.map((item) {
-            return Text(
-              item,
-              style: AppTextStyleSU.regular14(Colors.black),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            );
-          }).toList();
-        },
-        buttonStyleData: ButtonStyleData(
-          padding: EdgeInsets.zero,
-        ),
-        // Figma CSS: Trailing Icon 20x20px
-        iconStyleData: IconStyleData(
-          icon: const Icon(
-            Icons.keyboard_arrow_down,
-            color: Color(0xFF001D3D),
+          style: AppTextStyleSU.regular16(
+            const Color(0xFF9AA2B0),
+            textHeight: 16 / 16,
           ),
-          iconSize: 20.r,
         ),
+        items: _countOptions.map((item) {
+          return DropdownMenuItem<String>(
+            value: item,
+            child: Text(
+              item,
+              style: AppTextStyleSU.regular16(
+                AppColors.primaryColor,
+                textHeight: 16 / 16,
+              ),
+            ),
+          );
+        }).toList(),
+        onChanged: onChanged,
         dropdownStyleData: DropdownStyleData(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(15.r),
+            color: Colors.white,
           ),
+        ),
+        menuItemStyleData: MenuItemStyleData(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
         ),
       ),
     );
   }
+
 
   Widget _buildBottomSection() {
     // CSS: height: 110px, background: #FFFFFF
@@ -618,7 +325,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const RentManagePage(),
+                        builder: (context) => const ListingOptionPage(),
                       ),
                     );
                   }
@@ -646,8 +353,8 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
     // border-radius: 4.75832px (use ~5)
     // Inactive: #E5E7EB, Active (first): #001D3D
     return Row(
-      children: List.generate(6, (index) {
-        final isActive = index == 0; // Only first segment active
+      children: List.generate(5, (index) {
+        final isActive = index < 2; // First 2 segments active
         return Expanded(
           child: Container(
             height: 4.h,

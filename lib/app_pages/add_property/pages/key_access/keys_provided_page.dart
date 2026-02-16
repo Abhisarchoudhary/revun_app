@@ -1,4 +1,3 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,11 +6,17 @@ import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 import 'package:rypm_app/app_pages/add_property/pages/included_furniture/included_furniture_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/property_dashboard_page.dart';
+import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
+import 'package:rypm_app/app_pages/chat/chat_view.dart';
+import 'package:rypm_app/app_pages/properties/properties_view.dart';
 
 class KeysProvidedPage extends StatefulWidget {
   const KeysProvidedPage({super.key});
@@ -25,23 +30,44 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(title: "Keys Provided"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: BlocBuilder<AddPropertyCubit, AddPropertyState>(
+      body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
           builder: (context, state) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Column(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       8.verticalSpace,
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: "Keys you will ",
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.primaryColor,
+                                textHeight: 32 / 24,
+                              ),
+                            ),
+                            TextSpan(
+                              text: "provide",
+                              style: AppTextStyleSU.semiBold24(
+                                const Color(0xFF005CE6),
+                                textHeight: 32 / 24,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      12.verticalSpace,
                       Text(
-                        "Keys you will provide",
-                        style: AppTextStyleSU.semiBold24(
-                          AppColors.primaryColor,
-                          textHeight: 32 / 24,
+                        "Select which keys you are providing and how many copies for each access point.",
+                        style: AppTextStyleSU.regular14(
+                          const Color(0xFF6A7282),
+                          textHeight: 20 / 14,
                         ),
                       ),
                       28.verticalSpace,
@@ -84,7 +110,10 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                             final item =
                                 state.keyAccessState!.keysProvided![itemIndex]!;
                             return Container(
-                              padding: EdgeInsets.all(16.h),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 16.w,
+                                vertical: 12.h,
+                              ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8.r),
                                 border: Border.all(
@@ -92,240 +121,74 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                   width: 1.5.w,
                                 ),
                               ),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
+                              child: Row(
                                 children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        height: 40.h,
-                                        width: 40.w,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.backButtonBGColor,
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: Center(
-                                          child: SvgIcon(
-                                            assetPath: item.image,
-                                            height: 30.h,
-                                            width: 30.w,
-                                          ),
-                                        ),
+                                  // Icon without background
+                                  SizedBox(
+                                    height: 40.h,
+                                    width: 40.w,
+                                    child: Center(
+                                      child: SvgIcon(
+                                        assetPath: item.image,
+                                        height: 30.h,
+                                        width: 30.w,
                                       ),
-                                      11.horizontalSpace,
-                                      Expanded(
-                                        child: Text(
-                                          item.title,
-                                          style: AppTextStyleSU.medium16(
-                                            AppColors.primaryText,
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        height: 40.h,
-                                        width: 148.w,
-                                        child: Row(
-                                          children: [
-                                            12.horizontalSpace,
-                                            InkWell(
-                                              onTap: () {
-                                                context
-                                                    .read<AddPropertyCubit>()
-                                                    .removeKeyLocation(
-                                                      itemIndex,
-                                                    );
-                                              },
-                                              child: SvgIcon(
-                                                assetPath: ImagePath.minusIcon,
-                                                height: 24.h,
-                                                width: 24.w,
-                                              ),
-                                            ),
-                                            Spacer(),
-                                            Text(
-                                              "${item.locations?.length ?? 0}",
-                                              style: AppTextStyleSU.regular14(
-                                                AppColors.primaryText,
-                                                textHeight: 1.6,
-                                              ),
-                                            ),
-                                            Spacer(),
-                                            InkWell(
-                                              onTap: () {
-                                                context
-                                                    .read<AddPropertyCubit>()
-                                                    .addKeyLocation(itemIndex);
-                                              },
-                                              child: SvgIcon(
-                                                assetPath: ImagePath.plusIcon,
-                                                height: 24.h,
-                                                width: 24.w,
-                                              ),
-                                            ),
-                                            12.horizontalSpace,
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  if ((item.locations?.length ?? 0) > 0) ...[
-                                    12.verticalSpace,
-                                    ListView.separated(
-                                      itemBuilder: (context, index) {
-                                        return Row(
-                                          children: [
-                                            Expanded(
-                                              child: Builder(
-                                                builder: (context) {
-                                                  var border = OutlineInputBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8.r,
-                                                        ),
-                                                    borderSide: BorderSide(
-                                                      color:
-                                                          item.locations?[index] ==
-                                                                  null
-                                                              ? AppColors
-                                                                  .backButtonBorderColor
-                                                              : AppColors
-                                                                  .lightText,
-                                                      width: 1.5,
-                                                    ),
-                                                  );
-                                                  return SizedBox(
-                                                    height: 40.h,
-                                                    child: DropdownButtonFormField2<
-                                                      String
-                                                    >(
-                                                      isExpanded: true,
-                                                      iconStyleData: IconStyleData(
-                                                        icon: Container(
-                                                          margin:
-                                                              EdgeInsets.only(
-                                                                right: 16.w,
-                                                              ),
-                                                          width: 12.w,
-                                                          child: SvgIcon(
-                                                            assetPath:
-                                                                ImagePath
-                                                                    .downArrowIcon,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      decoration: InputDecoration(
-                                                        contentPadding:
-                                                            const EdgeInsets.symmetric(
-                                                              vertical: 10,
-                                                            ),
-                                                        border: border,
-                                                        enabledBorder: border,
-                                                        focusedBorder: border,
-                                                        errorBorder: border,
-                                                        focusedErrorBorder:
-                                                            border,
-                                                      ),
-                                                      hint: Text(
-                                                        item
-                                                                    .locations?[index]
-                                                                    .isEmpty ==
-                                                                true
-                                                            ? "Select Location"
-                                                            : item.locations?[index] ??
-                                                                "",
-                                                        style:
-                                                            AppTextStyleSU.regular14(
-                                                              AppColors
-                                                                  .lightText,
-                                                            ),
-                                                      ),
-                                                      items:
-                                                          (item.availableLocations)
-                                                              .map(
-                                                                (
-                                                                  item,
-                                                                ) => DropdownMenuItem<
-                                                                  String
-                                                                >(
-                                                                  value: item,
-                                                                  child: Text(
-                                                                    item,
-                                                                    style: AppTextStyleSU.regular14(
-                                                                      AppColors
-                                                                          .primaryText,
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              )
-                                                              .toList(),
-                                                      onChanged: (value) {
-                                                        context
-                                                            .read<
-                                                              AddPropertyCubit
-                                                            >()
-                                                            .updateKeyLocation(
-                                                              itemIndex,
-                                                              index,
-                                                              value!,
-                                                            );
-                                                      },
-                                                      dropdownStyleData:
-                                                          DropdownStyleData(
-                                                            decoration:
-                                                                BoxDecoration(
-                                                                  borderRadius:
-                                                                      BorderRadius.circular(
-                                                                        15,
-                                                                      ),
-                                                                ),
-                                                          ),
-                                                      menuItemStyleData:
-                                                          const MenuItemStyleData(
-                                                            padding:
-                                                                EdgeInsets.symmetric(
-                                                                  horizontal:
-                                                                      16,
-                                                                ),
-                                                          ),
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                            ),
-                                            12.horizontalSpace,
-                                            InkWell(
-                                              onTap: () {
-                                                context
-                                                    .read<AddPropertyCubit>()
-                                                    .removeKeyLocationOption(
-                                                      itemIndex,
-                                                      index,
-                                                    );
-                                              },
-                                              child: SizedBox(
-                                                height: 24.h,
-                                                width: 24.w,
-                                                child: Center(
-                                                  child: SvgIcon(
-                                                    assetPath: ImagePath.remove,
-                                                    height: 18.h,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            12.horizontalSpace,
-                                          ],
-                                        );
-                                      },
-                                      separatorBuilder:
-                                          (context, index) => 12.verticalSpace,
-                                      itemCount: item.locations?.length ?? 0,
-                                      shrinkWrap: true,
-                                      padding: EdgeInsets.zero,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
                                     ),
-                                  ],
+                                  ),
+                                  11.horizontalSpace,
+                                  Expanded(
+                                    child: Text(
+                                      item.title,
+                                      style: AppTextStyleSU.medium16(
+                                        AppColors.primaryText,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 40.h,
+                                    width: 148.w,
+                                    child: Row(
+                                      children: [
+                                        12.horizontalSpace,
+                                        InkWell(
+                                          onTap: () {
+                                            context
+                                                .read<AddPropertyCubit>()
+                                                .removeKeyLocation(
+                                                  itemIndex,
+                                                );
+                                          },
+                                          child: SvgIcon(
+                                            assetPath: ImagePath.minusIcon,
+                                            height: 24.h,
+                                            width: 24.w,
+                                          ),
+                                        ),
+                                        Spacer(),
+                                        Text(
+                                          "${item.locations?.length ?? 0}",
+                                          style: AppTextStyleSU.regular14(
+                                            AppColors.primaryText,
+                                            textHeight: 1.6,
+                                          ),
+                                        ),
+                                        Spacer(),
+                                        InkWell(
+                                          onTap: () {
+                                            context
+                                                .read<AddPropertyCubit>()
+                                                .addKeyLocation(itemIndex);
+                                          },
+                                          child: SvgIcon(
+                                            assetPath: ImagePath.plusIcon,
+                                            height: 24.h,
+                                            width: 24.w,
+                                          ),
+                                        ),
+                                        12.horizontalSpace,
+                                      ],
+                                    ),
+                                  ),
                                 ],
                               ),
                             );
@@ -339,27 +202,229 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                     ],
                   ),
                 ),
-                16.verticalSpace,
-                AppCommonButtonContainer(
-                  text: "Save",
-                  isDisabled: state.keyAccessState?.totalKeysProvided == 0,
-                  onPressed: () {
-                    context.read<AddPropertyCubit>().keysProvidedSaveClicked();
-                  },
-                  borderRadius: BorderRadius.circular(16.r),
                 ),
-                16.verticalSpace,
-                PercentageStepIndicator(
-                  totalSteps: 6,
-                  currentStep: 5,
-                  percentageCompleted: 50,
+                // Bottom section matching KeyAccessPage
+                Container(
+                  height: 110.h,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                  ),
+                  child: Column(
+                    children: [
+                      12.verticalSpace,
+                      AppCommonButtonContainer(
+                        text: "Next",
+                        height: 50.h,
+                        isDisabled: false,
+                        onPressed: () {
+                          _showCongratulationsDialog();
+                        },
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                      12.verticalSpace,
+                      _buildProgressBar(),
+                      16.verticalSpace,
+                    ],
+                  ),
                 ),
-                24.verticalSpace,
               ],
             );
           },
         ),
-      ),
+      );
+  }
+
+  void _showCongratulationsDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+
+      builder: (BuildContext dialogContext) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24.r),
+          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: Container(
+            width: 361.w,
+            padding: EdgeInsets.all(20.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24.r),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Title
+                Text(
+                  "Congratulations!",
+                  textAlign: TextAlign.center,
+                  style: AppTextStyleSU.semiBold24(
+                    AppColors.primaryColor,
+                  ),
+                ),
+                24.verticalSpace,
+                // Subtitle
+                Text(
+                  "Your property has been listed!",
+                  textAlign: TextAlign.center,
+                  style: AppTextStyleSU.semiBold18(
+                    AppColors.primaryColor,
+                  ),
+                ),
+                24.verticalSpace,
+                // Image
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: Image.asset(
+                    ImagePath.livingSpaceImage,
+                    width: 321.w,
+                    height: 248.h,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                24.verticalSpace,
+                // Body Text
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w),
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Next step: Fill your ",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                            textHeight: 1.5,
+                          ),
+                        ),
+                        TextSpan(
+                          text: "unit details & add photos",
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.primaryColor,
+                            textHeight: 1.5,
+                          ),
+                        ),
+                        TextSpan(
+                          text:
+                              " to attract the right tenants and reduce follow-up questions.",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                            textHeight: 1.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                24.verticalSpace,
+                // Buttons
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Later button
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.of(dialogContext).pop();
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => BottomNavigationBarView(
+                                initialIndex: 4,
+                                pages: [
+                                  PropertiesView(),
+                                  const Center(child: Text("Page in under build...")),
+                                  const Center(child: Text("Page in under build...")),
+                                  ChatView(),
+                                  const PropertyDashboardPage(),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          height: 50.h,
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "Later",
+                              style: AppTextStyleSU.regular18(
+                                AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    10.horizontalSpace,
+                    // Fill Now! button
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.of(dialogContext).pop();
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => BottomNavigationBarView(
+                                initialIndex: 4,
+                                pages: [
+                                  PropertiesView(),
+                                  const Center(child: Text("Page in under build...")),
+                                  const Center(child: Text("Page in under build...")),
+                                  ChatView(),
+                                  const PropertyDashboardPage(),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          height: 50.h,
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "Fill Now!",
+                              style: AppTextStyleSU.semiBold18(
+                                AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildProgressBar() {
+    // 5 segments, all 5 active
+    return Row(
+      children: List.generate(5, (index) {
+        return Expanded(
+          child: Container(
+            height: 4.h,
+            margin: EdgeInsets.only(right: index < 4 ? 5.w : 0),
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor,
+              borderRadius: BorderRadius.circular(4.75.r),
+            ),
+          ),
+        );
+      }),
     );
   }
 }

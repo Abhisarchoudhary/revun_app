@@ -7,10 +7,6 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/property_camera_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/review_photos_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/room_detail_photos_page.dart';
 
 class AllPhotosPage extends StatefulWidget {
@@ -37,38 +33,6 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
     'Recreational Amenities',
     'Others',
   ];
-  
-  late List<String> _currentPhotos;
-
-  @override
-  void initState() {
-    super.initState();
-    _currentPhotos = List.from(widget.allPhotos);
-  }
-
-  Future<void> _onAddMore() async {
-    // Navigate to Camera to take more photos
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => PropertyCameraPage(
-          mode: CameraMode.photo,
-          navigateToReview: true, // Go to Review page to manage new selection
-          initialPhotos: _currentPhotos,
-        ),
-      ),
-    );
-
-    // If result comes back from Review/Camera flow (which might be complex with our new routing)
-    // Actually, PropertyCameraPage might navigate to ReviewPage, which navigates to AllPhotosPage (NEW instance).
-    // So if we push PropertyCameraPage, we might end up with a new AllPhotosPage on top.
-    
-    // BUT we cleared the stack in ReviewPage to come HERE.
-    // So if we push Camera -> Review -> (Confirm) -> AllPhotos (Clear Stack until SelectTour)
-    // That works! It will replace THIS AllPhotosPage with a NEW AllPhotosPage.
-    
-    // So we don't need to handle result here, because the flow will redirect.
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,8 +45,9 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
             padding: EdgeInsets.only(right: 16.w),
             child: GestureDetector(
               onTap: () {
-                 // Logic to add more photos
-                 _onAddMore();
+                 // Logic to add more photos? Typically would go back to camera/gallery.
+                 // For now, maybe just pop back to Review?
+                 Navigator.pop(context);
               },
               child: Container(
                 width: 40.w,
@@ -117,11 +82,11 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
                 // Since we don't have categorization logic, populate with subsets of available photos
                 // to demonstrate.
                 List<String> categoryPhotos = [];
-                if (_currentPhotos.isNotEmpty) {
+                if (widget.allPhotos.isNotEmpty) {
                     // Just cycle through photos to fill cards for demo
-                    int start = (index * 3) % _currentPhotos.length;
+                    int start = (index * 3) % widget.allPhotos.length;
                     for (int i = 0; i < 3; i++) {
-                        categoryPhotos.add(_currentPhotos[(start + i) % _currentPhotos.length]);
+                        categoryPhotos.add(widget.allPhotos[(start + i) % widget.allPhotos.length]);
                     }
                     // Avoid showing dupes if total photos < 3? 
                     // If total photos is small, we just repeat them across categories for visual fullness as requested.

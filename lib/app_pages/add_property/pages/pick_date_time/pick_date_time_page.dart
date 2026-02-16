@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/add_property/pages/owner_available/owner_available_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/schedule/schedule_confirmation_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -15,10 +15,14 @@ enum AssessmentType {
 
 class PickDateTimePage extends StatefulWidget {
   final AssessmentType assessmentType;
+  final String callType;
+  final String callImagePath;
 
   const PickDateTimePage({
     super.key,
     required this.assessmentType,
+    this.callType = 'Voice Call',
+    this.callImagePath = '',
   });
 
   @override
@@ -61,11 +65,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
     _futureDates = List.generate(4, (index) => tomorrow.add(Duration(days: index)));
   }
 
-  String get _appBarTitle {
-    return widget.assessmentType == AssessmentType.tenantPlacement
-        ? 'Tenant Placement'
-        : 'Property Assessment';
-  }
+  String get _appBarTitle => 'Schedule';
 
   String get _monthYear {
     if (_futureDates.isNotEmpty) {
@@ -97,6 +97,9 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
                 24.verticalSpace,
                 // Title: "Ready? Pick a date!"
                 _buildTitleSection(),
+                16.verticalSpace,
+                // Subtitle
+                _buildSubtitle(),
                
                 24.verticalSpace,
                 // Month Year Label
@@ -179,6 +182,31 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
     );
   }
 
+  Widget _buildSubtitle() {
+    // CSS: font-size 16px, line-height 22px, color #6A7282
+    // "All times shown are in your local time zone." is bold
+    return RichText(
+      text: TextSpan(
+        style: AppTextStyleSU.regular16(
+          const Color(0xFF6A7282),
+          textHeight: 22 / 16,
+        ),
+        children: [
+          const TextSpan(
+            text: 'Choose a date and time for your call with our specialist. ',
+          ),
+          TextSpan(
+            text: 'All times shown are in your local time zone.',
+            style: AppTextStyleSU.semiBold16(
+              const Color(0xFF6A7282),
+              textHeight: 22 / 16,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildDateSelector() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -214,13 +242,15 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
         width: 78.w,
         height: 68.h,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isSelected
+              ? const Color(0xFFF9FAFB)
+              : Colors.white,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: isSelected
                 ? AppColors.primaryColor
                 : const Color(0xFFF3F4F6),
-            width: 1.5,
+            width: isSelected ? 2 : 1.5,
           ),
         ),
         child: Column(
@@ -283,7 +313,9 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
       child: Container(
         height: 50.h,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: isSelected
+              ? const Color(0xFFF9FAFB)
+              : Colors.white,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: isSelected
@@ -307,37 +339,68 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
 
   Widget _buildBottomSection() {
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+      height: 110.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: const BoxDecoration(
         color: Colors.white,
       ),
-      child: AppCommonButtonContainer(
-        text: "Save",
-        height: 50.h,
-        onPressed: () {
-          if (_isFormValid) {
-            // Get selected date and time
-            final selectedDate = _futureDates[_selectedDateIndex!];
-            final selectedTime = _selectedTime!;
-            // Navigate to Owner Available page
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => OwnerAvailablePage(
-                  assessmentType: widget.assessmentType,
-                  selectedDate: selectedDate,
-                  selectedTime: selectedTime,
-                ),
-              ),
-            );
-          }
-        },
-        borderRadius: BorderRadius.circular(16.r),
-        borderColor: Colors.transparent,
-        backgroundColor:
-            _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
-        textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
+      child: Column(
+        children: [
+          12.verticalSpace,
+          AppCommonButtonContainer(
+            text: "Next",
+            height: 50.h,
+            onPressed: () {
+              if (_isFormValid) {
+                // Get selected date and time
+                final selectedDate = _futureDates[_selectedDateIndex!];
+                final selectedTime = _selectedTime!;
+                // Navigate to Schedule Confirmation page
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ScheduleConfirmationPage(
+                      callType: widget.callType,
+                      callImagePath: widget.callImagePath,
+                      selectedDate: selectedDate,
+                      selectedTime: selectedTime,
+                    ),
+                  ),
+                );
+              }
+            },
+            borderRadius: BorderRadius.circular(16.r),
+            borderColor: Colors.transparent,
+            backgroundColor:
+                _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
+            textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
+          ),
+          12.verticalSpace,
+          _buildProgressBar(),
+          16.verticalSpace,
+        ],
       ),
+    );
+  }
+
+  Widget _buildProgressBar() {
+    // CSS: 5 segments visible (6th hidden), 4 active, 1 inactive
+    return Row(
+      children: List.generate(5, (index) {
+        final isActive = index < 4;
+        return Expanded(
+          child: Container(
+            height: 4.h,
+            margin: EdgeInsets.only(right: index < 4 ? 5.w : 0),
+            decoration: BoxDecoration(
+              color: isActive
+                  ? AppColors.primaryColor
+                  : const Color(0xFFE5E7EB),
+              borderRadius: BorderRadius.circular(4.75.r),
+            ),
+          ),
+        );
+      }),
     );
   }
 }

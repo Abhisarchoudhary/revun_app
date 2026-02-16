@@ -1,3 +1,4 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/phone_number.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
@@ -24,6 +25,7 @@ part 'state/property_status_state.dart';
 part 'state/recreational_amenities_state.dart';
 part 'state/tour_setting_state.dart';
 part 'state/utilities_info_state.dart';
+part 'state/company_details_state.dart';
 
 class AddPropertyState {
   final String? propertyId;
@@ -55,6 +57,7 @@ class AddPropertyState {
   final PhotoAndVideoState? photoAndVideoState;
   final PricingInfoState? pricingInfoState;
   final DetailedInfoStep? currentDetailedInfoStep;
+  final CompanyDetailsState? companyDetailsState;
 
   AddPropertyState({
     this.propertyId,
@@ -86,6 +89,7 @@ class AddPropertyState {
     this.photoAndVideoState,
     this.pricingInfoState,
     this.currentDetailedInfoStep,
+    this.companyDetailsState,
   });
 
   AddPropertyState copyWith({
@@ -118,6 +122,7 @@ class AddPropertyState {
     PhotoAndVideoState? photoAndVideoState,
     PricingInfoState? pricingInfoState,
     DetailedInfoStep? currentDetailedInfoStep,
+    CompanyDetailsState? companyDetailsState,
   }) {
     return AddPropertyState(
       propertyId: propertyId ?? this.propertyId,
@@ -158,7 +163,9 @@ class AddPropertyState {
       keyAccessState: keyAccessState ?? this.keyAccessState,
       photoAndVideoState: photoAndVideoState ?? this.photoAndVideoState,
       pricingInfoState: pricingInfoState ?? this.pricingInfoState,
-      currentDetailedInfoStep: currentDetailedInfoStep ?? this.currentDetailedInfoStep,
+      currentDetailedInfoStep:
+          currentDetailedInfoStep ?? this.currentDetailedInfoStep,
+      companyDetailsState: companyDetailsState ?? this.companyDetailsState,
     );
   }
 }

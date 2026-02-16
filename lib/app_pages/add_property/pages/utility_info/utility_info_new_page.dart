@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
@@ -19,8 +18,6 @@ class UtilityItem {
   String? percentage;
   final List<String> providers;
   final GlobalKey textFieldKey = GlobalKey(); // Key for scroll-to-focus
-  final TextEditingController searchController = TextEditingController();
-
 
   UtilityItem({
     required this.name,
@@ -70,14 +67,6 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
       iconPath: util.iconPath,
       providers: util.providers ?? [],
     )).toList();
-  }
-
-  @override
-  void dispose() {
-    for (var utility in _utilities) {
-      utility.searchController.dispose();
-    }
-    super.dispose();
   }
 
   bool get _isFormValid => true; // Always valid as per design
@@ -353,210 +342,51 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           // Provider dropdown
           Expanded(
             flex: 3,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return RawAutocomplete<String>(
-                  optionsBuilder: (TextEditingValue textEditingValue) {
-                    // Show all options if empty, otherwise filter
-                    if (textEditingValue.text.isEmpty) {
-                      return utility.providers;
-                    }
-                    return utility.providers.where((String option) {
-                      return option.trim().toLowerCase().contains(
-                            textEditingValue.text.trim().toLowerCase(),
-                          );
-                    });
-                  },
-                  onSelected: (String selection) {
-                    setState(() {
-                      utility.provider = selection;
-                      // Update the text field to match selection
-                      // The RawAutocomplete widget doesn't strictly require us to update the controller 
-                      // if we use the default View, but since we might customize it or need validation:
-                      // We will rely on onSelected to update logical state.
-                    });
-                  },
-                  initialValue: TextEditingValue(text: utility.provider ?? ''),
-                  fieldViewBuilder: (
-                    BuildContext context,
-                    TextEditingController textEditingController,
-                    FocusNode focusNode,
-                    VoidCallback onFieldSubmitted,
-                  ) {
-                    // Keep the local controller in sync if needed, or just let Autocomplete handle it.
-                    // If utility.provider changes externally, we might need to update this controller 
-                    // but for now, we trust the initialValue.
-                    
-                    return AnimatedBuilder(
-                      animation: Listenable.merge(
-                          [focusNode, textEditingController]),
-                      builder: (context, child) {
-                        final bool hasFocus = focusNode.hasFocus;
-                        final bool hasText =
-                            textEditingController.text.isNotEmpty;
-                        final bool showViewMode = !hasFocus && hasText;
-
-                        return Stack(
-                          alignment: Alignment.centerLeft,
-                          children: [
-                            TextFormField(
-                              controller: textEditingController,
-                              focusNode: focusNode,
-                              onFieldSubmitted: (String value) {
-                                onFieldSubmitted();
-                              },
-                              style: AppTextStyleSU.regular14(
-                                AppColors.primaryColor,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: "Provider",
-                                hintStyle: AppTextStyleSU.regular14(
-                                  const Color(0xFF9AA2B0),
-                                ),
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 12.w,
-                                  vertical: 11.h,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFE5E7EB),
-                                    width: 1,
-                                  ),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFE5E7EB),
-                                    width: 1,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                  borderSide: const BorderSide(
-                                    color: AppColors.primaryColor,
-                                    width: 1.5,
-                                  ),
-                                ),
-                                filled: true,
-                                fillColor: Colors.transparent,
-                                prefixIcon: Icon(
-                                  Icons.search,
-                                  color: AppColors.primaryColor,
-                                  size: 20.sp,
-                                ),
-                              ),
-                            ),
-                            if (showViewMode)
-                              GestureDetector(
-                                onTap: () {
-                                  focusNode.requestFocus();
-                                },
-                                child: Container(
-                                  height: 48.h, // Match standard input height
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8.r),
-                                    border: Border.all(
-                                      color: const Color(0xFFE5E7EB),
-                                      width: 1,
-                                    ),
-                                    color: Colors.white,
-                                  ),
-                                  padding: EdgeInsets.only(
-                                    right: 12.w,
-                                  ), // Left padding handled by helper row spacer
-                                  alignment: Alignment.centerLeft,
-                                  child: Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 48.h, // Approx width of prefixIcon box
-                                        child: Center(
-                                          child: Icon(
-                                            Icons.search,
-                                            color: AppColors.primaryColor,
-                                            size: 20.sp,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Text(
-                                          textEditingController.text,
-                                          style: AppTextStyleSU.regular14(
-                                            AppColors.primaryColor,
-                                          ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  optionsViewBuilder: (
-                    BuildContext context,
-                    AutocompleteOnSelected<String> onSelected,
-                    Iterable<String> options,
-                  ) {
-                    return Align(
-                      alignment: Alignment.topLeft,
-                      child: Material(
-                        elevation: 4.0,
-                        borderRadius: BorderRadius.circular(12.r),
-                        color: Colors.white,
-                        shadowColor: Colors.black.withOpacity(0.08),
-                        child: Container(
-                          width: constraints.maxWidth,
-                          constraints: BoxConstraints(
-                            maxHeight: 250.h,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.r),
-                            color: Colors.white,
-                          ),
-                          child: RawScrollbar(
-                            thumbVisibility: true,
-                            thumbColor: const Color(0xFFD1D5DB),
-                            radius: Radius.circular(4.r),
-                            thickness: 4,
-                            child: ListView.builder(
-                              padding: EdgeInsets.zero,
-                              shrinkWrap: true,
-                              itemCount: options.length,
-                              itemBuilder: (BuildContext context, int index) {
-                                final String option = options.elementAt(index);
-                                return InkWell(
-                                  onTap: () {
-                                    onSelected(option);
-                                  },
-                                  child: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 16.w,
-                                      vertical: 12.h,
-                                    ),
-                                    child: Text(
-                                      option,
-                                      style: AppTextStyleSU.regular14(
-                                        AppColors.primaryColor,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
+            child: Container(
+              height: 40.h,
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(
+                  color: const Color(0xFFE5E7EB),
+                  width: 1,
+                ),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  value: utility.provider,
+                  hint: Text(
+                    "Provider",
+                    style: AppTextStyleSU.regular14(
+                      const Color(0xFF9AA2B0),
+                    ),
+                  ),
+                  isExpanded: true,
+                  menuMaxHeight: 250.h, // Show ~5-6 items with scroll
+                  icon: Icon(
+                    Icons.keyboard_arrow_down,
+                    color: AppColors.primaryColor,
+                    size: 20.sp,
+                  ),
+                  items: utility.providers.map((String option) {
+                    return DropdownMenuItem<String>(
+                      value: option,
+                      child: Text(
+                        option,
+                        style: AppTextStyleSU.regular14(
+                          AppColors.primaryColor,
                         ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     );
+                  }).toList(),
+                  onChanged: (value) {
+                    setState(() {
+                      utility.provider = value;
+                    });
                   },
-                );
-              },
+                ),
+              ),
             ),
           ),
           8.horizontalSpace,

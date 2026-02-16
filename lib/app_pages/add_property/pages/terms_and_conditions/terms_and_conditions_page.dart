@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_bloc/flutter_bloc.dart'; // Add this line
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/pages/work_in_progress/work_in_progress_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/signature/add_property_signature_page.dart';
 
 class TermsAndConditionsPage extends StatefulWidget {
   const TermsAndConditionsPage({super.key});
@@ -18,7 +15,6 @@ class TermsAndConditionsPage extends StatefulWidget {
 
 class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
   bool _isExpanded = false;
-  bool _isCheck = false;
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -31,7 +27,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Terms & Conditions"),
+      appBar: CommonAppbar(title: "Terms and Conditions"),
       body: Column(
         children: [
           Expanded(
@@ -120,55 +116,28 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
              ),
              child: Column(
                children: [
-                 Row(
-                   crossAxisAlignment: CrossAxisAlignment.start,
-                   children: [
-                     SizedBox(
-                       height: 24.h,
-                       width: 24.w,
-                       child: Checkbox(
-                         value: _isCheck,
-                         activeColor: AppColors.primaryColor,
-                         checkColor: Colors.white,
-                         onChanged: (val) {
-                           setState(() {
-                             _isCheck = val ?? false;
-                           });
-                         },
-                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.r)),
-                       ),
-                     ),
-                     8.horizontalSpace,
-                     Expanded(
-                       child: Text(
-                         "I have read and agree to the terms and conditions of the offer to lease.",
-                         style: AppTextStyleSU.regular14(
-                           AppColors.primaryColor,
-                           textHeight: 1.3,
-                         ),
-                       ),
-                     ),
-                   ],
-                 ),
-                 16.verticalSpace,
+                 12.verticalSpace,
                  AppCommonButtonContainer(
-                   text: "Agree and Continue",
+                   text: "Agree",
                    width: double.infinity,
                    height: 50.h,
                    onPressed: () {
-                     // Call Cubit to proceed
-                     context.read<AddPropertyCubit>().termsAndConditionsAgreeClicked();
+                     // Navigate to Signature page
+                     Navigator.push(
+                       context,
+                       MaterialPageRoute(
+                         builder: (context) => const AddPropertySignaturePage(),
+                       ),
+                     );
                    },
-                   isDisabled: !_isCheck,
                    borderRadius: BorderRadius.circular(16.r),
+                   borderColor: Colors.transparent,
+                   backgroundColor: AppColors.primaryColor,
+                   textColor: Colors.white,
                  ),
+                 12.verticalSpace,
+                 _buildProgressBar(),
                  16.verticalSpace,
-                 const PercentageStepIndicator(
-                    totalSteps: 6,
-                    currentStep: 6,
-                    percentageCompleted: 100, // Final step
-                 ),
-                 8.verticalSpace,
                ],
              ),
           ),
@@ -205,6 +174,14 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Property Access Agreement heading
+        Text(
+          "Property Access Agreement",
+          style: AppTextStyleSU.bold18(
+            const Color(0xFF005CE6),
+          ),
+        ),
+        16.verticalSpace,
         _buildSection("Section 1 - Leased premises",
             "In consideration of the rents, covenants and obligations stipulated here in, the tenant offers to lease from the owner for the tenant's use and occupation as a residential property and for no other purpose, those premises known as and located at the 101-2500 Portland St Mississauga ON L5B 1N4 Canada."),
         _buildSection("Section 2 - Lease terms",
@@ -227,6 +204,27 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
             "This agreement is contingent upon a deep cleaning of all appliances and bathrooms, surface cleaning of all hard surfaces prior to the move-in date. In addition, blinds must be installed in all rooms, and the property should be maintained in a clean and presentable condition."),
         40.verticalSpace,
       ],
+    );
+  }
+
+  Widget _buildProgressBar() {
+    // 5 segments, first 4 active
+    return Row(
+      children: List.generate(5, (index) {
+        final isActive = index <= 3;
+        return Expanded(
+          child: Container(
+            height: 4.h,
+            margin: EdgeInsets.only(right: index < 4 ? 5.w : 0),
+            decoration: BoxDecoration(
+              color: isActive
+                  ? AppColors.primaryColor
+                  : const Color(0xFFE5E7EB),
+              borderRadius: BorderRadius.circular(4.75.r),
+            ),
+          ),
+        );
+      }),
     );
   }
 }

@@ -1,0 +1,638 @@
+import 'dart:ui';
+import 'package:flutter/services.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+
+class PropertyDashboardPage extends StatefulWidget {
+  const PropertyDashboardPage({super.key});
+
+  @override
+  State<PropertyDashboardPage> createState() => _PropertyDashboardPageState();
+}
+
+class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
+  int _selectedStayTab = 0; // 0: Offers, 1: Active, 2: Moved-out
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark, // For iOS
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.white,
+
+        body: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: 120.h), // Add padding for BottomNavBar
+          child: Column(
+            children: [
+              _buildHeader(),
+              _buildBody(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return SizedBox(
+      height: 393.h, // From CSS
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Background Image with Gradient
+          Image.asset(
+            ImagePath.livingSpaceImage,
+            fit: BoxFit.cover,
+            color: const Color(0xFF99A1AF),
+            colorBlendMode: BlendMode.color,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withOpacity(0.1),
+                  Colors.black.withOpacity(0.6),
+                ],
+                stops: const [0.6, 0.8, 1.0],
+              ),
+            ),
+          ),
+          // Status Bar Overlay (Time Battery) - Skipping as it's system UI
+          
+          // AppBar Actions
+          Positioned(
+            top: 60.h,
+            left: 0,
+            right: 0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Back Button
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      width: 48.w,
+                      height: 48.h,
+                      color: Colors.transparent, // Hit test
+                      alignment: Alignment.center,
+                      child: SvgIcon(
+                        assetPath: ImagePath.whiteBackIcon,
+                        color: Colors.white,
+                        height: 20.sp,
+                        width: 20.sp,
+                      ),
+                    ),
+                  ),
+                  // 3 Dots Button
+                  Container(
+                    width: 48.w,
+                    height: 48.h,
+                    color: Colors.transparent,
+                    alignment: Alignment.center,
+                    child: Icon(Icons.more_vert, color: Colors.white, size: 32.sp),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Edit Button
+           Positioned(
+            top: 265.h, // From Figma
+            right: 16.w,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(40.r),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF001D3D).withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(40.r),
+                   border: Border.all(color: Colors.white.withOpacity(0.2)),
+                ),
+                 child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
+                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.edit, color: Colors.white, size: 16.sp),
+                      8.horizontalSpace,
+                      Text(
+                        "Edit",
+                        style: AppTextStyleSU.regular16(Colors.white),
+                      ),
+                    ],
+                   ),
+                 ),
+              ),
+            ),
+          ),
+
+          // Address Overlay
+          Positioned(
+            top: 329.h,
+            left: 0,
+            right: 0,
+            child: ClipRect(
+              child: Container(
+                height: 64.h,
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF001D3D).withOpacity(0.3),
+                ),
+                child: BackdropFilter(
+                   filter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                  child: Row(
+                    children: [
+                      Icon(Icons.location_on_outlined, color: Colors.white, size: 24.sp),
+                      10.horizontalSpace,
+                       Expanded(
+                        child: Text(
+                          "75 Portland St. Mississauga, ON, M5V 2M9, Canada",
+                          style: AppTextStyleSU.regular16(Colors.white).copyWith(
+                            fontSize: 16.sp,
+                            height: 1.2,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBody() {
+    return Container(
+      color: Colors.white, // Background
+      child: Column(
+        children: [
+          // Edit Property Details Section
+          _buildEditDetailsSection(),
+          
+          // Quick Actions (Maintenance, Tours, Services)
+          _buildQuickActions(),
+
+          // Stays Section
+          _buildStaysSection(),
+
+          // Property Transactions
+          _buildTransactionsSection(),
+          
+          // Hire Manager Banner
+          _buildHireManagerBanner(),
+
+          32.verticalSpace,
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEditDetailsSection() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              // Progress Circle
+              SizedBox(
+                width: 40.w,
+                height: 40.h,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                     CircularProgressIndicator(
+                      value: 0.2, // 20%
+                      backgroundColor: const Color(0xFFE5E7EB),
+                      color: const Color(0xFF005CE6),
+                      strokeWidth: 4,
+                    ),
+                    Text(
+                      "20%",
+                      style: AppTextStyleSU.bold10(const Color(0xFF001D3D)),
+                    ),
+                  ],
+                ),
+              ),
+              12.horizontalSpace,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Edit your property details",
+                    style: AppTextStyleSU.regular18(const Color(0xFF001D3D)),
+                  ),
+                  2.verticalSpace,
+                  Text(
+                    "Add photos, features & more.",
+                    style: AppTextStyleSU.regular14(const Color(0xFF6A7282)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          SvgIcon(
+            assetPath: ImagePath.pencilIcon,
+            color: const Color(0xFF001D3D),
+            height: 28.sp,
+            width: 28.sp,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActions() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _buildQuickActionItem("Maintenance", ImagePath.maintenanceToolIcon),
+          _buildQuickActionItem("Tours", ImagePath.ownerCalenderIcon),
+          _buildQuickActionItem("Services", ImagePath.serviceCartIcon),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActionItem(String label, String iconPath) {
+    return Container(
+      width: 104.w, // Slightly wider to fit text if needed
+      height: 104.w, // Square aspect ratio
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: const Color(0xFFF3F4F6)),
+        boxShadow: [
+           BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SvgIcon(
+            assetPath: iconPath,
+            color: const Color(0xFF001D3D),
+            height: 32.sp,
+            width: 32.sp,
+          ),
+          18.verticalSpace,
+          Text(
+            label,
+            style: AppTextStyleSU.medium14(const Color(0xFF6A7282)),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStaysSection() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Stays",
+                style: AppTextStyleSU.bold20(const Color(0xFF001D3D)).copyWith(fontWeight: FontWeight.w700),
+              ),
+              Icon(Icons.arrow_forward_ios, size: 16.sp, color: const Color(0xFF001D3D)),
+            ],
+          ),
+          16.verticalSpace,
+          // Tabs
+          Row(
+            children: [
+              _buildTab("Offers", 0),
+              _buildTab("Active", 1),
+              _buildTab("Moved-out", 2),
+            ],
+          ),
+          24.verticalSpace,
+          // Content
+          Center(
+            child: Text(
+              "No offers yet",
+              style: AppTextStyleSU.regular18(const Color(0xFF6A7282)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTab(String title, int index) {
+    final isSelected = _selectedStayTab == index;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _selectedStayTab = index;
+        });
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          border: isSelected ? Border(bottom: BorderSide(color: const Color(0xFF001D3D), width: 2.h)) : null,
+        ),
+        child: Text(
+          title,
+          style: isSelected
+              ? AppTextStyleSU.bold18(const Color(0xFF001D3D)).copyWith(fontWeight: FontWeight.w700)
+              : AppTextStyleSU.regular18(const Color(0xFF6A7282)),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTransactionsSection() {
+    return Padding(
+       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+            Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                   SvgIcon(
+                    assetPath: ImagePath.lineGraphIcon,
+                    color: const Color(0xFF001D3D),
+                    height: 24.sp,
+                    width: 24.sp,
+                  ),
+                   20.horizontalSpace,
+                   Text(
+                    "Property Transactions",
+                    style: AppTextStyleSU.regular20(const Color(0xFF001D3D)),
+                  ),
+                ],
+              ),
+              Icon(Icons.arrow_forward_ios, size: 16.sp, color: const Color(0xFF001D3D)),
+            ],
+          ),
+          8.verticalSpace,
+           Text(
+            "Transactions will appear once rent or expenses are processed.",
+            style: AppTextStyleSU.regular16(const Color(0xFF6A7282)),
+          ),
+          24.verticalSpace,
+
+          // Summary Card
+          Container(
+             padding: EdgeInsets.all(16.w),
+             decoration: BoxDecoration(
+               color: Colors.white,
+               borderRadius: BorderRadius.circular(16.r),
+               border: Border.all(color: const Color(0xFFF3F4F6)),
+             ), 
+             child: Column(
+               children: [
+                 // Net Income
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                   children: [
+                     Column(
+                       crossAxisAlignment: CrossAxisAlignment.start,
+                       children: [
+                         Text("Net income", style: AppTextStyleSU.regular14(const Color(0xFF727B8C))),
+                         4.verticalSpace,
+                         Text("\$0", style: AppTextStyleSU.regular24(const Color(0xFF001D3D))),
+                       ],
+                     ),
+                   ],
+                 ),
+                 16.verticalSpace,
+                 // Income & Expenses
+                 Row(
+                   children: [
+                     Expanded(
+                       child: Column(
+                         crossAxisAlignment: CrossAxisAlignment.start,
+                         children: [
+                           Text("Income", style: AppTextStyleSU.regular14(const Color(0xFF727B8C))),
+                           4.verticalSpace,
+                           Text("\$0.00", style: AppTextStyleSU.regular20(const Color(0xFF005CE6))),
+                         ],
+                       ),
+                     ),
+                      Expanded(
+                       child: Column(
+                         crossAxisAlignment: CrossAxisAlignment.start,
+                         children: [
+                           Text("Expenses", style: AppTextStyleSU.regular14(const Color(0xFF727B8C))),
+                           4.verticalSpace,
+                           Text("\$0.00", style: AppTextStyleSU.regular20(const Color(0xFFE7000B))),
+                         ],
+                       ),
+                     ),
+                   ],
+                 ),
+                 34.verticalSpace,
+                 // Chart Placeholder
+                 // Chart
+                 SizedBox(
+                   height: 220.h,
+                   width: double.infinity,
+                   child: LineChart(
+                     LineChartData(
+                       gridData: FlGridData(
+                         show: true,
+                         drawVerticalLine: false,
+                         horizontalInterval: 1,
+                         getDrawingHorizontalLine: (value) {
+                           return FlLine(
+                             color: const Color(0xFFF3F4F6),
+                             strokeWidth: 1,
+                           );
+                         },
+                       ),
+                       titlesData: FlTitlesData(
+                         show: true,
+                         rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                         bottomTitles: AxisTitles(
+                           sideTitles: SideTitles(
+                             showTitles: true,
+                             reservedSize: 32,
+                             interval: 1,
+                             getTitlesWidget: (value, meta) {
+                               const style = TextStyle(
+                                 color: Color(0xFF6A7282),
+                                 fontWeight: FontWeight.w400,
+                                 fontSize: 12,
+                               );
+                               String text;
+                               switch (value.toInt()) {
+                                 case 0:
+                                   text = 'Mar';
+                                   break;
+                                 case 1:
+                                   text = 'Apr';
+                                   break;
+                                 case 2:
+                                   text = 'May';
+                                   break;
+                                 case 3:
+                                   text = 'Jun';
+                                   break;
+                                 case 4:
+                                   text = 'Jul';
+                                   break;
+                                 case 5:
+                                   text = 'Aug';
+                                   break;
+                                 default:
+                                   return Container();
+                               }
+                               return Text(text, style: style);                             },
+                           ),
+                         ),
+                         leftTitles: AxisTitles(
+                           sideTitles: SideTitles(
+                             showTitles: true,
+                             interval: 1,
+                             getTitlesWidget: (value, meta) {
+                               const style = TextStyle(
+                                 color: Color(0xFF6A7282),
+                                 fontWeight: FontWeight.w400,
+                                 fontSize: 12,
+                               );
+                               String text;
+                               switch (value.toInt()) {
+                                 case 1:
+                                   text = '\$1k';
+                                   break;
+                                 case 2:
+                                   text = '\$2k';
+                                   break;
+                                 case 3:
+                                   text = '\$3k';
+                                   break;
+                                 case 4:
+                                   text = '\$4k';
+                                   break;
+                                 default:
+                                   return Container();
+                               }
+                               return Text(text, style: style, textAlign: TextAlign.left);
+                             },
+                             reservedSize: 40,
+                           ),
+                         ),
+                       ),
+                       borderData: FlBorderData(show: false),
+                       minX: 0,
+                       maxX: 5,
+                       minY: 0,
+                       maxY: 4,
+                       lineBarsData: [],
+                     ),
+                   ),
+                 ),
+                
+               ],
+             ),
+          ),
+             16.verticalSpace,
+         ],
+       ),
+    );
+  }
+
+  Widget _buildHireManagerBanner() {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.all(24.w),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24.r),
+        gradient: LinearGradient(
+          colors: [
+            const Color(0xFFD9E8FF).withOpacity(0.4),
+            const Color(0xFFB4D4FE).withOpacity(0.4),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Hire a Manager today!",
+            style: AppTextStyleSU.semiBold18(const Color(0xFF001D3D)),
+          ),
+          12.verticalSpace,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  "• End-to-end correspondence\n• On-time rent collection\n• Regular checks and maintenance\n• Legal support & rental guarantee",
+                  style: AppTextStyleSU.regular16(const Color(0xFF6A7282)).copyWith(height: 1.4),
+                ),
+              ),
+              // Building Icon Placeholder
+              Icon(Icons.location_city, size: 60.sp, color: Colors.white), 
+            ],
+          ),
+          16.verticalSpace,
+           Row(
+            children: [
+              Text(
+                "Learn more",
+                style: AppTextStyleSU.semiBold16(const Color(0xFF005CE6)),
+              ),
+              Spacer(),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 12.h),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12.r),
+                   border: Border.all(color: const Color(0xFF001D3D), width: 1.5),
+                ),
+                child: Text(
+                  "Hire Us!",
+                  style: AppTextStyleSU.semiBold16(const Color(0xFF001D3D)),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+
+}

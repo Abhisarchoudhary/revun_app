@@ -7,12 +7,10 @@ class KeyAccessState {
   final String? lockboxZoomedPhotoURL;
 
   int get totalKeysProvided =>
-      keysProvided
-          ?.where(
-            (key) =>
-                key?.locations != null && key?.locations?.isNotEmpty == true,
-          )
-          .length ??
+      keysProvided?.fold<int>(
+        0,
+        (sum, key) => sum + (key?.locations?.length ?? 0),
+      ) ??
       0;
 
   KeyAccessState({

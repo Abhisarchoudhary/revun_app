@@ -529,8 +529,8 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                 16.verticalSpace,
                 PercentageStepIndicator(
                   currentStep: 1,
-                  totalSteps: 6,
-                  percentageCompleted: 50,
+                  totalSteps: 5,
+                  percentageCompleted: 100,
                 ),
                 24.verticalSpace,
                 ],

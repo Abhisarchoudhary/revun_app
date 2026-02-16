@@ -218,6 +218,40 @@ class ImagePath {
   static const String paymentImage = '$_imagePath/payment_image.png';
   static const String modernHouse = '$_imagePath/add_property/modern_house.png';
 
+  // Listing Option
+  static const String listingMlsImage =
+      '$_imagePath/add_property/lms.png';
+  static const String listingConsultationImage =
+      '$_imagePath/add_property/consultation.png';
+
+  // Ownership
+  static const String personallyOwnedImage =
+      '$_imagePath/add_property/personally-owned.png';
+  static const String companyOwnedImage =
+      '$_imagePath/add_property/company-owned.png';
+
+  // Signature
+  static const String signatureSignImage =
+      '$_imagePath/add_property/signature-sign.png';
+
+  // Congratulations
+  static const String livingSpaceImage =
+      '$_imagePath/add_property/living-space.png';
+
+  // Featured Services
+  static const String serviceTenantPlacement =
+      '$_imagePath/add_property/tenant-pace.png';
+  static const String servicePropertyManagement =
+      '$_imagePath/add_property/property-manage.png';
+  static const String servicePropertySale =
+      '$_imagePath/add_property/property-sale.png';
+
+  // Schedule - Call Options
+  static const String scheduleVoiceCall =
+      '$_imagePath/add_property/voice-call.png';
+  static const String scheduleVideoCall =
+      '$_imagePath/add_property/video-call.png';
+
   // Payment Logos
   static const String googlePayLogo = '$_imagePath/payment/google_pay.png';
   static const String visaLogo = '$_imagePath/payment/visa.png';
@@ -291,6 +325,7 @@ class ImagePath {
   static const String googleIcon = '$_svgIconPath/google_icon.svg';
   static const String appleIcon = '$_svgIconPath/apple_icon.svg';
   static const String editIcon = '$_svgIconPath/edit_icon.svg';
+  static const String pencilIcon = '$_svgIconPath/pencil.svg';
   static const String editCircleIcon = '$_svgIconPath/edit_circle_icon.svg';
   static const String facebookIcon = '$_svgIconPath/facebook_icon.svg';
   static const String emailIcon = '$_svgIconPath/email_icon.svg';
@@ -743,6 +778,11 @@ class ImagePath {
       '$_svgIconPath/owner_calender_icon.svg';
   static const String documentAndMediaIcon =
       '$_svgIconPath/document_and_media_icon.svg';
+  static const String whiteBackIcon = '$_svgIconPath/white-back.svg';
+  static const String lineGraphIcon = '$_svgIconPath/line-graph.svg';
+  static const String maintenanceToolIcon = '$_svgIconPath/tool-02.svg';
+  static const String serviceCartIcon =
+      '$_svgIconPath/bitcoin-icons_cart-outline.svg';
   static const String muteIcon = '$_svgIconPath/mute_icon.svg';
   static const String careersIcon = '$_svgIconPath/careers_icon.svg';
   static const String helpIcon = '$_svgIconPath/help_icon.svg';
