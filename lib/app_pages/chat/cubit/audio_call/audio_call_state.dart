@@ -55,6 +55,7 @@ class AudioCallState extends Equatable {
   final bool isVideoOn;
   final bool isVideoCall;
   final bool isCameraFlipped;
+  final bool isScreenSharing;
   final int callDurationSeconds;
   final String? errorMessage;
 
@@ -77,6 +78,7 @@ class AudioCallState extends Equatable {
     this.isVideoOn = false,
     this.isVideoCall = false,
     this.isCameraFlipped = false,
+    this.isScreenSharing = false,
     this.callDurationSeconds = 0,
     this.errorMessage,
     this.isGroupCall = false,
@@ -113,6 +115,7 @@ class AudioCallState extends Equatable {
     bool? isVideoOn,
     bool? isVideoCall,
     bool? isCameraFlipped,
+    bool? isScreenSharing,
     int? callDurationSeconds,
     String? errorMessage,
     bool? isGroupCall,
@@ -129,6 +132,7 @@ class AudioCallState extends Equatable {
       isVideoOn: isVideoOn ?? this.isVideoOn,
       isVideoCall: isVideoCall ?? this.isVideoCall,
       isCameraFlipped: isCameraFlipped ?? this.isCameraFlipped,
+      isScreenSharing: isScreenSharing ?? this.isScreenSharing,
       callDurationSeconds: callDurationSeconds ?? this.callDurationSeconds,
       errorMessage: errorMessage,
       isGroupCall: isGroupCall ?? this.isGroupCall,
@@ -148,6 +152,7 @@ class AudioCallState extends Equatable {
     isVideoOn,
     isVideoCall,
     isCameraFlipped,
+    isScreenSharing,
     callDurationSeconds,
     errorMessage,
     isGroupCall,
