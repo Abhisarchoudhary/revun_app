@@ -11,6 +11,7 @@ import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/roommate_loading_dialog.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/navigation.dart';
@@ -243,6 +244,8 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   Widget _buildFiveCardsGrid(BuildContext context) {
+    double firstRowCardWidth = (getScreenWidth() - 74)/3;
+    double secondRowCardWidth = (getScreenWidth() - 59)/2;
     return Column(
       children: [
         Row(
@@ -250,9 +253,8 @@ class _ProfileViewState extends State<ProfileView> {
             _buildCard(
               context,
               icon: ImagePath.myStays,
-              width: 110.w,
+              width: firstRowCardWidth.w,
               title: "My stays",
-
               onTap: () {
                 if (token == null) {
                   Navigator.push(
@@ -271,7 +273,7 @@ class _ProfileViewState extends State<ProfileView> {
             _buildCard(
               context,
               icon: ImagePath.myEvents,
-              width: 110.w,
+              width: firstRowCardWidth.w,
               title: "My Events",
               isSelected: _selectedCard == "My Events",
               onTap: () {
@@ -282,9 +284,8 @@ class _ProfileViewState extends State<ProfileView> {
             _buildCard(
               context,
               icon: ImagePath.roommates,
-              width: 110.w,
+              width: firstRowCardWidth.w,
               title: "Roommates",
-
               onTap: () async {
                 if (token == null) {
                   Navigator.push(
@@ -314,15 +315,14 @@ class _ProfileViewState extends State<ProfileView> {
             ),
           ],
         ),
-        18.verticalSpace,
+        16.verticalSpace,
         Row(
           children: [
             _buildCard(
               context,
               icon: ImagePath.myInvestments,
-              width: 173.w,
+              width: secondRowCardWidth.w,
               title: "My Investments",
-
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.myInvestmentsView);
               },
@@ -332,7 +332,7 @@ class _ProfileViewState extends State<ProfileView> {
             _buildCard(
               context,
               icon: ImagePath.listAProperty,
-              width: 173.w,
+              width: secondRowCardWidth.w,
               title: "List a property",
               onTap: () {
                 Navigator.push(
@@ -716,11 +716,7 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _menuItem(
-    String title,
-    String iconPath, {
-    VoidCallback? onTap,
-  }) {
+  Widget _menuItem(String title, String iconPath, {VoidCallback? onTap}) {
     return InkWell(
       onTap: () {
         onTap?.call();
