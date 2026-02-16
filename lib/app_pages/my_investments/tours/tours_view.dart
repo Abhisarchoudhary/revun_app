@@ -53,7 +53,7 @@ class _ToursViewState extends State<ToursView> {
               24.verticalSpace,
               Text(
                 "No tour request yet",
-                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                style: AppTextStyleSU.semiBold18(AppColors.secondaryText),
               ),
               24.verticalSpace,
               _findRightTenant(),
