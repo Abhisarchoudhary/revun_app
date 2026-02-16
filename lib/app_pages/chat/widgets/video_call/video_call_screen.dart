@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +15,6 @@ import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 /// Video call screen that handles incoming, outgoing, and active video call states.
 /// Supports both 1-on-1 and group video calls with dynamic grid layout.
-/// Reuses AudioCallCubit with isVideoCall: true for call lifecycle management.
 class VideoCallScreen extends StatelessWidget {
   final AudioCallParticipant participant;
   final bool isOutgoing;
@@ -82,7 +83,7 @@ class _VideoCallScreenBody extends StatelessWidget {
         }
 
         return Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: const Color(0xFF111111),
           body: SafeArea(
             child:
                 state.phase == CallPhase.incoming
@@ -100,14 +101,14 @@ class _VideoCallScreenBody extends StatelessWidget {
 
   Widget _buildLoadingScreen() {
     return const Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0xFF111111),
       body: Center(child: CircularProgressIndicator(color: Colors.white)),
     );
   }
 
   Widget _buildErrorScreen(BuildContext context, String errorMessage) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF111111),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -140,7 +141,10 @@ class _VideoCallScreenBody extends StatelessWidget {
   }
 }
 
-/// UI for incoming video calls
+// ---------------------------------------------------------------------------
+// Incoming / Outgoing UI (unchanged logic)
+// ---------------------------------------------------------------------------
+
 class _IncomingVideoCallUI extends StatelessWidget {
   final ValueChanged<String>? onDeclineWithMessage;
 
@@ -184,7 +188,6 @@ class _IncomingVideoCallUI extends StatelessWidget {
           ),
         ],
         const Spacer(flex: 3),
-        // Decline with message
         GestureDetector(
           onTap: () async {
             final message = await showDeclineMessageDialog(context);
@@ -218,7 +221,6 @@ class _IncomingVideoCallUI extends StatelessWidget {
           ),
         ),
         SizedBox(height: 32.h),
-        // Accept / Reject buttons
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 48.w),
           child: Row(
@@ -247,7 +249,6 @@ class _IncomingVideoCallUI extends StatelessWidget {
   }
 }
 
-/// UI for outgoing video calls (ringing)
 class _OutgoingVideoCallUI extends StatelessWidget {
   const _OutgoingVideoCallUI();
 
@@ -271,7 +272,6 @@ class _OutgoingVideoCallUI extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         if (state.isGroupCall) ...[
-          // Show multiple avatars for group call
           _GroupAvatarRow(participants: state.groupParticipants),
         ] else ...[
           _CallAvatar(
@@ -303,35 +303,36 @@ class _OutgoingVideoCallUI extends StatelessWidget {
   }
 }
 
-/// Shows a row of participant avatars for outgoing group calls
 class _GroupAvatarRow extends StatelessWidget {
   final List<AudioCallParticipant> participants;
-
   const _GroupAvatarRow({required this.participants});
 
   @override
   Widget build(BuildContext context) {
-    final displayParticipants = participants.take(4).toList();
-
+    final display = participants.take(4).toList();
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children:
-          displayParticipants.map((p) {
-            return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4.w),
-              child: _CallAvatar(
-                name: p.name,
-                avatarUrl: p.avatarUrl,
-                size: 72,
-              ),
-            );
-          }).toList(),
+          display
+              .map(
+                (p) => Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.w),
+                  child: _CallAvatar(
+                    name: p.name,
+                    avatarUrl: p.avatarUrl,
+                    size: 72,
+                  ),
+                ),
+              )
+              .toList(),
     );
   }
 }
 
-/// UI for active video calls with live video feeds.
-/// Handles both 1-on-1 and group calls with dynamic grid layout.
+// ---------------------------------------------------------------------------
+// Active Video Call UI
+// ---------------------------------------------------------------------------
+
 class _ActiveVideoCallUI extends StatelessWidget {
   const _ActiveVideoCallUI();
 
@@ -347,11 +348,13 @@ class _ActiveVideoCallUI extends StatelessWidget {
       );
     }
 
-    return Stack(
+    return Column(
       children: [
-        // Video content area
-        Positioned.fill(
-          bottom: 100.h,
+        // ── Top bar ──
+        _TopBar(state: state, call: call),
+
+        // ── Video area (takes all remaining space) ──
+        Expanded(
           child: _VideoContentArea(
             call: call,
             participant: state.participant,
@@ -362,77 +365,9 @@ class _ActiveVideoCallUI extends StatelessWidget {
           ),
         ),
 
-        // Top bar with duration and participant count
-        Positioned(
-          top: 16.h,
-          left: 16.w,
-          right: 16.w,
-          child: Row(
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: Colors.black45,
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 8.r,
-                      height: 8.r,
-                      decoration: const BoxDecoration(
-                        color: AppColors.errorColor,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      state.formattedDuration,
-                      style: AppTextStyleSU.medium14(Colors.white),
-                    ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              if (state.isGroupCall)
-                StreamBuilder<CallState>(
-                  stream: call.state.valueStream,
-                  initialData: call.state.value,
-                  builder: (context, snapshot) {
-                    final count = snapshot.data?.callParticipants.length ?? 0;
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 6.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black45,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.people, color: Colors.white, size: 16.sp),
-                          SizedBox(width: 6.w),
-                          Text(
-                            '$count',
-                            style: AppTextStyleSU.medium14(Colors.white),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-            ],
-          ),
-        ),
-
-        // Bottom controls
-        Positioned(
-          bottom: 32.h,
-          left: 0,
-          right: 0,
+        // ── Bottom controls ──
+        Padding(
+          padding: EdgeInsets.only(top: 8.h, bottom: 16.h),
           child: _VideoCallControls(
             isMuted: state.isMuted,
             isSpeakerOn: state.isSpeakerOn,
@@ -449,7 +384,85 @@ class _ActiveVideoCallUI extends StatelessWidget {
   }
 }
 
-/// Decides between 1-on-1 view (remote full screen + local PIP) and group grid view
+/// Duration badge + participant count
+class _TopBar extends StatelessWidget {
+  final AudioCallState state;
+  final Call call;
+  const _TopBar({required this.state, required this.call});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      child: Row(
+        children: [
+          // Duration pill
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+            decoration: BoxDecoration(
+              color: Colors.black45,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 8.r,
+                  height: 8.r,
+                  decoration: const BoxDecoration(
+                    color: AppColors.errorColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Text(
+                  state.formattedDuration,
+                  style: AppTextStyleSU.medium14(Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const Spacer(),
+          // Participant count (group only)
+          if (state.isGroupCall)
+            StreamBuilder<CallState>(
+              stream: call.state.valueStream,
+              initialData: call.state.value,
+              builder: (context, snapshot) {
+                final count = snapshot.data?.callParticipants.length ?? 0;
+                return Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 6.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black45,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.people, color: Colors.white, size: 16.sp),
+                      SizedBox(width: 6.w),
+                      Text(
+                        '$count',
+                        style: AppTextStyleSU.medium14(Colors.white),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Video content area – decides 1-on-1 vs group layout
+// ---------------------------------------------------------------------------
+
 class _VideoContentArea extends StatelessWidget {
   final Call call;
   final AudioCallParticipant participant;
@@ -474,9 +487,7 @@ class _VideoContentArea extends StatelessWidget {
       initialData: call.state.value,
       builder: (context, snapshot) {
         final callState = snapshot.data;
-        if (callState == null) {
-          return _buildWaitingScreen();
-        }
+        if (callState == null) return _buildWaitingScreen();
 
         final allParticipants = callState.callParticipants;
         final remoteParticipants =
@@ -485,12 +496,9 @@ class _VideoContentArea extends StatelessWidget {
             .cast<CallParticipantState?>()
             .firstWhere((p) => p != null && p.isLocal, orElse: () => null);
 
-        // No remote participants yet - show waiting screen
-        if (remoteParticipants.isEmpty) {
-          return _buildWaitingScreen();
-        }
+        if (remoteParticipants.isEmpty) return _buildWaitingScreen();
 
-        // Group call with multiple remote participants: grid layout
+        // Group call OR multiple remote participants → grid
         if (remoteParticipants.length > 1 || isGroupCall) {
           return _GroupVideoGrid(
             call: call,
@@ -500,7 +508,7 @@ class _VideoContentArea extends StatelessWidget {
           );
         }
 
-        // 1-on-1 call: full screen remote + PIP local
+        // 1-on-1: full-screen remote + floating PIP
         return Stack(
           children: [
             Positioned.fill(
@@ -508,8 +516,8 @@ class _VideoContentArea extends StatelessWidget {
             ),
             if (isVideoOn && localParticipant != null)
               Positioned(
-                top: 60.h,
-                right: 16.w,
+                top: 8.h,
+                right: 12.w,
                 child: _LocalVideoPreview(call: call),
               ),
           ],
@@ -561,8 +569,21 @@ class _VideoContentArea extends StatelessWidget {
   }
 }
 
-/// Dynamic grid layout for group video calls.
-/// Adapts columns/rows based on participant count, similar to the React web app.
+// ---------------------------------------------------------------------------
+// Group video grid – proper row/column layout
+// ---------------------------------------------------------------------------
+
+/// Calculates (columns, rows) for [count] participants.
+(int cols, int rows) _gridDimensions(int count) {
+  if (count <= 1) return (1, 1);
+  if (count == 2) return (2, 1);
+  if (count <= 4) return (2, 2);
+  if (count <= 6) return (3, 2);
+  if (count <= 9) return (3, 3);
+  // 10+: 4 columns
+  return (4, (count / 4).ceil());
+}
+
 class _GroupVideoGrid extends StatelessWidget {
   final Call call;
   final List<CallParticipantState> remoteParticipants;
@@ -578,79 +599,88 @@ class _GroupVideoGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Build the full list: all remote participants + local participant
     final allParticipants = <CallParticipantState>[
       ...remoteParticipants,
       if (localParticipant != null) localParticipant!,
     ];
-
-    final totalCount = allParticipants.length;
-
-    // Determine grid dimensions based on participant count
-    // Matches the React web app logic:
-    // <= 2: side by side (1 col each or 2 cols)
-    // <= 4: 2x2 grid
-    // <= 6: 2x3 grid
-    // <= 9: 3x3 grid
-    // > 9: 4 columns
-    final int crossAxisCount;
-    if (totalCount <= 1) {
-      crossAxisCount = 1;
-    } else if (totalCount <= 2) {
-      crossAxisCount = 2;
-    } else if (totalCount <= 4) {
-      crossAxisCount = 2;
-    } else if (totalCount <= 9) {
-      crossAxisCount = 3;
-    } else {
-      crossAxisCount = 4;
-    }
-
-    final rows = (totalCount / crossAxisCount).ceil();
+    final total = allParticipants.length;
+    final (cols, rows) = _gridDimensions(total);
+    const double gap = 6;
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final availableWidth = constraints.maxWidth;
-        final availableHeight = constraints.maxHeight;
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+        final tileW = (w - gap * (cols + 1)) / cols;
+        final tileH = (h - gap * (rows + 1)) / rows;
 
-        // Calculate tile dimensions to fill available space with proper aspect ratio
-        final tileWidth =
-            (availableWidth - (crossAxisCount - 1) * 4) / crossAxisCount;
-        final tileHeight = (availableHeight - (rows - 1) * 4) / rows;
+        // Build row-by-row so we can center the last (possibly incomplete) row
+        final List<Widget> rowWidgets = [];
+        for (var r = 0; r < rows; r++) {
+          final start = r * cols;
+          final end = min(start + cols, total);
+          final rowItems = allParticipants.sublist(start, end);
+          final isLastRow = r == rows - 1;
+          final isIncomplete = rowItems.length < cols;
+
+          final tiles =
+              rowItems.map((p) {
+                final isLocal = p.isLocal;
+                final name =
+                    isLocal ? 'You' : (p.name.isNotEmpty ? p.name : p.userId);
+
+                return SizedBox(
+                  width: tileW,
+                  height: tileH,
+                  child: _ParticipantTile(
+                    call: call,
+                    participant: p,
+                    name: name,
+                    isLocal: isLocal,
+                    isAudioMuted: !p.isAudioEnabled,
+                    isSelfMuted: isLocal && isMuted,
+                  ),
+                );
+              }).toList();
+
+          rowWidgets.add(
+            Row(
+              mainAxisAlignment:
+                  isLastRow && isIncomplete
+                      ? MainAxisAlignment.center
+                      : MainAxisAlignment.center,
+              children: _interleave(tiles, SizedBox(width: gap)),
+            ),
+          );
+        }
 
         return Padding(
-          padding: EdgeInsets.all(4.r),
-          child: Wrap(
-            spacing: 4.r,
-            runSpacing: 4.r,
-            children:
-                allParticipants.map((p) {
-                  final isLocal = p.isLocal;
-                  final name =
-                      isLocal ? 'You' : (p.name.isNotEmpty ? p.name : p.userId);
-                  final isAudioMuted = !p.isAudioEnabled;
-
-                  return SizedBox(
-                    width: tileWidth,
-                    height: tileHeight,
-                    child: _ParticipantTile(
-                      call: call,
-                      participant: p,
-                      name: name,
-                      isLocal: isLocal,
-                      isAudioMuted: isAudioMuted,
-                      isSelfMuted: isLocal && isMuted,
-                    ),
-                  );
-                }).toList(),
+          padding: EdgeInsets.all(gap),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: _interleave(rowWidgets, SizedBox(height: gap)),
           ),
         );
       },
     );
   }
+
+  /// Inserts [separator] between every element of [items].
+  List<Widget> _interleave(List<Widget> items, Widget separator) {
+    if (items.length <= 1) return items;
+    final result = <Widget>[];
+    for (var i = 0; i < items.length; i++) {
+      result.add(items[i]);
+      if (i < items.length - 1) result.add(separator);
+    }
+    return result;
+  }
 }
 
-/// A single participant tile in the group call grid
+// ---------------------------------------------------------------------------
+// Participant tile
+// ---------------------------------------------------------------------------
+
 class _ParticipantTile extends StatelessWidget {
   final Call call;
   final CallParticipantState participant;
@@ -689,16 +719,16 @@ class _ParticipantTile extends StatelessWidget {
             else
               _buildAvatarFallback(),
 
-            // Name badge at bottom left
+            // Name + mute badge
             Positioned(
-              bottom: 8.r,
-              left: 8.r,
+              bottom: 6.r,
+              left: 6.r,
+              right: 6.r,
               child: Row(
-                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isAudioMuted || isSelfMuted)
                     Container(
-                      padding: EdgeInsets.all(4.r),
+                      padding: EdgeInsets.all(3.r),
                       margin: EdgeInsets.only(right: 4.w),
                       decoration: const BoxDecoration(
                         color: AppColors.errorColor,
@@ -707,23 +737,29 @@ class _ParticipantTile extends StatelessWidget {
                       child: Icon(
                         Icons.mic_off,
                         color: Colors.white,
-                        size: 12.sp,
+                        size: 10.sp,
                       ),
                     ),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black54,
-                      borderRadius: BorderRadius.circular(6.r),
-                    ),
-                    child: Text(
-                      name,
-                      style: AppTextStyleSU.regular12(Colors.white),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  Flexible(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 6.w,
+                        vertical: 3.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black54,
+                        borderRadius: BorderRadius.circular(4.r),
+                      ),
+                      child: Text(
+                        name,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],
@@ -744,7 +780,7 @@ class _ParticipantTile extends StatelessWidget {
       color: const Color(0xFF1E1E2E),
       child: Center(
         child: CircleAvatar(
-          radius: 32.r,
+          radius: 28.r,
           backgroundColor: AppColors.secondaryText,
           backgroundImage:
               (participant.image ?? '').isNotEmpty
@@ -755,7 +791,7 @@ class _ParticipantTile extends StatelessWidget {
                   ? Text(
                     initials,
                     style: TextStyle(
-                      fontSize: 20.sp,
+                      fontSize: 18.sp,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
@@ -767,7 +803,10 @@ class _ParticipantTile extends StatelessWidget {
   }
 }
 
-/// Renders the remote participant's video or avatar fallback (1-on-1 calls)
+// ---------------------------------------------------------------------------
+// 1-on-1 helpers (remote full-screen + local PIP)
+// ---------------------------------------------------------------------------
+
 class _RemoteVideoView extends StatelessWidget {
   final Call call;
   final AudioCallParticipant participant;
@@ -781,13 +820,9 @@ class _RemoteVideoView extends StatelessWidget {
       initialData: call.state.value,
       builder: (context, snapshot) {
         final callState = snapshot.data;
-        if (callState == null) {
-          return _buildAvatarFallback();
-        }
+        if (callState == null) return _buildAvatarFallback();
 
-        // Find the remote participant
-        final participants = callState.callParticipants;
-        final remoteParticipant = participants
+        final remoteParticipant = callState.callParticipants
             .cast<CallParticipantState?>()
             .firstWhere((p) => p != null && !p.isLocal, orElse: () => null);
 
@@ -827,10 +862,8 @@ class _RemoteVideoView extends StatelessWidget {
   }
 }
 
-/// Floating local video preview (picture-in-picture) for 1-on-1 calls
 class _LocalVideoPreview extends StatelessWidget {
   final Call call;
-
   const _LocalVideoPreview({required this.call});
 
   @override
@@ -849,14 +882,14 @@ class _LocalVideoPreview extends StatelessWidget {
         if (localParticipant == null) return const SizedBox.shrink();
 
         return Container(
-          width: 120.w,
-          height: 160.h,
+          width: 100.w,
+          height: 140.h,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(color: Colors.white24, width: 1),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.3),
+                color: Colors.black.withValues(alpha: 0.4),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -872,7 +905,7 @@ class _LocalVideoPreview extends StatelessWidget {
                 (_) => Container(
                   color: Colors.grey[800],
                   child: const Center(
-                    child: Icon(Icons.person, color: Colors.white54, size: 40),
+                    child: Icon(Icons.person, color: Colors.white54, size: 36),
                   ),
                 ),
           ),
@@ -882,7 +915,10 @@ class _LocalVideoPreview extends StatelessWidget {
   }
 }
 
-/// Video call control buttons
+// ---------------------------------------------------------------------------
+// Controls
+// ---------------------------------------------------------------------------
+
 class _VideoCallControls extends StatelessWidget {
   final bool isMuted;
   final bool isSpeakerOn;
@@ -954,7 +990,6 @@ class _VideoCallControls extends StatelessWidget {
   }
 }
 
-/// Control button for video call
 class _ControlButton extends StatelessWidget {
   final IconData icon;
   final bool isActive;
@@ -987,7 +1022,10 @@ class _ControlButton extends StatelessWidget {
   }
 }
 
-/// Avatar for call screens (white theme for dark backgrounds)
+// ---------------------------------------------------------------------------
+// Shared small widgets
+// ---------------------------------------------------------------------------
+
 class _CallAvatar extends StatelessWidget {
   final String name;
   final String? avatarUrl;
@@ -998,13 +1036,12 @@ class _CallAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final initials = getInitials(name);
-
     return Container(
       width: size.r,
       height: size.r,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.white24, width: 4.r),
+        border: Border.all(color: Colors.white24, width: 3.r),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.2),
@@ -1034,7 +1071,6 @@ class _CallAvatar extends StatelessWidget {
   }
 }
 
-/// Call action button (accept/decline/end)
 class _CallActionButton extends StatelessWidget {
   final VoidCallback onTap;
   final IconData icon;
