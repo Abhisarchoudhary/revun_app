@@ -129,7 +129,9 @@ class _LoginViewState extends State<LoginView> {
                       alignment: Alignment.centerLeft,
                       child: Text(
                         'Phone number',
-                        style: AppTextStyleSU.regular16(AppColors.secondaryText).copyWith(letterSpacing: .32),
+                        style: AppTextStyleSU.regular16(
+                          AppColors.secondaryText,
+                        ).copyWith(letterSpacing: .32),
                       ),
                     ),
                     4.verticalSpace,
@@ -151,23 +153,55 @@ class _LoginViewState extends State<LoginView> {
                                       AppColors.primaryText,
                                     ),
                                     listTileDivider: Container(),
-                                    listTilePadding: EdgeInsets.symmetric(horizontal: 8,vertical: 10),
-                                    searchFieldCursorColor: AppColors.primaryColor,
-                                    padding: EdgeInsets.symmetric(horizontal: 16,vertical: 16),
+                                    listTilePadding: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 10,
+                                    ),
+                                    searchFieldCursorColor:
+                                        AppColors.primaryColor,
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 16,
+                                    ),
                                     searchFieldInputDecoration: InputDecoration(
-                                      border: OutlineInputBorder(borderSide: BorderSide(color: AppColors.fieldBorderColor)),
-                                      hintText: 'Search',
-                                      hintStyle: AppTextStyleSU.regular18(AppColors.primaryText.withOpacity(.3)),
-                                      prefixIcon: Padding(
-                                        padding: const EdgeInsets.only(left: 16.0,bottom: 2),
-                                        child: SvgIcon(assetPath: ImagePath.searchGreyIcon,height: 16.h,width: 16.w),
+                                      border: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: AppColors.fieldBorderColor,
+                                        ),
                                       ),
-                                      prefixIconConstraints: BoxConstraints(maxWidth: 42,minWidth: 38),
-                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: AppColors.fieldBorderColor)),
-                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: AppColors.fieldBorderColor)),
-                                    )
+                                      hintText: 'Search',
+                                      hintStyle: AppTextStyleSU.regular18(
+                                        AppColors.primaryText.withOpacity(.3),
+                                      ),
+                                      prefixIcon: Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 16.0,
+                                          bottom: 2,
+                                        ),
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.searchGreyIcon,
+                                          height: 16.h,
+                                          width: 16.w,
+                                        ),
+                                      ),
+                                      prefixIconConstraints: BoxConstraints(
+                                        maxWidth: 42,
+                                        minWidth: 38,
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: AppColors.fieldBorderColor,
+                                        ),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: AppColors.fieldBorderColor,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                                  autovalidateMode:
+                                      AutovalidateMode.onUserInteraction,
                                   controller: phoneController,
                                   inputFormatters: [phoneMaskFormatter],
                                   disableLengthCheck: true,
@@ -289,7 +323,7 @@ class _LoginViewState extends State<LoginView> {
                                     state.phoneErrorText!,
                                     style: AppTextStyleSU.semiBold14(
                                       AppColors.errorTextColor,
-                                      textHeight: 1.4
+                                      textHeight: 1.4,
                                     ).copyWith(letterSpacing: .38),
                                   ),
                               ],
@@ -298,22 +332,22 @@ class _LoginViewState extends State<LoginView> {
                         ),
                         BlocBuilder<AuthCubit, AuthState>(
                           builder: (context, state) {
-                            return Column(children: [
-                              4.verticalSpace,
-                              if (state.phoneErrorText == null)
-                                Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    'We will send you code to confirm your phone number.',
-                                    textAlign: TextAlign.start,
-                                    style: AppTextStyleSU.regular14(
-                                      AppColors.lightText,
-                                    ).copyWith(
-                                      letterSpacing: .38,
+                            return Column(
+                              children: [
+                                4.verticalSpace,
+                                if (state.phoneErrorText == null)
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'We will send you code to confirm your phone number.',
+                                      textAlign: TextAlign.start,
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.lightText,
+                                      ).copyWith(letterSpacing: .38),
                                     ),
                                   ),
-                                ),
-                            ],);
+                              ],
+                            );
                           },
                         ),
 
@@ -356,9 +390,9 @@ class _LoginViewState extends State<LoginView> {
                                 },
                                 isDisabled: !isActive,
                                 backgroundColor: AppColors.primaryColor,
-                                    // isActive
-                                    //     ? AppColors.primaryColor
-                                    //     : AppColors.disableButtonColor,
+                                // isActive
+                                //     ? AppColors.primaryColor
+                                //     : AppColors.disableButtonColor,
                                 disabledBackgroundColor:
                                     AppColors.disableButtonColor,
                                 borderRadius: BorderRadius.circular(16),
@@ -606,14 +640,14 @@ class _LoginViewState extends State<LoginView> {
                               text: "Don’t have an account? ",
                               style: AppTextStyleSU.regular16(
                                 AppColors.secondaryText,
-                                textHeight: 1.20
+                                textHeight: 1.20,
                               ).copyWith(letterSpacing: .32),
                               children: [
                                 TextSpan(
                                   text: "Sign Up",
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
-                                      textHeight: 1.20
+                                    textHeight: 1.20,
                                   ).copyWith(letterSpacing: .32),
                                 ),
                               ],
@@ -629,24 +663,35 @@ class _LoginViewState extends State<LoginView> {
                     Spacer(),
                     InkWell(
                       onTap: () {
-                        NavigationService.navigateTo(AppRoutes.chooseLanguageView);
+                        NavigationService.navigateTo(
+                          AppRoutes.chooseLanguageView,
+                        );
                       },
                       child: Container(
                         height: 40.h,
                         // width: 165.w,
-                        padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 7.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 7.h,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8.r),
-                          border: Border.all(color: AppColors.fieldBorderColor)
+                          border: Border.all(color: AppColors.fieldBorderColor),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Image.asset(ImagePath.englishLanguageIcon,height: 24.h,width: 24.w),
+                            Image.asset(
+                              ImagePath.englishLanguageIcon,
+                              height: 24.h,
+                              width: 24.w,
+                            ),
                             8.horizontalSpace,
                             Text(
                               'English',
-                              style: AppTextStyleSU.regular16(AppColors.primaryText),
+                              style: AppTextStyleSU.regular16(
+                                AppColors.primaryText,
+                              ),
                             ),
                           ],
                         ),
