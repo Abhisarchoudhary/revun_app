@@ -415,6 +415,20 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     }
   }
 
+  /// Toggle screen sharing
+  Future<void> toggleScreenShare() async {
+    if (state.call == null || isClosed) return;
+
+    try {
+      final newState = !state.isScreenSharing;
+      await state.call!.setScreenShareEnabled(enabled: newState);
+      _safeEmit(state.copyWith(isScreenSharing: newState));
+      log('Screen share toggled: $newState');
+    } catch (e) {
+      debugPrint('Error toggling screen share: $e');
+    }
+  }
+
   /// Flip between front and back camera
   Future<void> flipCamera() async {
     if (state.call == null || isClosed) return;

@@ -370,10 +370,12 @@ class _ActiveVideoCallUI extends StatelessWidget {
             isMuted: state.isMuted,
             isSpeakerOn: state.isSpeakerOn,
             isVideoOn: state.isVideoOn,
+            isScreenSharing: state.isScreenSharing,
             onMuteToggle: cubit.toggleMute,
             onSpeakerToggle: cubit.toggleSpeaker,
             onVideoToggle: cubit.toggleVideo,
             onFlipCamera: cubit.flipCamera,
+            onScreenShareToggle: cubit.toggleScreenShare,
             onEndCall: cubit.endCall,
           ),
         ),
@@ -586,8 +588,11 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
     final all = _allParticipants;
     if (all.isEmpty) return const SizedBox.shrink();
 
-    // If only one participant, just show them full-screen
-    if (all.length == 1) {
+    // Check if any participant is screen sharing
+    final screenShareIdx = all.indexWhere((p) => p.isScreenShareEnabled);
+
+    // If only one participant and no screen share, just show them full-screen
+    if (all.length == 1 && screenShareIdx == -1) {
       final p = all.first;
       return Padding(
         padding: EdgeInsets.all(4.r),
@@ -602,15 +607,28 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
       );
     }
 
-    // Determine who is spotlighted
-    final pinnedIdx =
-        (_pinnedIndex != null && _pinnedIndex! < all.length)
-            ? _pinnedIndex!
-            : 0;
+    // Auto-pin the screen-sharing participant; otherwise use manual pin or default
+    final int pinnedIdx;
+    final bool showScreenShareTrack;
+    if (screenShareIdx != -1) {
+      pinnedIdx = screenShareIdx;
+      showScreenShareTrack = true;
+    } else {
+      pinnedIdx =
+          (_pinnedIndex != null && _pinnedIndex! < all.length)
+              ? _pinnedIndex!
+              : 0;
+      showScreenShareTrack = false;
+    }
     final spotlighted = all[pinnedIdx];
+    // When screen sharing, show ALL participants (including the sharer's camera)
+    // in the thumbnail strip. Otherwise, exclude the spotlighted participant.
     final others = <CallParticipantState>[
-      for (var i = 0; i < all.length; i++)
-        if (i != pinnedIdx) all[i],
+      if (showScreenShareTrack)
+        ...all
+      else
+        for (var i = 0; i < all.length; i++)
+          if (i != pinnedIdx) all[i],
     ];
 
     const double gap = 6;
@@ -624,19 +642,29 @@ class _GroupVideoGridState extends State<_GroupVideoGrid> {
           Expanded(
             child: GestureDetector(
               onTap: () {}, // absorb taps on the spotlight
-              child: _ParticipantTile(
-                call: widget.call,
-                participant: spotlighted,
-                name:
-                    spotlighted.isLocal
-                        ? 'You'
-                        : (spotlighted.name.isNotEmpty
-                            ? spotlighted.name
-                            : spotlighted.userId),
-                isLocal: spotlighted.isLocal,
-                isAudioMuted: !spotlighted.isAudioEnabled,
-                isSelfMuted: spotlighted.isLocal && widget.isMuted,
-              ),
+              child:
+                  showScreenShareTrack
+                      ? _ScreenShareTile(
+                        call: widget.call,
+                        participant: spotlighted,
+                        name:
+                            spotlighted.isLocal
+                                ? 'You (Screen)'
+                                : '${spotlighted.name.isNotEmpty ? spotlighted.name : spotlighted.userId}\'s Screen',
+                      )
+                      : _ParticipantTile(
+                        call: widget.call,
+                        participant: spotlighted,
+                        name:
+                            spotlighted.isLocal
+                                ? 'You'
+                                : (spotlighted.name.isNotEmpty
+                                    ? spotlighted.name
+                                    : spotlighted.userId),
+                        isLocal: spotlighted.isLocal,
+                        isAudioMuted: !spotlighted.isAudioEnabled,
+                        isSelfMuted: spotlighted.isLocal && widget.isMuted,
+                      ),
             ),
           ),
 
@@ -811,6 +839,88 @@ class _ParticipantTile extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
+// Screen share tile – renders the screen share track
+// ---------------------------------------------------------------------------
+
+class _ScreenShareTile extends StatelessWidget {
+  final Call call;
+  final CallParticipantState participant;
+  final String name;
+
+  const _ScreenShareTile({
+    required this.call,
+    required this.participant,
+    required this.name,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12.r),
+      child: Container(
+        color: const Color(0xFF0D0D1A),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            StreamVideoRenderer(
+              call: call,
+              participant: participant,
+              videoTrackType: SfuTrackType.screenShare,
+              videoFit: VideoFit.contain,
+              placeholderBuilder:
+                  (_) => const Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.screen_share,
+                          color: Colors.white38,
+                          size: 48,
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'Loading screen share...',
+                          style: TextStyle(color: Colors.white38),
+                        ),
+                      ],
+                    ),
+                  ),
+            ),
+            // Name badge
+            Positioned(
+              bottom: 6.r,
+              left: 6.r,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(4.r),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.screen_share, color: Colors.white, size: 12.sp),
+                    SizedBox(width: 4.w),
+                    Text(
+                      name,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Controls
 // ---------------------------------------------------------------------------
 
@@ -818,20 +928,24 @@ class _VideoCallControls extends StatelessWidget {
   final bool isMuted;
   final bool isSpeakerOn;
   final bool isVideoOn;
+  final bool isScreenSharing;
   final VoidCallback onMuteToggle;
   final VoidCallback onSpeakerToggle;
   final VoidCallback onVideoToggle;
   final VoidCallback onFlipCamera;
+  final VoidCallback onScreenShareToggle;
   final VoidCallback onEndCall;
 
   const _VideoCallControls({
     required this.isMuted,
     required this.isSpeakerOn,
     required this.isVideoOn,
+    required this.isScreenSharing,
     required this.onMuteToggle,
     required this.onSpeakerToggle,
     required this.onVideoToggle,
     required this.onFlipCamera,
+    required this.onScreenShareToggle,
     required this.onEndCall,
   });
 
@@ -856,6 +970,12 @@ class _VideoCallControls extends StatelessWidget {
             icon: isVideoOn ? Icons.videocam : Icons.videocam_off,
             isActive: isVideoOn,
             onTap: onVideoToggle,
+          ),
+          _ControlButton(
+            icon:
+                isScreenSharing ? Icons.stop_screen_share : Icons.screen_share,
+            isActive: isScreenSharing,
+            onTap: onScreenShareToggle,
           ),
           _ControlButton(
             icon: Icons.flip_camera_ios,
