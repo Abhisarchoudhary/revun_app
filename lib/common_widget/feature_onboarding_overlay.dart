@@ -65,7 +65,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
   @override
   void initState() {
     super.initState();
-    // TODO: Add NOT operator after testing
+
     _showOnboarding = !PreferencesManager.getBool(widget.preferencesKey);
   }
 
