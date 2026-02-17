@@ -364,7 +364,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
 
     showDialog(
       context: context,
-      barrierDismissible: false,
+      barrierDismissible: true,
       builder: (dialogContext) {
         return Dialog(
           backgroundColor: Colors.white,
@@ -445,23 +445,21 @@ class ScheduleConfirmationPage extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.pushAndRemoveUntil(
+                          // Replace the Dialog Route with the Dashboard Route
+                          Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  BottomNavigationBarView(
-                                    initialIndex: 4,
-                                    pages: [
-                                      PropertiesView(),
-                                      Center(child: Text("Page in under build...")),
-                                      Center(child: Text("Page in under build...")),
-                                      ChatView(),
-                                      PropertyDashboardPage(),
-                                    ],
-                                  ),
+                              builder: (context) => BottomNavigationBarView(
+                                initialIndex: 4,
+                                pages: [
+                                  PropertiesView(),
+                                  Center(child: Text("Page in under build...")),
+                                  Center(child: Text("Page in under build...")),
+                                  ChatView(),
+                                  PropertyDashboardPage(),
+                                ],
+                              ),
                             ),
-                            (route) => false,
                           );
                         },
                         child: Container(
@@ -485,8 +483,8 @@ class ScheduleConfirmationPage extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.pushAndRemoveUntil(
+                          // Replace the Dialog Route with the Dashboard Route
+                          Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                               builder: (context) =>
@@ -501,7 +499,6 @@ class ScheduleConfirmationPage extends StatelessWidget {
                                     ],
                                   ),
                             ),
-                            (route) => false,
                           );
                         },
                         child: Container(
