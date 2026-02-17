@@ -167,7 +167,7 @@ class _IncomingVideoCallUI extends StatelessWidget {
           state.isGroupCall
               ? 'Incoming group video call'
               : 'Incoming video call',
-          style: AppTextStyleSU.medium16(AppColors.textBlackColor),
+          style: AppTextStyleSU.medium16(AppColors.textWhiteColor),
         ),
         SizedBox(height: 24.h),
         _CallAvatar(
@@ -178,13 +178,13 @@ class _IncomingVideoCallUI extends StatelessWidget {
         SizedBox(height: 24.h),
         Text(
           displayName,
-          style: AppTextStyleSU.bold24(AppColors.textBlackColor),
+          style: AppTextStyleSU.bold24(AppColors.textWhiteColor),
         ),
         if (state.isGroupCall) ...[
           SizedBox(height: 8.h),
           Text(
             'from ${state.participant.name}',
-            style: AppTextStyleSU.regular14(AppColors.textBlackColor),
+            style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
           ),
         ],
         const Spacer(flex: 3),
@@ -290,12 +290,14 @@ class _OutgoingVideoCallUI extends StatelessWidget {
           ),
         ],
         const Spacer(flex: 3),
-        _CallActionButton(
-          onTap: cubit.cancelCall,
-          icon: Icons.call_end,
-          backgroundColor: AppColors.errorColor,
-          iconColor: Colors.white,
-          size: 72,
+        Center(
+          child: _CallActionButton(
+            onTap: cubit.cancelCall,
+            icon: Icons.call_end,
+            backgroundColor: AppColors.errorColor,
+            iconColor: Colors.white,
+            size: 72,
+          ),
         ),
         SizedBox(height: 48.h),
       ],

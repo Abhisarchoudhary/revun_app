@@ -1,14 +1,21 @@
 import 'dart:ui';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/services/incoming_call_service.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:stream_video_flutter/stream_video_flutter.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
@@ -84,10 +91,94 @@ class SettingsPage extends StatelessWidget {
             },
           ),
           14.verticalSpace,
-          Text("Logout", style: AppTextStyleSU.regular18(AppColors.errorColor)),
+          GestureDetector(
+            onTap: () => _showLogoutDialog(context),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: Text(
+                "Logout",
+                style: AppTextStyleSU.regular18(AppColors.errorColor),
+              ),
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(
+            'Logout',
+            style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+          ),
+          content: Text(
+            'Are you sure you want to logout?',
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                'Cancel',
+                style: AppTextStyleSU.medium14(AppColors.primaryColor),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+                _performLogout(context);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.errorColor,
+              ),
+              child: Text(
+                'Logout',
+                style: AppTextStyleSU.medium14(Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _performLogout(BuildContext context) async {
+    try {
+      // Disconnect Stream Chat & Video clients.
+      // ChatCubit is scoped under BottomNavigationBarView, so it may
+      // not be accessible from this route's context.
+      try {
+        await context.read<ChatCubit>().disconnectChat();
+      } catch (_) {
+        // ChatCubit not in widget tree — clean up directly
+        IncomingCallService.instance.dispose();
+        await StreamVideo.reset(disconnect: true);
+      }
+
+      // Sign out from Firebase
+      await FirebaseAuth.instance.signOut();
+
+      // Clear stored preferences (token, etc.)
+      await PreferencesManager.clear();
+
+      // Reset global token variable
+      token = null;
+
+      // Navigate to splash (which redirects to login)
+      NavigationService.navigateToAndRemoveAll(AppRoutes.splash);
+    } catch (e) {
+      debugPrint('Logout error: $e');
+      if (context.mounted) {
+        ShowAppMessage.showToast(
+          'Failed to logout. Please try again.',
+          type: ToastType.error,
+        );
+      }
+    }
   }
 }
 
