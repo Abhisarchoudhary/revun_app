@@ -154,6 +154,7 @@ import 'package:rypm_app/app_pages/settings/privacy_and_security/privacy_and_sec
 import 'package:rypm_app/app_pages/settings/settings_page.dart';
 import 'package:rypm_app/app_pages/splash/splash_view.dart';
 import 'package:rypm_app/app_pages/vehicles/vehicles_view.dart';
+import 'package:rypm_app/app_pages/wallet/wallet_page.dart';
 import 'package:rypm_app/app_pages/wishlist/property_comparison_page.dart';
 import 'package:rypm_app/app_pages/wishlist/wishlist_list_page.dart';
 import 'package:rypm_app/app_pages/wishlist/wishlist_view.dart';
@@ -1160,6 +1161,11 @@ abstract class AppPages {
       case AppRoutes.feedbackListPage:
         return MaterialPageRoute(
           builder: (_) => FeedbackListPage(),
+          settings: settings,
+        );
+      case AppRoutes.walletPage:
+        return MaterialPageRoute(
+          builder: (_) => WalletPage(),
           settings: settings,
         );
       default:

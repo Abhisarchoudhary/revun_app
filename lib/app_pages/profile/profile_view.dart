@@ -524,6 +524,7 @@ class _ProfileViewState extends State<ProfileView> {
           icon: ImagePath.wallet,
           title: "Wallet",
           onTap: () {
+            NavigationService.navigateTo(AppRoutes.walletPage);
             // Handle Wallet
           },
         ),

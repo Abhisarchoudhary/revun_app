@@ -65,7 +65,8 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
   @override
   void initState() {
     super.initState();
-    _showOnboarding = !PreferencesManager.getBool(widget.preferencesKey);
+    // TODO: Add NOT operator after testing
+    _showOnboarding = PreferencesManager.getBool(widget.preferencesKey);
   }
 
   @override
@@ -91,7 +92,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
       children: [
         // widget.child,
         // Semi-transparent background
-        GestureDetector(onTap: _dismiss, child: Container(color: Colors.white)),
+        GestureDetector(child: Container(color: Colors.white)),
         // Onboarding card
         SafeArea(
           child: Column(
@@ -123,7 +124,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                       onTap: _dismiss,
                       child: Text(
                         'Skip',
-                        style: AppTextStyleSU.semiBold16(Colors.black),
+                        style: AppTextStyleSU.regular16(Colors.grey),
                       ),
                     ),
                   ],

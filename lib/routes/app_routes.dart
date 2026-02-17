@@ -191,4 +191,5 @@ abstract class AppRoutes {
   static const privacyDetailPage = '/privacyDetailPage';
   static const termsDetailPage = '/termsDetailPage';
   static const feedbackListPage = '/feedbackListPage';
+  static const walletPage = '/wallet_page';
 }

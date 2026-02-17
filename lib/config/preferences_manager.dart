@@ -5,7 +5,10 @@ class PreferencesKeys {
   static const String isUserFaceVerified = 'isUserFaceVerified';
   static const String recentSearch = 'recentSearch';
   static const String recentSearchPlaceId = 'recentSearchPlaceId';
+
+  // Tutorial Guide Keys
   static const String chatOnboardingSeen = 'chatOnboardingSeen';
+  static const String walletOnboardingSeen = 'walletOnboardingSeen';
 }
 
 class PreferencesManager {
