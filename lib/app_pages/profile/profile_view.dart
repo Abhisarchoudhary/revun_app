@@ -244,16 +244,17 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   Widget _buildFiveCardsGrid(BuildContext context) {
-    double firstRowCardWidth = (getScreenWidth() - 74)/3;
-    double secondRowCardWidth = (getScreenWidth() - 59)/2;
+    double firstRowCardWidth = (getScreenWidth() - 74) / 3;
+    double secondRowCardWidth = getScreenWidth() / 2.6;
     return Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             _buildCard(
               context,
               icon: ImagePath.myStays,
-              width: firstRowCardWidth.w,
+              width: firstRowCardWidth,
               title: "My stays",
               onTap: () {
                 if (token == null) {
@@ -269,22 +270,21 @@ class _ProfileViewState extends State<ProfileView> {
               },
             ),
 
-            12.horizontalSpace,
             _buildCard(
               context,
               icon: ImagePath.myEvents,
-              width: firstRowCardWidth.w,
+              width: firstRowCardWidth,
               title: "My Events",
               isSelected: _selectedCard == "My Events",
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.yourTourView);
               },
             ),
-            12.horizontalSpace,
+
             _buildCard(
               context,
               icon: ImagePath.roommates,
-              width: firstRowCardWidth.w,
+              width: firstRowCardWidth,
               title: "Roommates",
               onTap: () async {
                 if (token == null) {
@@ -317,22 +317,22 @@ class _ProfileViewState extends State<ProfileView> {
         ),
         16.verticalSpace,
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _buildCard(
               context,
               icon: ImagePath.myInvestments,
-              width: secondRowCardWidth.w,
+              width: secondRowCardWidth,
               title: "My Investments",
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.myInvestmentsView);
               },
             ),
 
-            10.horizontalSpace,
             _buildCard(
               context,
               icon: ImagePath.listAProperty,
-              width: secondRowCardWidth.w,
+              width: secondRowCardWidth,
               title: "List a property",
               onTap: () {
                 Navigator.push(
