@@ -20,6 +20,7 @@ class PreferencesKeys {
   static const String reserveOnboardingSeen = 'reserveOnboardingSeen';
   static const String myStaysOnboardingSeen = 'myStaysOnboardingSeen';
   static const String getVerifiedOnboardingSeen = 'getVerifiedOnboardingSeen';
+  static const String settingsOnboardingSeen = 'settingsOnboardingSeen';
 }
 
 class PreferencesManager {
