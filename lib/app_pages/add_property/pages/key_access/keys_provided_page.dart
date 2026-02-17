@@ -146,7 +146,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                   ),
                                   SizedBox(
                                     height: 40.h,
-                                    width: 148.w,
+                                    width: 110.w,
                                     child: Row(
                                       children: [
                                         12.horizontalSpace,
@@ -327,8 +327,8 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.push(
+                          // Replace the Dialog Route with the Dashboard Route
+                          Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                               builder: (context) => BottomNavigationBarView(
@@ -366,8 +366,8 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.push(
+                          // Replace the Dialog Route with the Dashboard Route
+                          Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                               builder: (context) => BottomNavigationBarView(

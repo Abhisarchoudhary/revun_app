@@ -139,7 +139,8 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                               Row(
                                 children: [
                                   SvgIcon(
-                                    assetPath: ImagePath.unitPropertyConditionIcon,
+                                    assetPath:
+                                        ImagePath.unitPropertyConditionIcon,
                                     height: 32.h,
                                     width: 32.w,
                                     color: AppColors.primaryColor,
@@ -164,9 +165,18 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                                   Row(
                                     spacing: 8.w,
                                     children: [
-                                      _buildImageThumbnail(ImagePath.bedroomImage, "Bedroom"),
-                                      _buildImageThumbnail(ImagePath.bathroomImage, "Bathroom"),
-                                      _buildImageThumbnail(ImagePath.kitchenImage, "Kitchen"),
+                                      _buildImageThumbnail(
+                                        ImagePath.bedroomImage,
+                                        "Bedroom",
+                                      ),
+                                      _buildImageThumbnail(
+                                        ImagePath.bathroomImage,
+                                        "Bathroom",
+                                      ),
+                                      _buildImageThumbnail(
+                                        ImagePath.kitchenImage,
+                                        "Kitchen",
+                                      ),
                                     ],
                                   ),
                                   8.verticalSpace,
@@ -174,9 +184,18 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                                   Row(
                                     spacing: 8.w,
                                     children: [
-                                      _buildImageThumbnail(ImagePath.hvacImage, "HVAC"),
-                                      _buildImageThumbnail(ImagePath.featuresImage, "Features"),
-                                      _buildImageThumbnail(ImagePath.amenitiesImage, "Amenities"),
+                                      _buildImageThumbnail(
+                                        ImagePath.hvacImage,
+                                        "HVAC",
+                                      ),
+                                      _buildImageThumbnail(
+                                        ImagePath.featuresImage,
+                                        "Features",
+                                      ),
+                                      _buildImageThumbnail(
+                                        ImagePath.amenitiesImage,
+                                        "Amenities",
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -244,21 +263,21 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                                Text(
-                                  "Skip & finish later",
-                                  style: AppTextStyleSU.semiBold18(
-                                    const Color(0xFF20364D),
-                                    textHeight: 1.2,
-                                  ),
+                              Text(
+                                "Skip & finish later",
+                                style: AppTextStyleSU.semiBold18(
+                                  const Color(0xFF20364D),
+                                  textHeight: 1.2,
                                 ),
-                                14.verticalSpace,
-                                Text(
-                                  "You can list your property now and update details anytime",
-                                  style: AppTextStyleSU.regular16(
-                                    const Color(0xFF6A7282),
-                                    textHeight: 22 / 16,
-                                  ),
+                              ),
+                              14.verticalSpace,
+                              Text(
+                                "You can list your property now and update details anytime",
+                                style: AppTextStyleSU.regular16(
+                                  const Color(0xFF6A7282),
+                                  textHeight: 22 / 16,
                                 ),
+                              ),
                             ],
                           ),
                         ),
@@ -297,18 +316,12 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
       height: 88.h,
       width: 88.w,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(imagePath),
-          fit: BoxFit.cover,
-        ),
+        image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Column(
         children: [
-          SizedBox(
-            height: 20.h,
-            width: 88.w,
-          ).blurred(
+          SizedBox(height: 20.h, width: 88.w).blurred(
             overlay: Padding(
               padding: EdgeInsets.only(top: 2.h),
               child: Text(
