@@ -10,6 +10,8 @@ class PreferencesKeys {
   static const String chatOnboardingSeen = 'chatOnboardingSeen';
   static const String walletOnboardingSeen = 'walletOnboardingSeen';
   static const String eventsOnboardingScreen = 'eventsOnboardingScreen';
+  static const String investmentsOnboardingScreen =
+      'investmentsOnboardingScreen';
 }
 
 class PreferencesManager {

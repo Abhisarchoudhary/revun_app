@@ -10,6 +10,8 @@ import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/my_investments/tours/tours_view.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -37,107 +39,191 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CommonAppbar(
-        title: "My Investments",
-        actions: [
-          IconButton(
-            onPressed: () {
-              // Handle menu action
-            },
-            icon: SvgIcon(
-              assetPath: ImagePath.more,
-              height: 18.h,
-              width: 4.w,
-              color: AppColors.primaryText,
+    return FeatureOnboardingOverlay(
+      preferencesKey: PreferencesKeys.investmentsOnboardingScreen,
+      pages: _investmentOnboardingPages(),
+      bottomPadding: 18.h,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: CommonAppbar(
+          title: "My Investments",
+          actions: [
+            IconButton(
+              onPressed: () {
+                // Handle menu action
+              },
+              icon: SvgIcon(
+                assetPath: ImagePath.more,
+                height: 18.h,
+                width: 4.w,
+                color: AppColors.primaryText,
+              ),
             ),
-          ),
-          12.horizontalSpace,
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              24.verticalSpace,
-              // Portfolio Section
-              _buildPortfolioSection(),
-              32.verticalSpace,
-              // Action Buttons
-              _buildActionButtons(),
-              32.verticalSpace,
-              // Properties Section
-              _buildPropertiesSection(),
-              32.verticalSpace,
-              // Maintenance Section
-              _buildMaintenanceSection(),
-              32.verticalSpace,
-              // Transactions Section
-              _buildTransactionsSection(),
-              16.verticalSpace,
-              Text(
-                "Net income",
-                style: AppTextStyleSU.regular14(AppColors.secondaryText),
-              ),
-              8.verticalSpace,
-              Text(
-                "\$0.00",
-                style: AppTextStyleSU.regular24(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Income",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.secondaryText,
+            12.horizontalSpace,
+          ],
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                24.verticalSpace,
+                // Portfolio Section
+                _buildPortfolioSection(),
+                32.verticalSpace,
+                // Action Buttons
+                _buildActionButtons(),
+                32.verticalSpace,
+                // Properties Section
+                _buildPropertiesSection(),
+                32.verticalSpace,
+                // Maintenance Section
+                _buildMaintenanceSection(),
+                32.verticalSpace,
+                // Transactions Section
+                _buildTransactionsSection(),
+                16.verticalSpace,
+                Text(
+                  "Net income",
+                  style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                ),
+                8.verticalSpace,
+                Text(
+                  "\$0.00",
+                  style: AppTextStyleSU.regular24(AppColors.primaryText),
+                ),
+                16.verticalSpace,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Income",
+                            style: AppTextStyleSU.regular14(
+                              AppColors.secondaryText,
+                            ),
                           ),
-                        ),
-                        8.verticalSpace,
-                        Text(
-                          "\$0.00",
-                          style: AppTextStyleSU.regular20(
-                            AppColors.blueSegment,
+                          8.verticalSpace,
+                          Text(
+                            "\$0.00",
+                            style: AppTextStyleSU.regular20(
+                              AppColors.blueSegment,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Expenses",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.secondaryText,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Expenses",
+                            style: AppTextStyleSU.regular14(
+                              AppColors.secondaryText,
+                            ),
                           ),
-                        ),
-                        8.verticalSpace,
-                        Text(
-                          "\$0.00",
-                          style: AppTextStyleSU.regular20(
-                            AppColors.errorTextColor,
+                          8.verticalSpace,
+                          Text(
+                            "\$0.00",
+                            style: AppTextStyleSU.regular20(
+                              AppColors.errorTextColor,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              24.verticalSpace,
-            ],
+                  ],
+                ),
+                24.verticalSpace,
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  List<OnboardingPageData> _investmentOnboardingPages() {
+    var assetPath = 'assets/tutorial/investments';
+
+    return [
+      OnboardingPageData(
+        title: 'Your Investment, At a Glance',
+        description:
+            'See all your properties in one place. Track occupancy, activity, and performance.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Edit Your Unit, Anytime',
+        description:
+            'Update your unit details, pricing, features, and information whenever you need.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Scheduled Tours',
+        description:
+            'View upcoming showings, who is attending, and when each tour is happening.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Offers & Approvals',
+        description:
+            'Review new offers, see their status, and respond before they expire.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Maintenance Overview',
+        description:
+            'Track all maintenance requests by priority and status, from submission to completion.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Your Financial Overview',
+        description:
+            'See how much you earned, what was spent, and what remains. Tap a month for details.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Guarantee Your Rent',
+        description:
+            'Protect your rental income with coverage for missed rent and property damage.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'All Services in One Place',
+        description:
+            'Access property management, tenant placement, maintenance, insurance, and more.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
   }
 
   Widget _buildPortfolioSection() {
@@ -831,7 +917,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
-          onTap: (){
+          onTap: () {
             Navigator.of(context).push(TransactionsScreen.route());
           },
           child: Row(

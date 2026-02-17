@@ -159,6 +159,7 @@ flutter:
     - assets/tutorial/chat/
     - assets/tutorial/wallet/
     - assets/tutorial/events/
+    - assets/tutorial/investments/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
