@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/email_detail_page.dart';
@@ -25,7 +24,7 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
   @override
   void initState() {
     super.initState();
-    // context.read<AccountDetailCubit>().fetchAccountData();
+    context.read<AccountDetailCubit>().fetchAccountData();
   }
 
   @override
@@ -34,11 +33,11 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
       appBar: CommonAppbar(title: "Account"),
       body: BlocBuilder<AccountDetailCubit, AccountDetailState>(
         builder: (context, state) {
-          // if (state.isLoading) {
-          //   return const Center(child: CircularProgressIndicator());
-          // }
+          if (state.isLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
 
-          final userData = context.read<AuthCubit>().state.userData;
+          final userData = state.userData;
 
           return SafeArea(
             child: SingleChildScrollView(

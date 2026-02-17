@@ -69,6 +69,25 @@ class ServicesSliderItem extends StatelessWidget {
               ],
             ),
           ),
+          if (data.badge != null)
+            Positioned(
+              top: 16,
+              right: 17,
+              child: Container(
+                alignment: Alignment.center,
+                height: 25,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 9.95, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppColors.chipBgColor,
+                  borderRadius: BorderRadius.circular(12.5),
+                ),
+                child: Text(
+                  data.badge!,
+                  style: AppTextStyleSU.semiBold11(AppColors.errorTextColor),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -79,7 +98,7 @@ class ServicesSlider extends StatefulWidget {
   final int bannerChangeDuration;
   final List<ServiceSliderModel> data;
 
-  const ServicesSlider(this.data, {this.bannerChangeDuration = 4, super.key});
+  const ServicesSlider(this.data, {this.bannerChangeDuration = 10, super.key});
 
   @override
   State<ServicesSlider> createState() => ServicesSliderState();

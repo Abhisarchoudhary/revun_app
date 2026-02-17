@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offers_view.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_list.dart';
 import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/my_investments/tours/tours_view.dart';
+import 'package:rypm_app/app_pages/my_investments/transactions/transactions_graph.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
@@ -37,114 +39,115 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
   double income = 0.0;
   double expenses = 0.0;
 
+  final ScrollController _scrollController = ScrollController();
+  final ValueNotifier<bool> _isCollapsed = ValueNotifier(false);
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      if (_scrollController.offset > 80 && !_isCollapsed.value) {
+        _isCollapsed.value = true;
+      } else if (_scrollController.offset <= 80 && _isCollapsed.value) {
+        _isCollapsed.value = false;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return FeatureOnboardingOverlay(
+    return  FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.investmentsOnboardingScreen,
       pages: _investmentOnboardingPages(),
       bottomPadding: 18.h,
       child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: CommonAppbar(
-          title: "My Investments",
-          actions: [
-            IconButton(
-              onPressed: () {
-                // Handle menu action
-              },
-              icon: SvgIcon(
-                assetPath: ImagePath.more,
-                height: 18.h,
-                width: 4.w,
-                color: AppColors.primaryText,
-              ),
-            ),
-            12.horizontalSpace,
-          ],
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(
+        titleWidget: ValueListenableBuilder(
+          valueListenable: _isCollapsed,
+          builder: (_, __, ___) {
+            return _isCollapsed.value
+                ? RichText(
+                  text: TextSpan(
+                    text: "Portfolio No . ",
+                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                    children: [
+                      TextSpan(
+                        text: portfolioNumber,
+                        style: AppTextStyleSU.regular14(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                )
+                : Text(
+                  "My Investments",
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                );
+          },
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                // Portfolio Section
-                _buildPortfolioSection(),
-                32.verticalSpace,
-                // Action Buttons
-                _buildActionButtons(),
-                32.verticalSpace,
-                // Properties Section
-                _buildPropertiesSection(),
-                32.verticalSpace,
-                // Maintenance Section
-                _buildMaintenanceSection(),
-                32.verticalSpace,
-                // Transactions Section
-                _buildTransactionsSection(),
-                16.verticalSpace,
-                Text(
-                  "Net income",
-                  style: AppTextStyleSU.regular14(AppColors.secondaryText),
-                ),
-                8.verticalSpace,
-                Text(
-                  "\$0.00",
-                  style: AppTextStyleSU.regular24(AppColors.primaryText),
-                ),
-                16.verticalSpace,
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Income",
-                            style: AppTextStyleSU.regular14(
-                              AppColors.secondaryText,
-                            ),
-                          ),
-                          8.verticalSpace,
-                          Text(
-                            "\$0.00",
-                            style: AppTextStyleSU.regular20(
-                              AppColors.blueSegment,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Expenses",
-                            style: AppTextStyleSU.regular14(
-                              AppColors.secondaryText,
-                            ),
-                          ),
-                          8.verticalSpace,
-                          Text(
-                            "\$0.00",
-                            style: AppTextStyleSU.regular20(
-                              AppColors.errorTextColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                24.verticalSpace,
-              ],
+        actions: [
+          IconButton(
+            onPressed: () {
+              // Handle menu action
+            },
+            icon: SvgIcon(
+              assetPath: ImagePath.more,
+              height: 18.h,
+              width: 4.w,
+              color: AppColors.primaryText,
             ),
           ),
-        ),
+          12.horizontalSpace,
+        ],
       ),
-    );
+      body: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  24.verticalSpace,
+                  _buildPortfolioSection(),
+                  30.verticalSpace,
+                ],
+              ),
+            ),
+          ),
+
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _PinnedHeaderDelegate(),
+          ),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  30.verticalSpace,
+                  _buildPropertiesSection(),
+                  32.verticalSpace,
+                  _buildMaintenanceSection(),
+                  32.verticalSpace,
+                  _buildTransactionsSection(),
+                  16.verticalSpace,
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ));
   }
 
   List<OnboardingPageData> _investmentOnboardingPages() {
@@ -252,118 +255,6 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
           style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
       ],
-    );
-  }
-
-  Widget _buildActionButtons() {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildActionButton(
-            icon:
-                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M27 20.7721C25.5 19.3876 21.4995 18.9271 21.4995 21.6961C21.4995 24.4651 27 23.0806 27 25.8481C27 28.6156 22.5 28.6171 21 26.7706M24 28.0561V30.0031M24 19.6726V18.0031M9 18.0031L23.598 10.7041C23.7228 10.6418 23.8605 10.6094 24 10.6094C24.1395 10.6094 24.2772 10.6418 24.402 10.7041L39 18.0031" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M36 22.5V34.5C36 35.2956 35.6839 36.0587 35.1213 36.6213C34.5587 37.1839 33.7956 37.5 33 37.5H15C14.2044 37.5 13.4413 37.1839 12.8787 36.6213C12.3161 36.0587 12 35.2956 12 34.5V22.5" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-            title: "Offers",
-            badge: null,
-            onTap: () {
-              Navigator.of(context).push(OffersView.route());
-            },
-          ),
-        ),
-        12.horizontalSpace,
-        Expanded(
-          child: _buildActionButton(
-            icon:
-                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M34.6055 9.0498C36.0317 9.0498 37.1924 10.2104 37.1924 11.6367V12.7021L37.2256 12.7139C38.2293 13.0699 38.9502 14.0285 38.9502 15.1523V36.3633C38.9502 37.7896 37.7896 38.9502 36.3633 38.9502H11.6367C10.2104 38.9502 9.0498 37.7896 9.0498 36.3633V15.1523C9.0498 14.0285 9.77073 13.0699 10.7744 12.7139L10.8076 12.7021V11.6367C10.8076 10.2104 11.9683 9.0498 13.3945 9.0498C14.8208 9.0498 15.9814 10.2104 15.9814 11.6367V12.5654H17.8975V11.6367C17.8975 10.2104 19.0581 9.0498 20.4844 9.0498C21.9106 9.0498 23.0713 10.2104 23.0713 11.6367V12.5654H24.9287V11.6367C24.9287 10.2104 26.0894 9.0498 27.5156 9.0498C28.9419 9.0498 30.1025 10.2104 30.1025 11.6367V12.5654H32.0186V11.6367C32.0186 10.2104 33.1792 9.0498 34.6055 9.0498ZM15.833 14.2568C15.477 15.2605 14.5184 15.9814 13.3945 15.9814C12.3674 15.9814 11.4779 15.3795 11.0605 14.5098L11.0303 14.4453L10.9805 14.4961C10.8123 14.6642 10.708 14.8962 10.708 15.1523V36.3633C10.708 36.8755 11.1245 37.292 11.6367 37.292H36.3633C36.8755 37.292 37.292 36.8755 37.292 36.3633V15.1523C37.292 14.8961 37.1875 14.6642 37.0195 14.4961L36.9697 14.4453L36.9395 14.5098C36.5221 15.3795 35.6325 15.9814 34.6055 15.9814C33.4817 15.9814 32.523 15.2605 32.167 14.2568L32.1553 14.2236H29.9658L29.9541 14.2568C29.5981 15.2605 28.6395 15.9814 27.5156 15.9814C26.3918 15.9814 25.4331 15.2605 25.0771 14.2568L25.0654 14.2236H22.9346L22.9229 14.2568C22.5668 15.2605 21.6082 15.9814 20.4844 15.9814C19.3605 15.9814 18.4019 15.2605 18.0459 14.2568L18.0342 14.2236H15.8447L15.833 14.2568ZM13.3945 10.708C12.8823 10.708 12.4658 11.1245 12.4658 11.6367V13.3945C12.4658 13.9068 12.8823 14.3232 13.3945 14.3232C13.9068 14.3232 14.3232 13.9068 14.3232 13.3945V11.6367C14.3232 11.1245 13.9068 10.708 13.3945 10.708ZM20.4844 10.708C19.9721 10.708 19.5557 11.1245 19.5557 11.6367V13.3945C19.5557 13.9068 19.9721 14.3232 20.4844 14.3232C20.9966 14.3232 21.4131 13.9068 21.4131 13.3945V11.6367C21.4131 11.1245 20.9966 10.708 20.4844 10.708ZM27.5156 10.708C27.0034 10.708 26.5869 11.1245 26.5869 11.6367V13.3945C26.5869 13.9068 27.0034 14.3232 27.5156 14.3232C28.0279 14.3232 28.4443 13.9068 28.4443 13.3945V11.6367C28.4443 11.1245 28.0279 10.708 27.5156 10.708ZM34.6055 10.708C34.0932 10.708 33.6768 11.1245 33.6768 11.6367V13.3945C33.6768 13.9068 34.0932 14.3232 34.6055 14.3232C35.1177 14.3232 35.5342 13.9068 35.5342 13.3945V11.6367C35.5342 11.1245 35.1177 10.708 34.6055 10.708Z" fill="#001D3D" stroke="white" stroke-width="0.1"/>
-<path d="M15.0312 23.8477V22.5C16.3008 22.3763 17.1862 22.1712 17.6875 21.8848C18.1888 21.5918 18.5632 20.9049 18.8105 19.8242H20.1973V33.75H18.3223V23.8477H15.0312ZM26.7207 30.1855C26.8379 31.1882 27.3034 31.8815 28.1172 32.2656C28.5339 32.4609 29.0156 32.5586 29.5625 32.5586C30.6042 32.5586 31.3757 32.2266 31.877 31.5625C32.3783 30.8984 32.6289 30.1628 32.6289 29.3555C32.6289 28.3789 32.3294 27.6237 31.7305 27.0898C31.138 26.556 30.4251 26.2891 29.5918 26.2891C28.9863 26.2891 28.4655 26.4062 28.0293 26.6406C27.5996 26.875 27.2318 27.2005 26.9258 27.6172L25.4023 27.5293L26.4668 20H33.7324V21.6992H27.7852L27.1895 25.5859C27.515 25.3385 27.8242 25.153 28.1172 25.0293C28.638 24.8145 29.2402 24.707 29.9238 24.707C31.2064 24.707 32.2936 25.1204 33.1855 25.9473C34.0775 26.7741 34.5234 27.8223 34.5234 29.0918C34.5234 30.4134 34.1133 31.5788 33.293 32.5879C32.4792 33.597 31.1771 34.1016 29.3867 34.1016C28.2474 34.1016 27.2383 33.7826 26.3594 33.1445C25.487 32.5 24.9987 31.5137 24.8945 30.1855H26.7207Z" fill="#001D3D"/>
-</svg>
-''',
-            title: "Tours",
-            badge: null,
-            onTap: () {
-              Navigator.of(context).push(ToursView.route());
-            },
-          ),
-        ),
-        12.horizontalSpace,
-        Expanded(
-          child: _buildActionButton(
-            icon:
-                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M20.4425 40.0021C22.0114 40.0021 23.2834 38.7302 23.2834 37.1612C23.2834 35.5922 22.0114 34.3203 20.4425 34.3203C18.8735 34.3203 17.6016 35.5922 17.6016 37.1612C17.6016 38.7302 18.8735 40.0021 20.4425 40.0021Z" stroke="#001D3D" stroke-width="2"/>
-<path d="M33.7003 40.0021C35.2693 40.0021 36.5412 38.7302 36.5412 37.1612C36.5412 35.5922 35.2693 34.3203 33.7003 34.3203C32.1313 34.3203 30.8594 35.5922 30.8594 37.1612C30.8594 38.7302 32.1313 40.0021 33.7003 40.0021Z" stroke="#001D3D" stroke-width="2"/>
-<path d="M8.13281 8.75H11.9207L18.557 29.5833H33.7009" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.0814 24.848L13.4375 13.4844H37.1249C37.2751 13.4842 37.4231 13.5197 37.5568 13.588C37.6905 13.6563 37.806 13.7553 37.8939 13.8771C37.9818 13.9988 38.0395 14.1397 38.0622 14.2881C38.0849 14.4365 38.072 14.5881 38.0245 14.7306L34.8674 24.2003C34.8046 24.3887 34.6841 24.5527 34.523 24.669C34.3619 24.7852 34.1683 24.8478 33.9696 24.848H17.0814Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-            title: "Services",
-            badge: null,
-            onTap: () {
-              Navigator.of(context).push(ServicesView.route());
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildActionButton({
-    required String icon,
-    required String title,
-    String? badge,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.fieldBorderColor, width: 1.5.w),
-        ),
-        child: Stack(
-          alignment: AlignmentGeometry.center,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
-              child: Column(
-                children: [
-                  // SvgIcon(
-                  //   assetPath: icon,
-                  //   width: 30.w,
-                  //   height: 30.h,
-                  // ),
-                  SvgPicture.string(icon),
-                  8.verticalSpace,
-                  Text(
-                    title,
-                    style: AppTextStyleSU.regular14(AppColors.primaryText),
-                  ),
-                ],
-              ),
-            ),
-            if (badge != null)
-              Positioned(
-                top: 8,
-                right: 8,
-                child: Container(
-                  padding: EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: Color(0x1AE7000B),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    badge,
-                    style: AppTextStyleSU.regular12(Colors.red),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -586,62 +477,6 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ],
       ),
     );
-    // return Container(
-    //   height: 216.h,
-    //   decoration: BoxDecoration(
-    //     borderRadius: BorderRadius.circular(16.r),
-    //     image: DecorationImage(
-    //       image: AssetImage(ImagePath.propertyTempImage2),
-    //       fit: BoxFit.cover,
-    //       colorFilter: ColorFilter.mode(
-    //         Colors.black.withOpacity(0.3),
-    //         BlendMode.darken,
-    //       ),
-    //     ),
-    //   ),
-    //   child: Stack(
-    //     children: [
-    //       Positioned(
-    //         bottom: 0,
-    //         left: 0,
-    //         right: 0,
-    //         child: Container(
-    //           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-    //           decoration: BoxDecoration(
-    //             color: AppColors.primaryColor.withOpacity(0.9),
-    //             borderRadius: BorderRadius.only(
-    //               bottomLeft: Radius.circular(16.r),
-    //               bottomRight: Radius.circular(16.r),
-    //             ),
-    //           ),
-    //           child: Row(
-    //             mainAxisAlignment: MainAxisAlignment.center,
-    //             children: [
-    //               Container(
-    //                 width: 48.w,
-    //                 height: 48.h,
-    //                 decoration: BoxDecoration(
-    //                   color: Colors.white,
-    //                   shape: BoxShape.circle,
-    //                 ),
-    //                 child: Icon(
-    //                   Icons.add,
-    //                   color: AppColors.primaryColor,
-    //                   size: 24.sp,
-    //                 ),
-    //               ),
-    //               12.horizontalSpace,
-    //               Text(
-    //                 "Add property",
-    //                 style: AppTextStyleSU.semiBold16(Colors.white),
-    //               ),
-    //             ],
-    //           ),
-    //         ),
-    //       ),
-    //     ],
-    //   ),
-    // );
   }
 
   Widget _buildPropertyCard({
@@ -721,34 +556,40 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                SvgPicture.string(
-                  '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onTap: () {
+            Navigator.of(context).push(MaintenanceScreen.route());
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  SvgPicture.string(
+                    '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M14 14L18.5 18.5M14 14H11L10 11L11 10L14 11V14ZM27.259 10.741L24.6314 13.3686C24.2354 13.7646 24.0373 13.9627 23.9632 14.191C23.8979 14.3918 23.8979 14.6082 23.9632 14.809C24.0373 15.0373 24.2354 15.2354 24.6314 15.6314L24.8686 15.8686C25.2646 16.2646 25.4627 16.4627 25.691 16.5368C25.8918 16.6021 26.1082 16.6021 26.309 16.5368C26.5373 16.4627 26.7354 16.2646 27.1314 15.8686L29.5893 13.4107C29.854 14.0549 30 14.7604 30 15.5C30 18.5376 27.5376 21 24.5 21C24.1338 21 23.7759 20.9642 23.4298 20.8959C22.9436 20.8001 22.7005 20.7521 22.5532 20.7668C22.3965 20.7824 22.3193 20.8059 22.1805 20.8802C22.0499 20.9501 21.919 21.081 21.657 21.343L14.5 28.5C13.6716 29.3284 12.3284 29.3284 11.5 28.5C10.6716 27.6716 10.6716 26.3284 11.5 25.5L18.657 18.343C18.919 18.081 19.0499 17.9501 19.1198 17.8195C19.1941 17.6807 19.2176 17.6035 19.2332 17.4468C19.2479 17.2995 19.1999 17.0564 19.1041 16.5702C19.0358 16.2241 19 15.8662 19 15.5C19 12.4624 21.4624 10 24.5 10C25.5055 10 26.448 10.2698 27.259 10.741ZM20.0001 22.9999L25.5 28.4999C26.3284 29.3283 27.6716 29.3283 28.5 28.4999C29.3284 27.6715 29.3284 26.3283 28.5 25.4999L23.9753 20.9753C23.655 20.945 23.3427 20.8872 23.0408 20.8043C22.6517 20.6975 22.2249 20.7751 21.9397 21.0603L20.0001 22.9999Z" stroke="#001D3D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                ),
-                8.horizontalSpace,
-                Text(
-                  "Maintenance",
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                Text(
-                  "$maintenanceCount   ",
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-                Icon(Icons.arrow_forward_ios, size: 16),
-              ],
-            ),
-          ],
+                  ),
+                  8.horizontalSpace,
+                  Text(
+                    "Maintenance",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  Text(
+                    "$maintenanceCount   ",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                  Icon(Icons.arrow_forward_ios, size: 16),
+                ],
+              ),
+            ],
+          ),
         ),
         16.verticalSpace,
         if (maintenanceCount == 0)
@@ -917,6 +758,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
+          behavior: HitTestBehavior.translucent,
           onTap: () {
             Navigator.of(context).push(TransactionsScreen.route());
           },
@@ -949,83 +791,236 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
               AppColors.subTextColor,
               textHeight: 20 / 16,
             ),
-          )
-        else
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Net income",
-                style: AppTextStyleSU.regular14(AppColors.subTextColor),
-              ),
-              4.verticalSpace,
-              Text(
-                "\$${netIncome.toStringAsFixed(2)}",
-                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              Row(
+          ),
+
+        Text(
+          "Net income",
+          style: AppTextStyleSU.regular14(AppColors.subTextColor),
+        ),
+        4.verticalSpace,
+        Text(
+          "\$${netIncome.toStringAsFixed(2)}",
+          style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Income",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.subTextColor,
-                          ),
-                        ),
-                        4.verticalSpace,
-                        Text(
-                          "\$${income.toStringAsFixed(2)}",
-                          style: AppTextStyleSU.semiBold18(
-                            AppColors.primaryColor,
-                          ),
-                        ),
-                      ],
-                    ),
+                  Text(
+                    "Income",
+                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Expenses",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.subTextColor,
-                          ),
-                        ),
-                        4.verticalSpace,
-                        Text(
-                          "\$${expenses.toStringAsFixed(2)}",
-                          style: AppTextStyleSU.semiBold18(
-                            AppColors.errorColor,
-                          ),
-                        ),
-                      ],
-                    ),
+                  4.verticalSpace,
+                  Text(
+                    "\$${income.toStringAsFixed(2)}",
+                    style: AppTextStyleSU.regular20(AppColors.primaryColor),
                   ),
                 ],
               ),
-              16.verticalSpace,
-              // Simple Chart Placeholder
-              Container(
-                height: 150.h,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.fieldBorderColor),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Center(
-                  child: Text(
-                    "Chart will be displayed here",
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Expenses",
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                  ),
+                  4.verticalSpace,
+                  Text(
+                    "\$${expenses.toStringAsFixed(2)}",
+                    style: AppTextStyleSU.regular20(AppColors.errorColor),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        40.verticalSpace,
+        // Simple Chart Placeholder
+        SizedBox(
+          height: 161.h,
+          width: double.infinity,
+          child: TransactionsGraph(),
+        ),
+        34.verticalSpace,
+      ],
+    );
+  }
+}
+
+class _PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
+  _PinnedHeaderDelegate();
+
+  @override
+  double get minExtent => 72.h;
+
+  @override
+  double get maxExtent => 112.h;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    final bool isPinned = shrinkOffset > 0;
+
+    return Container(
+      height: maxExtent,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow:
+            isPinned
+                ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+                : [],
+        border: Border(
+          bottom: BorderSide(
+            color: isPinned ? AppColors.fieldBorderColor : Colors.transparent,
+            width: 1,
+          ),
+        ),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: 12.w,
+        vertical: isPinned ? 8.h : 12.h,
+      ),
+      alignment: Alignment.center,
+      child: Row(
+        children: [
+          Expanded(
+            child: _buildActionButton(
+              icon:
+                  '''<svg width="48" height="48" fill=none viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M27 20.7721C25.5 19.3876 21.4995 18.9271 21.4995 21.6961C21.4995 24.4651 27 23.0806 27 25.8481C27 28.6156 22.5 28.6171 21 26.7706M24 28.0561V30.0031M24 19.6726V18.0031M9 18.0031L23.598 10.7041C23.7228 10.6418 23.8605 10.6094 24 10.6094C24.1395 10.6094 24.2772 10.6418 24.402 10.7041L39 18.0031" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 22.5V34.5C36 35.2956 35.6839 36.0587 35.1213 36.6213C34.5587 37.1839 33.7956 37.5 33 37.5H15C14.2044 37.5 13.4413 37.1839 12.8787 36.6213C12.3161 36.0587 12 35.2956 12 34.5V22.5" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+              title: "Offers",
+              badge: null,
+              onTap: () {
+                Navigator.of(context).push(OffersView.route());
+              },
+              isPinned: isPinned,
+            ),
+          ),
+          12.horizontalSpace,
+          Expanded(
+            child: _buildActionButton(
+              icon:
+                  '''<svg width="48" height="48" fill=none viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M34.6055 9.0498C36.0317 9.0498 37.1924 10.2104 37.1924 11.6367V12.7021L37.2256 12.7139C38.2293 13.0699 38.9502 14.0285 38.9502 15.1523V36.3633C38.9502 37.7896 37.7896 38.9502 36.3633 38.9502H11.6367C10.2104 38.9502 9.0498 37.7896 9.0498 36.3633V15.1523C9.0498 14.0285 9.77073 13.0699 10.7744 12.7139L10.8076 12.7021V11.6367C10.8076 10.2104 11.9683 9.0498 13.3945 9.0498C14.8208 9.0498 15.9814 10.2104 15.9814 11.6367V12.5654H17.8975V11.6367C17.8975 10.2104 19.0581 9.0498 20.4844 9.0498C21.9106 9.0498 23.0713 10.2104 23.0713 11.6367V12.5654H24.9287V11.6367C24.9287 10.2104 26.0894 9.0498 27.5156 9.0498C28.9419 9.0498 30.1025 10.2104 30.1025 11.6367V12.5654H32.0186V11.6367C32.0186 10.2104 33.1792 9.0498 34.6055 9.0498ZM15.833 14.2568C15.477 15.2605 14.5184 15.9814 13.3945 15.9814C12.3674 15.9814 11.4779 15.3795 11.0605 14.5098L11.0303 14.4453L10.9805 14.4961C10.8123 14.6642 10.708 14.8962 10.708 15.1523V36.3633C10.708 36.8755 11.1245 37.292 11.6367 37.292H36.3633C36.8755 37.292 37.292 36.8755 37.292 36.3633V15.1523C37.292 14.8961 37.1875 14.6642 37.0195 14.4961L36.9697 14.4453L36.9395 14.5098C36.5221 15.3795 35.6325 15.9814 34.6055 15.9814C33.4817 15.9814 32.523 15.2605 32.167 14.2568L32.1553 14.2236H29.9658L29.9541 14.2568C29.5981 15.2605 28.6395 15.9814 27.5156 15.9814C26.3918 15.9814 25.4331 15.2605 25.0771 14.2568L25.0654 14.2236H22.9346L22.9229 14.2568C22.5668 15.2605 21.6082 15.9814 20.4844 15.9814C19.3605 15.9814 18.4019 15.2605 18.0459 14.2568L18.0342 14.2236H15.8447L15.833 14.2568ZM13.3945 10.708C12.8823 10.708 12.4658 11.1245 12.4658 11.6367V13.3945C12.4658 13.9068 12.8823 14.3232 13.3945 14.3232C13.9068 14.3232 14.3232 13.9068 14.3232 13.3945V11.6367C14.3232 11.1245 13.9068 10.708 13.3945 10.708ZM20.4844 10.708C19.9721 10.708 19.5557 11.1245 19.5557 11.6367V13.3945C19.5557 13.9068 19.9721 14.3232 20.4844 14.3232C20.9966 14.3232 21.4131 13.9068 21.4131 13.3945V11.6367C21.4131 11.1245 20.9966 10.708 20.4844 10.708ZM27.5156 10.708C27.0034 10.708 26.5869 11.1245 26.5869 11.6367V13.3945C26.5869 13.9068 27.0034 14.3232 27.5156 14.3232C28.0279 14.3232 28.4443 13.9068 28.4443 13.3945V11.6367C28.4443 11.1245 28.0279 10.708 27.5156 10.708ZM34.6055 10.708C34.0932 10.708 33.6768 11.1245 33.6768 11.6367V13.3945C33.6768 13.9068 34.0932 14.3232 34.6055 14.3232C35.1177 14.3232 35.5342 13.9068 35.5342 13.3945V11.6367C35.5342 11.1245 35.1177 10.708 34.6055 10.708Z" fill="#001D3D" stroke="white" stroke-width="0.1"/>
+<path d="M15.0312 23.8477V22.5C16.3008 22.3763 17.1862 22.1712 17.6875 21.8848C18.1888 21.5918 18.5632 20.9049 18.8105 19.8242H20.1973V33.75H18.3223V23.8477H15.0312ZM26.7207 30.1855C26.8379 31.1882 27.3034 31.8815 28.1172 32.2656C28.5339 32.4609 29.0156 32.5586 29.5625 32.5586C30.6042 32.5586 31.3757 32.2266 31.877 31.5625C32.3783 30.8984 32.6289 30.1628 32.6289 29.3555C32.6289 28.3789 32.3294 27.6237 31.7305 27.0898C31.138 26.556 30.4251 26.2891 29.5918 26.2891C28.9863 26.2891 28.4655 26.4062 28.0293 26.6406C27.5996 26.875 27.2318 27.2005 26.9258 27.6172L25.4023 27.5293L26.4668 20H33.7324V21.6992H27.7852L27.1895 25.5859C27.515 25.3385 27.8242 25.153 28.1172 25.0293C28.638 24.8145 29.2402 24.707 29.9238 24.707C31.2064 24.707 32.2936 25.1204 33.1855 25.9473C34.0775 26.7741 34.5234 27.8223 34.5234 29.0918C34.5234 30.4134 34.1133 31.5788 33.293 32.5879C32.4792 33.597 31.1771 34.1016 29.3867 34.1016C28.2474 34.1016 27.2383 33.7826 26.3594 33.1445C25.487 32.5 24.9987 31.5137 24.8945 30.1855H26.7207Z" fill="#001D3D"/>
+</svg>
+''',
+              title: "Tours",
+              badge: null,
+              onTap: () {
+                Navigator.of(context).push(ToursView.route());
+              },
+              isPinned: isPinned,
+            ),
+          ),
+          12.horizontalSpace,
+          Expanded(
+            child: _buildActionButton(
+              icon:
+                  '''<svg width="48" height="48" fill=none viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.4425 40.0021C22.0114 40.0021 23.2834 38.7302 23.2834 37.1612C23.2834 35.5922 22.0114 34.3203 20.4425 34.3203C18.8735 34.3203 17.6016 35.5922 17.6016 37.1612C17.6016 38.7302 18.8735 40.0021 20.4425 40.0021Z" stroke="#001D3D" stroke-width="2"/>
+<path d="M33.7003 40.0021C35.2693 40.0021 36.5412 38.7302 36.5412 37.1612C36.5412 35.5922 35.2693 34.3203 33.7003 34.3203C32.1313 34.3203 30.8594 35.5922 30.8594 37.1612C30.8594 38.7302 32.1313 40.0021 33.7003 40.0021Z" stroke="#001D3D" stroke-width="2"/>
+<path d="M8.13281 8.75H11.9207L18.557 29.5833H33.7009" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.0814 24.848L13.4375 13.4844H37.1249C37.2751 13.4842 37.4231 13.5197 37.5568 13.588C37.6905 13.6563 37.806 13.7553 37.8939 13.8771C37.9818 13.9988 38.0395 14.1397 38.0622 14.2881C38.0849 14.4365 38.072 14.5881 38.0245 14.7306L34.8674 24.2003C34.8046 24.3887 34.6841 24.5527 34.523 24.669C34.3619 24.7852 34.1683 24.8478 33.9696 24.848H17.0814Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+              title: "Services",
+              badge: null,
+              onTap: () {
+                Navigator.of(context).push(ServicesView.route());
+              },
+              isPinned: isPinned,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionButton({
+    required String icon,
+    required String title,
+    String? badge,
+    required VoidCallback onTap,
+    required bool isPinned,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12.r),
+          border:
+              isPinned
+                  ? null
+                  : Border.all(color: AppColors.fieldBorderColor, width: 1.5.w),
+        ),
+        child: Stack(
+          alignment: AlignmentGeometry.center,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: isPinned ? 3.7.h : 5.7.h,
+                horizontal: 12.w,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: Duration(milliseconds: 100),
+                    curve: Curves.ease,
+                    width: isPinned ? 28 : 48,
+                    height: isPinned ? 28 : 48,
+                    margin: EdgeInsets.only(bottom: isPinned ? 4.h : 8.h),
+                    child: SvgPicture.string(icon, fit: BoxFit.contain),
+                  ),
+                  Text(
+                    title,
+                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                  ),
+                ],
+              ),
+            ),
+            if (badge != null)
+              Positioned(
+                top: 8,
+                right: 8,
+                child: Container(
+                  padding: EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Color(0x1AE7000B),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    badge,
+                    style: AppTextStyleSU.regular12(Colors.red),
                   ),
                 ),
               ),
-            ],
-          ),
-      ],
+          ],
+        ),
+      ),
     );
+  }
+
+  @override
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {
+    return false;
   }
 }
