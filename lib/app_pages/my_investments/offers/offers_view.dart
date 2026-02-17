@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -26,44 +28,126 @@ class OffersView extends StatefulWidget {
 class _OffersViewState extends State<OffersView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CommonAppbar(
-        title: "Offers",
-        actions: [
-          IconButton(
-            onPressed: () {
-              // Handle menu action
-            },
-            icon: SvgIcon(
-              assetPath: ImagePath.more,
-              height: 18.h,
-              width: 4.w,
-              color: AppColors.primaryText,
-            ),
-          ),
-          12.horizontalSpace,
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              24.verticalSpace,
-              Text(
-                "No offers yet",
-                style: AppTextStyleSU.semiBold18(AppColors.lightText),
+    return FeatureOnboardingOverlay(
+      preferencesKey: PreferencesKeys.offersOnboardingSeen,
+      pages: _offersOnboardingPages(),
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: CommonAppbar(
+          title: "Offers",
+          actions: [
+            IconButton(
+              onPressed: () {
+                // Handle menu action
+              },
+              icon: SvgIcon(
+                assetPath: ImagePath.more,
+                height: 18.h,
+                width: 4.w,
+                color: AppColors.primaryText,
               ),
-              24.verticalSpace,
-              _findRightTenant(),
-              24.verticalSpace,
-            ],
+            ),
+            12.horizontalSpace,
+          ],
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                24.verticalSpace,
+                Text(
+                  "No offers yet",
+                  style: AppTextStyleSU.semiBold18(AppColors.lightText),
+                ),
+                24.verticalSpace,
+                _findRightTenant(),
+                24.verticalSpace,
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  List<OnboardingPageData> _offersOnboardingPages() {
+    const assetPath = 'assets/tutorial/reserve';
+    return [
+      OnboardingPageData(
+        title: 'Make Your Offer',
+        description:
+            'Choose the monthly rent you\'d like to offer for this home.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Add Your Income',
+        description:
+            'Share your income details so the owner can review your offer confidently.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Manage Occupants',
+        description:
+            'Add everyone who will be living in the home and manage their details.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Add Occupants You Like',
+        description:
+            'Include roommates or occupants you\'ve already matched with.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Offer Details In One Place',
+        description:
+            'Review your offer details, occupants, and key information before submitting.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Sign Your Offer',
+        description:
+            'Sign digitally to confirm and submit your offer securely.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Lease Details in One Place',
+        description:
+            'View lease terms, deposits, and next steps once your offer is accepted.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'You\'re in Control',
+        description:
+            'Place an offer with confidence. You can cancel or change your offer before it\'s accepted.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
   }
 
   Widget _findRightTenant() {
