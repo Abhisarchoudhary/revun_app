@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offers_view.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_list.dart';
 import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/my_investments/tours/tours_view.dart';
+import 'package:rypm_app/app_pages/my_investments/transactions/transactions_graph.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -78,61 +80,6 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
               // Transactions Section
               _buildTransactionsSection(),
               16.verticalSpace,
-              Text(
-                "Net income",
-                style: AppTextStyleSU.regular14(AppColors.secondaryText),
-              ),
-              8.verticalSpace,
-              Text(
-                "\$0.00",
-                style: AppTextStyleSU.regular24(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Income",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.secondaryText,
-                          ),
-                        ),
-                        8.verticalSpace,
-                        Text(
-                          "\$0.00",
-                          style: AppTextStyleSU.regular20(
-                            AppColors.blueSegment,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Expenses",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.secondaryText,
-                          ),
-                        ),
-                        8.verticalSpace,
-                        Text(
-                          "\$0.00",
-                          style: AppTextStyleSU.regular20(
-                            AppColors.errorTextColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              24.verticalSpace,
             ],
           ),
         ),
@@ -635,34 +582,40 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                SvgPicture.string(
-                  '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onTap: (){
+            Navigator.of(context).push(MaintenanceScreen.route());
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  SvgPicture.string(
+                    '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M14 14L18.5 18.5M14 14H11L10 11L11 10L14 11V14ZM27.259 10.741L24.6314 13.3686C24.2354 13.7646 24.0373 13.9627 23.9632 14.191C23.8979 14.3918 23.8979 14.6082 23.9632 14.809C24.0373 15.0373 24.2354 15.2354 24.6314 15.6314L24.8686 15.8686C25.2646 16.2646 25.4627 16.4627 25.691 16.5368C25.8918 16.6021 26.1082 16.6021 26.309 16.5368C26.5373 16.4627 26.7354 16.2646 27.1314 15.8686L29.5893 13.4107C29.854 14.0549 30 14.7604 30 15.5C30 18.5376 27.5376 21 24.5 21C24.1338 21 23.7759 20.9642 23.4298 20.8959C22.9436 20.8001 22.7005 20.7521 22.5532 20.7668C22.3965 20.7824 22.3193 20.8059 22.1805 20.8802C22.0499 20.9501 21.919 21.081 21.657 21.343L14.5 28.5C13.6716 29.3284 12.3284 29.3284 11.5 28.5C10.6716 27.6716 10.6716 26.3284 11.5 25.5L18.657 18.343C18.919 18.081 19.0499 17.9501 19.1198 17.8195C19.1941 17.6807 19.2176 17.6035 19.2332 17.4468C19.2479 17.2995 19.1999 17.0564 19.1041 16.5702C19.0358 16.2241 19 15.8662 19 15.5C19 12.4624 21.4624 10 24.5 10C25.5055 10 26.448 10.2698 27.259 10.741ZM20.0001 22.9999L25.5 28.4999C26.3284 29.3283 27.6716 29.3283 28.5 28.4999C29.3284 27.6715 29.3284 26.3283 28.5 25.4999L23.9753 20.9753C23.655 20.945 23.3427 20.8872 23.0408 20.8043C22.6517 20.6975 22.2249 20.7751 21.9397 21.0603L20.0001 22.9999Z" stroke="#001D3D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                ),
-                8.horizontalSpace,
-                Text(
-                  "Maintenance",
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                Text(
-                  "$maintenanceCount   ",
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-                Icon(Icons.arrow_forward_ios, size: 16),
-              ],
-            ),
-          ],
+                  ),
+                  8.horizontalSpace,
+                  Text(
+                    "Maintenance",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  Text(
+                    "$maintenanceCount   ",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                  Icon(Icons.arrow_forward_ios, size: 16),
+                ],
+              ),
+            ],
+          ),
         ),
         16.verticalSpace,
         if (maintenanceCount == 0)
@@ -831,6 +784,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
+          behavior: HitTestBehavior.translucent,
           onTap: (){
             Navigator.of(context).push(TransactionsScreen.route());
           },
@@ -863,82 +817,70 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
               AppColors.subTextColor,
               textHeight: 20 / 16,
             ),
-          )
-        else
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Net income",
-                style: AppTextStyleSU.regular14(AppColors.subTextColor),
-              ),
-              4.verticalSpace,
-              Text(
-                "\$${netIncome.toStringAsFixed(2)}",
-                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              Row(
+          ),
+
+        Text(
+          "Net income",
+          style: AppTextStyleSU.regular14(AppColors.subTextColor),
+        ),
+        4.verticalSpace,
+        Text(
+          "\$${netIncome.toStringAsFixed(2)}",
+          style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Income",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.subTextColor,
-                          ),
-                        ),
-                        4.verticalSpace,
-                        Text(
-                          "\$${income.toStringAsFixed(2)}",
-                          style: AppTextStyleSU.semiBold18(
-                            AppColors.primaryColor,
-                          ),
-                        ),
-                      ],
+                  Text(
+                    "Income",
+                    style: AppTextStyleSU.regular14(
+                      AppColors.subTextColor,
                     ),
                   ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Expenses",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.subTextColor,
-                          ),
-                        ),
-                        4.verticalSpace,
-                        Text(
-                          "\$${expenses.toStringAsFixed(2)}",
-                          style: AppTextStyleSU.semiBold18(
-                            AppColors.errorColor,
-                          ),
-                        ),
-                      ],
+                  4.verticalSpace,
+                  Text(
+                    "\$${income.toStringAsFixed(2)}",
+                    style: AppTextStyleSU.regular20(
+                      AppColors.primaryColor,
                     ),
                   ),
                 ],
               ),
-              16.verticalSpace,
-              // Simple Chart Placeholder
-              Container(
-                height: 150.h,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.fieldBorderColor),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Center(
-                  child: Text(
-                    "Chart will be displayed here",
-                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Expenses",
+                    style: AppTextStyleSU.regular14(
+                      AppColors.subTextColor,
+                    ),
                   ),
-                ),
+                  4.verticalSpace,
+                  Text(
+                    "\$${expenses.toStringAsFixed(2)}",
+                    style: AppTextStyleSU.regular20(
+                      AppColors.errorColor,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
+        ),
+        40.verticalSpace,
+        // Simple Chart Placeholder
+        SizedBox(
+          height: 161.h,
+          width: double.infinity,
+          child: TransactionsGraph(),
+        ),
+        34.verticalSpace,
       ],
     );
   }
