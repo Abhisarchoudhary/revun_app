@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -26,43 +28,106 @@ class ToursView extends StatefulWidget {
 class _ToursViewState extends State<ToursView> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CommonAppbar(
-        title: "Tours",
-        actions: [
-          IconButton(
-            onPressed: () {
-              // Handle menu action
-            },
-            icon: SvgIcon(
-              assetPath: ImagePath.more,
-              height: 18.h,
-              width: 4.w,
-              color: AppColors.primaryText,
-            ),
-          ),
-          12.horizontalSpace,
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            children: [
-              24.verticalSpace,
-              Text(
-                "No tour request yet",
-                style: AppTextStyleSU.semiBold18(AppColors.secondaryText),
+    return FeatureOnboardingOverlay(
+      bottomPadding: 120.h,
+      preferencesKey: PreferencesKeys.toursOnboardingScreen,
+      pages: _toursOnboardingPages(),
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: CommonAppbar(
+          title: "Tours",
+          actions: [
+            IconButton(
+              onPressed: () {
+                // Handle menu action
+              },
+              icon: SvgIcon(
+                assetPath: ImagePath.more,
+                height: 18.h,
+                width: 4.w,
+                color: AppColors.primaryText,
               ),
-              24.verticalSpace,
-              _findRightTenant(),
-              24.verticalSpace,
-            ],
+            ),
+            12.horizontalSpace,
+          ],
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              children: [
+                24.verticalSpace,
+                Text(
+                  "No tour request yet",
+                  style: AppTextStyleSU.semiBold18(AppColors.secondaryText),
+                ),
+                24.verticalSpace,
+                _findRightTenant(),
+                24.verticalSpace,
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  List<OnboardingPageData> _toursOnboardingPages() {
+    var assetPath = 'assets/tutorial/tours';
+
+    return [
+      OnboardingPageData(
+        title: 'Like What You See',
+        description: 'Like tours to get more homes that match your style.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Book Tours Instantly',
+        description:
+            'Schedule a tour or reserve a unit while browsing through tours.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Swipe To Discover',
+        description:
+            'Browse tours by swiping to explore available homes nearby.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Share With Others',
+        description:
+            'Share tours with friends, family, or anyone helping you decide.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Save Your Favorites',
+        description: 'Save tours and organize them so you can come back later.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Saved Tours & Homes',
+        description: 'Keep all your saved tours and properties in one place.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
   }
 
   Widget _findRightTenant() {
@@ -93,10 +158,10 @@ class _ToursViewState extends State<ToursView> {
                   12.verticalSpace,
                   Text(
                     "• Professional photos & video\n"
-                        "• Market to the MLS and more\n"
-                        "• We conduct the tours\n"
-                        "• We screen the tenant\n"
-                        "• White glove move-in support",
+                    "• Market to the MLS and more\n"
+                    "• We conduct the tours\n"
+                    "• We screen the tenant\n"
+                    "• White glove move-in support",
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.375),
