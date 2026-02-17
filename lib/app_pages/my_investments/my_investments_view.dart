@@ -62,92 +62,95 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
 
   @override
   Widget build(BuildContext context) {
-    return  FeatureOnboardingOverlay(
+    return FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.investmentsOnboardingScreen,
       pages: _investmentOnboardingPages(),
       bottomPadding: 18.h,
       child: Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CommonAppbar(
-        titleWidget: ValueListenableBuilder(
-          valueListenable: _isCollapsed,
-          builder: (_, __, ___) {
-            return _isCollapsed.value
-                ? RichText(
-                  text: TextSpan(
-                    text: "Portfolio No . ",
+        backgroundColor: Colors.white,
+        appBar: CommonAppbar(
+          titleWidget: ValueListenableBuilder(
+            valueListenable: _isCollapsed,
+            builder: (_, __, ___) {
+              return _isCollapsed.value
+                  ? RichText(
+                    text: TextSpan(
+                      text: "Portfolio No . ",
+                      style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                      children: [
+                        TextSpan(
+                          text: portfolioNumber,
+                          style: AppTextStyleSU.regular14(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                  : Text(
+                    "My Investments",
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                    children: [
-                      TextSpan(
-                        text: portfolioNumber,
-                        style: AppTextStyleSU.regular14(AppColors.primaryText),
-                      ),
-                    ],
-                  ),
-                )
-                : Text(
-                  "My Investments",
-                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                );
-          },
-        ),
-        actions: [
-          IconButton(
-            onPressed: () {
-              // Handle menu action
+                  );
             },
-            icon: SvgIcon(
-              assetPath: ImagePath.more,
-              height: 18.h,
-              width: 4.w,
-              color: AppColors.primaryText,
-            ),
           ),
-          12.horizontalSpace,
-        ],
-      ),
-      body: CustomScrollView(
-        controller: _scrollController,
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  24.verticalSpace,
-                  _buildPortfolioSection(),
-                  30.verticalSpace,
-                ],
+          actions: [
+            IconButton(
+              onPressed: () {
+                // Handle menu action
+              },
+              icon: SvgIcon(
+                assetPath: ImagePath.more,
+                height: 18.h,
+                width: 4.w,
+                color: AppColors.primaryText,
               ),
             ),
-          ),
-
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: _PinnedHeaderDelegate(),
-          ),
-
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  30.verticalSpace,
-                  _buildPropertiesSection(),
-                  32.verticalSpace,
-                  _buildMaintenanceSection(),
-                  32.verticalSpace,
-                  _buildTransactionsSection(),
-                  16.verticalSpace,
-                ],
+            12.horizontalSpace,
+          ],
+        ),
+        body: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    24.verticalSpace,
+                    _buildPortfolioSection(),
+                    30.verticalSpace,
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: _PinnedHeaderDelegate(),
+            ),
+
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    30.verticalSpace,
+                    _buildPropertiesSection(),
+                    32.verticalSpace,
+                    _buildMaintenanceSection(),
+                    32.verticalSpace,
+                    _buildTransactionsSection(),
+                    16.verticalSpace,
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ));
+    );
   }
 
   List<OnboardingPageData> _investmentOnboardingPages() {
