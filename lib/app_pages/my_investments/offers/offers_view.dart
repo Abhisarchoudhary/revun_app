@@ -73,78 +73,105 @@ class _OffersViewState extends State<OffersView> {
   }
 
   List<OnboardingPageData> _offersOnboardingPages() {
-    const assetPath = 'assets/tutorial/reserve';
+    const assetPath = 'assets/tutorial/offers';
     return [
       OnboardingPageData(
-        title: 'Make Your Offer',
+        title: 'Time-Sensitive Offers',
         description:
-            'Choose the monthly rent you\'d like to offer for this home.',
+            'Review incoming offers, see key details, and respond before they expire.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Add Your Income',
+        title: 'Review Offers',
         description:
-            'Share your income details so the owner can review your offer confidently.',
+            'Compare rent, move-in dates, and terms side by side to make an informed decision.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Manage Occupants',
+        title: 'Lease Info Organized',
         description:
-            'Add everyone who will be living in the home and manage their details.',
+            'View tenant details, occupants, and documents in one clear place.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Add Occupants You Like',
+        title: 'Decline or Counter',
         description:
-            'Include roommates or occupants you\'ve already matched with.',
+            'Decline an offer or send a counter with updated rent, terms, or dates.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Offer Details In One Place',
+        title: 'Counter an Offer',
         description:
-            'Review your offer details, occupants, and key information before submitting.',
+            'Adjust rent, move-in date, or conditions and send a counter offer instantly.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Sign Your Offer',
+        title: 'Flexible Signature',
         description:
-            'Sign digitally to confirm and submit your offer securely.',
+            'Sign electronically using a secure and legally valid digital signature.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Lease Details in One Place',
+        title: 'Signing the Deal',
         description:
-            'View lease terms, deposits, and next steps once your offer is accepted.',
+            'Once accepted, all parties can review and sign digitally in one flow.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'You\'re in Control',
+        title: 'Review Government ID',
         description:
-            'Place an offer with confidence. You can cancel or change your offer before it\'s accepted.',
+            'Confirm tenant identity with verified government-issued ID.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'ID Verification',
+        description:
+            'ID details are checked for accuracy and authenticity, matching extraction.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/9.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Review Credit Report',
+        description:
+            'Review the tenant\'s credit score to assess financial reliability.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/10.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Rental Protection',
+        description:
+            'Protect your property, income, and peace of mind with rental protection.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/11.png', fit: BoxFit.contain),
         ),
       ),
     ];
