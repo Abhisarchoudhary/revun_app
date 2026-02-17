@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
+import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offers_view.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_list.dart';
 import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
@@ -262,6 +263,9 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
   }
 
   Widget _buildPropertiesSection() {
+    occupancyPercentage = condosCount + housesCount + apartmentsCount == 0
+        ? 0
+        : (condosCount + housesCount + apartmentsCount) / 30 * 100;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -305,37 +309,29 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         24.verticalSpace,
         Row(
           children: [
-            // Occupancy Circle
             SizedBox(
               width: 160.w,
               height: 186.h,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16.0),
-                    child: CircularPercentIndicator(
-                      radius: 85.r,
-                      lineWidth: 8.0,
-                      percent: occupancyPercentage / 100,
-                      // percent: occupancyPercentage / 100,
-                      center: Text(
-                        "${occupancyPercentage.toInt()}%",
-                        style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                      ),
-                      progressColor: AppColors.primaryColor,
-                      backgroundColor: AppColors.fieldBorderColor,
-                      circularStrokeCap: CircularStrokeCap.round,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 16.0),
+                child: MultiStatusRequestIndicator(
+                  data: [
+                    MultiStatusData(
+                      value: condosCount.toDouble(),
+                      color: AppColors.primaryColor,
                     ),
-                  ),
-                  Positioned(
-                    // bottom: 0,
-                    child: Text(
-                      "\nOccupancy",
-                      style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                    MultiStatusData(
+                      value: housesCount.toDouble(),
+                      color: AppColors.subTextColor,
                     ),
-                  ),
-                ],
+                    MultiStatusData(
+                      value: apartmentsCount.toDouble(),
+                      color: AppColors.activeBorderColor,
+                    ),
+                  ],
+                  labelValue: "${occupancyPercentage.toInt()}%",
+                  label: "Occupancy",
+                ),
               ),
             ),
             16.horizontalSpace,

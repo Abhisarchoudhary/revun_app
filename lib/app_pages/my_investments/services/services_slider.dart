@@ -79,12 +79,17 @@ class ServicesSliderItem extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 9.95, vertical: 6),
                 decoration: BoxDecoration(
-                  color: AppColors.chipBgColor,
+                  color: data.badge == "Popular"
+                      ? AppColors.chipBgColor
+                  : AppColors.textWhiteColor,
                   borderRadius: BorderRadius.circular(12.5),
                 ),
                 child: Text(
                   data.badge!,
-                  style: AppTextStyleSU.semiBold11(AppColors.errorTextColor),
+                  style: AppTextStyleSU.semiBold11(data.badge == "Popular"
+                      ? AppColors.errorTextColor
+                      : AppColors.blueSegment
+                  ),
                 ),
               ),
             ),

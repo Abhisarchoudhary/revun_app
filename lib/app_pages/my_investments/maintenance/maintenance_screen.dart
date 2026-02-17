@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/my_investments/maintenance/multi_status_request_indicator.dart';
+import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -26,8 +26,8 @@ class MaintenanceScreen extends StatefulWidget {
 class _MaintenanceScreenState extends State<MaintenanceScreen> {
   double requests = 0;
   int completedCount = 0;
-  int pendingCount = 0;
-  int cancelledCount = 0;
+  int pendingCount = 10;
+  int cancelledCount = 10;
 
   @override
   Widget build(BuildContext context) {
@@ -47,18 +47,29 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   SizedBox(
                     width: 160.w,
                     height: 186.h,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16.0),
-                          child: MultiStatusRequestIndicator(
-                            completed: completedCount.toDouble(),
-                            pending: pendingCount.toDouble(),
-                            cancelled: cancelledCount.toDouble(),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16.0),
+                      child: MultiStatusRequestIndicator(
+                        data: [
+                          MultiStatusData(
+                            value: completedCount.toDouble(),
+                            color: AppColors.primaryColor,
                           ),
-                        ),
-                      ],
+                          MultiStatusData(
+                            value: pendingCount.toDouble(),
+                            color: AppColors.subTextColor,
+                          ),
+                          MultiStatusData(
+                            value: cancelledCount.toDouble(),
+                            color: AppColors.errorColor,
+                          ),
+                        ],
+                        labelValue:
+                            (completedCount + pendingCount + cancelledCount)
+                                .toInt()
+                                .toString(),
+                        label: "Requests",
+                      ),
                     ),
                   ),
                   16.horizontalSpace,
