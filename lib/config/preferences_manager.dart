@@ -6,6 +6,21 @@ class PreferencesKeys {
   static const String recentSearch = 'recentSearch';
   static const String recentSearchPlaceId = 'recentSearchPlaceId';
 
+  // Tutorial Guide Keys
+  static const String chatOnboardingSeen = 'chatOnboardingSeen';
+  static const String walletOnboardingSeen = 'walletOnboardingSeen';
+  static const String eventsOnboardingScreen = 'eventsOnboardingScreen';
+  static const String investmentsOnboardingScreen =
+      'investmentsOnboardingScreen';
+  static const String toursOnboardingScreen = 'toursOnboardingScreen';
+  static const String documentsOnboardingSeen = 'documentsOnboardingSeen';
+  static const String roommatesOnboardingSeen = 'roommatesOnboardingSeen';
+  static const String offersOnboardingSeen = 'offersOnboardingSeen';
+  static const String scheduleTourOnboardingSeen = 'scheduleTourOnboardingSeen';
+  static const String reserveOnboardingSeen = 'reserveOnboardingSeen';
+  static const String myStaysOnboardingSeen = 'myStaysOnboardingSeen';
+  static const String getVerifiedOnboardingSeen = 'getVerifiedOnboardingSeen';
+  static const String settingsOnboardingSeen = 'settingsOnboardingSeen';
 }
 
 class PreferencesManager {
@@ -51,5 +66,6 @@ class PreferencesManager {
   static Future<bool> saveAccessToken(String token) =>
       _preferences.setString(PreferencesKeys.accessToken, token);
 
-  static String? getAccessToken() => _preferences.getString(PreferencesKeys.accessToken);
+  static String? getAccessToken() =>
+      _preferences.getString(PreferencesKeys.accessToken);
 }

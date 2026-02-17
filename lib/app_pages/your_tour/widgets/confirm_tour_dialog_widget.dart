@@ -12,7 +12,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ConfirmTourDialogWidget extends StatelessWidget {
   final bool isFromPropertyDetails;
-  const ConfirmTourDialogWidget({super.key, this.isFromPropertyDetails = false});
+  const ConfirmTourDialogWidget({
+    super.key,
+    this.isFromPropertyDetails = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,28 +39,29 @@ class ConfirmTourDialogWidget extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: RichText(
                       textAlign: TextAlign.center,
-                      text: TextSpan(children: [
-                        TextSpan(
-                          text: "verify",
-                          style: AppTextStyleSU.semiBold20(
-                            AppColors.primaryText,
-                            textHeight: 1.20,
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: "verify",
+                            style: AppTextStyleSU.semiBold20(
+                              AppColors.primaryText,
+                              textHeight: 1.20,
+                            ),
                           ),
-                        ),
-                        TextSpan(
-                          text: " your profile",
-                          style: AppTextStyleSU.regular20(
-                            AppColors.primaryText,
-                            textHeight: 1.20,
+                          TextSpan(
+                            text: " your profile",
+                            style: AppTextStyleSU.regular20(
+                              AppColors.primaryText,
+                              textHeight: 1.20,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
                         text: "To confirm the tour we will need you to ",
                         style: AppTextStyleSU.regular20(
                           AppColors.primaryText,
                           textHeight: 1.20,
                         ),
-                        ),
+                      ),
                     ),
                   ),
                   40.verticalSpace,
@@ -70,8 +74,12 @@ class ConfirmTourDialogWidget extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: AppCommonTextButton(text: "Back", onPressed: () => NavigationService.goBack,
-                          fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+                        child: AppCommonTextButton(
+                          text: "Back",
+                          onPressed: () => NavigationService.goBack,
+                          fontStyle: AppTextStyleSU.regular18(
+                            AppColors.primaryText,
+                          ),
                           height: 50.h,
                         ),
                       ),
@@ -82,7 +90,7 @@ class ConfirmTourDialogWidget extends StatelessWidget {
                           text: "Verify Now",
                           onPressed: () async {
                             final prefs = await SharedPreferences.getInstance();
-                          if(isFromPropertyDetails) {
+                            if (isFromPropertyDetails) {
                               await prefs.setBool("FromOfferToLease", true);
                             } else {
                               await prefs.setBool("FromOfferToLease", false);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/feature_guides_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/lodge_dispute_intro_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_home_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -49,6 +50,18 @@ class HelpFeedbackPage extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const SupportRequestsScreen(),
+                  ),
+                );
+              },
+            ),
+            _buildNavItem2(
+              title: 'Feature guides',
+              subtitle: 'Learn how to use app features',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const FeatureGuidesPage(),
                   ),
                 );
               },
