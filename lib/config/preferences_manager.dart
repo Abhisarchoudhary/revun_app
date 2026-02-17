@@ -9,6 +9,7 @@ class PreferencesKeys {
   // Tutorial Guide Keys
   static const String chatOnboardingSeen = 'chatOnboardingSeen';
   static const String walletOnboardingSeen = 'walletOnboardingSeen';
+  static const String eventsOnboardingScreen = 'eventsOnboardingScreen';
 }
 
 class PreferencesManager {
