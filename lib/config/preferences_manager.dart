@@ -13,6 +13,7 @@ class PreferencesKeys {
   static const String investmentsOnboardingScreen =
       'investmentsOnboardingScreen';
   static const String toursOnboardingScreen = 'toursOnboardingScreen';
+  static const String documentsOnboardingSeen = 'documentsOnboardingSeen';
 }
 
 class PreferencesManager {
