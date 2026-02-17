@@ -5,7 +5,7 @@ class PreferencesKeys {
   static const String isUserFaceVerified = 'isUserFaceVerified';
   static const String recentSearch = 'recentSearch';
   static const String recentSearchPlaceId = 'recentSearchPlaceId';
-
+  static const String chatOnboardingSeen = 'chatOnboardingSeen';
 }
 
 class PreferencesManager {
@@ -51,5 +51,6 @@ class PreferencesManager {
   static Future<bool> saveAccessToken(String token) =>
       _preferences.setString(PreferencesKeys.accessToken, token);
 
-  static String? getAccessToken() => _preferences.getString(PreferencesKeys.accessToken);
+  static String? getAccessToken() =>
+      _preferences.getString(PreferencesKeys.accessToken);
 }

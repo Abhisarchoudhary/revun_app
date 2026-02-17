@@ -155,6 +155,9 @@ flutter:
     - assets/my_stays/
     - assets/legal/
 
+    # Tutorial UI
+    - assets/tutorial/chat/
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 
