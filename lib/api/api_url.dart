@@ -93,4 +93,12 @@ class ApiUrl {
   static String supportTicketResolveUrl(String id) => '/support-ticket/$id/resolve';
   /// -------------------------  Chat -------------------------
   static String get chatToken => '/chat/token';
+
+  /// -------------------------  Tenant Account -------------------------
+  static String get validatePasswordUrl => '/tenant-account/validate-password';
+  static String get changeEmailSendOtpUrl =>
+      '/tenant-account/change-email/send-otp';
+  static String get changeEmailVerifyOtpUrl =>
+      '/tenant-account/change-email/verify-otp';
+  static String get emailHistoryUrl => '/tenant-account/email-history';
 }
