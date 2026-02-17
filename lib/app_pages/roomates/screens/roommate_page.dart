@@ -5,6 +5,8 @@ import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -16,90 +18,154 @@ class FindARoomate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppbar(title: "Find a roommate"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            Text(
-              "Find your perfect roommate",
-              style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-            ),
-            24.verticalSpace,
-            Text(
-              "Answer a few quick questions so we can match you with the best roommates.",
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryText,
-                textHeight: 20 / 16,
+    return FeatureOnboardingOverlay(
+      preferencesKey: PreferencesKeys.roommatesOnboardingSeen,
+      pages: _roommatesOnboardingPages(),
+      child: Scaffold(
+        appBar: CommonAppbar(title: "Find a roommate"),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              24.verticalSpace,
+              Text(
+                "Find your perfect roommate",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
               ),
-            ),
-            50.verticalSpace,
-            // Center(child: OverlappingProfileImages()),
-            Image.asset(
-              ImagePath.roommate,
-              height: 242.h,
-              width: double.infinity,
-              fit: BoxFit.fitWidth,
-            ),
-            // SvgIcon(height: 400.h, width: 400.w, assetPath: ImagePath.roommate),
-            50.verticalSpace,
-            Row(
-              children: [
-                SvgIcon(assetPath: ImagePath.findAroomate),
-                8.horizontalSpace,
-                Text(
-                  "Match with tenants who share your lifestyle",
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+              24.verticalSpace,
+              Text(
+                "Answer a few quick questions so we can match you with the best roommates.",
+                style: AppTextStyleSU.regular16(
+                  AppColors.primaryText,
+                  textHeight: 20 / 16,
                 ),
-              ],
-            ),
-            16.verticalSpace,
-            Row(
-              children: [
-                SvgIcon(assetPath: ImagePath.message),
-                8.horizontalSpace,
-                Text(
-                  "Send & receive roommate invites",
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-              ],
-            ),
-            16.verticalSpace,
-            Row(
-              children: [
-                SvgIcon(assetPath: ImagePath.bookmark),
-                8.horizontalSpace,
-                Text(
-                  "Save potential matches",
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-              ],
-            ),
-
-            110.verticalSpace,
-            AppCommonButton(
-              width: double.infinity,
-              height: 50.h,
-              text: "Get started",
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (context) => BlocProvider(
-                          create: (context) => RoommateProfileCubit(),
-                          child: const RoommateProfilePage(),
-                        ),
+              ),
+              50.verticalSpace,
+              // Center(child: OverlappingProfileImages()),
+              Image.asset(
+                ImagePath.roommate,
+                height: 242.h,
+                width: double.infinity,
+                fit: BoxFit.fitWidth,
+              ),
+              // SvgIcon(height: 400.h, width: 400.w, assetPath: ImagePath.roommate),
+              50.verticalSpace,
+              Row(
+                children: [
+                  SvgIcon(assetPath: ImagePath.findAroomate),
+                  8.horizontalSpace,
+                  Text(
+                    "Match with tenants who share your lifestyle",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
-                );
-              },
-            ),
-          ],
+                ],
+              ),
+              16.verticalSpace,
+              Row(
+                children: [
+                  SvgIcon(assetPath: ImagePath.message),
+                  8.horizontalSpace,
+                  Text(
+                    "Send & receive roommate invites",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ],
+              ),
+              16.verticalSpace,
+              Row(
+                children: [
+                  SvgIcon(assetPath: ImagePath.bookmark),
+                  8.horizontalSpace,
+                  Text(
+                    "Save potential matches",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ],
+              ),
+
+              110.verticalSpace,
+              AppCommonButton(
+                width: double.infinity,
+                height: 50.h,
+                text: "Get started",
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => BlocProvider(
+                            create: (context) => RoommateProfileCubit(),
+                            child: const RoommateProfilePage(),
+                          ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  List<OnboardingPageData> _roommatesOnboardingPages() {
+    const assetPath = 'assets/tutorial/roommates';
+    return [
+      OnboardingPageData(
+        title: 'Find The Right Roommate',
+        description:
+            'Browse verified profiles to find someone who fits your lifestyle and living needs.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Match, Manage & Connect',
+        description:
+            'Match with compatible roommates and manage invites, chats, and connections in one place.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Set Your Preferences',
+        description:
+            'Choose what matters to you. Work schedule, lifestyle, and sleep habits.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Swipe To Find Your Match',
+        description:
+            'Swipe through verified profiles to discover potential roommates.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Get to Know Your Roommate',
+        description:
+            'View profiles, habits, and preferences before deciding to connect.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Manage Roommate Invites',
+        description:
+            'Review invites and accept or decline matches with one tap.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
   }
 }
