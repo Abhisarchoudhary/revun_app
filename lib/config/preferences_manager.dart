@@ -17,6 +17,7 @@ class PreferencesKeys {
   static const String roommatesOnboardingSeen = 'roommatesOnboardingSeen';
   static const String offersOnboardingSeen = 'offersOnboardingSeen';
   static const String scheduleTourOnboardingSeen = 'scheduleTourOnboardingSeen';
+  static const String reserveOnboardingSeen = 'reserveOnboardingSeen';
 }
 
 class PreferencesManager {

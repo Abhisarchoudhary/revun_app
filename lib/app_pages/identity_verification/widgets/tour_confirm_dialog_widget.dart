@@ -111,7 +111,12 @@ class TourConfirmDialogWidget extends StatelessWidget {
                                 color: AppColors.primaryText.withAlpha(76),
                                 borderRadius: BorderRadius.circular(16.r),
                               ),
-                              child: Text("Tour",style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),),
+                              child: Text(
+                                "Tour",
+                                style: AppTextStyleSU.semiBold16(
+                                  AppColors.textWhiteColor,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -211,24 +216,23 @@ class TourConfirmDialogWidget extends StatelessWidget {
                 24.verticalSpace,
                 AppCommonTextButton(
                   text: "Browse new similar listings",
-                  onPressed:
-                      () {
-                        NavigationService.navigateToReplacementAndRemove(
-                          AppRoutes.scheduledTourWidgetView,
-                          // untilRouteName: AppRoutes.yourTourView,
-                          argument: ScheduledTourArguments(
-                            propertyId: tour?.propertyId,
-                            latitude: tour?.property?.latitude,
-                            longitude: tour?.property?.longitude,
-                            propertyAddress: tour?.property?.address,
-                            propertyImage: tour?.property?.thumbnailImage,
-                            selectedDateTimeSlot: tour?.date,
-                            tourId: tour?.id,
-                            tourStatus: tour?.status,
-                          ),
-                        );
-                        NavigationService.navigateTo(AppRoutes.yourTourView);
-                      },
+                  onPressed: () {
+                    NavigationService.navigateToReplacementAndRemove(
+                      AppRoutes.scheduledTourWidgetView,
+                      // untilRouteName: AppRoutes.yourTourView,
+                      argument: ScheduledTourArguments(
+                        propertyId: tour?.propertyId,
+                        latitude: tour?.property?.latitude,
+                        longitude: tour?.property?.longitude,
+                        propertyAddress: tour?.property?.address,
+                        propertyImage: tour?.property?.thumbnailImage,
+                        selectedDateTimeSlot: tour?.date,
+                        tourId: tour?.id,
+                        tourStatus: tour?.status,
+                      ),
+                    );
+                    NavigationService.navigateTo(AppRoutes.yourTourView);
+                  },
                   width: double.infinity,
                   height: 50.h,
                 ),
