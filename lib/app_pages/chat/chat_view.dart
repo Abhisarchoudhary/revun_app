@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/auth/login_view.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat/chat_state.dart';
 import 'package:rypm_app/app_pages/chat/widgets/chat/channel_list_page.dart';
+import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
@@ -32,6 +34,13 @@ class ChatViewBody extends StatelessWidget {
             );
 
           case ChatStatus.error:
+            // If user is not logged in show login screen
+            if (state.userId == null) {
+              return NeedToLoginWidget(
+                description: 'You need to be logged in to access chat.',
+              );
+            }
+
             return Scaffold(
               body: Center(
                 child: Padding(

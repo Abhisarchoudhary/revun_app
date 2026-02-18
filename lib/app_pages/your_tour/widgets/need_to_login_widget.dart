@@ -1,7 +1,8 @@
 part of '../your_tour_view.dart';
 
 class NeedToLoginWidget extends StatelessWidget {
-  const NeedToLoginWidget({super.key});
+  final String? description;
+  const NeedToLoginWidget({super.key, this.description});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,8 @@ class NeedToLoginWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 74.w),
             child: Text(
-              "You need to be logged in to see your scheduled tours and consultations.",
+              description ??
+                  "You need to be logged in to see your scheduled tours and consultations.",
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
                 AppColors.lightText,
