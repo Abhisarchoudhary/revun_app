@@ -128,7 +128,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
 
   Widget _buildSubtitle() {
     return Text(
-      "This is the rent tenants will pay each month. You can change it anytime.",
+      "This is the rent tenants will pay each month.\nYou can change it anytime.",
       style: AppTextStyleSU.regular16(
         const Color(0xFF6A7282),
         textHeight: 22 / 16,

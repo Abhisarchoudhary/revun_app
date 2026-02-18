@@ -229,7 +229,7 @@ class _PropertyTypePageState extends State<PropertyTypePage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Save",
+            text: "Next",
             height: 50.h,
             onPressed: isValid
                 ? () {

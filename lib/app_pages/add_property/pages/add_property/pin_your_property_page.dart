@@ -517,7 +517,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                     }
 
                     return AppCommonButtonContainer(
-                      text: "Save",
+                      text: "Next",
                       isDisabled: isDisabled(),
                       onPressed: () {
                         context.read<AddPropertyCubit>().onAddPropertySave();

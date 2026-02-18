@@ -15,8 +15,14 @@ import 'package:rypm_app/common_widget/custom_bottom_navbar_widget.dart';
 class BottomNavigationBarView extends StatefulWidget {
   final int? initialIndex;
   final List<Widget>? pages;
+  final WidgetBuilder? onPageLoadDialog;
 
-  const BottomNavigationBarView({super.key, this.initialIndex, this.pages});
+  const BottomNavigationBarView({
+    super.key,
+    this.initialIndex,
+    this.pages,
+    this.onPageLoadDialog,
+  });
 
   @override
   State<BottomNavigationBarView> createState() =>
@@ -42,6 +48,15 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
     );
     context.read<AuthCubit>().getMeData();
     super.initState();
+
+    if (widget.onPageLoadDialog != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showDialog(
+          context: context,
+          builder: widget.onPageLoadDialog!,
+        );
+      });
+    }
   }
 
   @override
