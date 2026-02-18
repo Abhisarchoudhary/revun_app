@@ -143,7 +143,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           Text(
             label,
             style: AppTextStyleSU.regular18(
-              isSelected ? Colors.white : AppColors.primaryText,
+              isSelected ? Colors.white : AppColors.subTextColor,
             ),
           ),
           Spacer(),
