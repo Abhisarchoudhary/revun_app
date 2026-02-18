@@ -26,13 +26,11 @@ class _TransactionsGraphPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const leftPadding = 42.0;
-    const bottomPadding = 40.0;
-    const topPadding = 10.0;
+    const bottomPadding = 0.0;
+    const topPadding = 0.0;
 
     final usableWidth = size.width - leftPadding;
     final usableHeight = size.height - bottomPadding - topPadding;
-
-    // Background already black from parent
 
     // Grid line paint
     final gridPaint =
@@ -55,7 +53,7 @@ class _TransactionsGraphPainter extends CustomPainter {
       final y = topPadding + usableHeight * (1 - (value / maxValue));
 
       // Draw horizontal grid line
-      canvas.drawLine(Offset(leftPadding, y), Offset(size.width, y), gridPaint);
+      canvas.drawLine(Offset(leftPadding, y + 4), Offset(size.width, y), gridPaint);
       // Draw label
       textPainter.text = TextSpan(
         text: '\$${(value / 1000).toInt()}k',
@@ -114,7 +112,7 @@ class _TransactionsGraphPainter extends CustomPainter {
         canvas,
         Offset(
           groupCenterX - textPainter.width / 2,
-          size.height - bottomPadding + 8,
+          size.height - 17,
         ),
       );
     }
