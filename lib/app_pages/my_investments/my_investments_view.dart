@@ -6,7 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/my_investments/action_pinner_header.dart';
 import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
-import 'package:rypm_app/app_pages/my_investments/properties_list.dart';
+import 'package:rypm_app/app_pages/my_investments/properties_listing/properties_list.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_graph.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -268,11 +268,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         InkWell(
-          onTap:
-              () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => PropertiesList()),
-              ),
+          onTap: () => Navigator.of(context).push(PropertiesList.route()),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -402,7 +398,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
           Text(
             label,
             style: AppTextStyleSU.regular18(
-              isSelected ? Colors.white : AppColors.primaryText,
+              isSelected ? Colors.white : AppColors.subTextColor,
             ),
           ),
           Spacer(),

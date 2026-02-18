@@ -162,9 +162,19 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       decoration: InputDecoration(
         hintText: "Search",
         hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor),
-        prefixIcon: Icon(Icons.search, color: AppColors.subTextColor, size: 20),
+        prefixIcon: Padding(
+          padding: const EdgeInsets.only(left: 16.0, right: 8.0),
+          child: Icon(
+            Icons.search,
+            color: AppColors.secondaryText,
+          ),
+        ),
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 0,
+          minHeight: 0,
+        ),
         border: InputBorder.none,
-        contentPadding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
+
       ),
     ),
   );

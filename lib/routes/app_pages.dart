@@ -97,6 +97,7 @@ import 'package:rypm_app/app_pages/invite_tenant/pages/source_of_income_selectio
 import 'package:rypm_app/app_pages/invite_tenant/pages/terms_and_condition_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/token_amount_view.dart';
 import 'package:rypm_app/app_pages/my_investments/my_investments_view.dart';
+import 'package:rypm_app/app_pages/my_investments/properties_listing/my_properties_map_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_details_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
@@ -366,6 +367,15 @@ abstract class AppPages {
               (_) => BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertiesGoogleMapWidget(),
+              ),
+          settings: settings,
+        );
+      case AppRoutes.myPropertyMapView:
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) => PropertyDetailCubit(),
+                child: MyPropertiesMapView(),
               ),
           settings: settings,
         );
