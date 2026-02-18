@@ -15,6 +15,18 @@ class FeatureGuidesPage extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         children: [
+          _buildSection(context, 'Investments', [
+            _GuideItem(
+              title: 'Investments Guide',
+              subtitle: 'Investments',
+              pages: _investmentOnboardingPages(),
+            ),
+            _GuideItem(
+              title: 'Wallet Guide',
+              subtitle: 'Wallet, payments and transactions',
+              pages: _walletOnboardingPages(),
+            ),
+          ]),
           _buildSection(context, 'Chat', [
             _GuideItem(
               title: 'Chat Guide',
@@ -22,11 +34,16 @@ class FeatureGuidesPage extends StatelessWidget {
               pages: _chatPages(),
             ),
           ]),
-          _buildSection(context, 'Tours', [
+          _buildSection(context, 'Tours and Events', [
             _GuideItem(
               title: 'Tours Guide',
               subtitle: 'Browse, book & save tours',
               pages: _toursPages(),
+            ),
+            _GuideItem(
+              title: 'Events Guide',
+              subtitle: 'Browse, book & save events',
+              pages: _eventsOnboardingPages(),
             ),
             _GuideItem(
               title: 'Schedule Tour Guide',
@@ -149,6 +166,172 @@ class FeatureGuidesPage extends StatelessWidget {
   }
 
   // ─── Page Data ──────────────────────────────────────────────
+
+  List<OnboardingPageData> _eventsOnboardingPages() {
+    return [
+      OnboardingPageData(
+        title: 'Everything, Scheduled',
+        description:
+            'Update the event, reschedule if needed, or use directions and ride options to get there on time.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/events/1.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'See Events on the Map',
+        description:
+            'View all your upcoming events by location, so you can plan where you’re going next.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/events/2.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Get There, Together',
+        description:
+            'See the route, share your location, and invite others so everyone arrives on time.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/events/3.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Safety Tools, Built In',
+        description:
+            'Quick access to help, recordings, and verification, so you feel confident during the tour.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/events/4.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Start Your Tour Safely',
+        description:
+            'Live arrival updates, property details, and a secure PIN to start once your agent arrives.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/events/5.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'How Did This Event Go?',
+        description:
+            'Your feedback helps keep schedules accurate and events running smoothly.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/events/6.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<OnboardingPageData> _walletOnboardingPages() {
+    return [
+      OnboardingPageData(
+        title: 'Stay on Top of Your Payments',
+        description:
+            'See what you owe, what’s due, and stay on track without missing a payment.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/1.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Track Your Payments',
+        description:
+            'View your payment history, balances, and unpaid items at a glance.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/2.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Need a Little Flexibility?',
+        description:
+            'If eligible, manage payments with flexible options that fit your situation.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/3.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Send, Request, or Withdraw',
+        description:
+            'Use your wallet to send money, request payments, or withdraw funds securely.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/4.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Your Property Financial',
+        description:
+            'See how much you earned, what was spent, and what remains, updated in real time.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/5.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Pay Your Way',
+        description:
+            'Choose the payment method that works best for you, every time.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/6.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Receipts, Always Available',
+        description:
+            'Every payment is recorded, with clear receipts you can access anytime.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wallet/7.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+    ];
+  }
 
   List<OnboardingPageData> _chatPages() {
     const assetPath = 'assets/tutorial/chat';
@@ -331,6 +514,85 @@ class FeatureGuidesPage extends StatelessWidget {
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
+  }
+
+  List<OnboardingPageData> _investmentOnboardingPages() {
+    var assetPath = 'assets/tutorial/investments';
+
+    return [
+      OnboardingPageData(
+        title: 'Your Investment, At a Glance',
+        description:
+            'See all your properties in one place. Track occupancy, activity, and performance.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Edit Your Unit, Anytime',
+        description:
+            'Update your unit details, pricing, features, and information whenever you need.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Scheduled Tours',
+        description:
+            'View upcoming showings, who is attending, and when each tour is happening.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Offers & Approvals',
+        description:
+            'Review new offers, see their status, and respond before they expire.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Maintenance Overview',
+        description:
+            'Track all maintenance requests by priority and status, from submission to completion.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Your Financial Overview',
+        description:
+            'See how much you earned, what was spent, and what remains. Tap a month for details.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Guarantee Your Rent',
+        description:
+            'Protect your rental income with coverage for missed rent and property damage.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'All Services in One Place',
+        description:
+            'Access property management, tenant placement, maintenance, insurance, and more.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
         ),
       ),
     ];
