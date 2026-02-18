@@ -25,9 +25,9 @@ class MaintenanceScreen extends StatefulWidget {
 
 class _MaintenanceScreenState extends State<MaintenanceScreen> {
   double requests = 0;
-  int completedCount = 0;
-  int pendingCount = 10;
-  int cancelledCount = 10;
+  int completedCount = 00;
+  int pendingCount = 00;
+  int cancelledCount = 00;
 
   @override
   Widget build(BuildContext context) {
@@ -46,30 +46,27 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   // Occupancy Circle
                   SizedBox(
                     width: 160.w,
-                    height: 186.h,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 16.0),
-                      child: MultiStatusRequestIndicator(
-                        data: [
-                          MultiStatusData(
-                            value: completedCount.toDouble(),
-                            color: AppColors.primaryColor,
-                          ),
-                          MultiStatusData(
-                            value: pendingCount.toDouble(),
-                            color: AppColors.subTextColor,
-                          ),
-                          MultiStatusData(
-                            value: cancelledCount.toDouble(),
-                            color: AppColors.errorColor,
-                          ),
-                        ],
-                        labelValue:
-                            (completedCount + pendingCount + cancelledCount)
-                                .toInt()
-                                .toString(),
-                        label: "Requests",
-                      ),
+                    height: 160.h,
+                    child: MultiStatusRequestIndicator(
+                      data: [
+                        MultiStatusData(
+                          value: completedCount.toDouble(),
+                          color: AppColors.primaryColor,
+                        ),
+                        MultiStatusData(
+                          value: pendingCount.toDouble(),
+                          color: AppColors.subTextColor,
+                        ),
+                        MultiStatusData(
+                          value: cancelledCount.toDouble(),
+                          color: AppColors.errorColor,
+                        ),
+                      ],
+                      labelValue:
+                          (completedCount + pendingCount + cancelledCount)
+                              .toInt()
+                              .toString(),
+                      label: "Requests",
                     ),
                   ),
                   16.horizontalSpace,
@@ -84,13 +81,13 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                           isSelected: false,
                           bgColor: AppColors.primaryColor,
                         ),
-                        8.verticalSpace,
+                        12.verticalSpace,
                         _buildPropertyTypeChip(
                           "Pending",
                           pendingCount,
                           bgColor: AppColors.subTextColor,
                         ),
-                        8.verticalSpace,
+                        12.verticalSpace,
                         _buildPropertyTypeChip(
                           "Canceled",
                           cancelledCount,
@@ -120,20 +117,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
   }
 
   Widget _buildPropertyTypeChip(
-    String label,
-    int count, {
-    bool isSelected = false,
-    required Color bgColor,
-  }) {
+      String label,
+      int count, {
+        bool isSelected = false,
+        required Color bgColor,
+      }) {
     return Container(
       width: 169.w,
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+      height: 40.h,
+      padding: EdgeInsets.fromLTRB(12, 4, 4, 4),
       decoration: BoxDecoration(
         color: isSelected ? AppColors.primaryColor : Colors.transparent,
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
           color:
-              isSelected ? AppColors.primaryColor : AppColors.fieldBorderColor,
+          isSelected ? AppColors.primaryColor : AppColors.fieldBorderColor,
           width: 1.5.w,
         ),
       ),
@@ -148,13 +146,14 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           ),
           Spacer(),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+            width: 40.w,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
               color: bgColor,
-              borderRadius: BorderRadius.circular(10.r),
+              borderRadius: BorderRadius.circular(8.r),
             ),
             child: Text(
-              count.toString().padLeft(1, '0'),
+              count > 9 ? count.toString() : "0$count",
               style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
             ),
           ),
@@ -183,15 +182,15 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                 bottom: Radius.circular(16.r),
               ),
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
                 child: Container(
-                  height: 48.h,
+                  height: 40.h,
                   padding: EdgeInsets.symmetric(horizontal: 8.w),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: AppColors.iconOverlayColor),
                   child: Text(
                     'Add request',
-                    style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                    style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

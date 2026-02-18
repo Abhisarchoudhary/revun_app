@@ -51,7 +51,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
           "Financial Overview",
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
-        16.verticalSpace,
+        24.verticalSpace,
         if (income == 0 && expenses == 0)
           Text(
             "Transactions will appear once rent or expenses are processed.",
@@ -71,7 +71,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
             8.verticalSpace,
             Text(
               "\$${netIncome.toStringAsFixed(2)}",
-              style: AppTextStyleSU.regular14(AppColors.primaryText),
+              style: AppTextStyleSU.regular24(AppColors.primaryText),
             ),
             16.verticalSpace,
             Row(
@@ -162,7 +162,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       decoration: InputDecoration(
         hintText: "Search",
         hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor),
-        prefixIcon: Icon(Icons.search, color: AppColors.subTextColor, size: 16),
+        prefixIcon: Icon(Icons.search, color: AppColors.subTextColor, size: 20),
         border: InputBorder.none,
         contentPadding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
       ),

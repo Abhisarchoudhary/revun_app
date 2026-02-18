@@ -157,7 +157,7 @@ class _MultiSegmentPainter extends CustomPainter {
     const double gapPx = 13;
     final double gapAngle = gapPx / radius;
 
-    double startAngle = -pi / 2;
+    double startAngle = -pi / 2 - 0.25 ;
 
     // Total angle available after accounting for gaps
     final double totalGapAngle = gapAngle * data.length;
