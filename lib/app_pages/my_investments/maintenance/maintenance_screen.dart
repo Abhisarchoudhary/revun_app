@@ -62,10 +62,12 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                           color: AppColors.errorColor,
                         ),
                       ],
-                      labelValue:
-                          (completedCount + pendingCount + cancelledCount)
-                              .toInt()
-                              .toString(),
+                      labelValue: Text(
+                        (completedCount + pendingCount + cancelledCount)
+                            .toInt()
+                            .toString(),
+                        style: AppTextStyleSU.semiBold28(AppColors.primaryText),
+                      ),
                       label: "Requests",
                     ),
                   ),
@@ -117,11 +119,11 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
   }
 
   Widget _buildPropertyTypeChip(
-      String label,
-      int count, {
-        bool isSelected = false,
-        required Color bgColor,
-      }) {
+    String label,
+    int count, {
+    bool isSelected = false,
+    required Color bgColor,
+  }) {
     return Container(
       width: 169.w,
       height: 40.h,
@@ -131,7 +133,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
           color:
-          isSelected ? AppColors.primaryColor : AppColors.fieldBorderColor,
+              isSelected ? AppColors.primaryColor : AppColors.fieldBorderColor,
           width: 1.5.w,
         ),
       ),
@@ -140,7 +142,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         children: [
           Text(
             label,
-            style: AppTextStyleSU.regular14(
+            style: AppTextStyleSU.regular18(
               isSelected ? Colors.white : AppColors.primaryText,
             ),
           ),

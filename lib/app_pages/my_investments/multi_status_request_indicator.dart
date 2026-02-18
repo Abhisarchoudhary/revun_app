@@ -12,7 +12,7 @@ class MultiStatusData {
 
 class MultiStatusRequestIndicator extends StatefulWidget {
   final List<MultiStatusData> data;
-  final String labelValue;
+  final Widget labelValue;
   final String label;
   final double size;
 
@@ -75,10 +75,7 @@ class _MultiStatusRequestIndicatorState
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    widget.labelValue,
-                    style: AppTextStyleSU.semiBold28(AppColors.primaryText),
-                  ),
+                  widget.labelValue,
                   Text(
                     widget.label,
                     style: AppTextStyleSU.regular18(AppColors.subTextColor),

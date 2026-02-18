@@ -260,9 +260,10 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
   }
 
   Widget _buildPropertiesSection() {
-    occupancyPercentage = condosCount + housesCount + apartmentsCount == 0
-        ? 0
-        : (condosCount + housesCount + apartmentsCount) / 30 * 100;
+    occupancyPercentage =
+        condosCount + housesCount + apartmentsCount == 0
+            ? 0
+            : (condosCount + housesCount + apartmentsCount) / 30 * 100;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -318,7 +319,18 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                     color: AppColors.activeBorderColor,
                   ),
                 ],
-                labelValue: "${occupancyPercentage.toInt()}%",
+                labelValue: RichText(
+                  text: TextSpan(
+                    text: occupancyPercentage.toInt().toString(),
+                    style: AppTextStyleSU.semiBold28(AppColors.primaryText),
+                    children: [
+                      TextSpan(
+                        text: "%",
+                        style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                      ),
+                    ],
+                  ),
+                ),
                 label: "Occupancy",
               ),
             ),
@@ -389,7 +401,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         children: [
           Text(
             label,
-            style: AppTextStyleSU.regular14(
+            style: AppTextStyleSU.regular18(
               isSelected ? Colors.white : AppColors.primaryText,
             ),
           ),
