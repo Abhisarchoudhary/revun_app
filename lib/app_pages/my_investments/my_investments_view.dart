@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offers_view.dart';
@@ -276,33 +275,25 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                 MaterialPageRoute(builder: (context) => PropertiesList()),
               ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                children: [
-                  SvgPicture.string(
-                    '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              SvgPicture.string(
+                '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M8.22144 31.4535H32.3334M16.2748 8.54688H23.2921C24.2512 8.54723 25.171 8.9285 25.8491 9.60684C26.5272 10.2852 26.9081 11.2051 26.9081 12.1642V31.4535H12.6574V12.1642C12.6574 11.2048 13.0385 10.2847 13.7169 9.60637C14.3953 8.92799 15.3154 8.54688 16.2748 8.54688Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M17.1787 13.3672H22.3867M17.1787 18.1899H22.3867M26.9081 16.3805H27.8241C28.7835 16.3805 29.7035 16.7616 30.3819 17.44C31.0603 18.1184 31.4414 19.0385 31.4414 19.9979V31.4512M9.47475 31.4512V22.4085M9.47475 22.4085C9.23723 22.4085 9.00271 22.3624 8.78327 22.2715C8.56383 22.1806 8.36444 22.0474 8.19649 21.8794C8.02854 21.7115 7.89532 21.5121 7.80442 21.2927C7.71353 21.0732 7.66675 20.838 7.66675 20.6005V18.7925C7.66675 18.555 7.71353 18.3198 7.80442 18.1004C7.89532 17.8809 8.02854 17.6816 8.19649 17.5136C8.36444 17.3456 8.56383 17.2124 8.78327 17.1215C9.00271 17.0306 9.2379 16.9839 9.47541 16.9839C9.71293 16.9839 9.94812 17.0306 10.1676 17.1215C10.387 17.2124 10.5864 17.3456 10.7543 17.5136C10.9223 17.6816 11.0555 17.8809 11.1464 18.1004C11.2373 18.3198 11.2841 18.555 11.2841 18.7925V20.6005C11.2841 20.838 11.2373 21.0732 11.1464 21.2927C11.0555 21.5121 10.9223 21.7115 10.7543 21.8794C10.5864 22.0474 10.387 22.1806 10.1676 22.2715C9.94812 22.3624 9.71227 22.4085 9.47475 22.4085ZM19.5907 23.0112H20.0241C20.2616 23.0112 20.4968 23.058 20.7163 23.1489C20.9357 23.2399 21.1351 23.3732 21.303 23.5412C21.4709 23.7092 21.6041 23.9087 21.6948 24.1282C21.7856 24.3477 21.8323 24.583 21.8321 24.8205V31.4512H17.7814V24.8205C17.7812 24.5829 17.8279 24.3475 17.9188 24.1279C18.0097 23.9083 18.1429 23.7088 18.311 23.5407C18.479 23.3727 18.6785 23.2394 18.8981 23.1486C19.1177 23.0577 19.3531 23.011 19.5907 23.0112Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-                  ),
-                  8.horizontalSpace,
-                  Text(
-                    "Properties",
-                    style: AppTextStyleSU.regular20(AppColors.primaryText),
-                  ),
-                ],
+</svg>''',
               ),
-              Row(
-                children: [
-                  Text(
-                    "$propertyCount   ",
-                    style: AppTextStyleSU.regular16(AppColors.primaryText),
-                  ),
-                  Icon(Icons.arrow_forward_ios, size: 16),
-                ],
+              8.horizontalSpace,
+              Text(
+                "Properties",
+                style: AppTextStyleSU.regular20(AppColors.primaryText),
               ),
+              const Spacer(),
+              Text(
+                "$propertyCount   ",
+                style: AppTextStyleSU.regular16(AppColors.primaryText),
+              ),
+              Icon(Icons.arrow_forward_ios, size: 16),
             ],
           ),
         ),
@@ -441,15 +432,15 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                 bottom: Radius.circular(16.r),
               ),
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
                 child: Container(
-                  height: 48.h,
+                  height: 40.h,
                   padding: EdgeInsets.symmetric(horizontal: 8.w),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: AppColors.iconOverlayColor),
                   child: Text(
                     'Add property',
-                    style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                    style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -625,15 +616,15 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                 bottom: Radius.circular(16.r),
               ),
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
                 child: Container(
-                  height: 48.h,
+                  height: 40.h,
                   padding: EdgeInsets.symmetric(horizontal: 8.w),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: AppColors.iconOverlayColor),
                   child: Text(
                     'Add request',
-                    style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                    style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -791,12 +782,12 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
               textHeight: 20 / 16,
             ),
           ),
-
+        16.verticalSpace,
         Text(
           "Net income",
           style: AppTextStyleSU.regular14(AppColors.subTextColor),
         ),
-        4.verticalSpace,
+        8.verticalSpace,
         Text(
           "\$${netIncome.toStringAsFixed(2)}",
           style: AppTextStyleSU.semiBold24(AppColors.primaryText),
@@ -812,10 +803,10 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                     "Income",
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
-                  4.verticalSpace,
+                  8.verticalSpace,
                   Text(
                     "\$${income.toStringAsFixed(2)}",
-                    style: AppTextStyleSU.regular20(AppColors.primaryColor),
+                    style: AppTextStyleSU.regular20(AppColors.blueSegment),
                   ),
                 ],
               ),
@@ -828,7 +819,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                     "Expenses",
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
-                  4.verticalSpace,
+                  8.verticalSpace,
                   Text(
                     "\$${expenses.toStringAsFixed(2)}",
                     style: AppTextStyleSU.regular20(AppColors.errorColor),
@@ -841,7 +832,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         40.verticalSpace,
         // Simple Chart Placeholder
         SizedBox(
-          height: 161.h,
+          height: 186.h,
           width: double.infinity,
           child: TransactionsGraph(),
         ),
@@ -890,7 +881,7 @@ class _PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
         ),
       ),
       padding: EdgeInsets.symmetric(
-        horizontal: 12.w,
+        horizontal: 16.w,
         vertical: isPinned ? 8.h : 12.h,
       ),
       alignment: Alignment.center,
@@ -922,7 +913,7 @@ class _PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
 </svg>
 ''',
               title: "Tours",
-              badge: null,
+              badge: "01",
               onTap: () {
                 Navigator.of(context).push(ToursView.route());
               },
@@ -960,9 +951,10 @@ class _PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
     required VoidCallback onTap,
     required bool isPinned,
   }) {
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
       child: Container(
+        height: maxExtent,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
           border:

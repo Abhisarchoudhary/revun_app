@@ -200,7 +200,7 @@ class _OffersViewState extends State<OffersView> {
                     "No offers yet?\nLet us find the right tenant",
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryText,
-                    ).copyWith(height: 1),
+                    ).copyWith(height: 1.1),
                   ),
                   12.verticalSpace,
                   Text(
@@ -259,7 +259,7 @@ class _OffersViewState extends State<OffersView> {
                   ),
                   child: Text(
                     "Hire Us!",
-                    style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
+                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                 ),
               ),

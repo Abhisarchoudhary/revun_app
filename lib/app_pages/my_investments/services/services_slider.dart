@@ -81,7 +81,7 @@ class ServicesSliderItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: data.badge == "Popular"
                       ? AppColors.chipBgColor
-                  : AppColors.textWhiteColor,
+                  : Color(0xFFE2EDFF),
                   borderRadius: BorderRadius.circular(12.5),
                 ),
                 child: Text(
