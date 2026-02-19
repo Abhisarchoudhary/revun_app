@@ -214,9 +214,9 @@ class CallHistoryItem extends StatelessWidget {
     bool isCompleted,
     bool isOutgoing,
   ) {
-    debugPrint(
-      'isMissed: $isMissed, isRejected: $isRejected, isOngoing: $isOngoing, isCompleted: $isCompleted, isOutgoing: $isOutgoing',
-    );
+    // debugPrint(
+    //   'isMissed: $isMissed, isRejected: $isRejected, isOngoing: $isOngoing, isCompleted: $isCompleted, isOutgoing: $isOutgoing',
+    // );
     if (isOngoing) return 'Ongoing';
     if (isMissed) return 'Missed call';
     if (isRejected) return 'Declined';
