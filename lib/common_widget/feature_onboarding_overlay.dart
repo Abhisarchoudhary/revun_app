@@ -160,8 +160,9 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             child: Text(
                               page.description,
-                              style: AppTextStyleSU.regular14(
+                              style: AppTextStyleSU.regular16(
                                 AppColors.secondaryText,
+                                textHeight: 1.5,
                               ),
                               textAlign: TextAlign.center,
                             ),

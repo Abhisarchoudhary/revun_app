@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -31,7 +33,11 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return FeatureOnboardingOverlay(
+      preferencesKey: PreferencesKeys.maintenanceOnboardingSeen,
+      pages: _maintenanceOnboardingPages(),
+      bottomPadding: 18.h,
+      child: Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Maintenance"),
       body: SingleChildScrollView(
@@ -115,7 +121,87 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           ),
         ),
       ),
+    ),
     );
+  }
+
+  List<OnboardingPageData> _maintenanceOnboardingPages() {
+    var assetPath = 'assets/tutorial/tenant_maintenance';
+
+    return [
+      OnboardingPageData(
+        title: 'Maintenance Overview',
+        description:
+            'View all your maintenance requests and track their status from start to finish.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Tell Us What\'s Wrong',
+        description:
+            'Describe the issue and add photos or video. AI reviews your request and routes it correctly.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'We Review Your Request',
+        description:
+            'Your request is reviewed automatically to understand the issue and urgency.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Scope of Work',
+        description:
+            'See what work is needed, estimated time, and any important details before scheduling.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Schedule a Technician',
+        description:
+            'Choose a time that works for you and book the technician easily.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'On the Way',
+        description:
+            'Track the technician\'s route and share your location so everyone arrives on time.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'After the Work Is Done',
+        description:
+            'Review before-and-after photos and notes once the issue is resolved.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Rate the Service',
+        description:
+            'Review before-and-after photos and notes once the issue is resolved.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
   }
 
   Widget _buildPropertyTypeChip(
