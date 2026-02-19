@@ -281,35 +281,53 @@ class _ProfileViewState extends State<ProfileView> {
               },
             ),
 
+            // _buildCard(
+            //   context,
+            //   icon: ImagePath.roommates,
+            //   width: firstRowCardWidth,
+            //   title: "Roommates",
+            //   onTap: () async {
+            //     if (token == null) {
+            //       Navigator.push(
+            //         context,
+            //         MaterialPageRoute(
+            //           builder: (context) => LoginToContinue(title: "Roommates"),
+            //         ),
+            //       );
+            //     } else {
+            //       RoommateLoadingDialogHelper.show(context);
+            //       final cubit = context.read<RoommateProfileCubit>();
+            //       await cubit.fetchRoommatePreferences();
+            //       RoommateLoadingDialogHelper.hide(context);
+
+            //       if (cubit.state.fetchedPreferences?.isCompleted == true) {
+            //         Navigator.push(
+            //           context,
+            //           MaterialPageRoute(
+            //             builder: (context) => const RoommateDashboardPage(),
+            //           ),
+            //         );
+            //       } else {
+            //         NavigationService.navigateTo(AppRoutes.findARoommateView);
+            //       }
+            //     }
+            //   },
+            // ),
             _buildCard(
               context,
-              icon: ImagePath.roommates,
+              icon: ImagePath.wallet,
               width: firstRowCardWidth,
-              title: "Roommates",
+              title: "Wallet",
               onTap: () async {
                 if (token == null) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => LoginToContinue(title: "Roommates"),
+                      builder: (context) => LoginToContinue(title: "Wallet"),
                     ),
                   );
                 } else {
-                  RoommateLoadingDialogHelper.show(context);
-                  final cubit = context.read<RoommateProfileCubit>();
-                  await cubit.fetchRoommatePreferences();
-                  RoommateLoadingDialogHelper.hide(context);
-
-                  if (cubit.state.fetchedPreferences?.isCompleted == true) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const RoommateDashboardPage(),
-                      ),
-                    );
-                  } else {
-                    NavigationService.navigateTo(AppRoutes.findARoommateView);
-                  }
+                  NavigationService.navigateTo(AppRoutes.walletPage);
                 }
               },
             ),
@@ -521,11 +539,33 @@ class _ProfileViewState extends State<ProfileView> {
         ),
         _buildPersonalInfoItem(
           context,
-          icon: ImagePath.wallet,
-          title: "Wallet",
-          onTap: () {
-            NavigationService.navigateTo(AppRoutes.walletPage);
-            // Handle Wallet
+          icon: ImagePath.roommates,
+          title: "Roommates",
+          onTap: () async {
+            if (token == null) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => LoginToContinue(title: "Roommates"),
+                ),
+              );
+            } else {
+              RoommateLoadingDialogHelper.show(context);
+              final cubit = context.read<RoommateProfileCubit>();
+              await cubit.fetchRoommatePreferences();
+              RoommateLoadingDialogHelper.hide(context);
+
+              if (cubit.state.fetchedPreferences?.isCompleted == true) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RoommateDashboardPage(),
+                  ),
+                );
+              } else {
+                NavigationService.navigateTo(AppRoutes.findARoommateView);
+              }
+            }
           },
         ),
       ],
