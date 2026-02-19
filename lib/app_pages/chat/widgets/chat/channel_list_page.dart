@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat_search/chat_search_cubit.dart';
 import 'package:rypm_app/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -10,6 +13,7 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'calls_tab.dart';
 import 'channel_page.dart';
 import 'chat_list_tile.dart';
+import 'chat_search_screen.dart';
 
 class ChannelListPage extends StatefulWidget {
   const ChannelListPage({super.key});
@@ -23,6 +27,11 @@ class _ChannelListPageState extends State<ChannelListPage>
   late TabController _tabController;
   StreamChannelListController? _channelListController;
   int _selectedFilter = 0; // 0 = All, 1 = Unread
+
+  // Selection mode state
+  bool _isSelectionMode = false;
+  final Set<String> _selectedChannelIds = {};
+  final List<Channel> _selectedChannels = [];
 
   @override
   void initState() {
@@ -59,6 +68,38 @@ class _ChannelListPageState extends State<ChannelListPage>
     super.dispose();
   }
 
+  void _enterSelectionMode(Channel channel) {
+    setState(() {
+      _isSelectionMode = true;
+      _selectedChannelIds.add(channel.id!);
+      _selectedChannels.add(channel);
+    });
+  }
+
+  void _toggleChannelSelection(Channel channel) {
+    setState(() {
+      final channelId = channel.id!;
+      if (_selectedChannelIds.contains(channelId)) {
+        _selectedChannelIds.remove(channelId);
+        _selectedChannels.removeWhere((c) => c.id == channelId);
+        if (_selectedChannelIds.isEmpty) {
+          _isSelectionMode = false;
+        }
+      } else {
+        _selectedChannelIds.add(channelId);
+        _selectedChannels.add(channel);
+      }
+    });
+  }
+
+  void _exitSelectionMode() {
+    setState(() {
+      _isSelectionMode = false;
+      _selectedChannelIds.clear();
+      _selectedChannels.clear();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -86,9 +127,7 @@ class _ChannelListPageState extends State<ChannelListPage>
       actions: [
         _buildCircularIconButton(
           icon: Icons.search,
-          onPressed: () {
-            // TODO: Implement search
-          },
+          onPressed: () => _navigateToSearch(context),
         ),
         SizedBox(width: 8.w),
         _buildCircularIconButton(
@@ -102,6 +141,36 @@ class _ChannelListPageState extends State<ChannelListPage>
         ),
         SizedBox(width: 16.w),
       ],
+    );
+  }
+
+  PopupMenuItem<String> _buildPopupItem({
+    IconData? icon,
+    String? svgPath,
+    required String label,
+    required String value,
+    Color? color,
+  }) {
+    final itemColor = color ?? AppColors.primaryText;
+    return PopupMenuItem<String>(
+      value: value,
+      child: Row(
+        children: [
+          if (svgPath != null)
+            SvgIcon(
+              assetPath: svgPath,
+              height: 20.sp,
+              width: 20.sp,
+              // color: itemColor,
+            )
+          else if (icon != null)
+            Icon(icon, size: 20.sp, color: itemColor)
+          else
+            SizedBox(width: 0.sp),
+          if (icon != null || svgPath != null) SizedBox(width: 12.w),
+          Text(label, style: AppTextStyleSU.medium14(itemColor)),
+        ],
+      ),
     );
   }
 
@@ -202,7 +271,15 @@ class _ChannelListPageState extends State<ChannelListPage>
 
               return ChatListTile(
                 channel: channel,
-                onTap: () => _navigateToChannel(context, client, channel),
+                isSelected: _selectedChannelIds.contains(channel.id),
+                onTap:
+                    _isSelectionMode
+                        ? () => _toggleChannelSelection(channel)
+                        : () => _navigateToChannel(context, client, channel),
+                onLongPress:
+                    _isSelectionMode
+                        ? null
+                        : () => _enterSelectionMode(channel),
               );
             },
             emptyBuilder: (context) => _buildEmptyState(context),
@@ -276,6 +353,10 @@ class _ChannelListPageState extends State<ChannelListPage>
   }
 
   Widget _buildFilterChips() {
+    if (_isSelectionMode) {
+      return _buildSelectionBar();
+    }
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Row(
@@ -283,6 +364,122 @@ class _ChannelListPageState extends State<ChannelListPage>
           _buildFilterChip('All', 0),
           SizedBox(width: 8.w),
           _buildFilterChip('Unread', 1),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSelectionBar() {
+    final count = _selectedChannelIds.length;
+    final isSingle = count == 1;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: _exitSelectionMode,
+            icon: Icon(
+              Icons.chevron_left,
+              color: AppColors.primaryColor,
+              size: 24.sp,
+            ),
+          ),
+          Text(
+            '$count selected',
+            style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+          ),
+          const Spacer(),
+          PopupMenuButton<String>(
+            icon: Icon(
+              Icons.more_vert,
+              color: AppColors.primaryColor,
+              size: 24.sp,
+            ),
+            color: Colors.white,
+            surfaceTintColor: Colors.white,
+            elevation: 8,
+            shadowColor: Colors.black.withValues(alpha: 0.15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            offset: Offset(0, 48.h),
+            onSelected: (value) {
+              // TODO: Implement selection actions
+              _exitSelectionMode();
+            },
+            itemBuilder:
+                (context) =>
+                    isSingle
+                        ? [
+                          _buildPopupItem(
+                            icon: Icons.person_outline_rounded,
+                            svgPath: ImagePath.personOutlinedSvg,
+                            label: 'Profile',
+                            value: 'profile',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.notifications_off_outlined,
+                            svgPath: ImagePath.muteIcon,
+                            label: 'Mute',
+                            value: 'mute',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.mark_email_unread_outlined,
+                            svgPath: ImagePath.messageCheck,
+                            label: 'Mark as unread',
+                            value: 'mark_unread',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.push_pin_outlined,
+                            svgPath: ImagePath.pin,
+                            label: 'Pin to top',
+                            value: 'pin',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.delete_outline,
+                            svgPath: ImagePath.delete,
+                            label: 'Delete chat',
+                            value: 'delete',
+                          ),
+                          _buildPopupItem(
+                            label: 'Block',
+                            value: 'block',
+                            color: AppColors.errorColor,
+                          ),
+                          _buildPopupItem(
+                            label: 'Report',
+                            value: 'report',
+                            color: AppColors.errorColor,
+                          ),
+                        ]
+                        : [
+                          _buildPopupItem(
+                            icon: Icons.group_add_outlined,
+                            svgPath: ImagePath.personAdd,
+                            label: 'Create group chat',
+                            value: 'create_group',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.notifications_off_outlined,
+                            svgPath: ImagePath.muteIcon,
+                            label: 'Mute',
+                            value: 'mute',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.mark_email_unread_outlined,
+                            svgPath: ImagePath.messageCheck,
+                            label: 'Mark as unread',
+                            value: 'mark_unread',
+                          ),
+                          _buildPopupItem(
+                            icon: Icons.delete_outline,
+                            svgPath: ImagePath.delete,
+                            label: 'Delete chats',
+                            value: 'delete',
+                          ),
+                        ],
+          ),
         ],
       ),
     );
@@ -315,6 +512,29 @@ class _ChannelListPageState extends State<ChannelListPage>
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
             color: isSelected ? Colors.white : AppColors.primaryText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _navigateToSearch(BuildContext context) {
+    final client = StreamChat.of(context).client;
+    final userId = StreamChat.of(context).currentUser!.id;
+    final chatState = context.read<ChatCubit>().state;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => StreamChat(
+          client: client,
+          child: BlocProvider(
+            create: (_) => ChatSearchCubit(
+              chatClient: client,
+              videoClient: chatState.videoClient,
+              currentUserId: userId,
+            ),
+            child: const ChatSearchScreen(),
           ),
         ),
       ),
