@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat_search/chat_search_cubit.dart';
 import 'package:rypm_app/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -10,6 +13,7 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'calls_tab.dart';
 import 'channel_page.dart';
 import 'chat_list_tile.dart';
+import 'chat_search_screen.dart';
 
 class ChannelListPage extends StatefulWidget {
   const ChannelListPage({super.key});
@@ -123,9 +127,7 @@ class _ChannelListPageState extends State<ChannelListPage>
       actions: [
         _buildCircularIconButton(
           icon: Icons.search,
-          onPressed: () {
-            // TODO: Implement search
-          },
+          onPressed: () => _navigateToSearch(context),
         ),
         SizedBox(width: 8.w),
         _buildCircularIconButton(
@@ -510,6 +512,29 @@ class _ChannelListPageState extends State<ChannelListPage>
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
             color: isSelected ? Colors.white : AppColors.primaryText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _navigateToSearch(BuildContext context) {
+    final client = StreamChat.of(context).client;
+    final userId = StreamChat.of(context).currentUser!.id;
+    final chatState = context.read<ChatCubit>().state;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => StreamChat(
+          client: client,
+          child: BlocProvider(
+            create: (_) => ChatSearchCubit(
+              chatClient: client,
+              videoClient: chatState.videoClient,
+              currentUserId: userId,
+            ),
+            child: const ChatSearchScreen(),
           ),
         ),
       ),
