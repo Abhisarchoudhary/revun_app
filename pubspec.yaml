@@ -138,6 +138,7 @@ flutter:
     - assets/images/
     - assets/images/add_property/
     - assets/images/services/
+    - assets/images/stays/
     - assets/temp_images/
     - assets/svg_icons/rental_prefences/
     - assets/profile/Svg/
