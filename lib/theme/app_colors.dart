@@ -53,6 +53,9 @@ class AppColors {
   static const Color lightText = Color(0xFF99A1AF);
   static const Color secondaryText = Color(0xFF727B8C);
   static const Color textWhiteColor = Color(0xFFFFFFFF);
+
+  static const Color textTourColor = Color(0xFF101828);
+
   static const Color textClayColor = Color(0xFFD1D5DC);
   static const Color lightWhiteTextColor = Color(0xFFE5E7EB);
   static const Color textBlackColor = Color(0xFF070707);
