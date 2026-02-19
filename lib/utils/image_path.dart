@@ -155,7 +155,8 @@ class ImagePath {
   static const String imagePro = '$_imagePath/add_property/image_pro.png';
   static const String imageSelf = '$_imagePath/add_property/image_self.png';
   static const String lockbox = '$_imagePath/add_property/lockbox.png';
-  static const String leaseAgreementImage = '$_imagePath/lease_agreement_image.png';
+  static const String leaseAgreementImage =
+      '$_imagePath/lease_agreement_image.png';
   static const String doItYourself1 =
       '$_imagePath/add_property/do_it_yourself_1.png';
   static const String utilitiesInfo =
@@ -219,8 +220,7 @@ class ImagePath {
   static const String modernHouse = '$_imagePath/add_property/modern_house.png';
 
   // Listing Option
-  static const String listingMlsImage =
-      '$_imagePath/add_property/lms.png';
+  static const String listingMlsImage = '$_imagePath/add_property/lms.png';
   static const String listingConsultationImage =
       '$_imagePath/add_property/consultation.png';
 
@@ -1125,7 +1125,7 @@ class ImagePath {
   static const String uploadIcon3 = '$_profileSvgIconPath/upload3.svg';
   static const String newPdf = '$_profileSvgIconPath/newPdf.svg';
   // assets/profile/Svg/upload3.svg
-  // static const String deleteIcon2 = '$_profileSvgIconPath/delete.svg';
+  static const String delete = '$_profileSvgIconPath/delete.svg';
 
   static const String myQrCodeIcon = '$_profileSvgIconPath/my_qr_code.svg';
   static const String settingsIcon2 = '$_profileSvgIconPath/settings.svg';
@@ -1258,6 +1258,7 @@ class ImagePath {
   static const String together = '$_svgIconPath/roomates/together.svg';
   static const String roommate = '$_svgIconPath/roomates/together.png';
   static const String any = '$_svgIconPath/roomates/any.svg';
+
   // assets/svg_icons/roomates/RYPM App V2 Ellipse 203.svg
   static const String roommatesLiked =
       '$_svgIconPath/roomates/RYPM App V2 Frame (6).svg';
@@ -1418,5 +1419,11 @@ class ImagePath {
   static const String whatsappIcon = '$_settingsSvgIconPath/whatsapp.svg';
   static const String xIcon = '$_settingsSvgIconPath/x.svg';
   static const String fallSurveyIcon = '$_settingsSvgIconPath/fall.svg';
-  static const String uploadImageIcon = '$_settingsSvgIconPath/upload_image.svg';
+  static const String uploadImageIcon =
+      '$_settingsSvgIconPath/upload_image.svg';
+
+  static const String personOutlinedSvg = '$_svgIconPath/person_outlined.svg';
+  static const String messageCheck = '$_svgIconPath/message_check.svg';
+  static const String pin = '$_svgIconPath/pin.svg';
+  static const String personAdd = '$_svgIconPath/person_add.svg';
 }

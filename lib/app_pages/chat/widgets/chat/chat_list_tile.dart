@@ -11,8 +11,16 @@ import 'package:rypm_app/theme/app_colors.dart';
 class ChatListTile extends StatelessWidget {
   final Channel channel;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+  final bool isSelected;
 
-  const ChatListTile({super.key, required this.channel, required this.onTap});
+  const ChatListTile({
+    super.key,
+    required this.channel,
+    required this.onTap,
+    this.onLongPress,
+    this.isSelected = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +48,9 @@ class ChatListTile extends StatelessWidget {
 
         return InkWell(
           onTap: onTap,
-          child: Padding(
+          onLongPress: onLongPress,
+          child: Container(
+            color: isSelected ? AppColors.lightGrayBorderColor : null,
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             child: Row(
               children: [
@@ -130,9 +140,12 @@ class ChatListTile extends StatelessWidget {
   Widget _buildAvatar(String? avatarUrl, int memberCount, String displayName) {
     final initials = getInitials(displayName);
 
+    Widget avatar;
+
     if (memberCount > 1) {
       // Group chat avatar with member count
-      return Stack(
+      avatar = Stack(
+        clipBehavior: Clip.none,
         children: [
           CircleAvatar(
             radius: 24.r,
@@ -171,24 +184,47 @@ class ChatListTile extends StatelessWidget {
           ),
         ],
       );
+    } else {
+      avatar = CircleAvatar(
+        radius: 24.r,
+        backgroundColor: AppColors.searchFieldBGColor,
+        backgroundImage:
+            avatarUrl != null ? CachedNetworkImageProvider(avatarUrl) : null,
+        child:
+            avatarUrl == null
+                ? Text(
+                  initials,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.secondaryText,
+                  ),
+                )
+                : null,
+      );
     }
 
-    return CircleAvatar(
-      radius: 24.r,
-      backgroundColor: AppColors.searchFieldBGColor,
-      backgroundImage:
-          avatarUrl != null ? CachedNetworkImageProvider(avatarUrl) : null,
-      child:
-          avatarUrl == null
-              ? Text(
-                initials,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.secondaryText,
-                ),
-              )
-              : null,
+    if (!isSelected) return avatar;
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        avatar,
+        Positioned(
+          bottom: -2,
+          right: -2,
+          child: Container(
+            width: 20.w,
+            height: 20.w,
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+            child: Icon(Icons.check, size: 12.sp, color: Colors.white),
+          ),
+        ),
+      ],
     );
   }
 
