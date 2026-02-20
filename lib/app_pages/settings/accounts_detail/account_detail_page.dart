@@ -4,6 +4,7 @@ import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/email_detail_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
+import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/models/me_model.dart';
 import 'package:rypm_app/routes/app_pages.dart';
@@ -84,10 +85,22 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
                   _buildAccountItem(
                     title: 'Password',
                     onTap: () {
-                      Navigator.push(
-                        context,
+                      final navigator = Navigator.of(context);
+                      navigator.push(
                         MaterialPageRoute(
-                          builder: (context) => ChangePasswordScreen(),
+                          builder: (_) => AuthenticationScreen(
+                            title: 'Verification',
+                            onPasswordVerifiedWithPassword: (password) {
+                              navigator.pop();
+                              navigator.push(
+                                MaterialPageRoute(
+                                  builder: (_) => ChangePasswordScreen(
+                                    currentPassword: password,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                       );
                     },

@@ -4,11 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/common_otp_page.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart' as constants;
@@ -16,7 +17,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class UpdatePhoneNumber extends StatefulWidget {
-  const UpdatePhoneNumber({super.key});
+  const UpdatePhoneNumber({super.key, this.verifiedPassword});
+
+  final String? verifiedPassword;
 
   @override
   State<UpdatePhoneNumber> createState() => _UpdatePhoneNumberState();
@@ -38,7 +41,7 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Update Phone Number'),
+      appBar: CommonAppbar(title: 'Change recovery number'),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
@@ -49,7 +52,7 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
-            BlocBuilder<AuthCubit, AuthState>(
+            BlocBuilder<AccountDetailCubit, AccountDetailState>(
               builder: (context, state) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -136,12 +139,11 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
 
                         print('isValid--$isValid');
 
-                        context.read<AuthCubit>().onPhoneChanged(
+                        context.read<AccountDetailCubit>().onPhoneChanged(
+                          phoneNumber: phoneController.text,
                           countryCode: '+${country.dialCode}',
                           countryISOCode: country.code,
-                          phoneController.text,
-                          isButtonEnabled:
-                              isTenDigits && isValid, // or keep previous state
+                          isButtonEnabled: isTenDigits && isValid,
                           showError:
                               isTenDigits && !isValid
                                   ? 'Invalid mobile number. Try Again!'
@@ -161,10 +163,10 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                         }
 
                         print('isValid--$isValid');
-                        context.read<AuthCubit>().onPhoneChanged(
+                        context.read<AccountDetailCubit>().onPhoneChanged(
+                          phoneNumber: phone.number,
                           countryCode: phone.countryCode,
                           countryISOCode: phone.countryISOCode,
-                          phone.number,
                           isButtonEnabled: isTenDigits && isValid,
                           showError:
                               isTenDigits && !isValid
@@ -219,7 +221,6 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                         return null;
                       },
                     ),
-                    // Show error text if present
                     if (state.phoneErrorText != null)
                       Text(
                         state.phoneErrorText!,
@@ -233,9 +234,10 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
               },
             ),
             Spacer(),
-            BlocBuilder<AuthCubit, AuthState>(
+            BlocBuilder<AccountDetailCubit, AccountDetailState>(
               builder: (context, state) {
-                final isActive = state.isButtonEnabled;
+                final isActive = state.isPhoneButtonEnabled;
+                final verifiedPassword = widget.verifiedPassword;
                 return SizedBox(
                   width: double.infinity,
                   height: 50.h,
@@ -243,68 +245,46 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                     text: 'Continue',
                     elevation: 0,
                     onPressed: () async {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder:
-                              (context) => CommonOtpPage(
-                                phoneNumber: state.phoneNumber,
-                                email: '',
-                                countryCode: state.countryCode,
-                                comingFrom: AuthType.loginWithMobile.name,
-                              ),
-                        ),
-                      );
-                      // if (isActive && !state.isLoading) {
-                      //   // prevent double clicks during loading
-                      //   print('clicked');
-                      //   FocusScope.of(context).unfocus();
-                      //   context.read<AuthCubit>().setPhoneNumber(
-                      //     phoneController.text,
-                      //   );
-                      //   final result = await context
-                      //       .read<AuthCubit>()
-                      //       .sendOtpApiCall(type: 'phone');
-                      //   if (result.success) {
-                      //     NavigationService.navigateTo(
-                      //       AppRoutes.otpView,
-                      //       arguments: {
-                      //         'phoneNumber': state.phoneNumber,
-                      //         'countryCode': state.countryCode,
-                      //         'email': '',
-                      //         'comingFrom': AuthType.loginWithMobile.name,
-                      //       },
-                      //     );
-                      //   } else {
-                      //     // handle failure if needed
-                      //   }
-                      // }
+                      if (!isActive || verifiedPassword == null) return;
+                      FocusScope.of(context).unfocus();
+                      final success = await context
+                          .read<AccountDetailCubit>()
+                          .sendChangePhoneOtp(
+                            password: verifiedPassword,
+                            newPhoneNumber: state.phoneNumber,
+                            countryCode: state.countryCode,
+                            countryIsoCode: state.countryISOCode,
+                          );
+                      if (success && mounted) {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => BlocProvider.value(
+                                  value: context.read<AccountDetailCubit>(),
+                                  child: CommonOtpPage(
+                                    phoneNumber: state.phoneNumber,
+                                    email: '',
+                                    countryCode: state.countryCode,
+                                    comingFrom: 'changePhone',
+                                  ),
+                                ),
+                          ),
+                        );
+                      } else if (mounted) {
+                        ShowAppMessage.showToast(
+                          context.read<AccountDetailCubit>().state.otpMessage ??
+                              'Failed to send OTP',
+                          type: ToastType.error,
+                        );
+                      }
                     },
-                    isDisabled: false,
+                    isDisabled: !isActive || verifiedPassword == null,
                     backgroundColor: AppColors.primaryColor,
-                    // isActive
-                    //     ? AppColors.primaryColor
-                    //     : AppColors.disableButtonColor,
                     disabledBackgroundColor: AppColors.disableButtonColor,
                     borderRadius: BorderRadius.circular(16),
                     borderColor: AppColors.lightGrayBorderColor,
-                    isLoading: state.isLoading,
-                    // child:
-                    //     state.isLoading
-                    //         ? SizedBox(
-                    //           width: 24,
-                    //           height: 24,
-                    //           child: CircularProgressIndicator(
-                    //             color: AppColors.textWhiteColor,
-                    //             strokeWidth: 2,
-                    //           ),
-                    //         )
-                    //         : Text(
-                    //           'Continue',
-                    //           style: AppTextStyleSU.semiBold18(
-                    //             AppColors.textWhiteColor,
-                    //           ),
-                    //         ),
+                    isLoading: state.isSendOtpLoading,
                   ),
                 );
               },

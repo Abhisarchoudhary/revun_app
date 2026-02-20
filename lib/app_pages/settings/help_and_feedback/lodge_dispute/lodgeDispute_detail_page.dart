@@ -1,29 +1,16 @@
-// --- MODELS ---
+import 'dart:async';
+
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/log_dispute_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-
-class PropertyModel {
-  final String id;
-  final String address;
-  final String city;
-  final String imageUrl; // Placeholder for logic
-
-  PropertyModel(this.id, this.address, this.city, this.imageUrl);
-}
-
-class UserModel {
-  final String id;
-  final String name;
-  final String avatarUrl; // Placeholder for logic
-
-  UserModel(this.id, this.name, this.avatarUrl);
-}
 
 class LodgeDisputeDetailsScreen extends StatefulWidget {
   const LodgeDisputeDetailsScreen({super.key});
@@ -34,457 +21,316 @@ class LodgeDisputeDetailsScreen extends StatefulWidget {
 }
 
 class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
-  // --- STATE VARIABLES ---
-
-  // 1. Dropdown State
   String? _selectedCoreIssue;
-  final List<String> _issueOptions = [
+  static const List<String> _issueOptions = [
     'Financial Discrepancy',
     'Service Non-Delivery/Quality',
     'Contractual Misrepresentation',
     'Professional Conduct',
   ];
 
-  // 2. Property Selection State
   String? _selectedPropertyId;
-  final List<PropertyModel> _properties = [
-    PropertyModel(
-      '1',
-      'Anywhere, in Toronto,',
-      'Canada — M5H 2M9',
-      'https://via.placeholder.com/150',
-    ),
-    PropertyModel(
-      '2',
-      '123 Main Street,',
-      'Vancouver — V6B 1A1',
-      'https://via.placeholder.com/150',
-    ),
-    PropertyModel(
-      '3',
-      '456 Queen West,',
-      'Toronto — M5V 2A2',
-      'https://via.placeholder.com/150',
-    ),
-  ];
-
-  // 3. User Selection & Search State
   String? _selectedUserId;
+
   final TextEditingController _searchController = TextEditingController();
-
-  // Mock Data
-  final List<UserModel> _allUsers = [
-    UserModel('1', 'John D', 'https://i.pravatar.cc/150?u=1'),
-    UserModel('2', 'Alice R', 'https://i.pravatar.cc/150?u=2'),
-    UserModel('3', 'Amelia', 'https://i.pravatar.cc/150?u=3'),
-    UserModel('4', 'Robert', 'https://i.pravatar.cc/150?u=4'),
-  ];
-
-  List<UserModel> _filteredUsers = [];
+  Timer? _searchDebounce;
+  final ScrollController _propertyScrollController = ScrollController();
+  final ScrollController _tenantScrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    _filteredUsers = _allUsers; // Initial state: show all
+    context.read<CreateDisputeCubit>().fetchTenants(reset: true);
+    context.read<CreateDisputeCubit>().fetchProperties(reset: true);
     _searchController.addListener(_onSearchChanged);
+    _propertyScrollController.addListener(_onPropertyScroll);
+    _tenantScrollController.addListener(_onTenantScroll);
   }
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
+    _propertyScrollController.dispose();
+    _tenantScrollController.dispose();
     super.dispose();
   }
 
   void _onSearchChanged() {
-    final query = _searchController.text.toLowerCase();
-    setState(() {
-      _filteredUsers =
-          _allUsers.where((user) {
-            return user.name.toLowerCase().contains(query);
-          }).toList();
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+      context.read<CreateDisputeCubit>().fetchTenants(
+        search: _searchController.text.trim(),
+        reset: true,
+      );
     });
   }
 
-  // --- VALIDATION HELPER ---
+  void _onPropertyScroll() {
+    final c = context.read<CreateDisputeCubit>();
+    if (_propertyScrollController.position.pixels >=
+        _propertyScrollController.position.maxScrollExtent - 100) {
+      c.loadMoreProperties();
+    }
+  }
+
+  void _onTenantScroll() {
+    final c = context.read<CreateDisputeCubit>();
+    if (_tenantScrollController.position.pixels >=
+        _tenantScrollController.position.maxScrollExtent - 100) {
+      c.loadMoreTenants();
+    }
+  }
+
   bool get _isFormValid =>
       _selectedCoreIssue != null &&
+      _selectedCoreIssue!.isNotEmpty &&
       _selectedPropertyId != null &&
-      _selectedUserId != null;
+      _selectedPropertyId!.isNotEmpty &&
+      _selectedUserId != null &&
+      _selectedUserId!.isNotEmpty;
+
+  String? get _validationError {
+    if (_selectedCoreIssue == null || _selectedCoreIssue!.isEmpty) {
+      return 'Please select the core issue.';
+    }
+    if (_selectedPropertyId == null || _selectedPropertyId!.isEmpty) {
+      return 'Please select a property.';
+    }
+    if (_selectedUserId == null || _selectedUserId!.isEmpty) {
+      return 'Please select who the dispute is against.';
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(title: 'Dispute case'),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 30,
+      body: BlocConsumer<CreateDisputeCubit, CreateDisputeState>(
+        listener: (context, state) {
+          if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage!),
+                backgroundColor: Colors.red,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // 1. Header
-                  RichText(
-                    text: TextSpan(
-                      style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
-                      children: [
-                        const TextSpan(text: 'Lodge legal '),
-                        TextSpan(
-                          text: 'dispute',
+            );
+            context.read<CreateDisputeCubit>().clearError();
+          }
+        },
+        builder: (context, state) {
+          return Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24.0,
+                    vertical: 30,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(
+                        text: TextSpan(
                           style: AppTextStyleSU.semiBold24(
-                            AppColors.blueSegment,
+                            AppColors.primaryColor,
                           ),
-                        ),
-                        const TextSpan(text: ' case'),
-                      ],
-                    ),
-                  ),
-                  30.verticalSpace,
-
-                  // 2. Dropdown Section
-                  _buildLabel('What is the core issue?', isRequired: true),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppColors.backButtonBorderColor,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: DropdownButtonFormField2<String>(
-                      isExpanded: true,
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
-                      decoration: InputDecoration(
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                        ),
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        errorBorder: InputBorder.none,
-                        focusedErrorBorder: InputBorder.none,
-                      ),
-                      hint: Text(
-                        '-- Select --',
-                        style: AppTextStyleSU.regular18(
-                          AppColors.buttonDisabledColor,
-                        ),
-                      ),
-                      value: _selectedCoreIssue,
-                      items:
-                          _issueOptions
-                              .map(
-                                (e) => DropdownMenuItem(
-                                  value: e,
-                                  child: Text(
-                                    e,
-                                    style: AppTextStyleSU.regular16(
-                                      AppColors.primaryColor,
-                                    ),
-                                  ),
-                                ),
-                              )
-                              .toList(),
-                      validator: (value) {
-                        if (value == null) {
-                          return 'Please select feature.';
-                        }
-                        return null;
-                      },
-                      onChanged:
-                          (val) => setState(() => _selectedCoreIssue = val),
-                      buttonStyleData: const ButtonStyleData(
-                        padding: EdgeInsets.only(right: 8),
-                      ),
-                      iconStyleData: const IconStyleData(
-                        icon: Icon(
-                          Icons.keyboard_arrow_down,
-                          color: AppColors.subTextColor2,
-                        ),
-                        iconSize: 24,
-                      ),
-                      dropdownStyleData: DropdownStyleData(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(0),
-                            topRight: Radius.circular(0),
-                            bottomLeft: Radius.circular(12),
-                            bottomRight: Radius.circular(12),
-                          ),
-                          color: Colors.white,
-                        ),
-                        elevation: 4,
-                        offset: const Offset(0, 0),
-                      ),
-                      menuItemStyleData: const MenuItemStyleData(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // 3. Property Slider Section
-                  _buildLabel(
-                    'Which property is this dispute related to?',
-                    isRequired: true,
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 80, // Height for property card
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: _properties.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 12),
-                      itemBuilder: (context, index) {
-                        final prop = _properties[index];
-                        final isSelected = _selectedPropertyId == prop.id;
-                        return GestureDetector(
-                          onTap:
-                              () =>
-                                  setState(() => _selectedPropertyId = prop.id),
-                          child: Container(
-                            width: 260,
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color:
-                                    isSelected
-                                        ? AppColors.primaryColor
-                                        : AppColors.backButtonBorderColor,
-                                width: isSelected ? 2 : 1,
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                // Property Image
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Container(
-                                    width: 60,
-                                    height: 60,
-                                    color:
-                                        Colors
-                                            .grey
-                                            .shade200, // Placeholder color
-                                    child: Image.network(
-                                      prop.imageUrl,
-                                      fit: BoxFit.cover,
-                                      errorBuilder:
-                                          (c, o, s) => const Icon(
-                                            Icons.home,
-                                            color: Colors.grey,
-                                          ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                // Address Text
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        prop.address,
-                                        style: AppTextStyleSU.regular14(
-                                          AppColors.primaryColor,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      Text(
-                                        prop.city,
-                                        style: AppTextStyleSU.regular14(
-                                          AppColors.primaryColor,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  // 4. User Search & Slider Section
-                  _buildLabel('Who is the dispute against?', isRequired: true),
-                  const SizedBox(height: 8),
-
-                  // Search Field
-                  TextField(
-                    controller: _searchController,
-                    decoration: InputDecoration(
-                      hintText: 'Search',
-                      hintStyle: AppTextStyleSU.regular16(
-                        AppColors.subTextColor2,
-                      ),
-                      prefixIcon: const Icon(
-                        Icons.search,
-                        color: AppColors.subTextColor2,
-                      ),
-                      suffixIcon:
-                          _searchController.text.isNotEmpty
-                              ? IconButton(
-                                icon: const Icon(
-                                  Icons.close,
-                                  size: 18,
-                                  color: AppColors.subTextColor2,
-                                ),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  FocusScope.of(context).unfocus();
-                                },
-                              )
-                              : null,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: AppColors.backButtonBorderColor,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: AppColors.primaryColor,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Conditional UI: List OR "No User Found"
-                  if (_filteredUsers.isEmpty) ...[
-                    // NO USER FOUND STATE (From Image 3)
-                    Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: Column(
                           children: [
-                            Icon(
-                              Icons.person_off_outlined,
-                              size: 48,
-                              color: AppColors.subTextColor2.withOpacity(0.5),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'No user found',
-                              style: AppTextStyleSU.regular16(
-                                AppColors.subTextColor2,
+                            const TextSpan(text: 'Lodge legal '),
+                            TextSpan(
+                              text: 'dispute',
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.blueSegment,
                               ),
                             ),
+                            const TextSpan(text: ' case'),
                           ],
                         ),
                       ),
-                    ),
-                  ] else ...[
-                    // HORIZONTAL USER LIST (From Image 4)
-                    SizedBox(
-                      height: 50,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: _filteredUsers.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 12),
-                        itemBuilder: (context, index) {
-                          final user = _filteredUsers[index];
-                          final isSelected = _selectedUserId == user.id;
-                          return GestureDetector(
-                            onTap:
-                                () => setState(() => _selectedUserId = user.id),
-                            child: Container(
-                              padding: const EdgeInsets.fromLTRB(6, 6, 16, 6),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(
-                                  16.r,
-                                ), // Pill shape
-                                border: Border.all(
-                                  color:
-                                      isSelected
-                                          ? AppColors.primaryColor
-                                          : AppColors.backButtonBorderColor,
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 18.r,
-                                    backgroundImage: NetworkImage(
-                                      user.avatarUrl,
-                                    ),
-                                    backgroundColor: Colors.grey.shade200,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    user.name,
-                                    style: AppTextStyleSU.regular16(
-                                      AppColors.primaryColor,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
+                      30.verticalSpace,
 
-          // 5. Bottom Button
-          Padding(
-            padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-            child: AppCommonButtonContainer(
-              text: "Continue",
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const DisputeTimelineScreen(),
+                      _buildLabel('What is the core issue?', isRequired: true),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 0),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: AppColors.backButtonBorderColor,
+                          ),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: DropdownButtonFormField2<String>(
+                          isExpanded: true,
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                          decoration: InputDecoration(
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 16,
+                            ),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            errorBorder: InputBorder.none,
+                            focusedErrorBorder: InputBorder.none,
+                          ),
+                          hint: Text(
+                            '-- Select --',
+                            style: AppTextStyleSU.regular18(
+                              AppColors.buttonDisabledColor,
+                            ),
+                          ),
+                          value: _selectedCoreIssue,
+                          items:
+                              _issueOptions
+                                  .map(
+                                    (e) => DropdownMenuItem(
+                                      value: e,
+                                      child: Text(
+                                        e,
+                                        style: AppTextStyleSU.regular16(
+                                          AppColors.primaryColor,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                          validator: (value) {
+                            if (value == null)
+                              return 'Please select core issue.';
+                            return null;
+                          },
+                          onChanged:
+                              (val) => setState(() => _selectedCoreIssue = val),
+                          buttonStyleData: const ButtonStyleData(
+                            padding: EdgeInsets.only(right: 8),
+                          ),
+                          iconStyleData: const IconStyleData(
+                            icon: Icon(
+                              Icons.keyboard_arrow_down,
+                              color: AppColors.subTextColor2,
+                            ),
+                            iconSize: 24,
+                          ),
+                          dropdownStyleData: DropdownStyleData(
+                            decoration: BoxDecoration(
+                              borderRadius: const BorderRadius.only(
+                                bottomLeft: Radius.circular(12),
+                                bottomRight: Radius.circular(12),
+                              ),
+                              color: Colors.white,
+                            ),
+                            elevation: 4,
+                            offset: const Offset(0, 0),
+                          ),
+                          menuItemStyleData: const MenuItemStyleData(
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
+                      _buildLabel(
+                        'Which property is this dispute related to?',
+                        isRequired: true,
+                      ),
+                      const SizedBox(height: 12),
+                      _buildPropertiesSection(state),
+                      const SizedBox(height: 24),
+
+                      _buildLabel(
+                        'Who is the dispute against?',
+                        isRequired: true,
+                      ),
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: 'Search',
+                          hintStyle: AppTextStyleSU.regular16(
+                            AppColors.subTextColor2,
+                          ),
+                          prefixIcon: const Icon(
+                            Icons.search,
+                            color: AppColors.subTextColor2,
+                          ),
+                          suffixIcon:
+                              _searchController.text.isNotEmpty
+                                  ? IconButton(
+                                    icon: const Icon(
+                                      Icons.close,
+                                      size: 18,
+                                      color: AppColors.subTextColor2,
+                                    ),
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      FocusScope.of(context).unfocus();
+                                    },
+                                  )
+                                  : null,
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 14,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(
+                              color: AppColors.backButtonBorderColor,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(
+                              color: AppColors.primaryColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildTenantsSection(state),
+                      if (_validationError != null &&
+                          _validationError!.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          _validationError!,
+                          style: AppTextStyleSU.regular14(Colors.red),
+                        ),
+                      ],
+                    ],
                   ),
-                );
-              },
-              // _isFormValid
-              //         ? () {
-              //             Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) => const LodgeDisputeDetailsScreen(),
-              //   ),
-              // );
-              //           // Navigate to next screen
-              //           print(
-              //             "Continuing with: $_selectedCoreIssue, Prop: $_selectedPropertyId, User: $_selectedUserId",
-              //           );
-              //         }
-              //         : null,
-              height: 50.h,
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-          ),
-        ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+                child: AppCommonButtonContainer(
+                  text: "Continue",
+                  onPressed: () {
+                    if (_isFormValid) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => DisputeTimelineScreen(
+                                coreIssue: _selectedCoreIssue!,
+                                propertyId: _selectedPropertyId!,
+                                disputedAgainstId: _selectedUserId!,
+                              ),
+                        ),
+                      );
+                    }
+                  },
+                  isDisabled: !_isFormValid,
+                  height: 50.h,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  // Helper for labeled inputs with red asterisk
   Widget _buildLabel(String text, {bool isRequired = false}) {
     return RichText(
       text: TextSpan(
@@ -497,6 +343,206 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
               style: TextStyle(color: Colors.red, fontSize: 20),
             ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildPropertiesSection(CreateDisputeState state) {
+    if (state.isLoadingProperties && state.properties.isEmpty) {
+      return const SizedBox(
+        height: 40,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (state.properties.isEmpty) {
+      return Container(
+        height: 80,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.backButtonBorderColor),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          'No properties found',
+          style: AppTextStyleSU.regular16(AppColors.subTextColor2),
+        ),
+      );
+    }
+    return SizedBox(
+      height: 80,
+      child: ListView.separated(
+        controller: _propertyScrollController,
+        scrollDirection: Axis.horizontal,
+        itemCount: state.properties.length + (state.hasMoreProperties ? 1 : 0),
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (context, index) {
+          if (index == state.properties.length) {
+            return state.isLoadingMoreProperties
+                ? const SizedBox(
+                  width: 40,
+                  child: Center(child: CircularProgressIndicator()),
+                )
+                : const SizedBox.shrink();
+          }
+          final prop = state.properties[index];
+          final isSelected = _selectedPropertyId == prop.id;
+          return GestureDetector(
+            onTap: () => setState(() => _selectedPropertyId = prop.id),
+            child: Container(
+              width: 260,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color:
+                      isSelected
+                          ? AppColors.primaryColor
+                          : AppColors.backButtonBorderColor,
+                  width: isSelected ? 2 : 1,
+                ),
+              ),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Container(
+                      width: 60,
+                      height: 60,
+                      color: Colors.grey.shade200,
+                      child:
+                          prop.thumbnailUrl != null
+                              ? Image.network(
+                                prop.thumbnailUrl!.toString(),
+                                fit: BoxFit.cover,
+                                errorBuilder:
+                                    (_, __, ___) => const Icon(
+                                      Icons.home,
+                                      color: Colors.grey,
+                                    ),
+                              )
+                              : const Icon(Icons.home, color: Colors.grey),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          prop.address ?? '—',
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Text(
+                          [prop.city, prop.province]
+                              .where(
+                                (e) => e != null && e.toString().isNotEmpty,
+                              )
+                              .join(', '),
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildTenantsSection(CreateDisputeState state) {
+    if (state.isLoadingTenants && state.tenants.isEmpty) {
+      return const SizedBox(
+        height: 40,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (state.tenants.isEmpty) {
+      return Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Column(
+            children: [
+              Icon(
+                Icons.person_off_outlined,
+                size: 48,
+                color: AppColors.subTextColor2.withOpacity(0.5),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'No user found',
+                style: AppTextStyleSU.regular16(AppColors.subTextColor2),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return SizedBox(
+      height: 56,
+      child: ListView.separated(
+        controller: _tenantScrollController,
+        scrollDirection: Axis.horizontal,
+        itemCount: state.tenants.length + (state.hasMoreTenants ? 1 : 0),
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (context, index) {
+          if (index == state.tenants.length) {
+            return state.isLoadingMoreTenants
+                ? const SizedBox(
+                  width: 40,
+                  child: Center(child: CircularProgressIndicator()),
+                )
+                : const SizedBox.shrink();
+          }
+          final user = state.tenants[index];
+          final isSelected = _selectedUserId == user.id;
+          return GestureDetector(
+            onTap: () => setState(() => _selectedUserId = user.id),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(6, 6, 16, 6),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border.all(
+                  color:
+                      isSelected
+                          ? AppColors.primaryColor
+                          : AppColors.backButtonBorderColor,
+                  width: isSelected ? 2 : 1,
+                ),
+              ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 18.r,
+                    backgroundImage:
+                        user.profilePhotoUrl != null
+                            ? NetworkImage(user.profilePhotoUrl!)
+                            : null,
+                    backgroundColor: Colors.grey.shade200,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    user.displayName,
+                    style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

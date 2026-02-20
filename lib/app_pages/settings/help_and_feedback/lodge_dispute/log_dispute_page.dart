@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:rypm_app/app_pages/roomates/screens/profile_camera.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/case_confirmation.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -12,17 +13,32 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 
 class IncidentModel {
-  TimeOfDay? time;
   DateTime? date;
+  final TextEditingController timeController; // e.g. "10:30 AM"
   String description;
   final TextEditingController controller;
+  final List<XFile> evidenceFiles;
 
-  IncidentModel({this.time, this.date, this.description = ''})
-    : controller = TextEditingController();
+  IncidentModel({
+    this.date,
+    String timeHint = '',
+    this.description = '',
+  })  : timeController = TextEditingController(text: timeHint),
+        controller = TextEditingController(),
+        evidenceFiles = [];
 }
 
 class DisputeTimelineScreen extends StatefulWidget {
-  const DisputeTimelineScreen({super.key});
+  final String coreIssue;
+  final String propertyId;
+  final String disputedAgainstId;
+
+  const DisputeTimelineScreen({
+    super.key,
+    required this.coreIssue,
+    required this.propertyId,
+    required this.disputedAgainstId,
+  });
 
   @override
   State<DisputeTimelineScreen> createState() => _DisputeTimelineScreenState();
@@ -31,7 +47,6 @@ class DisputeTimelineScreen extends StatefulWidget {
 class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   // State Variables
   final List<IncidentModel> _incidents = [];
-  final List<XFile> _evidenceFiles = [];
   final ImagePicker _picker = ImagePicker();
 
   @override
@@ -45,6 +60,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   void dispose() {
     for (var incident in _incidents) {
       incident.controller.dispose();
+      incident.timeController.dispose();
     }
     super.dispose();
   }
@@ -55,28 +71,6 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
     setState(() {
       _incidents.add(IncidentModel());
     });
-  }
-
-  Future<void> _selectTime(IncidentModel incident) async {
-    final TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-      builder: (context, child) {
-        return Theme(
-          data: ThemeData.light().copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColors.primaryColor,
-            ),
-          ),
-          child: child!,
-        );
-      },
-    );
-    if (picked != null) {
-      setState(() {
-        incident.time = picked;
-      });
-    }
   }
 
   Future<void> _selectDate(IncidentModel incident) async {
@@ -104,47 +98,49 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   }
 
   Future<void> _pickEvidence() async {
+  final imagePath = await Navigator.of(context).push<String>(
+                  MaterialPageRoute(builder: (context) => ProfilePictureCameraView()),
+                );
+                if (imagePath != null) _validateAndAddFile(XFile(imagePath), 0);
+
     // Show modal to choose Photo or Video (Simulating generic file picker)
-    showModalBottomSheet(
-      context: context,
-      builder:
-          (ctx) => SafeArea(
-            child: Wrap(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.photo),
-                  title: const Text('Photo'),
-                  onTap: () async {
-                    Navigator.pop(ctx);
-                    final XFile? image = await _picker.pickImage(
-                      source: ImageSource.gallery,
-                    );
-                    if (image != null) _validateAndAddFile(image);
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.videocam),
-                  title: const Text('Video'),
-                  onTap: () async {
-                    Navigator.pop(ctx);
-                    final XFile? video = await _picker.pickVideo(
-                      source: ImageSource.gallery,
-                    );
-                    if (video != null) _validateAndAddFile(video);
-                  },
-                ),
-              ],
-            ),
-          ),
-    );
+    // showModalBottomSheet(
+    //   context: context,
+    //   builder:
+    //       (ctx) => SafeArea(
+    //         child: Wrap(
+    //           children: [
+    //             ListTile(
+    //               leading: const Icon(Icons.photo),
+    //               title: const Text('Photo'),
+    //               onTap: () async {
+    //                 Navigator.pop(ctx);
+    //                 final XFile? image = await _picker.pickImage(
+    //                   source: ImageSource.gallery,
+    //                 );
+    //                 if (image != null) _validateAndAddFile(image);
+    //               },
+    //             ),
+    //             ListTile(
+    //               leading: const Icon(Icons.videocam),
+    //               title: const Text('Video'),
+    //               onTap: () async {
+    //                 Navigator.pop(ctx);
+    //                 final XFile? video = await _picker.pickVideo(
+    //                   source: ImageSource.gallery,
+    //                 );
+    //                 if (video != null) _validateAndAddFile(video);
+    //               },
+    //             ),
+    //           ],
+    //         ),
+    //       ),
+    // );
   }
 
-  Future<void> _validateAndAddFile(XFile file) async {
-    // 10 MB Limit in Bytes (10 * 1024 * 1024)
+  Future<void> _validateAndAddFile(XFile file, int incidentIndex) async {
     const int maxSizeBytes = 10 * 1024 * 1024;
-
     final int fileSize = await file.length();
-
     if (fileSize > maxSizeBytes) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -154,28 +150,61 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           ),
         );
       }
-    } else {
+      return;
+    }
+    if (incidentIndex >= 0 && incidentIndex < _incidents.length) {
       setState(() {
-        _evidenceFiles.add(file);
+        _incidents[incidentIndex].evidenceFiles.add(file);
       });
     }
   }
 
-  void _removeEvidence(int index) {
+  void _removeEvidence(int incidentIndex, int fileIndex) {
     setState(() {
-      _evidenceFiles.removeAt(index);
+      _incidents[incidentIndex].evidenceFiles.removeAt(fileIndex);
     });
   }
 
   bool get _isFormValid {
-    // Basic validation: At least one incident must have data, and description present
-    bool incidentsValid = _incidents.every(
-      (i) => i.time != null && i.date != null && i.controller.text.isNotEmpty,
-    );
-    // Also require at least one piece of evidence
-    bool evidenceValid = _evidenceFiles.isNotEmpty;
+    bool incidentsValid = _incidents.every((i) {
+      final timeOk = i.timeController.text.trim().isNotEmpty;
+      final dateOk = i.date != null;
+      final descOk = i.controller.text.trim().isNotEmpty;
+      return timeOk && dateOk && descOk;
+    });
+    final totalEvidence = _incidents.fold<int>(0, (sum, i) => sum + i.evidenceFiles.length);
+    return incidentsValid && totalEvidence > 0;
+  }
 
-    return incidentsValid && evidenceValid;
+  /// Parse "10:30 AM" or "2:45 PM" to hour/minute; return null if invalid.
+  TimeOfDay? _parseTime(String text) {
+    final t = text.trim().toUpperCase();
+    if (t.isEmpty) return null;
+    final isPm = t.contains('PM') && !t.contains('AM');
+    final isAm = t.contains('AM');
+    final numbers = t.replaceAll(RegExp(r'[^0-9:]'), '').split(':');
+    if (numbers.isEmpty) return null;
+    int hour = int.tryParse(numbers[0].trim()) ?? 0;
+    int minute = numbers.length > 1 ? (int.tryParse(numbers[1].trim()) ?? 0) : 0;
+    if (isPm && hour < 12) hour += 12;
+    if (isAm && hour == 12) hour = 0;
+    if (hour > 23 || minute > 59) return null;
+    return TimeOfDay(hour: hour, minute: minute);
+  }
+
+  /// Build ISO timeline from incident date + time text.
+  String? _toTimelineIso(IncidentModel inc) {
+    if (inc.date == null) return null;
+    final time = _parseTime(inc.timeController.text);
+    if (time == null) return null;
+    final d = DateTime(
+      inc.date!.year,
+      inc.date!.month,
+      inc.date!.day,
+      time.hour,
+      time.minute,
+    );
+    return d.toUtc().toIso8601String();
   }
 
   // --- UI WIDGETS ---
@@ -261,7 +290,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  if (_evidenceFiles.isEmpty)
+                  if (_incidents.isNotEmpty)
                     // Empty State Card
                     GestureDetector(
                       onTap: _pickEvidence,
@@ -327,7 +356,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     Row(
                       children: [
                         // Thumbnails
-                        ...List.generate(_evidenceFiles.length, (index) {
+                        ...List.generate(_incidents[0].evidenceFiles.length, (index) {
                           return Padding(
                             padding: const EdgeInsets.only(right: 12.0),
                             child: Stack(
@@ -340,7 +369,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                                     borderRadius: BorderRadius.circular(12),
                                     image: DecorationImage(
                                       image: FileImage(
-                                        File(_evidenceFiles[index].path),
+                                        File(_incidents[0].evidenceFiles[index].path),
                                       ),
                                       fit: BoxFit.cover,
                                     ),
@@ -350,7 +379,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                                   top: -6,
                                   right: -6,
                                   child: GestureDetector(
-                                    onTap: () => _removeEvidence(index),
+                                    onTap: () => _removeEvidence(0, index),
                                     child: Container(
                                       padding: const EdgeInsets.all(4),
                                       decoration: const BoxDecoration(
@@ -409,18 +438,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
             padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
             child: AppCommonButtonContainer(
               text: "Continue",
-              onPressed:
-                  _isFormValid
-                      ? () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const SubmitDisputeScreen(),
-                          ),
-                        );
-                        print("Form Submitted");
-                      }
-                      : () {},
+              onPressed: _isFormValid ? _navigateToConfirmation : () {},
               height: 50.h,
               borderRadius: BorderRadius.circular(16.r),
             ),
@@ -461,28 +479,27 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           // Time and Date Row
           Row(
             children: [
-              // Time Picker
-              GestureDetector(
-                onTap: () => _selectTime(incident),
-                child: Container(
-                  width: 120.w,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.backButtonBorderColor),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    incident.time?.format(context) ?? '00:00 AM',
-                    style: AppTextStyleSU.regular16(
-                      incident.time == null
-                          ? AppColors.subTextColor2
-                          : AppColors.primaryColor,
+              // Time TextField (e.g. 10:30 AM)
+              SizedBox(
+                width: 120.w,
+                child: TextField(
+                  controller: incident.timeController,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    hintText: '10:30 AM',
+                    hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor2),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.backButtonBorderColor),
                     ),
-                    textAlign: TextAlign.center,
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: const BorderSide(color: AppColors.backButtonBorderColor),
+                    ),
                   ),
+                  style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                  textAlign: TextAlign.center,
                 ),
               ),
               const SizedBox(width: 12),
@@ -534,10 +551,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
             alignment: Alignment.bottomRight,
             children: [
               Container(
-                padding:  EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 14,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.backButtonBorderColor),
                   borderRadius: BorderRadius.circular(8),
@@ -590,7 +604,104 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
             '${incident.controller.text.length}/200 characters',
             style: AppTextStyleSU.regular14(AppColors.subTextColor2),
           ),
+          // const SizedBox(height: 12),
+          // Text(
+          //   'Attach evidence (photo, video or audio)',
+          //   style: AppTextStyleSU.regular14(AppColors.subTextColor2),
+          // ),
+          // const SizedBox(height: 8),
+          // Wrap(
+          //   spacing: 8,
+          //   runSpacing: 8,
+          //   children: [
+          //     ...List.generate(incident.evidenceFiles.length, (fi) {
+          //       final file = incident.evidenceFiles[fi];
+          //       final path = file.path;
+          //       final isImage = path.toLowerCase().endsWith('.jpg') ||
+          //           path.toLowerCase().endsWith('.jpeg') ||
+          //           path.toLowerCase().endsWith('.png') ||
+          //           path.toLowerCase().endsWith('.gif') ||
+          //           path.toLowerCase().endsWith('.webp');
+          //       return Stack(
+          //         clipBehavior: Clip.none,
+          //         children: [
+          //           Container(
+          //             width: 56,
+          //             height: 56,
+          //             decoration: BoxDecoration(
+          //               borderRadius: BorderRadius.circular(8),
+          //               color: Colors.grey.shade200,
+          //               image: isImage
+          //                   ? DecorationImage(
+          //                       image: FileImage(File(path)),
+          //                       fit: BoxFit.cover,
+          //                     )
+          //                   : null,
+          //             ),
+          //             child: isImage
+          //                 ? null
+          //                 : const Icon(Icons.attach_file, color: AppColors.subTextColor2),
+          //           ),
+          //           Positioned(
+          //             top: -4,
+          //             right: -4,
+          //             child: GestureDetector(
+          //               onTap: () => _removeEvidence(index, fi),
+          //               child: const Icon(Icons.cancel, color: Colors.red, size: 20),
+          //             ),
+          //           ),
+          //         ],
+          //       );
+          //     }),
+          //     GestureDetector(
+          //       onTap: () => _pickEvidence(),
+          //       child: Container(
+          //         width: 56,
+          //         height: 56,
+          //         decoration: BoxDecoration(
+          //           color: Colors.white,
+          //           borderRadius: BorderRadius.circular(8),
+          //           border: Border.all(color: AppColors.backButtonBorderColor),
+          //         ),
+          //         child: const Icon(Icons.add, color: AppColors.subTextColor2),
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ],
+      ),
+    );
+  }
+
+  void _navigateToConfirmation() {
+    final incidentsPayload = <Map<String, String>>[];
+    for (final inc in _incidents) {
+      final iso = _toTimelineIso(inc);
+      if (iso == null) continue;
+      incidentsPayload.add({
+        'timeline': iso,
+        'description': inc.controller.text.trim(),
+      });
+    }
+    final filePaths = <String>[];
+    final fileIncidentIndices = <int>[];
+    for (int i = 0; i < _incidents.length; i++) {
+      for (final f in _incidents[i].evidenceFiles) {
+        filePaths.add(f.path);
+        fileIncidentIndices.add(i);
+      }
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SubmitDisputeScreen(
+          coreIssue: widget.coreIssue,
+          propertyId: widget.propertyId,
+          disputedAgainstId: widget.disputedAgainstId,
+          incidents: incidentsPayload,
+          filePaths: filePaths,
+          fileIncidentIndices: fileIncidentIndices,
+        ),
       ),
     );
   }

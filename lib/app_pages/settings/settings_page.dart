@@ -69,6 +69,10 @@ class SettingsPage extends StatelessWidget {
             "About RYPM",
             ImagePath.logoIcon,
             onTap: () {
+              //                 MaterialPageRoute(
+              //     builder: (context) => ProfilePictureCameraView(),
+              //   ),
+              // );
               NavigationService.navigateTo(AppRoutes.aboutPage);
             },
           ),

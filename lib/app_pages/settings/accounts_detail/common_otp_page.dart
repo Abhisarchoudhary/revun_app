@@ -40,6 +40,8 @@ class CommonOtpPage extends StatefulWidget {
         return OtpContext.changeEmail;
       case 'changePhone':
         return OtpContext.changePhone;
+      case 'changeRecoveryPhone':
+        return OtpContext.changeRecoveryPhone;
       case 'signupWithEmail':
         return OtpContext.signupEmail;
       default:
@@ -114,7 +116,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                 numberOfFields: 6,
                 fieldWidth: 50,
                 fieldHeight: 50.h,
-                textStyle: AppTextStyleSU.semiBold16(
+                textStyle: AppTextStyleSU.regular16(
                   hasError ? AppColors.errorColor : AppColors.primaryColor,
                 ),
                 borderColor: AppColors.fieldBorderColor,
@@ -134,7 +136,9 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     ? otpMessage
                     : widget.otpContext == OtpContext.changeEmail
                         ? 'We sent 6-digit code to ${widget.email}'
-                        : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
+                        : widget.otpContext == OtpContext.changeRecoveryPhone
+                            ? 'We sent 6-digit code to your registered phone'
+                            : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
                 textAlign: TextAlign.left,
                 style: (hasError
                     ? AppTextStyleSU.regular14(AppColors.errorColor, textHeight: 1.28)
@@ -172,12 +176,18 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                   else
                     GestureDetector(
                       onTap: () async {
-                        final success = widget.otpContext == OtpContext.changeEmail
-                            ? await context.read<AccountDetailCubit>().resendChangeEmailOtp(widget.email)
-                            : false;
+                        final cubit = context.read<AccountDetailCubit>();
+                        bool success = false;
+                        if (widget.otpContext == OtpContext.changeEmail) {
+                          success = await cubit.resendChangeEmailOtp(widget.email);
+                        } else if (widget.otpContext == OtpContext.changePhone) {
+                          success = await cubit.resendChangePhoneOtp();
+                        } else if (widget.otpContext == OtpContext.changeRecoveryPhone) {
+                          success = await cubit.resendChangeRecoveryPhoneOtp();
+                        }
                         if (mounted && !success) {
                           ShowAppMessage.showToast(
-                            context.read<AccountDetailCubit>().state.otpMessage ?? 'Failed to resend',
+                            cubit.state.otpMessage ?? 'Failed to resend',
                             type: ToastType.error,
                           );
                         }
@@ -198,19 +208,23 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                         ),
                       ),
                     ),
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Row(
-                      children: [
-                        SvgIcon(assetPath: ImagePath.editIcon, width: 14.w, height: 14.h),
-                        8.horizontalSpace,
-                        Text(
-                          widget.otpContext == OtpContext.changeEmail ? 'Edit email' : 'Edit phone number',
-                          style: AppTextStyleSU.regular14(AppColors.primaryText),
-                        ),
-                      ],
-                    ),
-                  ),
+                  // GestureDetector(
+                  //   onTap: () => Navigator.pop(context),
+                  //   child: Row(
+                  //     children: [
+                  //       SvgIcon(assetPath: ImagePath.editIcon, width: 14.w, height: 14.h),
+                  //       8.horizontalSpace,
+                  //       Text(
+                  //         widget.otpContext == OtpContext.changeEmail
+                  //             ? 'Edit email'
+                  //             : widget.otpContext == OtpContext.changeRecoveryPhone
+                  //                 ? 'Edit recovery phone number'
+                  //                 : 'Edit phone number',
+                  //         style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
                 ],
               ),
               const Spacer(),
@@ -223,15 +237,27 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                   onPressed: () async {
                     FocusScope.of(context).unfocus();
                     if (!isActive) return;
-                    final success = await context
-                        .read<AccountDetailCubit>()
-                        .verifyChangeEmailOtp(currentOtp, widget.email);
+                    final cubit = context.read<AccountDetailCubit>();
+                    bool success = false;
+                    if (widget.otpContext == OtpContext.changeEmail) {
+                      success = await cubit.verifyChangeEmailOtp(currentOtp, widget.email);
+                    } else if (widget.otpContext == OtpContext.changePhone) {
+                      success = await cubit.verifyChangePhoneOtp(currentOtp, widget.phoneNumber);
+                    } else if (widget.otpContext == OtpContext.changeRecoveryPhone) {
+                      success = await cubit.verifyChangeRecoveryPhoneOtp(currentOtp);
+                    }
                     if (success && mounted) {
-                      ShowAppMessage.showToast('Email updated successfully');
+                      ShowAppMessage.showToast(
+                        widget.otpContext == OtpContext.changeEmail
+                            ? 'Email updated successfully'
+                            : widget.otpContext == OtpContext.changeRecoveryPhone
+                                ? 'Recovery phone updated successfully'
+                                : 'Phone number updated successfully',
+                      );
                       Navigator.of(context).pop(true);
                     } else if (mounted) {
                       ShowAppMessage.showToast(
-                        context.read<AccountDetailCubit>().state.otpMessage ?? 'Verification failed',
+                        cubit.state.otpMessage ?? 'Verification failed',
                         type: ToastType.error,
                       );
                     }

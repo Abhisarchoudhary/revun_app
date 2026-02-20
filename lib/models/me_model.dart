@@ -39,6 +39,7 @@ class MeData {
     final bool? notificationsEnabled;
     final DateTime? createdAt;
     final DateTime? updatedAt;
+    final bool? hasPassword;
 
     MeData({
         this.id,
@@ -53,6 +54,7 @@ class MeData {
         this.notificationsEnabled,
         this.createdAt,
         this.updatedAt,
+        this.hasPassword,
     });
 
     factory MeData.fromJson(Map<String, dynamic> json) => MeData(
@@ -68,6 +70,7 @@ class MeData {
         notificationsEnabled: json["notifications_enabled"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+        hasPassword: json["has_password"],
     );
 
     Map<String, dynamic> toJson() => {
@@ -82,5 +85,6 @@ class MeData {
         "notifications_enabled": notificationsEnabled,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
+        "has_password": hasPassword,
     };
 }

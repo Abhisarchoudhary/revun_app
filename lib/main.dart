@@ -25,6 +25,7 @@ import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dar
 import 'package:rypm_app/app_pages/references/cubit/references_cubit.dart';
 import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
+import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_icome_cubit.dart';
 import 'package:rypm_app/app_pages/vehicles/cubit/vehicles_cubit.dart';
 import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
@@ -43,6 +44,7 @@ import 'app_pages/bank_details/cubit/introductory_video_cubit.dart';
 import 'app_pages/emergency_contact/cubit/emergency_contact_cubit.dart';
 import 'app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
 import 'app_pages/invite_tenant/cubit/addtetant_information1_cubit.dart';
+import 'app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
 import 'app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_cubit.dart';
 import 'app_pages/settings/media/cubit/media_settings_cubit.dart';
 import 'app_pages/settings/notification/cubit/notification_settings_cubit.dart';
@@ -190,8 +192,10 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<MediaSettingsCubit>(create: (_) => MediaSettingsCubit()),
         BlocProvider<LoginActivityCubit>(create: (_) => LoginActivityCubit()),
+        BlocProvider<CreateDisputeCubit>(create: (_) => CreateDisputeCubit()),
         BlocProvider<SupportTicketCubit>(create: (_) => SupportTicketCubit()),
         BlocProvider<AccountDetailCubit>(create: (_) => AccountDetailCubit()),
+        BlocProvider<ValidatePasswordCubit>(create: (_) => ValidatePasswordCubit()),
       ],
       child: ScreenUtilInit(
         // designSize: const Size(360, 690),

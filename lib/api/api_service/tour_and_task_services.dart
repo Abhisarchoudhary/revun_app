@@ -102,11 +102,11 @@ class TourAndTaskServices {
     String date1 = "";
     String date2 = "";
 
-    if(startDate != null) {
+    if (startDate != null) {
       date1 = DateTime.parse(startDate).toUtc().toIso8601String();
     }
     log("date1 ==> $date1");
-    if(endDate != null) {
+    if (endDate != null) {
       date2 = DateTime.parse(endDate).toUtc().toIso8601String();
     }
     var data = await BaseService().get(
@@ -124,12 +124,8 @@ class TourAndTaskServices {
     return null;
   }
 
-  static Future<TaskData?> fetchTaskDetails(
-    String taskId,
-  ) async {
-    var data = await BaseService().get(
-      "${ApiUrl.taskScheduling}/$taskId",
-    );
+  static Future<TaskData?> fetchTaskDetails(String taskId) async {
+    var data = await BaseService().get("${ApiUrl.taskScheduling}/$taskId");
     if (data != null) {
       return TaskData.fromJson(data['data']);
     }
@@ -146,13 +142,9 @@ class TourAndTaskServices {
     return null;
   }
 
-
   static Future<bool> createTask({postData}) async {
     // return await BaseService().post(ApiUrl.taskScheduling);
-    var data = await BaseService().post(
-      ApiUrl.taskScheduling,
-      data: postData,
-    );
+    var data = await BaseService().post(ApiUrl.taskScheduling, data: postData);
     log("create event data ==> ${data}");
     if (data != null) {
       return true;

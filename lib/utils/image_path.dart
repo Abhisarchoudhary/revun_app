@@ -155,7 +155,8 @@ class ImagePath {
   static const String imagePro = '$_imagePath/add_property/image_pro.png';
   static const String imageSelf = '$_imagePath/add_property/image_self.png';
   static const String lockbox = '$_imagePath/add_property/lockbox.png';
-  static const String leaseAgreementImage = '$_imagePath/lease_agreement_image.png';
+  static const String leaseAgreementImage =
+      '$_imagePath/lease_agreement_image.png';
   static const String doItYourself1 =
       '$_imagePath/add_property/do_it_yourself_1.png';
   static const String utilitiesInfo =
@@ -219,8 +220,7 @@ class ImagePath {
   static const String modernHouse = '$_imagePath/add_property/modern_house.png';
 
   // Listing Option
-  static const String listingMlsImage =
-      '$_imagePath/add_property/lms.png';
+  static const String listingMlsImage = '$_imagePath/add_property/lms.png';
   static const String listingConsultationImage =
       '$_imagePath/add_property/consultation.png';
 
@@ -1418,5 +1418,9 @@ class ImagePath {
   static const String whatsappIcon = '$_settingsSvgIconPath/whatsapp.svg';
   static const String xIcon = '$_settingsSvgIconPath/x.svg';
   static const String fallSurveyIcon = '$_settingsSvgIconPath/fall.svg';
-  static const String uploadImageIcon = '$_settingsSvgIconPath/upload_image.svg';
+  static const String uploadImageIcon =
+      '$_settingsSvgIconPath/upload_image.svg';
+  static const String calendarIcon = '$_settingsSvgIconPath/calendar.svg';
+  static const String techIcon = '$_settingsSvgIconPath/technical.svg';
+  static const String locationIcon = '$_settingsSvgIconPath/location2.svg';
 }

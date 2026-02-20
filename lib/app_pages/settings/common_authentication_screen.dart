@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
 import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
 import 'package:rypm_app/app_pages/settings/cubit/validate_password_state.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -15,10 +16,16 @@ class AuthenticationScreen extends StatefulWidget {
     super.key,
     this.title = 'Verification',
     this.onPasswordVerified,
+    this.onPasswordVerifiedWithPassword,
   });
 
   final String title;
+
+  /// Called when password is valid (no password passed).
   final VoidCallback? onPasswordVerified;
+
+  /// Called when password is valid with the verified password (e.g. for change-phone send-otp).
+  final void Function(String password)? onPasswordVerifiedWithPassword;
 
   @override
   State<AuthenticationScreen> createState() => _AuthenticationScreenState();
@@ -36,36 +43,35 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
 
   Future<void> _handleVerify() async {
     final password = _passwordController.text.trim();
-    final success = await context.read<ValidatePasswordCubit>().validatePassword(password);
+    final success = await context
+        .read<ValidatePasswordCubit>()
+        .validatePassword(password);
     if (success && mounted) {
+      widget.onPasswordVerifiedWithPassword?.call(password);
       widget.onPasswordVerified?.call();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ValidatePasswordCubit(),
-      child: Scaffold(
-        appBar: CommonAppbar(title: widget.title),
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
-            child: BlocConsumer<ValidatePasswordCubit, ValidatePasswordState>(
-              listenWhen: (prev, curr) =>
-                  curr.errorMessage != prev.errorMessage &&
-                  curr.errorMessage != null,
-              listener: (context, state) {
-                if (state.errorMessage != null) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(state.errorMessage!),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                  context.read<ValidatePasswordCubit>().clearError();
-                }
-              },
+    return Scaffold(
+      appBar: CommonAppbar(title: widget.title),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
+          child: BlocListener<ValidatePasswordCubit, ValidatePasswordState>(
+            listener: (context, state) {
+              print('state.errorMessage----- ${state.isPasswordLoading}');
+              // if (state.errorMessage != null) {
+              //   ShowAppMessage.showToast(
+              //     state.errorMessage!,
+              //     type: ToastType.error,
+              //   );
+              // }
+              print('state.errorMessage----- ${state.isPasswordLoading}');
+              // TODO: implement listener
+            },
+            child: BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
               builder: (context, state) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,7 +79,9 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                     30.verticalSpace,
                     Text(
                       'Enter password',
-                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
+                      style: AppTextStyleSU.regular16(
+                        AppColors.subTextColor2,
+                      ),
                     ),
                     10.verticalSpace,
                     Container(
@@ -133,7 +141,12 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       alignment: Alignment.centerRight,
                       child: TextButton(
                         onPressed: () {
-                          // Handle forgot password
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ChangePasswordScreen(),
+                            ),
+                          );
                         },
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -142,22 +155,32 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                         ),
                         child: Text(
                           'Forgot password?',
-                          style: AppTextStyleSU.regular14(AppColors.primaryColor)
-                              .copyWith(fontWeight: FontWeight.w700),
+                          style: AppTextStyleSU.regular14(
+                            AppColors.primaryColor,
+                          ).copyWith(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
                     const Spacer(),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(0, 12, 0, 10),
-                      child: AppCommonButtonContainer(
-                        text: 'Verify',
-                        onPressed: _handleVerify,
-                        isDisabled: state.isLoading,
-                        isLoading: state.isLoading,
-                        height: 50.h,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
+                    BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
+                      builder: (context, state) {
+                        print(
+                          'state.isPasswordLoading----- ${state.isPasswordLoading}',
+                        );
+                        return Padding(
+                          padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
+                          child: AppCommonButton(
+                            text: 'Verify',
+                            onPressed: _handleVerify,
+                            // isDisabled: state.isPasswordLoading,
+                            // isDisabled: state.errorMessage != null,
+                            isLoading: state.isPasswordLoading,
+                            height: 50.h,
+                            width: double.infinity,
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 );
