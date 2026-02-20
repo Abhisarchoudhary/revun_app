@@ -3,11 +3,17 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart' as intl;
+import 'package:rypm_app/app_pages/my_investments/tours/tour_settings.dart';
+import 'package:rypm_app/app_pages/my_investments/tours/tours_list_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
@@ -26,6 +32,47 @@ class ToursView extends StatefulWidget {
 }
 
 class _ToursViewState extends State<ToursView> {
+  final ValueNotifier<bool> _showFilter = ValueNotifier(false);
+
+  final TextEditingController fromDateController = TextEditingController();
+  final TextEditingController toDateController = TextEditingController();
+  final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
+
+  final List<Tour> tours = [
+    Tour(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+    Tour(
+      id: "4c7d8a2c-d062-4c9e-8b20-3bw8e7683brf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
@@ -35,40 +82,327 @@ class _ToursViewState extends State<ToursView> {
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: CommonAppbar(
-          title: "Tours",
+          titleWidget: ValueListenableBuilder(
+            valueListenable: _showFilter,
+            builder: (context, value, child) {
+              if (_showFilter.value) return SizedBox.shrink();
+              return RichText(
+                text: TextSpan(
+                  text: "Tours   ",
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: tours.isEmpty ? "" : "${tours.length}",
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
           actions: [
-            IconButton(
-              onPressed: () {
-                // Handle menu action
+            ValueListenableBuilder(
+              valueListenable: _showFilter,
+              builder: (context, value, child) {
+                return _showFilter.value
+                    ? Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            _showFilter.value = false;
+                          },
+                          child: Row(
+                            children: [
+                              SvgPicture.string(
+                                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 5L5 15M5 5L15 15" stroke="#99A1AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                              ),
+                              5.horizontalSpace,
+                              Text(
+                                "Clear",
+                                style: AppTextStyleSU.regular18(
+                                  AppColors.activeBorderColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        24.horizontalSpace,
+                        GestureDetector(
+                          onTap: () {
+                            _showFilter.value = false;
+                          },
+                          child: Row(
+                            children: [
+                              SvgPicture.string(
+                                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.6654 5L7.4987 14.1667L3.33203 10" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                              ),
+                              5.horizontalSpace,
+                              Text(
+                                "Apply",
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.primaryText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
+                    : IconButton(
+                      onPressed: () {
+                        _showToursMenu(context);
+                      },
+                      icon: SvgIcon(
+                        assetPath: ImagePath.more,
+                        height: 18.h,
+                        width: 4.w,
+                        color: AppColors.primaryText,
+                      ),
+                    );
               },
-              icon: SvgIcon(
-                assetPath: ImagePath.more,
-                height: 18.h,
-                width: 4.w,
-                color: AppColors.primaryText,
-              ),
             ),
             12.horizontalSpace,
           ],
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              children: [
-                24.verticalSpace,
-                Text(
-                  "No tour request yet",
-                  style: AppTextStyleSU.semiBold18(AppColors.secondaryText),
-                ),
-                24.verticalSpace,
-                _findRightTenant(),
-                24.verticalSpace,
-              ],
-            ),
-          ),
+        body: Column(
+          children: [
+            24.verticalSpace,
+            _filters(),
+            ToursListView(tours),
+            24.verticalSpace,
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _filters() {
+    double dateFilterWidth = getScreenWidth() / 2 - 24;
+    return ValueListenableBuilder(
+      valueListenable: _showFilter,
+      builder: (context, value, child) {
+        if (_showFilter.value == false) return SizedBox.shrink();
+        return Container(
+          margin: const EdgeInsets.only(bottom: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  SizedBox(
+                    height: 50.h,
+                    width: dateFilterWidth,
+                    child: TextField(
+                      readOnly: true,
+                      controller: fromDateController,
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      onTap: () async {
+                        final picked = await showCustomDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime.now(),
+                          lastDate: DateTime.now().add(
+                            const Duration(days: 365),
+                          ),
+                        );
+                        if (picked != null) {
+                          fromDateController.text = intl.DateFormat(
+                            'dd/MM/yyyy',
+                          ).format(picked);
+                        }
+                      },
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                            width: 1.5,
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                            width: 1.5,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                            width: 1.5,
+                          ),
+                        ),
+                        suffixIcon: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 13,
+                          ), // Increased right padding
+                          child: SvgPicture.asset(
+                            // ImagePath.calenderIcon,
+                            "assets/svg_icons/rented_calender.svg",
+                            fit: BoxFit.contain,
+                            height: 20,
+                            width: 20,
+                          ),
+                        ),
+                        hintText: "From",
+                        hintStyle: AppTextStyleSU.regular18(
+                          AppColors.subTextColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                  15.horizontalSpace,
+                  SizedBox(
+                    height: 50.h,
+                    width: dateFilterWidth,
+                    child: TextField(
+                      readOnly: true,
+                      controller: toDateController,
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      onTap: () async {
+                        final picked = await showCustomDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime.now(),
+                          lastDate: DateTime.now().add(
+                            const Duration(days: 365),
+                          ),
+                        );
+                        if (picked != null) {
+                          toDateController.text = intl.DateFormat(
+                            'dd/MM/yyyy',
+                          ).format(picked);
+                        }
+                      },
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                            width: 1.5,
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                            width: 1.5,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                            width: 1.5,
+                          ),
+                        ),
+                        suffixIcon: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 13,
+                          ), // Increased right padding
+                          child: SvgPicture.asset(
+                            // ImagePath.calenderIcon,
+                            "assets/svg_icons/rented_calender.svg",
+                            fit: BoxFit.contain,
+                            height: 20,
+                            width: 20,
+                          ),
+                        ),
+                        hintText: "To",
+                        hintStyle: AppTextStyleSU.regular18(
+                          AppColors.subTextColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              24.verticalSpace,
+              _tabBars(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _tabBars() {
+    final tabs = [" All", " Scheduled", " Completed", " Declined"];
+    final tabValues = [tours.length, 0, 0, 0];
+
+    return ValueListenableBuilder<int>(
+      valueListenable: _selectedIndex,
+      builder: (context, value, _) {
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(tabs.length, (index) {
+              final bool isActive = value == index;
+
+              final String countText =
+                  tabValues[index] > 0
+                      ? "  ${tabValues[index] > 9 ? tabValues[index] : "0${tabValues[index]}"} "
+                      : " ";
+
+              final TextSpan span = TextSpan(
+                text: tabs[index],
+                style:
+                    isActive
+                        ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                        : AppTextStyleSU.regular16(AppColors.secondaryText),
+                children: [
+                  if (countText.isNotEmpty)
+                    TextSpan(
+                      text: countText,
+                      style: AppTextStyleSU.regular16(AppColors.secondaryText),
+                    ),
+                ],
+              );
+
+              final TextPainter textPainter = TextPainter(
+                text: span,
+                maxLines: 1,
+                textDirection: TextDirection.ltr,
+              )..layout();
+
+              final double textWidth = textPainter.width;
+
+              return GestureDetector(
+                onTap: () => _selectedIndex.value = index,
+                child: Padding(
+                  padding: EdgeInsets.only(right: 16.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(text: span),
+                      12.verticalSpace,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        height: 2.h,
+                        width: isActive ? textWidth : 0,
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        );
+      },
     );
   }
 
@@ -130,95 +464,86 @@ class _ToursViewState extends State<ToursView> {
     ];
   }
 
-  Widget _findRightTenant() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFFE8F6FF).withValues(alpha: 0.4),
-            Color(0xFF809DE5).withValues(alpha: 0.4),
+  void _showToursMenu(BuildContext context) {
+    showGeneralDialog(
+      barrierLabel: "Menu",
+      barrierDismissible: true,
+      barrierColor: Colors.black.withOpacity(0.2),
+      transitionDuration: Duration(milliseconds: 200),
+      context: context,
+      pageBuilder: (_, __, ___) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: EdgeInsets.only(top: 120, right: 8),
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                width: 200,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [BoxShadow(blurRadius: 20, color: Colors.black12)],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _menuItem(
+                      "Filter",
+                      ImagePath.filterIcon,
+                      onTap: () {
+                        _showFilter.value = true;
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                    _menuItem(
+                      "Tour Settings",
+                      ImagePath.settingsIcon2,
+                      onTap: () async{
+                        Navigator.of(context).pop();
+                        await Future.delayed(Duration(milliseconds: 200));
+                        Navigator.of(context).push(TourSettings.route());
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (_, anim, __, child) {
+        return FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _menuItem(String title, String iconPath, {VoidCallback? onTap}) {
+    return InkWell(
+      onTap: () {
+        onTap?.call();
+        print("Tapped → $title");
+      },
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            SvgPicture.asset(
+              iconPath,
+              width: 22,
+              height: 22,
+              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+            ),
+            SizedBox(width: 16),
+            Text(title, style: AppTextStyleSU.regular16(AppColors.primaryText)),
           ],
         ),
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
-                children: [
-                  Text(
-                    "No offers yet?\nLet us find the right tenant",
-                    style: AppTextStyleSU.semiBold18(
-                      AppColors.primaryText,
-                    ).copyWith(height: 1.1),
-                  ),
-                  12.verticalSpace,
-                  Text(
-                    "• Professional photos & video\n"
-                    "• Market to the MLS and more\n"
-                    "• We conduct the tours\n"
-                    "• We screen the tenant\n"
-                    "• White glove move-in support",
-                    style: AppTextStyleSU.regular16(
-                      AppColors.subTextColor,
-                    ).copyWith(height: 1.375),
-                  ),
-                  16.verticalSpace,
-                ],
-              ),
-              const Spacer(),
-              SvgPicture.asset(
-                "assets/svg_icons/no_offer_couple.svg",
-                height: 80,
-                width: 80,
-              ),
-            ],
-          ),
-          Text(
-            "Pay only after the tenant moves in",
-            style: AppTextStyleSU.semiBold16(
-              AppColors.subTextColor,
-            ).copyWith(fontStyle: FontStyle.italic),
-          ),
-          16.verticalSpace,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8.0,
-                  vertical: 4.0,
-                ),
-                child: Text(
-                  "Learn more",
-                  style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
-                ),
-              ),
-              10.horizontalSpace,
-              Expanded(
-                child: Container(
-                  height: 42,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.primaryColor,
-                      width: 1.5,
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                    color: AppColors.textWhiteColor,
-                  ),
-                  child: Text(
-                    "Hire Us!",
-                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }
