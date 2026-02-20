@@ -27,8 +27,7 @@ class _PropertiesListState extends State<PropertiesList> {
       id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
       address: "Remembrance Road",
       bedrooms: "3",
-      bathrooms:
-          "2.5", // converted to string because your model does .toString()
+      bathrooms: "2.5",
       updatedAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
       latitude: "43.6969828",
       longitude: "-79.8499702",
@@ -92,10 +91,8 @@ class _PropertiesListState extends State<PropertiesList> {
                 ),
               ),
               GestureDetector(
-                onTap: (){
-                  NavigationService.navigateTo(
-                    AppRoutes.myPropertyMapView,
-                  );
+                onTap: () {
+                  NavigationService.navigateTo(AppRoutes.myPropertyMapView);
                 },
                 child: SvgPicture.string(
                   '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -155,7 +152,9 @@ class _PropertiesListState extends State<PropertiesList> {
                     if (countText.isNotEmpty)
                       TextSpan(
                         text: countText,
-                        style: AppTextStyleSU.regular16(AppColors.secondaryText),
+                        style: AppTextStyleSU.regular16(
+                          AppColors.secondaryText,
+                        ),
                       ),
                   ],
                 );
