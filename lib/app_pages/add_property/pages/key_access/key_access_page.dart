@@ -6,10 +6,14 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/key_access/keys_provided_page.dart';
 
 class KeyAccessPage extends StatefulWidget {
-  const KeyAccessPage({super.key});
+  final bool isEditMode;
+
+  const KeyAccessPage({super.key, this.isEditMode = false});
 
   @override
   State<KeyAccessPage> createState() => _KeyAccessPageState();
@@ -39,6 +43,29 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
       return _codeController.text.isNotEmpty;
     }
     return true;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final state = context.read<AddPropertyCubit>().state.keyAccessState;
+
+    // Check if we need to initialize the keys list
+    if (state == null ||
+        state.keysProvided == null ||
+        state.keysProvided!.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        context.read<AddPropertyCubit>().initKeyAccess();
+      });
+    }
+
+    // Retrieve existing data if available
+    if (state != null) {
+      _selectedLocation = state.keyLocation;
+      if (state.keyLocationCode != null) {
+        _codeController.text = state.keyLocationCode!;
+      }
+    }
   }
 
   @override
@@ -101,10 +128,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                   _buildKeysLocationRow(),
 
                   // Code row — only shown for Door Code / Lockbox
-                  if (_showCodeField) ...[
-                    16.verticalSpace,
-                    _buildCodeRow(),
-                  ],
+                  if (_showCodeField) ...[16.verticalSpace, _buildCodeRow()],
 
                   const Spacer(),
 
@@ -160,10 +184,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8.r),
-              border: Border.all(
-                color: const Color(0xFFF3F4F6),
-                width: 1.5,
-              ),
+              border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
             ),
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: DropdownButtonHideUnderline(
@@ -171,9 +192,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                 value: _selectedLocation,
                 hint: Text(
                   "Select",
-                  style: AppTextStyleSU.regular16(
-                    const Color(0xFF9AA2B0),
-                  ),
+                  style: AppTextStyleSU.regular16(const Color(0xFF9AA2B0)),
                 ),
                 icon: Icon(
                   Icons.keyboard_arrow_down,
@@ -181,24 +200,29 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                   size: 24.r,
                 ),
                 isExpanded: true,
-                style: AppTextStyleSU.regular16(
-                  AppColors.primaryColor,
-                ),
+                style: AppTextStyleSU.regular16(AppColors.primaryColor),
                 onChanged: (String? value) {
                   setState(() {
                     _selectedLocation = value;
+                    context.read<AddPropertyCubit>().updateKeyAccessLocation(
+                      value,
+                    );
                     // Clear code when switching to non-code options
                     if (!_showCodeField) {
                       _codeController.clear();
+                      context.read<AddPropertyCubit>().updateKeyLocationCode(
+                        "",
+                      );
                     }
                   });
                 },
-                items: _locationOptions.map((String option) {
-                  return DropdownMenuItem<String>(
-                    value: option,
-                    child: Text(option),
-                  );
-                }).toList(),
+                items:
+                    _locationOptions.map((String option) {
+                      return DropdownMenuItem<String>(
+                        value: option,
+                        child: Text(option),
+                      );
+                    }).toList(),
               ),
             ),
           ),
@@ -238,15 +262,14 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           height: 50.h,
           child: TextField(
             controller: _codeController,
-            onChanged: (_) => setState(() {}),
-            style: AppTextStyleSU.regular16(
-              AppColors.primaryColor,
-            ),
+            onChanged: (value) {
+              setState(() {});
+              context.read<AddPropertyCubit>().updateKeyLocationCode(value);
+            },
+            style: AppTextStyleSU.regular16(AppColors.primaryColor),
             decoration: InputDecoration(
               hintText: "Enter the code",
-              hintStyle: AppTextStyleSU.regular16(
-                const Color(0xFF9AA2B0),
-              ),
+              hintStyle: AppTextStyleSU.regular16(const Color(0xFF9AA2B0)),
               contentPadding: EdgeInsets.symmetric(
                 horizontal: 16.w,
                 vertical: 14.h,
@@ -277,10 +300,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
       width: double.infinity,
       height: 168.h,
       decoration: BoxDecoration(
-        border: Border.all(
-          color: const Color(0xFFF3F4F6),
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFF3F4F6), width: 1),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Padding(
@@ -366,38 +386,39 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: "Next",
+            text: widget.isEditMode ? "Save" : "Next",
             height: 50.h,
             onPressed: () {
               if (_isNextEnabled) {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const KeysProvidedPage(),
+                    builder:
+                        (context) =>
+                            KeysProvidedPage(isEditMode: widget.isEditMode),
                   ),
                 );
               }
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: _isNextEnabled
-                ? AppColors.primaryColor
-                : const Color(0xFFE5E7EB),
-            textColor:
-                _isNextEnabled ? Colors.white : const Color(0xFF9AA2B0),
+            backgroundColor:
+                _isNextEnabled
+                    ? AppColors.primaryColor
+                    : const Color(0xFFE5E7EB),
+            textColor: _isNextEnabled ? Colors.white : const Color(0xFF9AA2B0),
           ),
-          12.verticalSpace,
-          // Progress bar
-          _buildProgressBar(),
-          16.verticalSpace,
+          if (!widget.isEditMode) ...[
+            12.verticalSpace,
+            _buildProgressBar(),
+            16.verticalSpace,
+          ],
         ],
       ),
     );

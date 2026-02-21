@@ -880,6 +880,13 @@ class ImagePath {
   static const String reusableIcon = '$_svgIconPath/reusable_icon.svg';
   static const String aiIcon = '$_svgIconPath/ai.svg';
   static const String pointIcon = '$_svgIconPath/points_icon.svg';
+  static const String unitPricingIcon = '$_svgIconPath/unit-pricing.svg';
+  static const String unitAddressIcon = '$_svgIconPath/unit-address.svg';
+  static const String essentialInfoIcon = '$_svgIconPath/essential-info.svg';
+  static const String unitFeatureIcon = '$_svgIconPath/unit-feature.svg';
+  static const String buildingFeatureIcon =
+      '$_svgIconPath/building-feature.svg';
+  static const String keyLocationIcon = '$_svgIconPath/key-location.svg';
 
   /// ------------------------- Temp images ----------------
   // Temp image

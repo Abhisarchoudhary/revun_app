@@ -1,8 +1,10 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -12,7 +14,10 @@ import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:rypm_app/app_pages/add_property/pages/ownership/ownership_page.dart';
 
 class SetMonthlyRentPage extends StatefulWidget {
-  const SetMonthlyRentPage({super.key});
+  /// When true, shows "Save" button and pops back instead of continuing flow
+  final bool isEditMode;
+
+  const SetMonthlyRentPage({super.key, this.isEditMode = false});
 
   @override
   State<SetMonthlyRentPage> createState() => _SetMonthlyRentPageState();
@@ -47,6 +52,24 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
       'match': 86,
     },
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.isEditMode) {
+      // Pre-populate from cubit state
+      final state = context.read<AddPropertyCubit>().state;
+      final pricing = state.pricingInfoState;
+      if (pricing != null) {
+        if (pricing.price != null && pricing.price!.isNotEmpty) {
+          _priceController.text = pricing.price!;
+          _displayPrice = _formatPrice(pricing.price!);
+          _isFirstTap = false;
+        }
+        _utilitiesIncluded = pricing.utilityIncluded;
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -169,40 +192,43 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
         setState(() {
           _utilitiesIncluded = !_utilitiesIncluded;
         });
+        context.read<AddPropertyCubit>().setPricingPageUtilityIncludedToggle();
       },
       child: Container(
         width: 44.w,
         height: 28.h,
         padding: EdgeInsets.all(2.w),
         decoration: BoxDecoration(
-          color: _utilitiesIncluded
-              ? const Color(0xFFD1E0FF) // Light blue background
-              : const Color(0xFFE5E7EB), // Grey background
+          color:
+              _utilitiesIncluded
+                  ? const Color(0xFFD1E0FF) // Light blue background
+                  : const Color(0xFFE5E7EB), // Grey background
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 200),
-          alignment: _utilitiesIncluded
-              ? Alignment.centerRight
-              : Alignment.centerLeft,
+          alignment:
+              _utilitiesIncluded ? Alignment.centerRight : Alignment.centerLeft,
           child: Container(
             width: 24.w,
             height: 24.h,
             decoration: BoxDecoration(
-              color: _utilitiesIncluded
-                  ? const Color(0xFF005CE6) // Blue circle
-                  : Colors.white,
+              color:
+                  _utilitiesIncluded
+                      ? const Color(0xFF005CE6) // Blue circle
+                      : Colors.white,
               shape: BoxShape.circle,
             ),
-            child: _utilitiesIncluded
-                ? Center(
-                    child: Icon(
-                      Icons.check_rounded,
-                      size: 16.sp,
-                      color: Colors.white,
-                    ),
-                  )
-                : null,
+            child:
+                _utilitiesIncluded
+                    ? Center(
+                      child: Icon(
+                        Icons.check_rounded,
+                        size: 16.sp,
+                        color: Colors.white,
+                      ),
+                    )
+                    : null,
           ),
         ),
       ),
@@ -212,8 +238,9 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
   String _formatPrice(String value) {
     if (value.isEmpty || value == "00") return "00";
     // Remove any existing commas and leading zeros
-    String cleanValue =
-        value.replaceAll(',', '').replaceFirst(RegExp(r'^0+'), '');
+    String cleanValue = value
+        .replaceAll(',', '')
+        .replaceFirst(RegExp(r'^0+'), '');
     if (cleanValue.isEmpty) return "00";
     // Format with commas
     final number = int.tryParse(cleanValue) ?? 0;
@@ -230,9 +257,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
         },
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 19.h),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.r),
-          ),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -266,19 +291,20 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
                     FilteringTextInputFormatter.digitsOnly,
                     LengthLimitingTextInputFormatter(7), // Max 9,999,999
                   ],
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                  ),
+                  decoration: const InputDecoration(border: InputBorder.none),
                   onChanged: (value) {
                     setState(() {
                       if (_isFirstTap) {
                         _isFirstTap = false;
-                        // Clear the "00" on first input
                         _displayPrice = _formatPrice(value);
                       } else {
                         _displayPrice = _formatPrice(value);
                       }
                     });
+                    // Save to cubit
+                    context.read<AddPropertyCubit>().setPricingPagePriceChanged(
+                      value.replaceAll(',', ''),
+                    );
                   },
                 ),
               ),
@@ -297,9 +323,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
           style: AppTextStyleSU.regular14(
             const Color(0xFF005CE6),
             textHeight: 18 / 14,
-          ).copyWith(
-            fontStyle: FontStyle.italic,
-          ),
+          ).copyWith(fontStyle: FontStyle.italic),
           children: [
             const TextSpan(text: "Recommended Rent: "),
             TextSpan(
@@ -307,18 +331,14 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
               style: AppTextStyleSU.semiBold14(
                 const Color(0xFF005CE6),
                 textHeight: 18 / 14,
-              ).copyWith(
-                fontStyle: FontStyle.italic,
-              ),
+              ).copyWith(fontStyle: FontStyle.italic),
             ),
             TextSpan(
               text: " Per Month",
               style: AppTextStyleSU.semiBold14(
                 const Color(0xFF005CE6),
                 textHeight: 18 / 14,
-              ).copyWith(
-                fontStyle: FontStyle.italic,
-              ),
+              ).copyWith(fontStyle: FontStyle.italic),
             ),
           ],
         ),
@@ -355,9 +375,7 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
     return Container(
       width: 300.w,
       height: 216.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16.r),
         child: Stack(
@@ -368,12 +386,13 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
               width: 300.w,
               height: 216.h,
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                width: 300.w,
-                height: 216.h,
-                color: Colors.grey[300],
-                child: Icon(Icons.home, size: 48.sp, color: Colors.grey),
-              ),
+              errorBuilder:
+                  (context, error, stackTrace) => Container(
+                    width: 300.w,
+                    height: 216.h,
+                    color: Colors.grey[300],
+                    child: Icon(Icons.home, size: 48.sp, color: Colors.grey),
+                  ),
             ),
             // Badges (DOM / Match) - kept commented out based on reference
             /*
@@ -410,7 +429,10 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 3.55, sigmaY: 3.55),
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 10.h,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primaryColor.withValues(alpha: 0.3),
                     ),
@@ -458,32 +480,35 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
   }
 
   Widget _buildBottomSection() {
-    final bool isValid = _priceController.text.isNotEmpty &&
+    final bool isValid =
+        _priceController.text.isNotEmpty &&
         _priceController.text != "00" &&
         _priceController.text != "0";
 
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: "Next",
+            text: widget.isEditMode ? "Save" : "Next",
             height: 50.h,
             onPressed: () {
               if (isValid) {
-                // Navigate to Ownership page
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const OwnershipPage(),
-                  ),
-                );
+                if (widget.isEditMode) {
+                  Navigator.pop(context);
+                } else {
+                  // Navigate to Ownership page
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const OwnershipPage(),
+                    ),
+                  );
+                }
               }
             },
             borderRadius: BorderRadius.circular(16.r),
@@ -492,10 +517,11 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
                 isValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
             textColor: isValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
-          12.verticalSpace,
-          // Progress bar
-          _buildProgressBar(),
-          16.verticalSpace,
+          if (!widget.isEditMode) ...[
+            // Progress bar
+            _buildProgressBar(),
+            16.verticalSpace,
+          ],
         ],
       ),
     );
@@ -511,9 +537,11 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
             height: 4.h,
             margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: index <= 2 // 3 segments active (0, 1, 2)
-                  ? AppColors.primaryColor
-                  : const Color(0xFFE5E7EB),
+              color:
+                  index <=
+                          2 // 3 segments active (0, 1, 2)
+                      ? AppColors.primaryColor
+                      : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),
           ),

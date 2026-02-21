@@ -21,8 +21,15 @@ import 'package:rypm_app/utils/svg_icon.dart';
 class PinYourPropertyPage extends StatefulWidget {
   /// Whether to show the Apt/Unit number field (for Room, Condo, Apartment, Laneway/Coach)
   final bool showUnitNumberField;
-  
-  const PinYourPropertyPage({super.key, this.showUnitNumberField = false});
+
+  /// When true, shows "Save" button and pops back instead of continuing flow
+  final bool isEditMode;
+
+  const PinYourPropertyPage({
+    super.key,
+    this.showUnitNumberField = false,
+    this.isEditMode = false,
+  });
 
   @override
   State<PinYourPropertyPage> createState() => _PinYourPropertyPageState();
@@ -39,12 +46,40 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
   final FocusNode _searchFocusNode = FocusNode();
   GoogleMapController? _mapController;
   Set<Marker> markers = {};
-  
+
   @override
   void initState() {
     super.initState();
-    context.read<AddPropertyCubit>().initPinYourProperty();
-    
+
+    if (widget.isEditMode) {
+      // Pre-populate controllers from existing cubit state
+      final state = context.read<AddPropertyCubit>().state;
+      final data = state.addPropertyData;
+      if (data != null) {
+        if (data.streetAddress != null) {
+          streetAddressController.text = data.streetAddress!;
+          // Build full address for the search field
+          final parts = [
+            data.streetAddress,
+            data.city,
+            data.province,
+            data.postalCode,
+            data.country,
+          ].where((p) => p != null && p.isNotEmpty);
+          controller.text = parts.join(', ');
+        }
+        if (data.city != null) cityController.text = data.city!;
+        if (data.province != null) provinceController.text = data.province!;
+        if (data.postalCode != null)
+          postalCodeController.text = data.postalCode!;
+        if (data.country != null) countryController.text = data.country!;
+        if (data.unitNumber != null)
+          unitNumberController.text = data.unitNumber!;
+      }
+    } else {
+      context.read<AddPropertyCubit>().initPinYourProperty();
+    }
+
     // Listen to focus changes to trigger rebuild
     _searchFocusNode.addListener(() {
       if (!_searchFocusNode.hasFocus) {
@@ -53,7 +88,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
       }
     });
   }
-  
+
   // Helper method to update map when coordinates change
   void _updateMapMarkerAndPosition(String lat, String lng) async {
     if (_mapController == null) {
@@ -84,14 +119,11 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
             onDragEnd: (LatLng newPos) async {
               debugPrint("Marker dragged to: $newPos");
               context.read<AddPropertyCubit>().onMapLocationChanged(
-                    newPos.latitude,
-                    newPos.longitude,
-                  );
-              // Fetch and update the address field
-              await _fetchAddressFromLatLng(
                 newPos.latitude,
                 newPos.longitude,
               );
+              // Fetch and update the address field
+              await _fetchAddressFromLatLng(newPos.latitude, newPos.longitude);
             },
           ),
         };
@@ -118,12 +150,12 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
       );
       final results = res.data['results'];
       debugPrint('=== Fetching address from lat/lng ===');
-      
+
       if (results is List && results.isNotEmpty) {
         final result = results.first;
         // Get the formatted address
         final formattedAddress = result['formatted_address'] as String?;
-        
+
         // Parse address components
         String? streetNumber;
         String? route;
@@ -131,13 +163,13 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
         String? province;
         String? postalCode;
         String? country;
-        
+
         final comps = result['address_components'];
         if (comps is List) {
           for (final comp in comps) {
             final types = (comp['types'] as List?)?.cast<String>() ?? const [];
             final longName = comp['long_name'] as String?;
-            
+
             if (types.contains('street_number')) {
               streetNumber = longName;
             } else if (types.contains('route')) {
@@ -153,7 +185,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
             }
           }
         }
-        
+
         String? streetAddress;
         if (streetNumber != null && route != null) {
           streetAddress = "$streetNumber $route";
@@ -172,8 +204,9 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
               controller.selection = TextSelection.fromPosition(
                 TextPosition(offset: formattedAddress.length),
               );
-              
-              if (streetAddress != null) streetAddressController.text = streetAddress;
+
+              if (streetAddress != null)
+                streetAddressController.text = streetAddress;
               if (city != null) cityController.text = city;
               if (province != null) provinceController.text = province;
               if (postalCode != null) postalCodeController.text = postalCode;
@@ -248,9 +281,10 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
           var border = OutlineInputBorder(
             borderRadius: BorderRadius.circular(8.r),
             borderSide: BorderSide(
-              color: state.addPropertyData?.locationError != null
-                  ? AppColors.errorColor
-                  : AppColors.backButtonBorderColor,
+              color:
+                  state.addPropertyData?.locationError != null
+                      ? AppColors.errorColor
+                      : AppColors.backButtonBorderColor,
               width: 1,
             ),
           );
@@ -352,9 +386,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                           children: [
                             Icon(Icons.location_on),
                             SizedBox(width: 7),
-                            Expanded(
-                              child: Text(prediction.description ?? ""),
-                            ),
+                            Expanded(child: Text(prediction.description ?? "")),
                           ],
                         ),
                       );
@@ -369,57 +401,66 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeInOut,
                       alignment: Alignment.topCenter,
-                      child: controller.text.isNotEmpty &&
-                              state.addPropertyData?.lat != null
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                16.verticalSpace,
-                                Text(
-                                  "Apt/Unit number",
-                                  style: AppTextStyleSU.regular14(AppColors.lightText),
-                                ),
-                                4.verticalSpace,
-                                TextFormField(
-                                  controller: unitNumberController,
-                                  decoration: InputDecoration(
-                                    hintText: "",
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12.r),
-                                      borderSide: BorderSide(
-                                        color: const Color(0xFFE5E7EB),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12.r),
-                                      borderSide: BorderSide(
-                                        color: const Color(0xFFE5E7EB),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12.r),
-                                      borderSide: BorderSide(
-                                        color: const Color(0xFFE5E7EB),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    contentPadding: EdgeInsets.symmetric(
-                                      horizontal: 16.w,
-                                      vertical: 16.h,
+                      child:
+                          controller.text.isNotEmpty &&
+                                  state.addPropertyData?.lat != null
+                              ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  16.verticalSpace,
+                                  Text(
+                                    "Apt/Unit number",
+                                    style: AppTextStyleSU.regular14(
+                                      AppColors.lightText,
                                     ),
                                   ),
-                                  onChanged: (value) {
-                                    setState(() {});
-                                    context
-                                        .read<AddPropertyCubit>()
-                                        .onUnitNumberChanged(value);
-                                  },
-                                ),
-                              ],
-                            )
-                          : const SizedBox.shrink(),
+                                  4.verticalSpace,
+                                  TextFormField(
+                                    controller: unitNumberController,
+                                    decoration: InputDecoration(
+                                      hintText: "",
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                        borderSide: BorderSide(
+                                          color: const Color(0xFFE5E7EB),
+                                          width: 1,
+                                        ),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                        borderSide: BorderSide(
+                                          color: const Color(0xFFE5E7EB),
+                                          width: 1,
+                                        ),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          12.r,
+                                        ),
+                                        borderSide: BorderSide(
+                                          color: const Color(0xFFE5E7EB),
+                                          width: 1,
+                                        ),
+                                      ),
+                                      contentPadding: EdgeInsets.symmetric(
+                                        horizontal: 16.w,
+                                        vertical: 16.h,
+                                      ),
+                                    ),
+                                    onChanged: (value) {
+                                      setState(() {});
+                                      context
+                                          .read<AddPropertyCubit>()
+                                          .onUnitNumberChanged(value);
+                                    },
+                                  ),
+                                ],
+                              )
+                              : const SizedBox.shrink(),
                     ),
                   16.verticalSpace,
                   // Map fills remaining space
@@ -427,112 +468,122 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16.r),
                       child: GoogleMap(
-                            mapType: MapType.normal,
-                            initialCameraPosition: CameraPosition(
-                              target: LatLng(
-                                double.parse(
-                                  state.addPropertyData?.lat ??
-                                      "43.6532", // Default to Toronto
-                                ),
-                                double.parse(
-                                  state.addPropertyData?.lng ??
-                                      "-79.3832", // Default to Toronto
-                                ),
-                              ),
-                              zoom: 15, // Increased zoom for better visibility
+                        mapType: MapType.normal,
+                        initialCameraPosition: CameraPosition(
+                          target: LatLng(
+                            double.parse(
+                              state.addPropertyData?.lat ??
+                                  "43.6532", // Default to Toronto
                             ),
-                            onMapCreated: (controller) async {
-                              debugPrint("GoogleMap.onMapCreated called");
-
-                              setState(() {
-                                _mapController = controller;
-                              });
-
-                              // Set marker when map is created
-                              if (state.addPropertyData?.lat != null &&
-                                  state.addPropertyData?.lng != null) {
-                                // Use our helper method to update the map
-                                _updateMapMarkerAndPosition(
-                                  state.addPropertyData!.lat!,
-                                  state.addPropertyData!.lng!,
-                                );
-                              }
-                            },
-                            scrollGesturesEnabled: true,
-                            zoomGesturesEnabled: true,
-                            tiltGesturesEnabled: true,
-                            rotateGesturesEnabled: true,
-                            onTap: (LatLng latLng) async {
-                              debugPrint("Map tapped at: $latLng");
-                              // Update cubit with new location
-                              context.read<AddPropertyCubit>().onMapLocationChanged(
-                                    latLng.latitude,
-                                    latLng.longitude,
-                                  );
-                              // Fetch address and update the text field
-                              await _fetchAddressFromLatLng(
-                                latLng.latitude,
-                                latLng.longitude,
-                              );
-                            },
-                            onLongPress: (LatLng latLng) async {
-                              debugPrint("Map long pressed at: $latLng");
-                              // Update cubit with new location
-                              context.read<AddPropertyCubit>().onMapLocationChanged(
-                                    latLng.latitude,
-                                    latLng.longitude,
-                                  );
-                              // Fetch address and update the text field
-                              await _fetchAddressFromLatLng(
-                                latLng.latitude,
-                                latLng.longitude,
-                              );
-                            },
-                            markers: markers,
-                            compassEnabled: true,
-                            myLocationEnabled: true,
-                            zoomControlsEnabled: true,
-                            mapToolbarEnabled: false,
-                            myLocationButtonEnabled: true,
+                            double.parse(
+                              state.addPropertyData?.lng ??
+                                  "-79.3832", // Default to Toronto
+                            ),
                           ),
+                          zoom: 15, // Increased zoom for better visibility
                         ),
-                      ),
-                  16.verticalSpace,
-                Builder(
-                  builder: (context) {
-                    bool isDisabled() {
-                      // Enable Save when a location is selected (has coordinates and text)
-                      bool baseCondition = controller.text.isEmpty ||
-                          state.addPropertyData?.lat == null ||
-                          state.addPropertyData?.lng == null;
-                      
-                      // If unit number field is shown and location is selected, also require unit number
-                      if (widget.showUnitNumberField && 
-                          controller.text.isNotEmpty &&
-                          state.addPropertyData?.lat != null) {
-                        return baseCondition || unitNumberController.text.isEmpty;
-                      }
-                      
-                      return baseCondition;
-                    }
+                        onMapCreated: (controller) async {
+                          debugPrint("GoogleMap.onMapCreated called");
 
-                    return AppCommonButtonContainer(
-                      text: "Next",
-                      isDisabled: isDisabled(),
-                      onPressed: () {
-                        context.read<AddPropertyCubit>().onAddPropertySave();
-                      },
-                      borderRadius: BorderRadius.circular(16.r),
-                    );
-                  },
-                ),
-                16.verticalSpace,
-                PercentageStepIndicator(
-                  currentStep: 1,
-                  totalSteps: 5,
-                  percentageCompleted: 100,
-                ),
-                24.verticalSpace,
+                          setState(() {
+                            _mapController = controller;
+                          });
+
+                          // Set marker when map is created
+                          if (state.addPropertyData?.lat != null &&
+                              state.addPropertyData?.lng != null) {
+                            // Use our helper method to update the map
+                            _updateMapMarkerAndPosition(
+                              state.addPropertyData!.lat!,
+                              state.addPropertyData!.lng!,
+                            );
+                          }
+                        },
+                        scrollGesturesEnabled: true,
+                        zoomGesturesEnabled: true,
+                        tiltGesturesEnabled: true,
+                        rotateGesturesEnabled: true,
+                        onTap: (LatLng latLng) async {
+                          debugPrint("Map tapped at: $latLng");
+                          // Update cubit with new location
+                          context.read<AddPropertyCubit>().onMapLocationChanged(
+                            latLng.latitude,
+                            latLng.longitude,
+                          );
+                          // Fetch address and update the text field
+                          await _fetchAddressFromLatLng(
+                            latLng.latitude,
+                            latLng.longitude,
+                          );
+                        },
+                        onLongPress: (LatLng latLng) async {
+                          debugPrint("Map long pressed at: $latLng");
+                          // Update cubit with new location
+                          context.read<AddPropertyCubit>().onMapLocationChanged(
+                            latLng.latitude,
+                            latLng.longitude,
+                          );
+                          // Fetch address and update the text field
+                          await _fetchAddressFromLatLng(
+                            latLng.latitude,
+                            latLng.longitude,
+                          );
+                        },
+                        markers: markers,
+                        compassEnabled: true,
+                        myLocationEnabled: true,
+                        zoomControlsEnabled: true,
+                        mapToolbarEnabled: false,
+                        myLocationButtonEnabled: true,
+                      ),
+                    ),
+                  ),
+                  16.verticalSpace,
+                  Builder(
+                    builder: (context) {
+                      bool isDisabled() {
+                        // Enable Save when a location is selected (has coordinates and text)
+                        bool baseCondition =
+                            controller.text.isEmpty ||
+                            state.addPropertyData?.lat == null ||
+                            state.addPropertyData?.lng == null;
+
+                        // If unit number field is shown and location is selected, also require unit number
+                        if (widget.showUnitNumberField &&
+                            controller.text.isNotEmpty &&
+                            state.addPropertyData?.lat != null) {
+                          return baseCondition ||
+                              unitNumberController.text.isEmpty;
+                        }
+
+                        return baseCondition;
+                      }
+
+                      return AppCommonButtonContainer(
+                        text: widget.isEditMode ? "Save" : "Next",
+                        isDisabled: isDisabled(),
+                        onPressed: () {
+                          if (widget.isEditMode) {
+                            Navigator.pop(context);
+                          } else {
+                            context
+                                .read<AddPropertyCubit>()
+                                .onAddPropertySave();
+                          }
+                        },
+                        borderRadius: BorderRadius.circular(16.r),
+                      );
+                    },
+                  ),
+                  16.verticalSpace,
+                  if (!widget.isEditMode) ...[
+                    PercentageStepIndicator(
+                      currentStep: 1,
+                      totalSteps: 5,
+                      percentageCompleted: 100,
+                    ),
+                    24.verticalSpace,
+                  ],
                 ],
               ),
             ),

@@ -20,7 +20,9 @@ import 'package:rypm_app/app_pages/properties/properties_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/key_access/property_listed_dialog.dart';
 
 class KeysProvidedPage extends StatefulWidget {
-  const KeysProvidedPage({super.key});
+  final bool isEditMode;
+
+  const KeysProvidedPage({super.key, this.isEditMode = false});
 
   @override
   State<KeysProvidedPage> createState() => _KeysProvidedPageState();
@@ -32,14 +34,14 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
     return Scaffold(
       appBar: CommonAppbar(title: "Keys Provided"),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
-          builder: (context, state) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
+        builder: (context, state) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       8.verticalSpace,
@@ -155,9 +157,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                           onTap: () {
                                             context
                                                 .read<AddPropertyCubit>()
-                                                .removeKeyLocation(
-                                                  itemIndex,
-                                                );
+                                                .removeKeyLocation(itemIndex);
                                           },
                                           child: SvgIcon(
                                             assetPath: ImagePath.minusIcon,
@@ -203,56 +203,67 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                     ],
                   ),
                 ),
-                ),
-                // Bottom section matching KeyAccessPage
-                Container(
-                  height: 110.h,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                  ),
-                  child: Column(
-                    children: [
-                      12.verticalSpace,
-                      AppCommonButtonContainer(
-                        text: "Next",
-                        height: 50.h,
-                        isDisabled: false,
-                        onPressed: () {
+              ),
+              // Bottom section matching KeyAccessPage
+              Container(
+                height: 110.h,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                decoration: const BoxDecoration(color: Colors.white),
+                child: Column(
+                  children: [
+                    12.verticalSpace,
+                    AppCommonButtonContainer(
+                      text: widget.isEditMode ? "Save" : "Next",
+                      height: 50.h,
+                      isDisabled: false,
+                      onPressed: () {
+                        if (widget.isEditMode) {
+                          Navigator.of(context).popUntil((route) {
+                            return route.isFirst ||
+                                route.settings.name ==
+                                    'EditPropertyDetailsPage';
+                          });
+                        } else {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => BottomNavigationBarView(
-                                initialIndex: 4,
-                                pages: [
-                                  PropertiesView(),
-                                  Center(child: Text("Page in under build...")),
-                                  Center(child: Text("Page in under build...")),
-                                  ChatView(),
-                                  PropertyDashboardPage(),
-                                ],
-                                onPageLoadDialog: (context) =>
-                                    const PropertyListedDialog(),
-                              ),
+                              builder:
+                                  (context) => BottomNavigationBarView(
+                                    initialIndex: 4,
+                                    pages: [
+                                      PropertiesView(),
+                                      Center(
+                                        child: Text("Page in under build..."),
+                                      ),
+                                      Center(
+                                        child: Text("Page in under build..."),
+                                      ),
+                                      ChatView(),
+                                      PropertyDashboardPage(),
+                                    ],
+                                    onPageLoadDialog:
+                                        (context) =>
+                                            const PropertyListedDialog(),
+                                  ),
                             ),
                           );
-                        },
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      12.verticalSpace,
+                        }
+                      },
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    if (!widget.isEditMode) ...[
                       _buildProgressBar(),
                       16.verticalSpace,
                     ],
-                  ),
+                  ],
                 ),
-              ],
-            );
-          },
-        ),
-      );
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
-
-
 
   Widget _buildProgressBar() {
     // 5 segments, all 5 active

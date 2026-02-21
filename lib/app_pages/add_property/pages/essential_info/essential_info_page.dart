@@ -16,7 +16,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 
 class EssentialInfoPage extends StatefulWidget {
-  const EssentialInfoPage({super.key});
+  /// When true, passes isEditMode to ParkingStoragePage for Save+pop behavior
+  final bool isEditMode;
+
+  const EssentialInfoPage({super.key, this.isEditMode = false});
 
   @override
   State<EssentialInfoPage> createState() => _EssentialInfoPageState();
@@ -68,6 +71,24 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
       _selectedBathrooms != null &&
       _squareFeetController.text.isNotEmpty &&
       _selectedDate != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.isEditMode) {
+      // Pre-populate form fields from existing cubit state
+      final state = context.read<AddPropertyCubit>().state;
+      final data = state.essentialInfoData;
+      if (data != null) {
+        _selectedBedrooms = data.selectedNumberOfBedrooms;
+        _selectedBathrooms = data.selectedNumberOfBathrooms;
+        if (data.squareFeet != null) {
+          _squareFeetController.text = data.squareFeet!;
+        }
+        _selectedDate = data.availableDate;
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -144,22 +165,14 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
             SizedBox(
               width: double.infinity,
               height: 200.h,
-              child: Image.asset(
-                ImagePath.bedroomBasicInfo,
-                fit: BoxFit.cover,
-              ),
+              child: Image.asset(ImagePath.bedroomBasicInfo, fit: BoxFit.cover),
             ),
             // Spacer for form section
             SizedBox(height: 280.h),
           ],
         ),
         // Frosted glass form section overlapping the image
-        Positioned(
-          top: 160.h,
-          left: 0,
-          right: 0,
-          child: _buildFormSection(),
-        ),
+        Positioned(top: 160.h, left: 0, right: 0, child: _buildFormSection()),
       ],
     );
   }
@@ -171,9 +184,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.w),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.8),
-          ),
+          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.8)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -253,11 +264,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
           height: 40.h,
           width: 40.w,
           child: Center(
-            child: SvgIcon(
-              assetPath: iconPath,
-              height: 32.h,
-              width: 32.w,
-            ),
+            child: SvgIcon(assetPath: iconPath, height: 32.h, width: 32.w),
           ),
         ),
         12.horizontalSpace,
@@ -286,12 +293,9 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
     // Shared border style for consistency
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
-      borderSide: BorderSide(
-        color: const Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
-    ); 
-    
+      borderSide: BorderSide(color: const Color(0xFFF3F4F6), width: 1.5),
+    );
+
     // Focused border style - keep same color to avoid "weird blue border"
     var focusedBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
@@ -310,9 +314,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
           icon: Container(
             margin: EdgeInsets.only(right: 16.w),
             width: 12.w,
-            child: SvgIcon(
-              assetPath: ImagePath.downArrowIcon,
-            ),
+            child: SvgIcon(assetPath: ImagePath.downArrowIcon),
           ),
         ),
         decoration: InputDecoration(
@@ -330,18 +332,19 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
             textHeight: 16 / 16,
           ),
         ),
-        items: items.map((item) {
-          return DropdownMenuItem<String>(
-            value: item,
-            child: Text(
-              item,
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryColor,
-                textHeight: 16 / 16,
-              ),
-            ),
-          );
-        }).toList(),
+        items:
+            items.map((item) {
+              return DropdownMenuItem<String>(
+                value: item,
+                child: Text(
+                  item,
+                  style: AppTextStyleSU.regular16(
+                    AppColors.primaryColor,
+                    textHeight: 16 / 16,
+                  ),
+                ),
+              );
+            }).toList(),
         onChanged: onChanged,
         dropdownStyleData: DropdownStyleData(
           decoration: BoxDecoration(
@@ -366,10 +369,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
       height: 50.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: const Color(0xFFF3F4F6),
-          width: 1.5,
-        ),
+        border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -420,8 +420,11 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
       onTap: () async {
         final date = await showDatePicker(
           context: context,
-          initialDate: _selectedDate ?? DateTime.now().add(const Duration(days: 1)),
-          firstDate: DateTime.now().add(const Duration(days: 1)), // Only future dates, not today
+          initialDate:
+              _selectedDate ?? DateTime.now().add(const Duration(days: 1)),
+          firstDate: DateTime.now().add(
+            const Duration(days: 1),
+          ), // Only future dates, not today
           lastDate: DateTime.now().add(const Duration(days: 365 * 2)),
           builder: (context, child) {
             return Theme(
@@ -447,10 +450,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
         height: 50.h,
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
-          border: Border.all(
-            color: const Color(0xFFF3F4F6),
-            width: 1.5,
-          ),
+          border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Row(
@@ -483,64 +483,62 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Next",
+            text: widget.isEditMode ? "Save" : "Next",
             height: 50.h,
-            onPressed: _isFormValid
-                ? () {
-                    context.read<AddPropertyCubit>().saveEssentialInfo(
-                          selectedNumberOfBedrooms: _selectedBedrooms,
-                          selectedNumberOfBathrooms: _selectedBathrooms,
-                          squareFeet: _squareFeetController.text,
-                          availableDate: _selectedDate,
-                        );
-                    // Check if property type requires manual parking input
-                    final cubit = context.read<AddPropertyCubit>();
-                    final propertyType = cubit.state.selectedPropertyType?.displayName ?? '';
-                    final showManualParkingInput = propertyType == 'Room' ||
-                        propertyType.contains('Laneway') ||
-                        propertyType.contains('Coach') ||
-                        propertyType == 'Condominium' ||
-                        propertyType.contains('Apartment');
-                    // Navigate to next step
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ParkingStoragePage(
-                          showManualParkingInput: showManualParkingInput,
+            onPressed:
+                _isFormValid
+                    ? () {
+                      context.read<AddPropertyCubit>().saveEssentialInfo(
+                        selectedNumberOfBedrooms: _selectedBedrooms,
+                        selectedNumberOfBathrooms: _selectedBathrooms,
+                        squareFeet: _squareFeetController.text,
+                        availableDate: _selectedDate,
+                      );
+                      // Check if property type requires manual parking input
+                      final cubit = context.read<AddPropertyCubit>();
+                      final propertyType =
+                          cubit.state.selectedPropertyType?.displayName ?? '';
+                      final showManualParkingInput =
+                          propertyType == 'Room' ||
+                          propertyType.contains('Laneway') ||
+                          propertyType.contains('Coach') ||
+                          propertyType == 'Condominium' ||
+                          propertyType.contains('Apartment');
+                      // Navigate to next step
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => ParkingStoragePage(
+                                showManualParkingInput: showManualParkingInput,
+                                isEditMode: widget.isEditMode,
+                              ),
                         ),
-                      ),
-                    );
-                  }
-                : () {
-                    ToastUtil.showToast(
-                      "Please fill all fields",
-                      type: ToastType.info,
-                    );
-                  },
+                      );
+                    }
+                    : () {
+                      ToastUtil.showToast(
+                        "Please fill all fields",
+                        type: ToastType.info,
+                      );
+                    },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: _isFormValid
-                ? AppColors.primaryColor
-                : const Color(0xFFE5E7EB),
+            backgroundColor:
+                _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
             textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
-          12.verticalSpace,
-          _buildProgressBar(),
-          16.verticalSpace,
+          if (!widget.isEditMode) ...[_buildProgressBar(), 16.verticalSpace],
         ],
       ),
     );
   }
 
-
- 
   Widget _buildProgressBar() {
     // CSS: 5 segments, 56px each, 4px height, gap: 5px
     // border-radius: 4.75832px (use ~5)
@@ -553,9 +551,11 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
             height: 4.h,
             margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: isActive
-                  ? AppColors.primaryColor // #001D3D
-                  : const Color(0xFFE5E7EB),
+              color:
+                  isActive
+                      ? AppColors
+                          .primaryColor // #001D3D
+                      : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),
           ),
