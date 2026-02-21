@@ -533,7 +533,11 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
                 _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
             textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
-          if (!widget.isEditMode) ...[_buildProgressBar(), 16.verticalSpace],
+          if (!widget.isEditMode) ...[
+            12.verticalSpace,
+            _buildProgressBar(),
+            16.verticalSpace,
+          ],
         ],
       ),
     );

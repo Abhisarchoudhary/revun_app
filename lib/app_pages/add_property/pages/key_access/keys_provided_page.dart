@@ -252,6 +252,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                       borderRadius: BorderRadius.circular(16.r),
                     ),
                     if (!widget.isEditMode) ...[
+                      12.verticalSpace,
                       _buildProgressBar(),
                       16.verticalSpace,
                     ],

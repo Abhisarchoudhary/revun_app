@@ -499,6 +499,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
             textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
           if (!widget.isEditMode) ...[
+            12.verticalSpace,
             // Progress Bar
             _buildProgressBar(),
             16.verticalSpace,

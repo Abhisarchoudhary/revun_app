@@ -372,7 +372,11 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
                     ? Colors.white
                     : const Color(0xFF9AA2B0), // Disabled text color
           ),
-          if (!widget.isEditMode) ...[_buildProgressBar(), 16.verticalSpace],
+          if (!widget.isEditMode) ...[
+            12.verticalSpace,
+            _buildProgressBar(),
+            16.verticalSpace,
+          ],
         ],
       ),
     );
