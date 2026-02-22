@@ -41,14 +41,14 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Change recovery number'),
+      appBar: CommonAppbar(title: 'Change number'),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Update Phone Number',
+              'New Phone Number',
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             16.verticalSpace,

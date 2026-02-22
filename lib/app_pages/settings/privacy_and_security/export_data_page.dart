@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
+import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/authenticate_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
@@ -27,9 +30,15 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
   DateTime? _fromDate;
   DateTime? _toDate;
 
-  // State for Checkboxes
+  // State for Checkboxes (label -> API include value)
+  final Map<String, String> _exportOptionKeys = {
+    'Profile & account info': 'profile',
+    'Financial records': 'financial_records',
+    'Documents': 'documents',
+    'Chat history and media': 'chat_history',
+  };
   final Map<String, bool> _exportOptions = {
-    'Profile & account info': true, // Default checked
+    'Profile & account info': true,
     'Financial records': true,
     'Documents': true,
     'Chat history and media': false,
@@ -72,6 +81,87 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
   String _formatDate(DateTime? date) {
     if (date == null) return '--/--/----';
     return "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
+  }
+
+  /// Parse dd/MM/yyyy to DateTime. Returns null if invalid.
+  DateTime? _parseDate(String value) {
+    if (value.trim().isEmpty) return null;
+    try {
+      return intl.DateFormat('dd/MM/yyyy').parse(value.trim());
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Format DateTime to yyyy-MM-dd for API
+  String _toApiDate(DateTime d) {
+    return intl.DateFormat('yyyy-MM-dd').format(d);
+  }
+
+  /// Build include list for API from selected checkboxes
+  List<String> _getIncludeList() {
+    final list = <String>[];
+    for (final entry in _exportOptions.entries) {
+      if (entry.value) {
+        final apiKey = _exportOptionKeys[entry.key];
+        if (apiKey != null) list.add(apiKey);
+      }
+    }
+    return list;
+  }
+
+  void _onNext() {
+    // Validation: From date required
+    if (fromDateController.text.trim().isEmpty) {
+      ShowAppMessage.showToast(
+        'Please select a From date',
+        type: ToastType.error,
+      );
+      return;
+    }
+    // Validation: To date required
+    if (toDateController.text.trim().isEmpty) {
+      ShowAppMessage.showToast(
+        'Please select a To date',
+        type: ToastType.error,
+      );
+      return;
+    }
+    final fromDate = _parseDate(fromDateController.text);
+    final toDate = _parseDate(toDateController.text);
+    if (fromDate == null || toDate == null) {
+      ShowAppMessage.showToast('Invalid date format', type: ToastType.error);
+      return;
+    }
+    if (toDate.isBefore(fromDate)) {
+      ShowAppMessage.showToast(
+        'To date must be on or after From date',
+        type: ToastType.error,
+      );
+      return;
+    }
+    final include = _getIncludeList();
+    if (include.isEmpty) {
+      ShowAppMessage.showToast(
+        'Please select at least one option to export',
+        type: ToastType.error,
+      );
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (context) => BlocProvider(
+              create: (_) => ValidatePasswordCubit(),
+              child: AuthenticationScreen(
+                exportFrom: _toApiDate(fromDate),
+                exportTo: _toApiDate(toDate),
+                exportInclude: include,
+              ),
+            ),
+      ),
+    );
   }
 
   @override
@@ -244,20 +334,13 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
             }),
 
             const Spacer(), // Pushes the button to the bottom
-
             // 4. Next Button
             Padding(
-              padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
+              padding: EdgeInsets.fromLTRB(0, 12, 0, 20),
               child: AppCommonButtonContainer(
                 text: "Next",
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => AuthenticationScreen(),
-                    ),
-                  );
-                },
+                onPressed: _onNext,
+                isDisabled: false,
                 height: 50.h,
                 borderRadius: BorderRadius.circular(16.r),
               ),

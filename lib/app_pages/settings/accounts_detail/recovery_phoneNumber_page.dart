@@ -154,7 +154,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                               ),
                             ),
                             8.verticalSpace,
-                            if (state.recoveryPhoneNumberFromApi == null)
+                            if (state.recoveryPhoneNumberFromApi == null || !state.recoveryPhoneEnabled)
                               Text(
                                 "It will help you recover your account",
                                 style: AppTextStyleSU.regular14(
@@ -195,9 +195,21 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                       Switch(
                         value: state.recoveryPhoneEnabled,
                         onChanged: (val) async {
-                          await context
-                              .read<AccountDetailCubit>()
-                              .toggleRecoveryPhone(val);
+                          if (!val) {
+                            showRemoveRecoveryPhoneDialog(context, () {
+                              context
+                                  .read<AccountDetailCubit>()
+                                  .toggleRecoveryPhone(false)
+                                  .whenComplete(() {
+                                    Navigator.of(context).pop();
+                                  });
+                            });
+                          } else {
+                            await context
+                                .read<AccountDetailCubit>()
+                                .toggleRecoveryPhone(val)
+                                .whenComplete(() {});
+                          }
                         },
                         activeThumbColor: Colors.white,
                         activeTrackColor: AppColors.primaryColor,
@@ -415,10 +427,16 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                         );
                       },
                     ),
-                  ] else ...[
-                    Text(
-                      "Change recovery number",
-                      style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+                  ] else if (state.recoveryPhoneEnabled &&
+                      state.recoveryPhoneNumberFromApi != null) ...[
+                    GestureDetector(
+                      onTap: () {
+                   
+                      },
+                      child: Text(
+                        "Change recovery number",
+                        style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+                      ),
                     ),
                   ],
                   const Spacer(),
@@ -450,4 +468,73 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
       ),
     );
   }
+}
+
+void showRemoveRecoveryPhoneDialog(
+  BuildContext context,
+  VoidCallback onRemove,
+) {
+  showDialog(
+    context: context,
+    builder: (dialogContext) {
+      return Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.0),
+        ),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Remove recovery phone number?',
+                textAlign: TextAlign.center,
+                style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+              ),
+              // const SizedBox(height: 16),
+              // Text(
+              //   'You will be logged out from this device too. You can still access your information by logging in.',
+              //   textAlign: TextAlign.center,
+              //   style: AppTextStyleSU.regular16(
+              //     AppColors.primaryColor,
+              //   ).copyWith(height: 1.5),
+              // ),
+              32.verticalSpace,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primaryColor,
+                      ),
+                      child: Text(
+                        'No, cancel',
+                        style: AppTextStyleSU.medium16(AppColors.primaryColor),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: TextButton(
+                      onPressed: onRemove,
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primaryColor,
+                      ),
+                      child: Text(
+                        'Yes, Remove',
+                        style: AppTextStyleSU.medium16(AppColors.primaryColor),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }

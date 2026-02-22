@@ -126,6 +126,9 @@ class ApiUrl {
   /// Change password
   static String get changePasswordUrl => '/tenant-account/change-password';
 
+  /// Export my data (date range + include profile, documents, etc.)
+  static String get myDataExportUrl => '/tenants/my-data/export';
+
   /// -------------------------  Dispute Cases -------------------------
   static String get disputeCasesUrl => '/dispute-cases';
   static String disputeCaseByIdUrl(String id) => '/dispute-cases/$id';

@@ -158,4 +158,22 @@ class TenantAccountService {
     );
     return data;
   }
+
+  /// Request export of my data. Returns success/error; download link sent to user email.
+  static Future<Map<String, dynamic>?> exportMyData({
+    required String from,
+    required String to,
+    required List<String> include,
+  }) async {
+    final data = await BaseService().post(
+      ApiUrl.myDataExportUrl,
+      data: {
+        'from': from,
+        'to': to,
+        'include': include,
+      },
+      isShowMessage: false,
+    );
+    return data;
+  }
 }

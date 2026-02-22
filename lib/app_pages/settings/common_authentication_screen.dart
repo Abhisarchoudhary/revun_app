@@ -79,9 +79,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                     30.verticalSpace,
                     Text(
                       'Enter password',
-                      style: AppTextStyleSU.regular16(
-                        AppColors.subTextColor2,
-                      ),
+                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     10.verticalSpace,
                     Container(

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_detail_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/navigation.dart';
 
 class HelpSectionHomePage extends StatelessWidget {
   const HelpSectionHomePage({super.key});
@@ -161,7 +164,9 @@ class HelpSectionHomePage extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 12.h),
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          NavigationService.navigateTo(AppRoutes.helpCenterDetailPage);
+        },
         child: Text(
           text,
           style: AppTextStyleSU.regular16(
@@ -178,7 +183,9 @@ class HelpSectionHomePage extends StatelessWidget {
     return Padding(
       padding:  EdgeInsets.symmetric(vertical: 16.h),
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          NavigationService.navigateTo(AppRoutes.helpCenterCategoryPage);
+        },
         overlayColor: WidgetStateProperty.all(Colors.transparent),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
