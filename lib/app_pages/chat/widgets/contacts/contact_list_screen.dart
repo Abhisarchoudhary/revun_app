@@ -5,8 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/chat/cubit/contact_list/contact_list_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/contact_list/contact_list_state.dart';
 import 'package:rypm_app/app_pages/chat/model/contact_model.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/navigation.dart';
 
 class ContactListScreen extends StatelessWidget {
   const ContactListScreen({super.key});
@@ -162,6 +164,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
           title: 'New contact',
           onTap: () {
             // TODO: Navigate to new contact screen
+            NavigationService.navigateTo(AppRoutes.createContactScreen);
           },
         ),
         _buildActionTile(

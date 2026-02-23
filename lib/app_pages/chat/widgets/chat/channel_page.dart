@@ -6,6 +6,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
@@ -460,7 +462,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 channel.sendMessage(Message(text: 'Hey there 👋'));
               },
               style: OutlinedButton.styleFrom(
-                side: BorderSide(color: AppColors.primaryColor),
+                side: BorderSide(color: AppColors.primaryColor, width: 2),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),
                 ),
@@ -468,7 +470,7 @@ class _ChannelPageState extends State<ChannelPage> {
               ),
               child: Text(
                 "Wave 'Hey there 👋'",
-                style: TextStyle(fontSize: 14.sp, color: AppColors.blackColor),
+                style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
               ),
             ),
           ],
@@ -822,7 +824,7 @@ class _ChannelPageState extends State<ChannelPage> {
           itemBuilder:
               (context) => [
                 _buildPopupItem(
-                  icon: Icons.search,
+                  svgPath: ImagePath.copy,
                   label: 'Search',
                   value: 'search',
                 ),
@@ -860,7 +862,8 @@ class _ChannelPageState extends State<ChannelPage> {
   }
 
   PopupMenuItem<String> _buildPopupItem({
-    required IconData icon,
+    IconData? icon,
+    String? svgPath,
     required String label,
     required String value,
     Color? color,
@@ -870,8 +873,18 @@ class _ChannelPageState extends State<ChannelPage> {
       value: value,
       child: Row(
         children: [
-          Icon(icon, size: 20.sp, color: itemColor),
-          SizedBox(width: 12.w),
+          if (svgPath != null)
+            SvgIcon(
+              assetPath: svgPath,
+              height: 20.sp,
+              width: 20.sp,
+              // color: itemColor,
+            )
+          else if (icon != null)
+            Icon(icon, size: 20.sp, color: itemColor)
+          else
+            SizedBox(width: 0.sp),
+          if (icon != null || svgPath != null) SizedBox(width: 12.w),
           Text(label, style: AppTextStyleSU.medium14(itemColor)),
         ],
       ),

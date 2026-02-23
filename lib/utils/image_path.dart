@@ -1433,4 +1433,5 @@ class ImagePath {
   static const String messageCheck = '$_svgIconPath/message_check.svg';
   static const String pin = '$_svgIconPath/pin.svg';
   static const String personAdd = '$_svgIconPath/person_add.svg';
+  static const String copy = '$_svgIconPath/copy.svg';
 }
