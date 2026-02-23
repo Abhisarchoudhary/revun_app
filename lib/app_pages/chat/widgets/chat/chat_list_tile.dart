@@ -71,7 +71,7 @@ class ChatListTile extends StatelessWidget {
                                 Flexible(
                                   child: Text(
                                     displayName,
-                                    style: AppTextStyleSU.regular16(
+                                    style: AppTextStyleSU.regular18(
                                       AppColors.blackColor,
                                     ),
                                     maxLines: 1,
@@ -100,12 +100,11 @@ class ChatListTile extends StatelessWidget {
                             _formatTimestamp(lastMessage?.createdAt),
                             style:
                                 unreadCount > 0
-                                    ? AppTextStyleSU.semiBold12(
+                                    ? AppTextStyleSU.bold12(
                                       AppColors.primaryColor,
                                     )
-                                    : TextStyle(
-                                      fontSize: 12.sp,
-                                      color: AppColors.secondaryText,
+                                    : AppTextStyleSU.regular12(
+                                      AppColors.textSecondary,
                                     ),
                           ),
                         ],
@@ -116,9 +115,8 @@ class ChatListTile extends StatelessWidget {
                           Expanded(
                             child: Text(
                               _getLastMessageText(lastMessage, currentUser),
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                color: AppColors.secondaryText,
+                              style: AppTextStyleSU.regular16(
+                                AppColors.textSecondary,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

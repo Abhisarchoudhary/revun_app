@@ -23,6 +23,7 @@ class AppColors {
   static const Color subTextColor2 = Color(0xFF727B8C);
   static const Color selectedBGColor = Color(0xFFF6F7F8);
   static const Color yellowColor = Color(0xFFFFCC00);
+  static const Color textSecondary = Color(0xFF6E7787);
 
   static const Color backButtonBGColor = Color(0xFFF6F7F8);
   static const Color backgroundColor = Color(0x4D001D3D);
@@ -70,7 +71,7 @@ class AppColors {
 
   static const Color dividerColor = Color(0xFFF9FAFB);
   static const Color unselectedStar = Color(0xFFB1B1B1);
-    static const Color darkYellowColor = Color(0xFFE8B931);
+  static const Color darkYellowColor = Color(0xFFE8B931);
 
-    static const Color chipBgColor = Color(0xFFFDE5E7);
+  static const Color chipBgColor = Color(0xFFFDE5E7);
 }

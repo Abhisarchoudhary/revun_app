@@ -187,7 +187,6 @@ flutter:
   fonts:
     - family: Helvetica
       fonts:
-        #        - asset: assets/fonts/Helvetica-Medium.ttf
         - asset: assets/fonts/Helvetica-light.ttf
           weight: 400
         - asset: assets/fonts/Helvetica-Medium.ttf
@@ -196,10 +195,3 @@ flutter:
           weight: 700
         - asset: assets/fonts/Helvetica-Bold.ttf
           weight: 900
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package

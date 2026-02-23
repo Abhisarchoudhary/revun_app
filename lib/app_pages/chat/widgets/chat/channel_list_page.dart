@@ -187,7 +187,7 @@ class _ChannelListPageState extends State<ChannelListPage>
           color: AppColors.searchFieldBGColor,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: AppColors.primaryColor, size: 20.sp),
+        child: Icon(icon, color: AppColors.primaryColor, size: 24.sp),
       ),
     );
   }
@@ -218,7 +218,7 @@ class _ChannelListPageState extends State<ChannelListPage>
                 label,
                 style: TextStyle(
                   fontSize: 16.sp,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
                   color:
                       isSelected
                           ? AppColors.primaryColor
@@ -227,10 +227,10 @@ class _ChannelListPageState extends State<ChannelListPage>
               ),
             ],
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 12.h),
           Container(
             height: 2.h,
-            width: 70.w,
+            width: 94.w,
             color: isSelected ? AppColors.primaryColor : Colors.transparent,
           ),
         ],
@@ -508,11 +508,10 @@ class _ChannelListPageState extends State<ChannelListPage>
         ),
         child: Text(
           label,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w500,
-            color: isSelected ? Colors.white : AppColors.primaryText,
-          ),
+          style:
+              isSelected
+                  ? AppTextStyleSU.bold16(AppColors.textWhiteColor)
+                  : AppTextStyleSU.regular16(AppColors.primaryColor),
         ),
       ),
     );
