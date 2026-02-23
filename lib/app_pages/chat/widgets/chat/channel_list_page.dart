@@ -526,17 +526,19 @@ class _ChannelListPageState extends State<ChannelListPage>
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => StreamChat(
-          client: client,
-          child: BlocProvider(
-            create: (_) => ChatSearchCubit(
-              chatClient: client,
-              videoClient: chatState.videoClient,
-              currentUserId: userId,
+        builder:
+            (_) => StreamChat(
+              client: client,
+              child: BlocProvider(
+                create:
+                    (_) => ChatSearchCubit(
+                      chatClient: client,
+                      videoClient: chatState.videoClient,
+                      currentUserId: userId,
+                    ),
+                child: const ChatSearchScreen(),
+              ),
             ),
-            child: const ChatSearchScreen(),
-          ),
-        ),
       ),
     );
   }

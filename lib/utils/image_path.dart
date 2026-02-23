@@ -784,6 +784,7 @@ class ImagePath {
   static const String serviceCartIcon =
       '$_svgIconPath/bitcoin-icons_cart-outline.svg';
   static const String muteIcon = '$_svgIconPath/mute_icon.svg';
+  static const String muteIconSolid = '$_svgIconPath/mute_icon_solid.svg';
   static const String careersIcon = '$_svgIconPath/careers_icon.svg';
   static const String helpIcon = '$_svgIconPath/help_icon.svg';
 

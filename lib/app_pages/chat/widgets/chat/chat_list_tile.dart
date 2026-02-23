@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
+import 'package:rypm_app/common_widget/app_image.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'package:rypm_app/theme/app_colors.dart';
@@ -44,6 +46,7 @@ class ChatListTile extends StatelessWidget {
         final lastMessage = channelState?.lastMessage;
         final unreadCount = channelState?.unreadCount ?? 0;
         final isPinned = channel.extraData['pinned'] == true;
+        final isMuted = channel.isMuted;
         final memberCount = otherMembers.length;
 
         return InkWell(
@@ -81,6 +84,13 @@ class ChatListTile extends StatelessWidget {
                                     Icons.push_pin,
                                     size: 14.sp,
                                     color: AppColors.primaryColor,
+                                  ),
+                                ],
+                                if (isMuted) ...[
+                                  SizedBox(width: 6.w),
+                                  AppImage(
+                                    svgPath: ImagePath.muteIconSolid,
+                                    color: AppColors.backgroundGrey,
                                   ),
                                 ],
                               ],
