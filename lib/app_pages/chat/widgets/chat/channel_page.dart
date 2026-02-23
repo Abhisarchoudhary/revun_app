@@ -13,6 +13,7 @@ import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
 import 'package:rypm_app/theme/app_colors.dart';
 
+import 'dialogs/mute_notification_dialog.dart';
 import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
 import 'custom_message_input.dart';
@@ -82,6 +83,46 @@ class _ChannelPageState extends State<ChannelPage> {
   void _startSearch() {
     setState(() => _isSearching = true);
     _searchFocusNode.requestFocus();
+  }
+
+  void _muteDialog() async {
+    final channel = StreamChannel.of(context).channel;
+
+    if (channel.isMuted) {
+      try {
+        await channel.unmute();
+        if (mounted) {
+          Fluttertoast.showToast(msg: 'Channel unmuted');
+        }
+      } catch (e) {
+        if (mounted) {
+          Fluttertoast.showToast(msg: 'Failed to unmute channel');
+        }
+      }
+      return;
+    }
+
+    final result = await showDialog<MuteDuration>(
+      context: context,
+      builder: (context) => const MuteNotificationDialog(),
+    );
+
+    if (result == null) return;
+
+    try {
+      await channel.mute(expiration: result.duration);
+      if (mounted) {
+        Fluttertoast.showToast(
+          msg: result == MuteDuration.forever
+              ? 'Channel muted'
+              : 'Channel muted for ${result.label}',
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to mute channel');
+      }
+    }
   }
 
   void _stopSearch() {
@@ -816,6 +857,8 @@ class _ChannelPageState extends State<ChannelPage> {
             switch (value) {
               case 'search':
                 _startSearch();
+              case 'mute':
+                _muteDialog();
               default:
                 // TODO: Implement other actions
                 break;
@@ -834,8 +877,10 @@ class _ChannelPageState extends State<ChannelPage> {
                   value: 'documents',
                 ),
                 _buildPopupItem(
-                  icon: Icons.notifications_off_outlined,
-                  label: 'Mute',
+                  icon: channel.isMuted
+                      ? Icons.notifications_outlined
+                      : Icons.notifications_off_outlined,
+                  label: channel.isMuted ? 'Unmute' : 'Mute',
                   value: 'mute',
                 ),
                 _buildPopupItem(
