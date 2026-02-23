@@ -247,6 +247,7 @@ class _ChannelListPageState extends State<ChannelListPage>
         Expanded(
           child: StreamChannelListView(
             controller: _channelListController!,
+            separatorBuilder: (_, __, ___) => SizedBox(height: 6.h),
             itemBuilder: (context, channels, index, defaultWidget) {
               // On first item, check if any channel has unread messages
               if (_selectedFilter == 1 && index == 0) {
