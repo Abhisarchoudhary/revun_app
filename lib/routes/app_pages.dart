@@ -59,6 +59,7 @@ import 'package:rypm_app/app_pages/bank_details/bank_details_view.dart';
 import 'package:rypm_app/app_pages/bank_details/introductory_video_view.dart';
 import 'package:rypm_app/app_pages/bank_details/widgets/video_record_widget.dart';
 import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
+import 'package:rypm_app/app_pages/chat/widgets/contacts/create_contact_screen.dart';
 import 'package:rypm_app/app_pages/common_pages/error_page_view.dart';
 import 'package:rypm_app/app_pages/current_residence/add_location_view.dart';
 import 'package:rypm_app/app_pages/current_residence/current_residence_view1.dart';
@@ -1176,6 +1177,11 @@ abstract class AppPages {
       case AppRoutes.walletPage:
         return MaterialPageRoute(
           builder: (_) => WalletPage(),
+          settings: settings,
+        );
+      case AppRoutes.createContactScreen:
+        return MaterialPageRoute(
+          builder: (_) => CreateContactScreen(),
           settings: settings,
         );
       default:

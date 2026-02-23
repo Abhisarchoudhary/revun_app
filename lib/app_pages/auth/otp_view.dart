@@ -97,12 +97,11 @@ class _OTPViewState extends State<OTPView> {
                             );
                             return OtpTextField(
                               numberOfFields: 6,
-                              fieldWidth: 50,
+                              fieldWidth: 40,
                               fieldHeight: 50.h,
                               textStyle: AppTextStyleSU.semiBold16(
                                 state.otpTextColor!,
                               ),
-
                               borderColor:
                                   state.otpMessage.isNotEmpty
                                       ? AppColors.fieldBorderColor
@@ -140,7 +139,16 @@ class _OTPViewState extends State<OTPView> {
                               ? 'We sent 6-digit code to ${widget.email}'
                               : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
                           textAlign: TextAlign.left,
-                          style: state.otpMessage.isNotEmpty ? AppTextStyleSU.regular14(AppColors.errorColor,textHeight: 1.28).copyWith(letterSpacing: .32) : AppTextStyleSU.regular16(AppColors.lightText,textHeight: 1.28).copyWith(letterSpacing: .32),
+                          style:
+                              state.otpMessage.isNotEmpty
+                                  ? AppTextStyleSU.regular14(
+                                    AppColors.errorColor,
+                                    textHeight: 1.28,
+                                  ).copyWith(letterSpacing: .32)
+                                  : AppTextStyleSU.regular16(
+                                    AppColors.lightText,
+                                    textHeight: 1.28,
+                                  ).copyWith(letterSpacing: .32),
                         ),
                         32.verticalSpace,
                         SizedBox(
@@ -196,6 +204,7 @@ class _OTPViewState extends State<OTPView> {
                                       context.read<AuthCubit>().setSignUpModel(
                                         model,
                                       );
+                                      debugPrint("Complete onboarding...");
                                       NavigationService.navigateToReplacement(
                                         AppRoutes.signUpView,
                                       );
@@ -270,7 +279,9 @@ class _OTPViewState extends State<OTPView> {
 
                                 8.horizontalSpace,
                                 Visibility(
-                                  visible: state.resendTimerSeconds.toString() != "0",
+                                  visible:
+                                      state.resendTimerSeconds.toString() !=
+                                      "0",
                                   child: Text(
                                     '${state.resendTimerSeconds.toString().padLeft(2, '0')} Sec ',
                                     style: AppTextStyleSU.regular14(
@@ -305,7 +316,9 @@ class _OTPViewState extends State<OTPView> {
                                 ),
                                 8.horizontalSpace,
                                 Visibility(
-                                  visible: state.resendTimerSeconds.toString() != "0",
+                                  visible:
+                                      state.resendTimerSeconds.toString() !=
+                                      "0",
                                   child: Text(
                                     '${state.resendTimerSeconds.toString().padLeft(2, '0')} Sec ',
                                     style: AppTextStyleSU.regular14(

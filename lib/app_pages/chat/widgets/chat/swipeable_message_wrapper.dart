@@ -63,12 +63,13 @@ class _SwipeableMessageWrapperState extends State<SwipeableMessageWrapper>
 
       // Right swipe (reply): clamp to max threshold * 1.2
       if (_dragExtent > 0) {
-        _dragExtent = _dragExtent.clamp(0, _replyThreshold * 1.2);
+        _dragExtent = _dragExtent.clamp(0, _replyThreshold * 1.05);
 
         // Trigger reply when threshold is reached
         if (_dragExtent >= _replyThreshold && !_replyTriggered) {
           _replyTriggered = true;
-          HapticFeedback.mediumImpact();
+          debugPrint("Haptic");
+          HapticFeedback.vibrate();
         }
       }
       // Left swipe (timestamp reveal): clamp to max reveal
