@@ -13,6 +13,7 @@ import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
 import 'package:rypm_app/theme/app_colors.dart';
 
+import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
 import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
@@ -121,6 +122,29 @@ class _ChannelPageState extends State<ChannelPage> {
     } catch (e) {
       if (mounted) {
         Fluttertoast.showToast(msg: 'Failed to mute channel');
+      }
+    }
+  }
+
+  void _deleteChatDialog() async {
+    final result = await showDialog<DeleteChatResult>(
+      context: context,
+      builder: (context) => const DeleteChatDialog(),
+    );
+
+    if (result == null) return;
+
+    final channel = StreamChannel.of(context).channel;
+
+    try {
+      await channel.hide(clearHistory: true);
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Chat deleted');
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to delete chat');
       }
     }
   }
@@ -859,8 +883,9 @@ class _ChannelPageState extends State<ChannelPage> {
                 _startSearch();
               case 'mute':
                 _muteDialog();
+              case 'delete':
+                _deleteChatDialog();
               default:
-                // TODO: Implement other actions
                 break;
             }
           },
