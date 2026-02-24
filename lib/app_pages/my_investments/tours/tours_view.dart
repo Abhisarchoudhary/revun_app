@@ -18,7 +18,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class ToursView extends StatefulWidget {
-  const ToursView({super.key});
+  final bool showAppBar;
+  const ToursView({this.showAppBar = true, super.key});
 
   @override
   State<ToursView> createState() => _ToursViewState();
@@ -81,7 +82,7 @@ class _ToursViewState extends State<ToursView> {
       pages: _toursOnboardingPages(),
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: CommonAppbar(
+        appBar: widget.showAppBar ? CommonAppbar(
           titleWidget: ValueListenableBuilder(
             valueListenable: _showFilter,
             builder: (context, value, child) {
@@ -169,14 +170,15 @@ class _ToursViewState extends State<ToursView> {
             ),
             12.horizontalSpace,
           ],
-        ),
-        body: Column(
-          children: [
-            24.verticalSpace,
-            _filters(),
-            ToursListView(tours),
-            24.verticalSpace,
-          ],
+        ) : null,
+        body: SafeArea(
+          child: Column(
+            children: [
+              24.verticalSpace,
+              _filters(),
+              ToursListView(tours, widget.showAppBar),
+            ],
+          ),
         ),
       ),
     );

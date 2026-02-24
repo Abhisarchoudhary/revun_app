@@ -12,6 +12,7 @@ import 'package:rypm_app/app_pages/my_investments/transactions/transactions_scre
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -27,12 +28,12 @@ class MyInvestmentsView extends StatefulWidget {
 class _MyInvestmentsViewState extends State<MyInvestmentsView> {
   // Sample data - replace with actual data from API
   String portfolioNumber = "89198141";
-  int propertyCount = 0;
+  int propertyCount = 1;
   int maintenanceCount = 0;
   double occupancyPercentage = 0.1;
   int condosCount = 0;
   int housesCount = 0;
-  int apartmentsCount = 0;
+  int apartmentsCount = 1;
   double netIncome = 0.0;
   double income = 0.0;
   double expenses = 0.0;
@@ -130,7 +131,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -420,58 +421,68 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
   }
 
   Widget _buildEmptyPropertyCard() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16.r),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Image.asset(
-            ImagePath.createWishlistImage,
-            height: 216.h,
-            width: double.infinity,
-            fit: BoxFit.cover,
-          ),
-          Positioned(
-            bottom: 0,
-            width: MediaQuery.of(context).size.width,
-            child: ClipRRect(
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(16.r),
+    return SizedBox(
+      height: 216.h,
+      width: double.infinity,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16.r),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                ImagePath.createWishlistImage,
+                fit: BoxFit.cover,
               ),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
-                child: Container(
-                  height: 40.h,
-                  padding: EdgeInsets.symmetric(horizontal: 8.w),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: AppColors.iconOverlayColor),
-                  child: Text(
-                    'Add property',
-                    style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+            ),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: ClipRRect(
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(16.r),
+                ),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                  child: Container(
+                    height: 40.h,
+                    padding: EdgeInsets.symmetric(horizontal: 8.w),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.iconOverlayColor,
+                    ),
+                    child: Text(
+                      'Add property',
+                      style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Container(
-            height: 60.h,
-            width: 64.h,
-            decoration: BoxDecoration(
-              color: AppColors.primaryColor.withOpacity(.5),
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.textWhiteColor, width: 1.5.w),
+            Container(
+              height: 60.h,
+              width: 64.h,
+              decoration: BoxDecoration(
+                color: AppColors.primaryColor.withOpacity(.5),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: AppColors.textWhiteColor,
+                  width: 1.5.w,
+                ),
+              ),
+              child: SvgPicture.asset(
+                ImagePath.addIcon,
+                height: 24.h,
+                width: 24.h,
+                fit: BoxFit.scaleDown,
+                color: AppColors.textWhiteColor,
+              ),
             ),
-            child: SvgPicture.asset(
-              ImagePath.addIcon,
-              height: 24.h,
-              width: 24.h,
-              fit: BoxFit.scaleDown,
-              color: AppColors.textWhiteColor,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -481,68 +492,97 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
     required String address,
     String? status,
   }) {
-    return Container(
-      height: 200.h,
-      margin: EdgeInsets.only(bottom: 12.h),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
-      ),
-      child: Stack(
+    return SizedBox(
+      height: 216.h,
+      width: getScreenWidth(),
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        shrinkWrap: true,
+        primary: false,
         children: [
-          if (status != null)
-            Positioned(
-              top: 12.h,
-              left: 12.w,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                child: Text(
-                  status,
-                  style: AppTextStyleSU.regular12(Colors.white),
-                ),
+          Container(
+            height: 216.h,
+            width: 300.w,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.r),
+              image: DecorationImage(
+                image: AssetImage(image),
+                fit: BoxFit.cover,
               ),
             ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
-                ),
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(16.r),
-                  bottomRight: Radius.circular(16.r),
-                ),
-              ),
-              child: Row(
-                children: [
-                  SvgIcon(
-                    assetPath: ImagePath.mapPinIcon,
-                    width: 16.w,
-                    height: 16.h,
-                    color: Colors.white,
-                  ),
-                  8.horizontalSpace,
-                  Expanded(
-                    child: Text(
-                      address,
-                      style: AppTextStyleSU.regular14(Colors.white),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+            child: Stack(
+              children: [
+                if (status != null)
+                  Positioned(
+                    top: 12.h,
+                    left: 12.w,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 6.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        status,
+                        style: AppTextStyleSU.regular12(Colors.white),
+                      ),
                     ),
                   ),
-                ],
-              ),
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withOpacity(0.7),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(16.r),
+                        bottomRight: Radius.circular(16.r),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        SvgIcon(
+                          assetPath: ImagePath.mapPinIcon,
+                          width: 16.w,
+                          height: 16.h,
+                          color: Colors.white,
+                        ),
+                        8.horizontalSpace,
+                        Expanded(
+                          child: Text(
+                            address,
+                            style: AppTextStyleSU.regular14(Colors.white),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
+          ),
+          12.horizontalSpace,
+          SizedBox(
+            width: 300.w,
+            height: 216.h,
+            child: _buildEmptyPropertyCard(),
           ),
         ],
       ),
@@ -782,26 +822,36 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
         16.verticalSpace,
         if (income == 0 && expenses == 0)
-          Text(
-            "Transactions will appear once rent or expenses are processed.",
-            style: AppTextStyleSU.regular14(
-              AppColors.subTextColor,
-              textHeight: 20 / 16,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Text(
+              "Transactions will appear once rent or expenses are processed.",
+              style: AppTextStyleSU.regular14(
+                AppColors.subTextColor,
+                textHeight: 20 / 16,
+              ),
             ),
           ),
         16.verticalSpace,
-        Text(
-          "Net income",
-          style: AppTextStyleSU.regular14(AppColors.subTextColor),
+        Padding(
+          padding: const EdgeInsets.only(left: 12.0),
+          child: Text(
+            "Net income",
+            style: AppTextStyleSU.regular14(AppColors.subTextColor),
+          ),
         ),
         8.verticalSpace,
-        Text(
-          "\$${netIncome.toStringAsFixed(2)}",
-          style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+        Padding(
+          padding: const EdgeInsets.only(left: 12.0),
+          child: Text(
+            "\$${netIncome.toStringAsFixed(2)}",
+            style: AppTextStyleSU.regular24(AppColors.primaryText),
+          ),
         ),
         16.verticalSpace,
         Row(
           children: [
+            12.horizontalSpace,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

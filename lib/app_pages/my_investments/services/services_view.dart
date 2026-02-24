@@ -9,7 +9,8 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
 class ServicesView extends StatefulWidget {
-  const ServicesView({super.key});
+  final bool showAppBar;
+  const ServicesView({this.showAppBar = true, super.key});
 
   @override
   State<ServicesView> createState() => _ServicesViewState();
@@ -27,38 +28,41 @@ class _ServicesViewState extends State<ServicesView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Services"),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              24.verticalSpace,
-              Text(
-                "Featured Services",
-                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              _featuredServices(),
-              32.verticalSpace,
-
-              Text(
-                "Property Essentials",
-                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              _propertyEssentials(),
-              32.verticalSpace,
-
-              Text(
-                "Setup & Moving",
-                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-              ),
-              16.verticalSpace,
-              _setupAndMoving(),
-              32.verticalSpace,
-            ],
+      appBar: widget.showAppBar ? CommonAppbar(title: "Services") : null,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                24.verticalSpace,
+                Text(
+                  "Featured Services",
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+                16.verticalSpace,
+                _featuredServices(),
+                32.verticalSpace,
+        
+                Text(
+                  "Property Essentials",
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+                16.verticalSpace,
+                _propertyEssentials(),
+                32.verticalSpace,
+        
+                Text(
+                  "Setup & Moving",
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+                16.verticalSpace,
+                _setupAndMoving(),
+                32.verticalSpace,
+                widget.showAppBar ? SizedBox.shrink() : 80.verticalSpace,
+              ],
+            ),
           ),
         ),
       ),
