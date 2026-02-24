@@ -114,9 +114,10 @@ class _ChannelPageState extends State<ChannelPage> {
       await channel.mute(expiration: result.duration);
       if (mounted) {
         Fluttertoast.showToast(
-          msg: result == MuteDuration.forever
-              ? 'Channel muted'
-              : 'Channel muted for ${result.label}',
+          msg:
+              result == MuteDuration.forever
+                  ? 'Channel muted'
+                  : 'Channel muted for ${result.label}',
         );
       }
     } catch (e) {
@@ -534,7 +535,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               ),
               child: Text(
-                "Wave 'Hey there 👋'",
+                "Wave \"Hey there 👋\"",
                 style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
               ),
             ),
@@ -902,9 +903,10 @@ class _ChannelPageState extends State<ChannelPage> {
                   value: 'documents',
                 ),
                 _buildPopupItem(
-                  icon: channel.isMuted
-                      ? Icons.notifications_outlined
-                      : Icons.notifications_off_outlined,
+                  icon:
+                      channel.isMuted
+                          ? Icons.notifications_outlined
+                          : Icons.notifications_off_outlined,
                   label: channel.isMuted ? 'Unmute' : 'Mute',
                   value: 'mute',
                 ),
