@@ -188,7 +188,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                                                   null
                                           ? recoveryDisplay
                                           : 'Not set',
-                                      style: AppTextStyleSU.regular14(
+                                      style: AppTextStyleSU.regular16(
                                         AppColors.subTextColor2,
                                       ),
                                     ),
@@ -234,17 +234,20 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                   )
                 else ...[
                   if (history?.currentPhone != null)
-                    _buildHistoryItem(
-                      phone: maskPhoneForDisplay(history!.currentPhone, ""),
-                      date: 'Now',
+                    // _buildHistoryItem(
+                    //   phone: maskPhoneForDisplay(history!.currentPhone, ""),
+                    //   date: 'Now',
+                    // ),
+                    ...historyItems.map(
+                      (e) => _buildHistoryItem(
+                        phone: maskPhoneForHistoryDisplay(
+                          e.phone,
+                          e.countryCode,
+                        ),
+                        date: e.date ?? '',
+                        label: e.label ?? 'Updated to',
+                      ),
                     ),
-                  ...historyItems.map(
-                    (e) => _buildHistoryItem(
-                      phone: maskPhoneForDisplay(e.phone, ""),
-                      date: e.date ?? '',
-                      label: e.label ?? 'Updated to',
-                    ),
-                  ),
                 ],
               ],
             ),

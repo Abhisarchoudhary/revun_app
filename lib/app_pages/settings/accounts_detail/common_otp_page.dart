@@ -25,13 +25,14 @@ class CommonOtpPage extends StatefulWidget {
   final String email;
   final String countryCode;
   final String comingFrom;
-
+  final String countryISOCode;
   const CommonOtpPage({
     super.key,
     required this.phoneNumber,
     required this.email,
     required this.countryCode,
     required this.comingFrom,
+    required this.countryISOCode,
   });
 
   OtpContext get otpContext {
@@ -93,9 +94,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
         titleText: Strings.enterCode,
       ),
       resizeToAvoidBottomInset: true,
-      body: ctx.isAccountChange
-          ? _buildAccountChangeBody()
-          : _buildAuthBody(),
+      body: ctx.isAccountChange ? _buildAccountChangeBody() : _buildAuthBody(),
     );
   }
 
@@ -121,8 +120,10 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                 ),
                 borderColor: AppColors.fieldBorderColor,
                 disabledBorderColor: AppColors.fieldBorderColor,
-                enabledBorderColor: hasError ? Colors.red : AppColors.fieldBorderColor,
-                focusedBorderColor: hasError ? AppColors.fieldBorderColor : AppColors.lightText,
+                enabledBorderColor:
+                    hasError ? Colors.red : AppColors.fieldBorderColor,
+                focusedBorderColor:
+                    hasError ? AppColors.fieldBorderColor : AppColors.lightText,
                 borderRadius: BorderRadius.circular(8.w),
                 showFieldAsBox: true,
                 keyboardType: TextInputType.number,
@@ -135,14 +136,20 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                 hasError
                     ? otpMessage
                     : widget.otpContext == OtpContext.changeEmail
-                        ? 'We sent 6-digit code to ${widget.email}'
-                        : widget.otpContext == OtpContext.changeRecoveryPhone
-                            ? 'We sent 6-digit code to your registered phone'
-                            : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
+                    ? 'We sent 6-digit code to ${widget.email}'
+                    : widget.otpContext == OtpContext.changeRecoveryPhone
+                    ? 'We sent 6-digit code to your registered phone'
+                    : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
                 textAlign: TextAlign.left,
                 style: (hasError
-                    ? AppTextStyleSU.regular14(AppColors.errorColor, textHeight: 1.28)
-                    : AppTextStyleSU.regular16(AppColors.lightText, textHeight: 1.28))
+                        ? AppTextStyleSU.regular14(
+                          AppColors.errorColor,
+                          textHeight: 1.28,
+                        )
+                        : AppTextStyleSU.regular16(
+                          AppColors.lightText,
+                          textHeight: 1.28,
+                        ))
                     .copyWith(letterSpacing: .32),
               ),
               22.verticalSpace,
@@ -167,7 +174,9 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                             visible: state.resendTimerSeconds != 0,
                             child: Text(
                               '${state.resendTimerSeconds.toString().padLeft(2, '0')} Sec ',
-                              style: AppTextStyleSU.regular14(AppColors.primaryColor),
+                              style: AppTextStyleSU.regular14(
+                                AppColors.primaryColor,
+                              ),
                             ),
                           ),
                         ],
@@ -179,11 +188,19 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                         final cubit = context.read<AccountDetailCubit>();
                         bool success = false;
                         if (widget.otpContext == OtpContext.changeEmail) {
-                          success = await cubit.resendChangeEmailOtp(widget.email);
-                        } else if (widget.otpContext == OtpContext.changePhone) {
+                          success = await cubit.resendChangeEmailOtp(
+                            widget.email,
+                          );
+                        } else if (widget.otpContext ==
+                            OtpContext.changePhone) {
                           success = await cubit.resendChangePhoneOtp();
-                        } else if (widget.otpContext == OtpContext.changeRecoveryPhone) {
-                          success = await cubit.resendChangeRecoveryPhoneOtp();
+                        } else if (widget.otpContext ==
+                            OtpContext.changeRecoveryPhone) {
+                          success = await cubit.resendChangeRecoveryPhoneOtp(
+                            state.recoveryPhoneNumber,
+                            state.recoveryCountryCode,
+                            state.recoveryCountryISOCode,
+                          );
                         }
                         if (mounted && !success) {
                           ShowAppMessage.showToast(
@@ -240,19 +257,34 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     final cubit = context.read<AccountDetailCubit>();
                     bool success = false;
                     if (widget.otpContext == OtpContext.changeEmail) {
-                      success = await cubit.verifyChangeEmailOtp(currentOtp, widget.email);
+                      success = await cubit.verifyChangeEmailOtp(
+                        currentOtp,
+                        widget.email,
+                      );
                     } else if (widget.otpContext == OtpContext.changePhone) {
-                      success = await cubit.verifyChangePhoneOtp(currentOtp, widget.phoneNumber);
-                    } else if (widget.otpContext == OtpContext.changeRecoveryPhone) {
-                      success = await cubit.verifyChangeRecoveryPhoneOtp(currentOtp);
+                      success = await cubit.verifyChangePhoneOtp(
+                        currentOtp,
+                        widget.phoneNumber,
+                        widget.countryCode,
+                        widget.countryISOCode,
+                      );
+                    } else if (widget.otpContext ==
+                        OtpContext.changeRecoveryPhone) {
+                      success = await cubit.verifyChangeRecoveryPhoneOtp(
+                        currentOtp,
+                        widget.phoneNumber,
+                        widget.countryCode,
+                        widget.countryISOCode,
+                      );
                     }
                     if (success && mounted) {
                       ShowAppMessage.showToast(
                         widget.otpContext == OtpContext.changeEmail
                             ? 'Email updated successfully'
-                            : widget.otpContext == OtpContext.changeRecoveryPhone
-                                ? 'Recovery phone updated successfully'
-                                : 'Phone number updated successfully',
+                            : widget.otpContext ==
+                                OtpContext.changeRecoveryPhone
+                            ? 'Recovery phone updated successfully'
+                            : 'Phone number updated successfully',
                       );
                       Navigator.of(context).pop(true);
                     } else if (mounted) {
@@ -279,7 +311,9 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          minHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top,
+          minHeight:
+              MediaQuery.of(context).size.height -
+              MediaQuery.of(context).padding.top,
         ),
         child: IntrinsicHeight(
           child: BlocBuilder<AuthCubit, AuthState>(
@@ -296,10 +330,22 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     textStyle: AppTextStyleSU.semiBold16(
                       state.otpTextColor ?? AppColors.primaryColor,
                     ),
-                    borderColor: state.otpMessage.isNotEmpty ? AppColors.fieldBorderColor : AppColors.fieldBorderColor,
-                    disabledBorderColor: state.otpMessage.isNotEmpty ? AppColors.lightText : AppColors.fieldBorderColor,
-                    enabledBorderColor: state.otpMessage.isNotEmpty ? Colors.red : AppColors.fieldBorderColor,
-                    focusedBorderColor: state.otpMessage.isNotEmpty ? AppColors.fieldBorderColor : AppColors.lightText,
+                    borderColor:
+                        state.otpMessage.isNotEmpty
+                            ? AppColors.fieldBorderColor
+                            : AppColors.fieldBorderColor,
+                    disabledBorderColor:
+                        state.otpMessage.isNotEmpty
+                            ? AppColors.lightText
+                            : AppColors.fieldBorderColor,
+                    enabledBorderColor:
+                        state.otpMessage.isNotEmpty
+                            ? Colors.red
+                            : AppColors.fieldBorderColor,
+                    focusedBorderColor:
+                        state.otpMessage.isNotEmpty
+                            ? AppColors.fieldBorderColor
+                            : AppColors.lightText,
                     borderRadius: BorderRadius.circular(8.w),
                     showFieldAsBox: true,
                     keyboardType: TextInputType.number,
@@ -312,12 +358,18 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     state.otpMessage.isNotEmpty
                         ? state.otpMessage
                         : widget.comingFrom == AuthType.signupWithEmail.name
-                            ? 'We sent 6-digit code to ${widget.email}'
-                            : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
+                        ? 'We sent 6-digit code to ${widget.email}'
+                        : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
                     textAlign: TextAlign.left,
                     style: (state.otpMessage.isNotEmpty
-                            ? AppTextStyleSU.regular14(AppColors.errorColor, textHeight: 1.28)
-                            : AppTextStyleSU.regular16(AppColors.lightText, textHeight: 1.28))
+                            ? AppTextStyleSU.regular14(
+                              AppColors.errorColor,
+                              textHeight: 1.28,
+                            )
+                            : AppTextStyleSU.regular16(
+                              AppColors.lightText,
+                              textHeight: 1.28,
+                            ))
                         .copyWith(letterSpacing: .32),
                   ),
                   22.verticalSpace,
@@ -325,7 +377,11 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       if (state.isSendOtpClickedMobile)
-                        const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                        const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
                       else if (!state.isResendButtonEnabled)
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: 8.0.r),
@@ -333,15 +389,21 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                             children: [
                               AppUnderlinedText(
                                 text: 'Resend code',
-                                style: AppTextStyleSU.semiBold14(AppColors.lightText, isUnderline: true),
+                                style: AppTextStyleSU.semiBold14(
+                                  AppColors.lightText,
+                                  isUnderline: true,
+                                ),
                                 underlineColor: AppColors.lightText,
                               ),
                               8.horizontalSpace,
                               Visibility(
-                                visible: state.resendTimerSeconds.toString() != '0',
+                                visible:
+                                    state.resendTimerSeconds.toString() != '0',
                                 child: Text(
                                   '${state.resendTimerSeconds.toString().padLeft(2, '0')} Sec ',
-                                  style: AppTextStyleSU.regular14(AppColors.primaryColor),
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.primaryColor,
+                                  ),
                                 ),
                               ),
                             ],
@@ -349,7 +411,8 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                         )
                       else
                         GestureDetector(
-                          onTap: () => context.read<AuthCubit>().resendOtp(
+                          onTap:
+                              () => context.read<AuthCubit>().resendOtp(
                                 context,
                                 widget.email.isNotEmpty ? 'email' : 'phone',
                                 widget.email.isNotEmpty,
@@ -360,15 +423,22 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                               children: [
                                 AppUnderlinedText(
                                   text: 'Resend code',
-                                  style: AppTextStyleSU.semiBold14(AppColors.primaryText, isUnderline: true),
+                                  style: AppTextStyleSU.semiBold14(
+                                    AppColors.primaryText,
+                                    isUnderline: true,
+                                  ),
                                   underlineColor: AppColors.primaryText,
                                 ),
                                 8.horizontalSpace,
                                 Visibility(
-                                  visible: state.resendTimerSeconds.toString() != '0',
+                                  visible:
+                                      state.resendTimerSeconds.toString() !=
+                                      '0',
                                   child: Text(
                                     '${state.resendTimerSeconds.toString().padLeft(2, '0')} Sec ',
-                                    style: AppTextStyleSU.regular14(AppColors.primaryColor),
+                                    style: AppTextStyleSU.regular14(
+                                      AppColors.primaryColor,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -378,15 +448,24 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                       widget.comingFrom == AuthType.signupWithEmail.name
                           ? const SizedBox.shrink()
                           : GestureDetector(
-                              onTap: () => Navigator.pop(context),
-                              child: Row(
-                                children: [
-                                  SvgIcon(assetPath: ImagePath.editIcon, width: 14.w, height: 14.h),
-                                  8.horizontalSpace,
-                                  Text('Edit phone number', style: AppTextStyleSU.regular14(AppColors.primaryText)),
-                                ],
-                              ),
+                            onTap: () => Navigator.pop(context),
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.editIcon,
+                                  width: 14.w,
+                                  height: 14.h,
+                                ),
+                                8.horizontalSpace,
+                                Text(
+                                  'Edit phone number',
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                              ],
                             ),
+                          ),
                     ],
                   ),
                   const Spacer(),
@@ -399,11 +478,15 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                       onPressed: () async {
                         FocusScope.of(context).unfocus();
                         if (!isActive) return;
-                        if (widget.comingFrom == AuthType.signupWithEmail.name) {
-                          context.read<AuthCubit>().onEmailChanged(widget.email);
+                        if (widget.comingFrom ==
+                            AuthType.signupWithEmail.name) {
+                          context.read<AuthCubit>().onEmailChanged(
+                            widget.email,
+                          );
                           context.read<AuthCubit>().setOtp(currentOtp);
-                          final authDataResponseModel =
-                              await context.read<AuthCubit>().verifyOtpApiCall('email');
+                          final authDataResponseModel = await context
+                              .read<AuthCubit>()
+                              .verifyOtpApiCall('email');
                           if (authDataResponseModel != null && mounted) {
                             NavigationService.navigateTo(
                               AppRoutes.createPasswardView,
@@ -412,31 +495,47 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                           }
                         } else {
                           context.read<AuthCubit>().setOtpVerificationParams(
-                                widget.phoneNumber,
-                                currentOtp,
-                                widget.countryCode,
-                              );
-                          final authDataResponseModel =
-                              await context.read<AuthCubit>().verifyOtpApiCall('phone');
+                            widget.phoneNumber,
+                            currentOtp,
+                            widget.countryCode,
+                          );
+                          final authDataResponseModel = await context
+                              .read<AuthCubit>()
+                              .verifyOtpApiCall('phone');
                           if (authDataResponseModel != null && mounted) {
-                            if (authDataResponseModel.data?.isOnBoardingCompleted == false) {
-                              context.read<AuthCubit>().setSignUpModel(SignUpModel(
-                                    phoneNumber: state.phoneNumber,
-                                    authType: AuthType.loginWithMobile.name,
-                                    deviceToken: '',
-                                    countryCode: state.countryCode,
-                                    countryISOCode: state.countryISOCode,
-                                  ));
-                              NavigationService.navigateToReplacement(AppRoutes.signUpView);
+                            if (authDataResponseModel
+                                    .data
+                                    ?.isOnBoardingCompleted ==
+                                false) {
+                              context.read<AuthCubit>().setSignUpModel(
+                                SignUpModel(
+                                  phoneNumber: state.phoneNumber,
+                                  authType: AuthType.loginWithMobile.name,
+                                  deviceToken: '',
+                                  countryCode: state.countryCode,
+                                  countryISOCode: state.countryISOCode,
+                                ),
+                              );
+                              NavigationService.navigateToReplacement(
+                                AppRoutes.signUpView,
+                              );
                             } else {
                               if (state.isFromScheduleTour != true) {
-                                NavigationService.navigateToAndRemoveAll(AppRoutes.bottomNavigationBarView);
+                                NavigationService.navigateToAndRemoveAll(
+                                  AppRoutes.bottomNavigationBarView,
+                                );
                               } else {
                                 Navigator.of(context).popUntil(
-                                  (r) => r.settings.name == (state.openingPage ?? AppRoutes.scheduleTourView),
+                                  (r) =>
+                                      r.settings.name ==
+                                      (state.openingPage ??
+                                          AppRoutes.scheduleTourView),
                                 );
-                                if (state.openingPage == AppRoutes.propertyDetailsView) {
-                                  NavigationService.navigateTo(AppRoutes.offerMoveInSelectionView);
+                                if (state.openingPage ==
+                                    AppRoutes.propertyDetailsView) {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.offerMoveInSelectionView,
+                                  );
                                 }
                               }
                             }

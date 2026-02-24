@@ -44,17 +44,12 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
   /// 'roommates', 'my_stays', 'my_investment', 'calendar', 'my_details', 'chats'
   /// [key] is the nested key for complex objects (e.g., 'match', 'recommendations', 'payments', etc.)
   /// [value] is the new boolean value
-  Future<void> toggleSetting(
-    String category,
-    String? key,
-    bool value,
-  ) async {
+  Future<void> toggleSetting(String category, String? key, bool value) async {
     // Store the previous state for rollback
     final previousSettings = state.settings;
     final previousData = previousSettings?.toJson();
 
     try {
-
       // Optimistically update the local state
       // final updatedSettings = _updateSettingLocally(
       //   previousSettings,
@@ -88,8 +83,9 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
       } else {
         // Revert to previous state on error
         if (previousData != null) {
-          final revertedSettings =
-              NotificationSettingsData.fromJson(previousData);
+          final revertedSettings = NotificationSettingsData.fromJson(
+            previousData,
+          );
           emit(
             state.copyWith(
               settings: revertedSettings,
@@ -135,54 +131,75 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     bool value,
   ) {
     // Create a copy of current settings or initialize new one
-    final settings = currentSettings != null
-        ? NotificationSettingsData(
-            sms: currentSettings.sms,
-            email: currentSettings.email,
-            propertySearch: currentSettings.propertySearch != null
-                ? PropertySearchSettings(
-                    match: currentSettings.propertySearch!.match,
-                    recommendations:
-                        currentSettings.propertySearch!.recommendations,
-                  )
-                : null,
-            propertyWishlist: currentSettings.propertyWishlist,
-            roommates: currentSettings.roommates != null
-                ? RoommatesSettings(
-                    match: currentSettings.roommates!.match,
-                    recommendations: currentSettings.roommates!.recommendations,
-                  )
-                : null,
-            myStays: currentSettings.myStays != null
-                ? MyStaysSettings(
-                    payments: currentSettings.myStays!.payments,
-                    rentDue: currentSettings.myStays!.rentDue,
-                    maintenance: currentSettings.myStays!.maintenance,
-                  )
-                : null,
-            myInvestment: currentSettings.myInvestment != null
-                ? MyInvestmentSettings(
-                    payments: currentSettings.myInvestment!.payments,
-                    rentDue: currentSettings.myInvestment!.rentDue,
-                    maintenance: currentSettings.myInvestment!.maintenance,
-                    schedules: currentSettings.myInvestment!.schedules,
-                  )
-                : null,
-            calendar: currentSettings.calendar,
-            myDetails: currentSettings.myDetails,
-            chats: currentSettings.chats != null
-                ? ChatSettings(
-                    calls: currentSettings.chats!.calls,
-                    message: currentSettings.chats!.message,
-                    schedules: currentSettings.chats!.schedules,
-                    support: currentSettings.chats!.support,
-                  )
-                : null,
-          )
-        : NotificationSettingsData();
+    final settings =
+        currentSettings != null
+            ? NotificationSettingsData(
+              sms: currentSettings.sms,
+              email: currentSettings.email,
+              propertySearch:
+                  currentSettings.propertySearch != null
+                      ? PropertySearchSettings(
+                        match: currentSettings.propertySearch!.match,
+                        recommendations:
+                            currentSettings.propertySearch!.recommendations,
+                      )
+                      : null,
+              propertyWishlist: currentSettings.propertyWishlist,
+              roommates:
+                  currentSettings.roommates != null
+                      ? RoommatesSettings(
+                        match: currentSettings.roommates!.match,
+                        recommendations:
+                            currentSettings.roommates!.recommendations,
+                      )
+                      : null,
+              myStays:
+                  currentSettings.myStays != null
+                      ? MyStaysSettings(
+                        payments: currentSettings.myStays!.payments,
+                        rentDue: currentSettings.myStays!.rentDue,
+                        maintenance: currentSettings.myStays!.maintenance,
+                      )
+                      : null,
+              myInvestment:
+                  currentSettings.myInvestment != null
+                      ? MyInvestmentSettings(
+                        payments: currentSettings.myInvestment!.payments,
+                        rentDue: currentSettings.myInvestment!.rentDue,
+                        maintenance: currentSettings.myInvestment!.maintenance,
+                        schedules: currentSettings.myInvestment!.schedules,
+                      )
+                      : null,
+              calendar: currentSettings.calendar,
+              myDetails: currentSettings.myDetails,
+              chats:
+                  currentSettings.chats != null
+                      ? ChatSettings(
+                        calls: currentSettings.chats!.calls,
+                        message: currentSettings.chats!.message,
+                        schedules: currentSettings.chats!.schedules,
+                        support: currentSettings.chats!.support,
+                      )
+                      : null,
+            )
+            : NotificationSettingsData();
 
     // Update the appropriate field
     switch (category) {
+      case 'notification':
+        return NotificationSettingsData(
+          notification: value,
+          sms: settings.sms,
+          email: settings.email,
+          propertySearch: settings.propertySearch,
+          propertyWishlist: settings.propertyWishlist,
+          roommates: settings.roommates,
+          myStays: settings.myStays,
+          myInvestment: settings.myInvestment,
+          calendar: settings.calendar,
+          myDetails: settings.myDetails,
+          chats: settings.chats,
+        );
       case 'sms':
         return NotificationSettingsData(
           sms: value,
@@ -537,6 +554,9 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     final payload = <String, dynamic>{};
 
     switch (category) {
+      case 'notification':
+        payload['notification'] = value;
+        break;
       case 'sms':
         payload['sms'] = value;
         break;
@@ -544,27 +564,19 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
         payload['email'] = value;
         break;
       case 'property_search':
-        payload['property_search'] = {
-          key: value,
-        };
+        payload['property_search'] = {key: value};
         break;
       case 'property_wishlist':
         payload['property_wishlist'] = value;
         break;
       case 'roommates':
-        payload['roommates'] = {
-          key: value,
-        };
+        payload['roommates'] = {key: value};
         break;
       case 'my_stays':
-        payload['my_stays'] = {
-          key: value,
-        };
+        payload['my_stays'] = {key: value};
         break;
       case 'my_investment':
-        payload['my_investment'] = {
-          key: value,
-        };
+        payload['my_investment'] = {key: value};
         break;
       case 'calendar':
         payload['calendar'] = value;
@@ -573,9 +585,7 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
         payload['my_details'] = value;
         break;
       case 'chats':
-        payload['chats'] = {
-          key: value,
-        };
+        payload['chats'] = {key: value};
         break;
     }
 

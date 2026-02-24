@@ -290,7 +290,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  if (_incidents.isNotEmpty)
+                  if (_incidents.isEmpty)
                     // Empty State Card
                     GestureDetector(
                       onTap: _pickEvidence,

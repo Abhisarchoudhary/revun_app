@@ -108,13 +108,15 @@ class _NotificationPageState extends State<NotificationPage> {
                           // Custom Switch with Checkmark
                         ],
                       ),
-
                       Spacer(),
                       _buildCustomSwitch(
-                        value: masterNotification,
-                        onChanged: (val) {
+                        value: settings?.notification ?? false,
+                        onChanged: (val) async {
+                          await context
+                              .read<NotificationSettingsCubit>()
+                              .toggleSetting('notification', null, val);
                           // Toggle all notifications
-                          _toggleAllNotifications(context, val);
+                          // _toggleAllNotifications(context, val);
                         },
                       ),
                     ],
@@ -212,12 +214,12 @@ class _NotificationPageState extends State<NotificationPage> {
   }
 
   /// Toggle all notifications on/off
-  void _toggleAllNotifications(BuildContext context, bool value) {
+  Future<void> _toggleAllNotifications(BuildContext context, bool value) async {
     final cubit = context.read<NotificationSettingsCubit>();
     final settings = cubit.state.settings;
 
     if (settings == null) return;
-
+    await cubit.toggleSetting('notification', null, value);
     // // Toggle email and SMS first
     // if (settings.email != value) {
     //   cubit.toggleSetting('email', null, value);

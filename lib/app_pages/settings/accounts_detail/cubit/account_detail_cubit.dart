@@ -239,13 +239,15 @@ class AccountDetailCubit extends Cubit<AccountDetailState> {
     }
   }
 
-  Future<bool> verifyChangePhoneOtp(String otp, String newPhoneNumber) async {
+  Future<bool> verifyChangePhoneOtp(String otp, String newPhoneNumber, String countryCode, String countryIsoCode) async {
     emit(state.copyWith(isLoadingVerify: true, otpMessage: null));
     try {
       final fullNumber = state.countryCode + formatPhoneNumber(newPhoneNumber);
       final response = await TenantAccountService.verifyChangePhoneOtp(
         otp: otp,
         newPhoneNumber: fullNumber,
+        countryCode: state.countryCode,
+        countryIsoCode: state.countryISOCode,
       );
       if (response != null && response['success'] == true) {
         _lastChangePhonePassword = null;
@@ -323,7 +325,11 @@ class AccountDetailCubit extends Cubit<AccountDetailState> {
     }
   }
 
-  Future<bool> sendChangeRecoveryPhoneOtp() async {
+  Future<bool> sendChangeRecoveryPhoneOtp(
+    String recoveryPhoneNumber,
+    String recoveryCountryCode,
+    String recoveryCountryISOCode,
+  ) async {
     emit(state.copyWith(isSendOtpLoading: true, otpMessage: null));
     try {
       final fullNumber =
@@ -356,7 +362,12 @@ class AccountDetailCubit extends Cubit<AccountDetailState> {
     }
   }
 
-  Future<bool> verifyChangeRecoveryPhoneOtp(String otp) async {
+  Future<bool> verifyChangeRecoveryPhoneOtp(
+    String otp,
+    String recoveryPhoneNumber,
+    String recoveryCountryCode,
+    String recoveryCountryISOCode,
+  ) async {
     emit(state.copyWith(isLoadingVerify: true, otpMessage: null));
     try {
       final fullNumber =
@@ -365,6 +376,8 @@ class AccountDetailCubit extends Cubit<AccountDetailState> {
       final response = await TenantAccountService.verifyChangeRecoveryPhoneOtp(
         otp: otp,
         newRecoveryPhone: fullNumber,
+        recoveryCountryCode: state.recoveryCountryCode,
+        recoveryCountryIsoCode: state.recoveryCountryISOCode,
       );
       if (response != null && response['success'] == true) {
         emit(state.copyWith(isLoadingVerify: false, otpMessage: null));
@@ -390,8 +403,8 @@ class AccountDetailCubit extends Cubit<AccountDetailState> {
     }
   }
 
-  Future<bool> resendChangeRecoveryPhoneOtp() async {
-    return sendChangeRecoveryPhoneOtp();
+  Future<bool> resendChangeRecoveryPhoneOtp(String recoveryPhoneNumber, String recoveryCountryCode, String recoveryCountryISOCode) async {
+    return sendChangeRecoveryPhoneOtp(state.recoveryPhoneNumber, state.recoveryCountryCode, state.recoveryCountryISOCode);
   }
 
   Future<void> fetchPhoneHistory() async {

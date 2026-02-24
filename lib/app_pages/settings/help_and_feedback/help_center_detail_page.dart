@@ -33,7 +33,6 @@ class HelpCenterDetailPage extends StatelessWidget {
               ),
             ),
             20.verticalSpace,
-
             // --- MAIN TITLE ---
             Text(
               "How do I change my password or email?",

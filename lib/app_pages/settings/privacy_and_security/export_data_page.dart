@@ -35,7 +35,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     'Profile & account info': 'profile',
     'Financial records': 'financial_records',
     'Documents': 'documents',
-    'Chat history and media': 'chat_history',
+    'Chat history and media': 'chat_history_and_media',
   };
   final Map<String, bool> _exportOptions = {
     'Profile & account info': true,

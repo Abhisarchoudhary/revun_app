@@ -13,7 +13,9 @@ class TenantAccountService {
   }
 
   /// Send OTP to new email address for email change
-  static Future<Map<String, dynamic>?> sendChangeEmailOtp(String newEmail) async {
+  static Future<Map<String, dynamic>?> sendChangeEmailOtp(
+    String newEmail,
+  ) async {
     final data = await BaseService().post(
       ApiUrl.changeEmailSendOtpUrl,
       data: {'new_email': newEmail},
@@ -29,10 +31,7 @@ class TenantAccountService {
   }) async {
     final data = await BaseService().post(
       ApiUrl.changeEmailVerifyOtpUrl,
-      data: {
-        'otp': otp,
-        'new_email': newEmail,
-      },
+      data: {'otp': otp, 'new_email': newEmail},
       isShowMessage: false,
     );
     return data;
@@ -40,9 +39,7 @@ class TenantAccountService {
 
   /// Get history of email address changes
   static Future<Map<String, dynamic>?> getEmailHistory() async {
-    final data = await BaseService().get(
-      ApiUrl.emailHistoryUrl,
-    );
+    final data = await BaseService().get(ApiUrl.emailHistoryUrl);
     return data;
   }
 
@@ -71,12 +68,16 @@ class TenantAccountService {
   static Future<Map<String, dynamic>?> verifyChangePhoneOtp({
     required String otp,
     required String newPhoneNumber,
+    required String countryCode,
+    required String countryIsoCode,
   }) async {
     final data = await BaseService().post(
       ApiUrl.changePhoneVerifyOtpUrl,
       data: {
         'otp': otp,
         'new_phone_number': newPhoneNumber,
+        'country_code': countryCode,
+        'country_iso_code': countryIsoCode,
       },
       isShowMessage: false,
     );
@@ -94,9 +95,7 @@ class TenantAccountService {
   }
 
   static Future<Map<String, dynamic>?> getRecoveryPhoneStatus() async {
-    final data = await BaseService().get(
-      ApiUrl.recoveryPhoneStatusUrl,
-    );
+    final data = await BaseService().get(ApiUrl.recoveryPhoneStatusUrl);
     return data;
   }
 
@@ -120,12 +119,16 @@ class TenantAccountService {
   static Future<Map<String, dynamic>?> verifyChangeRecoveryPhoneOtp({
     required String otp,
     required String newRecoveryPhone,
+    required String recoveryCountryCode,
+    required String recoveryCountryIsoCode,
   }) async {
     final data = await BaseService().post(
       ApiUrl.changeRecoveryPhoneVerifyOtpUrl,
       data: {
         'otp': otp,
         'new_recovery_phone': newRecoveryPhone,
+        'recovery_country_code': recoveryCountryCode,
+        'recovery_country_iso_code': recoveryCountryIsoCode,
       },
       isShowMessage: false,
     );
@@ -150,10 +153,7 @@ class TenantAccountService {
   }) async {
     final data = await BaseService().post(
       ApiUrl.changePasswordUrl,
-      data: {
-        'current_password': currentPassword,
-        'new_password': newPassword,
-      },
+      data: {'current_password': currentPassword, 'new_password': newPassword},
       isShowMessage: false,
     );
     return data;
@@ -167,11 +167,7 @@ class TenantAccountService {
   }) async {
     final data = await BaseService().post(
       ApiUrl.myDataExportUrl,
-      data: {
-        'from': from,
-        'to': to,
-        'include': include,
-      },
+      data: {'from': from, 'to': to, 'include': include},
       isShowMessage: false,
     );
     return data;

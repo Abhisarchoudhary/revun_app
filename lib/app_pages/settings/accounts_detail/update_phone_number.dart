@@ -17,9 +17,16 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class UpdatePhoneNumber extends StatefulWidget {
-  const UpdatePhoneNumber({super.key, this.verifiedPassword});
+  const UpdatePhoneNumber({
+    super.key,
+    this.verifiedPassword,
+    this.isRecoveryPhone = false,
+  });
 
   final String? verifiedPassword;
+
+  /// When true, this page is used to change recovery phone (uses recovery API and OTP flow).
+  final bool isRecoveryPhone;
 
   @override
   State<UpdatePhoneNumber> createState() => _UpdatePhoneNumberState();
@@ -40,15 +47,18 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
 
   @override
   Widget build(BuildContext context) {
+    final isRecovery = widget.isRecoveryPhone;
     return Scaffold(
-      appBar: CommonAppbar(title: 'Change number'),
+      appBar: CommonAppbar(
+        title: isRecovery ? 'Change recovery number' : 'Change number',
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'New Phone Number',
+              isRecovery ? 'New recovery phone number' : 'New Phone Number',
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -127,52 +137,71 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       onCountryChanged: (country) {
-                        final rawNumber =
-                            phoneMaskFormatter
-                                .getUnmaskedText(); // removes mask
+                        final rawNumber = phoneMaskFormatter.getUnmaskedText();
                         final isValid = constants.isValidPhoneNumber(rawNumber);
                         final isTenDigits = rawNumber.length == 10;
-                        // Prevent duplicate countryCode display
                         if (rawNumber.isEmpty) {
                           phoneController.clear();
                         }
-
-                        print('isValid--$isValid');
-
-                        context.read<AccountDetailCubit>().onPhoneChanged(
-                          phoneNumber: phoneController.text,
-                          countryCode: '+${country.dialCode}',
-                          countryISOCode: country.code,
-                          isButtonEnabled: isTenDigits && isValid,
-                          showError:
-                              isTenDigits && !isValid
-                                  ? 'Invalid mobile number. Try Again!'
-                                  : null,
-                        );
+                        if (isRecovery) {
+                          context
+                              .read<AccountDetailCubit>()
+                              .onRecoveryPhoneChanged(
+                                phoneNumber: phoneController.text,
+                                countryCode: '+${country.dialCode}',
+                                countryISOCode: country.code,
+                                isButtonEnabled: isTenDigits && isValid,
+                                showError:
+                                    isTenDigits && !isValid
+                                        ? 'Invalid mobile number. Try Again!'
+                                        : null,
+                              );
+                        } else {
+                          context.read<AccountDetailCubit>().onPhoneChanged(
+                            phoneNumber: phoneController.text,
+                            countryCode: '+${country.dialCode}',
+                            countryISOCode: country.code,
+                            isButtonEnabled: isTenDigits && isValid,
+                            showError:
+                                isTenDigits && !isValid
+                                    ? 'Invalid mobile number. Try Again!'
+                                    : null,
+                          );
+                        }
                       },
                       initialCountryCode: 'CA',
                       onChanged: (phone) {
-                        final rawNumber =
-                            phoneMaskFormatter
-                                .getUnmaskedText(); // removes mask
+                        final rawNumber = phoneMaskFormatter.getUnmaskedText();
                         final isValid = constants.isValidPhoneNumber(rawNumber);
                         final isTenDigits = rawNumber.length == 10;
-                        // Prevent duplicate countryCode display
                         if (rawNumber.isEmpty) {
                           phoneController.clear();
                         }
-
-                        print('isValid--$isValid');
-                        context.read<AccountDetailCubit>().onPhoneChanged(
-                          phoneNumber: phone.number,
-                          countryCode: phone.countryCode,
-                          countryISOCode: phone.countryISOCode,
-                          isButtonEnabled: isTenDigits && isValid,
-                          showError:
-                              isTenDigits && !isValid
-                                  ? 'Invalid mobile number. Try Again!'
-                                  : null,
-                        );
+                        if (isRecovery) {
+                          context
+                              .read<AccountDetailCubit>()
+                              .onRecoveryPhoneChanged(
+                                phoneNumber: phone.number,
+                                countryCode: phone.countryCode,
+                                countryISOCode: phone.countryISOCode,
+                                isButtonEnabled: isTenDigits && isValid,
+                                showError:
+                                    isTenDigits && !isValid
+                                        ? 'Invalid mobile number. Try Again!'
+                                        : null,
+                              );
+                        } else {
+                          context.read<AccountDetailCubit>().onPhoneChanged(
+                            phoneNumber: phone.number,
+                            countryCode: phone.countryCode,
+                            countryISOCode: phone.countryISOCode,
+                            isButtonEnabled: isTenDigits && isValid,
+                            showError:
+                                isTenDigits && !isValid
+                                    ? 'Invalid mobile number. Try Again!'
+                                    : null,
+                          );
+                        }
                       },
                       decoration: InputDecoration(
                         errorBorder: OutlineInputBorder(
@@ -186,7 +215,6 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                         hintStyle: AppTextStyleSU.regular16(
                           AppColors.lightText,
                         ),
-                        // Your custom style
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 12.w,
                           vertical: 16.h,
@@ -221,13 +249,21 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                         return null;
                       },
                     ),
-                    if (state.phoneErrorText != null)
-                      Text(
-                        state.phoneErrorText!,
-                        style: AppTextStyleSU.semiBold14(
-                          AppColors.errorTextColor,
-                          textHeight: 1.4,
-                        ).copyWith(letterSpacing: .38),
+                    if ((isRecovery
+                            ? state.recoveryPhoneErrorText
+                            : state.phoneErrorText) !=
+                        null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 8.h),
+                        child: Text(
+                          (isRecovery
+                              ? state.recoveryPhoneErrorText
+                              : state.phoneErrorText)!,
+                          style: AppTextStyleSU.semiBold14(
+                            AppColors.errorTextColor,
+                            textHeight: 1.4,
+                          ).copyWith(letterSpacing: .38),
+                        ),
                       ),
                   ],
                 );
@@ -236,8 +272,15 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
             Spacer(),
             BlocBuilder<AccountDetailCubit, AccountDetailState>(
               builder: (context, state) {
-                final isActive = state.isPhoneButtonEnabled;
+                final isActive =
+                    isRecovery
+                        ? state.isRecoveryPhoneButtonEnabled
+                        : state.isPhoneButtonEnabled;
                 final verifiedPassword = widget.verifiedPassword;
+                final canContinue =
+                    isRecovery
+                        ? isActive
+                        : (isActive && verifiedPassword != null);
                 return SizedBox(
                   width: double.infinity,
                   height: 50.h,
@@ -245,41 +288,72 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                     text: 'Continue',
                     elevation: 0,
                     onPressed: () async {
-                      if (!isActive || verifiedPassword == null) return;
+                      if (!canContinue) return;
                       FocusScope.of(context).unfocus();
-                      final success = await context
-                          .read<AccountDetailCubit>()
-                          .sendChangePhoneOtp(
-                            password: verifiedPassword,
-                            newPhoneNumber: state.phoneNumber,
-                            countryCode: state.countryCode,
-                            countryIsoCode: state.countryISOCode,
-                          );
-                      if (success && mounted) {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder:
-                                (context) => BlocProvider.value(
-                                  value: context.read<AccountDetailCubit>(),
-                                  child: CommonOtpPage(
-                                    phoneNumber: state.phoneNumber,
-                                    email: '',
-                                    countryCode: state.countryCode,
-                                    comingFrom: 'changePhone',
+                      final cubit = context.read<AccountDetailCubit>();
+                      if (isRecovery) {
+                        final success = await cubit.sendChangeRecoveryPhoneOtp(
+                          state.recoveryPhoneNumber,
+                          state.recoveryCountryCode,
+                          state.recoveryCountryISOCode,
+                        );
+                        if (success && mounted) {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => BlocProvider.value(
+                                    value: cubit,
+                                    child: CommonOtpPage(
+                                      phoneNumber: state.recoveryPhoneNumber,
+                                      email: '',
+                                      countryCode: state.recoveryCountryCode,
+                                      comingFrom: 'changeRecoveryPhone',
+                                      countryISOCode:
+                                          state.recoveryCountryISOCode,
+                                    ),
                                   ),
-                                ),
-                          ),
+                            ),
+                          );
+                        } else if (mounted) {
+                          ShowAppMessage.showToast(
+                            cubit.state.otpMessage ?? 'Failed to send OTP',
+                            type: ToastType.error,
+                          );
+                        }
+                      } else {
+                        final success = await cubit.sendChangePhoneOtp(
+                          password: verifiedPassword!,
+                          newPhoneNumber: state.phoneNumber,
+                          countryCode: state.countryCode,
+                          countryIsoCode: state.countryISOCode,
                         );
-                      } else if (mounted) {
-                        ShowAppMessage.showToast(
-                          context.read<AccountDetailCubit>().state.otpMessage ??
-                              'Failed to send OTP',
-                          type: ToastType.error,
-                        );
+                        if (success && mounted) {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => BlocProvider.value(
+                                    value: cubit,
+                                    child: CommonOtpPage(
+                                      phoneNumber: state.phoneNumber,
+                                      email: '',
+                                      countryCode: state.countryCode,
+                                      comingFrom: 'changePhone',
+                                      countryISOCode: state.countryISOCode,
+                                    ),
+                                  ),
+                            ),
+                          );
+                        } else if (mounted) {
+                          ShowAppMessage.showToast(
+                            cubit.state.otpMessage ?? 'Failed to send OTP',
+                            type: ToastType.error,
+                          );
+                        }
                       }
                     },
-                    isDisabled: !isActive || verifiedPassword == null,
+                    isDisabled: !canContinue,
                     backgroundColor: AppColors.primaryColor,
                     disabledBackgroundColor: AppColors.disableButtonColor,
                     borderRadius: BorderRadius.circular(16),

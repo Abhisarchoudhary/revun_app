@@ -120,6 +120,23 @@ class DisputeService {
         MapEntry(filesKey, await MultipartFile.fromFile(path, filename: name)),
       );
     }
+    print('--- FormData Debug ---');
+
+    // 1. Print all text fields
+    for (var field in formData.fields) {
+      print('Field: ${field.key} -> ${field.value}');
+    }
+
+    // 2. Print all file metadata
+    for (var file in formData.files) {
+      print('File Key: ${file.key}');
+      print('File Name: ${file.value.filename}');
+      print('Content Type: ${file.value.contentType}');
+      print('Size: ${file.value.length} bytes');
+    }
+
+    print('Total Length: ${formData.length}');
+    print('--- End FormData Debug ---');
     print('formData: ${formData.toString()}');
     print('formData: ${formData.fields.toString()}');
     print('formData: ${formData.files.toString()}');
