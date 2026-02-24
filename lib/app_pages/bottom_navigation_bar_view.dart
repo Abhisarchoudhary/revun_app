@@ -4,6 +4,7 @@ import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 
 import 'package:rypm_app/app_pages/chat/chat_view.dart';
+import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/my_investments/tours/tours_view.dart';
 import 'package:rypm_app/app_pages/profile/profile_view.dart';
 import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
@@ -40,8 +41,8 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
       widget.pages ??
           [
             PropertiesView(),
-            Center(child: Text("Page in under build...")),
-            ToursView(),
+            ServicesView(showAppBar: false),
+            ToursView(showAppBar: false),
             ChatView(),
             ProfileView(),
           ],

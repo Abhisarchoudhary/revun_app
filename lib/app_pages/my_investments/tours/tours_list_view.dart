@@ -8,7 +8,8 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 
 class ToursListView extends StatelessWidget {
   final List<Tour> tours;
-  const ToursListView(this.tours, {super.key});
+  final bool showAppBar;
+  const ToursListView(this.tours, this.showAppBar, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +24,7 @@ class ToursListView extends StatelessWidget {
             primary: true,
             itemCount: tours.length,
             separatorBuilder: (context, index) => 24.verticalSpace,
+            padding: EdgeInsets.only(bottom: showAppBar ? 24.h : 90.h),
             itemBuilder: (context, index) {
               return ToursItem(
                 key: PageStorageKey(index),

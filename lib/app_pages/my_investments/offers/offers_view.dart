@@ -2,10 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offers_list_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
+import 'package:rypm_app/models/offer/offer.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -26,6 +28,50 @@ class OffersView extends StatefulWidget {
 }
 
 class _OffersViewState extends State<OffersView> {
+  final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
+  final List<Offer> offers = [
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "19h 59m",
+      status: "Pending",
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1650,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "",
+      status: "Declined",
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1650,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
@@ -50,23 +96,18 @@ class _OffersViewState extends State<OffersView> {
             12.horizontalSpace,
           ],
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                24.verticalSpace,
-                Text(
-                  "No offers yet",
-                  style: AppTextStyleSU.semiBold18(AppColors.lightText),
-                ),
-                24.verticalSpace,
-                _findRightTenant(),
-                24.verticalSpace,
-              ],
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            24.verticalSpace,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: _tabBars(),
             ),
-          ),
+            24.verticalSpace,
+            OffersListView(offers),
+            24.verticalSpace,
+          ],
         ),
       ),
     );
@@ -177,96 +218,74 @@ class _OffersViewState extends State<OffersView> {
     ];
   }
 
-  Widget _findRightTenant() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFFE8F6FF).withValues(alpha: 0.4),
-            Color(0xFF809DE5).withValues(alpha: 0.4),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
+  Widget _tabBars() {
+    final tabs = [" All", " Pending", " Approved", " Declined"];
+    final tabValues = [offers.length, 0, 0, 0];
+
+    return ValueListenableBuilder<int>(
+      valueListenable: _selectedIndex,
+      builder: (context, value, _) {
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(tabs.length, (index) {
+              final bool isActive = value == index;
+
+              final String countText =
+                  tabValues[index] > 0
+                      ? "  ${tabValues[index]} "
+                      : " ";
+
+              final TextSpan span = TextSpan(
+                text: tabs[index],
+                style:
+                    isActive
+                        ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                        : AppTextStyleSU.regular16(AppColors.secondaryText),
                 children: [
-                  Text(
-                    "No offers yet?\nLet us find the right tenant",
-                    style: AppTextStyleSU.semiBold18(
-                      AppColors.primaryText,
-                    ).copyWith(height: 1.1),
-                  ),
-                  12.verticalSpace,
-                  Text(
-                    "• Professional photos & video\n"
-                    "• Market to the MLS and more\n"
-                    "• We conduct the tours\n"
-                    "• We screen the tenant\n"
-                    "• White glove move-in support",
-                    style: AppTextStyleSU.regular16(
-                      AppColors.subTextColor,
-                    ).copyWith(height: 1.375),
-                  ),
-                  16.verticalSpace,
-                ],
-              ),
-              const Spacer(),
-              SvgPicture.asset(
-                "assets/svg_icons/no_offer_couple.svg",
-                height: 80,
-                width: 80,
-              ),
-            ],
-          ),
-          Text(
-            "Pay only after the tenant moves in",
-            style: AppTextStyleSU.semiBold16(
-              AppColors.subTextColor,
-            ).copyWith(fontStyle: FontStyle.italic),
-          ),
-          16.verticalSpace,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8.0,
-                  vertical: 4.0,
-                ),
-                child: Text(
-                  "Learn more",
-                  style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
-                ),
-              ),
-              10.horizontalSpace,
-              Expanded(
-                child: Container(
-                  height: 42,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.primaryColor,
-                      width: 1.5,
+                  if (countText.isNotEmpty)
+                    TextSpan(
+                      text: countText,
+                      style: AppTextStyleSU.regular16(AppColors.secondaryText),
                     ),
-                    borderRadius: BorderRadius.circular(10),
-                    color: AppColors.textWhiteColor,
-                  ),
-                  child: Text(
-                    "Hire Us!",
-                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                ],
+              );
+
+              final TextPainter textPainter = TextPainter(
+                text: span,
+                maxLines: 1,
+                textDirection: TextDirection.ltr,
+              )..layout();
+
+              final double textWidth = textPainter.width;
+
+              return GestureDetector(
+                onTap: () => _selectedIndex.value = index,
+                child: Padding(
+                  padding: EdgeInsets.only(right: 16.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(text: span),
+                      12.verticalSpace,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        height: 2.h,
+                        width: isActive ? textWidth : 0,
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+              );
+            }),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

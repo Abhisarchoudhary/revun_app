@@ -1,0 +1,209 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
+import 'package:rypm_app/models/offer/offer.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
+
+class OfferInformation extends StatefulWidget {
+  const OfferInformation({super.key});
+
+  @override
+  State<OfferInformation> createState() => _OfferInformationState();
+
+  static Route route() {
+    return MaterialPageRoute(
+      builder: (_) => OfferInformation(),
+      settings: RouteSettings(name: "/offer_information"),
+    );
+  }
+}
+
+class _OfferInformationState extends State<OfferInformation> {
+  final Offer offer = Offer(
+    id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+    createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+    moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+    expiresIn: "19h 59m",
+    status: "Pending",
+    agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+    propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+    offerAmount: 1650,
+    property: Property(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      name: "Remembrance Road, Brampton, ON L7A 0G1",
+      address: "Remembrance Road",
+      latitude: "43.6969828",
+      longitude: "-79.8499702",
+      thumbnailImage: null,
+      city: "Brampton",
+      isTaskScheduled: false,
+    ),
+  );
+  final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
+
+  late List<String> images;
+
+  @override
+  void initState() {
+    super.initState();
+    images = getShuffledImages();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(title: "Offer Information"),
+      body: Stack(
+        children: [
+          Column(children: [_tabBars(), 32.verticalSpace, _body()]),
+          Column(
+            children: [
+              const Spacer(),
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(8.r),
+                  topRight: Radius.circular(8.r),
+                ),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                  child: Container(
+                    color: AppColors.primaryColor.withValues(alpha: 0.5),
+                    child: SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 16.h,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                height: 50.h,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: AppColors.textWhiteColor,
+                                    width: 1.5,
+                                  ),
+                                  borderRadius: BorderRadius.circular(16.r),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  "Decline",
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.textWhiteColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 15.w),
+                            Expanded(
+                              child: Container(
+                                height: 50.h,
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryColor,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  "Accept",
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.textWhiteColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _tabBars() {
+    final tabs = [" Information ", " Documents ", " People & Pets "];
+
+    return ValueListenableBuilder<int>(
+      valueListenable: _selectedIndex,
+      builder: (context, value, _) {
+        return SizedBox(
+          width: getScreenWidth(),
+          child: Row(
+            children: List.generate(tabs.length, (index) {
+              final bool isActive = value == index;
+              final TextSpan span = TextSpan(
+                text: tabs[index],
+                style: isActive
+                    ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                    : AppTextStyleSU.regular16(AppColors.secondaryText),
+              );
+
+              final TextPainter textPainter = TextPainter(
+                text: span,
+                maxLines: 1,
+                textDirection: TextDirection.ltr,
+              )..layout();
+
+              final double textWidth = textPainter.width;
+
+              return Expanded(
+                child: GestureDetector(
+                  onTap: () => _selectedIndex.value = index,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      RichText(text: span),
+                      12.verticalSpace,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        height: 2.h,
+                        width: isActive ? textWidth : 0,
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _body() => ValueListenableBuilder(
+        valueListenable: _selectedIndex,
+        builder: (_, __, ___) {
+          switch (_selectedIndex.value) {
+            case 0:
+              return OfferInformationTab();
+            case 1:
+              return OfferDocumentsTab();
+            case 2:
+              return PeoplePetsTab();
+          }
+          return SizedBox.shrink();
+        },
+      );
+}

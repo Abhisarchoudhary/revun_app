@@ -6,12 +6,11 @@ import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:rypm_app/app_pages/add_property/pages/listing_property/feature_accordion_item.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/app_pages/add_property/pages/listing_success/listing_success_page.dart';
 
 class ListingPropertyPage extends StatefulWidget {
@@ -23,7 +22,7 @@ class ListingPropertyPage extends StatefulWidget {
 
 class _ListingPropertyPageState extends State<ListingPropertyPage> {
   bool _expanded = false; // Note: This might conflict with local state in widgets if not careful, but looks unused here or used for something else?
-  // Ah, the _FeatureAccordionItem has its own state if not provided.
+  // Ah, the FeatureAccordionItem has its own state if not provided.
   // The variables below are for the section expansions (Show More).
   bool _showAllUnitFeatures = false;
   bool _showAllBuildingFeatures = false;
@@ -476,31 +475,31 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
 
   Widget _buildUnitFeaturesSection() {
     final allFeatures = [
-      _FeatureAccordionItem(
+      FeatureAccordionItem(
         title: "General Info",
         isExpanded: true,
         children: [
-          _FeatureRow(iconPath: ImagePath.availableDateIcon, title: "Available Date", subtitle: "Sep 1, 2025"),
-          _FeatureRow(iconPath: ImagePath.bedIcon, title: "Bedrooms", subtitle: "2 + Den"),
-          _FeatureRow(iconPath: ImagePath.bathroomIcon, title: "Bathrooms", subtitle: "3"),
-          _FeatureRow(iconPath: ImagePath.parkingIcon, title: "Parking garage", subtitle: "01"),
-          _FeatureRow(iconPath: ImagePath.unitLockerIcon, title: "Locker/Storage", subtitle: "01"),
-          _FeatureRow(iconPath: ImagePath.squareFeetIcon, title: "Square feet", subtitle: "1200 sqft."),
-          _FeatureRow(iconPath: ImagePath.propertyConditionIcon, title: "Property Condition", subtitle: "Great", isLast: true),
+          FeatureRow(iconPath: ImagePath.availableDateIcon, title: "Available Date", subtitle: "Sep 1, 2025"),
+          FeatureRow(iconPath: ImagePath.bedIcon, title: "Bedrooms", subtitle: "2 + Den"),
+          FeatureRow(iconPath: ImagePath.bathroomIcon, title: "Bathrooms", subtitle: "3"),
+          FeatureRow(iconPath: ImagePath.parkingIcon, title: "Parking garage", subtitle: "01"),
+          FeatureRow(iconPath: ImagePath.unitLockerIcon, title: "Locker/Storage", subtitle: "01"),
+          FeatureRow(iconPath: ImagePath.squareFeetIcon, title: "Square feet", subtitle: "1200 sqft."),
+          FeatureRow(iconPath: ImagePath.propertyConditionIcon, title: "Property Condition", subtitle: "Great", isLast: true),
         ],
       ),
-      _FeatureAccordionItem(
+      FeatureAccordionItem(
         title: "Living Room",
         isPending: true,
         children: [], // Empty to show Pending
       ),
-      _FeatureAccordionItem(
+      FeatureAccordionItem(
         title: "Kitchen",
         isPending: true,
         children: [], // Empty to show Pending
       ),
-       _FeatureAccordionItem(title: "Bedrooms", isPending: true, children: []),
-       _FeatureAccordionItem(title: "Bathroom", isPending: true, children: [], isLast: true),
+       FeatureAccordionItem(title: "Bedrooms", isPending: true, children: []),
+       FeatureAccordionItem(title: "Bathroom", isPending: true, children: [], isLast: true),
     ];
 
     final displayedFeatures = _showAllUnitFeatures ? allFeatures : allFeatures.take(3).toList();
@@ -558,38 +557,38 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
 
   Widget _buildBuildingFeaturesSection() {
     final allFeatures = [
-      _FeatureAccordionItem(
+      FeatureAccordionItem(
         title: "Property Info",
         isExpanded: true,
         children: [
-          _FeatureRow(iconPath: ImagePath.addressIcon, title: "Address", subtitle: "75 Portland Street"),
-          _FeatureRow(iconPath: ImagePath.cityIcon, title: "City", subtitle: "Toronto"),
-          _FeatureRow(iconPath: ImagePath.provinceIcon, title: "Province", subtitle: "Ontario"),
-          _FeatureRow(iconPath: ImagePath.postalCodeZipIcon, title: "Postal/Zip Code", subtitle: "M5V 2M9"),
-          _FeatureRow(iconPath: ImagePath.countryIcon, title: "Country", subtitle: "Canada"),
-          _FeatureRow(iconPath: ImagePath.categoryIcon, title: "Category", subtitle: "Condominium"),
-          _FeatureRow(iconPath: ImagePath.dateOfConstructionIcon, title: "Date of Construction", subtitle: "2010"),
-          _FeatureRow(iconPath: ImagePath.numberOfFloorsIcon, title: "Number of Floors", subtitle: "06"),
-          _FeatureRow(iconPath: ImagePath.condoCorporationIcon, title: "Condo corporation", subtitle: "TSCC-135"),
-          _FeatureRow(iconPath: ImagePath.buildingNameIcon, title: "Building Name", subtitle: "SeventyFive"),
-          _FeatureRow(iconPath: ImagePath.buildingManagementIcon, title: "Building Management", subtitle: "Del Property Management", isLast: true),
+          FeatureRow(iconPath: ImagePath.addressIcon, title: "Address", subtitle: "75 Portland Street"),
+          FeatureRow(iconPath: ImagePath.cityIcon, title: "City", subtitle: "Toronto"),
+          FeatureRow(iconPath: ImagePath.provinceIcon, title: "Province", subtitle: "Ontario"),
+          FeatureRow(iconPath: ImagePath.postalCodeZipIcon, title: "Postal/Zip Code", subtitle: "M5V 2M9"),
+          FeatureRow(iconPath: ImagePath.countryIcon, title: "Country", subtitle: "Canada"),
+          FeatureRow(iconPath: ImagePath.categoryIcon, title: "Category", subtitle: "Condominium"),
+          FeatureRow(iconPath: ImagePath.dateOfConstructionIcon, title: "Date of Construction", subtitle: "2010"),
+          FeatureRow(iconPath: ImagePath.numberOfFloorsIcon, title: "Number of Floors", subtitle: "06"),
+          FeatureRow(iconPath: ImagePath.condoCorporationIcon, title: "Condo corporation", subtitle: "TSCC-135"),
+          FeatureRow(iconPath: ImagePath.buildingNameIcon, title: "Building Name", subtitle: "SeventyFive"),
+          FeatureRow(iconPath: ImagePath.buildingManagementIcon, title: "Building Management", subtitle: "Del Property Management", isLast: true),
         ],
       ),
-      _FeatureAccordionItem(
+      FeatureAccordionItem(
         title: "Included Utilities",
         isExpanded: true,
         children: [
-          _UtilityRow(iconPath: ImagePath.unitElectricityIcon, title: "Electricity", subtitle: "Provider Name", percentage: 0.85),
-          _UtilityRow(iconPath: ImagePath.unitWaterIcon, title: "Water", subtitle: "Provider Name", percentage: 0.50),
-          _UtilityRow(iconPath: ImagePath.unitGasIcon, title: "Gas", subtitle: "Provider Name", percentage: 0.60),
-          _UtilityRow(iconPath: ImagePath.unitHotWaterTankIcon, title: "Hot water tank", subtitle: "Provider Name", percentage: 0.80),
-          _UtilityRow(iconPath: ImagePath.unitInternetIcon, title: "Internet", subtitle: "Provider Name", percentage: 1.0),
-          _UtilityRow(iconPath: ImagePath.unitCableTVIcon, title: "Cable TV", subtitle: "Provider Name", percentage: 0.0, isLast: true),
+          UtilityRow(iconPath: ImagePath.unitElectricityIcon, title: "Electricity", subtitle: "Provider Name", percentage: 0.85),
+          UtilityRow(iconPath: ImagePath.unitWaterIcon, title: "Water", subtitle: "Provider Name", percentage: 0.50),
+          UtilityRow(iconPath: ImagePath.unitGasIcon, title: "Gas", subtitle: "Provider Name", percentage: 0.60),
+          UtilityRow(iconPath: ImagePath.unitHotWaterTankIcon, title: "Hot water tank", subtitle: "Provider Name", percentage: 0.80),
+          UtilityRow(iconPath: ImagePath.unitInternetIcon, title: "Internet", subtitle: "Provider Name", percentage: 1.0),
+          UtilityRow(iconPath: ImagePath.unitCableTVIcon, title: "Cable TV", subtitle: "Provider Name", percentage: 0.0, isLast: true),
         ],
       ),
-      _FeatureAccordionItem(title: "Parking & Transportation", isPending: true, children: []),
-      _FeatureAccordionItem(title: "Outdoor Amenities", isPending: true, children: []),
-      _FeatureAccordionItem(title: "Recreational Amenities", isPending: true, children: [], isLast: true),
+      FeatureAccordionItem(title: "Parking & Transportation", isPending: true, children: []),
+      FeatureAccordionItem(title: "Outdoor Amenities", isPending: true, children: []),
+      FeatureAccordionItem(title: "Recreational Amenities", isPending: true, children: [], isLast: true),
     ];
 
     final displayedFeatures = _showAllBuildingFeatures ? allFeatures : allFeatures.take(3).toList();
@@ -745,235 +744,6 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _FeatureAccordionItem extends StatefulWidget {
-  final String title;
-  final List<Widget> children;
-  final bool isExpanded; // Initial state
-  final VoidCallback? onToggle;
-  final bool isLast;
-  final bool isPending; // Shows "Pending" badge
-
-  const _FeatureAccordionItem({
-    required this.title,
-    required this.children,
-    this.isExpanded = false,
-    this.onToggle,
-    this.isLast = false,
-    this.isPending = false,
-  });
-
-  @override
-  State<_FeatureAccordionItem> createState() => _FeatureAccordionItemState();
-}
-
-class _FeatureAccordionItemState extends State<_FeatureAccordionItem> {
-  late bool _expanded;
-
-  @override
-  void initState() {
-    super.initState();
-    _expanded = widget.isExpanded;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // Build the content - either children or pending message
-    Widget contentWidget;
-    if (widget.children.isEmpty && widget.isPending) {
-      // Show Pending message inside the accordion when no children
-      contentWidget = Container(
-        padding: EdgeInsets.all(16.w),
-        margin: EdgeInsets.only(bottom: 8.h),
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFF3CD), // Light orange/yellow background
-          borderRadius: BorderRadius.circular(8.r),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.hourglass_empty,
-              color: const Color(0xFFD97706),
-              size: 18.w,
-            ),
-            8.horizontalSpace,
-            Text(
-              "Pending",
-              style: AppTextStyleSU.medium14(const Color(0xFFD97706)),
-            ),
-          ],
-        ),
-      );
-    } else {
-      contentWidget = Column(children: widget.children);
-    }
-
-    return AnimatedCrossFade(
-      firstChild: _buildHeader(isExpanded: false),
-      secondChild: Column(
-        children: [
-          _buildHeader(isExpanded: true),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: contentWidget,
-          ),
-          if (!widget.isLast) ...[
-             24.verticalSpace,
-          ] else ...[
-             16.verticalSpace, 
-          ]
-        ],
-      ),
-      crossFadeState: _expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-      duration: const Duration(milliseconds: 300),
-    );
-  }
-
-  Widget _buildHeader({required bool isExpanded}) {
-    return GestureDetector(
-      onTap: () {
-        if (widget.onToggle != null) {
-          widget.onToggle!();
-        } else {
-          setState(() {
-            _expanded = !_expanded;
-          });
-        }
-      },
-      child: Container(
-        color: Colors.transparent, // Hit test
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              widget.title,
-              style: AppTextStyleSU.medium16(AppColors.primaryColor).copyWith(fontSize: 16.sp),
-            ),
-            Icon(
-              isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-              color: AppColors.primaryColor,
-              size: 24.w, 
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _FeatureRow extends StatelessWidget {
-  final String iconPath;
-  final String title;
-  final String subtitle;
-  final bool isLast;
-
-  const _FeatureRow({
-    required this.iconPath,
-    required this.title,
-    required this.subtitle,
-    this.isLast = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: isLast ? 0 : 24.h),
-      child: Row(
-        children: [
-           // Icon Container
-           SvgPicture.asset(
-              iconPath,
-              width: 24.w,
-              height: 24.h,
-              colorFilter: ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
-           ),
-           16.horizontalSpace,
-           Expanded(
-             child: Column(
-               crossAxisAlignment: CrossAxisAlignment.start,
-               children: [
-                 Text(
-                   title,
-                   style: AppTextStyleSU.medium16(AppColors.primaryColor).copyWith(height: 1.25), 
-                 ),
-                 2.verticalSpace,
-                 Text(
-                   subtitle,
-                   style: AppTextStyleSU.regular14(const Color(0xFF6A7282)).copyWith(height: 1.29),
-                 ),
-               ],
-             ),
-           )
-        ],
-      ),
-    );
-  }
-}
-
-class _UtilityRow extends StatelessWidget {
-  final String iconPath;
-  final String title;
-  final String subtitle;
-  final double percentage;
-  final bool isLast;
-
-  const _UtilityRow({
-    required this.iconPath,
-    required this.title,
-    required this.subtitle,
-    required this.percentage,
-    this.isLast = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: isLast ? 0 : 24.h),
-      child: Row(
-        children: [
-           // Icon Container
-           SvgPicture.asset(
-              iconPath,
-              width: 24.w,
-              height: 24.h,
-              colorFilter: ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
-           ),
-           16.horizontalSpace,
-           Expanded(
-             child: Column(
-               crossAxisAlignment: CrossAxisAlignment.start,
-               children: [
-                 Text(
-                   title,
-                   style: AppTextStyleSU.medium16(AppColors.primaryColor).copyWith(height: 1.25), 
-                 ),
-                 2.verticalSpace,
-                 Text(
-                   subtitle,
-                   style: AppTextStyleSU.regular14(const Color(0xFF6A7282)).copyWith(height: 1.29),
-                 ),
-               ],
-             ),
-           ),
-           CircularPercentIndicator(
-              radius: 20.r,
-              lineWidth: 3.0,
-              percent: percentage,
-              center: Text(
-                "${(percentage * 100).toInt()}%",
-                 style: AppTextStyleSU.semiBold10(AppColors.primaryColor), // Using small font for inside circle
-              ),
-              progressColor: AppColors.primaryColor,
-              backgroundColor: const Color(0xFFF3F4F6),
-              circularStrokeCap: CircularStrokeCap.round,
-            ),
-        ],
-      ),
     );
   }
 }
