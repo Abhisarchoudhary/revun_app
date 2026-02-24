@@ -24,10 +24,18 @@ class DenPage extends StatefulWidget {
 }
 
 class _DenPageState extends State<DenPage> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     context.read<AddPropertyCubit>().initDenInfo(isEditMode: widget.isEditMode);
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -46,12 +54,11 @@ class _DenPageState extends State<DenPage> {
           return Column(
             children: [
               // Page step navigator
-              if (!widget.isEditMode)
-                PageStepNavigator(
-                  currentStep: DetailedInfoStep.den,
-                  state: state,
-                  isEditMode: widget.isEditMode,
-                ),
+              PageStepNavigator(
+                currentStep: DetailedInfoStep.den,
+                state: state,
+                isEditMode: widget.isEditMode,
+              ),
               // Fixed header section (title + image)
               8.verticalSpace,
               Padding(
@@ -114,191 +121,203 @@ class _DenPageState extends State<DenPage> {
               ),
               // Scrollable options section
               Expanded(
-                child: ListView(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  children: [
-                    16.verticalSpace,
-                    // Den as bedroom
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.denIcon,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        12.horizontalSpace,
-                        Text(
-                          "Den as bedroom",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.6,
-                          ),
-                        ),
-                        const Spacer(),
-                        SizedBox(
-                          width: 180.w,
-                          height: 40.h,
-                          child: _buildDenAsBedroomDropdown(state),
-                        ),
-                      ],
-                    ),
-                    16.verticalSpace,
-                    // Flooring
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.flooring,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        12.horizontalSpace,
-                        Text(
-                          "Flooring",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.6,
-                          ),
-                        ),
-                        const Spacer(),
-                        SizedBox(
-                          width: 180.w,
-                          height: 40.h,
-                          child: _buildFlooringDropdown(state),
-                        ),
-                      ],
-                    ),
-                    16.verticalSpace,
-                    // Closets
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.closetsIcon,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        12.horizontalSpace,
-                        Text(
-                          "Closets",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.6,
-                          ),
-                        ),
-                        const Spacer(),
-                        SizedBox(
-                          width: 180.w,
-                          height: 40.h,
-                          child: _buildClosetsDropdown(state),
-                        ),
-                      ],
-                    ),
-                    16.verticalSpace,
-                    // Fireplace
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.fireplace,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        12.horizontalSpace,
-                        Text(
-                          "Fireplace",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.6,
-                          ),
-                        ),
-                        const Spacer(),
-                        SizedBox(
-                          width: 180.w,
-                          height: 40.h,
-                          child: _buildFireplaceDropdown(state),
-                        ),
-                      ],
-                    ),
-                    16.verticalSpace,
-                    // Windows
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.windowsIcon,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        12.horizontalSpace,
-                        Text(
-                          "Windows",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.6,
-                          ),
-                        ),
-                        const Spacer(),
-                        SizedBox(
-                          width: 180.w,
-                          height: 40.h,
-                          child: _buildWindowsDropdown(state),
-                        ),
-                      ],
-                    ),
-                    16.verticalSpace,
-                    // Included furniture
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.furniture,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        12.horizontalSpace,
-                        Text(
-                          "Included furniture",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.6,
-                          ),
-                        ),
-                        const Spacer(),
-                        if (state.denInfoState?.totalSelectedFurnitureItems !=
-                                0 &&
-                            state.denInfoState != null) ...[
-                          Container(
+                child: RawScrollbar(
+                  controller: _scrollController,
+                  thumbColor: AppColors.primaryColor,
+                  radius: Radius.circular(8.r),
+                  thickness: 4.w,
+                  child: ListView(
+                    controller: _scrollController,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    children: [
+                      16.verticalSpace,
+                      // Den as bedroom
+                      Row(
+                        children: [
+                          SvgIcon(
+                            assetPath: ImagePath.denIcon,
                             height: 24.h,
                             width: 24.w,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF3F4F6),
-                              borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Den as bedroom",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryColor,
+                              textHeight: 1.6,
                             ),
-                            child: Center(
-                              child: Text(
-                                "${state.denInfoState?.totalSelectedFurnitureItems.addPrefixzero}",
-                                style: AppTextStyleSU.regular14(
-                                  AppColors.primaryColor,
+                          ),
+                          const Spacer(),
+                          SizedBox(
+                            width: 180.w,
+                            height: 40.h,
+                            child: _buildDenAsBedroomDropdown(state),
+                          ),
+                        ],
+                      ),
+                      16.verticalSpace,
+                      // Flooring
+                      Row(
+                        children: [
+                          SvgIcon(
+                            assetPath: ImagePath.flooring,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Flooring",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryColor,
+                              textHeight: 1.6,
+                            ),
+                          ),
+                          const Spacer(),
+                          SizedBox(
+                            width: 180.w,
+                            height: 40.h,
+                            child: _buildFlooringDropdown(state),
+                          ),
+                        ],
+                      ),
+                      16.verticalSpace,
+                      // Closets
+                      Row(
+                        children: [
+                          SvgIcon(
+                            assetPath: ImagePath.closetsIcon,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Closets",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryColor,
+                              textHeight: 1.6,
+                            ),
+                          ),
+                          const Spacer(),
+                          SizedBox(
+                            width: 180.w,
+                            height: 40.h,
+                            child: _buildClosetsDropdown(state),
+                          ),
+                        ],
+                      ),
+                      16.verticalSpace,
+                      // Fireplace
+                      Row(
+                        children: [
+                          SvgIcon(
+                            assetPath: ImagePath.fireplace,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Fireplace",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryColor,
+                              textHeight: 1.6,
+                            ),
+                          ),
+                          const Spacer(),
+                          SizedBox(
+                            width: 180.w,
+                            height: 40.h,
+                            child: _buildFireplaceDropdown(state),
+                          ),
+                        ],
+                      ),
+                      16.verticalSpace,
+                      // Windows
+                      Row(
+                        children: [
+                          SvgIcon(
+                            assetPath: ImagePath.windowsIcon,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Windows",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryColor,
+                              textHeight: 1.6,
+                            ),
+                          ),
+                          const Spacer(),
+                          SizedBox(
+                            width: 180.w,
+                            height: 40.h,
+                            child: _buildWindowsDropdown(state),
+                          ),
+                        ],
+                      ),
+                      16.verticalSpace,
+                      // Included furniture
+                      Row(
+                        children: [
+                          SvgIcon(
+                            assetPath: ImagePath.furniture,
+                            height: 24.h,
+                            width: 24.w,
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Included furniture",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryColor,
+                              textHeight: 1.6,
+                            ),
+                          ),
+                          const Spacer(),
+                          if (state.denInfoState?.totalSelectedFurnitureItems !=
+                                  0 &&
+                              state.denInfoState != null) ...[
+                            Container(
+                              height: 24.h,
+                              width: 24.w,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF3F4F6),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "${state.denInfoState?.totalSelectedFurnitureItems.addPrefixzero}",
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.primaryColor,
+                                  ),
                                 ),
+                              ),
+                            ),
+                          ],
+                          InkWell(
+                            onTap: () {
+                              context
+                                  .read<AddPropertyCubit>()
+                                  .denIncludedFurnitureClicked();
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                16.w,
+                                12.h,
+                                8.w,
+                                12.h,
+                              ),
+                              child: SvgIcon(
+                                assetPath: ImagePath.rightArrow,
+                                height: 12.h,
+                                width: 7.w,
                               ),
                             ),
                           ),
                         ],
-                        InkWell(
-                          onTap: () {
-                            context
-                                .read<AddPropertyCubit>()
-                                .denIncludedFurnitureClicked();
-                          },
-                          child: Padding(
-                            padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 12.h),
-                            child: SvgIcon(
-                              assetPath: ImagePath.rightArrow,
-                              height: 12.h,
-                              width: 7.w,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    24.verticalSpace,
-                  ],
+                      ),
+                      24.verticalSpace,
+                    ],
+                  ),
                 ),
               ),
               // Bottom section with buttons and progress
@@ -347,13 +366,14 @@ class _DenPageState extends State<DenPage> {
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    if (!widget.isEditMode)
-                      PercentageStepIndicator(
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      const PercentageStepIndicator(
                         totalSteps: 6,
                         currentStep: 3,
                         percentageCompleted: 50,
                       ),
+                    ],
                     24.verticalSpace,
                   ],
                 ),
