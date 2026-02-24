@@ -14,7 +14,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class LaundryPage extends StatefulWidget {
-  const LaundryPage({super.key});
+  final bool isEditMode;
+  const LaundryPage({super.key, this.isEditMode = false});
 
   @override
   State<LaundryPage> createState() => _LaundryPageState();
@@ -23,7 +24,9 @@ class LaundryPage extends StatefulWidget {
 class _LaundryPageState extends State<LaundryPage> {
   @override
   void initState() {
-    context.read<AddPropertyCubit>().initLaundryInfoState();
+    context.read<AddPropertyCubit>().initLaundryInfoState(
+      isEditMode: widget.isEditMode,
+    );
     super.initState();
   }
 
@@ -46,6 +49,7 @@ class _LaundryPageState extends State<LaundryPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.laundry,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed header section (title + image with overlay)
               8.verticalSpace,
@@ -77,7 +81,7 @@ class _LaundryPageState extends State<LaundryPage> {
               // Image Section with Overlay
               Stack(
                 children: [
-                   220.verticalSpace,
+                  220.verticalSpace,
                   Image.asset(
                     ImagePath.laundryImage,
                     height: 200.h,
@@ -146,8 +150,7 @@ class _LaundryPageState extends State<LaundryPage> {
                         padding: EdgeInsets.zero,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount:
-                            state.laundryInfoState!.appliances!.length,
+                        itemCount: state.laundryInfoState!.appliances!.length,
                         separatorBuilder: (context, index) => 8.verticalSpace,
                         itemBuilder: (context, index) {
                           final item =
@@ -197,24 +200,29 @@ class _LaundryPageState extends State<LaundryPage> {
                                     width: 20.w, // Reduced size
                                     height: 20.h, // Reduced size
                                     decoration: BoxDecoration(
-                                      color: item.isSelected
-                                          ? AppColors.primaryColor
-                                          : Colors.transparent,
+                                      color:
+                                          item.isSelected
+                                              ? AppColors.primaryColor
+                                              : Colors.transparent,
                                       borderRadius: BorderRadius.circular(4.r),
                                       border: Border.all(
-                                        color: item.isSelected
-                                            ? AppColors.primaryColor
-                                            : const Color(0xFF4B5563), // Darker Gray (600)
+                                        color:
+                                            item.isSelected
+                                                ? AppColors.primaryColor
+                                                : const Color(
+                                                  0xFF4B5563,
+                                                ), // Darker Gray (600)
                                         width: 1.7,
                                       ),
                                     ),
-                                    child: item.isSelected
-                                        ? Icon(
-                                            Icons.check,
-                                            size: 14.w, // Reduced icon size
-                                            color: Colors.white,
-                                          )
-                                        : null,
+                                    child:
+                                        item.isSelected
+                                            ? Icon(
+                                              Icons.check,
+                                              size: 14.w, // Reduced icon size
+                                              color: Colors.white,
+                                            )
+                                            : null,
                                   ),
                                 ],
                               ),
@@ -229,57 +237,59 @@ class _LaundryPageState extends State<LaundryPage> {
               // Bottom Section
               Container(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                ),
+                decoration: const BoxDecoration(color: Colors.white),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                      Row(
-                        children: [
-                          AppCommonButtonContainer(
+                    Row(
+                      children: [
+                        AppCommonButtonContainer(
+                          height: 50.h,
+                          width: 102.w,
+                          text: "Skip",
+                          onPressed: () {
+                            context.read<AddPropertyCubit>().laundrySkipClicked(
+                              isEditMode: widget.isEditMode,
+                            );
+                          },
+                          borderRadius: BorderRadius.circular(16.r),
+                          backgroundColor: AppColors.textWhiteColor,
+                          borderColor: AppColors.primaryColor,
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.primaryColor,
+                            textHeight: 18 / 16,
+                          ),
+                        ),
+                        16.horizontalSpace,
+                        Expanded(
+                          child: AppCommonButtonContainer(
                             height: 50.h,
-                            width: 102.w,
-                            text: "Skip",
+                            text: widget.isEditMode ? "Save" : "Next",
+                            // Enabled if any item is selected
+                            isDisabled:
+                                (state.laundryInfoState?.totalSelectedItems ??
+                                    0) ==
+                                0,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
-                                  .laundrySkipClicked();
+                                  .laundrySaveClicked(
+                                    isEditMode: widget.isEditMode,
+                                  );
                             },
                             borderRadius: BorderRadius.circular(16.r),
-                            backgroundColor: AppColors.textWhiteColor,
-                            borderColor: AppColors.primaryColor,
-                            fontStyle: AppTextStyleSU.semiBold16(
-                              AppColors.primaryColor,
-                              textHeight: 18 / 16,
-                            ),
                           ),
-                          16.horizontalSpace,
-                          Expanded(
-                            child: AppCommonButtonContainer(
-                              height: 50.h,
-                              text: "Save",
-                              // Enabled if any item is selected
-                              isDisabled: (state.laundryInfoState
-                                          ?.totalSelectedItems ??
-                                      0) ==
-                                  0,
-                              onPressed: () {
-                                context
-                                    .read<AddPropertyCubit>()
-                                    .laundrySaveClicked();
-                              },
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                          ),
-                        ],
-                      ),
-                    16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 50,
+                        ),
+                      ],
                     ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 50,
+                      ),
+                    ],
                   ],
                 ),
               ),

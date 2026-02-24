@@ -11,6 +11,7 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/app_pages/add_property/pages/schedule/schedule_success_dialog.dart';
 
 class ScheduleConfirmationPage extends StatelessWidget {
   final String callType; // 'Voice Call' or 'Video Call'
@@ -326,7 +327,25 @@ class ScheduleConfirmationPage extends StatelessWidget {
             text: "Schedule",
             height: 50.h,
             onPressed: () {
-              _showSuccessDialog(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BottomNavigationBarView(
+                    initialIndex: 4,
+                    pages: [
+                      PropertiesView(),
+                      Center(child: Text("Page in under build...")),
+                      Center(child: Text("Page in under build...")),
+                      ChatView(),
+                      PropertyDashboardPage(),
+                    ],
+                    onPageLoadDialog: (context) => ScheduleSuccessDialog(
+                      callImagePath: callImagePath,
+                      selectedDate: selectedDate,
+                    ),
+                  ),
+                ),
+              );
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
@@ -359,174 +378,5 @@ class ScheduleConfirmationPage extends StatelessWidget {
     );
   }
 
-  void _showSuccessDialog(BuildContext context) {
-    final formattedDate = DateFormat('EEEE, MMMM d, yyyy').format(selectedDate);
 
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return Dialog(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24.r),
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Padding(
-            padding: EdgeInsets.all(20.w),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Title: "Woohoo!!!"
-                Text(
-                  'Woohoo!!!',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyleSU.semiBold24(
-                    AppColors.primaryColor,
-                    textHeight: 24 / 24,
-                  ),
-                ),
-                24.verticalSpace,
-
-                // Subtitle: "Event scheduled successfully"
-                Text(
-                  'Event scheduled successfully',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyleSU.semiBold18(
-                    AppColors.primaryColor,
-                    textHeight: 20 / 18,
-                  ),
-                ),
-                24.verticalSpace,
-
-                // Image: 134x100, border-radius 16
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(16.r),
-                  child: Image.asset(
-                    callImagePath,
-                    width: 134.w,
-                    height: 100.h,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                  ),
-                ),
-                24.verticalSpace,
-
-                // Body text with bold date
-                RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    style: AppTextStyleSU.regular16(
-                      AppColors.primaryColor,
-                      textHeight: 20 / 16,
-                    ),
-                    children: [
-                      const TextSpan(text: 'Starting '),
-                      TextSpan(
-                        text: formattedDate,
-                        style: AppTextStyleSU.semiBold16(
-                          AppColors.primaryColor,
-                          textHeight: 20 / 16,
-                        ),
-                      ),
-                      const TextSpan(
-                        text:
-                            ", you'll receive a push notification and a text reminder, based on your app settings.",
-                      ),
-                    ],
-                  ),
-                ),
-                24.verticalSpace,
-
-                // Buttons row: Events | Done
-                Row(
-                  children: [
-                    // Events button
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  BottomNavigationBarView(
-                                    initialIndex: 4,
-                                    pages: [
-                                      PropertiesView(),
-                                      Center(child: Text("Page in under build...")),
-                                      Center(child: Text("Page in under build...")),
-                                      ChatView(),
-                                      PropertyDashboardPage(),
-                                    ],
-                                  ),
-                            ),
-                            (route) => false,
-                          );
-                        },
-                        child: Container(
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            'Events',
-                            style: AppTextStyleSU.semiBold18(
-                              AppColors.primaryColor,
-                              textHeight: 18 / 18,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    24.horizontalSpace,
-                    // Done button
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  BottomNavigationBarView(
-                                    initialIndex: 4,
-                                    pages: [
-                                      PropertiesView(),
-                                      Center(child: Text("Page in under build...")),
-                                      Center(child: Text("Page in under build...")),
-                                      ChatView(),
-                                      PropertyDashboardPage(),
-                                    ],
-                                  ),
-                            ),
-                            (route) => false,
-                          );
-                        },
-                        child: Container(
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            'Done',
-                            style: AppTextStyleSU.semiBold18(
-                              AppColors.primaryColor,
-                              textHeight: 18 / 18,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 }

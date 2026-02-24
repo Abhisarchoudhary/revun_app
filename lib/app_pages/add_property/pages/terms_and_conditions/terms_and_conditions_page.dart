@@ -38,23 +38,25 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                 children: [
                   8.verticalSpace,
                   // Content Container
-                  Stack(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        constraints: BoxConstraints(
-                          maxHeight: _isExpanded ? double.infinity : 560.h,
-                        ),
-                        margin: EdgeInsets.only(bottom: 24.h),
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                        child: _isExpanded
+                  Container(
+                    width: double.infinity,
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(
+                          color: const Color(0xFFF3F4F6), width: 1.5),
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [
+                        _isExpanded
                             ? _buildTermsContent()
-                            : SizedBox.expand(
+                            : Container(
+                                constraints: BoxConstraints(
+                                  maxHeight: 540.h,
+                                ),
                                 child: ClipRect(
                                   child: OverflowBox(
                                     minHeight: 0,
@@ -64,44 +66,31 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                                   ),
                                 ),
                               ),
-                      ),
-                      // Gradient overlay removed for cleaner appearance
-                      // Button
-                      Positioned(
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        child: Center(
-                          child: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                _isExpanded = !_isExpanded;
-                                if (!_isExpanded) {
+                        // Button
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _isExpanded = !_isExpanded;
+                               if (!_isExpanded) {
                                   _scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
                                 }
-                              });
-                            },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.9), // Slightly transparent or blur
-                                borderRadius: BorderRadius.circular(20.r),
-                                // Blur effect is implicit if backdrop filter used, but prompt says "backdrop-filter: blur(2px)"
-                                // Standard Container doesn't support backdrop filter directly, need BackdropFilter widget.
-                                // But placing it here over white bg is invisible.
-                                // I'll just use white background as per common pattern.
-                              ),
-                              child: Text(
-                                _isExpanded ? "Show Less" : "Show More",
-                                style: AppTextStyleSU.semiBold16(
-                                  AppColors.primaryColor, // Dark Blue #001D3D technically
-                                ),
+                            });
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.only(top: 16.h),
+                            color: Colors.white,
+                            alignment: Alignment.center,
+                            child: Text(
+                              _isExpanded ? "Show Less" : "Show More",
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.primaryColor,
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -137,7 +126,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                  ),
                  12.verticalSpace,
                  _buildProgressBar(),
-                 16.verticalSpace,
+                 4.verticalSpace,
                ],
              ),
           ),
@@ -152,7 +141,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
       children: [
         Text(
           title,
-          style: AppTextStyleSU.bold18(
+          style: AppTextStyleSU.semiBold18(
             AppColors.primaryColor,
           ),
         ),
@@ -163,7 +152,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
             AppColors.primaryColor,
             textHeight: 1.4,
           ),
-          textAlign: TextAlign.justify,
+          textAlign: TextAlign.left,
         ),
         16.verticalSpace,
       ],
@@ -177,7 +166,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
         // Property Access Agreement heading
         Text(
           "Property Access Agreement",
-          style: AppTextStyleSU.bold18(
+          style: AppTextStyleSU.semiBold18(
             const Color(0xFF005CE6),
           ),
         ),

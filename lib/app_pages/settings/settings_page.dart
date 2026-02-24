@@ -1,14 +1,22 @@
 import 'dart:ui';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/services/incoming_call_service.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:stream_video_flutter/stream_video_flutter.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
@@ -17,81 +25,225 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppbar(title: "Settings"),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          _menuItem(
-            "Account Details",
-            ImagePath.settingsAccountIcon,
-            onTap: () {
-              NavigationService.navigateTo(AppRoutes.accountDetailPage);
-            },
-          ),
-          _menuItem(
-            "Notifications",
-            ImagePath.settingsNotificationIcon,
-            onTap: () {
-              NavigationService.navigateTo(AppRoutes.notificationPage);
-            },
-          ),
-          _menuItem(
-            "Security",
-            ImagePath.settingsSecurityIcon,
-            onTap: () {
-              NavigationService.navigateTo(AppRoutes.privacyPage);
-            },
-          ),
-          _menuItem("Wallet", ImagePath.settingsWalletIcon),
-          _menuItem(
-            "Media",
-            ImagePath.settingsMediaIcon,
-            onTap: () {
-              NavigationService.navigateTo(AppRoutes.mediaSettingsPage);
-            },
-          ),
-          _menuItem(
-            "Help & feedback",
-            ImagePath.settingsSupportIcon,
-            onTap: () {
-              NavigationService.navigateTo(AppRoutes.helpAndFeedbackPage);
-            },
-          ),
-          // _menuItem(
-          //   "Accessibility",
-          //   ImagePath.settingsSupportIcon,
-          //   onTap: () {
-          //     NavigationService.navigateTo(AppRoutes.assessibilityPage);
-          //   },
-          // ),
-          _menuItem(
-            "About RYPM",
-            ImagePath.logoIcon,
-            onTap: () {
-              //                 MaterialPageRoute(
-              //     builder: (context) => ProfilePictureCameraView(),
-              //   ),
-              // );
-              NavigationService.navigateTo(AppRoutes.aboutPage);
-            },
-          ),
-          _menuItem(
-            "Invite a Friend",
-            ImagePath.settingsReferIcon,
-            onTap: () {
-              showDialog(
-                context: context,
-                barrierColor: Colors.black.withValues(alpha: 0.7),
-                builder: (context) => ReferEarnDialog(),
-              );
-            },
-          ),
-          14.verticalSpace,
-          Text("Logout", style: AppTextStyleSU.regular18(AppColors.errorColor)),
-        ],
+    return FeatureOnboardingOverlay(
+      preferencesKey: PreferencesKeys.settingsOnboardingSeen,
+      pages: _settingsOnboardingPages(),
+      child: Scaffold(
+        appBar: CommonAppbar(title: "Settings"),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _menuItem(
+              "Account Details",
+              ImagePath.settingsAccountIcon,
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.accountDetailPage);
+              },
+            ),
+            _menuItem(
+              "Notifications",
+              ImagePath.settingsNotificationIcon,
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.notificationPage);
+              },
+            ),
+            _menuItem(
+              "Security",
+              ImagePath.settingsSecurityIcon,
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.privacyPage);
+              },
+            ),
+            _menuItem("Wallet", ImagePath.settingsWalletIcon),
+            _menuItem(
+              "Media",
+              ImagePath.settingsMediaIcon,
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.mediaSettingsPage);
+              },
+            ),
+            _menuItem(
+              "Help & feedback",
+              ImagePath.settingsSupportIcon,
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.helpAndFeedbackPage);
+              },
+            ),
+            // _menuItem(
+            //   "Accessibility",
+            //   ImagePath.settingsSupportIcon,
+            //   onTap: () {
+            //     NavigationService.navigateTo(AppRoutes.assessibilityPage);
+            //   },
+            // ),
+            _menuItem(
+              "About RYPM",
+              ImagePath.logoIcon,
+              onTap: () {
+                NavigationService.navigateTo(AppRoutes.aboutPage);
+              },
+            ),
+            _menuItem(
+              "Invite a Friend",
+              ImagePath.settingsReferIcon,
+              onTap: () {
+                showDialog(
+                  context: context,
+                  barrierColor: Colors.black.withValues(alpha: 0.7),
+                  builder: (context) => ReferEarnDialog(),
+                );
+              },
+            ),
+            14.verticalSpace,
+            GestureDetector(
+              onTap: () => _showLogoutDialog(context),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Text(
+                  "Logout",
+                  style: AppTextStyleSU.regular18(AppColors.errorColor),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  List<OnboardingPageData> _settingsOnboardingPages() {
+    const assetPath = 'assets/tutorial/settings';
+    return [
+      OnboardingPageData(
+        title: 'Get instant help',
+        description:
+            'You can get the answers to your questions instantly through FAQs.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'One step at a time',
+        description:
+            'Our guided FAQs will help you solve any problems you have on app.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Your feedback is important',
+        description:
+            'We conduct occasional feedback surveys to understand your needs & problems.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Personalized help',
+        description:
+            'Get help from our customer care team on any questions you have.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Disputes are resolved',
+        description:
+            'Resolving disputes is extremely important to us. Feel free to lodge one & we will back you!',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Track your case',
+        description:
+            'Everything you need to know about your dispute case, status, case ID, case manager, and more.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(
+            'Logout',
+            style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+          ),
+          content: Text(
+            'Are you sure you want to logout?',
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                'Cancel',
+                style: AppTextStyleSU.medium14(AppColors.primaryColor),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+                _performLogout(context);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.errorColor,
+              ),
+              child: Text(
+                'Logout',
+                style: AppTextStyleSU.medium14(Colors.white),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _performLogout(BuildContext context) async {
+    try {
+      // Disconnect Stream Chat & Video clients.
+      // ChatCubit is scoped under BottomNavigationBarView, so it may
+      // not be accessible from this route's context.
+      try {
+        await context.read<ChatCubit>().disconnectChat();
+      } catch (_) {
+        // ChatCubit not in widget tree — clean up directly
+        IncomingCallService.instance.dispose();
+        await StreamVideo.reset(disconnect: true);
+      }
+
+      // Sign out from Firebase
+      await FirebaseAuth.instance.signOut();
+
+      // Clear stored preferences (token, etc.)
+      await PreferencesManager.clear();
+
+      // Reset global token variable
+      token = null;
+
+      // Navigate to splash (which redirects to login)
+      NavigationService.navigateToAndRemoveAll(AppRoutes.splash);
+    } catch (e) {
+      debugPrint('Logout error: $e');
+      if (context.mounted) {
+        ShowAppMessage.showToast(
+          'Failed to logout. Please try again.',
+          type: ToastType.error,
+        );
+      }
+    }
   }
 }
 

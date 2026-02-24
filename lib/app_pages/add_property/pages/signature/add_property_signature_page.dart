@@ -5,6 +5,8 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
 
@@ -251,6 +253,7 @@ class _AddPropertySignaturePageState extends State<AddPropertySignaturePage> {
             text: "Next",
             height: 50.h,
             onPressed: () {
+              context.read<AddPropertyCubit>().initKeyAccess();
               Navigator.push(
                 context,
                 MaterialPageRoute(

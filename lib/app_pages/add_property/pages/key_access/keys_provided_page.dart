@@ -17,9 +17,12 @@ import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/propert
 import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
 import 'package:rypm_app/app_pages/chat/chat_view.dart';
 import 'package:rypm_app/app_pages/properties/properties_view.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/property_listed_dialog.dart';
 
 class KeysProvidedPage extends StatefulWidget {
-  const KeysProvidedPage({super.key});
+  final bool isEditMode;
+
+  const KeysProvidedPage({super.key, this.isEditMode = false});
 
   @override
   State<KeysProvidedPage> createState() => _KeysProvidedPageState();
@@ -31,14 +34,14 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
     return Scaffold(
       appBar: CommonAppbar(title: "Keys Provided"),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
-          builder: (context, state) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
+        builder: (context, state) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       8.verticalSpace,
@@ -146,7 +149,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                   ),
                                   SizedBox(
                                     height: 40.h,
-                                    width: 148.w,
+                                    width: 110.w,
                                     child: Row(
                                       children: [
                                         12.horizontalSpace,
@@ -154,9 +157,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                           onTap: () {
                                             context
                                                 .read<AddPropertyCubit>()
-                                                .removeKeyLocation(
-                                                  itemIndex,
-                                                );
+                                                .removeKeyLocation(itemIndex);
                                           },
                                           child: SvgIcon(
                                             assetPath: ImagePath.minusIcon,
@@ -202,211 +203,66 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                     ],
                   ),
                 ),
-                ),
-                // Bottom section matching KeyAccessPage
-                Container(
-                  height: 110.h,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                  ),
-                  child: Column(
-                    children: [
-                      12.verticalSpace,
-                      AppCommonButtonContainer(
-                        text: "Next",
-                        height: 50.h,
-                        isDisabled: false,
-                        onPressed: () {
-                          _showCongratulationsDialog();
-                        },
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
+              ),
+              // Bottom section matching KeyAccessPage
+              Container(
+                height: 110.h,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                decoration: const BoxDecoration(color: Colors.white),
+                child: Column(
+                  children: [
+                    12.verticalSpace,
+                    AppCommonButtonContainer(
+                      text: widget.isEditMode ? "Save" : "Next",
+                      height: 50.h,
+                      isDisabled: false,
+                      onPressed: () {
+                        if (widget.isEditMode) {
+                          Navigator.of(context).popUntil((route) {
+                            return route.isFirst ||
+                                route.settings.name ==
+                                    'EditPropertyDetailsPage';
+                          });
+                        } else {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => BottomNavigationBarView(
+                                    initialIndex: 4,
+                                    pages: [
+                                      PropertiesView(),
+                                      Center(
+                                        child: Text("Page in under build..."),
+                                      ),
+                                      Center(
+                                        child: Text("Page in under build..."),
+                                      ),
+                                      ChatView(),
+                                      PropertyDashboardPage(),
+                                    ],
+                                    onPageLoadDialog:
+                                        (context) =>
+                                            const PropertyListedDialog(),
+                                  ),
+                            ),
+                          );
+                        }
+                      },
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    if (!widget.isEditMode) ...[
                       12.verticalSpace,
                       _buildProgressBar(),
                       16.verticalSpace,
                     ],
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      );
-  }
-
-  void _showCongratulationsDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-
-      builder: (BuildContext dialogContext) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24.r),
-          ),
-          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Container(
-            width: 361.w,
-            padding: EdgeInsets.all(20.w),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24.r),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Title
-                Text(
-                  "Congratulations!",
-                  textAlign: TextAlign.center,
-                  style: AppTextStyleSU.semiBold24(
-                    AppColors.primaryColor,
-                  ),
-                ),
-                24.verticalSpace,
-                // Subtitle
-                Text(
-                  "Your property has been listed!",
-                  textAlign: TextAlign.center,
-                  style: AppTextStyleSU.semiBold18(
-                    AppColors.primaryColor,
-                  ),
-                ),
-                24.verticalSpace,
-                // Image
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8.r),
-                  child: Image.asset(
-                    ImagePath.livingSpaceImage,
-                    width: 321.w,
-                    height: 248.h,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                24.verticalSpace,
-                // Body Text
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w),
-                  child: RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: "Next step: Fill your ",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.5,
-                          ),
-                        ),
-                        TextSpan(
-                          text: "unit details & add photos",
-                          style: AppTextStyleSU.semiBold16(
-                            AppColors.primaryColor,
-                            textHeight: 1.5,
-                          ),
-                        ),
-                        TextSpan(
-                          text:
-                              " to attract the right tenants and reduce follow-up questions.",
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryColor,
-                            textHeight: 1.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                24.verticalSpace,
-                // Buttons
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Later button
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => BottomNavigationBarView(
-                                initialIndex: 4,
-                                pages: [
-                                  PropertiesView(),
-                                  const Center(child: Text("Page in under build...")),
-                                  const Center(child: Text("Page in under build...")),
-                                  ChatView(),
-                                  const PropertyDashboardPage(),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                        child: Container(
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "Later",
-                              style: AppTextStyleSU.regular18(
-                                AppColors.primaryColor,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    10.horizontalSpace,
-                    // Fill Now! button
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.of(dialogContext).pop();
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => BottomNavigationBarView(
-                                initialIndex: 4,
-                                pages: [
-                                  PropertiesView(),
-                                  const Center(child: Text("Page in under build...")),
-                                  const Center(child: Text("Page in under build...")),
-                                  ChatView(),
-                                  const PropertyDashboardPage(),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                        child: Container(
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "Fill Now!",
-                              style: AppTextStyleSU.semiBold18(
-                                AppColors.primaryColor,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
                   ],
                 ),
-              ],
-            ),
-          ),
-        );
-      },
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

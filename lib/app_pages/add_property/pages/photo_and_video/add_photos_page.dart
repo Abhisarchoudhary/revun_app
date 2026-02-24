@@ -15,7 +15,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class AddPhotosPage extends StatefulWidget {
-  const AddPhotosPage({super.key});
+  final bool isEditMode;
+  const AddPhotosPage({super.key, this.isEditMode = false});
 
   @override
   State<AddPhotosPage> createState() => _AddPhotosPageState();
@@ -28,8 +29,9 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
       appBar: CommonAppbar(title: "Add Photo"),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
-          final hasPhotos = (state.photoAndVideoState?.photoUrls.length ?? 0) >= 5;
-          
+          final hasPhotos =
+              (state.photoAndVideoState?.photoUrls.length ?? 0) >= 5;
+
           return Column(
             children: [
               // Scrollable content area
@@ -84,16 +86,20 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                       isDisabled: !hasPhotos,
                       text: "Next",
                       onPressed: () {
-                        context.read<AddPropertyCubit>().addPhotosSaveClicked();
+                        context.read<AddPropertyCubit>().addPhotosSaveClicked(
+                          isEditMode: widget.isEditMode,
+                        );
                       },
                       borderRadius: BorderRadius.circular(16.r),
                     ),
-                    12.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 5,
-                      percentageCompleted: 7,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      12.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 5,
+                        percentageCompleted: 7,
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -104,51 +110,67 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
     );
   }
 
-  Widget _buildPhotoUploadContainer(AddPropertyState state, BuildContext context) {
+  Widget _buildPhotoUploadContainer(
+    AddPropertyState state,
+    BuildContext context,
+  ) {
     final photoUrls = state.photoAndVideoState?.photoUrls ?? [];
-    
+
     // If photos are uploaded, show grid view
     if (photoUrls.isNotEmpty) {
       return _buildUploadedPhotosView(photoUrls, context);
     }
-    
+
     // Initial empty state with background image
     return Container(
       width: double.infinity,
       height: 444.h,
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.backButtonBorderColor,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.backButtonBorderColor, width: 1),
         borderRadius: BorderRadius.circular(16.r),
       ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16.r),
-          child: Stack(
-            children: [
-              // Background image with grayscale filter
-              Positioned.fill(
-                child: ColorFiltered(
-                  colorFilter: const ColorFilter.matrix(<double>[
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0, 0, 0, 1, 0,
-                  ]),
-                  child: Image.asset(
-                    ImagePath.modernHouse,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.center,
-                  ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16.r),
+        child: Stack(
+          children: [
+            // Background image with grayscale filter
+            Positioned.fill(
+              child: ColorFiltered(
+                colorFilter: const ColorFilter.matrix(<double>[
+                  0.2126,
+                  0.7152,
+                  0.0722,
+                  0,
+                  0,
+                  0.2126,
+                  0.7152,
+                  0.0722,
+                  0,
+                  0,
+                  0.2126,
+                  0.7152,
+                  0.0722,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                ]),
+                child: Image.asset(
+                  ImagePath.modernHouse,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
                 ),
               ),
-              // Light blue-white overlay to give bluish tint like Figma
-              Positioned.fill(
-                child: Container(
-                  color: const Color(0xFFE8EEF5).withValues(alpha: 0.7),
-                ),
+            ),
+            // Light blue-white overlay to give bluish tint like Figma
+            Positioned.fill(
+              child: Container(
+                color: const Color(0xFFE8EEF5).withValues(alpha: 0.7),
               ),
+            ),
             // Centered upload button and text
             Center(
               child: Column(
@@ -163,10 +185,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                       decoration: BoxDecoration(
                         color: AppColors.primaryColor.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(40.r),
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: Colors.white, width: 1.5),
                       ),
                       child: Center(
                         child: SvgIcon(
@@ -218,10 +237,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SvgIcon(
-                            assetPath: ImagePath.aiIcon,
-                            height: 22.h,
-                          ),
+                          SvgIcon(assetPath: ImagePath.aiIcon, height: 22.h),
                           8.horizontalSpace,
                           Text(
                             "Our AI will help you find & sort images.",
@@ -233,7 +249,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                         ],
                       ),
                     ),
-                ],
+                  ],
                 ),
               ),
             ),
@@ -243,7 +259,10 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
     );
   }
 
-  Widget _buildUploadedPhotosView(List<String> photoUrls, BuildContext context) {
+  Widget _buildUploadedPhotosView(
+    List<String> photoUrls,
+    BuildContext context,
+  ) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(12.w),
@@ -261,9 +280,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
             children: [
               Text(
                 "Uploaded Photos",
-                style: AppTextStyleSU.semiBold16(
-                  AppColors.primaryText,
-                ),
+                style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
               GestureDetector(
                 onTap: () => _openCamera(context),
@@ -354,10 +371,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgIcon(
-                assetPath: ImagePath.aiIcon,
-                height: 22.h,
-              ),
+              SvgIcon(assetPath: ImagePath.aiIcon, height: 22.h),
               8.horizontalSpace,
               Text(
                 "Our AI will help you find & sort images.",
@@ -377,9 +391,11 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const PropertyCameraPage(
-          mode: CameraMode.photo,
-        ),
+        builder:
+            (context) => PropertyCameraPage(
+              mode: CameraMode.photo,
+              isEditMode: widget.isEditMode,
+            ),
       ),
     );
 

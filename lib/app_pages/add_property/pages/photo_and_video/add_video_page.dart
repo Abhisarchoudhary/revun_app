@@ -16,7 +16,8 @@ import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 
 class AddVideoPage extends StatefulWidget {
-  const AddVideoPage({super.key});
+  final bool isEditMode;
+  const AddVideoPage({super.key, this.isEditMode = false});
 
   @override
   State<AddVideoPage> createState() => _AddVideoPageState();
@@ -33,9 +34,9 @@ class _AddVideoPageState extends State<AddVideoPage> {
   void initState() {
     super.initState();
     _linkController.addListener(() {
-      context
-          .read<AddPropertyCubit>()
-          .networkVideoUrlChanged(_linkController.text);
+      context.read<AddPropertyCubit>().networkVideoUrlChanged(
+        _linkController.text,
+      );
       if (mounted) setState(() {});
     });
   }
@@ -121,18 +122,16 @@ class _AddVideoPageState extends State<AddVideoPage> {
                     ),
                   ),
                   4.verticalSpace,
-                  
+
                   // Upload Container (AddPhotosPage Style)
                   _buildVideoUploadContainer(),
 
                   24.verticalSpace,
-                  
+
                   // Link Input Section
                   Text(
                     "Or you can paste a video link here",
-                    style: AppTextStyleSU.regular14(
-                      AppColors.lightText,
-                    ),
+                    style: AppTextStyleSU.regular14(AppColors.lightText),
                   ),
                   8.verticalSpace,
                   Form(
@@ -140,38 +139,54 @@ class _AddVideoPageState extends State<AddVideoPage> {
                     child: TextFormField(
                       controller: _linkController,
                       validator: (value) {
-                         if (value != null && value.isNotEmpty && !_isValidYoutubeUrl(value)) {
-                           return 'Please enter a valid YouTube URL';
-                         }
-                         return null;
+                        if (value != null &&
+                            value.isNotEmpty &&
+                            !_isValidYoutubeUrl(value)) {
+                          return 'Please enter a valid YouTube URL';
+                        }
+                        return null;
                       },
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration: InputDecoration(
                         hintText: "Enter link",
                         // ... rest of details
-                      hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
-                      suffixIcon: const Icon(Icons.link, color: AppColors.lightText),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                        hintStyle: AppTextStyleSU.regular16(
+                          AppColors.lightText,
+                        ),
+                        suffixIcon: const Icon(
+                          Icons.link,
+                          color: AppColors.lightText,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFE5E7EB),
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFE5E7EB),
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                          borderSide: const BorderSide(
+                            color: AppColors.primaryColor,
+                          ),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 12.h,
+                        ),
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: const BorderSide(color: AppColors.primaryColor),
-                      ),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     ),
                   ),
-                ),
                 ],
               ),
             ),
           ),
-          
+
           // Bottom Section (Buttons + Progress) - Matched DenPage style
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -186,7 +201,9 @@ class _AddVideoPageState extends State<AddVideoPage> {
                       width: 102.w,
                       text: "Skip",
                       onPressed: () {
-                         context.read<AddPropertyCubit>().addVideoSaveClicked();
+                        context.read<AddPropertyCubit>().addVideoSaveClicked(
+                          isEditMode: widget.isEditMode,
+                        );
                       },
                       borderRadius: BorderRadius.circular(16.r),
                       backgroundColor: AppColors.textWhiteColor,
@@ -201,17 +218,22 @@ class _AddVideoPageState extends State<AddVideoPage> {
                     Expanded(
                       child: AppCommonButtonContainer(
                         height: 50.h,
-                        text: "Next",
+                        text: widget.isEditMode ? "Save" : "Next",
                         onPressed: () {
-                           if (_formKey.currentState!.validate()) {
-                              context.read<AddPropertyCubit>().addVideoSaveClicked();
-                           }
+                          if (_formKey.currentState!.validate()) {
+                            context
+                                .read<AddPropertyCubit>()
+                                .addVideoSaveClicked(
+                                  isEditMode: widget.isEditMode,
+                                );
+                          }
                         },
                         borderRadius: BorderRadius.circular(16.r),
                         // Disable if no video AND no link?
                         // If link is invalid, validate() handles it.
                         // If empty video and empty link, is it disabled?
-                        isDisabled: _videoPath == null && _linkController.text.isEmpty,
+                        isDisabled:
+                            _videoPath == null && _linkController.text.isEmpty,
                       ),
                     ),
                   ],
@@ -221,12 +243,13 @@ class _AddVideoPageState extends State<AddVideoPage> {
                 // If AllPhotos was Step 6 (Photos), this might be same step or next?
                 // Visual consistency: If Photos was 6/6 (10%), maybe this is 6/6 (50%)?
                 // Or if total steps is 6, and photos was the LAST step.
-                // I'll keep it at Step 6, maybe 50%? Or 80%.
-                 const PercentageStepIndicator(
-                  totalSteps: 6,
-                  currentStep: 6, 
-                  percentageCompleted: 10,
-                ),
+                if (!widget.isEditMode) ...[
+                  const PercentageStepIndicator(
+                    totalSteps: 6,
+                    currentStep: 6,
+                    percentageCompleted: 10,
+                  ),
+                ],
                 24.verticalSpace,
               ],
             ),
@@ -243,19 +266,23 @@ class _AddVideoPageState extends State<AddVideoPage> {
       return Stack(
         children: [
           Container(
-             width: double.infinity,
-             height: 311.h,
-             decoration: BoxDecoration(
-               color: Colors.black,
-               borderRadius: BorderRadius.circular(16.r),
-             ),
-             child: _chewieController != null &&
-                      _chewieController!.videoPlayerController.value.isInitialized
-                  ? ClipRRect(
+            width: double.infinity,
+            height: 311.h,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child:
+                _chewieController != null &&
+                        _chewieController!
+                            .videoPlayerController
+                            .value
+                            .isInitialized
+                    ? ClipRRect(
                       borderRadius: BorderRadius.circular(16.r),
                       child: Chewie(controller: _chewieController!),
                     )
-                  : const Center(
+                    : const Center(
                       child: CircularProgressIndicator(color: Colors.white),
                     ),
           ),
@@ -290,7 +317,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
         ],
       );
     }
-  
+
     return Container(
       width: double.infinity,
       height: 311.h, // Reduced by 30% (444 * 0.7 = 310.8)
@@ -302,37 +329,53 @@ class _AddVideoPageState extends State<AddVideoPage> {
         borderRadius: BorderRadius.circular(16.r),
         child: Stack(
           children: [
-             // Background image with grayscale filter
-              Positioned.fill(
-                child: ColorFiltered(
-                  colorFilter: const ColorFilter.matrix(<double>[
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0, 0, 0, 1, 0,
-                  ]),
-                  child: Image.asset(
-                    // Use modernHouse as referenced in AddPhotosPage, or fallback
-                    // Assuming 'modernHouse' is a valid getter in ImagePath if AddPhotosPage used it.
-                    // If not, use 'propertyTempImage'.
-                    // I'll use ImagePath.propertyTempImage if I can't confirm modernHouse.
-                    // AddPhotosPage has ImagePath.modernHouse.
-                    // I will check if I can assume it exists. 
-                    // To be safe, I'll use propertyTempImage which I SAW in Step 232.
-                    // Wait, Step 232 did show propertyTempImage.
-                    ImagePath.modernHouse, 
-                    fit: BoxFit.cover,
-                  ),
+            // Background image with grayscale filter
+            Positioned.fill(
+              child: ColorFiltered(
+                colorFilter: const ColorFilter.matrix(<double>[
+                  0.2126,
+                  0.7152,
+                  0.0722,
+                  0,
+                  0,
+                  0.2126,
+                  0.7152,
+                  0.0722,
+                  0,
+                  0,
+                  0.2126,
+                  0.7152,
+                  0.0722,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                ]),
+                child: Image.asset(
+                  // Use modernHouse as referenced in AddPhotosPage, or fallback
+                  // Assuming 'modernHouse' is a valid getter in ImagePath if AddPhotosPage used it.
+                  // If not, use 'propertyTempImage'.
+                  // I'll use ImagePath.propertyTempImage if I can't confirm modernHouse.
+                  // AddPhotosPage has ImagePath.modernHouse.
+                  // I will check if I can assume it exists.
+                  // To be safe, I'll use propertyTempImage which I SAW in Step 232.
+                  // Wait, Step 232 did show propertyTempImage.
+                  ImagePath.modernHouse,
+                  fit: BoxFit.cover,
                 ),
               ),
-              // Overlay
-              Positioned.fill(
-                child: Container(
-                  color: const Color(0xFFE8EEF5).withValues(alpha: 0.7),
-                ),
+            ),
+            // Overlay
+            Positioned.fill(
+              child: Container(
+                color: const Color(0xFFE8EEF5).withValues(alpha: 0.7),
               ),
-              // Content
-              Center(
+            ),
+            // Content
+            Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -344,10 +387,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
                       decoration: BoxDecoration(
                         color: AppColors.primaryColor.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(40.r),
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: Colors.white, width: 1.5),
                       ),
                       child: Center(
                         child: SvgIcon(
@@ -380,27 +420,25 @@ class _AddVideoPageState extends State<AddVideoPage> {
   Future<void> _pickVideo() async {
     final result = await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const AddVideoCameraPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const AddVideoCameraPage()),
     );
 
     if (result != null && result is String) {
-       setState(() {
-         _videoPath = result;
-       });
-       _initializePlayer(result);
-       if (mounted) {
-         context.read<AddPropertyCubit>().videoUrlChanged(result);
-       }
+      setState(() {
+        _videoPath = result;
+      });
+      _initializePlayer(result);
+      if (mounted) {
+        context.read<AddPropertyCubit>().videoUrlChanged(result);
+      }
     } else if (result != null && result is List<String> && result.isNotEmpty) {
-       setState(() {
-         _videoPath = result.first;
-       });
-       _initializePlayer(result.first);
-       if (mounted) {
-         context.read<AddPropertyCubit>().videoUrlChanged(result.first);
-       }
+      setState(() {
+        _videoPath = result.first;
+      });
+      _initializePlayer(result.first);
+      if (mounted) {
+        context.read<AddPropertyCubit>().videoUrlChanged(result.first);
+      }
     }
   }
 }

@@ -518,7 +518,7 @@ class CustomMessageWidget extends StatelessWidget {
   Widget _buildText() {
     final text = message.text!;
     final baseStyle = TextStyle(
-      fontSize: 14.sp,
+      fontSize: 16.sp,
       fontWeight: FontWeight.w400,
       color: AppColors.primaryText,
       height: 1.4,

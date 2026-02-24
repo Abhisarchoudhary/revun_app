@@ -4,6 +4,7 @@ import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 
 import 'package:rypm_app/app_pages/chat/chat_view.dart';
+import 'package:rypm_app/app_pages/my_investments/tours/tours_view.dart';
 import 'package:rypm_app/app_pages/profile/profile_view.dart';
 import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
 import 'package:rypm_app/app_pages/properties/cubit/map_state.dart';
@@ -14,8 +15,14 @@ import 'package:rypm_app/common_widget/custom_bottom_navbar_widget.dart';
 class BottomNavigationBarView extends StatefulWidget {
   final int? initialIndex;
   final List<Widget>? pages;
+  final WidgetBuilder? onPageLoadDialog;
 
-  const BottomNavigationBarView({super.key, this.initialIndex, this.pages});
+  const BottomNavigationBarView({
+    super.key,
+    this.initialIndex,
+    this.pages,
+    this.onPageLoadDialog,
+  });
 
   @override
   State<BottomNavigationBarView> createState() =>
@@ -34,13 +41,22 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
           [
             PropertiesView(),
             Center(child: Text("Page in under build...")),
-            Center(child: Text("Page in under build...")),
+            ToursView(),
             ChatView(),
             ProfileView(),
           ],
     );
     context.read<AuthCubit>().getMeData();
     super.initState();
+
+    if (widget.onPageLoadDialog != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showDialog(
+          context: context,
+          builder: widget.onPageLoadDialog!,
+        );
+      });
+    }
   }
 
   @override

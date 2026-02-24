@@ -6,11 +6,14 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
 import 'package:rypm_app/theme/app_colors.dart';
 
+import 'dialogs/mute_notification_dialog.dart';
 import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
 import 'custom_message_input.dart';
@@ -80,6 +83,46 @@ class _ChannelPageState extends State<ChannelPage> {
   void _startSearch() {
     setState(() => _isSearching = true);
     _searchFocusNode.requestFocus();
+  }
+
+  void _muteDialog() async {
+    final channel = StreamChannel.of(context).channel;
+
+    if (channel.isMuted) {
+      try {
+        await channel.unmute();
+        if (mounted) {
+          Fluttertoast.showToast(msg: 'Channel unmuted');
+        }
+      } catch (e) {
+        if (mounted) {
+          Fluttertoast.showToast(msg: 'Failed to unmute channel');
+        }
+      }
+      return;
+    }
+
+    final result = await showDialog<MuteDuration>(
+      context: context,
+      builder: (context) => const MuteNotificationDialog(),
+    );
+
+    if (result == null) return;
+
+    try {
+      await channel.mute(expiration: result.duration);
+      if (mounted) {
+        Fluttertoast.showToast(
+          msg: result == MuteDuration.forever
+              ? 'Channel muted'
+              : 'Channel muted for ${result.label}',
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to mute channel');
+      }
+    }
   }
 
   void _stopSearch() {
@@ -460,7 +503,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 channel.sendMessage(Message(text: 'Hey there 👋'));
               },
               style: OutlinedButton.styleFrom(
-                side: BorderSide(color: AppColors.primaryColor),
+                side: BorderSide(color: AppColors.primaryColor, width: 2),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),
                 ),
@@ -468,7 +511,7 @@ class _ChannelPageState extends State<ChannelPage> {
               ),
               child: Text(
                 "Wave 'Hey there 👋'",
-                style: TextStyle(fontSize: 14.sp, color: AppColors.blackColor),
+                style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
               ),
             ),
           ],
@@ -814,6 +857,8 @@ class _ChannelPageState extends State<ChannelPage> {
             switch (value) {
               case 'search':
                 _startSearch();
+              case 'mute':
+                _muteDialog();
               default:
                 // TODO: Implement other actions
                 break;
@@ -822,7 +867,7 @@ class _ChannelPageState extends State<ChannelPage> {
           itemBuilder:
               (context) => [
                 _buildPopupItem(
-                  icon: Icons.search,
+                  svgPath: ImagePath.copy,
                   label: 'Search',
                   value: 'search',
                 ),
@@ -832,8 +877,10 @@ class _ChannelPageState extends State<ChannelPage> {
                   value: 'documents',
                 ),
                 _buildPopupItem(
-                  icon: Icons.notifications_off_outlined,
-                  label: 'Mute',
+                  icon: channel.isMuted
+                      ? Icons.notifications_outlined
+                      : Icons.notifications_off_outlined,
+                  label: channel.isMuted ? 'Unmute' : 'Mute',
                   value: 'mute',
                 ),
                 _buildPopupItem(
@@ -860,7 +907,8 @@ class _ChannelPageState extends State<ChannelPage> {
   }
 
   PopupMenuItem<String> _buildPopupItem({
-    required IconData icon,
+    IconData? icon,
+    String? svgPath,
     required String label,
     required String value,
     Color? color,
@@ -870,8 +918,18 @@ class _ChannelPageState extends State<ChannelPage> {
       value: value,
       child: Row(
         children: [
-          Icon(icon, size: 20.sp, color: itemColor),
-          SizedBox(width: 12.w),
+          if (svgPath != null)
+            SvgIcon(
+              assetPath: svgPath,
+              height: 20.sp,
+              width: 20.sp,
+              // color: itemColor,
+            )
+          else if (icon != null)
+            Icon(icon, size: 20.sp, color: itemColor)
+          else
+            SizedBox(width: 0.sp),
+          if (icon != null || svgPath != null) SizedBox(width: 12.w),
           Text(label, style: AppTextStyleSU.medium14(itemColor)),
         ],
       ),

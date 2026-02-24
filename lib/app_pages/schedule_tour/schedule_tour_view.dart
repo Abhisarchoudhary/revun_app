@@ -47,6 +47,9 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
+
 import '../../common_widget/common_overlay_icon.dart';
 
 part 'task_details_view.dart';
@@ -95,131 +98,197 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ScheduleTourCubit, ScheduleTourState>(
-      listenWhen: (previous, current) {
-        return previous.isLoading != current.isLoading;
-      },
-      listener: (context, state) {
-        if (state.isLoading) {
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) {
-              return SizedBox.expand(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                  child: Container(
-                    width: double.infinity,
-                    height: double.infinity,
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryColor.withAlpha(25),
-                    ),
-                    child: Center(
-                      child: Container(
-                        clipBehavior: Clip.hardEdge,
-                        decoration: BoxDecoration(
-                          color: AppColors.textWhiteColor,
-                          borderRadius: BorderRadius.circular(16.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Color(0x4D20364D),
-                              blurRadius: 20.r,
-                              offset: Offset.zero,
-                            ),
-                          ],
-                        ),
-                        margin: EdgeInsets.all(16.w),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Image.asset(ImagePath.loadingGif, height: 232),
-                            Padding(
-                              padding: EdgeInsets.fromLTRB(24, 0, 24, 24),
-                              child: Text(
-                                "Good homes deserve great intros. We’re matching you with the best.",
-                                textAlign: TextAlign.center,
-                                style: AppTextStyleSU.semiBold14(
-                                  AppColors.primaryText,
-                                ).copyWith(height: 1.6),
+    return FeatureOnboardingOverlay(
+      preferencesKey: PreferencesKeys.scheduleTourOnboardingSeen,
+      pages: _scheduleTourOnboardingPages(),
+      child: BlocListener<ScheduleTourCubit, ScheduleTourState>(
+        listenWhen: (previous, current) {
+          return previous.isLoading != current.isLoading;
+        },
+        listener: (context, state) {
+          if (state.isLoading) {
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) {
+                return SizedBox.expand(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                    child: Container(
+                      width: double.infinity,
+                      height: double.infinity,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryColor.withAlpha(25),
+                      ),
+                      child: Center(
+                        child: Container(
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(
+                            color: AppColors.textWhiteColor,
+                            borderRadius: BorderRadius.circular(16.r),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Color(0x4D20364D),
+                                blurRadius: 20.r,
+                                offset: Offset.zero,
                               ),
-                            ),
-                            16.verticalSpace,
-                          ],
+                            ],
+                          ),
+                          margin: EdgeInsets.all(16.w),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Image.asset(ImagePath.loadingGif, height: 232),
+                              Padding(
+                                padding: EdgeInsets.fromLTRB(24, 0, 24, 24),
+                                child: Text(
+                                  "Good homes deserve great intros. We’re matching you with the best.",
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyleSU.semiBold14(
+                                    AppColors.primaryText,
+                                  ).copyWith(height: 1.6),
+                                ),
+                              ),
+                              16.verticalSpace,
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              );
+                );
+              },
+            );
+          } else {
+            Navigator.of(context).pop();
+          }
+        },
+        child: Scaffold(
+          appBar: AppBarCommon(
+            assetPath: ImagePath.backThemeIcon,
+            titleText: "Schedule",
+            iconHeight: 40,
+            onBack: () {
+              context.read<ScheduleTourCubit>().state.stepOfBooking == 1
+                  ? Navigator.of(context).pop()
+                  : context.read<ScheduleTourCubit>().previousStep();
             },
-          );
-        } else {
-          Navigator.of(context).pop();
-        }
-      },
-      child: Scaffold(
-        appBar: AppBarCommon(
-          assetPath: ImagePath.backThemeIcon,
-          titleText: "Schedule",
-          iconHeight: 40,
-          onBack: () {
-            context.read<ScheduleTourCubit>().state.stepOfBooking == 1
-                ? Navigator.of(context).pop()
-                : context.read<ScheduleTourCubit>().previousStep();
-          },
-        ),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Text(
-            //   "Schedule Tour",
-            //   style: AppTextStyleSU.semiBold16(
-            //     AppColors.lightText,
-            //     textHeight: 18 / 16,
-            //   ),
-            // ),
-            // 24.verticalSpace,
-            Padding(
-              padding: EdgeInsets.all(16),
-              child: ScheduleTourTitleWidget(),
-            ),
-            if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 1)
-              Expanded(child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: SelectTourTypeWidget(),
-              )),
-            if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 2)
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: CalendarWidget(
-                    useThreeStep: widget.arguments.useThreeStep,
+          ),
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Text(
+              //   "Schedule Tour",
+              //   style: AppTextStyleSU.semiBold16(
+              //     AppColors.lightText,
+              //     textHeight: 18 / 16,
+              //   ),
+              // ),
+              // 24.verticalSpace,
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: ScheduleTourTitleWidget(),
+              ),
+              if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 1)
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: SelectTourTypeWidget(),
                   ),
                 ),
-              ),
-            if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 3)
-              Expanded(child: YourDetailsWidget()),
-            if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 4)
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: JustCheckWidget(
-                    useThreeStep: widget.arguments.useThreeStep,
-                    tourId: widget.arguments.tourId,
+              if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 2)
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: CalendarWidget(
+                      useThreeStep: widget.arguments.useThreeStep,
+                    ),
                   ),
                 ),
+              if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 3)
+                Expanded(child: YourDetailsWidget()),
+              if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 4)
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: JustCheckWidget(
+                      useThreeStep: widget.arguments.useThreeStep,
+                      tourId: widget.arguments.tourId,
+                    ),
+                  ),
+                ),
+              10.verticalSpace,
+              Padding(
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
+                child: StepIndicator(
+                  index: context.watch<ScheduleTourCubit>().state.stepOfBooking,
+                  totalSteps: widget.arguments.useThreeStep ? 3 : 4,
+                ),
               ),
-            10.verticalSpace,
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
-              child: StepIndicator(
-                index: context.watch<ScheduleTourCubit>().state.stepOfBooking,
-                totalSteps: widget.arguments.useThreeStep ? 3 : 4,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  List<OnboardingPageData> _scheduleTourOnboardingPages() {
+    const assetPath = 'assets/tutorial/schedule_tour';
+    return [
+      OnboardingPageData(
+        title: 'How Would You Like to Tour?',
+        description:
+            'Choose between an in-person tour or a virtual tour, based on what works best for you.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'We\'ll Match You',
+        description:
+            'We\'ll match you with the right agent to make your tour smooth and easy.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Pick a Date',
+        description:
+            'Select a date and time that works best for your schedule.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Review Your Tour',
+        description:
+            'Review the location, time, and tour details before confirming your booking.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Get There Together',
+        description:
+            'View directions, share your location, and stay coordinated so everyone arrives on time.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
+        ),
+      ),
+      OnboardingPageData(
+        title: 'Your Scheduled Tours',
+        description:
+            'View all your scheduled tours and easily reschedule or cancel if needed.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
+        ),
+      ),
+    ];
   }
 }

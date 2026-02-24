@@ -15,7 +15,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class RecreationalAmenitiesPage extends StatefulWidget {
-  const RecreationalAmenitiesPage({super.key});
+  final bool isEditMode;
+  const RecreationalAmenitiesPage({super.key, this.isEditMode = false});
 
   @override
   State<RecreationalAmenitiesPage> createState() =>
@@ -26,7 +27,9 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
   @override
   void initState() {
     super.initState();
-    context.read<AddPropertyCubit>().initializeRecreationalAmenities();
+    context.read<AddPropertyCubit>().initializeRecreationalAmenities(
+      isEditMode: widget.isEditMode,
+    );
   }
 
   @override
@@ -41,6 +44,7 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.recreationalAmenities,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed Header Section
               Padding(
@@ -83,7 +87,8 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                       height: 60.h, // Increased to 60 to match consistent style
                       width: 1.sw,
                     ).blurred(
-                      colorOpacity: 0.8, // Increased opacity for better contrast
+                      colorOpacity:
+                          0.8, // Increased opacity for better contrast
                       blur: 15,
                       overlay: Row(
                         children: [
@@ -105,7 +110,10 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Text(
-                              (state.recreationalAmenitiesState?.totalSelectedItems ?? 0)
+                              (state
+                                          .recreationalAmenitiesState
+                                          ?.totalSelectedItems ??
+                                      0)
                                   .toString()
                                   .padLeft(2, '0'),
                               style: AppTextStyleSU.regular14(
@@ -145,14 +153,16 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           // Figma: selected = #F9FAFB, unselected = white
-                          color: item.isSelected
-                              ? const Color(0xFFF9FAFB)
-                              : Colors.white,
+                          color:
+                              item.isSelected
+                                  ? const Color(0xFFF9FAFB)
+                                  : Colors.white,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: item.isSelected
-                                ? AppColors.primaryColor
-                                : const Color(0xFFF3F4F6),
+                            color:
+                                item.isSelected
+                                    ? AppColors.primaryColor
+                                    : const Color(0xFFF3F4F6),
                             // Figma: selected = 2px, unselected = 1.5px
                             width: item.isSelected ? 2 : 1.5,
                           ),
@@ -170,13 +180,19 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                             Expanded(
                               child: Text(
                                 // Figma uses Title Case. Handling \n and spaces.
-                                item.name.split('\n').map((line) {
-                                  return line.split(' ').map((word) {
-                                    if (word.isEmpty) return word;
-                                    return word[0].toUpperCase() +
-                                        word.substring(1).toLowerCase();
-                                  }).join(' ');
-                                }).join('\n'),
+                                item.name
+                                    .split('\n')
+                                    .map((line) {
+                                      return line
+                                          .split(' ')
+                                          .map((word) {
+                                            if (word.isEmpty) return word;
+                                            return word[0].toUpperCase() +
+                                                word.substring(1).toLowerCase();
+                                          })
+                                          .join(' ');
+                                    })
+                                    .join('\n'),
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryColor,
                                   textHeight: 1.25,
@@ -195,9 +211,7 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
               // Bottom Section (Fixed)
               Container(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                ),
+                decoration: const BoxDecoration(color: Colors.white),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -210,7 +224,9 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
-                                .recreationalAmenitiesSkipClicked();
+                                .recreationalAmenitiesSkipClicked(
+                                  isEditMode: widget.isEditMode,
+                                );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -225,26 +241,32 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                           child: AppCommonButtonContainer(
                             height: 50.h,
                             isDisabled:
-                                (state.recreationalAmenitiesState?.totalSelectedItems ??
-                                        0) ==
-                                    0,
-                            text: "Save",
+                                (state
+                                        .recreationalAmenitiesState
+                                        ?.totalSelectedItems ??
+                                    0) ==
+                                0,
+                            text: widget.isEditMode ? "Save" : "Next",
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
-                                  .recreationalAmenitiesSaveClicked();
+                                  .recreationalAmenitiesSaveClicked(
+                                    isEditMode: widget.isEditMode,
+                                  );
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 100,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 100,
+                      ),
+                    ],
                   ],
                 ),
               ),

@@ -21,6 +21,7 @@ abstract class AppRoutes {
   static const rentalPreferencesView = '/rental_preferences_view';
   static const photosAndVideosView = '/photos_and_videos_view';
   static const propertyGoogleMapView = '/property_google_map_view';
+  static const myPropertyMapView = '/my_property_map_view';
   static const photoDetailsView = '/photos_details_view';
   static const wishlistView = '/wishlist_view';
   static const wishlistListView = '/wishlist_list_view';
@@ -194,4 +195,6 @@ abstract class AppRoutes {
   static const helpCenterCategoryPage = '/helpCenterCategoryPage';
   static const helpFeedbackPage = '/helpFeedbackPage';
   static const helpCenterDetailPage = '/helpCenterDetailPage';
+  static const walletPage = '/wallet_page';
+  static const createContactScreen = '/createContactScreen';
 }

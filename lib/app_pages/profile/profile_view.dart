@@ -11,6 +11,7 @@ import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/roommate_loading_dialog.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/navigation.dart';
@@ -243,16 +244,18 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   Widget _buildFiveCardsGrid(BuildContext context) {
+    double firstRowCardWidth = (getScreenWidth() - 74) / 3;
+    double secondRowCardWidth = getScreenWidth() / 2.6;
     return Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             _buildCard(
               context,
               icon: ImagePath.myStays,
-              width: 110.w,
+              width: firstRowCardWidth,
               title: "My stays",
-
               onTap: () {
                 if (token == null) {
                   Navigator.push(
@@ -267,72 +270,87 @@ class _ProfileViewState extends State<ProfileView> {
               },
             ),
 
-            12.horizontalSpace,
             _buildCard(
               context,
               icon: ImagePath.myEvents,
-              width: 110.w,
+              width: firstRowCardWidth,
               title: "My Events",
               isSelected: _selectedCard == "My Events",
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.yourTourView);
               },
             ),
-            12.horizontalSpace,
+
+            // _buildCard(
+            //   context,
+            //   icon: ImagePath.roommates,
+            //   width: firstRowCardWidth,
+            //   title: "Roommates",
+            //   onTap: () async {
+            //     if (token == null) {
+            //       Navigator.push(
+            //         context,
+            //         MaterialPageRoute(
+            //           builder: (context) => LoginToContinue(title: "Roommates"),
+            //         ),
+            //       );
+            //     } else {
+            //       RoommateLoadingDialogHelper.show(context);
+            //       final cubit = context.read<RoommateProfileCubit>();
+            //       await cubit.fetchRoommatePreferences();
+            //       RoommateLoadingDialogHelper.hide(context);
+
+            //       if (cubit.state.fetchedPreferences?.isCompleted == true) {
+            //         Navigator.push(
+            //           context,
+            //           MaterialPageRoute(
+            //             builder: (context) => const RoommateDashboardPage(),
+            //           ),
+            //         );
+            //       } else {
+            //         NavigationService.navigateTo(AppRoutes.findARoommateView);
+            //       }
+            //     }
+            //   },
+            // ),
             _buildCard(
               context,
-              icon: ImagePath.roommates,
-              width: 110.w,
-              title: "Roommates",
-
+              icon: ImagePath.wallet,
+              width: firstRowCardWidth,
+              title: "Wallet",
               onTap: () async {
                 if (token == null) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => LoginToContinue(title: "Roommates"),
+                      builder: (context) => LoginToContinue(title: "Wallet"),
                     ),
                   );
                 } else {
-                  RoommateLoadingDialogHelper.show(context);
-                  final cubit = context.read<RoommateProfileCubit>();
-                  await cubit.fetchRoommatePreferences();
-                  RoommateLoadingDialogHelper.hide(context);
-
-                  if (cubit.state.fetchedPreferences?.isCompleted == true) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const RoommateDashboardPage(),
-                      ),
-                    );
-                  } else {
-                    NavigationService.navigateTo(AppRoutes.findARoommateView);
-                  }
+                  NavigationService.navigateTo(AppRoutes.walletPage);
                 }
               },
             ),
           ],
         ),
-        18.verticalSpace,
+        16.verticalSpace,
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _buildCard(
               context,
               icon: ImagePath.myInvestments,
-              width: 173.w,
+              width: secondRowCardWidth,
               title: "My Investments",
-
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.myInvestmentsView);
               },
             ),
 
-            10.horizontalSpace,
             _buildCard(
               context,
               icon: ImagePath.listAProperty,
-              width: 173.w,
+              width: secondRowCardWidth,
               title: "List a property",
               onTap: () {
                 Navigator.push(
@@ -521,10 +539,33 @@ class _ProfileViewState extends State<ProfileView> {
         ),
         _buildPersonalInfoItem(
           context,
-          icon: ImagePath.wallet,
-          title: "Wallet",
-          onTap: () {
-            // Handle Wallet
+          icon: ImagePath.roommates,
+          title: "Roommates",
+          onTap: () async {
+            if (token == null) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => LoginToContinue(title: "Roommates"),
+                ),
+              );
+            } else {
+              RoommateLoadingDialogHelper.show(context);
+              final cubit = context.read<RoommateProfileCubit>();
+              await cubit.fetchRoommatePreferences();
+              RoommateLoadingDialogHelper.hide(context);
+
+              if (cubit.state.fetchedPreferences?.isCompleted == true) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RoommateDashboardPage(),
+                  ),
+                );
+              } else {
+                NavigationService.navigateTo(AppRoutes.findARoommateView);
+              }
+            }
           },
         ),
       ],
@@ -716,11 +757,7 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _menuItem(
-    String title,
-    String iconPath, {
-    VoidCallback? onTap,
-  }) {
+  Widget _menuItem(String title, String iconPath, {VoidCallback? onTap}) {
     return InkWell(
       onTap: () {
         onTap?.call();

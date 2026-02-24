@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -30,7 +32,10 @@ class UtilityItem {
 }
 
 class UtilityInfoNewPage extends StatefulWidget {
-  const UtilityInfoNewPage({super.key});
+  /// When true, Save pops back instead of navigating forward
+  final bool isEditMode;
+
+  const UtilityInfoNewPage({super.key, this.isEditMode = false});
 
   @override
   State<UtilityInfoNewPage> createState() => _UtilityInfoNewPageState();
@@ -43,7 +48,9 @@ class MaxValueFormatter extends TextInputFormatter {
 
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     if (newValue.text.isEmpty) {
       return newValue;
     }
@@ -56,51 +63,59 @@ class MaxValueFormatter extends TextInputFormatter {
 }
 
 class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
-  late List<UtilityItem> _utilities;
+  final Map<int, GlobalKey> _textFieldKeys = {};
+
+  GlobalKey _getKeyForIndex(int index) {
+    return _textFieldKeys.putIfAbsent(index, () => GlobalKey());
+  }
 
   @override
   void initState() {
     super.initState();
-    // Initialize utilities with real providers from utilitiesList
-    _utilities = utilitiesList.map((util) => UtilityItem(
-      name: util.title,
-      iconPath: util.iconPath,
-      providers: util.providers ?? [],
-    )).toList();
+    if (!widget.isEditMode) {
+      context.read<AddPropertyCubit>().initializeUtilitiesInfo();
+    } else {
+      final state = context.read<AddPropertyCubit>().state;
+      if (state.utilitiesInfoList == null || state.utilitiesInfoList!.isEmpty) {
+        context.read<AddPropertyCubit>().initializeUtilitiesInfo();
+      }
+    }
   }
 
   bool get _isFormValid => true; // Always valid as per design
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: CommonAppbar(
-        title: "Utilities info",
-        onBackPressed: () => Navigator.pop(context),
-      ),
-      body: Column(
-        children: [
-          // Title section (fixed)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: EdgeInsets.only(left: 16.w, top: 16.h),
-              child: _buildTitle(),
-            ),
+    return BlocBuilder<AddPropertyCubit, AddPropertyState>(
+      builder: (context, state) {
+        final utilities = state.utilitiesInfoList ?? [];
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: CommonAppbar(
+            title: "Utilities info",
+            onBackPressed: () => Navigator.pop(context),
           ),
-          8.verticalSpace,
-          // Hero Image with overlay text (fixed)
-          _buildHeroImageWithOverlay(),
-          // Scrollable content
-          Expanded(
-            child: SingleChildScrollView(
-              child: _buildUtilitiesContent(),
-            ),
+          body: Column(
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: EdgeInsets.only(left: 16.w, top: 16.h),
+                  child: _buildTitle(),
+                ),
+              ),
+              8.verticalSpace,
+              _buildHeroImageWithOverlay(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: _buildUtilitiesContent(utilities),
+                ),
+              ),
+              _buildBottomSection(),
+            ],
           ),
-          _buildBottomSection(),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -171,7 +186,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildUtilitiesContent() {
+  Widget _buildUtilitiesContent(List<Utilities> utilities) {
     return Container(
       padding: EdgeInsets.all(16.w),
       color: Colors.white,
@@ -181,7 +196,9 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           _buildInfoCard(),
           16.verticalSpace,
           // Utilities List
-          ..._utilities.map((utility) => _buildUtilityItem(utility)),
+          ...utilities.asMap().entries.map(
+            (entry) => _buildUtilityItem(entry.value, entry.key),
+          ),
         ],
       ),
     );
@@ -222,8 +239,9 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                   ),
                 ),
                 const TextSpan(
-                    text:
-                        " so tenants know exactly which ones they are responsible for."),
+                  text:
+                      " so tenants know exactly which ones they are responsible for.",
+                ),
               ],
             ),
           ),
@@ -232,7 +250,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildUtilityItem(UtilityItem utility) {
+  Widget _buildUtilityItem(Utilities utility, int index) {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: AnimatedContainer(
@@ -241,31 +259,22 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: const Color(0xFFF3F4F6),
-            width: 1.5,
-          ),
+          border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Main row
             InkWell(
               onTap: () {
-                setState(() {
-                  utility.isSelected = !utility.isSelected;
-                  if (!utility.isSelected) {
-                    utility.provider = null;
-                    utility.percentage = null;
-                  }
-                });
+                context.read<AddPropertyCubit>().toggleUtilitiesSelection(
+                  index,
+                );
               },
               borderRadius: BorderRadius.circular(12.r),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 child: Row(
                   children: [
-                    // Icon in container
                     Container(
                       width: 40.w,
                       height: 40.h,
@@ -282,29 +291,27 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                       ),
                     ),
                     8.horizontalSpace,
-                    // Name
                     Expanded(
                       child: Text(
-                        utility.name,
+                        utility.title,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryColor,
                           textHeight: 16 / 16,
                         ),
                       ),
                     ),
-                    // Checkbox
                     _buildCheckbox(utility.isSelected),
                   ],
                 ),
               ),
             ),
-            // Expanded section with animation
             AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
-              child: utility.isSelected
-                  ? _buildExpandedSection(utility)
-                  : const SizedBox.shrink(),
+              child:
+                  utility.isSelected
+                      ? _buildExpandedSection(utility, index)
+                      : const SizedBox.shrink(),
             ),
           ],
         ),
@@ -324,17 +331,14 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           width: 3,
         ),
       ),
-      child: isSelected
-          ? Icon(
-              Icons.check,
-              color: Colors.white,
-              size: 18.sp,
-            )
-          : null,
+      child:
+          isSelected
+              ? Icon(Icons.check, color: Colors.white, size: 18.sp)
+              : null,
     );
   }
 
-  Widget _buildExpandedSection(UtilityItem utility) {
+  Widget _buildExpandedSection(Utilities utility, int index) {
     return Container(
       margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
       child: Row(
@@ -347,19 +351,14 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1),
               ),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(
                   value: utility.provider,
                   hint: Text(
                     "Provider",
-                    style: AppTextStyleSU.regular14(
-                      const Color(0xFF9AA2B0),
-                    ),
+                    style: AppTextStyleSU.regular14(const Color(0xFF9AA2B0)),
                   ),
                   isExpanded: true,
                   menuMaxHeight: 250.h, // Show ~5-6 items with scroll
@@ -368,22 +367,24 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                     color: AppColors.primaryColor,
                     size: 20.sp,
                   ),
-                  items: utility.providers.map((String option) {
-                    return DropdownMenuItem<String>(
-                      value: option,
-                      child: Text(
-                        option,
-                        style: AppTextStyleSU.regular14(
-                          AppColors.primaryColor,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    );
-                  }).toList(),
+                  items:
+                      (utility.providers ?? []).map((String option) {
+                        return DropdownMenuItem<String>(
+                          value: option,
+                          child: Text(
+                            option,
+                            style: AppTextStyleSU.regular14(
+                              AppColors.primaryColor,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        );
+                      }).toList(),
                   onChanged: (value) {
-                    setState(() {
-                      utility.provider = value;
-                    });
+                    context.read<AddPropertyCubit>().updateUtilityProvider(
+                      index,
+                      value,
+                    );
                   },
                 ),
               ),
@@ -398,27 +399,25 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1),
               ),
               child: Row(
-                key: utility.textFieldKey, // Key for scroll-to-focus
+                key: _getKeyForIndex(index),
                 children: [
                   Expanded(
                     child: Focus(
                       onFocusChange: (hasFocus) {
                         if (hasFocus) {
-                          // Scroll to make this field visible when keyboard opens
                           Future.delayed(const Duration(milliseconds: 300), () {
-                            final context = utility.textFieldKey.currentContext;
-                            if (context != null) {
+                            final ctx = _getKeyForIndex(index).currentContext;
+                            if (ctx != null) {
                               Scrollable.ensureVisible(
-                                context,
+                                ctx,
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
-                                alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+                                alignmentPolicy:
+                                    ScrollPositionAlignmentPolicy
+                                        .keepVisibleAtEnd,
                               );
                             }
                           });
@@ -431,9 +430,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                           LengthLimitingTextInputFormatter(3),
                           MaxValueFormatter(100),
                         ],
-                        style: AppTextStyleSU.regular14(
-                          AppColors.primaryColor,
-                        ),
+                        style: AppTextStyleSU.regular14(AppColors.primaryColor),
                         decoration: const InputDecoration(
                           hintText: "Included",
                           hintStyle: TextStyle(
@@ -449,17 +446,18 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                           isDense: true,
                         ),
                         onChanged: (value) {
-                          utility.percentage = value;
+                          final intVal = int.tryParse(value);
+                          context
+                              .read<AddPropertyCubit>()
+                              .updateUtilityPercentage(index, intVal);
                         },
                       ),
                     ),
-                    ),
+                  ),
                   4.horizontalSpace,
                   Text(
                     "%",
-                    style: AppTextStyleSU.semiBold14(
-                      AppColors.primaryColor,
-                    ),
+                    style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
                   ),
                 ],
               ),
@@ -474,9 +472,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
@@ -485,24 +481,29 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
             text: "Save",
             height: 50.h,
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const AddMoreDetailsPage(),
-                ),
-              );
+              if (widget.isEditMode) {
+                Navigator.pop(context);
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AddMoreDetailsPage(),
+                  ),
+                );
+              }
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: _isFormValid
-                ? AppColors.primaryColor
-                : const Color(0xFFE5E7EB),
+            backgroundColor:
+                _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
             textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
-          12.verticalSpace,
-          // Progress Bar
-          _buildProgressBar(),
-          16.verticalSpace,
+          if (!widget.isEditMode) ...[
+            12.verticalSpace,
+            // Progress Bar
+            _buildProgressBar(),
+            16.verticalSpace,
+          ],
         ],
       ),
     );
@@ -517,7 +518,8 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
             height: 4.h,
             margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: index < 2 ? AppColors.primaryColor : const Color(0xFFE5E7EB),
+              color:
+                  index < 2 ? AppColors.primaryColor : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),
           ),

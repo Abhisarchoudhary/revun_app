@@ -104,9 +104,15 @@ class _OwnershipPageState extends State<OwnershipPage> {
             fit: StackFit.expand,
             children: [
               // Background Image
-              Image.asset(
-                imagePath,
-                fit: BoxFit.cover,
+              ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  isSelected ? Colors.transparent : Colors.grey,
+                  isSelected ? BlendMode.dst : BlendMode.saturation,
+                ),
+                child: Image.asset(
+                  imagePath,
+                  fit: BoxFit.cover,
+                ),
               ),
 
               // Grey overlay for unselected state

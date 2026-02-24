@@ -196,7 +196,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
             text: 'Choose a date and time for your call with our specialist. ',
           ),
           TextSpan(
-            text: 'All times shown are in your local time zone.',
+            text: 'All times shown are in your local \ntime zone.',
             style: AppTextStyleSU.semiBold16(
               const Color(0xFF6A7282),
               textHeight: 22 / 16,

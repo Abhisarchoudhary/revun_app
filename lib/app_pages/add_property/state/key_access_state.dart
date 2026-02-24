@@ -5,6 +5,8 @@ class KeyAccessState {
   final List<KeyProvided?>? keysProvided;
   final String? lockboxPhotoURL;
   final String? lockboxZoomedPhotoURL;
+  final String? keyLocation;
+  final String? keyLocationCode;
 
   int get totalKeysProvided =>
       keysProvided?.fold<int>(
@@ -18,6 +20,8 @@ class KeyAccessState {
     this.keysProvided,
     this.lockboxPhotoURL,
     this.lockboxZoomedPhotoURL,
+    this.keyLocation,
+    this.keyLocationCode,
   });
 
   factory KeyAccessState.initial() {
@@ -58,6 +62,8 @@ class KeyAccessState {
     List<KeyProvided?>? keysProvided,
     NullableValue<String>? lockboxPhotoURL,
     NullableValue<String>? lockboxZoomedPhotoURL,
+    NullableValue<String>? keyLocation,
+    NullableValue<String>? keyLocationCode,
   }) {
     return KeyAccessState(
       ownerAvailableOrNot:
@@ -71,6 +77,11 @@ class KeyAccessState {
           lockboxZoomedPhotoURL != null
               ? lockboxZoomedPhotoURL.value
               : this.lockboxZoomedPhotoURL,
+      keyLocation: keyLocation != null ? keyLocation.value : this.keyLocation,
+      keyLocationCode:
+          keyLocationCode != null
+              ? keyLocationCode.value
+              : this.keyLocationCode,
     );
   }
 }

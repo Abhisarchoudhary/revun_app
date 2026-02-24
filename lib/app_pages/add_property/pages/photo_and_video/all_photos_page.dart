@@ -11,10 +11,12 @@ import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/room_detai
 
 class AllPhotosPage extends StatefulWidget {
   final List<String> allPhotos;
+  final bool isEditMode;
 
   const AllPhotosPage({
     super.key,
     required this.allPhotos,
+    this.isEditMode = false,
   });
 
   @override
@@ -45,16 +47,14 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
             padding: EdgeInsets.only(right: 16.w),
             child: GestureDetector(
               onTap: () {
-                 // Logic to add more photos? Typically would go back to camera/gallery.
-                 // For now, maybe just pop back to Review?
-                 Navigator.pop(context);
+                // Logic to add more photos? Typically would go back to camera/gallery.
+                // For now, maybe just pop back to Review?
+                Navigator.pop(context);
               },
               child: Container(
                 width: 40.w,
                 height: 40.h,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
+                decoration: const BoxDecoration(shape: BoxShape.circle),
                 child: Icon(
                   Icons.add,
                   size: 24.w,
@@ -83,13 +83,15 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
                 // to demonstrate.
                 List<String> categoryPhotos = [];
                 if (widget.allPhotos.isNotEmpty) {
-                    // Just cycle through photos to fill cards for demo
-                    int start = (index * 3) % widget.allPhotos.length;
-                    for (int i = 0; i < 3; i++) {
-                        categoryPhotos.add(widget.allPhotos[(start + i) % widget.allPhotos.length]);
-                    }
-                    // Avoid showing dupes if total photos < 3? 
-                    // If total photos is small, we just repeat them across categories for visual fullness as requested.
+                  // Just cycle through photos to fill cards for demo
+                  int start = (index * 3) % widget.allPhotos.length;
+                  for (int i = 0; i < 3; i++) {
+                    categoryPhotos.add(
+                      widget.allPhotos[(start + i) % widget.allPhotos.length],
+                    );
+                  }
+                  // Avoid showing dupes if total photos < 3?
+                  // If total photos is small, we just repeat them across categories for visual fullness as requested.
                 }
 
                 return PhotoCategoryCard(
@@ -99,10 +101,11 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => RoomDetailPhotosPage(
-                          categoryName: _categories[index],
-                          photos: categoryPhotos,
-                        ),
+                        builder:
+                            (context) => RoomDetailPhotosPage(
+                              categoryName: _categories[index],
+                              photos: categoryPhotos,
+                            ),
                       ),
                     );
                   },
@@ -110,7 +113,7 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
               },
             ),
           ),
-          
+
           // Bottom Section (Button + Progress)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -125,18 +128,22 @@ class _AllPhotosPageState extends State<AllPhotosPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const AddVideoPage(),
+                        builder:
+                            (context) =>
+                                AddVideoPage(isEditMode: widget.isEditMode),
                       ),
                     );
                   },
                   borderRadius: BorderRadius.circular(16.r),
                 ),
-                16.verticalSpace,
-                const PercentageStepIndicator(
-                  totalSteps: 6,
-                  currentStep: 6, // Assuming photos is step 6
-                  percentageCompleted: 10,
-                ),
+                if (!widget.isEditMode) ...[
+                  16.verticalSpace,
+                  const PercentageStepIndicator(
+                    totalSteps: 6,
+                    currentStep: 6, // Assuming photos is step 6
+                    percentageCompleted: 10,
+                  ),
+                ],
                 24.verticalSpace,
               ],
             ),

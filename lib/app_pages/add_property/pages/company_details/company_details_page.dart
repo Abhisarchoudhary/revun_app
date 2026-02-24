@@ -55,7 +55,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     return _companyNameController.text.isNotEmpty &&
         _corporationNumberController.text.isNotEmpty &&
         _taxIdController.text.isNotEmpty &&
-        (_phoneNumber?.isNotEmpty ?? false);
+        maskFormatter.getUnmaskedText().length == 10;
   }
 
   void _updateState() {

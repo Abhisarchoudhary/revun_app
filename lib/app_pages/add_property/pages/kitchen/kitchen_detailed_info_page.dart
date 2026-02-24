@@ -16,7 +16,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class KitchenDetailedInfoPage extends StatefulWidget {
-  const KitchenDetailedInfoPage({super.key});
+  final bool isEditMode;
+
+  const KitchenDetailedInfoPage({super.key, this.isEditMode = false});
 
   @override
   State<KitchenDetailedInfoPage> createState() =>
@@ -26,7 +28,9 @@ class KitchenDetailedInfoPage extends StatefulWidget {
 class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   @override
   void initState() {
-    context.read<AddPropertyCubit>().initKitchenInfo();
+    context.read<AddPropertyCubit>().initKitchenInfo(
+      isEditMode: widget.isEditMode,
+    );
     super.initState();
   }
 
@@ -42,6 +46,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.kitchen,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed header section (title + image)
               8.verticalSpace,
@@ -307,7 +312,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                           ),
                         ),
                         const Spacer(),
-                        if (state.kitchenInfoState?.totalSelectedFurnitureItems !=
+                        if (state
+                                    .kitchenInfoState
+                                    ?.totalSelectedFurnitureItems !=
                                 0 &&
                             state.kitchenInfoState != null) ...[
                           Container(
@@ -363,7 +370,9 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
-                                .kitchenDetailedInfoSkipClicked();
+                                .kitchenDetailedInfoSkipClicked(
+                                  isEditMode: widget.isEditMode,
+                                );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -387,23 +396,27 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                                         HasWindow.yes &&
                                     state.kitchenInfoState?.windowCovering ==
                                         null),
-                            text: "Save",
+                            text: widget.isEditMode ? "Save" : "Next",
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
-                                  .kitchenDetailedInfoSaveClicked();
+                                  .kitchenDetailedInfoSaveClicked(
+                                    isEditMode: widget.isEditMode,
+                                  );
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 50,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 50,
+                      ),
+                    ],
                     24.verticalSpace,
                   ],
                 ),
@@ -418,10 +431,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   Widget _buildCountertopDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<CounterTop>(
       isExpanded: true,
@@ -429,9 +439,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -442,26 +450,28 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.kitchenInfoState?.counterTop,
       hint: Text(
         state.kitchenInfoState?.counterTop?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: CounterTop.values
-          .map((item) => DropdownMenuItem<CounterTop>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          CounterTop.values
+              .map(
+                (item) => DropdownMenuItem<CounterTop>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectKitchenCounterTop(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -472,10 +482,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   Widget _buildFlooringDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<FlooringType>(
       isExpanded: true,
@@ -483,9 +490,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -496,26 +501,28 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.kitchenInfoState?.flooringType,
       hint: Text(
         state.kitchenInfoState?.flooringType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: FlooringType.values
-          .map((item) => DropdownMenuItem<FlooringType>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          FlooringType.values
+              .map(
+                (item) => DropdownMenuItem<FlooringType>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectKitchenFlooringType(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -526,10 +533,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   Widget _buildLastRenovatedDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<int>(
       isExpanded: true,
@@ -537,9 +541,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -550,26 +552,28 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.kitchenInfoState?.lastRenovatedYear,
       hint: Text(
         "${state.kitchenInfoState?.lastRenovatedYear ?? "Select year"}",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: List.generate(100, (index) => DateTime.now().year - index)
-          .map((item) => DropdownMenuItem<int>(
-                value: item,
-                child: Text(
-                  "$item",
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          List.generate(100, (index) => DateTime.now().year - index)
+              .map(
+                (item) => DropdownMenuItem<int>(
+                  value: item,
+                  child: Text(
+                    "$item",
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectKitchenLastRenovatedYear(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -580,10 +584,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   Widget _buildWindowsDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<HasWindow>(
       isExpanded: true,
@@ -591,9 +592,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -604,26 +603,28 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.kitchenInfoState?.hasWindow,
       hint: Text(
         state.kitchenInfoState?.hasWindow?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: HasWindow.values
-          .map((item) => DropdownMenuItem<HasWindow>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          HasWindow.values
+              .map(
+                (item) => DropdownMenuItem<HasWindow>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectKitchenHasWindow(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -634,10 +635,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
   Widget _buildWindowCoveringDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<WindowCovering>(
       isExpanded: true,
@@ -645,9 +643,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -658,26 +654,28 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.kitchenInfoState?.windowCovering,
       hint: Text(
         state.kitchenInfoState?.windowCovering?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: WindowCovering.values
-          .map((item) => DropdownMenuItem<WindowCovering>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          WindowCovering.values
+              .map(
+                (item) => DropdownMenuItem<WindowCovering>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectKitchenWindowCovering(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),

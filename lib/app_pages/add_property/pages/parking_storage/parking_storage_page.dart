@@ -1,7 +1,9 @@
 import 'dart:ui';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -13,8 +15,15 @@ class ParkingStoragePage extends StatefulWidget {
   /// When true, shows manual input fields (Enter Level + Parking spot) instead of dropdown
   /// Use for Room, Laneway/Coach, Condominium, and Apartment property types
   final bool showManualParkingInput;
-  
-  const ParkingStoragePage({super.key, this.showManualParkingInput = false});
+
+  /// When true, shows "Save" button and pops back instead of continuing flow
+  final bool isEditMode;
+
+  const ParkingStoragePage({
+    super.key,
+    this.showManualParkingInput = false,
+    this.isEditMode = false,
+  });
 
   @override
   State<ParkingStoragePage> createState() => _ParkingStoragePageState();
@@ -23,17 +32,40 @@ class ParkingStoragePage extends StatefulWidget {
 class _ParkingStoragePageState extends State<ParkingStoragePage> {
   // Dropdown options for parking spaces and locker/storage (0–10)
   final List<String> _countOptions = [
-    '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+    '0',
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '10',
   ];
 
   // Selected dropdown values
   String? _selectedParkingSpaces;
   String? _selectedLockerStorage;
 
-
   bool get _isFormValid {
     // Both dropdowns must have a selection
     return _selectedParkingSpaces != null && _selectedLockerStorage != null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.isEditMode) {
+      // Pre-populate from cubit state
+      final state = context.read<AddPropertyCubit>().state;
+      final data = state.essentialInfoData;
+      if (data != null) {
+        _selectedParkingSpaces = data.selectedNumberOfParking;
+        _selectedLockerStorage = data.selectedNumberOfLocker;
+      }
+    }
   }
 
   @override
@@ -105,10 +137,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
         SizedBox(
           width: double.infinity,
           height: 200.h,
-          child: Image.asset(
-            ImagePath.parking,
-            fit: BoxFit.cover,
-          ),
+          child: Image.asset(ImagePath.parking, fit: BoxFit.cover),
         ),
         // Form Section with -40px overlap (using Transform)
         Transform.translate(
@@ -137,7 +166,6 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
             children: [
               _buildHelperText(),
               24.verticalSpace, // gap: 24px
-
               // Parking Section - Figma: dropdown "Select" with options 1–10
               _buildFormField(
                 iconPath: ImagePath.newParking,
@@ -149,6 +177,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
                     setState(() {
                       _selectedParkingSpaces = val;
                     });
+                    context.read<AddPropertyCubit>().selectNumberOfParking(val);
                   },
                 ),
               ),
@@ -166,6 +195,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
                     setState(() {
                       _selectedLockerStorage = val;
                     });
+                    context.read<AddPropertyCubit>().selectNumberOfLocker(val);
                   },
                 ),
               ),
@@ -201,11 +231,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
           width: 40.w,
           height: 40.h,
           child: Center(
-            child: Image.asset(
-              iconPath,
-              width: 32.w,
-              height: 32.h,
-            ),
+            child: Image.asset(iconPath, width: 32.w, height: 32.h),
           ),
         ),
         12.horizontalSpace,
@@ -237,10 +263,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
   }) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(12.r),
-      borderSide: BorderSide(
-        color: const Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: BorderSide(color: const Color(0xFFF3F4F6), width: 1.5),
     );
 
     return SizedBox(
@@ -276,18 +299,19 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
             textHeight: 16 / 16,
           ),
         ),
-        items: _countOptions.map((item) {
-          return DropdownMenuItem<String>(
-            value: item,
-            child: Text(
-              item,
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryColor,
-                textHeight: 16 / 16,
-              ),
-            ),
-          );
-        }).toList(),
+        items:
+            _countOptions.map((item) {
+              return DropdownMenuItem<String>(
+                value: item,
+                child: Text(
+                  item,
+                  style: AppTextStyleSU.regular16(
+                    AppColors.primaryColor,
+                    textHeight: 16 / 16,
+                  ),
+                ),
+              );
+            }).toList(),
         onChanged: onChanged,
         dropdownStyleData: DropdownStyleData(
           decoration: BoxDecoration(
@@ -302,7 +326,6 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
     );
   }
 
-
   Widget _buildBottomSection() {
     // CSS: height: 110px, background: #FFFFFF
     // Button: 50px height, border-radius: 16px
@@ -310,39 +333,50 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
           // Button - CSS: height: 50px, border-radius: 16px
           AppCommonButtonContainer(
-            text: "Next",
+            text: widget.isEditMode ? "Save" : "Next",
             height: 50.h,
-            onPressed: _isFormValid
-                ? () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ListingOptionPage(),
-                      ),
-                    );
-                  }
-                : () {},
+            onPressed:
+                _isFormValid
+                    ? () {
+                      if (widget.isEditMode) {
+                        // Pop back to EditPropertyDetailsPage (2 pages: EssentialInfo + ParkingStorage)
+                        Navigator.of(context).popUntil((route) {
+                          // Pop until we reach the EditPropertyDetailsPage
+                          return route.isFirst ||
+                              route.settings.name == 'EditPropertyDetailsPage';
+                        });
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ListingOptionPage(),
+                          ),
+                        );
+                      }
+                    }
+                    : () {},
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: _isFormValid
-                ? AppColors.primaryColor
-                : const Color(0xFFE5E7EB), // Disabled color
-            textColor: _isFormValid
-                ? Colors.white
-                : const Color(0xFF9AA2B0), // Disabled text color
+            backgroundColor:
+                _isFormValid
+                    ? AppColors.primaryColor
+                    : const Color(0xFFE5E7EB), // Disabled color
+            textColor:
+                _isFormValid
+                    ? Colors.white
+                    : const Color(0xFF9AA2B0), // Disabled text color
           ),
-          12.verticalSpace,
-          // Progress bar - CSS: gap: 5px, height: 4px
-          _buildProgressBar(),
-          16.verticalSpace,
+          if (!widget.isEditMode) ...[
+            12.verticalSpace,
+            _buildProgressBar(),
+            16.verticalSpace,
+          ],
         ],
       ),
     );
@@ -360,9 +394,11 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
             height: 4.h,
             margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: isActive
-                  ? AppColors.primaryColor // #001D3D
-                  : const Color(0xFFE5E7EB),
+              color:
+                  isActive
+                      ? AppColors
+                          .primaryColor // #001D3D
+                      : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),
           ),

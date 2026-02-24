@@ -44,7 +44,7 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
     // Always set flag when coming from offer page
     await prefs.setBool("FromOfferToLease", true);
     print("Set FromOfferToLease to true");
-    if(isUserFaceVerified) {
+    if (isUserFaceVerified) {
       NavigationService.navigateTo(AppRoutes.termsAndConditionView);
     } else {
       NavigationService.navigateTo(AppRoutes.verificationOnboardView);

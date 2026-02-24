@@ -18,6 +18,8 @@ class CallHistoryItem extends StatelessWidget {
     final isMissed = call.isMissed;
     final isRejected = call.isRejected;
     final isOngoing = call.isOngoing;
+    final isCompleted = call.isCompleted;
+    final isOutgoing = call.isOutgoing;
     final isVideo = call.isVideo;
 
     return InkWell(
@@ -54,16 +56,30 @@ class CallHistoryItem extends StatelessWidget {
                   // Status row
                   Row(
                     children: [
-                      _buildCallIcon(isMissed, isRejected, isOngoing),
+                      _buildCallIcon(
+                        isMissed,
+                        isRejected,
+                        isOngoing,
+                        isCompleted,
+                        isOutgoing,
+                      ),
                       SizedBox(width: 6.w),
                       Text(
-                        _getStatusText(isMissed, isRejected, isOngoing),
+                        _getStatusText(
+                          isMissed,
+                          isRejected,
+                          isOngoing,
+                          isCompleted,
+                          isOutgoing,
+                        ),
                         style: TextStyle(
                           fontSize: 13.sp,
                           color: _getStatusColor(
                             isMissed,
                             isRejected,
                             isOngoing,
+                            isCompleted,
+                            isOutgoing,
                           ),
                         ),
                       ),
@@ -161,7 +177,13 @@ class CallHistoryItem extends StatelessWidget {
     );
   }
 
-  Widget _buildCallIcon(bool isMissed, bool isRejected, bool isOngoing) {
+  Widget _buildCallIcon(
+    bool isMissed,
+    bool isRejected,
+    bool isOngoing,
+    bool isCompleted,
+    bool isOutgoing,
+  ) {
     if (isMissed || isRejected) {
       return Icon(Icons.call_missed, size: 16.sp, color: AppColors.errorColor);
     }
@@ -170,7 +192,11 @@ class CallHistoryItem extends StatelessWidget {
       return Icon(Icons.call, size: 16.sp, color: AppColors.verifyColor);
     }
 
-    if (call.isOutgoing) {
+    if (isCompleted) {
+      return Icon(Icons.call_end, size: 16.sp, color: AppColors.primaryColor);
+    }
+
+    if (isOutgoing) {
       return Icon(Icons.call_made, size: 16.sp, color: AppColors.verifyColor);
     }
 
@@ -181,7 +207,16 @@ class CallHistoryItem extends StatelessWidget {
     );
   }
 
-  String _getStatusText(bool isMissed, bool isRejected, bool isOngoing) {
+  String _getStatusText(
+    bool isMissed,
+    bool isRejected,
+    bool isOngoing,
+    bool isCompleted,
+    bool isOutgoing,
+  ) {
+    // debugPrint(
+    //   'isMissed: $isMissed, isRejected: $isRejected, isOngoing: $isOngoing, isCompleted: $isCompleted, isOutgoing: $isOutgoing',
+    // );
     if (isOngoing) return 'Ongoing';
     if (isMissed) return 'Missed call';
     if (isRejected) return 'Declined';
@@ -196,9 +231,17 @@ class CallHistoryItem extends StatelessWidget {
     return call.isOutgoing ? 'Outgoing' : 'Incoming';
   }
 
-  Color _getStatusColor(bool isMissed, bool isRejected, bool isOngoing) {
+  Color _getStatusColor(
+    bool isMissed,
+    bool isRejected,
+    bool isOngoing,
+    bool isCompleted,
+    bool isOutgoing,
+  ) {
     if (isMissed || isRejected) return AppColors.errorColor;
     if (isOngoing) return AppColors.verifyColor;
+    if (isCompleted) return AppColors.primaryColor;
+    if (isOutgoing) return AppColors.primaryColor;
     return AppColors.secondaryText;
   }
 

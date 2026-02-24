@@ -14,10 +14,12 @@ import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/all_photos
 
 class ReviewPhotosPage extends StatefulWidget {
   final List<String> initialPhotos;
+  final bool isEditMode;
 
   const ReviewPhotosPage({
     super.key,
     required this.initialPhotos,
+    this.isEditMode = false,
   });
 
   @override
@@ -43,7 +45,11 @@ class _ReviewPhotosPageState extends State<ReviewPhotosPage> {
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => AllPhotosPage(allPhotos: _photos),
+        builder:
+            (context) => AllPhotosPage(
+              allPhotos: _photos,
+              isEditMode: widget.isEditMode,
+            ),
       ),
     );
 
@@ -56,11 +62,13 @@ class _ReviewPhotosPageState extends State<ReviewPhotosPage> {
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => PropertyCameraPage(
-          mode: CameraMode.photo,
-          navigateToReview: false,
-          initialPhotos: _photos,
-        ),
+        builder:
+            (context) => PropertyCameraPage(
+              mode: CameraMode.photo,
+              navigateToReview: false,
+              initialPhotos: _photos,
+              isEditMode: widget.isEditMode,
+            ),
       ),
     );
 
@@ -85,9 +93,7 @@ class _ReviewPhotosPageState extends State<ReviewPhotosPage> {
               child: Container(
                 width: 40.w,
                 height: 40.h,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
+                decoration: const BoxDecoration(shape: BoxShape.circle),
                 child: Icon(
                   Icons.add,
                   size: 24.w,

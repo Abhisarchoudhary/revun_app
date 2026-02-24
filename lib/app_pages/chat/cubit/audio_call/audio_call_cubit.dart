@@ -124,8 +124,9 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
         if (isClosed) return;
 
-        // Subscribe to state changes for incoming calls too
+        // Subscribe to state changes and call events for incoming calls too
         _subscribeToCallState(call);
+        _subscribeToCallEvents(call);
 
         _safeEmit(state.copyWith(phase: CallPhase.incoming, call: call));
       }
@@ -144,7 +145,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   void _subscribeToCallState(Call call) {
     _callStateSubscription?.cancel();
     _callStateSubscription = call.state.valueStream.listen((callState) {
-      debugPrint("Call State: ${callState.status}");
+      debugPrint("AudioCallCubit: Call State: ${callState.status}");
       _handleCallStateChange(callState);
     });
   }
