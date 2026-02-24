@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -519,6 +520,7 @@ class CustomMessageWidget extends StatelessWidget {
     final text = message.text!;
     final baseStyle = TextStyle(
       fontSize: 16.sp,
+      fontFamily: 'Helvetica',
       fontWeight: FontWeight.w400,
       color: AppColors.primaryText,
       height: 1.4,
@@ -559,7 +561,12 @@ class CustomMessageWidget extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-      child: RichText(text: TextSpan(style: baseStyle, children: spans)),
+      child: RichText(
+        text: TextSpan(
+          style: AppTextStyleSU.regular16(AppColors.primaryColor),
+          children: spans,
+        ),
+      ),
     );
   }
 

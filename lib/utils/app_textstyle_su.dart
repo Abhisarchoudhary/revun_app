@@ -62,7 +62,7 @@ class AppTextStyleSU {
   }) {
     return TextStyle(
       fontFamily: "Helvetica",
-      fontWeight: FontWeight.w900,
+      fontWeight: FontWeight.w700,
       fontSize: size.sp.toInt().toDouble(),
       height: textHeight ?? 1.sp,
       color: color,

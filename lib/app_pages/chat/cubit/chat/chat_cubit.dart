@@ -38,6 +38,7 @@ class ChatCubit extends Cubit<ChatState> {
 
       // Get user name from AuthCubit
       final authState = context.read<AuthCubit>().state;
+
       final firstName =
           authState.userData?.firstName ?? authState.firstName ?? '';
       final lastName = authState.userData?.lastName ?? authState.lastName ?? '';

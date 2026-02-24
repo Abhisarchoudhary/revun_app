@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 
-
 final ThemeData appThemeData = ThemeData(
   primaryColor: AppColors.primaryColor,
   primarySwatch: Colors.blue,
-  visualDensity: VisualDensity.adaptivePlatformDensity,
+  // visualDensity: VisualDensity.adaptivePlatformDensity,
   brightness: Brightness.light,
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: AppBarTheme(
@@ -19,7 +18,7 @@ final ThemeData appThemeData = ThemeData(
       fontWeight: FontWeight.w600,
     ),
   ),
-  colorScheme:  ColorScheme.light(
+  colorScheme: ColorScheme.light(
     primary: AppColors.primaryColor,
     secondary: Color(0xFFFFD580),
     surface: Colors.white,
@@ -47,9 +46,7 @@ final ThemeData appThemeData = ThemeData(
   //   // titleLarge:
   // ),
   dialogTheme: DialogThemeData(
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
-    ),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
   ),
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: AppColors.primaryColor,
@@ -60,18 +57,14 @@ final ThemeData appThemeData = ThemeData(
   ),
   buttonTheme: ButtonThemeData(
     buttonColor: AppColors.primaryColor,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(8),
-    ),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.primaryColor,
       foregroundColor: Colors.white,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
   ),
   inputDecorationTheme: InputDecorationTheme(
