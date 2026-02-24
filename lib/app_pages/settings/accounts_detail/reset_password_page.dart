@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/api/api_service/tenant_account_service.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
-  const ChangePasswordScreen({super.key});
+  const ChangePasswordScreen({
+    super.key,
+    this.currentPassword,
+  });
+
+  /// When opened after verifying password, the verified current password.
+  final String? currentPassword;
 
   @override
   State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
@@ -25,6 +33,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   bool _specialValid = false;
   bool _noSpaceValid = false; // Starts false (Red) per Image 1
   bool _lowerValid = false;
+
+  bool _isSubmitting = false;
 
   @override
   void initState() {
@@ -72,6 +82,47 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         _lowerValid &&
         _newPassCtrl.text.isNotEmpty &&
         _newPassCtrl.text == _confirmPassCtrl.text;
+  }
+
+  Future<void> _submit() async {
+    if (!_isFormValid || _isSubmitting) return;
+    setState(() {
+      _isSubmitting = true;
+    });
+    try {
+      final response = await TenantAccountService.changePassword(
+        currentPassword: widget.currentPassword ?? '',
+        newPassword: _newPassCtrl.text.trim(),
+      );
+      final success =
+          response != null &&
+          (response['success'] == true || response['status'] == true);
+      if (success) {
+        if (mounted) {
+          ShowAppMessage.showToast('Password changed successfully');
+          Navigator.pop(context);
+        }
+      } else {
+        final message =
+            response?['message'] as String? ??
+            'Failed to change password. Please try again.';
+        ShowAppMessage.showToast(
+          message,
+          type: ToastType.error,
+        );
+      }
+    } catch (_) {
+      ShowAppMessage.showToast(
+        'Something went wrong. Please try again.',
+        type: ToastType.error,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSubmitting = false;
+        });
+      }
+    }
   }
 
   @override
@@ -137,29 +188,40 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
           Padding(
             padding: EdgeInsets.all(24.w),
-            child: SizedBox(
-              width: double.infinity,
-              height: 52.h,
-              child: ElevatedButton(
-                onPressed: _isFormValid ? () {} : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryColor,
-                  disabledBackgroundColor: AppColors.lightGrayBorderColor,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16.r),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52.h,
+                child: ElevatedButton(
+                  onPressed: _isFormValid && !_isSubmitting ? _submit : null,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryColor,
+                    disabledBackgroundColor: AppColors.lightGrayBorderColor,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
                   ),
-                ),
-                child: Text(
-                  'Set new password',
-                  style: AppTextStyleSU.semiBold16(
-                    _isFormValid
-                        ? AppColors.textWhiteColor
-                        : AppColors.buttonDisabledColor,
-                  ),
+                  child: _isSubmitting
+                      ? SizedBox(
+                          width: 20.w,
+                          height: 20.w,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              AppColors.textWhiteColor,
+                            ),
+                          ),
+                        )
+                      : Text(
+                          'Set new password',
+                          style: AppTextStyleSU.semiBold16(
+                            _isFormValid
+                                ? AppColors.textWhiteColor
+                                : AppColors.buttonDisabledColor,
+                          ),
+                        ),
                 ),
               ),
-            ),
           ),
         ],
       ),

@@ -1429,6 +1429,9 @@ class ImagePath {
   static const String fallSurveyIcon = '$_settingsSvgIconPath/fall.svg';
   static const String uploadImageIcon =
       '$_settingsSvgIconPath/upload_image.svg';
+  static const String calendarIcon = '$_settingsSvgIconPath/calendar.svg';
+  static const String techIcon = '$_settingsSvgIconPath/technical.svg';
+  static const String locationIcon = '$_settingsSvgIconPath/location2.svg';
 
   static const String personOutlinedSvg = '$_svgIconPath/person_outlined.svg';
   static const String messageCheck = '$_svgIconPath/message_check.svg';

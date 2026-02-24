@@ -4,9 +4,13 @@ enum OtpContext {
   signupPhone,
   changeEmail,
   changePhone,
+  changeRecoveryPhone,
 }
 
 extension OtpContextX on OtpContext {
-  bool get isAccountChange => this == OtpContext.changeEmail || this == OtpContext.changePhone;
+  bool get isAccountChange =>
+      this == OtpContext.changeEmail ||
+      this == OtpContext.changePhone ||
+      this == OtpContext.changeRecoveryPhone;
   bool get isSignup => this == OtpContext.signupEmail || this == OtpContext.signupPhone;
 }

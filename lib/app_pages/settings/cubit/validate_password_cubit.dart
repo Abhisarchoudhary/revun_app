@@ -11,17 +11,19 @@ class ValidatePasswordCubit extends Cubit<ValidatePasswordState> {
       return false;
     }
 
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    emit(state.copyWith(isPasswordLoading: true, errorMessage: null));
+    print('validatePassword----- ${state.isPasswordLoading}');
     try {
       final response = await TenantAccountService.validatePassword(password);
-      if (response != null) {
+      print('response----- $response');
+      if (response != null && response['success'] == true) {
         print("response----- ${response['success']}");
         final status = response['success'] == true;
         final message = response['message'] as String?;
         if (status) {
           emit(
             state.copyWith(
-              isLoading: false,
+              isPasswordLoading: false,
               isSuccess: true,
               errorMessage: null,
             ),
@@ -30,16 +32,17 @@ class ValidatePasswordCubit extends Cubit<ValidatePasswordState> {
         } else {
           emit(
             state.copyWith(
-              isLoading: false,
+              isPasswordLoading: false,
               errorMessage: message ?? 'Invalid password',
             ),
           );
+          print('validatePassword----- ${state.isPasswordLoading}');
           return false;
         }
       } else {
         emit(
           state.copyWith(
-            isLoading: false,
+            isPasswordLoading: false,
             errorMessage: 'Something went wrong. Please try again.',
           ),
         );
@@ -48,7 +51,7 @@ class ValidatePasswordCubit extends Cubit<ValidatePasswordState> {
     } catch (e) {
       emit(
         state.copyWith(
-          isLoading: false,
+          isPasswordLoading: false,
           errorMessage: 'Something went wrong. Please try again.',
         ),
       );

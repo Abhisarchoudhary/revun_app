@@ -101,4 +101,38 @@ class ApiUrl {
   static String get changeEmailVerifyOtpUrl =>
       '/tenant-account/change-email/verify-otp';
   static String get emailHistoryUrl => '/tenant-account/email-history';
+
+  /// Change registered phone number
+  static String get changePhoneSendOtpUrl =>
+      '/tenant-account/change-phone/send-otp';
+  static String get changePhoneVerifyOtpUrl =>
+      '/tenant-account/change-phone/verify-otp';
+
+  /// Recovery phone
+  static String get recoveryPhoneToggleUrl =>
+      '/tenant-account/recovery-phone/toggle';
+  static String get recoveryPhoneStatusUrl =>
+      '/tenant-account/recovery-phone/status';
+  static String get changeRecoveryPhoneSendOtpUrl =>
+      '/tenant-account/change-recovery-phone/send-otp';
+  static String get changeRecoveryPhoneVerifyOtpUrl =>
+      '/tenant-account/change-recovery-phone/verify-otp';
+
+  /// History
+  static String get phoneHistoryUrl => '/tenant-account/phone-history';
+  static String get recoveryPhoneHistoryUrl =>
+      '/tenant-account/recovery-phone-history';
+
+  /// Change password
+  static String get changePasswordUrl => '/tenant-account/change-password';
+
+  /// Export my data (date range + include profile, documents, etc.)
+  static String get myDataExportUrl => '/tenants/my-data/export';
+
+  /// -------------------------  Dispute Cases -------------------------
+  static String get disputeCasesUrl => '/dispute-cases';
+  static String disputeCaseByIdUrl(String id) => '/dispute-cases/$id';
+
+  /// -------------------------  Public Tenants (for dispute "disputed against") -------------------------
+  static String get publicTenantsUrl => '/auth/public/tenants';
 }

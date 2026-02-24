@@ -143,6 +143,8 @@ import 'package:rypm_app/app_pages/settings/accessibility/text_size_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/account_detail_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/account_phone_details_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/feedback_list_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_category_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_detail_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_feedback_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_section_home_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/user_feedback_page.dart';
@@ -1208,6 +1210,16 @@ abstract class AppPages {
       case AppRoutes.feedbackListPage:
         return MaterialPageRoute(
           builder: (_) => FeedbackListPage(),
+          settings: settings,
+        );
+      case AppRoutes.helpCenterCategoryPage:
+        return MaterialPageRoute(
+          builder: (_) => HelpCenterCategoryPage(),
+          settings: settings,
+        );
+      case AppRoutes.helpCenterDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => HelpCenterDetailPage(),
           settings: settings,
         );
       case AppRoutes.walletPage:

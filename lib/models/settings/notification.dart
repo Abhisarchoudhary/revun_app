@@ -43,9 +43,10 @@ class NotificationSettingsResponse {
     statusCode = json['statusCode'];
     success = json['success'];
     message = json['message'];
-    data = json['data'] != null
-        ? NotificationSettingsData.fromJson(json['data'])
-        : null;
+    data =
+        json['data'] != null
+            ? NotificationSettingsData.fromJson(json['data'])
+            : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -62,6 +63,7 @@ class NotificationSettingsResponse {
 
 /// Main data model containing all notification settings
 class NotificationSettingsData {
+  bool? notification;
   bool? sms;
   bool? email;
   PropertySearchSettings? propertySearch;
@@ -74,6 +76,7 @@ class NotificationSettingsData {
   ChatSettings? chats;
 
   NotificationSettingsData({
+    this.notification,
     this.sms,
     this.email,
     this.propertySearch,
@@ -87,29 +90,34 @@ class NotificationSettingsData {
   });
 
   NotificationSettingsData.fromJson(Map<String, dynamic> json) {
+    notification = json['notification'];
     sms = json['sms'];
     email = json['email'];
-    propertySearch = json['property_search'] != null
-        ? PropertySearchSettings.fromJson(json['property_search'])
-        : null;
+    propertySearch =
+        json['property_search'] != null
+            ? PropertySearchSettings.fromJson(json['property_search'])
+            : null;
     propertyWishlist = json['property_wishlist'];
-    roommates = json['roommates'] != null
-        ? RoommatesSettings.fromJson(json['roommates'])
-        : null;
-    myStays = json['my_stays'] != null
-        ? MyStaysSettings.fromJson(json['my_stays'])
-        : null;
-    myInvestment = json['my_investment'] != null
-        ? MyInvestmentSettings.fromJson(json['my_investment'])
-        : null;
+    roommates =
+        json['roommates'] != null
+            ? RoommatesSettings.fromJson(json['roommates'])
+            : null;
+    myStays =
+        json['my_stays'] != null
+            ? MyStaysSettings.fromJson(json['my_stays'])
+            : null;
+    myInvestment =
+        json['my_investment'] != null
+            ? MyInvestmentSettings.fromJson(json['my_investment'])
+            : null;
     calendar = json['calendar'];
     myDetails = json['my_details'];
-    chats =
-        json['chats'] != null ? ChatSettings.fromJson(json['chats']) : null;
+    chats = json['chats'] != null ? ChatSettings.fromJson(json['chats']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['notification'] = notification;
     data['sms'] = sms;
     data['email'] = email;
     if (propertySearch != null) {
@@ -139,10 +147,7 @@ class PropertySearchSettings {
   bool? match;
   bool? recommendations;
 
-  PropertySearchSettings({
-    this.match,
-    this.recommendations,
-  });
+  PropertySearchSettings({this.match, this.recommendations});
 
   PropertySearchSettings.fromJson(Map<String, dynamic> json) {
     match = json['match'];
@@ -162,10 +167,7 @@ class RoommatesSettings {
   bool? match;
   bool? recommendations;
 
-  RoommatesSettings({
-    this.match,
-    this.recommendations,
-  });
+  RoommatesSettings({this.match, this.recommendations});
 
   RoommatesSettings.fromJson(Map<String, dynamic> json) {
     match = json['match'];
@@ -186,11 +188,7 @@ class MyStaysSettings {
   bool? rentDue;
   bool? maintenance;
 
-  MyStaysSettings({
-    this.payments,
-    this.rentDue,
-    this.maintenance,
-  });
+  MyStaysSettings({this.payments, this.rentDue, this.maintenance});
 
   MyStaysSettings.fromJson(Map<String, dynamic> json) {
     payments = json['payments'];
@@ -245,12 +243,7 @@ class ChatSettings {
   bool? schedules;
   bool? support;
 
-  ChatSettings({
-    this.calls,
-    this.message,
-    this.schedules,
-    this.support,
-  });
+  ChatSettings({this.calls, this.message, this.schedules, this.support});
 
   ChatSettings.fromJson(Map<String, dynamic> json) {
     calls = json['calls'];

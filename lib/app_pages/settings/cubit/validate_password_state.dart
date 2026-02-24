@@ -1,21 +1,21 @@
 class ValidatePasswordState {
-  final bool isLoading;
+  final bool isPasswordLoading;
   final String? errorMessage;
   final bool isSuccess;
 
   ValidatePasswordState({
-    this.isLoading = false,
+    this.isPasswordLoading = false,
     this.errorMessage,
     this.isSuccess = false,
   });
 
   ValidatePasswordState copyWith({
-    bool? isLoading,
+    bool? isPasswordLoading,
     String? errorMessage,
     bool? isSuccess,
   }) {
     return ValidatePasswordState(
-      isLoading: isLoading ?? this.isLoading,
+      isPasswordLoading: isPasswordLoading ?? this.isPasswordLoading,
       errorMessage: errorMessage,
       isSuccess: isSuccess ?? this.isSuccess,
     );

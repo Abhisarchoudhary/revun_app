@@ -192,6 +192,9 @@ abstract class AppRoutes {
   static const privacyDetailPage = '/privacyDetailPage';
   static const termsDetailPage = '/termsDetailPage';
   static const feedbackListPage = '/feedbackListPage';
+  static const helpCenterCategoryPage = '/helpCenterCategoryPage';
+  static const helpFeedbackPage = '/helpFeedbackPage';
+  static const helpCenterDetailPage = '/helpCenterDetailPage';
   static const walletPage = '/wallet_page';
   static const createContactScreen = '/createContactScreen';
 }
