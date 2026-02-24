@@ -946,7 +946,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   ///
   /// DETAILED INFO PAGE METHODS - START
-  void initDetailedInfo() {
+  void initDetailedInfo({bool isEditMode = false}) {
+    if (isEditMode && state.detailedInfo != null) return;
     emit(state.copyWith(detailedInfo: DetailedInfo()));
   }
 
@@ -1001,12 +1002,18 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void detailedInfoSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.kitchenDetailedInfoPage);
+  void detailedInfoSaveClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.kitchenDetailedInfoPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
-  void detailedInfoSkipClicked() {
-    NavigationService.navigateTo(AppRoutes.kitchenDetailedInfoPage);
+  void detailedInfoSkipClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.kitchenDetailedInfoPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
   void includedFurnitureClicked() {
@@ -1184,7 +1191,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   /// KITCHEN DETAILED INFO PAGE METHODS - START
 
-  void initKitchenInfo() {
+  void initKitchenInfo({bool isEditMode = false}) {
+    if (isEditMode && state.kitchenInfoState != null) return;
     emit(state.copyWith(kitchenInfoState: KitchenInfoState.initial()));
   }
 
@@ -1233,16 +1241,58 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void kitchenDetailedInfoSaveClicked() {
-    // Reset bedroom list and index when starting fresh flow from kitchen
-    emit(state.copyWith(bedroomInfoStateList: [], currentBedroomIndex: 1));
-    NavigationService.navigateTo(AppRoutes.bedroomPage);
+  void kitchenDetailedInfoSaveClicked({bool isEditMode = false}) {
+    if (!isEditMode) {
+      // Reset bedroom list and index when starting fresh flow from kitchen
+      emit(
+        state.copyWith(
+          bedroomInfoStateList: [],
+          currentBedroomIndex: 1,
+          currentBathroomIndex: 1,
+        ),
+      );
+    } else if (state.bedroomInfoStateList == null ||
+        state.bedroomInfoStateList!.isEmpty) {
+      emit(
+        state.copyWith(
+          bedroomInfoStateList: [],
+          currentBedroomIndex: 1,
+          currentBathroomIndex: 1,
+        ),
+      );
+    } else {
+      // If in edit mode and list exists, we don't clear it. We just set the index to 1.
+      emit(state.copyWith(currentBedroomIndex: 1, currentBathroomIndex: 1));
+    }
+
+    // Navigate to Bedroom page
+    // We need to initialize the first bedroom state if we are going to edit it.
+    var nextBedroom = BedroomInfoState.initial();
+    if (isEditMode &&
+        state.bedroomInfoStateList != null &&
+        state.bedroomInfoStateList!.isNotEmpty) {
+      nextBedroom = state.bedroomInfoStateList![0];
+    }
+    emit(
+      state.copyWith(
+        bedroomInfoState: nextBedroom,
+        isEnSuiteBathroomFlow: false,
+      ),
+    );
+
+    NavigationService.navigateTo(
+      AppRoutes.bedroomPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
-  void kitchenDetailedInfoSkipClicked() {
+  void kitchenDetailedInfoSkipClicked({bool isEditMode = false}) {
     // Reset bedroom list and index when starting fresh flow from kitchen
     emit(state.copyWith(bedroomInfoStateList: [], currentBedroomIndex: 1));
-    NavigationService.navigateTo(AppRoutes.bedroomPage);
+    NavigationService.navigateTo(
+      AppRoutes.bedroomPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
   void kitchenAppliancesClicked() {
@@ -1479,7 +1529,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   /// BEDROOM PAGE METHODS - START
 
-  void initBedroomInfo() {
+  void initBedroomInfo({bool isEditMode = false}) {
+    if (isEditMode && state.bedroomInfoState != null) return;
     emit(state.copyWith(bedroomInfoState: BedroomInfoState.initial()));
   }
 
@@ -1561,7 +1612,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     NavigationService.navigateTo(AppRoutes.bedroomFurniturePage);
   }
 
-  void bedroomSkipClicked() {
+  void bedroomSkipClicked({bool isEditMode = false}) {
     log(
       "bedroomSkipClicked: START, currentBedroomIndex=${state.currentBedroomIndex}",
     );
@@ -1580,7 +1631,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
 
     // Skip always proceeds to next bedroom, ignoring en-suite selection
     log("bedroomSkipClicked: skipping en-suite check, proceeding to next");
-    _advanceToNextStep(updatedBedroomList.length);
+    _advanceToNextStep(updatedBedroomList.length, isEditMode: isEditMode);
   }
 
   // No changes to bedroomSkipClicked (it ignores en-suite)
@@ -1589,14 +1640,19 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   // NAVIGATION LOGIC - STRICT STATE MACHINE
   // ==========================================
 
-  void bedroomSaveClicked() {
+  void bedroomSaveClicked({bool isEditMode = false}) {
     log("Nav: Bedroom Save. Index: ${state.currentBedroomIndex}");
 
-    // 1. Commit current bedroom to list
+    // 1. Commit current bedroom to list at correct index
     final List<BedroomInfoState> newBedroomList = List<BedroomInfoState>.from(
       state.bedroomInfoStateList ?? [],
     );
-    newBedroomList.add(state.bedroomInfoState!);
+    final int index = state.currentBedroomIndex - 1;
+    if (index >= 0 && index < newBedroomList.length) {
+      newBedroomList[index] = state.bedroomInfoState!;
+    } else {
+      newBedroomList.add(state.bedroomInfoState!);
+    }
 
     emit(state.copyWith(bedroomInfoStateList: newBedroomList));
 
@@ -1604,58 +1660,169 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     if (state.bedroomInfoState?.hasBathroom == HasBathroom.yes) {
       log("Nav: En-suite Triggered.");
       // State Transition: En-Suite Mode
+
+      var ensuiteState = BathroomInfoState.initial();
+      if (isEditMode && newBedroomList[index].bathroomInfoState != null) {
+        ensuiteState = newBedroomList[index].bathroomInfoState!;
+      }
+
       emit(
         state.copyWith(
           isEnSuiteBathroomFlow: true,
           bedroomInfoState: state.bedroomInfoState?.copyWith(
-            bathroomInfoState: BathroomInfoState.initial(),
+            bathroomInfoState: ensuiteState,
           ),
         ),
       );
       // Navigate to the dedicated en-suite bathroom page
-      NavigationService.navigateTo(AppRoutes.enSuiteBathroomPage);
+      NavigationService.navigateTo(
+        AppRoutes.enSuiteBathroomPage,
+        arguments: {'isEditMode': isEditMode},
+      );
     } else {
       log("Nav: No En-suite. Next Step.");
-      _advanceToNextStep(newBedroomList.length);
+      _advanceToNextStep(
+        isEditMode ? index + 1 : newBedroomList.length,
+        isEditMode: isEditMode,
+      );
     }
   }
 
-  void bathroomSaveFromEnSuite() {
+  void bathroomSaveFromEnSuite({bool isEditMode = false}) {
     log("Nav: En-suite Save.");
 
-    // 1. Commit En-suite (Type 1)
+    // 1. Update the corresponding bedroom with this en-suite
+    final List<BedroomInfoState> newBedroomList = List<BedroomInfoState>.from(
+      state.bedroomInfoStateList ?? [],
+    );
+    final int index = state.currentBedroomIndex - 1;
+
+    if (index >= 0 && index < newBedroomList.length) {
+      if (state.bedroomInfoState?.bathroomInfoState != null) {
+        newBedroomList[index] = newBedroomList[index].copyWith(
+          bathroomInfoState: state.bedroomInfoState!.bathroomInfoState!,
+        );
+      }
+    }
+
+    emit(
+      state.copyWith(
+        bedroomInfoStateList: newBedroomList,
+        isEnSuiteBathroomFlow: false,
+      ),
+    );
+
+    // 3. Next Step
+    _advanceToNextStep(
+      isEditMode ? index + 1 : newBedroomList.length,
+      isEditMode: isEditMode,
+    );
+  }
+
+  void enSuiteBathroomSaveClicked({bool isEditMode = false}) {
+    bathroomSaveFromEnSuite(isEditMode: isEditMode);
+  }
+
+  void enSuiteBathroomSkipClicked({bool isEditMode = false}) {
+    log("Nav: En-Suite Skip.");
+
     final List<BathroomInfoState> newBathroomList =
         List<BathroomInfoState>.from(state.bathroomInfoStateList ?? []);
 
-    if (state.bedroomInfoState?.bathroomInfoState != null) {
-      newBathroomList.add(state.bedroomInfoState!.bathroomInfoState!);
-    } else {
-      newBathroomList.add(BathroomInfoState.initial());
-    }
+    newBathroomList.add(BathroomInfoState.initial());
 
-    emit(state.copyWith(bathroomInfoStateList: newBathroomList));
+    emit(
+      state.copyWith(
+        bathroomInfoStateList: newBathroomList,
+        isEnSuiteBathroomFlow: false,
+      ),
+    );
 
-    // 2. Clear En-suite Flag
-    emit(state.copyWith(isEnSuiteBathroomFlow: false));
-
-    // 3. Next Step
-    _advanceToNextStep(state.bedroomInfoStateList?.length ?? 0);
+    _advanceToNextStep(
+      state.bedroomInfoStateList?.length ?? 0,
+      isEditMode: isEditMode,
+    );
   }
 
-  void bathroomSaveIndependent() {
+  void bathroomSaveIndependent({bool isEditMode = false}) {
     log("Nav: Independent Save.");
 
     // 1. Calculate what the new list will look like
     final List<BathroomInfoState> newBathroomList =
         List<BathroomInfoState>.from(state.bathroomInfoStateList ?? []);
 
-    if (state.bedroomInfoState?.bathroomInfoState != null) {
-      newBathroomList.add(state.bedroomInfoState!.bathroomInfoState!);
+    final int index = state.currentBathroomIndex - 1;
+
+    if (index >= 0 && index < newBathroomList.length) {
+      if (state.bedroomInfoState?.bathroomInfoState != null) {
+        newBathroomList[index] = state.bedroomInfoState!.bathroomInfoState!;
+      }
     } else {
-      newBathroomList.add(BathroomInfoState.initial());
+      if (state.bedroomInfoState?.bathroomInfoState != null) {
+        newBathroomList.add(state.bedroomInfoState!.bathroomInfoState!);
+      } else {
+        newBathroomList.add(BathroomInfoState.initial());
+      }
     }
 
-    // 2. Check if we need more bathrooms BEFORE emitting state
+    // filledIndependent is either currentBathroomIndex if we update sequentially,
+    // or newBathroomList.length if we just built it
+    final targetIndependent =
+        int.tryParse(
+          state.essentialInfoData?.selectedNumberOfBathrooms ?? '0',
+        ) ??
+        0;
+
+    // 4. Navigate based on the check
+    if (state.currentBathroomIndex < targetIndependent) {
+      log("Nav: To Independent Bath ${state.currentBathroomIndex + 1}");
+
+      var nextBathroom = BathroomInfoState.initial();
+      if (isEditMode && state.currentBathroomIndex < newBathroomList.length) {
+        nextBathroom = newBathroomList[state.currentBathroomIndex];
+      }
+
+      // 3. Commit the bathroom to state AND increment index for next bathroom
+      emit(
+        state.copyWith(
+          bathroomInfoStateList: newBathroomList,
+          currentBathroomIndex: state.currentBathroomIndex + 1,
+          isEnSuiteBathroomFlow: false,
+          bedroomInfoState: state.bedroomInfoState?.copyWith(
+            bathroomInfoState: nextBathroom,
+          ),
+        ),
+      );
+      NavigationService.navigateTo(
+        AppRoutes.bathroomPage,
+        arguments: {'isEditMode': isEditMode},
+      );
+    } else {
+      // 3. Commit the bathroom to state (don't increment index, we're leaving)
+      emit(state.copyWith(bathroomInfoStateList: newBathroomList));
+      log("Nav: Baths Done. To Laundry.");
+      if (isEditMode) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      } else {
+        NavigationService.navigateTo(AppRoutes.laundryPage);
+      }
+    }
+  }
+
+  void bathroomSaveClicked({bool isEditMode = false}) {
+    bathroomSaveIndependent(isEditMode: isEditMode);
+  }
+
+  void bathroomSkipClicked({bool isEditMode = false}) {
+    log("Nav: Independent Skip.");
+
+    final List<BathroomInfoState> newBathroomList =
+        List<BathroomInfoState>.from(state.bathroomInfoStateList ?? []);
+
+    newBathroomList.add(BathroomInfoState.initial());
+
     final enSuiteCount =
         state.bedroomInfoStateList
             ?.where((b) => b.hasBathroom == HasBathroom.yes)
@@ -1668,10 +1835,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         ) ??
         0;
 
-    // 4. Navigate based on the check
     if (filledIndependent < targetIndependent) {
       log("Nav: To Independent Bath ${filledIndependent + 1}");
-      // 3. Commit the bathroom to state AND increment index for next bathroom
       emit(
         state.copyWith(
           bathroomInfoStateList: newBathroomList,
@@ -1682,16 +1847,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
           ),
         ),
       );
-      NavigationService.navigateTo(AppRoutes.bathroomPage);
+      NavigationService.navigateTo(
+        AppRoutes.bathroomPage,
+        arguments: {'isEditMode': isEditMode},
+      );
     } else {
-      // 3. Commit the bathroom to state (don't increment index, we're leaving)
       emit(state.copyWith(bathroomInfoStateList: newBathroomList));
       log("Nav: Baths Done. To Laundry.");
-      NavigationService.navigateTo(AppRoutes.laundryPage);
+      if (isEditMode) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      } else {
+        NavigationService.navigateTo(AppRoutes.laundryPage);
+      }
     }
   }
 
-  void _advanceToNextStep(int currentBedroomCount) {
+  void _advanceToNextStep(int currentBedroomCount, {bool isEditMode = false}) {
     // Parse bedroom count - handle formats like "3" or "3 + Den"
     final bedroomString =
         state.essentialInfoData?.selectedNumberOfBedrooms ?? '0';
@@ -1706,47 +1879,71 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
           isEnSuiteBathroomFlow: false,
         ),
       );
-      NavigationService.navigateTo(AppRoutes.bedroomPage);
+      NavigationService.navigateTo(
+        AppRoutes.bedroomPage,
+        arguments: {'isEditMode': isEditMode},
+      );
     } else {
       log("Nav: Bedrooms Done. To Den check.");
       if (state.essentialInfoData?.hasDen == true) {
-        NavigationService.navigateTo(AppRoutes.denPage);
+        NavigationService.navigateTo(
+          AppRoutes.denPage,
+          arguments: {'isEditMode': isEditMode},
+        );
       } else {
-        _checkIndependentBathroomLoop(state.bathroomInfoStateList?.length ?? 0);
+        _checkIndependentBathroomLoop(
+          state.bathroomInfoStateList?.length ?? 0,
+          isEditMode: isEditMode,
+        );
       }
     }
   }
 
-  void _checkIndependentBathroomLoop(int totalBathroomsFilled) {
-    final enSuiteCount =
-        state.bedroomInfoStateList
-            ?.where((b) => b.hasBathroom == HasBathroom.yes)
-            .length ??
-        0;
-    final filledIndependent = totalBathroomsFilled - enSuiteCount;
-
+  void _checkIndependentBathroomLoop(
+    int totalBathroomsFilled, {
+    bool isEditMode = false,
+  }) {
     final targetIndependent =
         int.tryParse(
           state.essentialInfoData?.selectedNumberOfBathrooms ?? '0',
         ) ??
         0;
 
-    if (filledIndependent < targetIndependent) {
-      log("Nav: To Independent Bath ${filledIndependent + 1}");
+    // In Edit mode (or new mode), currentBathroomIndex tracks our traversal progress natively.
+    // If it hasn't been started, it's 1.
+    final currentIndex = state.currentBathroomIndex;
+
+    if (currentIndex <= targetIndependent) {
+      log("Nav: To Independent Bath $currentIndex");
+
+      var nextBathroom = BathroomInfoState.initial();
+      if (isEditMode &&
+          state.bathroomInfoStateList != null &&
+          (currentIndex - 1) < state.bathroomInfoStateList!.length) {
+        nextBathroom = state.bathroomInfoStateList![currentIndex - 1];
+      }
+
       emit(
         state.copyWith(
           isEnSuiteBathroomFlow: false,
-          // Set the bathroom index based on how many independent bathrooms we've filled
-          currentBathroomIndex: filledIndependent + 1,
           bedroomInfoState: state.bedroomInfoState?.copyWith(
-            bathroomInfoState: BathroomInfoState.initial(),
+            bathroomInfoState: nextBathroom,
           ),
         ),
       );
-      NavigationService.navigateTo(AppRoutes.bathroomPage);
+      NavigationService.navigateTo(
+        AppRoutes.bathroomPage,
+        arguments: {'isEditMode': isEditMode},
+      );
     } else {
       log("Nav: Baths Done. To Laundry.");
-      NavigationService.navigateTo(AppRoutes.laundryPage);
+      if (isEditMode) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      } else {
+        NavigationService.navigateTo(AppRoutes.laundryPage);
+      }
     }
   }
 
@@ -2417,12 +2614,18 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     NavigationService.navigateTo(AppRoutes.denFurniturePage);
   }
 
-  void denSaveClicked() {
-    _checkIndependentBathroomLoop(state.bathroomInfoStateList?.length ?? 0);
+  void denSaveClicked({bool isEditMode = false}) {
+    _checkIndependentBathroomLoop(
+      state.bathroomInfoStateList?.length ?? 0,
+      isEditMode: isEditMode,
+    );
   }
 
-  void denSkipClicked() {
-    _checkIndependentBathroomLoop(state.bathroomInfoStateList?.length ?? 0);
+  void denSkipClicked({bool isEditMode = false}) {
+    _checkIndependentBathroomLoop(
+      state.bathroomInfoStateList?.length ?? 0,
+      isEditMode: isEditMode,
+    );
   }
 
   void denBackPressed() {
@@ -2626,7 +2829,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void initDenInfo() {
+  void initDenInfo({bool isEditMode = false}) {
+    if (isEditMode && state.denInfoState != null) return;
     emit(state.copyWith(denInfoState: DenInfoState.initial()));
   }
 
@@ -2636,7 +2840,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   /// LAUNDRY PAGE METHODS - START
 
-  void initLaundryInfoState() {
+  void initLaundryInfoState({bool isEditMode = false}) {
+    if (isEditMode && state.laundryInfoState != null) return;
     emit(state.copyWith(laundryInfoState: LaundryInfoState.initial()));
   }
 
@@ -2676,10 +2881,6 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void laundrySkipClicked() {
-    NavigationService.navigateTo(AppRoutes.parkingPage);
-  }
-
   void laundryBackPressed() {
     log("laundryBackPressed: START");
 
@@ -2708,8 +2909,18 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void laundrySaveClicked() {
-    NavigationService.navigateTo(AppRoutes.parkingPage);
+  void laundrySaveClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.parkingPage,
+      arguments: {'isEditMode': isEditMode},
+    );
+  }
+
+  void laundrySkipClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.parkingPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
   void extraAppliancesClicked() {
@@ -2781,7 +2992,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   ///
   /// PARKING PAGE METHODS - START
-  void initializeParkingInfo() {
+  void initializeParkingInfo({bool isEditMode = false}) {
+    if (isEditMode && state.parkingInfoState != null) return;
     emit(state.copyWith(parkingInfoState: ParkingInfoState.initial()));
   }
 
@@ -2803,12 +3015,18 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void parkingSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.outdoorAmenitiesPage);
+  void parkingSaveClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.outdoorAmenitiesPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
-  void parkingSkipClicked() {
-    NavigationService.navigateTo(AppRoutes.outdoorAmenitiesPage);
+  void parkingSkipClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.outdoorAmenitiesPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
   /// Parking PAGE METHODS - END
@@ -2817,7 +3035,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   /// OUTDOOR AMENITIES PAGE METHODS - START
 
-  void initializeOutdoorAmenities() {
+  void initializeOutdoorAmenities({bool isEditMode = false}) {
+    if (isEditMode && state.outdoorAmenitiesState != null) return;
     emit(
       state.copyWith(outdoorAmenitiesState: OutdoorAmenitiesState.initial()),
     );
@@ -2843,12 +3062,18 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void outdoorAmenitiesSkipClicked() {
-    NavigationService.navigateTo(AppRoutes.recreationalAmenitiesPage);
+  void outdoorAmenitiesSkipClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.recreationalAmenitiesPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
-  void outdoorAmenitiesSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.recreationalAmenitiesPage);
+  void outdoorAmenitiesSaveClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.recreationalAmenitiesPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
   /// OUTDOOR AMENITIES PAGE METHODS - END
@@ -2856,7 +3081,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   ///
   ///
   /// RECREATIONAL AMENITIES PAGE METHODS - START
-  void initializeRecreationalAmenities() {
+  void initializeRecreationalAmenities({bool isEditMode = false}) {
+    if (isEditMode && state.recreationalAmenitiesState != null) return;
     emit(
       state.copyWith(
         recreationalAmenitiesState: RecreationalAmenitiesState.initial(),
@@ -2883,12 +3109,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void recreationalAmenitiesSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.selectTourSchedulePage);
+  void recreationalAmenitiesSaveClicked({bool isEditMode = false}) {
+    if (isEditMode) {
+      NavigationService.navigatorKey.currentState?.popUntil(
+        (route) => route.settings.name == 'EditPropertyDetailsPage',
+      );
+    } else {
+      NavigationService.navigateTo(AppRoutes.selectTourSchedulePage);
+    }
   }
 
-  void recreationalAmenitiesSkipClicked() {
-    NavigationService.navigateTo(AppRoutes.selectTourSchedulePage);
+  void recreationalAmenitiesSkipClicked({bool isEditMode = false}) {
+    if (isEditMode) {
+      NavigationService.navigatorKey.currentState?.popUntil(
+        (route) => route.settings.name == 'EditPropertyDetailsPage',
+      );
+    } else {
+      NavigationService.navigateTo(AppRoutes.selectTourSchedulePage);
+    }
   }
 
   /// RECREATIONAL AMENITIES PAGE METHODS - END
@@ -3447,8 +3685,11 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void addPhotosSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.addVideoPage);
+  void addPhotosSaveClicked({bool isEditMode = false}) {
+    NavigationService.navigateTo(
+      AppRoutes.addVideoPage,
+      arguments: {'isEditMode': isEditMode},
+    );
   }
 
   void networkVideoUrlChanged(String value) {
@@ -3483,8 +3724,14 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     NavigationService.navigateTo(AppRoutes.progressPreviewPage);
   }
 
-  void addVideoSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.termsAndConditionsPage);
+  void addVideoSaveClicked({bool isEditMode = false}) {
+    if (isEditMode) {
+      NavigationService.navigatorKey.currentState?.popUntil(
+        (route) => route.settings.name == 'EditPropertyDetailsPage',
+      );
+    } else {
+      NavigationService.navigateTo(AppRoutes.termsAndConditionsPage);
+    }
   }
 
   void termsAndConditionsAgreeClicked() {

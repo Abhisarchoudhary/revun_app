@@ -9,6 +9,8 @@ import 'package:rypm_app/app_pages/add_property/pages/included_furniture/include
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/page_step_navigator.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -16,8 +18,14 @@ import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 
 class BathroomPage extends StatefulWidget {
-  const BathroomPage({super.key, this.isFromDenPage = false});
   final bool? isFromDenPage;
+  final bool isEditMode;
+
+  const BathroomPage({
+    super.key,
+    this.isFromDenPage = false,
+    this.isEditMode = false,
+  });
 
   @override
   State<BathroomPage> createState() => _BathroomPageState();
@@ -26,7 +34,6 @@ class BathroomPage extends StatefulWidget {
 class _BathroomPageState extends State<BathroomPage> {
   @override
   void initState() {
-    context.read<AddPropertyCubit>().initDetailedInfo();
     super.initState();
   }
 
@@ -49,6 +56,7 @@ class _BathroomPageState extends State<BathroomPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.bathroom,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed header section (title + image)
               8.verticalSpace,
@@ -261,7 +269,9 @@ class _BathroomPageState extends State<BathroomPage> {
                           ),
                         ),
                         const Spacer(),
-                        if (state.bedroomInfoState?.bathroomInfoState
+                        if (state
+                                    .bedroomInfoState
+                                    ?.bathroomInfoState
                                     ?.totalSelectedFurnitureItems !=
                                 0 &&
                             state.bedroomInfoState?.bathroomInfoState !=
@@ -321,7 +331,9 @@ class _BathroomPageState extends State<BathroomPage> {
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
-                                .bathroomSaveIndependent();
+                                .bathroomSkipClicked(
+                                  isEditMode: widget.isEditMode,
+                                );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -335,42 +347,64 @@ class _BathroomPageState extends State<BathroomPage> {
                         Expanded(
                           child: AppCommonButtonContainer(
                             height: 50.h,
-                            isDisabled: state.bedroomInfoState
-                                            ?.bathroomInfoState?.showerType ==
-                                        null ||
-                                    state.bedroomInfoState?.bathroomInfoState
-                                            ?.counterTop ==
-                                        null ||
-                                    state.bedroomInfoState?.bathroomInfoState
+                            isDisabled:
+                                state
+                                        .bedroomInfoState
+                                        ?.bathroomInfoState
+                                        ?.showerType ==
+                                    null ||
+                                state
+                                        .bedroomInfoState
+                                        ?.bathroomInfoState
+                                        ?.counterTop ==
+                                    null ||
+                                state
+                                        .bedroomInfoState
+                                        ?.bathroomInfoState
+                                        ?.hasWindow ==
+                                    null ||
+                                (state
+                                            .bedroomInfoState
+                                            ?.bathroomInfoState
                                             ?.hasWindow ==
-                                        null ||
-                                    (state.bedroomInfoState?.bathroomInfoState
-                                                ?.hasWindow ==
-                                            HasWindow.yes &&
-                                        state.bedroomInfoState
-                                                ?.bathroomInfoState?.windowCovering ==
-                                            null) ||
-                                    state.bedroomInfoState?.bathroomInfoState
-                                            ?.lastRenovatedYear ==
-                                        null,
-                            text: "Save",
+                                        HasWindow.yes &&
+                                    state
+                                            .bedroomInfoState
+                                            ?.bathroomInfoState
+                                            ?.windowCovering ==
+                                        null) ||
+                                state
+                                        .bedroomInfoState
+                                        ?.bathroomInfoState
+                                        ?.lastRenovatedYear ==
+                                    null,
+                            text: widget.isEditMode ? "Save" : "Next",
                             onPressed: () {
-                              // Independent bathroom save
-                              context
-                                  .read<AddPropertyCubit>()
-                                  .bathroomSaveIndependent();
+                              if (widget.isFromDenPage == true) {
+                                NavigationService.navigateTo(
+                                  AppRoutes.laundryPage,
+                                );
+                              } else {
+                                context
+                                    .read<AddPropertyCubit>()
+                                    .bathroomSaveClicked(
+                                      isEditMode: widget.isEditMode,
+                                    );
+                              }
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    const PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 50,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      const PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 50,
+                      ),
+                    ],
                     24.verticalSpace,
                   ],
                 ),
@@ -385,10 +419,7 @@ class _BathroomPageState extends State<BathroomPage> {
   Widget _buildShowerTypeDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<ShowerType>(
       isExpanded: true,
@@ -396,9 +427,7 @@ class _BathroomPageState extends State<BathroomPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -409,27 +438,29 @@ class _BathroomPageState extends State<BathroomPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.bedroomInfoState?.bathroomInfoState?.showerType,
       hint: Text(
         state.bedroomInfoState?.bathroomInfoState?.showerType?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: ShowerType.values
-          .map((item) => DropdownMenuItem<ShowerType>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          ShowerType.values
+              .map(
+                (item) => DropdownMenuItem<ShowerType>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectBedroomBathroomShowerType(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -440,10 +471,7 @@ class _BathroomPageState extends State<BathroomPage> {
   Widget _buildCountertopsDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<CounterTop>(
       isExpanded: true,
@@ -451,9 +479,7 @@ class _BathroomPageState extends State<BathroomPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -464,27 +490,29 @@ class _BathroomPageState extends State<BathroomPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.bedroomInfoState?.bathroomInfoState?.counterTop,
       hint: Text(
         state.bedroomInfoState?.bathroomInfoState?.counterTop?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: CounterTop.values
-          .map((item) => DropdownMenuItem<CounterTop>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          CounterTop.values
+              .map(
+                (item) => DropdownMenuItem<CounterTop>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectBedroomBathroomCounterTop(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -495,10 +523,7 @@ class _BathroomPageState extends State<BathroomPage> {
   Widget _buildLastRenovatedDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<int>(
       isExpanded: true,
@@ -506,9 +531,7 @@ class _BathroomPageState extends State<BathroomPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -519,28 +542,30 @@ class _BathroomPageState extends State<BathroomPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.bedroomInfoState?.bathroomInfoState?.lastRenovatedYear,
       hint: Text(
         "${state.bedroomInfoState?.bathroomInfoState?.lastRenovatedYear ?? "Select year"}",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: List.generate(100, (index) => DateTime.now().year - index)
-          .map((item) => DropdownMenuItem<int>(
-                value: item,
-                child: Text(
-                  "$item",
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          List.generate(100, (index) => DateTime.now().year - index)
+              .map(
+                (item) => DropdownMenuItem<int>(
+                  value: item,
+                  child: Text(
+                    "$item",
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
-        context
-            .read<AddPropertyCubit>()
-            .selectBedroomBathroomLastRenovatedYear(value);
+        context.read<AddPropertyCubit>().selectBedroomBathroomLastRenovatedYear(
+          value,
+        );
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -551,10 +576,7 @@ class _BathroomPageState extends State<BathroomPage> {
   Widget _buildWindowsDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<HasWindow>(
       isExpanded: true,
@@ -562,9 +584,7 @@ class _BathroomPageState extends State<BathroomPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -575,27 +595,29 @@ class _BathroomPageState extends State<BathroomPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.bedroomInfoState?.bathroomInfoState?.hasWindow,
       hint: Text(
         state.bedroomInfoState?.bathroomInfoState?.hasWindow?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: HasWindow.values
-          .map((item) => DropdownMenuItem<HasWindow>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          HasWindow.values
+              .map(
+                (item) => DropdownMenuItem<HasWindow>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectBedroomBathroomHasWindow(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -606,10 +628,7 @@ class _BathroomPageState extends State<BathroomPage> {
   Widget _buildWindowCoveringDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<WindowCovering>(
       isExpanded: true,
@@ -617,9 +636,7 @@ class _BathroomPageState extends State<BathroomPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -630,29 +647,35 @@ class _BathroomPageState extends State<BathroomPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.bedroomInfoState?.bathroomInfoState?.windowCovering,
       hint: Text(
-        state.bedroomInfoState?.bathroomInfoState?.windowCovering?.displayName ??
+        state
+                .bedroomInfoState
+                ?.bathroomInfoState
+                ?.windowCovering
+                ?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: WindowCovering.values
-          .map((item) => DropdownMenuItem<WindowCovering>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          WindowCovering.values
+              .map(
+                (item) => DropdownMenuItem<WindowCovering>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
-        context
-            .read<AddPropertyCubit>()
-            .selectBedroomBathroomWindowCovering(value);
+        context.read<AddPropertyCubit>().selectBedroomBathroomWindowCovering(
+          value,
+        );
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),

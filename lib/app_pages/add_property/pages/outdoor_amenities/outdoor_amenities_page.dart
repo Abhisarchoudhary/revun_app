@@ -15,7 +15,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class OutdoorAmenitiesPage extends StatefulWidget {
-  const OutdoorAmenitiesPage({super.key});
+  final bool isEditMode;
+  const OutdoorAmenitiesPage({super.key, this.isEditMode = false});
 
   @override
   State<OutdoorAmenitiesPage> createState() => _OutdoorAmenitiesPageState();
@@ -25,7 +26,9 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
   @override
   void initState() {
     super.initState();
-    context.read<AddPropertyCubit>().initializeOutdoorAmenities();
+    context.read<AddPropertyCubit>().initializeOutdoorAmenities(
+      isEditMode: widget.isEditMode,
+    );
   }
 
   @override
@@ -40,6 +43,7 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.outdoorAmenities,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed Header Section
               Padding(
@@ -82,7 +86,8 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                       height: 60.h, // Increased to 60 to match Parking/Laundry
                       width: 1.sw,
                     ).blurred(
-                      colorOpacity: 0.8, // Increased opacity for better contrast
+                      colorOpacity:
+                          0.8, // Increased opacity for better contrast
                       blur: 15,
                       overlay: Row(
                         children: [
@@ -104,7 +109,10 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Text(
-                              (state.outdoorAmenitiesState?.totalSelectedItems ?? 0)
+                              (state
+                                          .outdoorAmenitiesState
+                                          ?.totalSelectedItems ??
+                                      0)
                                   .toString()
                                   .padLeft(2, '0'),
                               style: AppTextStyleSU.regular14(
@@ -130,8 +138,7 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                     crossAxisSpacing: 12.w,
                     mainAxisExtent: 58.h, // Reduced to match compact old design
                   ),
-                  itemCount:
-                      state.outdoorAmenitiesState?.items?.length ?? 0,
+                  itemCount: state.outdoorAmenitiesState?.items?.length ?? 0,
                   itemBuilder: (context, index) {
                     final item = state.outdoorAmenitiesState!.items![index];
                     return InkWell(
@@ -143,14 +150,16 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           // Figma: selected = #F9FAFB, unselected = white
-                          color: item.isSelected
-                              ? const Color(0xFFF9FAFB)
-                              : Colors.white,
+                          color:
+                              item.isSelected
+                                  ? const Color(0xFFF9FAFB)
+                                  : Colors.white,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: item.isSelected
-                                ? AppColors.primaryColor
-                                : const Color(0xFFF3F4F6),
+                            color:
+                                item.isSelected
+                                    ? AppColors.primaryColor
+                                    : const Color(0xFFF3F4F6),
                             // Figma: selected = 2px, unselected = 1.5px
                             width: item.isSelected ? 2 : 1.5,
                           ),
@@ -166,20 +175,26 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                             ),
                             12.horizontalSpace,
                             Expanded(
-                                child: Text(
-                                  // Figma uses Title Case. Handling \n and spaces.
-                                  item.name.split('\n').map((line) {
-                                    return line.split(' ').map((word) {
-                                      if (word.isEmpty) return word;
-                                      return word[0].toUpperCase() +
-                                          word.substring(1).toLowerCase();
-                                    }).join(' ');
-                                  }).join('\n'),
-                                  style: AppTextStyleSU.regular16(
-                                    AppColors.primaryColor,
-                                    textHeight: 1.25,
-                                  ),
+                              child: Text(
+                                // Figma uses Title Case. Handling \n and spaces.
+                                item.name
+                                    .split('\n')
+                                    .map((line) {
+                                      return line
+                                          .split(' ')
+                                          .map((word) {
+                                            if (word.isEmpty) return word;
+                                            return word[0].toUpperCase() +
+                                                word.substring(1).toLowerCase();
+                                          })
+                                          .join(' ');
+                                    })
+                                    .join('\n'),
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.primaryColor,
+                                  textHeight: 1.25,
                                 ),
+                              ),
                             ),
                             12.horizontalSpace,
                           ],
@@ -193,9 +208,7 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
               // Bottom Section (Fixed)
               Container(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                ),
+                decoration: const BoxDecoration(color: Colors.white),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -208,7 +221,9 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
-                                .outdoorAmenitiesSkipClicked();
+                                .outdoorAmenitiesSkipClicked(
+                                  isEditMode: widget.isEditMode,
+                                );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -222,27 +237,33 @@ class _OutdoorAmenitiesPageState extends State<OutdoorAmenitiesPage> {
                         Expanded(
                           child: AppCommonButtonContainer(
                             height: 50.h,
-                            text: "Save",
+                            text: widget.isEditMode ? "Save" : "Next",
                             isDisabled:
-                                (state.outdoorAmenitiesState?.totalSelectedItems ??
-                                        0) ==
-                                    0,
+                                (state
+                                        .outdoorAmenitiesState
+                                        ?.totalSelectedItems ??
+                                    0) ==
+                                0,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
-                                  .outdoorAmenitiesSaveClicked();
+                                  .outdoorAmenitiesSaveClicked(
+                                    isEditMode: widget.isEditMode,
+                                  );
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 100,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 100,
+                      ),
+                    ],
                   ],
                 ),
               ),

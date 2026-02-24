@@ -845,8 +845,10 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.detailedInfoPage:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => DetailedInfoPage(),
+          builder: (_) => DetailedInfoPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.includedFurniturePage:
@@ -855,8 +857,10 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.kitchenDetailedInfoPage:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => KitchenDetailedInfoPage(),
+          builder: (_) => KitchenDetailedInfoPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.kitchenAppliancesPage:
@@ -870,8 +874,10 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.bedroomPage:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => BedroomPage(),
+          builder: (_) => BedroomPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.bedroomFurniturePage:
@@ -880,14 +886,22 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.bathroomPage:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final isFromDenPage = args?['isFromDenPage'] as bool?;
+        final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
           builder:
-              (_) => BathroomPage(isFromDenPage: settings.arguments as bool?),
+              (_) => BathroomPage(
+                isFromDenPage: isFromDenPage,
+                isEditMode: isEditMode,
+              ),
           settings: settings,
         );
       case AppRoutes.enSuiteBathroomPage:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => const EnSuiteBathroomPage(),
+          builder: (_) => EnSuiteBathroomPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.bathroomFurniturePage:
@@ -896,15 +910,24 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.denPage:
-        return MaterialPageRoute(builder: (_) => DenPage(), settings: settings);
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
+        return MaterialPageRoute(
+          builder: (_) => DenPage(isEditMode: isEditMode),
+          settings: settings,
+        );
       case AppRoutes.denFurniturePage:
         return MaterialPageRoute(
           builder: (_) => DenFurniturePage(),
           settings: settings,
         );
       case AppRoutes.laundryPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => LaundryPage(),
+          builder: (_) => LaundryPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.laundryExtraAppliancesPage:
@@ -913,18 +936,27 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.parkingPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => ParkingPage(),
+          builder: (_) => ParkingPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.outdoorAmenitiesPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => OutdoorAmenitiesPage(),
+          builder: (_) => OutdoorAmenitiesPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.recreationalAmenitiesPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => RecreationalAmenitiesPage(),
+          builder: (_) => RecreationalAmenitiesPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.selectYourTourSettingPage:
@@ -997,13 +1029,17 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.addPhotosPage:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        final isEditMode = args['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => AddPhotosPage(),
+          builder: (_) => AddPhotosPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.addVideoPage:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        final isEditMode = args['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => AddVideoPage(),
+          builder: (_) => AddVideoPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.propertyStepOne:

@@ -16,7 +16,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class DenPage extends StatefulWidget {
-  const DenPage({super.key});
+  final bool isEditMode;
+  const DenPage({super.key, this.isEditMode = false});
 
   @override
   State<DenPage> createState() => _DenPageState();
@@ -25,7 +26,7 @@ class DenPage extends StatefulWidget {
 class _DenPageState extends State<DenPage> {
   @override
   void initState() {
-    context.read<AddPropertyCubit>().initDenInfo();
+    context.read<AddPropertyCubit>().initDenInfo(isEditMode: widget.isEditMode);
     super.initState();
   }
 
@@ -45,10 +46,12 @@ class _DenPageState extends State<DenPage> {
           return Column(
             children: [
               // Page step navigator
-              PageStepNavigator(
-                currentStep: DetailedInfoStep.den,
-                state: state,
-              ),
+              if (!widget.isEditMode)
+                PageStepNavigator(
+                  currentStep: DetailedInfoStep.den,
+                  state: state,
+                  isEditMode: widget.isEditMode,
+                ),
               // Fixed header section (title + image)
               8.verticalSpace,
               Padding(
@@ -311,7 +314,9 @@ class _DenPageState extends State<DenPage> {
                           width: 102.w,
                           text: "Skip",
                           onPressed: () {
-                            context.read<AddPropertyCubit>().denSkipClicked();
+                            context.read<AddPropertyCubit>().denSkipClicked(
+                              isEditMode: widget.isEditMode,
+                            );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -327,13 +332,15 @@ class _DenPageState extends State<DenPage> {
                             height: 50.h,
                             isDisabled:
                                 state.denInfoState?.flooringType == null ||
-                                    state.denInfoState?.fireplaceType == null ||
-                                    state.denInfoState?.closets == null ||
-                                    state.denInfoState?.denAsBedroom == null ||
-                                    state.denInfoState?.hasWindow == null,
+                                state.denInfoState?.fireplaceType == null ||
+                                state.denInfoState?.closets == null ||
+                                state.denInfoState?.denAsBedroom == null ||
+                                state.denInfoState?.hasWindow == null,
                             text: "Save",
                             onPressed: () {
-                              context.read<AddPropertyCubit>().denSaveClicked();
+                              context.read<AddPropertyCubit>().denSaveClicked(
+                                isEditMode: widget.isEditMode,
+                              );
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
@@ -341,11 +348,12 @@ class _DenPageState extends State<DenPage> {
                       ],
                     ),
                     16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 50,
-                    ),
+                    if (!widget.isEditMode)
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 50,
+                      ),
                     24.verticalSpace,
                   ],
                 ),
@@ -360,10 +368,7 @@ class _DenPageState extends State<DenPage> {
   Widget _buildDenAsBedroomDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<DenAsBedroom>(
       isExpanded: true,
@@ -371,9 +376,7 @@ class _DenPageState extends State<DenPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -384,26 +387,28 @@ class _DenPageState extends State<DenPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.denInfoState?.denAsBedroom,
       hint: Text(
         state.denInfoState?.denAsBedroom?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: DenAsBedroom.values
-          .map((item) => DropdownMenuItem<DenAsBedroom>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          DenAsBedroom.values
+              .map(
+                (item) => DropdownMenuItem<DenAsBedroom>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectDenDenAsBedroom(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -414,10 +419,7 @@ class _DenPageState extends State<DenPage> {
   Widget _buildFlooringDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<FlooringType>(
       isExpanded: true,
@@ -425,9 +427,7 @@ class _DenPageState extends State<DenPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -438,26 +438,28 @@ class _DenPageState extends State<DenPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.denInfoState?.flooringType,
       hint: Text(
         state.denInfoState?.flooringType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: FlooringType.values
-          .map((item) => DropdownMenuItem<FlooringType>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          FlooringType.values
+              .map(
+                (item) => DropdownMenuItem<FlooringType>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectDenFlooringType(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -468,10 +470,7 @@ class _DenPageState extends State<DenPage> {
   Widget _buildClosetsDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<Closets>(
       isExpanded: true,
@@ -479,9 +478,7 @@ class _DenPageState extends State<DenPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -492,26 +489,28 @@ class _DenPageState extends State<DenPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.denInfoState?.closets,
       hint: Text(
         state.denInfoState?.closets?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: Closets.values
-          .map((item) => DropdownMenuItem<Closets>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          Closets.values
+              .map(
+                (item) => DropdownMenuItem<Closets>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectDenClosets(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -522,10 +521,7 @@ class _DenPageState extends State<DenPage> {
   Widget _buildFireplaceDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<FireplaceType>(
       isExpanded: true,
@@ -533,9 +529,7 @@ class _DenPageState extends State<DenPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -546,26 +540,28 @@ class _DenPageState extends State<DenPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.denInfoState?.fireplaceType,
       hint: Text(
         state.denInfoState?.fireplaceType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: FireplaceType.values
-          .map((item) => DropdownMenuItem<FireplaceType>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          FireplaceType.values
+              .map(
+                (item) => DropdownMenuItem<FireplaceType>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectDenFireplaceType(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -576,10 +572,7 @@ class _DenPageState extends State<DenPage> {
   Widget _buildWindowsDropdown(AddPropertyState state) {
     var border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(
-        color: Color(0xFFF3F4F6),
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: Color(0xFFF3F4F6), width: 1.5),
     );
     return DropdownButtonFormField2<HasWindow>(
       isExpanded: true,
@@ -587,9 +580,7 @@ class _DenPageState extends State<DenPage> {
         icon: Container(
           margin: EdgeInsets.only(right: 16.w),
           width: 12.w,
-          child: SvgIcon(
-            assetPath: ImagePath.downArrowIcon,
-          ),
+          child: SvgIcon(assetPath: ImagePath.downArrowIcon),
         ),
       ),
       decoration: InputDecoration(
@@ -600,26 +591,28 @@ class _DenPageState extends State<DenPage> {
         errorBorder: border,
         focusedErrorBorder: border,
       ),
+      value: state.denInfoState?.hasWindow,
       hint: Text(
         state.denInfoState?.hasWindow?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
       ),
-      items: HasWindow.values
-          .map((item) => DropdownMenuItem<HasWindow>(
-                value: item,
-                child: Text(
-                  item.displayName,
-                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+      items:
+          HasWindow.values
+              .map(
+                (item) => DropdownMenuItem<HasWindow>(
+                  value: item,
+                  child: Text(
+                    item.displayName,
+                    style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  ),
                 ),
-              ))
-          .toList(),
+              )
+              .toList(),
       onChanged: (value) {
         context.read<AddPropertyCubit>().selectDenHasWindow(value);
       },
       dropdownStyleData: DropdownStyleData(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15)),
       ),
       menuItemStyleData: const MenuItemStyleData(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -627,4 +620,3 @@ class _DenPageState extends State<DenPage> {
     );
   }
 }
-

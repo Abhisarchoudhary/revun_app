@@ -15,7 +15,8 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class ParkingPage extends StatefulWidget {
-  const ParkingPage({super.key});
+  final bool isEditMode;
+  const ParkingPage({super.key, this.isEditMode = false});
 
   @override
   State<ParkingPage> createState() => _ParkingPageState();
@@ -25,7 +26,9 @@ class _ParkingPageState extends State<ParkingPage> {
   @override
   void initState() {
     super.initState();
-    context.read<AddPropertyCubit>().initializeParkingInfo();
+    context.read<AddPropertyCubit>().initializeParkingInfo(
+      isEditMode: widget.isEditMode,
+    );
   }
 
   @override
@@ -41,6 +44,7 @@ class _ParkingPageState extends State<ParkingPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.parkingSpace,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed Header Section
               Padding(
@@ -67,7 +71,7 @@ class _ParkingPageState extends State<ParkingPage> {
                   ),
                 ),
               ),
-              
+
               // Fixed Image Section with Blurred Overlay
               Stack(
                 children: [
@@ -83,7 +87,8 @@ class _ParkingPageState extends State<ParkingPage> {
                       height: 60.h, // Increased to 60 to match Laundry
                       width: 1.sw,
                     ).blurred(
-                      colorOpacity: 0.8, // Increased opacity for better contrast
+                      colorOpacity:
+                          0.8, // Increased opacity for better contrast
                       blur: 15,
                       overlay: Row(
                         children: [
@@ -129,28 +134,31 @@ class _ParkingPageState extends State<ParkingPage> {
                     crossAxisCount: 2,
                     mainAxisSpacing: 12.h,
                     crossAxisSpacing: 12.w,
-                    mainAxisExtent: 58.h, // Reduced to match compact old designto match Figma
+                    mainAxisExtent:
+                        58.h, // Reduced to match compact old designto match Figma
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final item = items[index];
                     return InkWell(
                       onTap: () {
-                        context
-                            .read<AddPropertyCubit>()
-                            .parkingItemSelected(index);
+                        context.read<AddPropertyCubit>().parkingItemSelected(
+                          index,
+                        );
                       },
                       child: Container(
                         decoration: BoxDecoration(
                           // Figma: selected = #F9FAFB, unselected = white
-                          color: item.isSelected
-                              ? const Color(0xFFF9FAFB)
-                              : Colors.white,
+                          color:
+                              item.isSelected
+                                  ? const Color(0xFFF9FAFB)
+                                  : Colors.white,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
-                            color: item.isSelected
-                                ? AppColors.primaryColor
-                                : const Color(0xFFF3F4F6),
+                            color:
+                                item.isSelected
+                                    ? AppColors.primaryColor
+                                    : const Color(0xFFF3F4F6),
                             // Figma: selected = 2px, unselected = 1.5px
                             width: item.isSelected ? 2 : 1.5,
                           ),
@@ -168,18 +176,30 @@ class _ParkingPageState extends State<ParkingPage> {
                             Expanded(
                               child: Text(
                                 // Figma uses Title Case. Handling \n, spaces, and acronyms.
-                                item.name.split('\n').map((line) {
-                                  return line.split(' ').map((word) {
-                                    if (word.isEmpty) return word;
-                                    // Handle Acronyms (EV, HVAC, TV, LED, etc.)
-                                    final upper = word.toUpperCase();
-                                    if (['EV', 'HVAC', 'TV', 'LED', 'USB'].contains(upper)) {
-                                      return upper;
-                                    }
-                                    return word[0].toUpperCase() +
-                                        word.substring(1).toLowerCase();
-                                  }).join(' ');
-                                }).join('\n'),
+                                item.name
+                                    .split('\n')
+                                    .map((line) {
+                                      return line
+                                          .split(' ')
+                                          .map((word) {
+                                            if (word.isEmpty) return word;
+                                            // Handle Acronyms (EV, HVAC, TV, LED, etc.)
+                                            final upper = word.toUpperCase();
+                                            if ([
+                                              'EV',
+                                              'HVAC',
+                                              'TV',
+                                              'LED',
+                                              'USB',
+                                            ].contains(upper)) {
+                                              return upper;
+                                            }
+                                            return word[0].toUpperCase() +
+                                                word.substring(1).toLowerCase();
+                                          })
+                                          .join(' ');
+                                    })
+                                    .join('\n'),
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryColor,
                                   textHeight: 1.25,
@@ -198,9 +218,7 @@ class _ParkingPageState extends State<ParkingPage> {
               // Bottom Section (Fixed)
               Container(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                ),
+                decoration: const BoxDecoration(color: Colors.white),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -211,9 +229,9 @@ class _ParkingPageState extends State<ParkingPage> {
                           width: 102.w,
                           text: "Skip",
                           onPressed: () {
-                            context
-                                .read<AddPropertyCubit>()
-                                .parkingSkipClicked();
+                            context.read<AddPropertyCubit>().parkingSkipClicked(
+                              isEditMode: widget.isEditMode,
+                            );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -227,27 +245,31 @@ class _ParkingPageState extends State<ParkingPage> {
                         Expanded(
                           child: AppCommonButtonContainer(
                             height: 50.h,
-                            text: "Save",
+                            text: widget.isEditMode ? "Save" : "Next",
                             isDisabled:
                                 (state.parkingInfoState?.totalSelectedItems ??
-                                        0) ==
-                                    0,
+                                    0) ==
+                                0,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
-                                  .parkingSaveClicked();
+                                  .parkingSaveClicked(
+                                    isEditMode: widget.isEditMode,
+                                  );
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 100,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 80,
+                      ),
+                    ],
                   ],
                 ),
               ),

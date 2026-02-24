@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/add_property/pages/essential_info/essential_i
 import 'package:rypm_app/app_pages/add_property/pages/set_monthly_rent/set_monthly_rent_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
@@ -130,27 +131,39 @@ class EditPropertyDetailsPage extends StatelessWidget {
           Positioned(
             bottom: 16.h,
             right: 16.w,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(40.r),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF001D3D).withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(40.r),
-                  border: Border.all(color: Colors.white.withOpacity(0.2)),
-                ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.edit, color: Colors.white, size: 16.sp),
-                      8.horizontalSpace,
-                      Text(
-                        "Edit",
-                        style: AppTextStyleSU.regular16(Colors.white),
-                      ),
-                    ],
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRoutes.addPhotosPage,
+                  arguments: {'isEditMode': true},
+                );
+              },
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(40.r),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 9.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF001D3D).withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(40.r),
+                    border: Border.all(color: Colors.white.withOpacity(0.2)),
+                  ),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.edit, color: Colors.white, size: 16.sp),
+                        8.horizontalSpace,
+                        Text(
+                          "Edit",
+                          style: AppTextStyleSU.regular16(Colors.white),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -199,6 +212,39 @@ class EditPropertyDetailsPage extends StatelessWidget {
   bool _isKeyLocationFilled(AddPropertyState state) {
     return state.keyAccessState?.keysProvided != null &&
         state.keyAccessState!.keysProvided!.isNotEmpty;
+  }
+
+  bool _isUnitFeaturesFilled(AddPropertyState state) {
+    return state.detailedInfo != null &&
+        (state.detailedInfo!.flooringType != null ||
+            state.detailedInfo!.fireplaceType != null ||
+            state.detailedInfo!.balconyType != null ||
+            state.detailedInfo!.hasWindow != null);
+  }
+
+  bool _isBuildingFeaturesFilled(AddPropertyState state) {
+    bool hasLaundry =
+        state.laundryInfoState != null &&
+        (state.laundryInfoState!.hasCentralHVAC != null ||
+            state.laundryInfoState!.hasHeatingAndAC != null ||
+            state.laundryInfoState!.hasHeatedFloors != null ||
+            state.laundryInfoState!.hasWasherAndDryer != null ||
+            (state.laundryInfoState!.appliances != null &&
+                state.laundryInfoState!.totalSelectedItems > 0));
+
+    bool hasParking =
+        state.parkingInfoState?.totalSelectedItems != null &&
+        state.parkingInfoState!.totalSelectedItems > 0;
+
+    bool hasOutdoor =
+        state.outdoorAmenitiesState?.totalSelectedItems != null &&
+        state.outdoorAmenitiesState!.totalSelectedItems > 0;
+
+    bool hasRecreational =
+        state.recreationalAmenitiesState?.totalSelectedItems != null &&
+        state.recreationalAmenitiesState!.totalSelectedItems > 0;
+
+    return hasLaundry || hasParking || hasOutdoor || hasRecreational;
   }
 
   Widget _buildBody(BuildContext context, AddPropertyState state) {
@@ -284,12 +330,28 @@ class EditPropertyDetailsPage extends StatelessWidget {
           _buildMenuRow(
             iconPath: ImagePath.unitFeatureIcon,
             title: "Unit features",
+            isFilled: _isUnitFeaturesFilled(state),
+            onTap: () {
+              Navigator.pushNamed(
+                context,
+                AppRoutes.detailedInfoPage,
+                arguments: {'isEditMode': true},
+              );
+            },
           ),
 
           // Building feature
           _buildMenuRow(
             iconPath: ImagePath.buildingFeatureIcon,
             title: "Building feature",
+            isFilled: _isBuildingFeaturesFilled(state),
+            onTap: () {
+              Navigator.pushNamed(
+                context,
+                AppRoutes.laundryPage,
+                arguments: {'isEditMode': true},
+              );
+            },
           ),
 
           // Key location

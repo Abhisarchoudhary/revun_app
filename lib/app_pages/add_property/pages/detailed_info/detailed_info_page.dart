@@ -16,7 +16,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class DetailedInfoPage extends StatefulWidget {
-  const DetailedInfoPage({super.key});
+  final bool isEditMode;
+
+  const DetailedInfoPage({super.key, this.isEditMode = false});
 
   @override
   State<DetailedInfoPage> createState() => _DetailedInfoPageState();
@@ -25,7 +27,9 @@ class DetailedInfoPage extends StatefulWidget {
 class _DetailedInfoPageState extends State<DetailedInfoPage> {
   @override
   void initState() {
-    context.read<AddPropertyCubit>().initDetailedInfo();
+    context.read<AddPropertyCubit>().initDetailedInfo(
+      isEditMode: widget.isEditMode,
+    );
     super.initState();
   }
 
@@ -41,6 +45,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
               PageStepNavigator(
                 currentStep: DetailedInfoStep.livingRoom,
                 state: state,
+                isEditMode: widget.isEditMode,
               ),
               // Fixed header section (title + image)
               8.verticalSpace,
@@ -168,10 +173,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       errorBorder: border,
                                       focusedErrorBorder: border,
                                     ),
+                                    value: state.detailedInfo?.flooringType,
                                     hint: Text(
-                                      context
-                                              .read<AddPropertyCubit>()
-                                              .state
+                                      state
                                               .detailedInfo
                                               ?.flooringType
                                               ?.displayName ??
@@ -290,10 +294,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       errorBorder: border,
                                       focusedErrorBorder: border,
                                     ),
+                                    value: state.detailedInfo?.fireplaceType,
                                     hint: Text(
-                                      context
-                                              .read<AddPropertyCubit>()
-                                              .state
+                                      state
                                               .detailedInfo
                                               ?.fireplaceType
                                               ?.displayName ??
@@ -410,10 +413,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       errorBorder: border,
                                       focusedErrorBorder: border,
                                     ),
+                                    value: state.detailedInfo?.balconyType,
                                     hint: Text(
-                                      context
-                                              .read<AddPropertyCubit>()
-                                              .state
+                                      state
                                               .detailedInfo
                                               ?.balconyType
                                               ?.displayName ??
@@ -530,10 +532,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       errorBorder: border,
                                       focusedErrorBorder: border,
                                     ),
+                                    value: state.detailedInfo?.hasWindow,
                                     hint: Text(
-                                      context
-                                              .read<AddPropertyCubit>()
-                                              .state
+                                      state
                                               .detailedInfo
                                               ?.hasWindow
                                               ?.displayName ??
@@ -653,10 +654,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                         errorBorder: border,
                                         focusedErrorBorder: border,
                                       ),
+                                      value: state.detailedInfo?.windowCovering,
                                       hint: Text(
-                                        context
-                                                .read<AddPropertyCubit>()
-                                                .state
+                                        state
                                                 .detailedInfo
                                                 ?.windowCovering
                                                 ?.displayName ??
@@ -771,7 +771,12 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                         .includedFurnitureClicked();
                                   },
                                   child: Padding(
-                                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 12.h),
+                                    padding: EdgeInsets.fromLTRB(
+                                      16.w,
+                                      12.h,
+                                      8.w,
+                                      12.h,
+                                    ),
                                     child: SvgIcon(
                                       assetPath: ImagePath.rightArrow,
                                       height: 12.h,
@@ -802,7 +807,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
-                                .detailedInfoSkipClicked();
+                                .detailedInfoSkipClicked(
+                                  isEditMode: widget.isEditMode,
+                                );
                           },
                           borderRadius: BorderRadius.circular(16.r),
                           backgroundColor: AppColors.textWhiteColor,
@@ -821,23 +828,27 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 state.detailedInfo?.fireplaceType == null ||
                                 state.detailedInfo?.balconyType == null ||
                                 state.detailedInfo?.hasWindow == null,
-                            text: "Save",
+                            text: widget.isEditMode ? "Save" : "Next",
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()
-                                  .detailedInfoSaveClicked();
+                                  .detailedInfoSaveClicked(
+                                    isEditMode: widget.isEditMode,
+                                  );
                             },
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
                       ],
                     ),
-                    16.verticalSpace,
-                    PercentageStepIndicator(
-                      totalSteps: 6,
-                      currentStep: 3,
-                      percentageCompleted: 50,
-                    ),
+                    if (!widget.isEditMode) ...[
+                      16.verticalSpace,
+                      PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 3,
+                        percentageCompleted: 50,
+                      ),
+                    ],
                     24.verticalSpace,
                   ],
                 ),
