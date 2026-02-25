@@ -162,13 +162,33 @@ class _ChannelPageState extends State<ChannelPage> {
             .where((m) => m.userId != currentUser?.id)
             .toList() ??
         [];
-    if (otherMembers.isNotEmpty) {
-      final otherUserId = otherMembers.first.userId!;
-      final blockedIds = currentUser?.blockedUserIds ?? [];
-      if (blockedIds.contains(otherUserId)) {
-        setState(() => _isBlocked = true);
-      }
+    if (otherMembers.isEmpty) return;
+
+    final otherUserId = otherMembers.first.userId!;
+
+    // Phase 1: Instant check from cached blocked_user_ids
+    final blockedIds = currentUser?.blockedUserIds ?? [];
+    if (blockedIds.contains(otherUserId)) {
+      setState(() => _isBlocked = true);
     }
+
+    // Phase 2: Async verification from server
+    _verifyBlockStatus(client, otherUserId);
+  }
+
+  Future<void> _verifyBlockStatus(
+    StreamChatClient client,
+    String otherUserId,
+  ) async {
+    try {
+      await client.queryBlockedUsers();
+      if (!mounted) return;
+      final blockedIds = client.state.currentUser?.blockedUserIds ?? [];
+      final isBlocked = blockedIds.contains(otherUserId);
+      if (isBlocked != _isBlocked) {
+        setState(() => _isBlocked = isBlocked);
+      }
+    } catch (_) {}
   }
 
   void _blockUserDialog(String displayName, String userId) async {
@@ -179,22 +199,37 @@ class _ChannelPageState extends State<ChannelPage> {
 
     if (confirmed != true) return;
 
-    try {
-      await StreamChat.of(context).client.blockUser(userId);
+    final client = StreamChat.of(context).client;
+
+    // Update UI first so StreamMessageListView is removed before
+    // the server hides the channel (prevents null state crash).
+    setState(() => _isBlocked = true);
+
+    // Fire and forget — block silently without waiting for the server
+    // response on this page. The channel list will pick up the change.
+    client.blockUser(userId).then((_) async {
+      try {
+        await client.queryBlockedUsers();
+      } catch (_) {}
+    }).catchError((e) {
       if (mounted) {
-        setState(() => _isBlocked = true);
-        Fluttertoast.showToast(msg: 'User blocked');
-      }
-    } catch (e) {
-      if (mounted) {
+        setState(() => _isBlocked = false);
         Fluttertoast.showToast(msg: 'Failed to block user');
       }
-    }
+    });
+
+    Fluttertoast.showToast(msg: 'User blocked');
   }
 
   void _unblockUser(String userId) async {
+    final client = StreamChat.of(context).client;
+
     try {
-      await StreamChat.of(context).client.unblockUser(userId);
+      await client.unblockUser(userId);
+      // Refresh blocked user data to ensure consistency
+      try {
+        await client.queryBlockedUsers();
+      } catch (_) {}
       if (mounted) {
         setState(() => _isBlocked = false);
         Fluttertoast.showToast(msg: 'User unblocked');

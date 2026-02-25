@@ -58,12 +58,70 @@ class _ChannelListPageState extends State<ChannelListPage>
       client: client,
       filter: Filter.in_('members', [userId]),
       channelStateSort: const [SortOption('last_message_at')],
+      eventHandler: _BlockAwareChannelListEventHandler(client),
     );
+
+    _channelListController!.addListener(_onChannelListLoaded);
+  }
+
+  bool _blockedChannelsFetched = false;
+
+  void _onChannelListLoaded() {
+    if (_blockedChannelsFetched) return;
+    final controller = _channelListController;
+    if (controller == null) return;
+
+    // Wait until channels have loaded successfully
+    try {
+      controller.currentItems;
+    } catch (_) {
+      return;
+    }
+
+    _blockedChannelsFetched = true;
+    _fetchBlockedUserChannels();
+  }
+
+  Future<void> _fetchBlockedUserChannels() async {
+    final client = StreamChat.of(context).client;
+    final controller = _channelListController;
+    if (controller == null) return;
+
+    try {
+      final userId = client.state.currentUser?.id;
+      if (userId == null) return;
+
+      // Query hidden channels (blocked user channels are marked hidden)
+      final hiddenChannels = await client
+          .queryChannels(
+            filter: Filter.and([
+              Filter.in_('members', [userId]),
+              Filter.equal('hidden', true),
+            ]),
+            channelStateSort: const [SortOption('last_message_at')],
+          )
+          .last;
+
+      if (hiddenChannels.isEmpty || !mounted) return;
+
+      final currentChannels = controller.currentItems;
+      final existingCids = currentChannels.map((c) => c.cid).toSet();
+
+      final channelsToAdd =
+          hiddenChannels.where((c) => !existingCids.contains(c.cid)).toList();
+
+      if (channelsToAdd.isNotEmpty) {
+        controller.channels = [...currentChannels, ...channelsToAdd];
+      }
+    } catch (_) {
+      // Best-effort — blocked user channels are optional
+    }
   }
 
   @override
   void dispose() {
     _tabController.dispose();
+    _channelListController?.removeListener(_onChannelListLoaded);
     _channelListController?.dispose();
     super.dispose();
   }
@@ -309,8 +367,6 @@ class _ChannelListPageState extends State<ChannelListPage>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Add extra margin from top, because Expanded will not work inside scroll view.
-          SizedBox(height: deviceHeight * 0.2),
           SvgIcon(
             assetPath: ImagePath.chatIcon,
             color: AppColors.lightText,
@@ -320,13 +376,13 @@ class _ChannelListPageState extends State<ChannelListPage>
           SizedBox(height: 16.h),
           Text(
             'No conversations',
-            style: AppTextStyleSU.semiBold14(AppColors.blackColor),
+            style: AppTextStyleSU.semiBold16(AppColors.blackColor),
           ),
           SizedBox(height: 8.h),
           Text(
             "Start a new conversation to get started",
             // style: TextStyle(fontSize: 14.sp, color: AppColors.lightText),
-            style: AppTextStyleSU.regular12(AppColors.primaryColor),
+            style: AppTextStyleSU.regular16(AppColors.primaryColor),
           ),
         ],
       ),
@@ -561,5 +617,54 @@ class _ChannelListPageState extends State<ChannelListPage>
             ),
       ),
     );
+  }
+}
+
+/// Custom event handler that keeps blocked user channels visible in the list.
+///
+/// When a user is blocked, Stream Chat hides the 1-on-1 channel and fires a
+/// `channel.hidden` event. The default handler removes it from the list.
+/// This handler skips removal if the channel was hidden due to blocking.
+class _BlockAwareChannelListEventHandler
+    with StreamChannelListEventHandler {
+  _BlockAwareChannelListEventHandler(this._client);
+
+  final StreamChatClient _client;
+
+  @override
+  void onChannelHidden(Event event, StreamChannelListController controller) {
+    final channelCid = event.cid ?? event.channel?.cid;
+    if (channelCid == null) {
+      super.onChannelHidden(event, controller);
+      return;
+    }
+
+    // Check if this channel's other member is blocked
+    final currentUser = _client.state.currentUser;
+    final blockedUserIds = currentUser?.blockedUserIds ?? [];
+    if (blockedUserIds.isEmpty) {
+      super.onChannelHidden(event, controller);
+      return;
+    }
+
+    final channels = controller.currentItems;
+    final channel = channels
+        .where((c) => c.cid == channelCid)
+        .firstOrNull;
+
+    if (channel != null) {
+      final otherMembers = channel.state?.members
+          .where((m) => m.userId != currentUser?.id)
+          .toList() ?? [];
+      final isBlockedUserChannel = otherMembers.isNotEmpty &&
+          blockedUserIds.contains(otherMembers.first.userId);
+
+      if (isBlockedUserChannel) {
+        // Keep blocked user channels in the list — don't remove
+        return;
+      }
+    }
+
+    super.onChannelHidden(event, controller);
   }
 }
