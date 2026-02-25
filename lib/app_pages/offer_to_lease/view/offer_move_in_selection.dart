@@ -14,7 +14,6 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
 
 class OfferMoveInSelection extends StatefulWidget {
   const OfferMoveInSelection({super.key});
