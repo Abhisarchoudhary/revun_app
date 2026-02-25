@@ -16,6 +16,7 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'dialogs/block_user_dialog.dart';
 import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
+import 'dialogs/report_message_page.dart';
 import 'dialogs/report_user_page.dart';
 import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
@@ -248,9 +249,7 @@ class _ChannelPageState extends State<ChannelPage> {
   void _reportUser(String displayName, String userId) async {
     final result = await Navigator.push<ReportUserResult>(
       context,
-      MaterialPageRoute(
-        builder: (_) => ReportUserPage(userName: displayName),
-      ),
+      MaterialPageRoute(builder: (_) => ReportUserPage(userName: displayName)),
     );
 
     if (result == null) return;
@@ -275,6 +274,44 @@ class _ChannelPageState extends State<ChannelPage> {
                 Fluttertoast.showToast(msg: 'Failed to block user');
               }
             });
+      }
+
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Report submitted');
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to submit report');
+      }
+    }
+  }
+
+  void _reportMessages(List<Message> messages) async {
+    // Build preview text from selected messages
+    final previewText =
+        messages
+            .where((m) => m.text?.isNotEmpty == true)
+            .map((m) => m.text!)
+            .join('\n');
+
+    final result = await Navigator.push<ReportMessageResult>(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => ReportMessagePage(
+              messageText:
+                  previewText.isNotEmpty ? previewText : 'Attachment message',
+            ),
+      ),
+    );
+
+    if (result == null) return;
+
+    final client = StreamChat.of(context).client;
+
+    try {
+      for (final message in messages) {
+        await client.flagMessage(message.id);
       }
 
       if (mounted) {
@@ -720,28 +757,21 @@ class _ChannelPageState extends State<ChannelPage> {
           color: Colors.white,
           surfaceTintColor: Colors.white,
           elevation: 8,
-          shadowColor: Colors.black.withValues(alpha: 0.15),
+          shadowColor: Colors.black,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
           ),
+
+          constraints: BoxConstraints(minWidth: 180.sp),
           offset: Offset(0, 48.h),
           onSelected: (value) => _handleSelectionAction(value, channel),
           itemBuilder:
               (context) => [
                 _buildPopupItem(
-                  icon: Icons.copy_outlined,
-                  label: 'Copy',
-                  value: 'copy',
-                ),
-                _buildPopupItem(
-                  icon: Icons.star_outline,
-                  label: 'Star',
-                  value: 'star',
-                ),
-                _buildPopupItem(
                   icon: Icons.delete_outline,
                   label: 'Delete',
                   value: 'delete',
+                  color: AppColors.errorColor,
                 ),
                 _buildPopupItem(
                   icon: Icons.flag_outlined,
@@ -811,8 +841,11 @@ class _ChannelPageState extends State<ChannelPage> {
         Fluttertoast.showToast(msg: 'Coming soon');
         _exitSelectionMode();
       case 'report':
-        Fluttertoast.showToast(msg: 'Coming soon');
+        final messagesToReport = _selectedMessages.toList();
         _exitSelectionMode();
+        if (messagesToReport.isNotEmpty) {
+          _reportMessages(messagesToReport);
+        }
     }
   }
 
@@ -831,10 +864,27 @@ class _ChannelPageState extends State<ChannelPage> {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 12.h),
+          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
+              _buildBottomAction(
+                icon: Icons.copy_outlined,
+                label: 'Copy',
+                onTap:
+                    () => _handleSelectionAction(
+                      'copy',
+                      StreamChannel.of(context).channel,
+                    ),
+              ),
+              _buildBottomAction(
+                icon: Icons.edit_outlined,
+                label: 'Edit',
+                onTap: () {
+                  Fluttertoast.showToast(msg: 'Coming soon');
+                  _exitSelectionMode();
+                },
+              ),
               _buildBottomAction(
                 icon: Icons.star_outline,
                 label: 'Star',
@@ -843,7 +893,16 @@ class _ChannelPageState extends State<ChannelPage> {
                   _exitSelectionMode();
                 },
               ),
-              SizedBox(width: 28.w),
+              _buildBottomAction(
+                icon: Icons.reply,
+                label: 'Reply',
+                onTap: () {
+                  if (_selectedMessages.isNotEmpty) {
+                    _setQuotedMessage(_selectedMessages.last);
+                  }
+                  _exitSelectionMode();
+                },
+              ),
               _buildBottomAction(
                 icon: Icons.shortcut,
                 label: 'Forward',
@@ -852,7 +911,6 @@ class _ChannelPageState extends State<ChannelPage> {
                   _exitSelectionMode();
                 },
               ),
-              SizedBox(width: 18.w),
             ],
           ),
         ),
