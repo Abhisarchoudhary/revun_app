@@ -114,10 +114,7 @@ class ChatListTile extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.only(
-                                top: 4.0,
-                                right: 18.0,
-                              ),
+                              padding: const EdgeInsets.only(right: 18.0),
                               child: Text(
                                 _getLastMessageText(lastMessage, currentUser),
                                 style: AppTextStyleSU.regular16(
