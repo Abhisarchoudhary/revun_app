@@ -16,6 +16,7 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'dialogs/block_user_dialog.dart';
 import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
+import 'dialogs/report_user_page.dart';
 import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
 import 'custom_message_input.dart';
@@ -240,6 +241,48 @@ class _ChannelPageState extends State<ChannelPage> {
     } catch (e) {
       if (mounted) {
         Fluttertoast.showToast(msg: 'Failed to unblock user');
+      }
+    }
+  }
+
+  void _reportUser(String displayName, String userId) async {
+    final result = await Navigator.push<ReportUserResult>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ReportUserPage(userName: displayName),
+      ),
+    );
+
+    if (result == null) return;
+
+    final client = StreamChat.of(context).client;
+
+    try {
+      await client.flagUser(userId);
+
+      if (result.blockUser) {
+        setState(() => _isBlocked = true);
+        client
+            .blockUser(userId)
+            .then((_) async {
+              try {
+                await client.queryBlockedUsers();
+              } catch (_) {}
+            })
+            .catchError((e) {
+              if (mounted) {
+                setState(() => _isBlocked = false);
+                Fluttertoast.showToast(msg: 'Failed to block user');
+              }
+            });
+      }
+
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Report submitted');
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to submit report');
       }
     }
   }
@@ -992,6 +1035,10 @@ class _ChannelPageState extends State<ChannelPage> {
                   if (otherMembers.isNotEmpty) {
                     _blockUserDialog(displayName, otherMembers.first.userId!);
                   }
+                }
+              case 'report':
+                if (otherMembers.isNotEmpty) {
+                  _reportUser(displayName, otherMembers.first.userId!);
                 }
               default:
                 break;
