@@ -13,7 +13,7 @@ class AppTextStyleSU {
       fontStyle: FontStyle.normal,
       fontFamily: "Helvetica",
       fontSize: size.sp.toInt().toDouble(),
-      height: textHeight ?? 1.sp,
+      height: textHeight ?? 1.4.sp,
       letterSpacing: 0,
       color: color,
       decoration: isUnderline ? TextDecoration.underline : TextDecoration.none,

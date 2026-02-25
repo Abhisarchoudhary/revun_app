@@ -113,15 +113,19 @@ class ChatListTile extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              _getLastMessageText(lastMessage, currentUser),
-                              style: AppTextStyleSU.regular16(
-                                AppColors.textSecondary,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 18.0),
+                              child: Text(
+                                _getLastMessageText(lastMessage, currentUser),
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.textSecondary,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
+
                           if (unreadCount > 0)
                             _buildUnreadBadge(unreadCount)
                           else if (_isMessageSeen(lastMessage, currentUser))

@@ -13,6 +13,7 @@ import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
 import 'package:rypm_app/theme/app_colors.dart';
 
+import 'dialogs/block_user_dialog.dart';
 import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
 import '../audio_call/audio_call_screen.dart';
@@ -35,6 +36,8 @@ class _ChannelPageState extends State<ChannelPage> {
   final _searchFocusNode = FocusNode();
   final _inputFocusNode = FocusNode();
   Message? _quotedMessage;
+
+  bool _isBlocked = false;
 
   // Multi-select state
   bool _isSelectionMode = false;
@@ -150,6 +153,97 @@ class _ChannelPageState extends State<ChannelPage> {
     }
   }
 
+  void _initBlockState() {
+    final client = StreamChat.of(context).client;
+    final currentUser = client.state.currentUser;
+    final channel = StreamChannel.of(context).channel;
+    final otherMembers =
+        channel.state?.members
+            .where((m) => m.userId != currentUser?.id)
+            .toList() ??
+        [];
+    if (otherMembers.isEmpty) return;
+
+    final otherUserId = otherMembers.first.userId!;
+
+    // Phase 1: Instant check from cached blocked_user_ids
+    final blockedIds = currentUser?.blockedUserIds ?? [];
+    if (blockedIds.contains(otherUserId)) {
+      setState(() => _isBlocked = true);
+    }
+
+    // Phase 2: Async verification from server
+    _verifyBlockStatus(client, otherUserId);
+  }
+
+  Future<void> _verifyBlockStatus(
+    StreamChatClient client,
+    String otherUserId,
+  ) async {
+    try {
+      await client.queryBlockedUsers();
+      if (!mounted) return;
+      final blockedIds = client.state.currentUser?.blockedUserIds ?? [];
+      final isBlocked = blockedIds.contains(otherUserId);
+      if (isBlocked != _isBlocked) {
+        setState(() => _isBlocked = isBlocked);
+      }
+    } catch (_) {}
+  }
+
+  void _blockUserDialog(String displayName, String userId) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => BlockUserDialog(userName: displayName),
+    );
+
+    if (confirmed != true) return;
+
+    final client = StreamChat.of(context).client;
+
+    // Update UI first so StreamMessageListView is removed before
+    // the server hides the channel (prevents null state crash).
+    setState(() => _isBlocked = true);
+
+    // Fire and forget — block silently without waiting for the server
+    // response on this page. The channel list will pick up the change.
+    client
+        .blockUser(userId)
+        .then((_) async {
+          try {
+            await client.queryBlockedUsers();
+          } catch (_) {}
+        })
+        .catchError((e) {
+          if (mounted) {
+            setState(() => _isBlocked = false);
+            Fluttertoast.showToast(msg: 'Failed to block user');
+          }
+        });
+
+    Fluttertoast.showToast(msg: 'You blocked $displayName');
+  }
+
+  void _unblockUser(String userId, String displayName) async {
+    final client = StreamChat.of(context).client;
+
+    try {
+      await client.unblockUser(userId);
+      // Refresh blocked user data to ensure consistency
+      try {
+        await client.queryBlockedUsers();
+      } catch (_) {}
+      if (mounted) {
+        setState(() => _isBlocked = false);
+        Fluttertoast.showToast(msg: 'You unblocked $displayName');
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to unblock user');
+      }
+    }
+  }
+
   void _stopSearch() {
     setState(() {
       _isSearching = false;
@@ -164,6 +258,7 @@ class _ChannelPageState extends State<ChannelPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final channel = StreamChannel.of(context).channel;
       channel.markRead();
+      _initBlockState();
     });
   }
 
@@ -320,6 +415,8 @@ class _ChannelPageState extends State<ChannelPage> {
           ),
           if (_isSelectionMode)
             _buildSelectionBottomBar()
+          else if (_isBlocked)
+            _buildBlockedBar(displayName, otherMembers)
           else
             CustomMessageInput(
               focusNode: _inputFocusNode,
@@ -873,7 +970,7 @@ class _ChannelPageState extends State<ChannelPage> {
           color: Colors.white,
           surfaceTintColor: Colors.white,
           elevation: 8,
-          shadowColor: Colors.black.withValues(alpha: 0.15),
+          shadowColor: Color(0x5050501A).withAlpha(40),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
           ),
@@ -886,6 +983,16 @@ class _ChannelPageState extends State<ChannelPage> {
                 _muteDialog();
               case 'delete':
                 _deleteChatDialog();
+              case 'block':
+                if (_isBlocked) {
+                  if (otherMembers.isNotEmpty) {
+                    _unblockUser(otherMembers.first.userId!, displayName);
+                  }
+                } else {
+                  if (otherMembers.isNotEmpty) {
+                    _blockUserDialog(displayName, otherMembers.first.userId!);
+                  }
+                }
               default:
                 break;
             }
@@ -915,11 +1022,15 @@ class _ChannelPageState extends State<ChannelPage> {
                   label: 'Delete chat',
                   value: 'delete',
                 ),
+                PopupMenuDivider(
+                  thickness: 5,
+                  color: AppColors.backButtonBGColor,
+                ),
                 _buildPopupItem(
-                  icon: Icons.block,
-                  label: 'Block',
+                  icon: _isBlocked ? Icons.check_circle_outline : Icons.block,
+                  label: _isBlocked ? 'Unblock' : 'Block',
                   value: 'block',
-                  color: AppColors.errorColor,
+                  color: _isBlocked ? null : AppColors.errorColor,
                 ),
                 _buildPopupItem(
                   icon: Icons.flag_outlined,
@@ -930,6 +1041,52 @@ class _ChannelPageState extends State<ChannelPage> {
               ],
         ),
       ],
+    );
+  }
+
+  Widget _buildBlockedBar(String displayName, List<Member> otherMembers) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          top: BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                'You blocked $displayName',
+                style: AppTextStyleSU.regular14(AppColors.secondaryText),
+              ),
+            ),
+            SizedBox(width: 12.w),
+            ElevatedButton(
+              onPressed: () {
+                if (otherMembers.isNotEmpty) {
+                  _unblockUser(otherMembers.first.userId!, displayName);
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryColor,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+                elevation: 0,
+              ),
+              child: Text(
+                'Unblock',
+                style: AppTextStyleSU.medium14(Colors.white),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
