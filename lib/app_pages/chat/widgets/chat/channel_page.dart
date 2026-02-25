@@ -207,21 +207,24 @@ class _ChannelPageState extends State<ChannelPage> {
 
     // Fire and forget — block silently without waiting for the server
     // response on this page. The channel list will pick up the change.
-    client.blockUser(userId).then((_) async {
-      try {
-        await client.queryBlockedUsers();
-      } catch (_) {}
-    }).catchError((e) {
-      if (mounted) {
-        setState(() => _isBlocked = false);
-        Fluttertoast.showToast(msg: 'Failed to block user');
-      }
-    });
+    client
+        .blockUser(userId)
+        .then((_) async {
+          try {
+            await client.queryBlockedUsers();
+          } catch (_) {}
+        })
+        .catchError((e) {
+          if (mounted) {
+            setState(() => _isBlocked = false);
+            Fluttertoast.showToast(msg: 'Failed to block user');
+          }
+        });
 
-    Fluttertoast.showToast(msg: 'User blocked');
+    Fluttertoast.showToast(msg: 'You blocked $displayName');
   }
 
-  void _unblockUser(String userId) async {
+  void _unblockUser(String userId, String displayName) async {
     final client = StreamChat.of(context).client;
 
     try {
@@ -232,7 +235,7 @@ class _ChannelPageState extends State<ChannelPage> {
       } catch (_) {}
       if (mounted) {
         setState(() => _isBlocked = false);
-        Fluttertoast.showToast(msg: 'User unblocked');
+        Fluttertoast.showToast(msg: 'You unblocked $displayName');
       }
     } catch (e) {
       if (mounted) {
@@ -983,7 +986,7 @@ class _ChannelPageState extends State<ChannelPage> {
               case 'block':
                 if (_isBlocked) {
                   if (otherMembers.isNotEmpty) {
-                    _unblockUser(otherMembers.first.userId!);
+                    _unblockUser(otherMembers.first.userId!, displayName);
                   }
                 } else {
                   if (otherMembers.isNotEmpty) {
@@ -1064,7 +1067,7 @@ class _ChannelPageState extends State<ChannelPage> {
             ElevatedButton(
               onPressed: () {
                 if (otherMembers.isNotEmpty) {
-                  _unblockUser(otherMembers.first.userId!);
+                  _unblockUser(otherMembers.first.userId!, displayName);
                 }
               },
               style: ElevatedButton.styleFrom(

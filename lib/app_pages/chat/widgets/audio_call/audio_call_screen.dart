@@ -97,7 +97,6 @@ class _AudioCallScreenBody extends StatelessWidget {
         }
 
         return Scaffold(
-          backgroundColor: Colors.black,
           body: SafeArea(
             child:
                 state.phase == CallPhase.incoming
