@@ -132,7 +132,7 @@ class _SelectFromLikedBottomSheetState
                           selectedCheckBox: selectedIds.contains(property),
                           onChangeCheckbox: (value) {
                             if (value!) {
-                              selectedIds.add(property!);
+                              selectedIds.add(property);
                             } else {
                               selectedIds.remove(property);
                             }

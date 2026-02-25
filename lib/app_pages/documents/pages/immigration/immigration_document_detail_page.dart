@@ -10,7 +10,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:rypm_app/utils/storage.dart';
-import 'package:saver_gallery/saver_gallery.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
