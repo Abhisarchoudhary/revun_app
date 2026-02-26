@@ -207,7 +207,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                       // state.wishListItems[0].name,
                                                       allProperties != null &&
                                                           allProperties.isNotEmpty
-                                                          ? allProperties![0].name
+                                                          ? allProperties[0].name
                                                           .toString()
                                                           : "",
                                                       style:

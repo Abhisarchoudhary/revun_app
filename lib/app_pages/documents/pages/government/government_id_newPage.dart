@@ -1,21 +1,10 @@
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/documents/pages/government/government_id_view.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
 
 import '../../../../common_widget/app_loader.dart';
 import '../../documents_view.dart';

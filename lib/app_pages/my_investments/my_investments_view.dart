@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/my_investments/action_pinner_header.dart';
 import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_listing/properties_list.dart';
+import 'package:rypm_app/app_pages/my_investments/properties_listing/property_listing_detail.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_graph.dart';
 import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -411,7 +412,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Text(
-              count.toString().padLeft(1, '0'),
+              count < 10 ? "0$count" : count.toString(),
               style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
             ),
           ),
@@ -500,82 +501,101 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         shrinkWrap: true,
         primary: false,
         children: [
-          Container(
-            height: 216.h,
-            width: 300.w,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.r),
-              image: DecorationImage(
-                image: AssetImage(image),
-                fit: BoxFit.cover,
+          GestureDetector(
+            onTap: () {
+              Navigator.of(context).push(
+                PropertyListingDetail.route(
+                  "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                ),
+              );
+            },
+            child: Container(
+              height: 216.h,
+              width: 300.w,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16.r),
+                image: DecorationImage(
+                  image: AssetImage(image),
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            child: Stack(
-              children: [
-                if (status != null)
-                  Positioned(
-                    top: 12.h,
-                    left: 12.w,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 6.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.red,
-                        borderRadius: BorderRadius.circular(20.r),
-                      ),
-                      child: Text(
-                        status,
-                        style: AppTextStyleSU.regular12(Colors.white),
-                      ),
-                    ),
-                  ),
-                Positioned(
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 12.h,
-                    ),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.7),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(16.r),
-                        bottomRight: Radius.circular(16.r),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.mapPinIcon,
-                          width: 16.w,
-                          height: 16.h,
-                          color: Colors.white,
+              child: Stack(
+                children: [
+                  if (status != null)
+                    Positioned(
+                      top: 12.h,
+                      left: 12.w,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 6.h,
                         ),
-                        8.horizontalSpace,
-                        Expanded(
-                          child: Text(
-                            address,
-                            style: AppTextStyleSU.regular14(Colors.white),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(20.r),
+                        ),
+                        child: Text(
+                          status,
+                          style: AppTextStyleSU.regular12(Colors.white),
+                        ),
+                      ),
+                    ),
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(16),
+                        bottomRight: Radius.circular(16),
+                      ),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                        child: Container(
+                          height: 40.h,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 12.h,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.black.withOpacity(0.7),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(16.r),
+                              bottomRight: Radius.circular(16.r),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              SvgIcon(
+                                assetPath: ImagePath.mapPinIcon,
+                                width: 16.w,
+                                height: 16.h,
+                                color: Colors.white,
+                              ),
+                              8.horizontalSpace,
+                              Expanded(
+                                child: Text(
+                                  address,
+                                  style: AppTextStyleSU.regular14(Colors.white),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           12.horizontalSpace,

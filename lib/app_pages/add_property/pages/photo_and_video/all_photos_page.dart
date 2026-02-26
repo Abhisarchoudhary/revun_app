@@ -5,8 +5,6 @@ import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/add_video_
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/room_detail_photos_page.dart';
 
 class AllPhotosPage extends StatefulWidget {

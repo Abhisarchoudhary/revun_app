@@ -8,7 +8,6 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
 
 class OptionalAddonsScreen extends StatelessWidget {
   OptionalAddonsScreen({super.key});

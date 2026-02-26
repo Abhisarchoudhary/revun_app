@@ -2,9 +2,14 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_signature_view.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/offer/offer.dart';
@@ -88,37 +93,71 @@ class _OfferInformationState extends State<OfferInformation> {
                         child: Row(
                           children: [
                             Expanded(
-                              child: Container(
-                                height: 50.h,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: AppColors.textWhiteColor,
-                                    width: 1.5,
+                              child: GestureDetector(
+                                onTap: () {
+                                  OfferActionBottomSheet.showSheet(
+                                    context,
+                                    onDecline: () {
+                                      OfferDeclineConfirmationDialog.show(
+                                        context,
+                                      );
+                                    },
+                                    onCounter: () {
+                                      Navigator.of(
+                                        context,
+                                      ).push(CounterOfferView.route());
+                                    },
+                                  );
+                                },
+                                child: Container(
+                                  height: 50.h,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AppColors.textWhiteColor,
+                                      width: 1.5,
+                                    ),
+                                    borderRadius: BorderRadius.circular(16.r),
                                   ),
-                                  borderRadius: BorderRadius.circular(16.r),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  "Decline",
-                                  style: AppTextStyleSU.semiBold18(
-                                    AppColors.textWhiteColor,
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    "Decline",
+                                    style: AppTextStyleSU.semiBold18(
+                                      AppColors.textWhiteColor,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                             SizedBox(width: 15.w),
                             Expanded(
-                              child: Container(
-                                height: 50.h,
-                                decoration: BoxDecoration(
-                                  color: AppColors.primaryColor,
-                                  borderRadius: BorderRadius.circular(16.r),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  "Accept",
-                                  style: AppTextStyleSU.semiBold18(
-                                    AppColors.textWhiteColor,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    TAndCOfferView.route(
+                                      "Offer to Lease",
+                                      submitText: "Agree",
+                                      then: TAndCOfferView.route(
+                                        "Lease Agreement",
+                                        submitText: "Agree",
+                                        then: OfferSignatureView.route(
+                                          submitText: "Done",
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Container(
+                                  height: 50.h,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryColor,
+                                    borderRadius: BorderRadius.circular(16.r),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    "Accept",
+                                    style: AppTextStyleSU.semiBold18(
+                                      AppColors.textWhiteColor,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -150,9 +189,10 @@ class _OfferInformationState extends State<OfferInformation> {
               final bool isActive = value == index;
               final TextSpan span = TextSpan(
                 text: tabs[index],
-                style: isActive
-                    ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
-                    : AppTextStyleSU.regular16(AppColors.secondaryText),
+                style:
+                    isActive
+                        ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                        : AppTextStyleSU.regular16(AppColors.secondaryText),
               );
 
               final TextPainter textPainter = TextPainter(
@@ -193,17 +233,17 @@ class _OfferInformationState extends State<OfferInformation> {
   }
 
   Widget _body() => ValueListenableBuilder(
-        valueListenable: _selectedIndex,
-        builder: (_, __, ___) {
-          switch (_selectedIndex.value) {
-            case 0:
-              return OfferInformationTab();
-            case 1:
-              return OfferDocumentsTab();
-            case 2:
-              return PeoplePetsTab();
-          }
-          return SizedBox.shrink();
-        },
-      );
+    valueListenable: _selectedIndex,
+    builder: (_, __, ___) {
+      switch (_selectedIndex.value) {
+        case 0:
+          return OfferInformationTab();
+        case 1:
+          return OfferDocumentsTab();
+        case 2:
+          return PeoplePetsTab();
+      }
+      return SizedBox.shrink();
+    },
+  );
 }

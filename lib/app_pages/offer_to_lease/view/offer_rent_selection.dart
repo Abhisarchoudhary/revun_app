@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 import 'package:rypm_app/api/api_service/account_details.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/source_of_income_selection_page.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/app_pages/schedule_tour/widgets/schedule_source_of_income.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/app_dialog_loader.dart';
@@ -17,7 +15,6 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
 
 class OfferRentSelection extends StatefulWidget {
   const OfferRentSelection({super.key});
