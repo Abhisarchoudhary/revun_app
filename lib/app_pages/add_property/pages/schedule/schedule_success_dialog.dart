@@ -5,6 +5,7 @@ import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
 import 'package:rypm_app/app_pages/chat/chat_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/property_dashboard_page.dart';
 import 'package:rypm_app/app_pages/properties/properties_view.dart';
+import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -24,9 +25,7 @@ class ScheduleSuccessDialog extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.r)),
       insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Padding(
         padding: EdgeInsets.all(20.w),
@@ -92,6 +91,12 @@ class ScheduleSuccessDialog extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () {
                       Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const YourTourView(),
+                        ),
+                      );
                     },
                     child: Container(
                       height: 50.h,

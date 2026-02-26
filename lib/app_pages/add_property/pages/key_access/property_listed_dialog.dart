@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/edit_property_details_page.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -10,9 +11,7 @@ class PropertyListedDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.r)),
       insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Container(
         width: 361.w,
@@ -28,18 +27,14 @@ class PropertyListedDialog extends StatelessWidget {
             Text(
               "Congratulations!",
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.semiBold24(
-                AppColors.primaryColor,
-              ),
+              style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             24.verticalSpace,
             // Subtitle
             Text(
               "Your property has been listed!",
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.semiBold18(
-                AppColors.primaryColor,
-              ),
+              style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             24.verticalSpace,
             // Image
@@ -120,6 +115,12 @@ class PropertyListedDialog extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () {
                       Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const EditPropertyDetailsPage(),
+                        ),
+                      );
                     },
                     child: Container(
                       height: 50.h,
