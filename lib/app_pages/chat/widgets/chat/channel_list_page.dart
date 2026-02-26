@@ -92,15 +92,16 @@ class _ChannelListPageState extends State<ChannelListPage>
       if (userId == null) return;
 
       // Query hidden channels (blocked user channels are marked hidden)
-      final hiddenChannels = await client
-          .queryChannels(
-            filter: Filter.and([
-              Filter.in_('members', [userId]),
-              Filter.equal('hidden', true),
-            ]),
-            channelStateSort: const [SortOption('last_message_at')],
-          )
-          .last;
+      final hiddenChannels =
+          await client
+              .queryChannels(
+                filter: Filter.and([
+                  Filter.in_('members', [userId]),
+                  Filter.equal('hidden', true),
+                ]),
+                channelStateSort: const [SortOption('last_message_at')],
+              )
+              .last;
 
       if (hiddenChannels.isEmpty || !mounted) return;
 
@@ -367,6 +368,7 @@ class _ChannelListPageState extends State<ChannelListPage>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          SizedBox(height: deviceHeight * 0.2),
           SvgIcon(
             assetPath: ImagePath.chatIcon,
             color: AppColors.lightText,
@@ -625,8 +627,7 @@ class _ChannelListPageState extends State<ChannelListPage>
 /// When a user is blocked, Stream Chat hides the 1-on-1 channel and fires a
 /// `channel.hidden` event. The default handler removes it from the list.
 /// This handler skips removal if the channel was hidden due to blocking.
-class _BlockAwareChannelListEventHandler
-    with StreamChannelListEventHandler {
+class _BlockAwareChannelListEventHandler with StreamChannelListEventHandler {
   _BlockAwareChannelListEventHandler(this._client);
 
   final StreamChatClient _client;
@@ -648,15 +649,16 @@ class _BlockAwareChannelListEventHandler
     }
 
     final channels = controller.currentItems;
-    final channel = channels
-        .where((c) => c.cid == channelCid)
-        .firstOrNull;
+    final channel = channels.where((c) => c.cid == channelCid).firstOrNull;
 
     if (channel != null) {
-      final otherMembers = channel.state?.members
-          .where((m) => m.userId != currentUser?.id)
-          .toList() ?? [];
-      final isBlockedUserChannel = otherMembers.isNotEmpty &&
+      final otherMembers =
+          channel.state?.members
+              .where((m) => m.userId != currentUser?.id)
+              .toList() ??
+          [];
+      final isBlockedUserChannel =
+          otherMembers.isNotEmpty &&
           blockedUserIds.contains(otherMembers.first.userId);
 
       if (isBlockedUserChannel) {
