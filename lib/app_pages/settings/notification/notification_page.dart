@@ -510,12 +510,14 @@ class _NotificationPageState extends State<NotificationPage> {
         inactiveTrackColor: Colors.grey.shade300,
         // Remove the border outline
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+
         // Logic for the icon inside the thumb
+        trackOutlineWidth: WidgetStateProperty.all(0),
         thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
           if (states.contains(WidgetState.selected)) {
             return Icon(Icons.check, color: _navyBlue, size: 16);
           }
-          return null; // No icon when off
+          return const Icon(Icons.circle, color: Colors.transparent, size: 16);
         }),
       ),
     );

@@ -41,7 +41,9 @@ class _TourSettingsState extends State<TourSettings> {
                       children: [
                         TextSpan(
                           text: "availability",
-                          style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.blueSegment,
+                          ),
                         ),
                       ],
                     ),
@@ -77,7 +79,10 @@ class _TourSettingsState extends State<TourSettings> {
                   top: false,
                   child: Container(
                     width: double.infinity,
-                    margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    margin: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 16.h,
+                    ),
                     height: 50.h,
                     decoration: BoxDecoration(
                       color: AppColors.disableButtonColor,
@@ -94,7 +99,7 @@ class _TourSettingsState extends State<TourSettings> {
                 ),
               ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -150,21 +155,25 @@ class _TourSettingsState extends State<TourSettings> {
                   },
                   activeThumbColor: AppColors.blueSegment,
                   activeTrackColor: Color(0xFFD6E5FB),
-                  thumbIcon: MaterialStateProperty.resolveWith<Icon?>(
-                        (states) {
-                      if (states.contains(MaterialState.selected)) {
-                        return const Icon(
-                          Icons.check,
-                          size: 14,
-                          color: Colors.white,
-                        );
-                      }
-                      return null;
-                    },
-                  ),
+                  thumbIcon: MaterialStateProperty.resolveWith<Icon?>((states) {
+                    if (states.contains(MaterialState.selected)) {
+                      return const Icon(
+                        Icons.check,
+                        size: 14,
+                        color: Colors.white,
+                      );
+                    }
+                    return const Icon(
+                      Icons.circle,
+                      color: Colors.transparent,
+                      size: 16,
+                    );
+                  }),
                   inactiveThumbColor: Colors.white,
                   inactiveTrackColor: AppColors.disableButtonColor,
-                  trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
+                  trackOutlineColor: MaterialStateProperty.all(
+                    Colors.transparent,
+                  ),
                   trackOutlineWidth: MaterialStateProperty.all(0),
                 ),
               ],

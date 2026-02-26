@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/navigation.dart';
 
 class HelpCenterCategoryPage extends StatelessWidget {
   const HelpCenterCategoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ?? {};
+    final String categoryTitle = args['title'] as String? ?? 'Category';
+    final List<String> topics =
+        (args['topics'] as List<dynamic>? ?? []).cast<String>();
+
     return Scaffold(
       appBar: CommonAppbar(title: "Help center"),
       body: SingleChildScrollView(
@@ -23,7 +30,7 @@ class HelpCenterCategoryPage extends StatelessWidget {
                 children: [
                   const TextSpan(text: 'Help center > '),
                   TextSpan(
-                    text: 'Chats & Communication',
+                    text: categoryTitle,
                     style: AppTextStyleSU.regular14(AppColors.blueSegment),
                   ),
                 ],
@@ -31,7 +38,7 @@ class HelpCenterCategoryPage extends StatelessWidget {
             ),
             20.verticalSpace,
             Text(
-              'Chats & Communication',
+              categoryTitle,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryColor,
               ).copyWith(fontWeight: FontWeight.w700),
@@ -39,11 +46,7 @@ class HelpCenterCategoryPage extends StatelessWidget {
             30.verticalSpace,
 
             // 3. Common Topics Section
-            _buildLinkText('How do I start a new conversation?'),
-            _buildLinkText('Can I edit or delete a message after sending it?'),
-            _buildLinkText('How do I send photos, videos, or documents?'),
-            _buildLinkText('How do I start a video call?.'),
-            _buildLinkText('How do I use the "Whisper" feature during a call?'),
+            ...topics.map(_buildLinkText).toList(),
 
             const SizedBox(height: 20),
           ],
@@ -57,7 +60,19 @@ class HelpCenterCategoryPage extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 12.h),
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          // Reuse the same navigation mapping as the home page
+          switch (text) {
+            case 'How do I change my password or email?':
+              // NavigationService.navigateTo(AppRoutes.helpCenterChangePasswordPage);
+              break;
+            case 'How do I verify my identity?':
+              // NavigationService.navigateTo(AppRoutes.helpCenterIdentityPage);
+              break;
+            default:
+              NavigationService.navigateTo(AppRoutes.helpCenterDetailPage);
+          }
+        },
         child: Text(
           text,
           style: AppTextStyleSU.regular16(

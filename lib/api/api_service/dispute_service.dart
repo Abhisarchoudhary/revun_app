@@ -87,39 +87,77 @@ class DisputeService {
   }) async {
     final formData = FormData();
 
+    // 1. Basic Fields
     formData.fields.add(MapEntry('core_issue', coreIssue));
     formData.fields.add(MapEntry('property_id', propertyId));
     formData.fields.add(MapEntry('disputed_against_id', disputedAgainstId));
-
-    // Backend returns "Expected object, received array" when given JSON arrays.
-    // Send incidents and file_metadata as objects keyed by index so server gets object.
-    final incidentsAsObject = <String, dynamic>{};
-    for (var i = 0; i < incidents.length; i++) {
-      incidentsAsObject['$i'] = incidents[i];
-    }
-    formData.fields.add(MapEntry('incidents', jsonEncode(incidentsAsObject)));
-
     formData.fields.add(
       MapEntry('declaration_accepted', declarationAccepted.toString()),
     );
 
-    final fileMetadataAsObject = <String, dynamic>{};
-    for (var i = 0; i < fileIncidentIndices.length; i++) {
-      fileMetadataAsObject['$i'] = {'incident_index': fileIncidentIndices[i]};
-    }
-    // formData.fields.add(
-    //   MapEntry('file_metadata', jsonEncode(fileMetadataAsObject)),
-    // );
+    // 2. Incidents (Must be a JSON Array String)
+    // final List<Map<String, dynamic>> incidentsList =
+    //     incidents
+    //         .map(
+    //           (incident) => {
+    //             'timeline': incident['timeline'],
+    //             'description':
+    //                 incident['description'], // Ensure this is > 10 chars!
+    //           },
+    //         )
+    //         .toList();
+    print('incidents: $incidents');
+    formData.fields.add(MapEntry('incidents', jsonEncode(incidents)));
 
-    // Multiple parts with key "files" (same as Postman)
-    final filesKey = 'files';
+    // 3. File Metadata (Must be a JSON Array String mapping files to incident indices)
+    // Based on your Postman: [{"incident_index": 0}, {"incident_index": 1}]
+    final List<Map<String, int>> metadataList =
+        fileIncidentIndices.map((index) => {'incident_index': index}).toList();
+
+    formData.fields.add(MapEntry('file_metadata', jsonEncode(metadataList)));
+
+    // 4. Files (Multiple parts with the same key "files")
     for (int i = 0; i < filePaths.length; i++) {
       final path = filePaths[i];
       final name = path.split('/').last;
       formData.files.add(
-        MapEntry(filesKey, await MultipartFile.fromFile(path, filename: name)),
+        MapEntry('files', await MultipartFile.fromFile(path, filename: name)),
       );
     }
+
+    // formData.fields.add(MapEntry('core_issue', coreIssue));
+    // formData.fields.add(MapEntry('property_id', propertyId));
+    // formData.fields.add(MapEntry('disputed_against_id', disputedAgainstId));
+
+    // // Backend returns "Expected object, received array" when given JSON arrays.
+    // // Send incidents and file_metadata as objects keyed by index so server gets object.
+    // final incidentsAsObject = <String, dynamic>{};
+    // for (var i = 0; i < incidents.length; i++) {
+    //   incidentsAsObject['$i'] = incidents[i];
+    // }
+    // formData.fields.add(MapEntry('incidents', jsonEncode(incidentsAsObject)));
+
+    // formData.fields.add(
+    //   MapEntry('declaration_accepted', declarationAccepted.toString()),
+    // );
+
+    // final fileMetadataAsObject = <String, dynamic>{};
+    // for (var i = 0; i < fileIncidentIndices.length; i++) {
+    //   fileMetadataAsObject['$i'] = {'incident_index': fileIncidentIndices[i]};
+    // }
+    // // formData.fields.add(
+    // //   MapEntry('file_metadata', jsonEncode(fileMetadataAsObject)),
+    // // );
+
+    // // Multiple parts with key "files" (same as Postman)
+    // final filesKey = 'files';
+    // for (int i = 0; i < filePaths.length; i++) {
+    //   final path = filePaths[i];
+    //   final name = path.split('/').last;
+    //   formData.files.add(
+    //     MapEntry(filesKey, await MultipartFile.fromFile(path, filename: name)),
+    //   );
+    // }
     print('--- FormData Debug ---');
 
     // 1. Print all text fields

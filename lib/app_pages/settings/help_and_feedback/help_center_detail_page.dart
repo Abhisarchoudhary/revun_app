@@ -43,7 +43,9 @@ class HelpCenterDetailPage extends StatelessWidget {
             // --- INTRO PARAGRAPHS ---
             Text(
               "Keeping your account secure and your contact information up to date is essential. You can update both your password and your registered email address directly from the Settings menu.",
-              style: AppTextStyleSU.regular16(AppColors.primaryText).copyWith(height: 1.4),
+              style: AppTextStyleSU.regular16(
+                AppColors.primaryText,
+              ).copyWith(height: 1.4),
             ),
             const SizedBox(height: 16),
             Text(
@@ -60,7 +62,9 @@ class HelpCenterDetailPage extends StatelessWidget {
             20.verticalSpace,
             Text(
               "If you believe your account is compromised or you simply want to update your credentials, follow these steps:",
-              style: AppTextStyleSU.regular16(AppColors.primaryText).copyWith(height: 1.4),
+              style: AppTextStyleSU.regular16(
+                AppColors.primaryText,
+              ).copyWith(height: 1.4),
             ),
             20.verticalSpace,
 
@@ -177,7 +181,7 @@ class HelpCenterDetailPage extends StatelessWidget {
             Text(
               "support@rypm.com",
               style: AppTextStyleSU.regular14(
-                AppColors.subTextColor2,
+                AppColors.primaryColor,
               ).copyWith(fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 24),
@@ -198,7 +202,7 @@ class HelpCenterDetailPage extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Colors.white,
                   side: const BorderSide(
-                    color: AppColors.backButtonBorderColor,
+                    color: AppColors.primaryColor,
                     width: 1.5,
                   ),
                   shape: RoundedRectangleBorder(
@@ -240,7 +244,9 @@ class HelpCenterDetailPage extends StatelessWidget {
             child: Text.rich(
               TextSpan(
                 children: spans,
-                style: AppTextStyleSU.regular16(AppColors.primaryText).copyWith(height: 1.4),
+                style: AppTextStyleSU.regular16(
+                  AppColors.primaryText,
+                ).copyWith(height: 1.4),
               ),
             ),
           ),
@@ -296,9 +302,9 @@ class HelpCenterDetailPage extends StatelessWidget {
       onTap: () {},
       child: Text(
         text,
-        style: AppTextStyleSU.regular14(
+        style: AppTextStyleSU.regular16(
           AppColors.blueSegment,
-        ).copyWith(fontWeight: FontWeight.w700),
+        ),
       ),
     );
   }

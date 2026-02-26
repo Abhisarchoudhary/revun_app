@@ -184,7 +184,7 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
                     size: 16,
                   );
                 }
-                return null; // No icon when off
+                return const Icon(Icons.circle, color: Colors.transparent, size: 16);
               }),
             ),
           ),

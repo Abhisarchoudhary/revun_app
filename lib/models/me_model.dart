@@ -70,7 +70,7 @@ class MeData {
         notificationsEnabled: json["notifications_enabled"],
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-        hasPassword: json["has_password"],
+        hasPassword: json["hasPassword"],
     );
 
     Map<String, dynamic> toJson() => {
@@ -85,6 +85,37 @@ class MeData {
         "notifications_enabled": notificationsEnabled,
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
-        "has_password": hasPassword,
+        "hasPassword": hasPassword,
     };
+    MeData copyWith({
+        String? id,
+        String? firstName,
+        String? lastName,
+        String? email,
+        String? phoneNumber,
+        String? countryCode,
+        String? countryISOCode,
+        bool? isEmailVerified,
+        bool? isPhoneVerified,
+        bool? notificationsEnabled,
+        DateTime? createdAt,
+        DateTime? updatedAt,
+        bool? hasPassword,
+    }) {
+        return MeData(
+            id: id ?? this.id,
+            firstName: firstName ?? this.firstName,
+            lastName: lastName ?? this.lastName,
+            email: email ?? this.email,
+            phoneNumber: phoneNumber ?? this.phoneNumber,
+            countryCode: countryCode ?? this.countryCode,
+            countryISOCode: countryISOCode ?? this.countryISOCode,
+            isEmailVerified: isEmailVerified ?? this.isEmailVerified,
+            isPhoneVerified: isPhoneVerified ?? this.isPhoneVerified,
+            notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+            createdAt: createdAt ?? this.createdAt,
+            updatedAt: updatedAt ?? this.updatedAt,
+            hasPassword: hasPassword ?? this.hasPassword,
+        );
+    }
 }

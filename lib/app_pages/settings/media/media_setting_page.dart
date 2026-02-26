@@ -86,7 +86,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
               children: [
                 _buildNavItem(
                   context,
-                  title: 'Upload quality',
+                  title: 'Media Upload quality',
                   currentValue: uploadQuality == 'hd' ? 'HD quality' : 'Standard',
                   headingText:
                       'Upload quality settings apply to the image, audio and video files only.',
@@ -98,7 +98,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 ),
                 _buildNavItem(
                   context,
-                  title: 'Download quality',
+                  title: 'Media Download quality',
                   currentValue:
                       downloadQuality == 'hd' ? 'HD quality' : 'Standard',
                   headingText:
@@ -315,7 +315,7 @@ Widget _buildToggleItem({
                   size: 16,
                 );
               }
-              return null;
+              return const Icon(Icons.circle, color: Colors.transparent, size: 16);
             }),
           ),
         ),

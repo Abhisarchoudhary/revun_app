@@ -5,9 +5,9 @@ import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/common_otp_page.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
@@ -235,7 +235,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                               size: 12,
                             );
                           }
-                          return null;
+                          return const Icon(Icons.circle, color: Colors.transparent, size: 16);
                         }),
                       ),
                     ],
@@ -487,7 +487,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                         isLoading: state.isSendOtpLoading,
                       ),
                     ),
-                  24.verticalSpace,
+                  // 24.verticalSpace,
                 ],
               ),
             );
@@ -519,7 +519,7 @@ void showRemoveRecoveryPhoneDialog(
               Text(
                 'Remove recovery phone number?',
                 textAlign: TextAlign.center,
-                style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+                style: AppTextStyleSU.semiBold20(AppColors.primaryColor).copyWith(height: 1.4),
               ),
               // const SizedBox(height: 16),
               // Text(

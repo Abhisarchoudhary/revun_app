@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/models/dispute/dispute_case_model.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -83,25 +85,54 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                24.verticalSpace,
                 _buildCaseIdRow(detail.caseNumber ?? widget.caseId),
-                const SizedBox(height: 12),
+                12.verticalSpace,
                 _buildStatusBadge(detail.statusDisplay),
-                const SizedBox(height: 30),
-                const Text(
+                30.verticalSpace,
+                Text(
                   'Timeline',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                 ),
-                const SizedBox(height: 12),
-                const ExpandableTimeline(),
-                const SizedBox(height: 30),
+                12.verticalSpace,
+                ExpandableTimeline(timeline: detail.timeline),
+                30.verticalSpace,
                 _buildInspectorSection(detail.assignedUser),
-                const SizedBox(height: 30),
+                30.verticalSpace,
                 const Text(
                   'Incidents',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 12),
+                16.verticalSpace,
+                Row(
+                  children: [
+                    // Thumbnails
+                    if (detail.evidence != null &&
+                        detail.evidence!.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children:
+                            detail.evidence!.map((e) {
+                              return ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.network(
+                                  e.fileUrl ?? '',
+                                  width: 64.w,
+                                  height: 64.h,
+                                  fit: BoxFit.cover,
+                                  errorBuilder:
+                                      (_, __, ___) =>
+                                          const Icon(Icons.broken_image),
+                                ),
+                              );
+                            }).toList(),
+                      ),
+                    ],
+                  ],
+                ),
+                16.verticalSpace,
                 ...(detail.incidents ?? []).asMap().entries.map((e) {
                   final inc = e.value;
                   final dateStr = _formatTimeline(inc.timeline);
@@ -109,7 +140,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                     e.key + 1,
                     inc.description ?? '',
                     dateStr,
-                    inc.evidenceUrls,
+                    inc.evidence,
                   );
                 }),
                 const SizedBox(height: 40),
@@ -131,7 +162,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
         Expanded(
           child: Text(
             caseNumber,
-            style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+            style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
           ),
         ),
         IconButton(
@@ -153,10 +184,10 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
 
   Widget _buildStatusBadge(String status) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: AppColors.warningColor,
-        borderRadius: BorderRadius.circular(6),
+        color: AppColors.warningColor.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppColors.warningColor),
       ),
       child: RichText(
@@ -170,7 +201,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
             ),
             TextSpan(
               text: status,
-              style: AppTextStyleSU.regular14(AppColors.subTextColor2),
+              style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
           ],
         ),
@@ -182,39 +213,65 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
     final name = assignedUser?['name'] ?? assignedUser?['first_name'] ?? '—';
     final photo =
         assignedUser?['profile_photo_url'] ?? assignedUser?['avatar_url'];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Meet the inspector',
-          style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
-        ),
-        const SizedBox(height: 16),
-        Row(
+    return assignedUser != null
+        ? Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CircleAvatar(
-              radius: 30,
-              backgroundImage:
-                  photo != null ? NetworkImage(photo.toString()) : null,
-              backgroundColor: Colors.grey,
-            ),
-            const SizedBox(width: 16),
             Text(
-              name.toString(),
-              style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
+              'Meet the inspector',
+              style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 30,
+                  backgroundImage:
+                      photo != null ? NetworkImage(photo.toString()) : null,
+                  backgroundColor: Colors.grey,
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  name.toString(),
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            RichText(
+              text: TextSpan(
+                style: AppTextStyleSU.regular14(
+                  AppColors.subTextColor2,
+                ).copyWith(height: 1.5),
+                children: [
+                  TextSpan(
+                    text:
+                        '$name is your Case Manager and he will reach out to you within ',
+                  ),
+                  TextSpan(
+                    text: '48 hours',
+                    style: AppTextStyleSU.semiBold16(
+                      AppColors.subTextColor2,
+                    ).copyWith(fontSize: 14),
+                  ),
+                  const TextSpan(
+                    text:
+                        ' via the in-app chats. Please monitor your notifications for updates and official requests for information.',
+                  ),
+                ],
+              ),
             ),
           ],
-        ),
-        const SizedBox(height: 12),
-        RichText(
+        )
+        : RichText(
           text: TextSpan(
-            style: AppTextStyleSU.regular14(
+            style: AppTextStyleSU.regular16(
               AppColors.subTextColor2,
-            ).copyWith(height: 1.5),
+            ).copyWith(height: 1.4),
             children: [
               TextSpan(
                 text:
-                    '$name is your Case Manager and he will reach out to you within ',
+                    'A Case Manager will be assigned and will reach out to you within ',
               ),
               TextSpan(
                 text: '48 hours',
@@ -228,18 +285,17 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
               ),
             ],
           ),
-        ),
-      ],
-    );
+        );
   }
 
   Widget _buildIncidentCard(
     int index,
     String desc,
     String date,
-    List<String>? evidenceUrls,
+    List<DisputeIncidentEvidence>? evidence,
   ) {
     return Container(
+      width: double.infinity,
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -252,7 +308,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
         children: [
           RichText(
             text: TextSpan(
-              style: AppTextStyleSU.semiBold16(
+              style: AppTextStyleSU.regular16(
                 AppColors.blueSegment,
               ).copyWith(fontSize: 14),
               children: [
@@ -261,36 +317,15 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          8.verticalSpace,
           Text(
             desc,
-            style: AppTextStyleSU.semiBold16(
+            style: AppTextStyleSU.regular18(
               AppColors.primaryColor,
             ).copyWith(fontStyle: FontStyle.italic),
           ),
-          const SizedBox(height: 8),
-          Text(date, style: AppTextStyleSU.regular14(AppColors.subTextColor2)),
-          if (evidenceUrls != null && evidenceUrls.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children:
-                  evidenceUrls.map((url) {
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.network(
-                        url,
-                        width: 60,
-                        height: 60,
-                        fit: BoxFit.cover,
-                        errorBuilder:
-                            (_, __, ___) => const Icon(Icons.broken_image),
-                      ),
-                    );
-                  }).toList(),
-            ),
-          ],
+          8.verticalSpace,
+          Text(date, style: AppTextStyleSU.regular12(AppColors.subTextColor2)),
         ],
       ),
     );
@@ -299,7 +334,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
   String _formatTimeline(String? iso) {
     if (iso == null || iso.isEmpty) return '—';
     try {
-      final d = DateTime.parse(iso);
+      final d = DateTime.parse(iso).toLocal();
       return '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')} ${d.hour >= 12 ? 'PM' : 'AM'}, ${d.day.toString().padLeft(2, '0')} ${_month(d.month)} ${d.year}';
     } catch (_) {
       return iso;
@@ -571,7 +606,8 @@ class TimelineEvent {
 // WIDGET: Expandable Timeline (Image Headline)
 // ==========================================
 class ExpandableTimeline extends StatefulWidget {
-  const ExpandableTimeline({super.key});
+  final List<DisputeCaseTimelineEvent>? timeline;
+  const ExpandableTimeline({super.key, this.timeline});
 
   @override
   State<ExpandableTimeline> createState() => _ExpandableTimelineState();
@@ -580,18 +616,108 @@ class ExpandableTimeline extends StatefulWidget {
 class _ExpandableTimelineState extends State<ExpandableTimeline> {
   bool _isExpanded = false;
 
-  final List<TimelineEvent> _allEvents = [
-    TimelineEvent(
-      'Case Submitted',
-      '9:55 AM',
-      '10/02/24',
-      true,
-      ImagePath.calendarIcon,
-    ),
-    TimelineEvent('Fact Review', 'TBD', 'TBD', false, ImagePath.locationIcon),
-    TimelineEvent('Mediation', 'TBD', 'TBD', false, ImagePath.techIcon),
-    TimelineEvent('Resolved', 'TBD', 'TBD', false, ImagePath.techIcon),
-  ];
+  List<TimelineEvent> get _allEvents {
+    // If API timeline is available, map it to TimelineEvent list
+    final apiTimeline = widget.timeline;
+    if (apiTimeline != null && apiTimeline.isNotEmpty) {
+      final events = apiTimeline.asMap().entries.map((entry) {
+        final idx = entry.key;
+        final t = entry.value;
+        return TimelineEvent(
+          t.label ?? '—',
+          _formatTime(t.timestamp),
+          _formatDate(t.timestamp),
+          idx == 0, // first event as active
+          ImagePath.calendarIcon,
+        );
+      }).toList();
+
+      // Append remaining static stages so they appear when "Show more" is used
+      events.addAll([
+        TimelineEvent(
+          'Fact Review',
+          'TBD',
+          'TBD',
+          false,
+          ImagePath.locationIcon,
+        ),
+        TimelineEvent(
+          'Mediation',
+          'TBD',
+          'TBD',
+          false,
+          ImagePath.techIcon,
+        ),
+        TimelineEvent(
+          'Resolved',
+          'TBD',
+          'TBD',
+          false,
+          ImagePath.techIcon,
+        ),
+      ]);
+
+      return events;
+    }
+
+    // Fallback to static timeline when no API data
+    return [
+      TimelineEvent(
+        'Case Submitted',
+        '9:55 AM',
+        '10/02/24',
+        true,
+        ImagePath.calendarIcon,
+      ),
+      TimelineEvent(
+        'Fact Review',
+        'TBD',
+        'TBD',
+        false,
+        ImagePath.locationIcon,
+      ),
+      TimelineEvent(
+        'Mediation',
+        'TBD',
+        'TBD',
+        false,
+        ImagePath.techIcon,
+      ),
+      TimelineEvent(
+        'Resolved',
+        'TBD',
+        'TBD',
+        false,
+        ImagePath.techIcon,
+      ),
+    ];
+  }
+
+  String _formatTime(String? iso) {
+    if (iso == null || iso.isEmpty) return 'TBD';
+    try {
+      final d = DateTime.parse(iso);
+      final hour12 = d.hour == 0 ? 12 : (d.hour > 12 ? d.hour - 12 : d.hour);
+      final period = d.hour >= 12 ? 'PM' : 'AM';
+      final minute = d.minute.toString().padLeft(2, '0');
+      return '$hour12:$minute $period';
+    } catch (_) {
+      return 'TBD';
+    }
+  }
+
+  String _formatDate(String? iso) {
+    if (iso == null || iso.isEmpty) return 'TBD';
+    try {
+      final d = DateTime.parse(iso);
+      final day = d.day.toString().padLeft(2, '0');
+      final month = d.month.toString().padLeft(2, '0');
+      final year = (d.year % 100).toString().padLeft(2, '0');
+      return '$day/$month/$year';
+    } catch (_) {
+      return 'TBD';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -632,14 +758,16 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
                                     : Colors.grey.shade100,
                             shape: BoxShape.circle,
                           ),
-                          child: SvgIcon(
-                            assetPath: event.icon,
-                            width: 18,
-                            height: 18,
-                            color:
-                                event.isActive
-                                    ? Colors.white
-                                    : AppColors.subTextColor2,
+                          child: Center(
+                            child: SvgIcon(
+                              assetPath: event.icon,
+                              width: 18,
+                              height: 18,
+                              color:
+                                  event.isActive
+                                      ? Colors.white
+                                      : AppColors.subTextColor2,
+                            ),
                           ),
                         ),
                         if (!isLast ||
@@ -653,12 +781,12 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
                           ),
                       ],
                     ),
-                    const SizedBox(width: 12),
+                    12.horizontalSpace,
 
                     // Content Column
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 8.0, bottom: 24.0),
+                        padding: const EdgeInsets.only(top: 0.0, bottom: 24.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -673,9 +801,9 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
                               children: [
                                 Row(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.access_time,
-                                      size: 12,
+                                      size: 15.sp,
                                       color: AppColors.subTextColor2,
                                     ),
                                     const SizedBox(width: 4),
@@ -687,12 +815,12 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 4),
+                                8.verticalSpace,
                                 Row(
                                   children: [
                                     const Icon(
                                       Icons.calendar_today,
-                                      size: 12,
+                                      size: 14,
                                       color: AppColors.subTextColor2,
                                     ),
                                     const SizedBox(width: 4),
@@ -721,9 +849,7 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
             onTap: () => setState(() => _isExpanded = !_isExpanded),
             child: Text(
               _isExpanded ? 'Show less' : 'Show more',
-              style: AppTextStyleSU.semiBold16(
-                AppColors.subTextColor2,
-              ).copyWith(fontSize: 14),
+              style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
           ),
         ],

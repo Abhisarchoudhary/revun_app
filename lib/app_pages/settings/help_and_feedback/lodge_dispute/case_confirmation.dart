@@ -48,10 +48,12 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
     );
     if (!mounted) return;
     if (result != null && result.id != null) {
-      Navigator.of(context).pushReplacement(
+      int removed = 0;
+      Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (_) => LoggedCaseDetailsScreen(caseId: result.id!),
         ),
+        (route) => removed++ >= 2,
       );
     }
   }
@@ -77,12 +79,16 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                     children: [
                       RichText(
                         text: TextSpan(
-                          style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.primaryColor,
+                          ),
                           children: [
                             const TextSpan(text: 'Lodge legal '),
                             TextSpan(
                               text: 'dispute',
-                              style: AppTextStyleSU.bold24(AppColors.blueSegment),
+                              style: AppTextStyleSU.bold24(
+                                AppColors.blueSegment,
+                              ),
                             ),
                             const TextSpan(text: ' case'),
                           ],
@@ -99,13 +105,15 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                               width: 25.w,
                               child: Checkbox(
                                 value: _isDeclarationChecked,
-                                onChanged: isSubmitting
-                                    ? null
-                                    : (bool? value) {
-                                        setState(() {
-                                          _isDeclarationChecked = value ?? false;
-                                        });
-                                      },
+                                onChanged:
+                                    isSubmitting
+                                        ? null
+                                        : (bool? value) {
+                                          setState(() {
+                                            _isDeclarationChecked =
+                                                value ?? false;
+                                          });
+                                        },
                                 activeColor: AppColors.primaryColor,
                                 checkColor: AppColors.textWhiteColor,
                                 side: const BorderSide(
@@ -121,13 +129,15 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: GestureDetector(
-                              onTap: isSubmitting
-                                  ? null
-                                  : () {
-                                      setState(() {
-                                        _isDeclarationChecked = !_isDeclarationChecked;
-                                      });
-                                    },
+                              onTap:
+                                  isSubmitting
+                                      ? null
+                                      : () {
+                                        setState(() {
+                                          _isDeclarationChecked =
+                                              !_isDeclarationChecked;
+                                        });
+                                      },
                               child: Text(
                                 'I hereby declare that the facts and evidence submitted in this case are true and accurate to the best of my knowledge and belief. I understand that this submission initiates a formal, recorded dispute process mediated by Royal York Property Management, and that submitted evidence may be shared with the opposing party.',
                                 style: AppTextStyleSU.regular16(
@@ -146,7 +156,10 @@ class _SubmitDisputeScreenState extends State<SubmitDisputeScreen> {
                 padding: EdgeInsets.fromLTRB(16, 12, 16, 30),
                 child: AppCommonButton(
                   text: isSubmitting ? "Submitting..." : "Submit case",
-                  onPressed: _isDeclarationChecked && !isSubmitting ? _submitCase : () {},
+                  onPressed:
+                      _isDeclarationChecked && !isSubmitting
+                          ? _submitCase
+                          : () {},
                   isDisabled: !_isDeclarationChecked || isSubmitting,
                   height: 50.h,
                   width: double.infinity,

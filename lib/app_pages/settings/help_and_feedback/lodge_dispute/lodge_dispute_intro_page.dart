@@ -320,23 +320,23 @@ class _CaseCard extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.lightGreen,
+                    color: AppColors.verifyColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: AppColors.greenText),
+                    border: Border.all(color: AppColors.verifyColor),
                   ),
                   child: Text(
                     item.statusDisplay,
-                    style: AppTextStyleSU.medium12(AppColors.primaryColor),
+                    style: AppTextStyleSU.regular14(AppColors.primaryColor),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            16.verticalSpace,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${item.incidentCount ?? 0} incidents recorded',
+                  '${item.incidents?.length ?? 0} incidents recorded',
                   style: AppTextStyleSU.regular14(AppColors.subTextColor2),
                 ),
                 Text(
@@ -346,7 +346,7 @@ class _CaseCard extends StatelessWidget {
               ],
             ),
             if (item.caseNumber != null) ...[
-              const SizedBox(height: 8),
+              16.verticalSpace,
               Text(
                 item.caseNumber!,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryColor),

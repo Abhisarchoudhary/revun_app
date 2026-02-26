@@ -362,7 +362,10 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
   Widget _buildSectionHeader(String title) {
     return Padding(
       padding: EdgeInsets.only(top: 16.h, bottom: 10.h),
-      child: Text(title, style: AppTextStyleSU.semiBold16(AppColors.subTextColor2)),
+      child: Text(
+        title,
+        style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
+      ),
     );
   }
 
@@ -462,7 +465,11 @@ Widget _buildToggleItem({
                   size: 16,
                 );
               }
-              return null;
+              return const Icon(
+                Icons.circle,
+                color: Colors.transparent,
+                size: 16,
+              );
             }),
           ),
         ),

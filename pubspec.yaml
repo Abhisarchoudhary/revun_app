@@ -109,6 +109,7 @@ dependencies:
   syncfusion_flutter_pdfviewer: ^32.2.3
   syncfusion_flutter_signaturepad: ^32.2.3
   syncfusion_flutter_pdf: ^32.2.3
+  flutter_markdown_plus: ^1.0.7
 #  mapbox_maps_flutter:
 #  mapbox_maps_flutter_draw:
 

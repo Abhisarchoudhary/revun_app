@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:rypm_app/app_pages/roomates/screens/profile_camera.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_cubit.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
@@ -54,18 +55,23 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
   }
 
   Future<void> _pickImages() async {
-    final List<XFile> images = await _picker.pickMultiImage(imageQuality: 85);
-    if (images.isNotEmpty && mounted) {
-      setState(() {
-        for (final x in images) {
-          if (x.path.isNotEmpty) {
-            _attachments.add(
-              _TicketAttachment(path: x.path, type: _AttachmentType.image),
-            );
-          }
-        }
-      });
-    }
+    final imagePath = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (context) => ProfilePictureCameraView()),
+    );
+    // if (imagePath != null) _validateAndAddFile(XFile(imagePath), 0);
+
+    // final List<XFile> images = await _picker.pickMu  ltiImage(imageQuality: 85);
+    // if (images.isNotEmpty && mounted) {
+    setState(() {
+      // for (final x in images) {
+      if (imagePath != null && imagePath.isNotEmpty) {
+        _attachments.add(
+          _TicketAttachment(path: imagePath, type: _AttachmentType.image),
+        );
+      }
+      // }
+    });
+    // }
   }
 
   Future<void> _pickVideo() async {
@@ -346,7 +352,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                           );
                         }),
                         GestureDetector(
-                          onTap: _showAttachmentOptions,
+                          onTap: _pickImages,
                           child: Container(
                             width: 80,
                             height: 80,

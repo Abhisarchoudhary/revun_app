@@ -145,9 +145,12 @@ import 'package:rypm_app/app_pages/settings/accounts_detail/account_phone_detail
 import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/feedback_list_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_category_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_detail_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/identity_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_feedback_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_section_home_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/user_feedback_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_home_page.dart';
 import 'package:rypm_app/app_pages/settings/media/media_setting_page.dart';
 import 'package:rypm_app/app_pages/settings/notification/notification_page.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/2factor_authenticator.dart';
@@ -1220,6 +1223,11 @@ abstract class AppPages {
       case AppRoutes.helpCenterDetailPage:
         return MaterialPageRoute(
           builder: (_) => HelpCenterDetailPage(),
+          settings: settings,
+        );
+      case AppRoutes.supportRequestsPage:
+        return MaterialPageRoute(
+          builder: (_) => SupportRequestsScreen(),
           settings: settings,
         );
       case AppRoutes.walletPage:

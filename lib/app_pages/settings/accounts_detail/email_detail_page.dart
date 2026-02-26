@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/enter_email_page.dart';
 import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -42,6 +44,22 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
   }
 
   void _navigateToAuthThenEnterEmail() {
+    final hasPassword = context
+            .read<AuthCubit>()
+            .state
+            .userData
+            ?.hasPassword ??
+        false;
+    if (!hasPassword) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const ChangePasswordScreen(),
+        ),
+      );
+      return;
+    }
+
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -60,7 +78,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
   @override
   Widget build(BuildContext context) {
     final userData = context.read<AccountDetailCubit>().state.userData;
-    final hasEmail = (userData?.email ?? '').trim().isNotEmpty;
+    // final hasEmail = (userData?.email ?? '').trim().isNotEmpty;
 
     return Scaffold(
       appBar: CommonAppbar(title: 'Email'),
@@ -75,11 +93,13 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
           }
           final history = state.emailHistory;
           final currentEmail = history?.currentEmail ?? userData?.email ?? '';
+          final hasEmail =
+              state.emailHistory?.currentEmail?.isNotEmpty ?? false;
           final historyItems = history?.history ?? [];
-          debugPrint("historyItems----- ${historyItems.first.email}");
-          debugPrint("currentEmail----- $currentEmail");
-          debugPrint("hasEmail----- $hasEmail");
-          debugPrint("userData----- ${userData?.email}");
+          // debugPrint("historyItems----- ${historyItems.first.email}");
+          // debugPrint("currentEmail----- $currentEmail");
+          // debugPrint("hasEmail----- $hasEmail");
+          // debugPrint("userData----- ${userData?.email}");
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
