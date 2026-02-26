@@ -8,6 +8,7 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/edit_property_details_page.dart';
 
 class PropertyDashboardPage extends StatefulWidget {
   const PropertyDashboardPage({super.key});
@@ -31,13 +32,10 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
         backgroundColor: Colors.white,
 
         body: SingleChildScrollView(
-          padding: EdgeInsets.only(bottom: 120.h), // Add padding for BottomNavBar
-          child: Column(
-            children: [
-              _buildHeader(),
-              _buildBody(),
-            ],
-          ),
+          padding: EdgeInsets.only(
+            bottom: 120.h,
+          ), // Add padding for BottomNavBar
+          child: Column(children: [_buildHeader(), _buildBody()]),
         ),
       ),
     );
@@ -72,7 +70,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
             ),
           ),
           // Status Bar Overlay (Time Battery) - Skipping as it's system UI
-          
+
           // AppBar Actions
           Positioned(
             top: 60.h,
@@ -105,7 +103,11 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                     height: 48.h,
                     color: Colors.transparent,
                     alignment: Alignment.center,
-                    child: Icon(Icons.more_vert, color: Colors.white, size: 32.sp),
+                    child: Icon(
+                      Icons.more_vert,
+                      color: Colors.white,
+                      size: 32.sp,
+                    ),
                   ),
                 ],
               ),
@@ -113,7 +115,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
           ),
 
           // Edit Button
-           Positioned(
+          Positioned(
             top: 265.h, // From Figma
             right: 16.w,
             child: ClipRRect(
@@ -123,11 +125,11 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                 decoration: BoxDecoration(
                   color: const Color(0xFF001D3D).withOpacity(0.3),
                   borderRadius: BorderRadius.circular(40.r),
-                   border: Border.all(color: Colors.white.withOpacity(0.2)),
+                  border: Border.all(color: Colors.white.withOpacity(0.2)),
                 ),
-                 child: BackdropFilter(
+                child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
-                   child: Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.edit, color: Colors.white, size: 16.sp),
@@ -137,8 +139,8 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                         style: AppTextStyleSU.regular16(Colors.white),
                       ),
                     ],
-                   ),
-                 ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -156,18 +158,21 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                   color: const Color(0xFF001D3D).withOpacity(0.3),
                 ),
                 child: BackdropFilter(
-                   filter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
+                  filter: ImageFilter.blur(sigmaX: 6.0, sigmaY: 6.0),
                   child: Row(
                     children: [
-                      Icon(Icons.location_on_outlined, color: Colors.white, size: 24.sp),
+                      Icon(
+                        Icons.location_on_outlined,
+                        color: Colors.white,
+                        size: 24.sp,
+                      ),
                       10.horizontalSpace,
-                       Expanded(
+                      Expanded(
                         child: Text(
                           "75 Portland St. Mississauga, ON, M5V 2M9, Canada",
-                          style: AppTextStyleSU.regular16(Colors.white).copyWith(
-                            fontSize: 16.sp,
-                            height: 1.2,
-                          ),
+                          style: AppTextStyleSU.regular16(
+                            Colors.white,
+                          ).copyWith(fontSize: 16.sp, height: 1.2),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -189,8 +194,21 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
       child: Column(
         children: [
           // Edit Property Details Section
-          _buildEditDetailsSection(),
-          
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  settings: const RouteSettings(
+                    name: 'EditPropertyDetailsPage',
+                  ),
+                  builder: (context) => const EditPropertyDetailsPage(),
+                ),
+              );
+            },
+            child: _buildEditDetailsSection(),
+          ),
+
           // Quick Actions (Maintenance, Tours, Services)
           _buildQuickActions(),
 
@@ -199,7 +217,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
 
           // Property Transactions
           _buildTransactionsSection(),
-          
+
           // Hire Manager Banner
           _buildHireManagerBanner(),
 
@@ -224,7 +242,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                     CircularProgressIndicator(
+                    CircularProgressIndicator(
                       value: 0.2, // 20%
                       backgroundColor: const Color(0xFFE5E7EB),
                       color: const Color(0xFF005CE6),
@@ -288,7 +306,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: const Color(0xFFF3F4F6)),
         boxShadow: [
-           BoxShadow(
+          BoxShadow(
             color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
@@ -326,9 +344,15 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
             children: [
               Text(
                 "Stays",
-                style: AppTextStyleSU.bold20(const Color(0xFF001D3D)).copyWith(fontWeight: FontWeight.w700),
+                style: AppTextStyleSU.bold20(
+                  const Color(0xFF001D3D),
+                ).copyWith(fontWeight: FontWeight.w700),
               ),
-              Icon(Icons.arrow_forward_ios, size: 16.sp, color: const Color(0xFF001D3D)),
+              Icon(
+                Icons.arrow_forward_ios,
+                size: 16.sp,
+                color: const Color(0xFF001D3D),
+              ),
             ],
           ),
           16.verticalSpace,
@@ -364,13 +388,24 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         decoration: BoxDecoration(
-          border: isSelected ? Border(bottom: BorderSide(color: const Color(0xFF001D3D), width: 2.h)) : null,
+          border:
+              isSelected
+                  ? Border(
+                    bottom: BorderSide(
+                      color: const Color(0xFF001D3D),
+                      width: 2.h,
+                    ),
+                  )
+                  : null,
         ),
         child: Text(
           title,
-          style: isSelected
-              ? AppTextStyleSU.bold18(const Color(0xFF001D3D)).copyWith(fontWeight: FontWeight.w700)
-              : AppTextStyleSU.regular18(const Color(0xFF6A7282)),
+          style:
+              isSelected
+                  ? AppTextStyleSU.bold18(
+                    const Color(0xFF001D3D),
+                  ).copyWith(fontWeight: FontWeight.w700)
+                  : AppTextStyleSU.regular18(const Color(0xFF6A7282)),
         ),
       ),
     );
@@ -378,33 +413,37 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
 
   Widget _buildTransactionsSection() {
     return Padding(
-       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-       child: Column(
-         crossAxisAlignment: CrossAxisAlignment.start,
-         children: [
-            Row(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                   SvgIcon(
+                  SvgIcon(
                     assetPath: ImagePath.lineGraphIcon,
                     color: const Color(0xFF001D3D),
                     height: 24.sp,
                     width: 24.sp,
                   ),
-                   20.horizontalSpace,
-                   Text(
+                  20.horizontalSpace,
+                  Text(
                     "Property Transactions",
                     style: AppTextStyleSU.regular20(const Color(0xFF001D3D)),
                   ),
                 ],
               ),
-              Icon(Icons.arrow_forward_ios, size: 16.sp, color: const Color(0xFF001D3D)),
+              Icon(
+                Icons.arrow_forward_ios,
+                size: 16.sp,
+                color: const Color(0xFF001D3D),
+              ),
             ],
           ),
           8.verticalSpace,
-           Text(
+          Text(
             "Transactions will appear once rent or expenses are processed.",
             style: AppTextStyleSU.regular16(const Color(0xFF6A7282)),
           ),
@@ -412,163 +451,201 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
 
           // Summary Card
           Container(
-             padding: EdgeInsets.all(16.w),
-             decoration: BoxDecoration(
-               color: Colors.white,
-               borderRadius: BorderRadius.circular(16.r),
-               border: Border.all(color: const Color(0xFFF3F4F6)),
-             ), 
-             child: Column(
-               children: [
-                 // Net Income
-                 Row(
-                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children: [
-                     Column(
-                       crossAxisAlignment: CrossAxisAlignment.start,
-                       children: [
-                         Text("Net income", style: AppTextStyleSU.regular14(const Color(0xFF727B8C))),
-                         4.verticalSpace,
-                         Text("\$0", style: AppTextStyleSU.regular24(const Color(0xFF001D3D))),
-                       ],
-                     ),
-                   ],
-                 ),
-                 16.verticalSpace,
-                 // Income & Expenses
-                 Row(
-                   children: [
-                     Expanded(
-                       child: Column(
-                         crossAxisAlignment: CrossAxisAlignment.start,
-                         children: [
-                           Text("Income", style: AppTextStyleSU.regular14(const Color(0xFF727B8C))),
-                           4.verticalSpace,
-                           Text("\$0.00", style: AppTextStyleSU.regular20(const Color(0xFF005CE6))),
-                         ],
-                       ),
-                     ),
-                      Expanded(
-                       child: Column(
-                         crossAxisAlignment: CrossAxisAlignment.start,
-                         children: [
-                           Text("Expenses", style: AppTextStyleSU.regular14(const Color(0xFF727B8C))),
-                           4.verticalSpace,
-                           Text("\$0.00", style: AppTextStyleSU.regular20(const Color(0xFFE7000B))),
-                         ],
-                       ),
-                     ),
-                   ],
-                 ),
-                 34.verticalSpace,
-                 // Chart Placeholder
-                 // Chart
-                 SizedBox(
-                   height: 220.h,
-                   width: double.infinity,
-                   child: LineChart(
-                     LineChartData(
-                       gridData: FlGridData(
-                         show: true,
-                         drawVerticalLine: false,
-                         horizontalInterval: 1,
-                         getDrawingHorizontalLine: (value) {
-                           return FlLine(
-                             color: const Color(0xFFF3F4F6),
-                             strokeWidth: 1,
-                           );
-                         },
-                       ),
-                       titlesData: FlTitlesData(
-                         show: true,
-                         rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                         bottomTitles: AxisTitles(
-                           sideTitles: SideTitles(
-                             showTitles: true,
-                             reservedSize: 32,
-                             interval: 1,
-                             getTitlesWidget: (value, meta) {
-                               const style = TextStyle(
-                                 color: Color(0xFF6A7282),
-                                 fontWeight: FontWeight.w400,
-                                 fontSize: 12,
-                               );
-                               String text;
-                               switch (value.toInt()) {
-                                 case 0:
-                                   text = 'Mar';
-                                   break;
-                                 case 1:
-                                   text = 'Apr';
-                                   break;
-                                 case 2:
-                                   text = 'May';
-                                   break;
-                                 case 3:
-                                   text = 'Jun';
-                                   break;
-                                 case 4:
-                                   text = 'Jul';
-                                   break;
-                                 case 5:
-                                   text = 'Aug';
-                                   break;
-                                 default:
-                                   return Container();
-                               }
-                               return Text(text, style: style);                             },
-                           ),
-                         ),
-                         leftTitles: AxisTitles(
-                           sideTitles: SideTitles(
-                             showTitles: true,
-                             interval: 1,
-                             getTitlesWidget: (value, meta) {
-                               const style = TextStyle(
-                                 color: Color(0xFF6A7282),
-                                 fontWeight: FontWeight.w400,
-                                 fontSize: 12,
-                               );
-                               String text;
-                               switch (value.toInt()) {
-                                 case 1:
-                                   text = '\$1k';
-                                   break;
-                                 case 2:
-                                   text = '\$2k';
-                                   break;
-                                 case 3:
-                                   text = '\$3k';
-                                   break;
-                                 case 4:
-                                   text = '\$4k';
-                                   break;
-                                 default:
-                                   return Container();
-                               }
-                               return Text(text, style: style, textAlign: TextAlign.left);
-                             },
-                             reservedSize: 40,
-                           ),
-                         ),
-                       ),
-                       borderData: FlBorderData(show: false),
-                       minX: 0,
-                       maxX: 5,
-                       minY: 0,
-                       maxY: 4,
-                       lineBarsData: [],
-                     ),
-                   ),
-                 ),
-                
-               ],
-             ),
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: const Color(0xFFF3F4F6)),
+            ),
+            child: Column(
+              children: [
+                // Net Income
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Net income",
+                          style: AppTextStyleSU.regular14(
+                            const Color(0xFF727B8C),
+                          ),
+                        ),
+                        4.verticalSpace,
+                        Text(
+                          "\$0",
+                          style: AppTextStyleSU.regular24(
+                            const Color(0xFF001D3D),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                16.verticalSpace,
+                // Income & Expenses
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Income",
+                            style: AppTextStyleSU.regular14(
+                              const Color(0xFF727B8C),
+                            ),
+                          ),
+                          4.verticalSpace,
+                          Text(
+                            "\$0.00",
+                            style: AppTextStyleSU.regular20(
+                              const Color(0xFF005CE6),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Expenses",
+                            style: AppTextStyleSU.regular14(
+                              const Color(0xFF727B8C),
+                            ),
+                          ),
+                          4.verticalSpace,
+                          Text(
+                            "\$0.00",
+                            style: AppTextStyleSU.regular20(
+                              const Color(0xFFE7000B),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                34.verticalSpace,
+                // Chart Placeholder
+                // Chart
+                SizedBox(
+                  height: 220.h,
+                  width: double.infinity,
+                  child: LineChart(
+                    LineChartData(
+                      gridData: FlGridData(
+                        show: true,
+                        drawVerticalLine: false,
+                        horizontalInterval: 1,
+                        getDrawingHorizontalLine: (value) {
+                          return FlLine(
+                            color: const Color(0xFFF3F4F6),
+                            strokeWidth: 1,
+                          );
+                        },
+                      ),
+                      titlesData: FlTitlesData(
+                        show: true,
+                        rightTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        topTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        bottomTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            reservedSize: 32,
+                            interval: 1,
+                            getTitlesWidget: (value, meta) {
+                              const style = TextStyle(
+                                color: Color(0xFF6A7282),
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                              );
+                              String text;
+                              switch (value.toInt()) {
+                                case 0:
+                                  text = 'Mar';
+                                  break;
+                                case 1:
+                                  text = 'Apr';
+                                  break;
+                                case 2:
+                                  text = 'May';
+                                  break;
+                                case 3:
+                                  text = 'Jun';
+                                  break;
+                                case 4:
+                                  text = 'Jul';
+                                  break;
+                                case 5:
+                                  text = 'Aug';
+                                  break;
+                                default:
+                                  return Container();
+                              }
+                              return Text(text, style: style);
+                            },
+                          ),
+                        ),
+                        leftTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            interval: 1,
+                            getTitlesWidget: (value, meta) {
+                              const style = TextStyle(
+                                color: Color(0xFF6A7282),
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                              );
+                              String text;
+                              switch (value.toInt()) {
+                                case 1:
+                                  text = '\$1k';
+                                  break;
+                                case 2:
+                                  text = '\$2k';
+                                  break;
+                                case 3:
+                                  text = '\$3k';
+                                  break;
+                                case 4:
+                                  text = '\$4k';
+                                  break;
+                                default:
+                                  return Container();
+                              }
+                              return Text(
+                                text,
+                                style: style,
+                                textAlign: TextAlign.left,
+                              );
+                            },
+                            reservedSize: 40,
+                          ),
+                        ),
+                      ),
+                      borderData: FlBorderData(show: false),
+                      minX: 0,
+                      maxX: 5,
+                      minY: 0,
+                      maxY: 4,
+                      lineBarsData: [],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-             16.verticalSpace,
-         ],
-       ),
+          16.verticalSpace,
+        ],
+      ),
     );
   }
 
@@ -600,15 +677,17 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
               Expanded(
                 child: Text(
                   "• End-to-end correspondence\n• On-time rent collection\n• Regular checks and maintenance\n• Legal support & rental guarantee",
-                  style: AppTextStyleSU.regular16(const Color(0xFF6A7282)).copyWith(height: 1.4),
+                  style: AppTextStyleSU.regular16(
+                    const Color(0xFF6A7282),
+                  ).copyWith(height: 1.4),
                 ),
               ),
               // Building Icon Placeholder
-              Icon(Icons.location_city, size: 60.sp, color: Colors.white), 
+              Icon(Icons.location_city, size: 60.sp, color: Colors.white),
             ],
           ),
           16.verticalSpace,
-           Row(
+          Row(
             children: [
               Text(
                 "Learn more",
@@ -620,7 +699,10 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12.r),
-                   border: Border.all(color: const Color(0xFF001D3D), width: 1.5),
+                  border: Border.all(
+                    color: const Color(0xFF001D3D),
+                    width: 1.5,
+                  ),
                 ),
                 child: Text(
                   "Hire Us!",
@@ -633,6 +715,4 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
       ),
     );
   }
-
-
 }
