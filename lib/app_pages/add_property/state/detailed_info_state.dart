@@ -37,30 +37,40 @@ class DetailedInfo {
 
 enum FlooringType {
   hardwood("Hardwood"),
-  carpet("Carpet"),
-  tile("Tile"),
+  engineeredWood("Engineered Wood"),
   laminate("Laminate"),
-  vinyl("Vinyl"),
-  other("Other");
+  vinylPlank("Vinyl Plank"),
+  vinylSheet("Vinyl Sheet"),
+  tileCeramic("Tile - Ceramic"),
+  tilePorcelain("Tile - Porcelain"),
+  naturalStone("Natural Stone (Granite / Marble / Slate)"),
+  carpet("Carpet"),
+  bamboo("Bamboo"),
+  cork("Cork"),
+  concrete("Concrete");
 
   final String displayName;
   const FlooringType(this.displayName);
 }
 
 enum FireplaceType {
-  wood("Wood"),
-  gas("Gas"),
-  electric("Electric"),
-  none("None");
+  woodBurning("Wood-Burning Fireplace"),
+  gas("Gas Fireplace"),
+  electric("Electric Fireplace"),
+  ethanol("Ethanol Fireplace"),
+  pelletStove("Pellet Stove Fireplace"),
+  decorative("Decorative / Non-Functional Fireplace");
 
   final String displayName;
   const FireplaceType(this.displayName);
 }
 
 enum BalconyType {
-  covered("Covered"),
-  uncovered("Uncovered"),
-  none("None");
+  open("Open Balcony"),
+  covered("Covered Balcony"),
+  juliet("Juliet Balcony"),
+  wraparound("Wraparound Balcony"),
+  rooftopTerrace("Rooftop Terrace");
 
   final String displayName;
   const BalconyType(this.displayName);
@@ -75,10 +85,15 @@ enum HasWindow {
 }
 
 enum WindowCovering {
-  blinds("Blinds"),
-  curtains("Curtains/Drapes"),
-  shades("Shades"),
-  none("None");
+  curtainsDrapes("Curtains / Drapes"),
+  sheerCurtains("Sheer Curtains"),
+  rollerBlinds("Roller Blinds"),
+  romanBlinds("Roman Blinds"),
+  venetianBlinds("Venetian Blinds (Wood / Faux Wood)"),
+  verticalBlinds("Vertical Blinds"),
+  cellularShades("Cellular / Honeycomb Shades"),
+  pleatedShades("Pleated Shades"),
+  shutters("Shutters (Plantation / Cafe Style)");
 
   final String displayName;
   const WindowCovering(this.displayName);

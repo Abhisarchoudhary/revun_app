@@ -32,39 +32,50 @@ class _SchedulePageState extends State<SchedulePage> {
       body: Column(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    24.verticalSpace,
-                    _buildTitle(),
-                    16.verticalSpace,
-                    _buildSubtitle(),
-                    24.verticalSpace,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                double gapOffset =
+                    constraints.maxHeight * 0.01; // 1% additional space
+                double cardHeight =
+                    (constraints.maxHeight - 160.h - gapOffset) / 2;
+                if (cardHeight < 232.h) cardHeight = 232.h;
 
-                    // Cards centered
-                    Center(
-                      child: Column(
-                        children: [
-                          _buildCallCard(
-                            index: 0,
-                            imagePath: ImagePath.scheduleVoiceCall,
-                            label: 'Voice Call',
+                return SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        24.verticalSpace,
+                        _buildTitle(),
+                        16.verticalSpace,
+                        _buildSubtitle(),
+                        24.verticalSpace,
+
+                        Center(
+                          child: Column(
+                            children: [
+                              _buildCallCard(
+                                index: 0,
+                                imagePath: ImagePath.scheduleVoiceCall,
+                                label: 'Voice Call',
+                                cardHeight: cardHeight,
+                              ),
+                              24.verticalSpace,
+                              _buildCallCard(
+                                index: 1,
+                                imagePath: ImagePath.scheduleVideoCall,
+                                label: 'Video Call',
+                                cardHeight: cardHeight,
+                              ),
+                            ],
                           ),
-                          24.verticalSpace,
-                          _buildCallCard(
-                            index: 1,
-                            imagePath: ImagePath.scheduleVideoCall,
-                            label: 'Video Call',
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             ),
           ),
           _buildBottomSection(),
@@ -111,6 +122,7 @@ class _SchedulePageState extends State<SchedulePage> {
     required int index,
     required String imagePath,
     required String label,
+    required double cardHeight,
   }) {
     final isSelected = _selectedOption == index;
 
@@ -121,15 +133,13 @@ class _SchedulePageState extends State<SchedulePage> {
         });
       },
       child: Container(
-        // CSS: 232x232
         width: 232.w,
-        height: 232.h,
+        height: cardHeight,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: isSelected
-                ? AppColors.primaryColor
-                : const Color(0xFFF3F4F6),
+            color:
+                isSelected ? AppColors.primaryColor : const Color(0xFFF3F4F6),
             width: isSelected ? 2.5 : 1.5,
           ),
         ),
@@ -139,10 +149,7 @@ class _SchedulePageState extends State<SchedulePage> {
             fit: StackFit.expand,
             children: [
               // Background image
-              Image.asset(
-                imagePath,
-                fit: BoxFit.cover,
-              ),
+              Image.asset(imagePath, fit: BoxFit.cover),
 
               // Radio button (top-left) — CSS: 24x24 at left:12, top:12
               Positioned(
@@ -209,15 +216,12 @@ class _SchedulePageState extends State<SchedulePage> {
           ),
         ],
       ),
-      child: isSelected
-          ? Center(
-              child: Icon(
-                Icons.check,
-                color: Colors.white,
-                size: 16.r,
-              ),
-            )
-          : null,
+      child:
+          isSelected
+              ? Center(
+                child: Icon(Icons.check, color: Colors.white, size: 16.r),
+              )
+              : null,
     );
   }
 
@@ -225,39 +229,40 @@ class _SchedulePageState extends State<SchedulePage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
             text: "Next",
             height: 50.h,
-            onPressed: _isFormValid
-                ? () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PickDateTimePage(
-                          assessmentType: AssessmentType.tenantPlacement,
-                          callType: _selectedOption == 0 ? 'Voice Call' : 'Video Call',
-                          callImagePath: _selectedOption == 0
-                              ? ImagePath.scheduleVoiceCall
-                              : ImagePath.scheduleVideoCall,
-                          ),
-                      ),
-                    );
-                  }
-                : () {},
+            onPressed:
+                _isFormValid
+                    ? () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => PickDateTimePage(
+                                assessmentType: AssessmentType.tenantPlacement,
+                                callType:
+                                    _selectedOption == 0
+                                        ? 'Voice Call'
+                                        : 'Video Call',
+                                callImagePath:
+                                    _selectedOption == 0
+                                        ? ImagePath.scheduleVoiceCall
+                                        : ImagePath.scheduleVideoCall,
+                              ),
+                        ),
+                      );
+                    }
+                    : () {},
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: _isFormValid
-                ? AppColors.primaryColor
-                : const Color(0xFFE5E7EB),
-            textColor: _isFormValid
-                ? Colors.white
-                : const Color(0xFF9AA2B0),
+            backgroundColor:
+                _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
+            textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
           12.verticalSpace,
           _buildProgressBar(),
@@ -277,9 +282,8 @@ class _SchedulePageState extends State<SchedulePage> {
             height: 4.h,
             margin: EdgeInsets.only(right: index < 4 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: isActive
-                  ? AppColors.primaryColor
-                  : const Color(0xFFE5E7EB),
+              color:
+                  isActive ? AppColors.primaryColor : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),
           ),

@@ -118,7 +118,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                     Row(
                       children: [
                         SvgIcon(
-                          assetPath: ImagePath.counterTop,
+                          assetPath: ImagePath.countertopNewIcon,
                           height: 24.h,
                           width: 24.w,
                         ),
@@ -168,7 +168,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                     Row(
                       children: [
                         SvgIcon(
-                          assetPath: ImagePath.lastRenovated,
+                          assetPath: ImagePath.lastRenovatedNewIcon,
                           height: 24.h,
                           width: 24.w,
                         ),
@@ -245,7 +245,7 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
                     Row(
                       children: [
                         SvgIcon(
-                          assetPath: ImagePath.kitchenAppliances,
+                          assetPath: ImagePath.kitchenAppliancesNewIcon,
                           height: 24.h,
                           width: 24.w,
                         ),

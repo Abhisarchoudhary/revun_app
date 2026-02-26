@@ -1938,9 +1938,13 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     } else {
       log("Nav: Baths Done. To Laundry.");
       if (isEditMode) {
-        NavigationService.navigatorKey.currentState?.popUntil(
-          (route) => route.settings.name == 'EditPropertyDetailsPage',
-        );
+        if (NavigationService.navigatorKey.currentState?.canPop() ?? false) {
+          NavigationService.navigatorKey.currentState?.pop();
+        } else {
+          NavigationService.navigatorKey.currentState?.popUntil(
+            (route) => route.settings.name == 'EditPropertyDetailsPage',
+          );
+        }
       } else {
         NavigationService.navigateTo(AppRoutes.laundryPage);
       }
@@ -2841,7 +2845,37 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
   /// LAUNDRY PAGE METHODS - START
 
   void initLaundryInfoState({bool isEditMode = false}) {
-    if (isEditMode && state.laundryInfoState != null) return;
+    if (isEditMode && state.laundryInfoState != null) {
+      // Ensure existing appliances get the mock brand and color options
+      // if they were lost during API parsing
+      if (state.laundryInfoState!.appliances != null) {
+        final updatedList = List<KitchenAppliance>.from(
+          state.laundryInfoState!.appliances!,
+        );
+        final initialAppliances = LaundryInfoState.initial().appliances!;
+
+        for (int i = 0; i < updatedList.length; i++) {
+          final item = updatedList[i];
+          final matcher = initialAppliances.firstWhere(
+            (initial) => initial.name == item.name,
+            orElse: () => item,
+          );
+
+          item.availableBrands = matcher.availableBrands;
+          item.availableColors = matcher.availableColors;
+          updatedList[i] = item;
+        }
+
+        emit(
+          state.copyWith(
+            laundryInfoState: state.laundryInfoState?.copyWith(
+              appliances: updatedList,
+            ),
+          ),
+        );
+      }
+      return;
+    }
     emit(state.copyWith(laundryInfoState: LaundryInfoState.initial()));
   }
 
@@ -2936,6 +2970,46 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       );
       final currentItem = updatedList[itemIndex];
       currentItem.isSelected = !(currentItem.isSelected);
+      updatedList[itemIndex] = currentItem;
+      emit(
+        state.copyWith(
+          laundryInfoState: state.laundryInfoState?.copyWith(
+            appliances: updatedList,
+          ),
+        ),
+      );
+    }
+  }
+
+  void updateExtraApplianceBrand(int itemIndex, String? brand) {
+    if (state.laundryInfoState?.appliances != null &&
+        itemIndex >= 0 &&
+        itemIndex < (state.laundryInfoState!.appliances?.length ?? 0)) {
+      final updatedList = List<KitchenAppliance>.from(
+        state.laundryInfoState!.appliances ?? [],
+      );
+      final currentItem = updatedList[itemIndex];
+      currentItem.selectedBrand = brand;
+      updatedList[itemIndex] = currentItem;
+      emit(
+        state.copyWith(
+          laundryInfoState: state.laundryInfoState?.copyWith(
+            appliances: updatedList,
+          ),
+        ),
+      );
+    }
+  }
+
+  void updateExtraApplianceColor(int itemIndex, String? color) {
+    if (state.laundryInfoState?.appliances != null &&
+        itemIndex >= 0 &&
+        itemIndex < (state.laundryInfoState!.appliances?.length ?? 0)) {
+      final updatedList = List<KitchenAppliance>.from(
+        state.laundryInfoState!.appliances ?? [],
+      );
+      final currentItem = updatedList[itemIndex];
+      currentItem.selectedColor = color;
       updatedList[itemIndex] = currentItem;
       emit(
         state.copyWith(

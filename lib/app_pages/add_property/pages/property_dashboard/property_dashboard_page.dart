@@ -3,11 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/edit_property_details_page.dart';
 
 class PropertyDashboardPage extends StatefulWidget {
@@ -116,7 +114,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
 
           // Edit Button
           Positioned(
-            top: 265.h, // From Figma
+            top: 280.h, // From Figma
             right: 16.w,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(40.r),
@@ -169,7 +167,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                       10.horizontalSpace,
                       Expanded(
                         child: Text(
-                          "75 Portland St. Mississauga, ON, M5V 2M9, Canada",
+                          "75 Portland St. Mississauga, ON,\n M5V 2M9, Canada",
                           style: AppTextStyleSU.regular16(
                             Colors.white,
                           ).copyWith(fontSize: 16.sp, height: 1.2),
@@ -261,12 +259,18 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                 children: [
                   Text(
                     "Edit your property details",
-                    style: AppTextStyleSU.regular18(const Color(0xFF001D3D)),
+                    style: AppTextStyleSU.regular18(
+                      const Color(0xFF001D3D),
+                      textHeight: 1.1,
+                    ),
                   ),
-                  2.verticalSpace,
+                  3.verticalSpace,
                   Text(
                     "Add photos, features & more.",
-                    style: AppTextStyleSU.regular14(const Color(0xFF6A7282)),
+                    style: AppTextStyleSU.regular14(
+                      const Color(0xFF6A7282),
+                      textHeight: 1.1,
+                    ),
                   ),
                 ],
               ),
@@ -275,8 +279,8 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
           SvgIcon(
             assetPath: ImagePath.pencilIcon,
             color: const Color(0xFF001D3D),
-            height: 28.sp,
-            width: 28.sp,
+            height: 38.sp,
+            width: 38.sp,
           ),
         ],
       ),
@@ -364,7 +368,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
               _buildTab("Moved-out", 2),
             ],
           ),
-          24.verticalSpace,
+          30.verticalSpace,
           // Content
           Center(
             child: Text(
@@ -428,7 +432,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                     height: 24.sp,
                     width: 24.sp,
                   ),
-                  20.horizontalSpace,
+                  24.horizontalSpace,
                   Text(
                     "Property Transactions",
                     style: AppTextStyleSU.regular20(const Color(0xFF001D3D)),
@@ -442,12 +446,12 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
               ),
             ],
           ),
-          8.verticalSpace,
+          16.verticalSpace,
           Text(
             "Transactions will appear once rent or expenses are processed.",
             style: AppTextStyleSU.regular16(const Color(0xFF6A7282)),
           ),
-          24.verticalSpace,
+          4.verticalSpace,
 
           // Summary Card
           Container(
@@ -455,7 +459,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: const Color(0xFFF3F4F6)),
+              // border: Border.all(color: const Color(0xFFF3F4F6)),
             ),
             child: Column(
               children: [
@@ -667,23 +671,40 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "Hire a Manager today!",
-            style: AppTextStyleSU.semiBold18(const Color(0xFF001D3D)),
-          ),
-          12.verticalSpace,
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(
-                  "• End-to-end correspondence\n• On-time rent collection\n• Regular checks and maintenance\n• Legal support & rental guarantee",
-                  style: AppTextStyleSU.regular16(
-                    const Color(0xFF6A7282),
-                  ).copyWith(height: 1.4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Hire a Manager today!",
+                      style: AppTextStyleSU.semiBold18(const Color(0xFF001D3D)),
+                    ),
+                    12.verticalSpace,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildBulletText("End-to-end correspondence"),
+                        _buildBulletText("On-time rent collection"),
+                        _buildBulletText("Regular checks and maintenance"),
+                        _buildBulletText("Legal support & rental guarantee"),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              // Building Icon Placeholder
-              Icon(Icons.location_city, size: 60.sp, color: Colors.white),
+              // Building Icon
+              SvgIcon(
+                assetPath: ImagePath.building06Icon,
+                color:
+                    Colors
+                        .white, // Can be changed to fit actual color from Figma
+                height:
+                    80.sp, // Adjusted to better match proportion in screenshot
+                width: 80.sp,
+              ),
             ],
           ),
           16.verticalSpace,
@@ -695,7 +716,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
               ),
               Spacer(),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(horizontal: 75.w, vertical: 12.h),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12.r),
@@ -710,6 +731,32 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                 ),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBulletText(String text) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 6.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "•  ",
+            style: AppTextStyleSU.regular14(const Color(0xFF6A7282)).copyWith(
+              fontSize: 16.sp, // slightly larger bullet
+              height: 1.2,
+            ),
+          ),
+          Expanded(
+            child: Text(
+              text,
+              style: AppTextStyleSU.regular14(
+                const Color(0xFF6A7282),
+              ).copyWith(height: 1.2),
+            ),
           ),
         ],
       ),

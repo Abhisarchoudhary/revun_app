@@ -30,40 +30,52 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
       body: Column(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    16.verticalSpace,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                double gapOffset =
+                    constraints.maxHeight * 0.02; // 2% additional space
+                double cardHeight =
+                    (constraints.maxHeight - 32.h - gapOffset) / 2;
+                if (cardHeight < 270.h) cardHeight = 270.h;
 
-                    // Option 1: List on MLS & other platforms (Recommended)
-                    _buildImageCard(
-                      index: 0,
-                      imagePath: ImagePath.listingMlsImage,
-                      title: "List on MLS & other platforms",
-                      subtitle: "Fastest way to get live.",
-                      description:
-                          "Enter your details and we'll publish it right away.",
-                      isRecommended: true,
+                return SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        16.verticalSpace,
+
+                        // Option 1: List on MLS & other platforms (Recommended)
+                        _buildImageCard(
+                          index: 0,
+                          imagePath: ImagePath.listingMlsImage,
+                          title: "List on MLS & other platforms",
+                          subtitle: "Fastest way to get live.",
+                          description:
+                              "Enter your details and we'll publish it right away.",
+                          isRecommended: true,
+                          height: cardHeight,
+                        ),
+
+                        16.verticalSpace,
+
+                        // Option 2: Book a consultation
+                        _buildImageCard(
+                          index: 1,
+                          imagePath: ImagePath.listingConsultationImage,
+                          title: "Book a consultation",
+                          subtitle: "Want extra guidance?",
+                          description:
+                              "We'll help you set everything up together.",
+                          isRecommended: false,
+                          height: cardHeight,
+                        ),
+                      ],
                     ),
-
-                    16.verticalSpace,
-
-                    // Option 2: Book a consultation
-                    _buildImageCard(
-                      index: 1,
-                      imagePath: ImagePath.listingConsultationImage,
-                      title: "Book a consultation",
-                      subtitle: "Want extra guidance?",
-                      description:
-                          "We'll help you set everything up together.",
-                      isRecommended: false,
-                    ),
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             ),
           ),
           _buildBottomSection(),
@@ -79,6 +91,7 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
     required String subtitle,
     required String description,
     required bool isRecommended,
+    required double height,
   }) {
     final isSelected = _selectedOption == index;
 
@@ -90,13 +103,15 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
       },
       child: Container(
         width: double.infinity,
-        height: 280.h,
+        height: height,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: isSelected
-                ? AppColors.primaryColor // #001D3D
-                : const Color(0xFFF3F4F6),
+            color:
+                isSelected
+                    ? AppColors
+                        .primaryColor // #001D3D
+                    : const Color(0xFFF3F4F6),
             width: isSelected ? 3 : 1.5,
           ),
         ),
@@ -106,10 +121,7 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
             fit: StackFit.expand,
             children: [
               // Background Image
-              Image.asset(
-                imagePath,
-                fit: BoxFit.cover,
-              ),
+              Image.asset(imagePath, fit: BoxFit.cover),
 
               // Bottom gradient overlay for text readability
               Positioned(
@@ -216,25 +228,26 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
       height: 24.h,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isSelected
-            ? AppColors.primaryColor
-            : Colors.white.withValues(alpha: 0.8),
+        color:
+            isSelected
+                ? AppColors.primaryColor
+                : Colors.white.withValues(alpha: 0.8),
         border: Border.all(
-          color: isSelected
-              ? Colors.white // CSS: 1.5px solid #FFFFFF for selected
-              : AppColors.primaryColor, // CSS: 1.5px solid #001D3D for unselected
+          color:
+              isSelected
+                  ? Colors
+                      .white // CSS: 1.5px solid #FFFFFF for selected
+                  : AppColors
+                      .primaryColor, // CSS: 1.5px solid #001D3D for unselected
           width: 1.5,
         ),
       ),
-      child: isSelected
-          ? Center(
-              child: Icon(
-                Icons.check,
-                color: Colors.white,
-                size: 16.r,
-              ),
-            )
-          : null,
+      child:
+          isSelected
+              ? Center(
+                child: Icon(Icons.check, color: Colors.white, size: 16.r),
+              )
+              : null,
     );
   }
 
@@ -242,9 +255,7 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
@@ -295,9 +306,11 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
             height: 4.h,
             margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
             decoration: BoxDecoration(
-              color: isActive
-                  ? AppColors.primaryColor // #001D3D
-                  : const Color(0xFFE5E7EB),
+              color:
+                  isActive
+                      ? AppColors
+                          .primaryColor // #001D3D
+                      : const Color(0xFFE5E7EB),
               borderRadius: BorderRadius.circular(4.75.r),
             ),
           ),

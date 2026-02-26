@@ -94,7 +94,7 @@
 //                   value1: data?.fireplace ??"-",
 //                   title2: 'En-Suite Bathrooms',
 //                   value2: '-',
-//                   iconPath: ImagePath.closetsIcon,
+//                   iconPath: ImagePath.closetsNewIcon,
 //                   iconPath2: ImagePath.enSuitBathroomIcon,
 //                 ),
 //                 16.verticalSpace,

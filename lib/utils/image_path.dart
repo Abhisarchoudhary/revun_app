@@ -460,6 +460,7 @@ class ImagePath {
   static const String ceilingHeightIcon =
       '$_svgIconPath/ceiling_height_icon.svg';
   static const String closetsIcon = '$_svgIconPath/closets_icon.svg';
+  static const String closetsNewIcon = '$_svgIconPath/closets_icon_new.svg';
   static const String bedroomLayoutIcon =
       '$_svgIconPath/bedroom_layout_icon.svg';
   static const String denIcon = '$_svgIconPath/den_icon.svg';
@@ -787,6 +788,7 @@ class ImagePath {
   static const String muteIconSolid = '$_svgIconPath/mute_icon_solid.svg';
   static const String careersIcon = '$_svgIconPath/careers_icon.svg';
   static const String helpIcon = '$_svgIconPath/help_icon.svg';
+  static const String building06Icon = '$_svgIconPath/building-06.svg';
 
   static const String listAProIcon = '$_svgIconPath/list_a_pro.svg';
   static const String greenCheckIcon = '$_svgIconPath/green_check_icon.svg';
@@ -831,6 +833,8 @@ class ImagePath {
   static const String electricityIcon = '$_svgIconPath/electricity.svg';
   static const String electricHomeIcon =
       '$_svgIconPath/hugeicons_electric-home-01.svg';
+  static const String includedUtilityIcon =
+      '$_svgIconPath/included-utility.svg';
   static const String fanIcon = '$_svgIconPath/hugeicons_fan-01.svg';
   static const String waterIcon = '$_svgIconPath/unit_water_icon.svg';
   static const String gasIcon = '$_svgIconPath/unit_gas_icon.svg';
@@ -857,9 +861,14 @@ class ImagePath {
   static const String wallHangings = '$_svgIconPath/wall_hangings.svg';
   static const String remove = '$_svgIconPath/remove.svg';
   static const String counterTop = '$_svgIconPath/counter_top.svg';
+  static const String countertopNewIcon = '$_svgIconPath/countertop-new.svg';
   static const String kitchenAppliances =
       '$_svgIconPath/kitchen_appliances.svg';
+  static const String kitchenAppliancesNewIcon =
+      '$_svgIconPath/kitchen-appliances-new.svg';
   static const String lastRenovated = '$_svgIconPath/last_renovated.svg';
+  static const String lastRenovatedNewIcon =
+      '$_svgIconPath/Last- renovated-new.svg';
   static const String nightstand = '$_svgIconPath/nightstand.svg';
   static const String accessCard = '$_svgIconPath/access_card.svg';
   static const String backDoor = '$_svgIconPath/back_door.svg';

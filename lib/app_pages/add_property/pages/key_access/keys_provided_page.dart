@@ -151,15 +151,29 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                       children: [
                                         12.horizontalSpace,
                                         InkWell(
-                                          onTap: () {
-                                            context
-                                                .read<AddPropertyCubit>()
-                                                .removeKeyLocation(itemIndex);
-                                          },
-                                          child: SvgIcon(
-                                            assetPath: ImagePath.minusIcon,
-                                            height: 24.h,
-                                            width: 24.w,
+                                          onTap:
+                                              (item.locations?.length ?? 0) <= 0
+                                                  ? null
+                                                  : () {
+                                                    context
+                                                        .read<
+                                                          AddPropertyCubit
+                                                        >()
+                                                        .removeKeyLocation(
+                                                          itemIndex,
+                                                        );
+                                                  },
+                                          child: Opacity(
+                                            opacity:
+                                                (item.locations?.length ?? 0) <=
+                                                        0
+                                                    ? 0.3
+                                                    : 1.0,
+                                            child: SvgIcon(
+                                              assetPath: ImagePath.minusIcon,
+                                              height: 28.h,
+                                              width: 28.w,
+                                            ),
                                           ),
                                         ),
                                         Spacer(),
@@ -167,7 +181,7 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                           "${item.locations?.length ?? 0}",
                                           style: AppTextStyleSU.regular14(
                                             AppColors.primaryText,
-                                            textHeight: 1.6,
+                                            textHeight: 1.8,
                                           ),
                                         ),
                                         Spacer(),
@@ -179,8 +193,8 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                                           },
                                           child: SvgIcon(
                                             assetPath: ImagePath.plusIcon,
-                                            height: 24.h,
-                                            width: 24.w,
+                                            height: 28.h,
+                                            width: 28.w,
                                           ),
                                         ),
                                         12.horizontalSpace,

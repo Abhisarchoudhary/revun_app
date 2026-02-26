@@ -22,16 +22,42 @@ class LaundryInfoState {
   static LaundryInfoState initial() {
     return LaundryInfoState(
       appliances: [
-        KitchenAppliance(name: "Washer", iconPath: ImagePath.washerIcon),
-        KitchenAppliance(name: "Dryer", iconPath: ImagePath.unitDryerIcon),
         KitchenAppliance(
-            name: "Heating System", iconPath: ImagePath.heatingIcon),
+          name: "Washer",
+          iconPath: ImagePath.washerIcon,
+          availableBrands: ["Samsung", "LG", "Whirlpool", "Bosch"],
+          availableColors: ["Option 1", "Option 2", "Option 3"],
+        ),
         KitchenAppliance(
-            name: "Air Conditioning", iconPath: ImagePath.airConditioningIcon),
+          name: "Dryer",
+          iconPath: ImagePath.unitDryerIcon,
+          availableBrands: ["Samsung", "LG", "Whirlpool", "Bosch"],
+          availableColors: ["Option 1", "Option 2", "Option 3"],
+        ),
         KitchenAppliance(
-            name: "Water Heater Tank", iconPath: ImagePath.waterHeaterIcon),
+          name: "Heating System",
+          iconPath: ImagePath.heatingIcon,
+          availableBrands: ["Brand 1", "Brand 2"], // Placeholder
+          availableColors: ["Option 1", "Option 2"], // Placeholder
+        ),
         KitchenAppliance(
-            name: "Vacuum Cleaner", iconPath: ImagePath.unitVacuumCleanerIcon),
+          name: "Air Conditioning",
+          iconPath: ImagePath.airConditioningIcon,
+          availableBrands: ["Brand 1", "Brand 2"], // Placeholder
+          availableColors: ["Option 1", "Option 2"], // Placeholder
+        ),
+        KitchenAppliance(
+          name: "Water Heater Tank",
+          iconPath: ImagePath.waterHeaterIcon,
+          availableBrands: ["Brand 1", "Brand 2"], // Placeholder
+          availableColors: ["Option 1", "Option 2"], // Placeholder
+        ),
+        KitchenAppliance(
+          name: "Vacuum Cleaner",
+          iconPath: ImagePath.unitVacuumCleanerIcon,
+          availableBrands: ["Brand 1", "Brand 2"], // Placeholder
+          availableColors: ["Option 1", "Option 2"], // Placeholder
+        ),
       ],
     );
   }

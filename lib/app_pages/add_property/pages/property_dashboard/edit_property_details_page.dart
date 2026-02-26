@@ -118,12 +118,26 @@ class EditPropertyDetailsPage extends StatelessWidget {
           Positioned(
             bottom: 16.h,
             left: 16.w,
-            child: Row(
-              children: [
-                _buildMediaCountBadge(ImagePath.imageIcon, "0"),
-                12.horizontalSpace,
-                _buildMediaCountBadge(ImagePath.videoIcon, "0"),
-              ],
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(40.r),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF001D3D).withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(40.r),
+                  border: Border.all(color: Colors.white.withOpacity(0.2)),
+                ),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
+                  child: Row(
+                    children: [
+                      _buildMediaCountBadge(ImagePath.imageIcon, "0"),
+                      12.horizontalSpace,
+                      _buildMediaCountBadge(ImagePath.videoIcon, "0"),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
 
@@ -312,7 +326,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Included utilities
           _buildMenuRow(
-            iconPath: ImagePath.electricHomeIcon,
+            iconPath: ImagePath.includedUtilityIcon,
             title: "Included utilities",
             isFilled: _isUtilitiesFilled(state),
             onTap: () {

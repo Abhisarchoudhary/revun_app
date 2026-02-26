@@ -35,8 +35,9 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     super.initState();
     final state = context.read<AddPropertyCubit>().state.companyDetailsState;
     _companyNameController = TextEditingController(text: state?.companyName);
-    _corporationNumberController =
-        TextEditingController(text: state?.corporationNumber);
+    _corporationNumberController = TextEditingController(
+      text: state?.corporationNumber,
+    );
     _taxIdController = TextEditingController(text: state?.taxId);
     _websiteController = TextEditingController(text: state?.website);
     _phoneNumber = state?.companyPhoneNumber;
@@ -60,12 +61,12 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
 
   void _updateState() {
     context.read<AddPropertyCubit>().updateCompanyDetails(
-          companyName: _companyNameController.text,
-          corporationNumber: _corporationNumberController.text,
-          taxId: _taxIdController.text,
-          companyPhoneNumber: _phoneNumber,
-          website: _websiteController.text,
-        );
+      companyName: _companyNameController.text,
+      corporationNumber: _corporationNumberController.text,
+      taxId: _taxIdController.text,
+      companyPhoneNumber: _phoneNumber,
+      website: _websiteController.text,
+    );
   }
 
   @override
@@ -98,6 +99,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   _buildTextField(
                     controller: _corporationNumberController,
                     hintText: "",
+                    keyboardType: TextInputType.visiblePassword,
                     onChanged: (_) => setState(() => _updateState()),
                   ),
                   16.verticalSpace,
@@ -106,6 +108,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   _buildTextField(
                     controller: _taxIdController,
                     hintText: "",
+                    keyboardType: TextInputType.visiblePassword,
                     onChanged: (_) => setState(() => _updateState()),
                   ),
                   16.verticalSpace,
@@ -120,7 +123,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     hintText: "Enter link",
                     suffixIcon: Icon(
                       Icons.link,
-                      color: Color(0xFF9AA2B0),
+                      color: Color(0xFF6A7282),
                       size: 20.sp,
                     ),
                     onChanged: (_) => setState(() => _updateState()),
@@ -151,12 +154,14 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     required String hintText,
     Widget? suffixIcon,
     Function(String)? onChanged,
+    TextInputType? keyboardType,
   }) {
     // Using Container for height constraint but moving decoration to TextField
     return SizedBox(
       height: 50.h,
       child: TextField(
         controller: controller,
+        keyboardType: keyboardType,
         style: AppTextStyleSU.regular16(
           AppColors.primaryColor,
           textHeight: 16 / 16,
@@ -169,8 +174,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
           ),
           filled: true,
           fillColor: Colors.white,
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 16.w,
+            vertical: 15.h,
+          ),
           suffixIcon: suffixIcon,
           // Borders
           border: OutlineInputBorder(
@@ -197,10 +204,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
       disableLengthCheck: true,
       flagsButtonPadding: EdgeInsets.only(left: 10.w),
       dropdownIconPosition: IconPosition.trailing,
-      dropdownIcon: Icon(
-        Icons.arrow_drop_down,
-        color: const Color(0xFF9AA2B0),
-      ),
+      dropdownIcon: Icon(Icons.arrow_drop_down, color: const Color(0xFF9AA2B0)),
       showCountryFlag: true,
       style: AppTextStyleSU.regular16(
         AppColors.primaryColor,
@@ -243,9 +247,7 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,

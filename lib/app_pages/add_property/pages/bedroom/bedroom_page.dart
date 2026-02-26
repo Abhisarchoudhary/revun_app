@@ -154,7 +154,7 @@ class _BedroomPageState extends State<BedroomPage> {
                     Row(
                       children: [
                         SvgIcon(
-                          assetPath: ImagePath.closetsIcon,
+                          assetPath: ImagePath.closetsNewIcon,
                           height: 24.h,
                           width: 24.w,
                         ),

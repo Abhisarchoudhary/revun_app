@@ -162,8 +162,10 @@ class _LaundryPageState extends State<LaundryPage> {
                                   .extraApplianceToggled(index);
                             },
                             child: Container(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              height: 52.h,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 16.w,
+                                vertical: 8.h,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12.r),
@@ -172,58 +174,214 @@ class _LaundryPageState extends State<LaundryPage> {
                                   width: 1.5,
                                 ),
                               ),
-                              child: Row(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  // Icon
-                                  Container(
-                                    width: 40.w,
-                                    height: 40.h,
-                                    alignment: Alignment.center,
-                                    child: SvgIcon(
-                                      assetPath: item.iconPath,
-                                      width: 24.w,
-                                      height: 24.h,
-                                    ),
-                                  ),
-                                  8.horizontalSpace,
-                                  // Name
-                                  Expanded(
-                                    child: Text(
-                                      item.name,
-                                      style: AppTextStyleSU.regular16(
-                                        AppColors.primaryColor,
+                                  Row(
+                                    children: [
+                                      // Icon
+                                      Container(
+                                        width: 40.w,
+                                        height: 40.h,
+                                        alignment: Alignment.center,
+                                        child: SvgIcon(
+                                          assetPath: item.iconPath,
+                                          width: 24.w,
+                                          height: 24.h,
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                                  // Custom Checkbox
-                                  Container(
-                                    width: 20.w, // Reduced size
-                                    height: 20.h, // Reduced size
-                                    decoration: BoxDecoration(
-                                      color:
-                                          item.isSelected
-                                              ? AppColors.primaryColor
-                                              : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(4.r),
-                                      border: Border.all(
-                                        color:
+                                      8.horizontalSpace,
+                                      // Name
+                                      Expanded(
+                                        child: Text(
+                                          item.name,
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.primaryColor,
+                                          ),
+                                        ),
+                                      ),
+                                      // Custom Checkbox
+                                      Container(
+                                        width: 20.w, // Reduced size
+                                        height: 20.h, // Reduced size
+                                        decoration: BoxDecoration(
+                                          color:
+                                              item.isSelected
+                                                  ? AppColors.primaryColor
+                                                  : Colors.transparent,
+                                          borderRadius: BorderRadius.circular(
+                                            4.r,
+                                          ),
+                                          border: Border.all(
+                                            color:
+                                                item.isSelected
+                                                    ? AppColors.primaryColor
+                                                    : const Color(
+                                                      0xFF4B5563,
+                                                    ), // Darker Gray (600)
+                                            width: 1.7,
+                                          ),
+                                        ),
+                                        child:
                                             item.isSelected
-                                                ? AppColors.primaryColor
-                                                : const Color(
-                                                  0xFF4B5563,
-                                                ), // Darker Gray (600)
-                                        width: 1.7,
+                                                ? Icon(
+                                                  Icons.check,
+                                                  size:
+                                                      14.w, // Reduced icon size
+                                                  color: Colors.white,
+                                                )
+                                                : null,
                                       ),
-                                    ),
-                                    child:
-                                        item.isSelected
-                                            ? Icon(
-                                              Icons.check,
-                                              size: 14.w, // Reduced icon size
-                                              color: Colors.white,
-                                            )
-                                            : null,
+                                    ],
                                   ),
+                                  // Space if dropdowns are shown
+                                  if (item.isSelected &&
+                                      (item.availableBrands.isNotEmpty ||
+                                          item.availableColors.isNotEmpty))
+                                    8.verticalSpace,
+                                  // Dropdowns for Brand and Options if selected
+                                  if (item.isSelected &&
+                                      (item.availableBrands.isNotEmpty ||
+                                          item.availableColors.isNotEmpty))
+                                    Row(
+                                      children: [
+                                        if (item.availableBrands.isNotEmpty)
+                                          Expanded(
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 12.w,
+                                              ),
+                                              height: 44.h,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.r),
+                                                border: Border.all(
+                                                  color: const Color(
+                                                    0xFFF3F4F6,
+                                                  ),
+                                                  width: 1.5,
+                                                ),
+                                              ),
+                                              child: DropdownButtonHideUnderline(
+                                                child: DropdownButton<String>(
+                                                  isExpanded: true,
+                                                  hint: Text(
+                                                    "Brand",
+                                                    style:
+                                                        AppTextStyleSU.regular14(
+                                                          const Color(
+                                                            0xFF9CA3AF,
+                                                          ),
+                                                        ),
+                                                  ),
+                                                  value: item.selectedBrand,
+                                                  icon: const Icon(
+                                                    Icons.keyboard_arrow_down,
+                                                    color: Color(0xFF111827),
+                                                  ),
+                                                  onChanged: (value) {
+                                                    context
+                                                        .read<
+                                                          AddPropertyCubit
+                                                        >()
+                                                        .updateExtraApplianceBrand(
+                                                          index,
+                                                          value,
+                                                        );
+                                                  },
+                                                  items:
+                                                      item.availableBrands
+                                                          .map(
+                                                            (
+                                                              brand,
+                                                            ) => DropdownMenuItem(
+                                                              value: brand,
+                                                              child: Text(
+                                                                brand,
+                                                                style: AppTextStyleSU.regular14(
+                                                                  AppColors
+                                                                      .primaryColor,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          )
+                                                          .toList(),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        if (item.availableBrands.isNotEmpty &&
+                                            item.availableColors.isNotEmpty)
+                                          12.horizontalSpace,
+                                        if (item.availableColors.isNotEmpty)
+                                          Expanded(
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 12.w,
+                                              ),
+                                              height: 44.h,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.r),
+                                                border: Border.all(
+                                                  color: const Color(
+                                                    0xFFF3F4F6,
+                                                  ),
+                                                  width: 1.5,
+                                                ),
+                                              ),
+                                              child: DropdownButtonHideUnderline(
+                                                child: DropdownButton<String>(
+                                                  isExpanded: true,
+                                                  hint: Text(
+                                                    "Option",
+                                                    style:
+                                                        AppTextStyleSU.regular14(
+                                                          const Color(
+                                                            0xFF9CA3AF,
+                                                          ),
+                                                        ),
+                                                  ),
+                                                  value: item.selectedColor,
+                                                  icon: const Icon(
+                                                    Icons.keyboard_arrow_down,
+                                                    color: Color(0xFF111827),
+                                                  ),
+                                                  onChanged: (value) {
+                                                    context
+                                                        .read<
+                                                          AddPropertyCubit
+                                                        >()
+                                                        .updateExtraApplianceColor(
+                                                          index,
+                                                          value,
+                                                        );
+                                                  },
+                                                  items:
+                                                      item.availableColors
+                                                          .map(
+                                                            (
+                                                              color,
+                                                            ) => DropdownMenuItem(
+                                                              value: color,
+                                                              child: Text(
+                                                                color,
+                                                                style: AppTextStyleSU.regular14(
+                                                                  AppColors
+                                                                      .primaryColor,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          )
+                                                          .toList(),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
                                 ],
                               ),
                             ),

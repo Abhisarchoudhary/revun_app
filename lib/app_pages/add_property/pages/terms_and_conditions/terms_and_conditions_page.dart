@@ -146,7 +146,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title, style: AppTextStyleSU.semiBold18(AppColors.primaryColor)),
-        8.verticalSpace,
+        16.verticalSpace,
         Text(
           content,
           style: AppTextStyleSU.regular16(
@@ -155,7 +155,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
           ),
           textAlign: TextAlign.left,
         ),
-        16.verticalSpace,
+        30.verticalSpace,
       ],
     );
   }

@@ -108,7 +108,10 @@ class BedroomInfoState {
         ),
       ],
       furnitureList: [
-        Item(name: "Air\nConditioning", iconPath: ImagePath.airConditioningIcon),
+        Item(
+          name: "Air\nConditioning",
+          iconPath: ImagePath.airConditioningIcon,
+        ),
         Item(name: "Heating", iconPath: ImagePath.heatingIcon),
         Item(name: "TV", iconPath: ImagePath.unitTVIcon),
         Item(name: "Indoor\nPlants", iconPath: ImagePath.indoorPlants),
@@ -154,10 +157,13 @@ class BedroomInfoState {
 }
 
 enum Closets {
-  walkIn("Walk-in"),
-  reachIn("Reach-in"),
+  walkIn("Walk-In Closet"),
+  reachIn("Reach-In Closet"),
   wardrobe("Wardrobe / Armoire"),
-  none("None");
+  builtIn("Built-In Closet"),
+  slidingDoor("Sliding Door Closet"),
+  biFoldDoor("Bi-Fold Door Closet"),
+  openShelving("Open Shelving Closet");
 
   final String displayName;
   const Closets(this.displayName);

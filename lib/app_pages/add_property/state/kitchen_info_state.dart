@@ -26,7 +26,8 @@ class KitchenInfoState {
     if (furnitureWithOptions != null) {
       for (final item in furnitureWithOptions!) {
         // Count all selected options, not just items marked as isSelected
-        total += item.selectedOptions.where((option) => option.isNotEmpty).length;
+        total +=
+            item.selectedOptions.where((option) => option.isNotEmpty).length;
       }
     }
 
@@ -172,12 +173,18 @@ class KitchenInfoState {
 
 enum CounterTop {
   granite("Granite"),
+  marble("Marble"),
   quartz("Quartz"),
+  quartzite("Quartzite"),
   laminate("Laminate"),
-  wood("Wood"),
-  solidSurface("Solid Surface"),
+  butcherBlockWood("Butcher Block / Wood"),
+  stainlessSteel("Stainless Steel"),
   concrete("Concrete"),
-  tile("Tile");
+  ceramicTile("Ceramic Tile"),
+  porcelainTile("Porcelain Tile"),
+  glass("Glass"),
+  acrylicSolidSurface("Acrylic / Solid Surface"),
+  recycledMaterial("Recycled Material");
 
   final String displayName;
   const CounterTop(this.displayName);

@@ -75,34 +75,35 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                 ),
               ),
               // Fixed footer
-              Container(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
-                color: Colors.white,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppCommonButtonContainer(
-                      height: 50.h,
-                      isDisabled: !hasPhotos,
-                      text: "Next",
-                      onPressed: () {
-                        context.read<AddPropertyCubit>().addPhotosSaveClicked(
-                          isEditMode: widget.isEditMode,
-                        );
-                      },
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                    if (!widget.isEditMode) ...[
-                      12.verticalSpace,
-                      PercentageStepIndicator(
-                        totalSteps: 6,
-                        currentStep: 5,
-                        percentageCompleted: 7,
+              if (state.photoAndVideoState?.photoUrls.isNotEmpty ?? false)
+                Container(
+                  padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
+                  color: Colors.white,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppCommonButtonContainer(
+                        height: 50.h,
+                        isDisabled: !hasPhotos,
+                        text: "Next",
+                        onPressed: () {
+                          context.read<AddPropertyCubit>().addPhotosSaveClicked(
+                            isEditMode: widget.isEditMode,
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(16.r),
                       ),
+                      if (!widget.isEditMode) ...[
+                        12.verticalSpace,
+                        PercentageStepIndicator(
+                          totalSteps: 6,
+                          currentStep: 5,
+                          percentageCompleted: 7,
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
             ],
           );
         },

@@ -9,6 +9,7 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:rypm_app/app_pages/add_property/pages/listing_option/listing_option_page.dart';
 
 class ParkingStoragePage extends StatefulWidget {
@@ -168,7 +169,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
               24.verticalSpace, // gap: 24px
               // Parking Section - Figma: dropdown "Select" with options 1–10
               _buildFormField(
-                iconPath: ImagePath.newParking,
+                iconPath: ImagePath.unitParkingIcon,
                 label: "Parking Spaces",
                 child: _buildCountDropdown(
                   value: _selectedParkingSpaces,
@@ -186,7 +187,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
 
               // Storage Section - Figma: dropdown "Select" with options 1–10
               _buildFormField(
-                iconPath: ImagePath.newLocker,
+                iconPath: ImagePath.unitLockerIcon,
                 label: "Locker/Storage",
                 child: _buildCountDropdown(
                   value: _selectedLockerStorage,
@@ -231,7 +232,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
           width: 40.w,
           height: 40.h,
           child: Center(
-            child: Image.asset(iconPath, width: 32.w, height: 32.h),
+            child: SvgIcon(assetPath: iconPath, width: 32.w, height: 32.h),
           ),
         ),
         12.horizontalSpace,

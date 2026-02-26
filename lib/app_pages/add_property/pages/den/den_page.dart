@@ -185,7 +185,7 @@ class _DenPageState extends State<DenPage> {
                       Row(
                         children: [
                           SvgIcon(
-                            assetPath: ImagePath.closetsIcon,
+                            assetPath: ImagePath.closetsNewIcon,
                             height: 24.h,
                             width: 24.w,
                           ),

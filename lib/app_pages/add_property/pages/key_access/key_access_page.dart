@@ -300,8 +300,8 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
       width: double.infinity,
       height: 168.h,
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFF3F4F6), width: 1),
-        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1),
+        borderRadius: BorderRadius.circular(16.r),
       ),
       child: Padding(
         padding: EdgeInsets.all(16.w),
@@ -310,10 +310,10 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           children: [
             // Title
             Text(
-              "Don't have a lockbox?",
-              style: AppTextStyleSU.semiBold16(
+              "Don’t have a lockbox?",
+              style: AppTextStyleSU.semiBold20(
                 AppColors.primaryColor,
-                textHeight: 16 / 16,
+                textHeight: 18 / 18,
               ),
             ),
             12.verticalSpace,
@@ -337,11 +337,10 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
-                          "Order one now and have it delivered directly to your property.",
-                          style: AppTextStyleSU.regular14(
+                          "Order one now and have it\ndelivered directly to your\nproperty.",
+                          style: AppTextStyleSU.medium16(
                             AppColors.primaryColor,
-                            textHeight: 20 / 14,
-                          ),
+                          ).copyWith(height: 1.3),
                         ),
                         const Spacer(),
                         // Order Now - outlined button
@@ -351,7 +350,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                           },
                           child: Container(
                             width: double.infinity,
-                            height: 40.h,
+                            height: 38.h,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(16.r),
                               border: Border.all(
@@ -362,9 +361,9 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                             child: Center(
                               child: Text(
                                 "Order Now",
-                                style: AppTextStyleSU.semiBold16(
+                                style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
-                                  textHeight: 16 / 16,
+                                  textHeight: 15 / 15,
                                 ),
                               ),
                             ),

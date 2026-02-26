@@ -82,7 +82,11 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     }
   }
 
-  bool get _isFormValid => true; // Always valid as per design
+  bool get _isFormValid {
+    final utilities =
+        context.read<AddPropertyCubit>().state.utilitiesInfoList ?? [];
+    return utilities.any((utility) => utility.isSelected);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -285,8 +289,8 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                       alignment: Alignment.center,
                       child: SvgIcon(
                         assetPath: utility.iconPath,
-                        width: 24.w,
-                        height: 24.h,
+                        width: 30.w,
+                        height: 30.h,
                         color: AppColors.primaryColor,
                       ),
                     ),
@@ -480,18 +484,21 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           AppCommonButtonContainer(
             text: "Save",
             height: 50.h,
-            onPressed: () {
-              if (widget.isEditMode) {
-                Navigator.pop(context);
-              } else {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const AddMoreDetailsPage(),
-                  ),
-                );
-              }
-            },
+            onPressed:
+                _isFormValid
+                    ? () {
+                      if (widget.isEditMode) {
+                        Navigator.pop(context);
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AddMoreDetailsPage(),
+                          ),
+                        );
+                      }
+                    }
+                    : () {},
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
             backgroundColor:
