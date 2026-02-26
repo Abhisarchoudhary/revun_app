@@ -1441,4 +1441,6 @@ class ImagePath {
   static const String copy = '$_svgIconPath/copy.svg';
   static const String cornerUpLeft = '$_svgIconPath/corner_up_left.svg';
   static const String cornerUpRight = '$_svgIconPath/corner_up_right.svg';
+  static const String starCircleRounded =
+      '$_svgIconPath/star_circle_rounded.svg';
 }

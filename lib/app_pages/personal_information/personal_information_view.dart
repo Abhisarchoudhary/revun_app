@@ -12,6 +12,7 @@ import 'package:rypm_app/app_pages/personal_information/cubit/personal_informati
 import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/routes/app_pages.dart';
@@ -69,10 +70,7 @@ class _PersonalInformationViewState extends State<PersonalInformationView> {
       //     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
       //   ),
       // ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14.0),
-        child: Step1PersonalInformation(),
-      ),
+      body: Step1PersonalInformation(),
     );
   }
 }

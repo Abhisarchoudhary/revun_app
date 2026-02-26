@@ -28,6 +28,20 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
   final FocusNode phoneFocusNode = FocusNode();
   final FocusNode emailFocusNode = FocusNode();
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        firstNameFocusNode.hasFocus ||
+        middleNameFocusNode.hasFocus ||
+        surnameFocusNode.hasFocus ||
+        emailFocusNode.hasFocus ||
+        phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
@@ -36,6 +50,14 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
   @override
   void initState() {
     super.initState();
+
+    // Track keyboard visibility via focus nodes
+    firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    middleNameFocusNode.addListener(_updateKeyboardVisibility);
+    surnameFocusNode.addListener(_updateKeyboardVisibility);
+    emailFocusNode.addListener(_updateKeyboardVisibility);
+    phoneFocusNode.addListener(_updateKeyboardVisibility);
+
     // Apply formatter to any existing text in the phone controller
     _applyPhoneFormatting();
 
@@ -203,7 +225,12 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
     surnameController.dispose();
     emailController.dispose();
 
-    // Dispose all FocusNodes
+    // Remove focus listeners and dispose all FocusNodes
+    firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    middleNameFocusNode.removeListener(_updateKeyboardVisibility);
+    surnameFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
+    phoneFocusNode.removeListener(_updateKeyboardVisibility);
     firstNameFocusNode.dispose();
     middleNameFocusNode.dispose();
     surnameFocusNode.dispose();
@@ -236,6 +263,7 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
           children: [
             Expanded(
               child: ListView(
+                padding: EdgeInsets.symmetric(horizontal: 14.0),
                 children: [
                   24.verticalSpace,
 
@@ -459,62 +487,81 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                 ],
               ),
             ),
-            16.verticalSpace,
-            RichText(
-              text: TextSpan(
-                text:
-                    "For security reasons, email and phone number updates can only be done in your ",
-                style: AppTextStyleSU.regular16(
-                  AppColors.subTextColor,
-                ).copyWith(height: 1.4, letterSpacing: -0.48),
-
-                children: [
-                  TextSpan(
-                    text: "Account Settings.",
-                    style: AppTextStyleSU.regular16(
-                      AppColors.primaryColor,
-                    ).copyWith(
-                      decoration: TextDecoration.underline,
-                      decorationStyle: TextDecorationStyle.solid,
-                    ),
-                  ),
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [
+                  firstNameFocusNode,
+                  middleNameFocusNode,
+                  surnameFocusNode,
+                  emailFocusNode,
+                  phoneFocusNode,
                 ],
-              ),
-            ),
-            32.verticalSpace,
-            AppCommonButtonContainer(
-              height: 50.h,
-              onPressed:
-                  widget.onPressed ??
-                  () async {
-                    _handleFormSubmit();
-                  },
-              backgroundColor:
-                  context.read<PersonalInformationCubit>().isFirstFormValid
-                      ? AppColors.primaryColor
-                      : AppColors.lightWhiteTextColor,
-              text: '',
-              borderRadius: BorderRadius.circular(16.r),
-              child:
-                  state.isLoading
-                      ? LoadingIndicator()
-                      : Text(
-                        'Next',
-                        style: AppTextStyleSU.semiBold18(
-                          context
-                                  .read<PersonalInformationCubit>()
-                                  .isFirstFormValid
-                              ? AppColors.textWhiteColor
-                              : AppColors.buttonDisabledColor,
+                onDone: _handleFormSubmit,
+              )
+            else ...[
+              16.verticalSpace,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child: RichText(
+                  text: TextSpan(
+                    text:
+                        "For security reasons, email and phone number updates can only be done in your $_isKeyboardVisible",
+                    style: AppTextStyleSU.regular16(
+                      AppColors.subTextColor,
+                    ).copyWith(height: 1.4, letterSpacing: -0.48),
+
+                    children: [
+                      TextSpan(
+                        text: "Account Settings.",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.primaryColor,
+                        ).copyWith(
+                          decoration: TextDecoration.underline,
+                          decorationStyle: TextDecorationStyle.solid,
                         ),
                       ),
-            ),
-            16.verticalSpace,
-            // Visibility(
-            //   visible: widget.showStepIndicator,
-            //   child: HalfStepIndicator(index: 1, totalSteps: 10),
-            // ),
-            24.verticalSpace,
+                    ],
+                  ),
+                ),
+              ),
+              32.verticalSpace,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child: AppCommonButtonContainer(
+                  height: 50.h,
+                  onPressed:
+                      widget.onPressed ??
+                      () async {
+                        _handleFormSubmit();
+                      },
+                  backgroundColor:
+                      context.read<PersonalInformationCubit>().isFirstFormValid
+                          ? AppColors.primaryColor
+                          : AppColors.lightWhiteTextColor,
+                  text: '',
+                  borderRadius: BorderRadius.circular(16.r),
+                  child:
+                      state.isLoading
+                          ? LoadingIndicator()
+                          : Text(
+                            'Next',
+                            style: AppTextStyleSU.semiBold18(
+                              context
+                                      .read<PersonalInformationCubit>()
+                                      .isFirstFormValid
+                                  ? AppColors.textWhiteColor
+                                  : AppColors.buttonDisabledColor,
+                            ),
+                          ),
+                ),
+              ),
+              16.verticalSpace,
+              // Visibility(
+              //   visible: widget.showStepIndicator,
+              //   child: HalfStepIndicator(index: 1, totalSteps: 10),
+              // ),
+              24.verticalSpace,
+            ],
           ],
         );
       },
