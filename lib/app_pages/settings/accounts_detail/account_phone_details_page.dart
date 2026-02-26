@@ -172,34 +172,41 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                                 AppColors.primaryColor,
                               ),
                             ),
-                            SizedBox(height: 8.h),
+                            // SizedBox(height: 8.h),
                             state.recoveryPhoneEnabled &&
                                     state.recoveryPhoneNumberFromApi != null
-                                ? Row(
+                                ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Text(
-                                      '🇨🇦',
-                                      style: TextStyle(fontSize: 24),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      state.recoveryPhoneEnabled &&
-                                              state.recoveryPhoneNumberFromApi !=
-                                                  null
-                                          ? recoveryDisplay
-                                          : 'Not set',
-                                      style: AppTextStyleSU.regular16(
-                                        AppColors.subTextColor2,
-                                      ),
+                                    SizedBox(height: 8.h),
+                                    Row(
+                                      children: [
+                                        const Text(
+                                          '🇨🇦',
+                                          style: TextStyle(fontSize: 24),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          state.recoveryPhoneEnabled &&
+                                                  state.recoveryPhoneNumberFromApi !=
+                                                      null
+                                              ? recoveryDisplay
+                                              : 'Not set',
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.subTextColor2,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 )
-                                : Text(
-                                  'It will help you recover your account',
-                                  style: AppTextStyleSU.regular16(
-                                    AppColors.subTextColor2,
-                                  ),
-                                ),
+                                : SizedBox(height: 0.h),
+                            //  Text(
+                            //   'It will help you recover your account',
+                            //   style: AppTextStyleSU.regular16(
+                            //     AppColors.subTextColor2,
+                            //   ),
+                            // ),
                           ],
                         ),
                         const Spacer(),
@@ -218,10 +225,12 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                   thickness: 1,
                 ),
                 const SizedBox(height: 30),
-                Text(
-                  'History',
-                  style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
-                ),
+                historyItems.isEmpty
+                    ? Text(
+                      'History',
+                      style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
+                    )
+                    : SizedBox.shrink(),
                 20.verticalSpace,
                 if (historyItems.isEmpty &&
                     (history?.currentPhone ?? registeredPhone) == null)

@@ -195,6 +195,7 @@ abstract class AppRoutes {
   static const helpCenterCategoryPage = '/helpCenterCategoryPage';
   static const helpFeedbackPage = '/helpFeedbackPage';
   static const helpCenterDetailPage = '/helpCenterDetailPage';
+  static const supportRequestsPage = '/supportRequestsPage';
   static const walletPage = '/wallet_page';
   static const createContactScreen = '/createContactScreen';
 }

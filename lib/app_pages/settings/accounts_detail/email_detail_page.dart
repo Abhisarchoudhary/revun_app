@@ -60,7 +60,7 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
   @override
   Widget build(BuildContext context) {
     final userData = context.read<AccountDetailCubit>().state.userData;
-    final hasEmail = (userData?.email ?? '').trim().isNotEmpty;
+    // final hasEmail = (userData?.email ?? '').trim().isNotEmpty;
 
     return Scaffold(
       appBar: CommonAppbar(title: 'Email'),
@@ -75,11 +75,13 @@ class _EmailNotddedPageState extends State<EmailNotddedPage> {
           }
           final history = state.emailHistory;
           final currentEmail = history?.currentEmail ?? userData?.email ?? '';
+          final hasEmail =
+              state.emailHistory?.currentEmail?.isNotEmpty ?? false;
           final historyItems = history?.history ?? [];
-          debugPrint("historyItems----- ${historyItems.first.email}");
-          debugPrint("currentEmail----- $currentEmail");
-          debugPrint("hasEmail----- $hasEmail");
-          debugPrint("userData----- ${userData?.email}");
+          // debugPrint("historyItems----- ${historyItems.first.email}");
+          // debugPrint("currentEmail----- $currentEmail");
+          // debugPrint("hasEmail----- $hasEmail");
+          // debugPrint("userData----- ${userData?.email}");
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),

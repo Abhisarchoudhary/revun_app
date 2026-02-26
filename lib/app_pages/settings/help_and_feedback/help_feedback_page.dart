@@ -46,12 +46,7 @@ class HelpFeedbackPage extends StatelessWidget {
             _buildNavItem2(
               title: 'Support requests',
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SupportRequestsScreen(),
-                  ),
-                );
+                NavigationService.navigateTo(AppRoutes.supportRequestsPage);
               },
             ),
             _buildNavItem2(
@@ -97,7 +92,7 @@ Widget _buildNavItem2({
                 style: AppTextStyleSU.regular18(AppColors.primaryColor),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 4),
+                8.verticalSpace,
                 Text(
                   subtitle,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor2),

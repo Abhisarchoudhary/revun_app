@@ -153,7 +153,7 @@ class FeatureGuidesPage extends StatelessWidget {
                     item.title,
                     style: AppTextStyleSU.regular16(AppColors.primaryColor),
                   ),
-                  SizedBox(height: 2.h),
+                  8.verticalSpace,
                   Text(
                     item.subtitle,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor2),

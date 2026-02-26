@@ -288,14 +288,14 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                       ),
                       const SizedBox(height: 16),
                       _buildTenantsSection(state),
-                      if (_validationError != null &&
-                          _validationError!.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          _validationError!,
-                          style: AppTextStyleSU.regular14(Colors.red),
-                        ),
-                      ],
+                      // if (_validationError != null &&
+                      //     _validationError!.isNotEmpty) ...[
+                      //   const SizedBox(height: 8),
+                      //   Text(
+                      //     _validationError!,
+                      //     style: AppTextStyleSU.regular14(Colors.red),
+                      //   ),
+                      // ],
                     ],
                   ),
                 ),
@@ -349,9 +349,12 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
 
   Widget _buildPropertiesSection(CreateDisputeState state) {
     if (state.isLoadingProperties && state.properties.isEmpty) {
-      return const SizedBox(
-        height: 40,
-        child: Center(child: CircularProgressIndicator()),
+      return Center(
+        child: const SizedBox(
+          height: 20,
+          width: 20,
+          child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        ),
       );
     }
     if (state.properties.isEmpty) {
@@ -378,9 +381,14 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
         itemBuilder: (context, index) {
           if (index == state.properties.length) {
             return state.isLoadingMoreProperties
-                ? const SizedBox(
-                  width: 40,
-                  child: Center(child: CircularProgressIndicator()),
+                ? Center(
+                  child: const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
                 )
                 : const SizedBox.shrink();
           }
@@ -464,9 +472,12 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
 
   Widget _buildTenantsSection(CreateDisputeState state) {
     if (state.isLoadingTenants && state.tenants.isEmpty) {
-      return const SizedBox(
-        height: 40,
-        child: Center(child: CircularProgressIndicator()),
+      return Center(
+        child: const SizedBox(
+          height: 20,
+          width: 20,
+          child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        ),
       );
     }
     if (state.tenants.isEmpty) {
@@ -500,9 +511,14 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
         itemBuilder: (context, index) {
           if (index == state.tenants.length) {
             return state.isLoadingMoreTenants
-                ? const SizedBox(
-                  width: 40,
-                  child: Center(child: CircularProgressIndicator()),
+                ? Center(
+                  child: const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
                 )
                 : const SizedBox.shrink();
           }

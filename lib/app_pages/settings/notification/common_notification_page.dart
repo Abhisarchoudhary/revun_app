@@ -76,7 +76,7 @@ class _CommonNotificationPageState extends State<CommonNotificationPage> {
                       if (states.contains(WidgetState.selected)) {
                         return Icon(Icons.check, color: _navyBlue, size: 16);
                       }
-                      return null;
+                      return const Icon(Icons.circle, color: Colors.transparent, size: 16);
                     }),
                     onChanged: (val) {
                       setState(() {

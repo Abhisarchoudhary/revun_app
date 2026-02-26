@@ -5,6 +5,7 @@ class DisputeCaseListItem {
   String? coreIssue;
   String? status;
   int? incidentCount;
+  List<DisputeIncidentDetail>? incidents;
   String? createdAt;
   String? propertyId;
   String? disputedAgainstId;
@@ -15,6 +16,7 @@ class DisputeCaseListItem {
     this.coreIssue,
     this.status,
     this.incidentCount,
+    this.incidents,
     this.createdAt,
     this.propertyId,
     this.disputedAgainstId,
@@ -30,6 +32,16 @@ class DisputeCaseListItem {
       createdAt: json['created_at'],
       propertyId: json['property_id'],
       disputedAgainstId: json['disputed_against_id'],
+      incidents:
+          json['incidents'] != null && json['incidents'] is List
+              ? (json['incidents'] as List)
+                  .map(
+                    (e) => DisputeIncidentDetail.fromJson(
+                      e as Map<String, dynamic>,
+                    ),
+                  )
+                  .toList()
+              : null,
     );
   }
 
@@ -73,11 +85,23 @@ class DisputeCaseListResponse {
     final data = json['data'];
     if (data != null) {
       if (data is List) {
-        list = data.map((e) => DisputeCaseListItem.fromJson(e as Map<String, dynamic>)).toList();
+        list =
+            data
+                .map(
+                  (e) =>
+                      DisputeCaseListItem.fromJson(e as Map<String, dynamic>),
+                )
+                .toList();
       } else if (data is Map<String, dynamic>) {
         final raw = data['cases'] ?? data['data'];
         if (raw is List) {
-          list = raw.map((e) => DisputeCaseListItem.fromJson(e as Map<String, dynamic>)).toList();
+          list =
+              raw
+                  .map(
+                    (e) =>
+                        DisputeCaseListItem.fromJson(e as Map<String, dynamic>),
+                  )
+                  .toList();
         }
       }
     }
@@ -87,7 +111,10 @@ class DisputeCaseListResponse {
       cases: list ?? [],
       page: json['page'] ?? data is Map ? (data as Map)['page'] : null,
       limit: json['limit'] ?? data is Map ? (data as Map)['limit'] : null,
-      total: json['total'] ?? json['total_count'] ?? (data is Map ? (data as Map)['total'] : null),
+      total:
+          json['total'] ??
+          json['total_count'] ??
+          (data is Map ? (data)['total'] : null),
     );
   }
 }
@@ -101,10 +128,13 @@ class DisputeCaseDetail {
   String? propertyId;
   String? disputedAgainstId;
   List<DisputeIncidentDetail>? incidents;
+  List<DisputeIncidentEvidence>? evidence;
   Map<String, dynamic>? property;
   Map<String, dynamic>? disputedAgainst;
   Map<String, dynamic>? assignedUser;
-  List<dynamic>? timeline;
+
+  /// Case-level timeline events from API `timeline` array
+  List<DisputeCaseTimelineEvent>? timeline;
   String? createdAt;
   String? updatedAt;
 
@@ -116,6 +146,7 @@ class DisputeCaseDetail {
     this.propertyId,
     this.disputedAgainstId,
     this.incidents,
+    this.evidence,
     this.property,
     this.disputedAgainst,
     this.assignedUser,
@@ -127,8 +158,27 @@ class DisputeCaseDetail {
   factory DisputeCaseDetail.fromJson(Map<String, dynamic> json) {
     List<DisputeIncidentDetail>? incidents;
     if (json['incidents'] != null && json['incidents'] is List) {
-      incidents = (json['incidents'] as List)
-          .map((e) => DisputeIncidentDetail.fromJson(e as Map<String, dynamic>))
+      incidents =
+          (json['incidents'] as List)
+              .map(
+                (e) =>
+                    DisputeIncidentDetail.fromJson(e as Map<String, dynamic>),
+              )
+              .toList();
+    }
+    List<DisputeIncidentEvidence>? evidence;
+    if (json['evidence'] != null && json['evidence'] is List) {
+      evidence = (json['evidence'] as List)
+          .whereType<Map<String, dynamic>>()
+          .map(DisputeIncidentEvidence.fromJson)
+          .toList();
+    }
+
+    List<DisputeCaseTimelineEvent>? timeline;
+    if (json['timeline'] != null && json['timeline'] is List) {
+      timeline = (json['timeline'] as List)
+          .whereType<Map<String, dynamic>>()
+          .map(DisputeCaseTimelineEvent.fromJson)
           .toList();
     }
     return DisputeCaseDetail(
@@ -139,10 +189,20 @@ class DisputeCaseDetail {
       propertyId: json['property_id'],
       disputedAgainstId: json['disputed_against_id'],
       incidents: incidents,
-      property: json['property'] is Map ? Map<String, dynamic>.from(json['property'] as Map) : null,
-      disputedAgainst: json['disputed_against'] is Map ? Map<String, dynamic>.from(json['disputed_against'] as Map) : null,
-      assignedUser: json['assigned_user'] is Map ? Map<String, dynamic>.from(json['assigned_user'] as Map) : null,
-      timeline: json['timeline'] as List<dynamic>?,
+      evidence: evidence,
+      property:
+          json['property'] is Map
+              ? Map<String, dynamic>.from(json['property'] as Map)
+              : null,
+      disputedAgainst:
+          json['disputed_against'] is Map
+              ? Map<String, dynamic>.from(json['disputed_against'] as Map)
+              : null,
+      assignedUser:
+          json['assigned_user'] is Map
+              ? Map<String, dynamic>.from(json['assigned_user'] as Map)
+              : null,
+      timeline: timeline,
       createdAt: json['created_at']?.toString(),
       updatedAt: json['updated_at']?.toString(),
     );
@@ -165,24 +225,97 @@ class DisputeCaseDetail {
   }
 }
 
+class DisputeCaseTimelineEvent {
+  String? status;
+  String? timestamp;
+  String? label;
+
+  DisputeCaseTimelineEvent({
+    this.status,
+    this.timestamp,
+    this.label,
+  });
+
+  factory DisputeCaseTimelineEvent.fromJson(Map<String, dynamic> json) {
+    return DisputeCaseTimelineEvent(
+      status: json['status']?.toString(),
+      timestamp: json['timestamp']?.toString(),
+      label: json['label']?.toString(),
+    );
+  }
+}
+
 class DisputeIncidentDetail {
   String? timeline; // ISO date string
   String? description;
-  List<String>? evidenceUrls;
 
-  DisputeIncidentDetail({this.timeline, this.description, this.evidenceUrls});
+  /// Raw evidence URLs (derived from [evidence] when possible)
+  // List<String>? evidenceUrls;
+
+  /// Full evidence objects from API `evidence` array
+  List<DisputeIncidentEvidence>? evidence;
+
+  DisputeIncidentDetail({
+    this.timeline,
+    this.description,
+    // this.evidenceUrls,
+    this.evidence,
+  });
 
   factory DisputeIncidentDetail.fromJson(Map<String, dynamic> json) {
     List<String>? urls;
-    if (json['evidence_urls'] != null && json['evidence_urls'] is List) {
+    List<DisputeIncidentEvidence>? evidenceList;
+
+    // New structured evidence array from API
+    if (json['evidence'] != null && json['evidence'] is List) {
+      evidenceList =
+          (json['evidence'] as List)
+              .whereType<Map<String, dynamic>>()
+              .map(DisputeIncidentEvidence.fromJson)
+              .toList();
+      // Derive URLs from structured evidence
+      urls = evidenceList.map((e) => e.fileUrl).whereType<String>().toList();
+    } else if (json['evidence_urls'] != null && json['evidence_urls'] is List) {
+      // Backwards compatibility with older responses
       urls = (json['evidence_urls'] as List).cast<String>();
-    } else if (json['evidence'] != null && json['evidence'] is List) {
-      urls = (json['evidence'] as List).map((e) => e.toString()).toList();
     }
     return DisputeIncidentDetail(
       timeline: json['timeline']?.toString(),
       description: json['description'],
-      evidenceUrls: urls,
+      // evidenceUrls: urls,
+      evidence: evidenceList,
+    );
+  }
+}
+
+class DisputeIncidentEvidence {
+  String? id;
+  int? incidentIndex;
+  String? fileUrl;
+  String? fileName;
+  int? fileSize;
+  String? mimeType;
+  String? uploadedAt;
+
+  DisputeIncidentEvidence({
+    this.id,
+    this.incidentIndex,
+    this.fileUrl,
+    this.fileName,
+    this.fileSize,
+    this.mimeType,
+    this.uploadedAt,
+  });
+
+  factory DisputeIncidentEvidence.fromJson(Map<String, dynamic> json) {
+    return DisputeIncidentEvidence(
+      id: json['id']?.toString(),
+      incidentIndex: json['incident_index'],
+      fileUrl: json['file_url'],
+      fileName: json['file_name'],
+      fileSize: json['file_size'],
+      mimeType: json['mime_type'],
+      uploadedAt: json['uploaded_at']?.toString(),
     );
   }
 }

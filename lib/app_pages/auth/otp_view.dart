@@ -97,7 +97,7 @@ class _OTPViewState extends State<OTPView> {
                             );
                             return OtpTextField(
                               numberOfFields: 6,
-                              fieldWidth: 40,
+                              fieldWidth: 50.w,
                               fieldHeight: 50.h,
                               textStyle: AppTextStyleSU.semiBold16(
                                 state.otpTextColor!,

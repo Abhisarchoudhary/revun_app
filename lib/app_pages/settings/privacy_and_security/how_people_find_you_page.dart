@@ -97,7 +97,7 @@ class HowPeopleFindYouPage extends StatelessWidget {
                                   size: 16,
                                 );
                               }
-                              return null;
+                              return const Icon(Icons.circle, color: Colors.transparent, size: 16);
                             }),
                           ),
                         ),

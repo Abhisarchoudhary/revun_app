@@ -49,7 +49,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
       // ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           // Conditionally render the view based on state
           child:
               _showInstructions ? _buildInstructionsView() : _buildIntroView(),
@@ -90,7 +90,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
 
         // Enable Button
         Padding(
-          padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
+          padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
           child: AppCommonButtonContainer(
             text: "Enable",
             fontStyle: AppTextStyleSU.semiBold18(Colors.white),
@@ -209,7 +209,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
 
         // Next Button
          Padding(
-          padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
+          padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
           child: AppCommonButtonContainer(
             text: "Next",
             fontStyle: AppTextStyleSU.semiBold18(Colors.white),

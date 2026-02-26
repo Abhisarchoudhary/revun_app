@@ -15,12 +15,13 @@ class AuthenticationScreen extends StatefulWidget {
   const AuthenticationScreen({
     super.key,
     this.title = 'Verification',
+    this.titleText,
     this.onPasswordVerified,
     this.onPasswordVerifiedWithPassword,
   });
 
   final String title;
-
+  final String? titleText;
   /// Called when password is valid (no password passed).
   final VoidCallback? onPasswordVerified;
 
@@ -34,6 +35,15 @@ class AuthenticationScreen extends StatefulWidget {
 class _AuthenticationScreenState extends State<AuthenticationScreen> {
   bool _isPasswordVisible = false;
   final TextEditingController _passwordController = TextEditingController();
+
+
+  @override
+  initState() {
+    super.initState();
+    _passwordController.addListener(() {
+      setState(() {});
+    });
+  }
 
   @override
   void dispose() {
@@ -78,7 +88,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   children: [
                     30.verticalSpace,
                     Text(
-                      'Enter password',
+                      widget.titleText ?? 'Enter password',
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     10.verticalSpace,
@@ -170,7 +180,9 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           child: AppCommonButton(
                             text: 'Verify',
                             onPressed: _handleVerify,
-                            // isDisabled: state.isPasswordLoading,
+                            isDisabled:
+                                state.isPasswordLoading ||
+                                _passwordController.text.isEmpty,
                             // isDisabled: state.errorMessage != null,
                             isLoading: state.isPasswordLoading,
                             height: 50.h,

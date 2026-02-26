@@ -1,28 +1,101 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_detail_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/identity_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/pay_rent_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
-class HelpSectionHomePage extends StatelessWidget {
+class HelpSectionHomePage extends StatefulWidget {
   const HelpSectionHomePage({super.key});
+
+  @override
+  State<HelpSectionHomePage> createState() => _HelpSectionHomePageState();
+}
+
+class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
+  final TextEditingController _searchController = TextEditingController();
+  late final List<String> _commonTopics;
+  late List<String> _filteredTopics;
+
+  // Map common topics to a logical category.
+  final Map<String, String> _topicCategory = {
+    'How do I change my password or email?': 'Getting Started & Account',
+    'How do I verify my identity?': 'Getting Started & Account',
+    // Stay & Maintenance
+    'How do I pay my rent online?': 'Stay & Maintenance',
+    'My maintenance request hasn\'t been answered yet.': 'Stay & Maintenance',
+    'How do I report a maintenance issue in my home?': 'Stay & Maintenance',
+    // Document Vault & Privacy
+    'What documents are required for the Document Vault?':
+        'Document Vault & Privacy',
+    // Safety & Security
+    'What should I do in case of an emergency in my home?': 'Safety & Security',
+    'How do I report harassment or inappropriate behavior?':
+        'Safety & Security',
+    'How can I stay safe when meeting a potential roommate?':
+        'Safety & Security',
+    // Wallet & Payments
+    'How do I add or withdraw money from my Wallet?': 'Wallet & Payments',
+    'How do I set up or cancel AutoPay for my rent?': 'Wallet & Payments',
+    // Property Management
+    'Where can I find my rent receipts for tax season?': 'Property Management',
+    'How do I renew my lease or give notice to leave?': 'Property Management',
+    'Can I sublet my unit?': 'Property Management',
+    'How do I view my property\'s financial statement?': 'Property Management',
+    'What happens if my tenant stops paying rent?': 'Property Management',
+    'How do I list a new property on HomeSwipe?': 'Property Management',
+    'How do I list a new property on Revun?': 'Property Management',
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _commonTopics = [
+      'How do I change my password or email?',
+      'How do I verify my identity?',
+      'How do I pay my rent online?',
+      'My maintenance request hasn\'t been answered yet.',
+      'Where can I find my rent receipts for tax season?',
+      'How do I renew my lease or give notice to leave?',
+      'Can I sublet my unit?',
+      'How do I view my property\'s financial statement?',
+      'What happens if my tenant stops paying rent?',
+      'How do I list a new property on HomeSwipe?',
+      'How do I report a maintenance issue in my home?',
+      'What documents are required for the Document Vault?',
+      'What should I do in case of an emergency in my home?',
+      'How do I report harassment or inappropriate behavior?',
+      'How can I stay safe when meeting a potential roommate?',
+      'How do I add or withdraw money from my Wallet?',
+      'How do I set up or cancel AutoPay for my rent?',
+      'How do I list a new property on Revun?',
+    ];
+    _filteredTopics = List<String>.from(_commonTopics);
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Help center"),
+      appBar: CommonAppbar(title: "FAQs"),
       body: SingleChildScrollView(
-        padding:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 1. Rich Text Title
             RichText(
               text: TextSpan(
-                style: AppTextStyleSU.bold24(AppColors.primaryColor),
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 children: [
                   const TextSpan(text: 'How can '),
                   TextSpan(
@@ -37,6 +110,7 @@ class HelpSectionHomePage extends StatelessWidget {
 
             // 2. Search Bar
             TextField(
+              controller: _searchController,
               decoration: InputDecoration(
                 hintText: 'Search',
                 hintStyle: AppTextStyleSU.semiBold16(
@@ -61,6 +135,32 @@ class HelpSectionHomePage extends StatelessWidget {
                 filled: true,
                 fillColor: Colors.white,
               ),
+              onChanged: (value) {
+                final query = value.trim().toLowerCase();
+                setState(() {
+                  if (query.isEmpty) {
+                    _filteredTopics = List<String>.from(_commonTopics);
+                  } else {
+                    _filteredTopics =
+                        _commonTopics
+                            .where(
+                              (topic) => topic.toLowerCase().contains(query),
+                            )
+                            .toList();
+                  }
+                });
+              },
+              onSubmitted: (value) {
+                final query = value.trim().toLowerCase();
+                if (query.isEmpty) return;
+                final match = _commonTopics.firstWhere(
+                  (topic) => topic.toLowerCase().contains(query),
+                  orElse: () => '',
+                );
+                if (match.isNotEmpty) {
+                  _navigateToTopic(match);
+                }
+              },
             ),
             28.verticalSpace,
             // 3. Common Topics Section
@@ -71,16 +171,7 @@ class HelpSectionHomePage extends StatelessWidget {
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             14.verticalSpace,
-            _buildLinkText('How do I change my password or email?'),
-            _buildLinkText('How do I verify my identity?'),
-            _buildLinkText('How do I pay my rent online?'),
-            _buildLinkText('My maintenance request hasn\'t been answered yet.'),
-            _buildLinkText('Where can I find my rent receipts for tax season?'),
-            _buildLinkText('How do I renew my lease or give notice to leave?'),
-            _buildLinkText('Can I sublet my unit?'),
-            _buildLinkText('How do I view my property\'s financial statement?'),
-            _buildLinkText('What happens if my tenant stops paying rent?'),
-            _buildLinkText('How do I list a new property on HomeSwipe?'),
+            ..._filteredTopics.map(_buildLinkText),
 
             const SizedBox(height: 20),
             Center(
@@ -104,45 +195,45 @@ class HelpSectionHomePage extends StatelessWidget {
 
             _buildCategoryItem(
               'Getting Started & Account',
-              'Onboarding, Profile, ID Verification',
+              'Profile, ID Verification',
             ),
+            // _buildCategoryItem(
+            //   'Rent & Payments',
+            //   'Paying rent, Receiving payouts, Tax documents',
+            // ),
             _buildCategoryItem(
-              'Rent & Payments',
-              'Paying rent, Receiving payouts, Tax documents',
+              'Stay & Maintenance',
+              'Maintenance request, Rent payment',
             ),
+            // _buildCategoryItem(
+            //   'Leasing & Applications',
+            //   'Applying, Screening tenants, Signing leases',
+            // ),
             _buildCategoryItem(
-              'Maintenance & Repairs',
-              'Filing requests, Approving quotes, Vendor access',
-            ),
-            _buildCategoryItem(
-              'Leasing & Applications',
-              'Applying, Screening tenants, Signing leases',
-            ),
-            _buildCategoryItem(
-              'Chats & Communication',
-              'Messaging, Video calls, Notifications',
+              'Document Vault & Privacy',
+              'Verification, Required documents, Leasing',
             ),
             _buildCategoryItem(
               'Safety & Security',
-              '2FA, Harassment, Emergency procedures',
+              'Harassment, Emergency procedures',
             ),
             _buildCategoryItem(
-              'Legal & Compliance',
-              'Evictions, RTA laws, Disputes',
+              'Wallet & Payments',
+              'AutoPay, Transaction details',
             ),
             _buildCategoryItem(
               'Property Management',
-              'Onboarding properties, Keys, Inspections',
-            ),
-            _buildCategoryItem(
-              'Vendor & Services',
-              'Hiring cleaners, Plumbers, Third-party tools',
-            ),
-            _buildCategoryItem(
-              'Technical Support',
-              'App bugs, Crashes, Data export',
+              'Listing properties, Rent payment',
             ),
 
+            // _buildCategoryItem(
+            //   'Vendor & Services',
+            //   'Hiring cleaners, Plumbers, Third-party tools',
+            // ),
+            // _buildCategoryItem(
+            //   'Technical Support',
+            //   'App bugs, Crashes, Data export',
+            // ),
             const SizedBox(height: 20),
             Center(
               child: Text(
@@ -165,7 +256,7 @@ class HelpSectionHomePage extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 12.h),
       child: InkWell(
         onTap: () {
-          NavigationService.navigateTo(AppRoutes.helpCenterDetailPage);
+          _navigateToTopic(text);
         },
         child: Text(
           text,
@@ -181,10 +272,18 @@ class HelpSectionHomePage extends StatelessWidget {
   // Helper for the Category List Items
   Widget _buildCategoryItem(String title, String subtitle) {
     return Padding(
-      padding:  EdgeInsets.symmetric(vertical: 16.h),
+      padding: EdgeInsets.symmetric(vertical: 16.h),
       child: InkWell(
         onTap: () {
-          NavigationService.navigateTo(AppRoutes.helpCenterCategoryPage);
+          final topics =
+              _topicCategory.entries
+                  .where((entry) => entry.value == title)
+                  .map((entry) => entry.key)
+                  .toList();
+          NavigationService.navigateTo(
+            AppRoutes.helpCenterCategoryPage,
+            arguments: {'title': title, 'topics': topics},
+          );
         },
         overlayColor: WidgetStateProperty.all(Colors.transparent),
         child: Row(
@@ -208,7 +307,7 @@ class HelpSectionHomePage extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-             Icon(
+            Icon(
               Icons.arrow_forward_ios,
               size: 16.sp,
               color: AppColors.primaryColor,
@@ -217,5 +316,36 @@ class HelpSectionHomePage extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _navigateToTopic(String text) {
+    switch (text) {
+      case 'How do I change my password or email?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => ChangePasswordPage()),
+        );
+        // NavigationService.navigateTo(AppRoutes.helpCenterChangePasswordPage);
+        break;
+      case 'How do I verify my identity?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => IdentityPage()),
+        );
+        // NavigationService.navigateTo(AppRoutes.helpCenterIdentityPage);
+        break;
+      case 'How do I pay my rent online?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => PayRentPage()),
+        );
+        break;
+      default:
+        // Fallback: existing generic detail page
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => ChangePasswordPage()),
+        );
+    }
   }
 }

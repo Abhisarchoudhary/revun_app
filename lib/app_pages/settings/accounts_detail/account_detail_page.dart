@@ -90,6 +90,7 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
                         MaterialPageRoute(
                           builder: (_) => AuthenticationScreen(
                             title: 'Verification',
+                            titleText: 'Current password',
                             onPasswordVerifiedWithPassword: (password) {
                               navigator.pop();
                               navigator.push(

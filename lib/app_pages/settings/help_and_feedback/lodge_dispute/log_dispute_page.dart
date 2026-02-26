@@ -19,13 +19,10 @@ class IncidentModel {
   final TextEditingController controller;
   final List<XFile> evidenceFiles;
 
-  IncidentModel({
-    this.date,
-    String timeHint = '',
-    this.description = '',
-  })  : timeController = TextEditingController(text: timeHint),
-        controller = TextEditingController(),
-        evidenceFiles = [];
+  IncidentModel({this.date, String timeHint = '', this.description = ''})
+    : timeController = TextEditingController(text: timeHint),
+      controller = TextEditingController(),
+      evidenceFiles = [];
 }
 
 class DisputeTimelineScreen extends StatefulWidget {
@@ -98,10 +95,10 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   }
 
   Future<void> _pickEvidence() async {
-  final imagePath = await Navigator.of(context).push<String>(
-                  MaterialPageRoute(builder: (context) => ProfilePictureCameraView()),
-                );
-                if (imagePath != null) _validateAndAddFile(XFile(imagePath), 0);
+    final imagePath = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (context) => ProfilePictureCameraView()),
+    );
+    if (imagePath != null) _validateAndAddFile(XFile(imagePath), 0);
 
     // Show modal to choose Photo or Video (Simulating generic file picker)
     // showModalBottomSheet(
@@ -167,25 +164,74 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
 
   bool get _isFormValid {
     bool incidentsValid = _incidents.every((i) {
-      final timeOk = i.timeController.text.trim().isNotEmpty;
+      final timeOk = _parseTime(i.timeController.text) != null;
       final dateOk = i.date != null;
-      final descOk = i.controller.text.trim().isNotEmpty;
+      final descText = i.controller.text.trim();
+      final descOk = descText.isNotEmpty && descText.length >= 10;
       return timeOk && dateOk && descOk;
     });
-    final totalEvidence = _incidents.fold<int>(0, (sum, i) => sum + i.evidenceFiles.length);
-    return incidentsValid && totalEvidence > 0;
+    final hasEvidence = _incidents.any((i) => i.evidenceFiles.isNotEmpty);
+    return incidentsValid && hasEvidence;
+  }
+
+  void _showValidationError() {
+    String? message;
+
+    for (int idx = 0; idx < _incidents.length; idx++) {
+      final inc = _incidents[idx];
+      final label = 'Incident ${idx + 1}';
+
+      if (_parseTime(inc.timeController.text) == null) {
+        message = 'Please enter a valid time like 10:30 PM for $label.';
+        break;
+      }
+
+      if (inc.date == null) {
+        message = 'Please select a date for $label.';
+        break;
+      }
+
+      final descText = inc.controller.text.trim();
+      if (descText.isEmpty || descText.length < 10) {
+        message = 'Description for $label must be at least 10 characters.';
+        break;
+      }
+    }
+
+    final hasEvidence = _incidents.any((i) => i.evidenceFiles.isNotEmpty);
+    if (message == null && !hasEvidence) {
+      message = 'Please upload at least one piece of evidence.';
+    }
+
+    if (message != null && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), backgroundColor: Colors.red),
+      );
+    }
+  }
+
+  void _onContinuePressed() {
+    if (_isFormValid) {
+      _navigateToConfirmation();
+    } else {
+      _showValidationError();
+    }
   }
 
   /// Parse "10:30 AM" or "2:45 PM" to hour/minute; return null if invalid.
   TimeOfDay? _parseTime(String text) {
     final t = text.trim().toUpperCase();
     if (t.isEmpty) return null;
+    // Must match pattern like "10:30 AM" or "2:45PM"
+    final pattern = RegExp(r'^\d{1,2}:\d{2}\s*(AM|PM)$', caseSensitive: false);
+    if (!pattern.hasMatch(t)) return null;
     final isPm = t.contains('PM') && !t.contains('AM');
     final isAm = t.contains('AM');
     final numbers = t.replaceAll(RegExp(r'[^0-9:]'), '').split(':');
     if (numbers.isEmpty) return null;
     int hour = int.tryParse(numbers[0].trim()) ?? 0;
-    int minute = numbers.length > 1 ? (int.tryParse(numbers[1].trim()) ?? 0) : 0;
+    int minute =
+        numbers.length > 1 ? (int.tryParse(numbers[1].trim()) ?? 0) : 0;
     if (isPm && hour < 12) hour += 12;
     if (isAm && hour == 12) hour = 0;
     if (hour > 23 || minute > 59) return null;
@@ -290,7 +336,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  if (_incidents.isEmpty)
+                  if (_incidents.first.evidenceFiles.isEmpty)
                     // Empty State Card
                     GestureDetector(
                       onTap: _pickEvidence,
@@ -356,7 +402,9 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     Row(
                       children: [
                         // Thumbnails
-                        ...List.generate(_incidents[0].evidenceFiles.length, (index) {
+                        ...List.generate(_incidents[0].evidenceFiles.length, (
+                          index,
+                        ) {
                           return Padding(
                             padding: const EdgeInsets.only(right: 12.0),
                             child: Stack(
@@ -369,7 +417,11 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                                     borderRadius: BorderRadius.circular(12),
                                     image: DecorationImage(
                                       image: FileImage(
-                                        File(_incidents[0].evidenceFiles[index].path),
+                                        File(
+                                          _incidents[0]
+                                              .evidenceFiles[index]
+                                              .path,
+                                        ),
                                       ),
                                       fit: BoxFit.cover,
                                     ),
@@ -438,7 +490,8 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
             padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
             child: AppCommonButtonContainer(
               text: "Continue",
-              onPressed: _isFormValid ? _navigateToConfirmation : () {},
+              // isDisabled: !_isFormValid,
+              onPressed: _onContinuePressed,
               height: 50.h,
               borderRadius: BorderRadius.circular(16.r),
             ),
@@ -487,15 +540,24 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
                     hintText: '10:30 AM',
-                    hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                    hintStyle: AppTextStyleSU.regular16(
+                      AppColors.subTextColor2,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 14,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.backButtonBorderColor),
+                      borderSide: const BorderSide(
+                        color: AppColors.backButtonBorderColor,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(color: AppColors.backButtonBorderColor),
+                      borderSide: const BorderSide(
+                        color: AppColors.backButtonBorderColor,
+                      ),
                     ),
                   ),
                   style: AppTextStyleSU.regular16(AppColors.primaryColor),
@@ -694,14 +756,15 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => SubmitDisputeScreen(
-          coreIssue: widget.coreIssue,
-          propertyId: widget.propertyId,
-          disputedAgainstId: widget.disputedAgainstId,
-          incidents: incidentsPayload,
-          filePaths: filePaths,
-          fileIncidentIndices: fileIncidentIndices,
-        ),
+        builder:
+            (context) => SubmitDisputeScreen(
+              coreIssue: widget.coreIssue,
+              propertyId: widget.propertyId,
+              disputedAgainstId: widget.disputedAgainstId,
+              incidents: incidentsPayload,
+              filePaths: filePaths,
+              fileIncidentIndices: fileIncidentIndices,
+            ),
       ),
     );
   }
