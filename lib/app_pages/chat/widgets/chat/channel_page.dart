@@ -38,6 +38,7 @@ class _ChannelPageState extends State<ChannelPage> {
   final _searchFocusNode = FocusNode();
   final _inputFocusNode = FocusNode();
   Message? _quotedMessage;
+  Message? _editingMessage;
 
   bool _isBlocked = false;
 
@@ -84,6 +85,18 @@ class _ChannelPageState extends State<ChannelPage> {
 
   void _clearQuotedMessage() {
     setState(() => _quotedMessage = null);
+  }
+
+  void _startEditing(Message message) {
+    setState(() {
+      _editingMessage = message;
+      _quotedMessage = null;
+    });
+    _inputFocusNode.requestFocus();
+  }
+
+  void _clearEditing() {
+    setState(() => _editingMessage = null);
   }
 
   void _startSearch() {
@@ -363,13 +376,17 @@ class _ChannelPageState extends State<ChannelPage> {
     final displayName = _getDisplayName(channel, otherMembers);
     final avatarUrl = _getAvatarUrl(channel, otherMembers);
 
+    final isEditing = _editingMessage != null;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: isEditing ? AppColors.selectedBGColor : Colors.white,
       appBar:
           _isSelectionMode
               ? _buildSelectionAppBar(context)
               : _isSearching
               ? _buildSearchAppBar()
+              : _editingMessage != null
+              ? _buildEditAppBar()
               : _buildAppBar(context),
       body: Column(
         children: [
@@ -395,6 +412,8 @@ class _ChannelPageState extends State<ChannelPage> {
                   searchQuery: _searchQuery,
                   isSelectionMode: _isSelectionMode,
                   isSelected: _selectedMessageIds.contains(details.message.id),
+                  isBeingEdited: _editingMessage?.id == details.message.id,
+                  isEditingMode: _editingMessage != null,
                   onTap:
                       _isSelectionMode
                           ? () => _toggleMessageSelection(details.message)
@@ -501,6 +520,8 @@ class _ChannelPageState extends State<ChannelPage> {
               focusNode: _inputFocusNode,
               quotedMessage: _quotedMessage,
               onClearQuotedMessage: _clearQuotedMessage,
+              editingMessage: _editingMessage,
+              onClearEditingMessage: _clearEditing,
             ),
         ],
       ),
@@ -565,7 +586,7 @@ class _ChannelPageState extends State<ChannelPage> {
                     ),
                     onTap: () {
                       Navigator.pop(bottomSheetContext);
-                      // TODO: Implement edit functionality
+                      _startEditing(message);
                     },
                   ),
                 // Delete action (only for own messages)
@@ -876,14 +897,19 @@ class _ChannelPageState extends State<ChannelPage> {
                       StreamChannel.of(context).channel,
                     ),
               ),
-              _buildBottomAction(
-                svg: ImagePath.edit03,
-                label: 'Edit',
-                onTap: () {
-                  Fluttertoast.showToast(msg: 'Coming soon');
-                  _exitSelectionMode();
-                },
-              ),
+              if (_selectedMessages.length == 1 &&
+                  _selectedMessages.first.user?.id ==
+                      StreamChat.of(context).currentUser?.id &&
+                  _selectedMessages.first.text?.isNotEmpty == true)
+                _buildBottomAction(
+                  svg: ImagePath.edit03,
+                  label: 'Edit',
+                  onTap: () {
+                    final msg = _selectedMessages.first;
+                    _exitSelectionMode();
+                    _startEditing(msg);
+                  },
+                ),
               _buildBottomAction(
                 svg: ImagePath.starOutLineIcon,
                 label: 'Star',
@@ -934,6 +960,50 @@ class _ChannelPageState extends State<ChannelPage> {
           Text(label, style: AppTextStyleSU.regular12(c)),
         ],
       ),
+    );
+  }
+
+  PreferredSizeWidget _buildEditAppBar() {
+    return AppBar(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      leading: IconButton(
+        onPressed: _clearEditing,
+        icon: Icon(
+          Icons.arrow_back_ios,
+          color: AppColors.primaryColor,
+          size: 20.sp,
+        ),
+      ),
+      centerTitle: true,
+      title: Text(
+        'Edit message',
+        style: TextStyle(
+          fontSize: 16.sp,
+          fontWeight: FontWeight.w600,
+          color: AppColors.primaryText,
+        ),
+      ),
+      actions: [
+        PopupMenuButton<String>(
+          icon: Icon(
+            Icons.more_vert,
+            color: AppColors.primaryColor,
+            size: 24.sp,
+          ),
+          color: Colors.white,
+          surfaceTintColor: Colors.white,
+          elevation: 8,
+          shadowColor: Colors.black,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          offset: Offset(0, 48.h),
+          onSelected: (value) {},
+          itemBuilder: (context) => [],
+        ),
+      ],
     );
   }
 
