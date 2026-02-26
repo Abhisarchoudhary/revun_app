@@ -21,6 +21,8 @@ class CustomMessageWidget extends StatelessWidget {
     this.searchQuery = '',
     this.isSelectionMode = false,
     this.isSelected = false,
+    this.isBeingEdited = false,
+    this.isEditingMode = false,
     this.onTap,
     this.onLongPress,
     this.onEventsTap,
@@ -47,6 +49,13 @@ class CustomMessageWidget extends StatelessWidget {
 
   final bool isSelectionMode;
   final bool isSelected;
+
+  /// True when this specific message is the one being edited.
+  final bool isBeingEdited;
+
+  /// True when edit mode is active (some message is being edited).
+  final bool isEditingMode;
+
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final void Function(Attachment attachment)? onEventsTap;
@@ -65,6 +74,10 @@ class CustomMessageWidget extends StatelessWidget {
   bool get _showStatus => isMyMessage && isLastSentMessage;
 
   bool get _isDeleted => message.isDeleted;
+
+  bool get _isEdited =>
+      message.messageTextUpdatedAt != null &&
+      message.messageTextUpdatedAt != message.createdAt;
 
   static final _customTypes = {
     CustomAttachmentTypes.events,
@@ -179,31 +192,51 @@ class CustomMessageWidget extends StatelessWidget {
       bottomRight: Radius.circular(12.r),
     );
 
+    final bubbleColor =
+        isBeingEdited ? Colors.white : AppColors.selectedBGColor;
+
     return Container(
       constraints: BoxConstraints(
         maxWidth: MediaQuery.of(context).size.width * 0.72,
       ),
       decoration: BoxDecoration(
-        color: AppColors.selectedBGColor,
+        color: bubbleColor,
         borderRadius: borderRadius,
-        border: Border.all(color: AppColors.selectedBGColor, width: 1),
+        border: Border.all(color: bubbleColor, width: 1),
       ),
       child: ClipRRect(
         borderRadius: borderRadius,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // NOTE: We can show sender name also.
-            // if (_showSenderName) _buildSenderName(),
-            if (_isDeleted)
-              _buildDeletedMessage()
-            else ...[
-              if (message.quotedMessage != null) _buildQuotedMessage(),
-              ..._buildAttachments(),
-              if (message.text?.isNotEmpty == true) _buildText(),
+        child: IntrinsicWidth(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // NOTE: We can show sender name also.
+              // if (_showSenderName) _buildSenderName(),
+              if (_isDeleted)
+                _buildDeletedMessage()
+              else ...[
+                if (message.quotedMessage != null) _buildQuotedMessage(),
+                ..._buildAttachments(),
+                if (message.text?.isNotEmpty == true) _buildText(),
+                if (_isEdited)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 14.w,
+                      right: 14.w,
+                      bottom: 8.h,
+                    ),
+                    child: Text(
+                      'Edited',
+                      textAlign: TextAlign.right,
+                      style: AppTextStyleSU.regular12(
+                        AppColors.secondaryText,
+                      ),
+                    ),
+                  ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -286,16 +319,10 @@ class CustomMessageWidget extends StatelessWidget {
 
   /// Status label shown below the bubble ("Seen", "Delivered", etc.)
   Widget _buildStatusLabel(BuildContext context) {
-    final statusText = _getStatusText(context);
-
     return Padding(
-      padding: EdgeInsets.only(
-        top: 4.h,
-        right: isMyMessage ? 0 : 0,
-        left: isMyMessage ? 0 : 40.w,
-      ),
+      padding: EdgeInsets.only(top: 4.h, left: isMyMessage ? 0 : 40.w),
       child: Text(
-        statusText,
+        _getStatusText(context),
         style: AppTextStyleSU.regular12(AppColors.secondaryText),
       ),
     );

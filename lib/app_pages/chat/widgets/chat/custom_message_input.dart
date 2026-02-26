@@ -5,6 +5,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'attachment_picker_bottom_sheet.dart';
@@ -36,6 +38,12 @@ class CustomMessageInput extends StatefulWidget {
   /// Called when the user dismisses the reply preview.
   final VoidCallback? onClearQuotedMessage;
 
+  /// The message being edited, if any.
+  final Message? editingMessage;
+
+  /// Called when the user dismisses the edit preview.
+  final VoidCallback? onClearEditingMessage;
+
   /// Optional external focus node for the text field.
   final FocusNode? focusNode;
 
@@ -49,6 +57,8 @@ class CustomMessageInput extends StatefulWidget {
     this.onLocationPickerRequested,
     this.quotedMessage,
     this.onClearQuotedMessage,
+    this.editingMessage,
+    this.onClearEditingMessage,
     this.focusNode,
   });
 
@@ -68,6 +78,30 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
     super.initState();
     _focusNode = widget.focusNode ?? FocusNode();
     _controller.addListener(_onTextChanged);
+    if (widget.editingMessage != null) {
+      _controller.text = widget.editingMessage!.text ?? '';
+      _controller.selection = TextSelection.collapsed(
+        offset: _controller.text.length,
+      );
+      _hasText = _controller.text.trim().isNotEmpty;
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomMessageInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.editingMessage != null &&
+        widget.editingMessage?.id != oldWidget.editingMessage?.id) {
+      _controller.text = widget.editingMessage!.text ?? '';
+      _controller.selection = TextSelection.collapsed(
+        offset: _controller.text.length,
+      );
+      setState(() => _hasText = _controller.text.trim().isNotEmpty);
+    }
+    if (widget.editingMessage == null && oldWidget.editingMessage != null) {
+      _controller.clear();
+      setState(() => _hasText = false);
+    }
   }
 
   @override
@@ -92,16 +126,22 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
     if (text.isEmpty) return;
 
     final channel = StreamChannel.of(context).channel;
-    channel.sendMessage(
-      Message(
-        text: text,
-        quotedMessageId: widget.quotedMessage?.id,
-        quotedMessage: widget.quotedMessage,
-      ),
-    );
+
+    if (widget.editingMessage != null) {
+      channel.updateMessage(widget.editingMessage!.copyWith(text: text));
+      widget.onClearEditingMessage?.call();
+    } else {
+      channel.sendMessage(
+        Message(
+          text: text,
+          quotedMessageId: widget.quotedMessage?.id,
+          quotedMessage: widget.quotedMessage,
+        ),
+      );
+      widget.onClearQuotedMessage?.call();
+    }
 
     _controller.clear();
-    widget.onClearQuotedMessage?.call();
     setState(() {
       _hasText = false;
     });
@@ -502,16 +542,26 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (widget.quotedMessage != null) _buildReplyPreview(),
+            if (widget.editingMessage != null)
+              _buildEditPreview()
+            else if (widget.quotedMessage != null)
+              _buildReplyPreview(),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  _buildAttachmentButton(),
-                  SizedBox(width: 12.w),
+                  if (widget.editingMessage == null) ...[
+                    _buildAttachmentButton(),
+                    SizedBox(width: 12.w),
+                  ],
                   Expanded(child: _buildTextField()),
-                  if (_hasText) ...[SizedBox(width: 12.w), _buildSendButton()],
+                  if (_hasText) ...[
+                    SizedBox(width: 12.w),
+                    widget.editingMessage != null
+                        ? _buildEditConfirmButton()
+                        : _buildSendButton(),
+                  ],
                 ],
               ),
             ),
@@ -582,6 +632,73 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
             constraints: BoxConstraints(minWidth: 32.r, minHeight: 32.r),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildEditPreview() {
+    return Container(
+      padding: EdgeInsets.only(left: 16.w, right: 8.w, top: 10.h, bottom: 4.h),
+      decoration: BoxDecoration(
+        color: AppColors.selectedBGColor,
+        border: Border(
+          top: BorderSide(color: AppColors.lightGrayBorderColor, width: 0.5),
+        ),
+      ),
+      child: Row(
+        children: [
+          SvgIcon(assetPath: ImagePath.edit03, color: AppColors.primaryColor),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Edit message',
+                  style: AppTextStyleSU.semiBold12(AppColors.primaryColor),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  widget.editingMessage?.text ?? '',
+                  style: AppTextStyleSU.regular12(AppColors.secondaryText),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: () {
+              widget.onClearEditingMessage?.call();
+              _controller.clear();
+              setState(() => _hasText = false);
+            },
+            icon: Icon(
+              Icons.close,
+              size: 18.sp,
+              color: AppColors.secondaryText,
+            ),
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(minWidth: 32.r, minHeight: 32.r),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEditConfirmButton() {
+    return GestureDetector(
+      onTap: _sendMessage,
+      child: Container(
+        width: 48.r,
+        height: 48.r,
+        decoration: BoxDecoration(
+          color: AppColors.selectedBGColor,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.lightGrayBorderColor, width: 1),
+        ),
+        child: Icon(Icons.check, size: 24.r, color: AppColors.primaryColor),
       ),
     );
   }
