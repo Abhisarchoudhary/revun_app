@@ -5,19 +5,17 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
 
 class OfferSignatureView extends StatefulWidget {
-  const OfferSignatureView({super.key});
+  final String submitText;
+  const OfferSignatureView(this.submitText, {super.key});
 
   @override
   State<OfferSignatureView> createState() => _OfferSignatureViewState();
 
-  static MaterialPageRoute route() => MaterialPageRoute(
-    builder: (ctx) => OfferSignatureView(),
+  static MaterialPageRoute route({required String submitText}) => MaterialPageRoute(
+    builder: (ctx) => OfferSignatureView(submitText),
     settings: RouteSettings(name: "/offer_signature_view"),
   );
 }
@@ -249,7 +247,7 @@ class _OfferSignatureViewState extends State<OfferSignatureView> {
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: "Next",
+            text: widget.submitText,
             height: 50.h,
             onPressed: () {
               // context.read<AddPropertyCubit>().initKeyAccess();

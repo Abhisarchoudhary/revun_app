@@ -49,11 +49,13 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
             Text(
               'The tenant will be notified that their\noffer was declined.',
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.regular16(const Color(0xFF0B2545)),
+              style: AppTextStyleSU.regular16(const Color(0xFF0B2545)).copyWith(
+                height: 1.3
+              ),
             ),
             24.verticalSpace,
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 60.0),
+              padding: const EdgeInsets.symmetric(horizontal: 55.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

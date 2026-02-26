@@ -9,10 +9,12 @@ import 'package:rypm_app/app_pages/add_property/pages/signature/add_property_sig
 
 class TAndCOfferView extends StatefulWidget {
   final String title;
-  const TAndCOfferView(this.title, {super.key});
+  final MaterialPageRoute? then;
+  final String submitText;
+  const TAndCOfferView(this.title, this.submitText, {this.then, super.key});
 
-  static MaterialPageRoute route(String title) => MaterialPageRoute(
-    builder: (ctx) => TAndCOfferView(title),
+  static MaterialPageRoute route(String title, {MaterialPageRoute? then, required String submitText}) => MaterialPageRoute(
+    builder: (ctx) => TAndCOfferView(title, submitText, then: then,),
     settings: RouteSettings(name: "/t_and_c_view"),
   );
 
@@ -120,16 +122,12 @@ class _TAndCOfferViewState extends State<TAndCOfferView> {
               children: [
                 12.verticalSpace,
                 AppCommonButtonContainer(
-                  text: "Agree",
+                  text: widget.submitText,
                   width: double.infinity,
                   height: 50.h,
                   onPressed: () {
-                    if (widget.title == "Offer to Lease") {
-                      Navigator.of(
-                        context,
-                      ).push(TAndCOfferView.route("Lease Agreement"));
-                    } else {
-                      Navigator.of(context).push(OfferSignatureView.route());
+                    if(widget.then != null){
+                      Navigator.of(context).push(widget.then!);
                     }
                   },
                   borderRadius: BorderRadius.circular(16.r),

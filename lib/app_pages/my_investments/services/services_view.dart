@@ -294,7 +294,7 @@ class _ServicesViewState extends State<ServicesView> {
                 title,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
-              2.verticalSpace,
+              9.verticalSpace,
               Text(
                 subTitle,
                 style: AppTextStyleSU.regular13(AppColors.subTextColor),

@@ -412,7 +412,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Text(
-              count.toString().padLeft(1, '0'),
+              count < 10 ? "0$count" : count.toString(),
               style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
             ),
           ),

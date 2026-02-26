@@ -68,10 +68,12 @@ class _OfferActionBottomSheetState extends State<OfferActionBottomSheet> {
               'Decline or Counter offer?',
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
-            8.verticalSpace,
+            12.verticalSpace,
             Text(
               'You can decline this offer or send a counter offer with updated terms.',
-              style: AppTextStyleSU.regular16(AppColors.subTextColor),
+              style: AppTextStyleSU.regular16(AppColors.subTextColor).copyWith(
+                height: 1.2
+              ),
             ),
             32.verticalSpace,
 
@@ -104,19 +106,21 @@ class _OfferActionBottomSheetState extends State<OfferActionBottomSheet> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          5.verticalSpace,
                           Text(
                             'Decline Offer',
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
                           ),
-                          10.verticalSpace,
+                          15.verticalSpace,
                           Text(
                             'Politely reject this offer. The tenant will be notified.',
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
-                            ),
+                            ).copyWith(height: 1.2),
                           ),
+                          4.verticalSpace
                         ],
                       ),
                     ),
@@ -156,19 +160,21 @@ class _OfferActionBottomSheetState extends State<OfferActionBottomSheet> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          5.verticalSpace,
                           Text(
                             'Counter Offer',
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
                           ),
-                          10.verticalSpace,
+                          15.verticalSpace,
                           Text(
                             'Suggest a different rental amount, lease term, or move-in date.',
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
-                            ),
+                            ).copyWith(height: 1.2),
                           ),
+                          4.verticalSpace,
                         ],
                       ),
                     ),

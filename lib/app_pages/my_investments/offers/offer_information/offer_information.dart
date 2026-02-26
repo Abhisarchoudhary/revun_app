@@ -2,12 +2,13 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/pages/terms_and_conditions/terms_and_conditions_page.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_signature_view.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
@@ -97,12 +98,15 @@ class _OfferInformationState extends State<OfferInformation> {
                                   OfferActionBottomSheet.showSheet(
                                     context,
                                     onDecline: () {
-                                      //show dialog
                                       OfferDeclineConfirmationDialog.show(
                                         context,
                                       );
                                     },
-                                    onCounter: () {},
+                                    onCounter: () {
+                                      Navigator.of(
+                                        context,
+                                      ).push(CounterOfferView.route());
+                                    },
                                   );
                                 },
                                 child: Container(
@@ -128,9 +132,19 @@ class _OfferInformationState extends State<OfferInformation> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () {
-                                  Navigator.of(
-                                    context,
-                                  ).push(TAndCOfferView.route("Offer to Lease"));
+                                  Navigator.of(context).push(
+                                    TAndCOfferView.route(
+                                      "Offer to Lease",
+                                      submitText: "Agree",
+                                      then: TAndCOfferView.route(
+                                        "Lease Agreement",
+                                        submitText: "Agree",
+                                        then: OfferSignatureView.route(
+                                          submitText: "Done",
+                                        ),
+                                      ),
+                                    ),
+                                  );
                                 },
                                 child: Container(
                                   height: 50.h,
