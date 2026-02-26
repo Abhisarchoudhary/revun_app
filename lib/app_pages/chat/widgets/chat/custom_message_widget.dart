@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'custom_attachments/custom_attachment_types.dart';
@@ -195,7 +197,7 @@ class CustomMessageWidget extends StatelessWidget {
     final bubbleColor =
         isBeingEdited ? Colors.white : AppColors.selectedBGColor;
 
-    return Container(
+    final bubble = Container(
       constraints: BoxConstraints(
         maxWidth: MediaQuery.of(context).size.width * 0.72,
       ),
@@ -239,6 +241,24 @@ class CustomMessageWidget extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    if (!message.pinned) return bubble;
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        bubble,
+        Positioned(
+          bottom: -4.h,
+          right: -4.w,
+          child: SvgIcon(
+            assetPath: ImagePath.starCircleRounded,
+            height: 20.sp,
+            width: 20.sp,
+          ),
+        ),
+      ],
     );
   }
 

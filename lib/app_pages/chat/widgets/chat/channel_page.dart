@@ -858,8 +858,27 @@ class _ChannelPageState extends State<ChannelPage> {
           _exitSelectionMode();
         }
       case 'star':
-        Fluttertoast.showToast(msg: 'Coming soon');
+        final messagesToPin = _selectedMessages.toList();
         _exitSelectionMode();
+        try {
+          for (final msg in messagesToPin) {
+            if (msg.pinned) {
+              await channel.unpinMessage(msg);
+            } else {
+              await channel.pinMessage(msg);
+            }
+          }
+          if (mounted) {
+            final allPinned = messagesToPin.every((m) => m.pinned);
+            Fluttertoast.showToast(
+              msg: allPinned ? 'Messages unstarred' : 'Messages starred',
+            );
+          }
+        } catch (e) {
+          if (mounted) {
+            Fluttertoast.showToast(msg: 'Failed to update starred messages');
+          }
+        }
       case 'report':
         final messagesToReport = _selectedMessages.toList();
         _exitSelectionMode();
@@ -910,12 +929,23 @@ class _ChannelPageState extends State<ChannelPage> {
                     _startEditing(msg);
                   },
                 ),
-              _buildBottomAction(
-                svg: ImagePath.starOutLineIcon,
-                label: 'Star',
-                onTap: () {
-                  Fluttertoast.showToast(msg: 'Coming soon');
-                  _exitSelectionMode();
+              Builder(
+                builder: (context) {
+                  final allPinned =
+                      _selectedMessages.isNotEmpty &&
+                      _selectedMessages.every((m) => m.pinned);
+                  return _buildBottomAction(
+                    svg:
+                        allPinned
+                            ? ImagePath.starFilledIcon
+                            : ImagePath.starOutLineIcon,
+                    label: allPinned ? 'Unstar' : 'Star',
+                    onTap:
+                        () => _handleSelectionAction(
+                          'star',
+                          StreamChannel.of(context).channel,
+                        ),
+                  );
                 },
               ),
               _buildBottomAction(
