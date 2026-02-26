@@ -647,4 +647,12 @@ class AuthCubit extends Cubit<AuthState> {
       emit(state.copyWith(userData: response.data));
     }
   }
+
+  /// Marks that the current user has a password set in local state so
+  /// UI depending on `userData.hasPassword` updates immediately.
+  void markHasPasswordSet() {
+    final current = state.userData;
+    if (current == null) return;
+    emit(state.copyWith(userData: current.copyWith(hasPassword: true)));
+  }
 }

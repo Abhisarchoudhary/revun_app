@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/email_detail_page.dart';
@@ -85,25 +86,42 @@ class _AccountDetailPageState extends State<AccountDetailPage> {
                   _buildAccountItem(
                     title: 'Password',
                     onTap: () {
+                      final hasPassword =
+                          context
+                              .read<AuthCubit>()
+                              .state
+                              .userData
+                              ?.hasPassword ??
+                          false;
                       final navigator = Navigator.of(context);
-                      navigator.push(
-                        MaterialPageRoute(
-                          builder: (_) => AuthenticationScreen(
-                            title: 'Verification',
-                            titleText: 'Current password',
-                            onPasswordVerifiedWithPassword: (password) {
-                              navigator.pop();
-                              navigator.push(
-                                MaterialPageRoute(
-                                  builder: (_) => ChangePasswordScreen(
-                                    currentPassword: password,
-                                  ),
+                      if (hasPassword) {
+                        navigator.push(
+                          MaterialPageRoute(
+                            builder:
+                                (_) => AuthenticationScreen(
+                                  title: 'Verification',
+                                  titleText: 'Current password',
+                                  onPasswordVerifiedWithPassword: (password) {
+                                    navigator.pop();
+                                    navigator.push(
+                                      MaterialPageRoute(
+                                        builder:
+                                            (_) => ChangePasswordScreen(
+                                              currentPassword: password,
+                                            ),
+                                      ),
+                                    );
+                                  },
                                 ),
-                              );
-                            },
                           ),
-                        ),
-                      );
+                        );
+                      } else {
+                        navigator.push(
+                          MaterialPageRoute(
+                            builder: (_) => const ChangePasswordScreen(),
+                          ),
+                        );
+                      }
                     },
                     // customSubtitle: Row(
                     //   children: [

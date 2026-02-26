@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/recovery_phoneNumber_page.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.dart';
 import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -18,7 +20,6 @@ String maskPhoneForDisplay(String? fullPhone, String? countryCode) {
   final digits = fullPhone.replaceAll(RegExp(r'\D'), '');
   if (digits.length < 4) return fullPhone;
   final last4 = digits.substring(digits.length - 4);
-  final code = digits.length > 4 ? digits.substring(0, digits.length - 4) : '';
   return '$countryCode (***) *** - $last4';
 }
 
@@ -28,7 +29,6 @@ String maskPhoneForHistoryDisplay(String? fullPhone, String? countryCode) {
   final digits = fullPhone.replaceAll(RegExp(r'\D'), '');
   if (digits.length < 4) return fullPhone;
   final last4 = digits.substring(digits.length - 4);
-  final code = digits.length > 4 ? digits.substring(0, digits.length - 4) : '';
   return '$countryCode (***) *** - $last4';
 }
 
@@ -62,6 +62,23 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
   }
 
   void _navigateToAuthThenChangePhone() {
+    print('hasPassword----- ${context.read<AuthCubit>().state.userData?.hasPassword}');
+    final hasPassword = context
+            .read<AuthCubit>()
+            .state
+            .userData
+            ?.hasPassword ??
+        false;
+    if (!hasPassword) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const ChangePasswordScreen(),
+        ),
+      );
+      return;
+    }
+
     final cubit = context.read<AccountDetailCubit>();
     Navigator.push(
       context,
