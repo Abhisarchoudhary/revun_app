@@ -1190,6 +1190,7 @@ class ImagePath {
   static const String flashOFF = '$_profileSvgIconPath/flash_off.svg';
   static const String flashIcon = '$_profileSvgIconPath/flashlight.svg';
   static const String edit4 = '$_profileTempPngImgPath/edit4.svg';
+  static const String edit03 = '$_svgIconPath/edit-03.svg';
 
   static const String newHome = '$_profileSvgIconPath/house4.svg';
   static const String newStudent = '$_profileSvgIconPath/new_student.svg';
@@ -1438,4 +1439,6 @@ class ImagePath {
   static const String pin = '$_svgIconPath/pin.svg';
   static const String personAdd = '$_svgIconPath/person_add.svg';
   static const String copy = '$_svgIconPath/copy.svg';
+  static const String cornerUpLeft = '$_svgIconPath/corner_up_left.svg';
+  static const String cornerUpRight = '$_svgIconPath/corner_up_right.svg';
 }

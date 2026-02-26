@@ -288,11 +288,10 @@ class _ChannelPageState extends State<ChannelPage> {
 
   void _reportMessages(List<Message> messages) async {
     // Build preview text from selected messages
-    final previewText =
-        messages
-            .where((m) => m.text?.isNotEmpty == true)
-            .map((m) => m.text!)
-            .join('\n');
+    final previewText = messages
+        .where((m) => m.text?.isNotEmpty == true)
+        .map((m) => m.text!)
+        .join('\n');
 
     final result = await Navigator.push<ReportMessageResult>(
       context,
@@ -869,7 +868,7 @@ class _ChannelPageState extends State<ChannelPage> {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _buildBottomAction(
-                icon: Icons.copy_outlined,
+                svg: ImagePath.copy,
                 label: 'Copy',
                 onTap:
                     () => _handleSelectionAction(
@@ -878,7 +877,7 @@ class _ChannelPageState extends State<ChannelPage> {
                     ),
               ),
               _buildBottomAction(
-                icon: Icons.edit_outlined,
+                svg: ImagePath.edit03,
                 label: 'Edit',
                 onTap: () {
                   Fluttertoast.showToast(msg: 'Coming soon');
@@ -886,7 +885,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 },
               ),
               _buildBottomAction(
-                icon: Icons.star_outline,
+                svg: ImagePath.starOutLineIcon,
                 label: 'Star',
                 onTap: () {
                   Fluttertoast.showToast(msg: 'Coming soon');
@@ -894,7 +893,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 },
               ),
               _buildBottomAction(
-                icon: Icons.reply,
+                svg: ImagePath.cornerUpLeft,
                 label: 'Reply',
                 onTap: () {
                   if (_selectedMessages.isNotEmpty) {
@@ -904,7 +903,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 },
               ),
               _buildBottomAction(
-                icon: Icons.shortcut,
+                svg: ImagePath.cornerUpRight,
                 label: 'Forward',
                 onTap: () {
                   Fluttertoast.showToast(msg: 'Coming soon');
@@ -919,18 +918,18 @@ class _ChannelPageState extends State<ChannelPage> {
   }
 
   Widget _buildBottomAction({
-    required IconData icon,
+    required String svg,
     required String label,
     required VoidCallback onTap,
     Color? color,
   }) {
-    final c = color ?? AppColors.primaryText;
+    final c = color ?? AppColors.subTextColor;
     return GestureDetector(
       onTap: onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 24.sp, color: c),
+          SvgIcon(assetPath: svg, color: Colors.black),
           SizedBox(height: 4.h),
           Text(label, style: AppTextStyleSU.regular12(c)),
         ],
