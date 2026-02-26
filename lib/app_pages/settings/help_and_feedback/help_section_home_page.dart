@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/identity_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/maintainence_request_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/pay_rent_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/renew_lease.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/rent_recipt.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -20,6 +23,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
   final TextEditingController _searchController = TextEditingController();
   late final List<String> _commonTopics;
   late List<String> _filteredTopics;
+  bool _showSuggestions = false;
 
   // Map common topics to a logical category.
   final Map<String, String> _topicCategory = {
@@ -100,7 +104,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                   const TextSpan(text: 'How can '),
                   TextSpan(
                     text: 'we help',
-                    style: AppTextStyleSU.bold24(AppColors.blueSegment),
+                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                   ),
                   const TextSpan(text: ' you today?'),
                 ],
@@ -108,7 +112,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             ),
             30.verticalSpace,
 
-            // 2. Search Bar
+            // 2. Search Bar + Dropdown Suggestions
             TextField(
               controller: _searchController,
               decoration: InputDecoration(
@@ -121,6 +125,25 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                   color: AppColors.buttonDisabledColor,
                   size: 22,
                 ),
+                suffixIcon:
+                    _searchController.text.isNotEmpty
+                        ? IconButton(
+                          icon: const Icon(
+                            Icons.close,
+                            color: AppColors.buttonDisabledColor,
+                            size: 20,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _searchController.clear();
+                              _filteredTopics = List<String>.from(
+                                _commonTopics,
+                              );
+                              _showSuggestions = false;
+                            });
+                          },
+                        )
+                        : null,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -140,6 +163,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                 setState(() {
                   if (query.isEmpty) {
                     _filteredTopics = List<String>.from(_commonTopics);
+                    _showSuggestions = false;
                   } else {
                     _filteredTopics =
                         _commonTopics
@@ -147,6 +171,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                               (topic) => topic.toLowerCase().contains(query),
                             )
                             .toList();
+                    _showSuggestions = _filteredTopics.isNotEmpty;
                   }
                 });
               },
@@ -158,11 +183,15 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
                   orElse: () => '',
                 );
                 if (match.isNotEmpty) {
+                  setState(() {
+                    _showSuggestions = false;
+                  });
                   _navigateToTopic(match);
                 }
               },
             ),
-            28.verticalSpace,
+            if (_showSuggestions) _buildSearchSuggestions(),
+            20.verticalSpace,
             // 3. Common Topics Section
             Text(
               'Common topics',
@@ -269,6 +298,83 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
     );
   }
 
+  /// Dropdown-style suggestion list under the search field.
+  Widget _buildSearchSuggestions() {
+    if (_filteredTopics.isEmpty) return const SizedBox.shrink();
+
+    final suggestions = _filteredTopics.take(6).toList();
+
+    return Container(
+      // margin: EdgeInsets.only(top: 8.h),
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(8),
+          bottomRight: Radius.circular(8),
+        ),
+        border: Border.all(color: AppColors.backButtonBorderColor),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ...suggestions.map(
+            (text) => InkWell(
+              onTap: () {
+                setState(() {
+                  _searchController.text = text;
+                  _showSuggestions = false;
+                });
+                _navigateToTopic(text);
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    text,
+                    style: AppTextStyleSU.regular16(
+                      AppColors.blueSegment,
+                      textHeight: 1.4,
+                    ).copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (_filteredTopics.length > suggestions.length) ...[
+            Divider(height: 1, color: AppColors.backButtonBorderColor),
+            InkWell(
+              onTap: () {
+                setState(() {
+                  _showSuggestions = false;
+                });
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 10.h),
+                child: Center(
+                  child: Text(
+                    'View all results',
+                    style: AppTextStyleSU.regular14(
+                      AppColors.subTextColor2,
+                    ).copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   // Helper for the Category List Items
   Widget _buildCategoryItem(String title, String subtitle) {
     return Padding(
@@ -338,6 +444,29 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => PayRentPage()),
+        );
+        break;
+      case 'My maintenance request hasn\'t been answered yet.':
+      case 'How do I report a maintenance issue in my home?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MaintenanceRequestPendingPage(),
+          ),
+        );
+        break;
+      case 'How do I renew my lease or give notice to leave?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const RenewLeasePage()),
+        );
+        break;
+      case 'Where can I find my rent receipts for tax season?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const RentReceiptTaxSeasonPage(),
+          ),
         );
         break;
       default:
