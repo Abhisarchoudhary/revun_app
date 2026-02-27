@@ -434,7 +434,19 @@ class _BedroomPageState extends State<BedroomPage> {
       hint: Text(
         state.bedroomInfoState?.flooringType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return FlooringType.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           FlooringType.values
               .map(
@@ -548,7 +560,19 @@ class _BedroomPageState extends State<BedroomPage> {
       hint: Text(
         state.bedroomInfoState?.fireplaceType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return FireplaceType.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           FireplaceType.values
               .map(
@@ -599,7 +623,19 @@ class _BedroomPageState extends State<BedroomPage> {
       hint: Text(
         state.bedroomInfoState?.hasWindow?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return HasWindow.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           HasWindow.values
               .map(
@@ -650,7 +686,19 @@ class _BedroomPageState extends State<BedroomPage> {
       hint: Text(
         state.bedroomInfoState?.windowCovering?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return WindowCovering.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           WindowCovering.values
               .map(
@@ -701,7 +749,19 @@ class _BedroomPageState extends State<BedroomPage> {
       hint: Text(
         state.bedroomInfoState?.hasBathroom?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return HasBathroom.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           HasBathroom.values
               .map(

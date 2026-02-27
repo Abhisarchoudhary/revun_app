@@ -411,7 +411,19 @@ class _DenPageState extends State<DenPage> {
       hint: Text(
         state.denInfoState?.denAsBedroom?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return DenAsBedroom.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           DenAsBedroom.values
               .map(
@@ -462,7 +474,19 @@ class _DenPageState extends State<DenPage> {
       hint: Text(
         state.denInfoState?.flooringType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return FlooringType.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           FlooringType.values
               .map(
@@ -513,7 +537,19 @@ class _DenPageState extends State<DenPage> {
       hint: Text(
         state.denInfoState?.closets?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return Closets.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           Closets.values
               .map(
@@ -564,7 +600,19 @@ class _DenPageState extends State<DenPage> {
       hint: Text(
         state.denInfoState?.fireplaceType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return FireplaceType.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           FireplaceType.values
               .map(
@@ -615,7 +663,19 @@ class _DenPageState extends State<DenPage> {
       hint: Text(
         state.denInfoState?.hasWindow?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return HasWindow.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           HasWindow.values
               .map(

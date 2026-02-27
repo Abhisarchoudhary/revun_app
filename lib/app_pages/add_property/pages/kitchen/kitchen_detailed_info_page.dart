@@ -454,7 +454,19 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       hint: Text(
         state.kitchenInfoState?.counterTop?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return CounterTop.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           CounterTop.values
               .map(
@@ -505,7 +517,19 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       hint: Text(
         state.kitchenInfoState?.flooringType?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return FlooringType.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           FlooringType.values
               .map(
@@ -556,7 +580,19 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       hint: Text(
         "${state.kitchenInfoState?.lastRenovatedYear ?? "Select year"}",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return List.generate(100, (index) => DateTime.now().year - index).map((item) {
+          return Text(
+            "$item",
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           List.generate(100, (index) => DateTime.now().year - index)
               .map(
@@ -607,7 +643,19 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       hint: Text(
         state.kitchenInfoState?.hasWindow?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return HasWindow.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           HasWindow.values
               .map(
@@ -658,7 +706,19 @@ class _KitchenDetailedInfoPageState extends State<KitchenDetailedInfoPage> {
       hint: Text(
         state.kitchenInfoState?.windowCovering?.displayName ?? "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return WindowCovering.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           WindowCovering.values
               .map(

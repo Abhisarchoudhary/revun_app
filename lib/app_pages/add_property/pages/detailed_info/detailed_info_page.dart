@@ -183,7 +183,21 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
+                                    selectedItemBuilder: (context) {
+                                      return FlooringType.values.map((item) {
+                                        return Text(
+                                          item.displayName,
+                                          style: AppTextStyleSU.regular14(
+                                            AppColors.primaryText,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        );
+                                      }).toList();
+                                    },
                                     items:
                                         FlooringType.values
                                             .map(
@@ -304,7 +318,21 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
+                                    selectedItemBuilder: (context) {
+                                      return FireplaceType.values.map((item) {
+                                        return Text(
+                                          item.displayName,
+                                          style: AppTextStyleSU.regular14(
+                                            AppColors.primaryText,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        );
+                                      }).toList();
+                                    },
                                     items:
                                         FireplaceType.values
                                             .map(
@@ -423,7 +451,21 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
+                                    selectedItemBuilder: (context) {
+                                      return BalconyType.values.map((item) {
+                                        return Text(
+                                          item.displayName,
+                                          style: AppTextStyleSU.regular14(
+                                            AppColors.primaryText,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        );
+                                      }).toList();
+                                    },
                                     items:
                                         BalconyType.values
                                             .map(
@@ -542,7 +584,21 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
+                                    selectedItemBuilder: (context) {
+                                      return HasWindow.values.map((item) {
+                                        return Text(
+                                          item.displayName,
+                                          style: AppTextStyleSU.regular14(
+                                            AppColors.primaryText,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        );
+                                      }).toList();
+                                    },
                                     items:
                                         HasWindow.values
                                             .map(
@@ -664,7 +720,23 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                         style: AppTextStyleSU.regular14(
                                           AppColors.lightText,
                                         ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
+                                      selectedItemBuilder: (context) {
+                                        return WindowCovering.values.map((
+                                          item,
+                                        ) {
+                                          return Text(
+                                            item.displayName,
+                                            style: AppTextStyleSU.regular14(
+                                              AppColors.primaryText,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                          );
+                                        }).toList();
+                                      },
                                       items:
                                           WindowCovering.values
                                               .map(

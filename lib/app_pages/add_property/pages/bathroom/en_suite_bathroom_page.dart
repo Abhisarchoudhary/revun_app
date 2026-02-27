@@ -392,7 +392,19 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
         state.bedroomInfoState?.bathroomInfoState?.showerType?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return ShowerType.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           ShowerType.values
               .map(
@@ -444,7 +456,19 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
         state.bedroomInfoState?.bathroomInfoState?.counterTop?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return CounterTop.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           CounterTop.values
               .map(
@@ -495,7 +519,19 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
       hint: Text(
         "${state.bedroomInfoState?.bathroomInfoState?.lastRenovatedYear ?? "Select year"}",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return List.generate(100, (index) => DateTime.now().year - index).map((item) {
+          return Text(
+            "$item",
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           List.generate(100, (index) => DateTime.now().year - index)
               .map(
@@ -549,7 +585,19 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
         state.bedroomInfoState?.bathroomInfoState?.hasWindow?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return HasWindow.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           HasWindow.values
               .map(
@@ -605,7 +653,19 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                 ?.displayName ??
             "Select",
         style: AppTextStyleSU.regular14(AppColors.lightText),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
+      selectedItemBuilder: (context) {
+        return WindowCovering.values.map((item) {
+          return Text(
+            item.displayName,
+            style: AppTextStyleSU.regular14(AppColors.primaryText),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          );
+        }).toList();
+      },
       items:
           WindowCovering.values
               .map(
