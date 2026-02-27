@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_cub
 import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -29,6 +30,8 @@ class _AddLocationViewState extends State<AddLocationView> {
   final TextEditingController _locationController = TextEditingController();
   final TextEditingController _aptOrUnitController = TextEditingController();
   late FocusNode _googlePlacesFocusNode;
+  final FocusNode _aptOrUnitFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
   GoogleMapController? _mapController;
   final LatLng _defaultLatLng = const LatLng(43.6668, -79.3852);
   late LatLng _selectedLatLng;
@@ -66,10 +69,20 @@ class _AddLocationViewState extends State<AddLocationView> {
     return locationValid;
   }
 
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _googlePlacesFocusNode.hasFocus || _aptOrUnitFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     _googlePlacesFocusNode = FocusNode();
+    _googlePlacesFocusNode.addListener(_updateKeyboardVisibility);
+    _aptOrUnitFocusNode.addListener(_updateKeyboardVisibility);
     _selectedLatLng = _defaultLatLng;
     _initializeMarker();
     _locationController.addListener(_onLocationTextChanged);
@@ -224,9 +237,12 @@ class _AddLocationViewState extends State<AddLocationView> {
   void dispose() {
     _locationController.removeListener(_onLocationTextChanged);
     _aptOrUnitController.removeListener(_onAptOrUnitTextChanged);
+    _googlePlacesFocusNode.removeListener(_updateKeyboardVisibility);
+    _aptOrUnitFocusNode.removeListener(_updateKeyboardVisibility);
     _locationController.dispose();
     _aptOrUnitController.dispose();
     _googlePlacesFocusNode.dispose();
+    _aptOrUnitFocusNode.dispose();
     _mapController?.dispose();
     super.dispose();
   }
@@ -262,11 +278,17 @@ class _AddLocationViewState extends State<AddLocationView> {
             onBackPressed: () => Navigator.of(context).maybePop(),
           ),
           body: SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 18.h,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                   Text(
                     "Your location",
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
@@ -378,6 +400,7 @@ class _AddLocationViewState extends State<AddLocationView> {
                     SizedBox(height: 8.h),
                     TextField(
                       controller: _aptOrUnitController,
+                      focusNode: _aptOrUnitFocusNode,
                       decoration: InputDecoration(
                         hintText: "",
                         hintStyle: AppTextStyleSU.regular16(
@@ -425,34 +448,43 @@ class _AddLocationViewState extends State<AddLocationView> {
                     ),
                   ),
                   SizedBox(height: 24.h),
-                ],
-              ),
-            ),
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0.h),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  16.verticalSpace,
-                  AppCommonButtonContainer(
-                    height: 50.h,
-                    borderRadius: BorderRadius.circular(16.r),
-                    onPressed: _onSavePressed,
-                    isDisabled: !isSaveEnabled,
-                    backgroundColor: AppColors.primaryColor,
-                    text: "Next",
-                    fontStyle: AppTextStyleSU.semiBold18(
-                      isSaveEnabled
-                          ? AppColors.textWhiteColor
-                          : AppColors.buttonDisabledColor,
+                      ],
                     ),
                   ),
-                  10.verticalSpace,
-                  // HalfStepIndicator(index: 1, totalSteps: 10),
-                ],
-              ),
+                ),
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [
+                      _googlePlacesFocusNode,
+                      if (shouldShowAptOrUnit) _aptOrUnitFocusNode,
+                    ],
+                    onDone: _onSavePressed,
+                  )
+                else
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppCommonButtonContainer(
+                          height: 50.h,
+                          borderRadius: BorderRadius.circular(16.r),
+                          onPressed: _onSavePressed,
+                          isDisabled: !isSaveEnabled,
+                          backgroundColor: AppColors.primaryColor,
+                          text: "Next",
+                          fontStyle: AppTextStyleSU.semiBold18(
+                            isSaveEnabled
+                                ? AppColors.textWhiteColor
+                                : AppColors.buttonDisabledColor,
+                          ),
+                        ),
+                        10.verticalSpace,
+                        // HalfStepIndicator(index: 1, totalSteps: 10),
+                      ],
+                    ),
+                  ),
+              ],
             ),
           ),
         );
