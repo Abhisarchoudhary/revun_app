@@ -41,6 +41,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
   static const List<String> _issueTypes = [
     "App technical glitches or login errors",
     "I couldn’t find what I was looking for",
+    "ID verification or account access",
     "Payment, rent, or payout discrepancies",
     "Unresolved maintenance or vendor issues",
     'Lease agreement or document inquiries',
@@ -186,7 +187,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                     ),
                     child: DropdownButtonFormField2<String>(
                       isExpanded: true,
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
                       decoration: InputDecoration(
                         contentPadding: const EdgeInsets.symmetric(
                           vertical: 16,
@@ -204,20 +205,55 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                         ),
                       ),
                       value: _selectedIssue,
-                      items:
-                          _issueTypes
-                              .map(
-                                (e) => DropdownMenuItem(
-                                  value: e,
-                                  child: Text(
-                                    e,
-                                    style: AppTextStyleSU.regular16(
-                                      AppColors.primaryColor,
-                                    ),
+                      items: [
+                        DropdownMenuItem(
+                          value: 'All',
+                          child: Row(
+                            children: [
+                              Icon(
+                                _selectedIssue == 'All'
+                                    ? Icons.check_box
+                                    : Icons.check_box_outline_blank,
+                                color: AppColors.primaryColor,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                'All',
+                                style: AppTextStyleSU.regular18(
+                                  AppColors.primaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        ..._issueTypes.map(
+                          (e) => DropdownMenuItem(
+                            value: e,
+                            child: Text(
+                              e,
+                              style: AppTextStyleSU.regular18(
+                                AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                      selectedItemBuilder: (context) {
+                        final allItems = ['All', ..._issueTypes];
+                        return allItems
+                            .map(
+                              (item) => Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  item,
+                                  style: AppTextStyleSU.regular18(
+                                    AppColors.primaryColor,
                                   ),
                                 ),
-                              )
-                              .toList(),
+                              ),
+                            )
+                            .toList();
+                      },
                       validator: (value) {
                         if (value == null) {
                           return 'Please select feature.';
@@ -240,13 +276,14 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(0),
                             topRight: Radius.circular(0),
-                            bottomLeft: Radius.circular(12),
-                            bottomRight: Radius.circular(12),
+                            bottomLeft: Radius.circular(4),
+                            bottomRight: Radius.circular(4),
                           ),
                           color: Colors.white,
                         ),
-                        elevation: 4,
-                        offset: const Offset(0, 0),
+                        elevation: 2,
+                        // Add vertical gap between field and menu
+                        offset: const Offset(0, -10),
                       ),
                       menuItemStyleData: const MenuItemStyleData(
                         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -264,11 +301,13 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                       TextField(
                         controller: _descriptionController,
                         maxLines: 4,
-                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
+
+                        style: AppTextStyleSU.regular18(AppColors.primaryColor),
                         decoration: InputDecoration(
+                          contentPadding: const EdgeInsets.all(16),
                           hintText: 'Add more details about the issue',
-                          hintStyle: AppTextStyleSU.regular16(
-                            AppColors.primaryColor.withOpacity(0.5),
+                          hintStyle: AppTextStyleSU.regular18(
+                            AppColors.buttonDisabledColor,
                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -279,7 +318,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
-                              color: AppColors.primaryColor.withOpacity(0.1),
+                              color: AppColors.backButtonBorderColor,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(

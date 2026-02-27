@@ -62,19 +62,15 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
   }
 
   void _navigateToAuthThenChangePhone() {
-    print('hasPassword----- ${context.read<AuthCubit>().state.userData?.hasPassword}');
-    final hasPassword = context
-            .read<AuthCubit>()
-            .state
-            .userData
-            ?.hasPassword ??
-        false;
+    print(
+      'hasPassword----- ${context.read<AuthCubit>().state.userData?.hasPassword}',
+    );
+    final hasPassword =
+        context.read<AuthCubit>().state.userData?.hasPassword ?? false;
     if (!hasPassword) {
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => const ChangePasswordScreen(),
-        ),
+        MaterialPageRoute(builder: (_) => const ChangePasswordScreen()),
       );
       return;
     }
@@ -173,81 +169,85 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                     ),
                   ],
                 ),
-                30.verticalSpace,
-                GestureDetector(
+                20.verticalSpace,
+                InkWell(
                   onTap: _navigateToRecoveryPhone,
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Row(
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Recovery number',
-                              style: AppTextStyleSU.regular18(
-                                AppColors.primaryColor,
+                  overlayColor: WidgetStateProperty.all(Colors.transparent),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10.0),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Row(
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Recovery number',
+                                style: AppTextStyleSU.regular18(
+                                  AppColors.primaryColor,
+                                ),
                               ),
-                            ),
-                            // SizedBox(height: 8.h),
-                            state.recoveryPhoneEnabled &&
-                                    state.recoveryPhoneNumberFromApi != null
-                                ? Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SizedBox(height: 8.h),
-                                    Row(
-                                      children: [
-                                        const Text(
-                                          '🇨🇦',
-                                          style: TextStyle(fontSize: 24),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          state.recoveryPhoneEnabled &&
-                                                  state.recoveryPhoneNumberFromApi !=
-                                                      null
-                                              ? recoveryDisplay
-                                              : 'Not set',
-                                          style: AppTextStyleSU.regular16(
-                                            AppColors.subTextColor2,
+                              // SizedBox(height: 8.h),
+                              state.recoveryPhoneEnabled &&
+                                      state.recoveryPhoneNumberFromApi != null
+                                  ? Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      SizedBox(height: 8.h),
+                                      Row(
+                                        children: [
+                                          const Text(
+                                            '🇨🇦',
+                                            style: TextStyle(fontSize: 24),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                )
-                                : SizedBox(height: 0.h),
-                            //  Text(
-                            //   'It will help you recover your account',
-                            //   style: AppTextStyleSU.regular16(
-                            //     AppColors.subTextColor2,
-                            //   ),
-                            // ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Icon(
-                          Icons.arrow_forward_ios,
-                          size: 16.sp,
-                          color: Color(0xFF0B2545),
-                        ),
-                      ],
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            state.recoveryPhoneEnabled &&
+                                                    state.recoveryPhoneNumberFromApi !=
+                                                        null
+                                                ? recoveryDisplay
+                                                : 'Not set',
+                                            style: AppTextStyleSU.regular16(
+                                              AppColors.subTextColor2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  )
+                                  : SizedBox(height: 0.h),
+                              //  Text(
+                              //   'It will help you recover your account',
+                              //   style: AppTextStyleSU.regular16(
+                              //     AppColors.subTextColor2,
+                              //   ),
+                              // ),
+                            ],
+                          ),
+                          const Spacer(),
+                          Icon(
+                            Icons.arrow_forward_ios,
+                            size: 16.sp,
+                            color: Color(0xFF0B2545),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
                 const Divider(
                   color: AppColors.backButtonBorderColor,
                   thickness: 1,
                 ),
                 const SizedBox(height: 30),
-                historyItems.isEmpty
-                    ? Text(
-                      'History',
-                      style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
-                    )
-                    : SizedBox.shrink(),
+                Text(
+                  'History',
+                  style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
+                ),
+                // : SizedBox.shrink(),
                 20.verticalSpace,
                 if (historyItems.isEmpty &&
                     (history?.currentPhone ?? registeredPhone) == null)
