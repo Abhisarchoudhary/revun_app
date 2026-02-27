@@ -179,7 +179,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
               'Request data archive',
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
-            16.verticalSpace,
+            24.verticalSpace,
             Text(
               'Download a copy of your personal information, financial records, and documents stored on HomeSwipe.',
               style: AppTextStyleSU.regular16(

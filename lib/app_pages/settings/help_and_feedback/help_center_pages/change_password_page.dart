@@ -213,7 +213,7 @@ class ChangePasswordPage extends StatelessWidget {
             24.verticalSpace,
             Text(
               "Could not find your answer?",
-              style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
+              style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
 

@@ -322,7 +322,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
             desc,
             style: AppTextStyleSU.regular18(
               AppColors.primaryColor,
-            ).copyWith(fontStyle: FontStyle.italic),
+            ).copyWith(fontStyle: FontStyle.italic).copyWith(height: 1.4),
           ),
           8.verticalSpace,
           Text(date, style: AppTextStyleSU.regular12(AppColors.subTextColor2)),
@@ -620,17 +620,18 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
     // If API timeline is available, map it to TimelineEvent list
     final apiTimeline = widget.timeline;
     if (apiTimeline != null && apiTimeline.isNotEmpty) {
-      final events = apiTimeline.asMap().entries.map((entry) {
-        final idx = entry.key;
-        final t = entry.value;
-        return TimelineEvent(
-          t.label ?? '—',
-          _formatTime(t.timestamp),
-          _formatDate(t.timestamp),
-          idx == 0, // first event as active
-          ImagePath.calendarIcon,
-        );
-      }).toList();
+      final events =
+          apiTimeline.asMap().entries.map((entry) {
+            final idx = entry.key;
+            final t = entry.value;
+            return TimelineEvent(
+              t.label ?? '—',
+              _formatTime(t.timestamp),
+              _formatDate(t.timestamp),
+              idx == 0, // first event as active
+              ImagePath.calendarIcon,
+            );
+          }).toList();
 
       // Append remaining static stages so they appear when "Show more" is used
       events.addAll([
@@ -641,20 +642,8 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
           false,
           ImagePath.locationIcon,
         ),
-        TimelineEvent(
-          'Mediation',
-          'TBD',
-          'TBD',
-          false,
-          ImagePath.techIcon,
-        ),
-        TimelineEvent(
-          'Resolved',
-          'TBD',
-          'TBD',
-          false,
-          ImagePath.techIcon,
-        ),
+        TimelineEvent('Mediation', 'TBD', 'TBD', false, ImagePath.techIcon),
+        TimelineEvent('Resolved', 'TBD', 'TBD', false, ImagePath.techIcon),
       ]);
 
       return events;
@@ -669,27 +658,9 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
         true,
         ImagePath.calendarIcon,
       ),
-      TimelineEvent(
-        'Fact Review',
-        'TBD',
-        'TBD',
-        false,
-        ImagePath.locationIcon,
-      ),
-      TimelineEvent(
-        'Mediation',
-        'TBD',
-        'TBD',
-        false,
-        ImagePath.techIcon,
-      ),
-      TimelineEvent(
-        'Resolved',
-        'TBD',
-        'TBD',
-        false,
-        ImagePath.techIcon,
-      ),
+      TimelineEvent('Fact Review', 'TBD', 'TBD', false, ImagePath.locationIcon),
+      TimelineEvent('Mediation', 'TBD', 'TBD', false, ImagePath.techIcon),
+      TimelineEvent('Resolved', 'TBD', 'TBD', false, ImagePath.techIcon),
     ];
   }
 
@@ -770,13 +741,12 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
                             ),
                           ),
                         ),
-                        if (!isLast ||
-                            (_isExpanded && index < _allEvents.length - 1))
+                        if (!isLast || (index < _allEvents.length - 1))
                           Expanded(
                             child: Container(
-                              width: 2,
-                              color: Colors.grey.shade200,
-                              margin: const EdgeInsets.symmetric(vertical: 4),
+                              width: 4,
+                              color: AppColors.selectedBGColor,
+                              margin: const EdgeInsets.symmetric(vertical: 0),
                             ),
                           ),
                       ],

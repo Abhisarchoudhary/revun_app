@@ -490,7 +490,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
             padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
             child: AppCommonButtonContainer(
               text: "Continue",
-              // isDisabled: !_isFormValid,
+              isDisabled: !_isFormValid,
               onPressed: _onContinuePressed,
               height: 50.h,
               borderRadius: BorderRadius.circular(16.r),
@@ -539,8 +539,8 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                   controller: incident.timeController,
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    hintText: '10:30 AM',
-                    hintStyle: AppTextStyleSU.regular16(
+                    hintText: '12:00 AM',
+                    hintStyle: AppTextStyleSU.regular18(
                       AppColors.subTextColor2,
                     ),
                     contentPadding: const EdgeInsets.symmetric(
@@ -588,7 +588,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                           incident.date == null
                               ? 'DD/MM/YYYY'
                               : "${incident.date!.day}/${incident.date!.month}/${incident.date!.year}",
-                          style: AppTextStyleSU.regular16(
+                          style: AppTextStyleSU.regular18(
                             incident.date == null
                                 ? AppColors.subTextColor2
                                 : AppColors.primaryColor,
@@ -634,7 +634,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                     errorBorder: InputBorder.none,
                     disabledBorder: InputBorder.none,
                     hintText: 'Describe the incident',
-                    hintStyle: AppTextStyleSU.regular16(
+                    hintStyle: AppTextStyleSU.regular18(
                       AppColors.subTextColor2,
                     ),
                     border: InputBorder.none,

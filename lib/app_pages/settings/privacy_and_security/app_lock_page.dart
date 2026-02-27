@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
+import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_pin.dart';
+import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_verify_screen.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/services/secure_storage_service.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -16,8 +20,6 @@ class AppLockSetupPage extends StatefulWidget {
 }
 
 class _AppLockSetupPageState extends State<AppLockSetupPage> {
-  final bool _faceUnlock = true;
-
   @override
   void initState() {
     super.initState();
@@ -29,10 +31,151 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
     });
   }
 
+  /// Enable app lock: common auth (password) → set-new-PIN flow → save PIN and update API.
+  void _enableAppLock(BuildContext context) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder:
+            (_) => BlocProvider(
+              create: (_) => ValidatePasswordCubit(),
+              child: AuthenticationScreen(
+                title: 'Verification',
+                // titleText: 'Enter your password to enable app lock',
+                onPasswordVerified: () {
+                  Navigator.of(context).pop();
+                  if (!context.mounted) return;
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder:
+                          (_) => CreatePinScreen(
+                            mode: AppLockPinMode.setNewPin,
+                            title: 'Create a PIN',
+                            onPinCreated: (String pin) async {
+                              await SecureStorageService.savePin(pin);
+                              if (!context.mounted) return;
+                              final updated = await context
+                                  .read<LoginActivityCubit>()
+                                  .updatePrivacySecuritySettings({
+                                    'account_security': {'app_lock': true},
+                                  });
+                              if (!context.mounted) return;
+                              if (updated) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('App lock enabled'),
+                                    backgroundColor: Color(0xFF27AE60),
+                                  ),
+                                );
+                              }
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                    ),
+                  );
+                },
+              ),
+            ),
+      ),
+    );
+  }
+
+  /// Disable app lock: verify PIN first, then delete PIN and update API.
+  void _disableAppLock(BuildContext context) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder:
+            (_) => AppLockVerifyScreen(
+              canCancel: true,
+              title: 'Turn off app lock',
+              // subtitle: 'Enter your PIN to disable app lock',
+              onSuccess: () async {
+                await SecureStorageService.deletePin();
+                if (!context.mounted) return;
+                await context
+                    .read<LoginActivityCubit>()
+                    .updatePrivacySecuritySettings({
+                      'account_security': {'app_lock': false},
+                    });
+                if (!context.mounted) return;
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('App lock disabled'),
+                    backgroundColor: Color(0xFF27AE60),
+                  ),
+                );
+              },
+            ),
+      ),
+    );
+  }
+
+  /// Change PIN: common auth (password) → verify current PIN → set new PIN (same as set-new-PIN flow).
+  void _changePin(BuildContext context) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder:
+            (_) => BlocProvider(
+              create: (_) => ValidatePasswordCubit(),
+              child: AuthenticationScreen(
+                title: 'Verification',
+                // titleText: 'Enter your password to change PIN',
+                onPasswordVerified: () {
+                  Navigator.of(context).pop();
+                  if (!context.mounted) return;
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder:
+                          (_) => AppLockVerifyScreen(
+                            canCancel: true,
+                            title: 'Change PIN',
+                            subtitle: 'Enter your current PIN to continue',
+                            onSuccess: () {
+                              Navigator.of(context).pop();
+                              if (!context.mounted) return;
+                              Navigator.of(context).push<void>(
+                                MaterialPageRoute(
+                                  builder:
+                                      (_) => CreatePinScreen(
+                                        mode: AppLockPinMode.changePin,
+                                        title: 'Set new PIN',
+                                        onPinCreated: (String pin) async {
+                                          await SecureStorageService.savePin(
+                                            pin,
+                                          );
+                                          if (!context.mounted) return;
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'PIN changed successfully',
+                                              ),
+                                              backgroundColor: Color(
+                                                0xFF27AE60,
+                                              ),
+                                            ),
+                                          );
+                                          Navigator.of(context).pop();
+                                        },
+                                      ),
+                                ),
+                              );
+                            },
+                          ),
+                    ),
+                  );
+                },
+              ),
+            ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "App lock"),
+      appBar: CommonAppbar(title: 'App lock'),
       body: BlocBuilder<LoginActivityCubit, LoginActivityState>(
         buildWhen:
             (a, b) =>
@@ -47,42 +190,25 @@ class _AppLockSetupPageState extends State<AppLockSetupPage> {
             child: Column(
               children: [
                 16.verticalSpace,
-
-                // --- Toggle Item ---
                 _buildToggleItem(
                   title: 'App lock',
                   subtitle: 'It will add a layer of security to the app.',
                   value: appLock,
                   onChanged: (val) async {
-                    await context
-                        .read<LoginActivityCubit>()
-                        .updatePrivacySecuritySettings({
-                          'account_security': {'app_lock': val},
-                        });
+                    if (val) {
+                      _enableAppLock(context);
+                    } else {
+                      _disableAppLock(context);
+                    }
                   },
                 ),
                 16.verticalSpace,
-                _buildNavItem2(
-                  title: 'Change PIN',
-                  
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => CreatePinScreen(),
-                      ),
-                    );
-                  },
-                ),
-                // 16.verticalSpace,
-
-                // _buildToggleItem(
-                //   title: 'Unlock with face/finger',
-                //   subtitle:
-                //       'Your phone’s face or/and finger ID would be used to unlock HomeSwipe.',
-                //   value: _faceUnlock,
-                //   onChanged: (val) => setState(() => _faceUnlock = val),
-                // ),
+                appLock
+                    ? _buildNavItem2(
+                      title: 'Change PIN',
+                      onTap: () => _changePin(context),
+                    )
+                    : const SizedBox.shrink(),
               ],
             ),
           );
@@ -97,13 +223,12 @@ Widget _buildNavItem2({
   String? subtitle,
   VoidCallback? onTap,
 }) {
+  final enabled = onTap != null;
+
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 14.0),
     child: InkWell(
-      onTap: () {
-        onTap?.call();
-        // Navigate
-      },
+      onTap: onTap,
       overlayColor: WidgetStateProperty.all(Colors.transparent),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -113,7 +238,14 @@ Widget _buildNavItem2({
             children: [
               Text(
                 title,
-                style: AppTextStyleSU.regular18(AppColors.primaryColor),
+                style: AppTextStyleSU.regular18(
+                  AppColors.primaryColor,
+                ).copyWith(
+                  color:
+                      enabled
+                          ? AppColors.primaryColor
+                          : AppColors.subTextColor2.withValues(alpha: 0.6),
+                ),
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: 4),
@@ -124,10 +256,13 @@ Widget _buildNavItem2({
               ],
             ],
           ),
-          const Icon(
+          Icon(
             Icons.arrow_forward_ios,
             size: 16,
-            color: AppColors.primaryColor,
+            color:
+                enabled
+                    ? AppColors.primaryColor
+                    : AppColors.subTextColor2.withValues(alpha: 0.5),
           ),
         ],
       ),
@@ -135,7 +270,6 @@ Widget _buildNavItem2({
   );
 }
 
-// Widget for items with a Switch/Toggle
 Widget _buildToggleItem({
   required String title,
   required String subtitle,
@@ -145,8 +279,7 @@ Widget _buildToggleItem({
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 14.0),
     child: Row(
-      crossAxisAlignment:
-          CrossAxisAlignment.start, // Align text to top if multi-line
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: Column(
@@ -172,7 +305,6 @@ Widget _buildToggleItem({
           child: Switch(
             value: value,
             onChanged: onChanged,
-            // Exact styling to match the image (Checkmark inside thumb)
             activeThumbColor: Colors.white,
             activeTrackColor: AppColors.primaryColor,
             inactiveThumbColor: Colors.white,
@@ -186,7 +318,11 @@ Widget _buildToggleItem({
                   size: 16,
                 );
               }
-              return const Icon(Icons.circle, color: Colors.transparent, size: 16);
+              return const Icon(
+                Icons.circle,
+                color: Colors.transparent,
+                size: 16,
+              );
             }),
           ),
         ),

@@ -48,7 +48,9 @@ import 'app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/
 import 'app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_cubit.dart';
 import 'app_pages/settings/media/cubit/media_settings_cubit.dart';
 import 'app_pages/settings/notification/cubit/notification_settings_cubit.dart';
+import 'app_pages/settings/privacy_and_security/app_lock_verify_screen.dart';
 import 'app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
+import 'package:rypm_app/services/secure_storage_service.dart';
 
 late final FirebaseApp app;
 late final FirebaseAuth auth;
@@ -140,12 +142,75 @@ Future<void> main() async {
   // );
 }
 
+/// Wraps the app and shows the PIN lock screen when the app resumes from background
+/// if a PIN is set. Uses [_isLockScreenShowing] to avoid stacking multiple lock screens.
+class AppLockLifecycleWrapper extends StatefulWidget {
+  const AppLockLifecycleWrapper({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<AppLockLifecycleWrapper> createState() => _AppLockLifecycleWrapperState();
+}
+
+class _AppLockLifecycleWrapperState extends State<AppLockLifecycleWrapper>
+    with WidgetsBindingObserver {
+  bool _isLockScreenShowing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _showLockScreenIfNeeded();
+    }
+  }
+
+  Future<void> _showLockScreenIfNeeded() async {
+    if (_isLockScreenShowing) return;
+    final hasPin = await SecureStorageService.hasPin();
+    if (!hasPin) return;
+    final navigator = NavigationService.navigatorKey.currentState;
+    if (navigator == null) return;
+    setState(() => _isLockScreenShowing = true);
+    navigator.push<void>(
+      MaterialPageRoute(
+        builder: (ctx) => AppLockVerifyScreen(
+          canCancel: false,
+          title: 'Enter PIN',
+          subtitle: 'Enter your PIN to unlock the app',
+          onSuccess: () {
+            if (mounted) setState(() => _isLockScreenShowing = false);
+            navigator.pop();
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.child;
+  }
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
+    return AppLockLifecycleWrapper(
+      child: MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => VoiceSearchCubit()),
         BlocProvider(create: (context) => MapCubit()),
@@ -228,6 +293,7 @@ class MyApp extends StatelessWidget {
           );
         },
       ),
+    ),
     );
   }
 }

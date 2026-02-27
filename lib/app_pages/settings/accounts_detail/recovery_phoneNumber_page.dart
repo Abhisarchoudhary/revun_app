@@ -4,10 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/common_otp_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.dart';
+import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
@@ -46,6 +49,34 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
   void dispose() {
     _recoveryPhoneController.dispose();
     super.dispose();
+  }
+
+  void _navigateToAuthThenRemoveRecoveryPhone() {
+    final hasPassword =
+        context.read<AuthCubit>().state.userData?.hasPassword ?? false;
+    final navigator = Navigator.of(context);
+    final cubit = context.read<AccountDetailCubit>();
+
+    if (!hasPassword) {
+      navigator.push(
+        MaterialPageRoute(
+          builder: (_) => const ChangePasswordScreen(),
+        ),
+      );
+      return;
+    }
+
+    navigator.push(
+      MaterialPageRoute(
+        builder: (_) => AuthenticationScreen(
+          title: 'Verification',
+          onPasswordVerified: () async {
+            navigator.pop(); // Close AuthenticationScreen
+            await cubit.toggleRecoveryPhone(false);
+          },
+        ),
+      ),
+    );
   }
 
   void _onContinue() async {
@@ -204,12 +235,8 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                         onChanged: (val) async {
                           if (!val) {
                             showRemoveRecoveryPhoneDialog(context, () {
-                              context
-                                  .read<AccountDetailCubit>()
-                                  .toggleRecoveryPhone(false)
-                                  .whenComplete(() {
-                                    Navigator.of(context).pop();
-                                  });
+                              Navigator.of(context).pop();
+                              _navigateToAuthThenRemoveRecoveryPhone();
                             });
                           } else {
                             await context
@@ -541,7 +568,7 @@ void showRemoveRecoveryPhoneDialog(
                       ),
                       child: Text(
                         'No, cancel',
-                        style: AppTextStyleSU.medium16(AppColors.primaryColor),
+                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
                       ),
                     ),
                   ),
@@ -553,7 +580,7 @@ void showRemoveRecoveryPhoneDialog(
                       ),
                       child: Text(
                         'Yes, Remove',
-                        style: AppTextStyleSU.medium16(AppColors.primaryColor),
+                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
                       ),
                     ),
                   ),
