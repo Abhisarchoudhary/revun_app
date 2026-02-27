@@ -7,8 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/app_pages/chat/widgets/audio_call/audio_call_screen.dart'
-    show showDeclineMessageDialog;
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart';
@@ -25,6 +23,7 @@ class VideoCallScreen extends StatelessWidget {
   final bool isGroupCall;
   final String? groupName;
   final List<AudioCallParticipant> groupParticipants;
+  final bool autoAccept;
 
   const VideoCallScreen({
     super.key,
@@ -37,6 +36,7 @@ class VideoCallScreen extends StatelessWidget {
     this.isGroupCall = false,
     this.groupName,
     this.groupParticipants = const [],
+    this.autoAccept = false,
   });
 
   @override
@@ -53,6 +53,7 @@ class VideoCallScreen extends StatelessWidget {
             isGroupCall: isGroupCall,
             groupName: groupName,
             groupParticipants: groupParticipants,
+            autoAccept: autoAccept,
           )..initializeCall(),
       child: _VideoCallScreenBody(onDeclineWithMessage: onDeclineWithMessage),
     );
@@ -83,7 +84,6 @@ class _VideoCallScreenBody extends StatelessWidget {
         }
 
         return Scaffold(
-          backgroundColor: const Color(0xFF111111),
           body: SafeArea(
             child:
                 state.phase == CallPhase.incoming
@@ -101,7 +101,6 @@ class _VideoCallScreenBody extends StatelessWidget {
 
   Widget _buildLoadingScreen() {
     return const Scaffold(
-      backgroundColor: Color(0xFF111111),
       body: Center(child: CircularProgressIndicator(color: Colors.white)),
     );
   }
@@ -119,7 +118,7 @@ class _VideoCallScreenBody extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 32.w),
               child: Text(
                 errorMessage,
-                style: AppTextStyleSU.regular14(Colors.white70),
+                style: AppTextStyleSU.regular14(Colors.black),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -164,10 +163,8 @@ class _IncomingVideoCallUI extends StatelessWidget {
       children: [
         const Spacer(flex: 2),
         Text(
-          state.isGroupCall
-              ? 'Incoming group video call'
-              : 'Incoming video call',
-          style: AppTextStyleSU.medium16(AppColors.textWhiteColor),
+          state.isGroupCall ? 'Incoming group call' : 'Incoming voice call',
+          style: AppTextStyleSU.medium16(AppColors.blackColor),
         ),
         SizedBox(height: 24.h),
         _CallAvatar(
@@ -176,15 +173,12 @@ class _IncomingVideoCallUI extends StatelessWidget {
           size: 160,
         ),
         SizedBox(height: 24.h),
-        Text(
-          displayName,
-          style: AppTextStyleSU.bold24(AppColors.textWhiteColor),
-        ),
+        Text(displayName, style: AppTextStyleSU.bold24(AppColors.blackColor)),
         if (state.isGroupCall) ...[
           SizedBox(height: 8.h),
           Text(
             'from ${state.participant.name}',
-            style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
+            style: AppTextStyleSU.regular14(AppColors.blackColor),
           ),
         ],
         const Spacer(flex: 3),
@@ -268,7 +262,7 @@ class _OutgoingVideoCallUI extends StatelessWidget {
         const Spacer(flex: 2),
         Text(
           isConnecting ? 'Connecting...' : 'Calling...',
-          style: AppTextStyleSU.medium16(Colors.white70),
+          style: AppTextStyleSU.medium16(Colors.black),
         ),
         SizedBox(height: 24.h),
         if (state.isGroupCall) ...[
@@ -281,12 +275,12 @@ class _OutgoingVideoCallUI extends StatelessWidget {
           ),
         ],
         SizedBox(height: 24.h),
-        Text(displayName, style: AppTextStyleSU.bold24(Colors.white)),
+        Text(displayName, style: AppTextStyleSU.bold24(Colors.black)),
         if (state.isGroupCall) ...[
           SizedBox(height: 8.h),
           Text(
             '${state.groupParticipants.length} participants',
-            style: AppTextStyleSU.regular14(Colors.white70),
+            style: AppTextStyleSU.regular14(Colors.black),
           ),
         ],
         const Spacer(flex: 3),
@@ -1378,4 +1372,162 @@ class _CallActionButton extends StatelessWidget {
       ),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// Decline with message dialogs
+// ---------------------------------------------------------------------------
+
+/// Shows a bottom-sheet dialog for selecting a decline message.
+/// Returns the selected/typed message, or null if the user dismissed it.
+Future<String?> showDeclineMessageDialog(BuildContext context) {
+  const presetMessages = [
+    "I'll call you right back.",
+    "Can't talk now. Call me later?",
+    "I'm in a meeting.",
+    "I'm busy right now.",
+  ];
+
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: Colors.white,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+    ),
+    isScrollControlled: true,
+    builder: (ctx) {
+      return Padding(
+        padding: EdgeInsets.only(
+          left: 24.w,
+          right: 24.w,
+          top: 24.h,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24.h,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Text(
+                'Select a message',
+                style: AppTextStyleSU.bold18(AppColors.primaryColor),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            for (final msg in presetMessages)
+              InkWell(
+                onTap: () => Navigator.of(ctx).pop(msg),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  child: Text(
+                    msg,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ),
+              ),
+            SizedBox(height: 4.h),
+            InkWell(
+              onTap: () async {
+                final custom = await _showCustomMessageInput(ctx);
+                if (custom != null && ctx.mounted) {
+                  Navigator.of(ctx).pop(custom);
+                }
+              },
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 14.h),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.edit_outlined,
+                      size: 20.sp,
+                      color: AppColors.primaryColor,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      'Write a custom message',
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+Future<String?> _showCustomMessageInput(BuildContext context) {
+  final controller = TextEditingController();
+
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: Colors.white,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+    ),
+    isScrollControlled: true,
+    builder: (ctx) {
+      return Padding(
+        padding: EdgeInsets.only(
+          left: 24.w,
+          right: 24.w,
+          top: 24.h,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24.h,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Write a message',
+              style: AppTextStyleSU.bold18(AppColors.primaryColor),
+            ),
+            SizedBox(height: 16.h),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              maxLines: 3,
+              minLines: 1,
+              decoration: InputDecoration(
+                hintText: 'Type your message...',
+                hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: BorderSide(color: AppColors.outlineBorderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: BorderSide(color: AppColors.primaryColor),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  final text = controller.text.trim();
+                  if (text.isNotEmpty) {
+                    Navigator.of(ctx).pop(text);
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryColor,
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                ),
+                child: Text(
+                  'Send',
+                  style: AppTextStyleSU.medium14(Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,7 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
@@ -19,7 +20,6 @@ import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
 import 'dialogs/report_message_page.dart';
 import 'dialogs/report_user_page.dart';
-import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
 import 'custom_message_input.dart';
 import 'custom_message_widget.dart';
@@ -42,6 +42,10 @@ class _ChannelPageState extends State<ChannelPage> {
   Message? _editingMessage;
 
   bool _isBlocked = false;
+
+  // Incoming call state
+  stream_video.Call? _incomingCall;
+  StreamSubscription<stream_video.Call?>? _incomingCallSubscription;
 
   // Multi-select state
   bool _isSelectionMode = false;
@@ -353,10 +357,24 @@ class _ChannelPageState extends State<ChannelPage> {
       channel.markRead();
       _initBlockState();
     });
+    _listenForIncomingCalls();
+  }
+
+  void _listenForIncomingCalls() {
+    try {
+      final videoClient = stream_video.StreamVideo.instance;
+      _incomingCallSubscription = videoClient.state.incomingCall.listen((call) {
+        if (!mounted) return;
+        setState(() => _incomingCall = call);
+      });
+    } catch (_) {
+      // Video client not available
+    }
   }
 
   @override
   void dispose() {
+    _incomingCallSubscription?.cancel();
     _searchController.dispose();
     _searchFocusNode.dispose();
     _inputFocusNode.dispose();
@@ -391,6 +409,7 @@ class _ChannelPageState extends State<ChannelPage> {
               : _buildAppBar(context),
       body: Column(
         children: [
+          if (_incomingCall != null) _buildIncomingCallBanner(),
           Expanded(
             child: StreamMessageListView(
               showFloatingDateDivider: false,
@@ -1144,16 +1163,6 @@ class _ChannelPageState extends State<ChannelPage> {
       actions: [
         IconButton(
           onPressed: () {
-            _startVideoCall(context, displayName, avatarUrl);
-          },
-          icon: Icon(
-            Icons.videocam_outlined,
-            color: AppColors.primaryColor,
-            size: 24.sp,
-          ),
-        ),
-        IconButton(
-          onPressed: () {
             _startVoiceCall(context, displayName, avatarUrl);
           },
           icon: Icon(
@@ -1408,6 +1417,135 @@ class _ChannelPageState extends State<ChannelPage> {
     return false;
   }
 
+  Widget _buildIncomingCallBanner() {
+    final call = _incomingCall;
+    if (call == null) return const SizedBox.shrink();
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          bottom: BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Incoming voice call',
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  'Not answered yet',
+                  style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                ),
+              ],
+            ),
+          ),
+          // Reject button
+          GestureDetector(
+            onTap: () => _rejectIncomingCall(call),
+            child: Container(
+              width: 48.r,
+              height: 48.r,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.errorColor,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(14.0.sp),
+                child: Transform.rotate(
+                  angle: 2.35,
+                  child: SvgIcon(
+                    assetPath: ImagePath.callIcon,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: 12.w),
+          // Accept button
+          GestureDetector(
+            onTap: () => _acceptIncomingCall(call),
+            child: Container(
+              width: 48.r,
+              height: 48.r,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.verifyColor,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(14.0.sp),
+                child: SvgIcon(
+                  assetPath: ImagePath.callIcon,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _acceptIncomingCall(stream_video.Call call) {
+    setState(() => _incomingCall = null);
+    final callState = call.state.value;
+    final currentUserId = stream_video.StreamVideo.instance.currentUser.id;
+
+    String callerId = '';
+    String callerName = 'Unknown';
+    String? callerAvatar;
+    for (final member in callState.callMembers) {
+      if (member.userId != currentUserId) {
+        callerId = member.userId;
+        callerName = member.name.isNotEmpty ? member.name : member.userId;
+        callerAvatar = member.image;
+        break;
+      }
+    }
+
+    final participant = AudioCallParticipant(
+      id: callerId,
+      name: callerName,
+      avatarUrl: callerAvatar,
+    );
+
+    final channel = StreamChannel.of(context).channel;
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => VideoCallScreen(
+              participant: participant,
+              isOutgoing: false,
+              videoClient: stream_video.StreamVideo.instance,
+              callId: call.id,
+              existingCall: call,
+              autoAccept: true,
+              onDeclineWithMessage: (message) {
+                channel.sendMessage(Message(text: message));
+              },
+            ),
+      ),
+    );
+  }
+
+  void _rejectIncomingCall(stream_video.Call call) async {
+    setState(() => _incomingCall = null);
+    try {
+      await call.reject(reason: stream_video.CallRejectReason.decline());
+    } catch (e) {
+      debugPrint('Error rejecting call: $e');
+    }
+  }
+
   void _startVoiceCall(
     BuildContext context,
     String displayName,
@@ -1462,78 +1600,6 @@ class _ChannelPageState extends State<ChannelPage> {
     // Generate a unique call ID using channel ID
     final callId =
         'call_${channel.id}_${DateTime.now().millisecondsSinceEpoch}';
-
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder:
-            (ctx) => AudioCallScreen(
-              participant: primaryParticipant,
-              isOutgoing: true,
-              videoClient: videoClient,
-              callId: callId,
-              isGroupCall: isGroup,
-              groupName: isGroup ? displayName : null,
-              groupParticipants: isGroup ? groupParticipants : const [],
-              onDeclineWithMessage: (message) {
-                channel.sendMessage(Message(text: message));
-              },
-            ),
-      ),
-    );
-  }
-
-  void _startVideoCall(
-    BuildContext context,
-    String displayName,
-    String? avatarUrl,
-  ) {
-    final channel = StreamChannel.of(context).channel;
-    final currentUser = StreamChat.of(context).currentUser;
-
-    final stream_video.StreamVideo videoClient;
-    try {
-      videoClient = stream_video.StreamVideo.instance;
-    } catch (e) {
-      Fluttertoast.showToast(
-        msg: 'Call service not available',
-        toastLength: Toast.LENGTH_SHORT,
-      );
-      return;
-    }
-
-    final otherMembers =
-        channel.state?.members
-            .where((m) => m.userId != currentUser?.id)
-            .toList() ??
-        [];
-
-    final isGroup = otherMembers.length > 1;
-
-    // For 1-on-1: use the single other user. For group: use first member as primary.
-    final primaryParticipant =
-        otherMembers.isNotEmpty
-            ? AudioCallParticipant(
-              id: otherMembers.first.userId ?? '',
-              name:
-                  otherMembers.first.user?.name ??
-                  otherMembers.first.userId ??
-                  'Unknown',
-              avatarUrl: otherMembers.first.user?.image,
-            )
-            : const AudioCallParticipant(id: '', name: 'Unknown');
-
-    // Build group participants list
-    final groupParticipants =
-        otherMembers.map((m) {
-          return AudioCallParticipant(
-            id: m.userId ?? '',
-            name: m.user?.name ?? m.userId ?? 'Unknown',
-            avatarUrl: m.user?.image,
-          );
-        }).toList();
-
-    final callId =
-        'vcall_${channel.id}_${DateTime.now().millisecondsSinceEpoch}';
 
     Navigator.of(context).push(
       MaterialPageRoute(

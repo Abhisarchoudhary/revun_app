@@ -3,7 +3,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
-import 'package:rypm_app/app_pages/chat/widgets/audio_call/audio_call_screen.dart';
 import 'package:rypm_app/app_pages/chat/widgets/video_call/video_call_screen.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart' as chat;
@@ -167,36 +166,19 @@ class IncomingCallService {
       log('IncomingCallService: Sent decline message to channel $channelId');
     }
 
-    final Widget screen;
-    if (isVideo) {
-      screen = VideoCallScreen(
-        participant: participant,
-        isOutgoing: false,
-        videoClient: _videoClient!,
-        callId: call.id,
-        existingCall: call,
-        isGroupCall: isGroup,
-        groupName: groupName,
-        onDeclineWithMessage: (message) {
-          log('IncomingCallService: Video call declined with message');
-          sendDeclineMessage(message);
-        },
-      );
-    } else {
-      screen = AudioCallScreen(
-        participant: participant,
-        isOutgoing: false,
-        videoClient: _videoClient!,
-        callId: call.id,
-        existingCall: call,
-        isGroupCall: isGroup,
-        groupName: groupName,
-        onDeclineWithMessage: (message) {
-          log('IncomingCallService: Call declined with message');
-          sendDeclineMessage(message);
-        },
-      );
-    }
+    final screen = VideoCallScreen(
+      participant: participant,
+      isOutgoing: false,
+      videoClient: _videoClient!,
+      callId: call.id,
+      existingCall: call,
+      isGroupCall: isGroup,
+      groupName: groupName,
+      onDeclineWithMessage: (message) {
+        log('IncomingCallService: Call declined with message');
+        sendDeclineMessage(message);
+      },
+    );
 
     Navigator.of(
       context,
@@ -339,28 +321,15 @@ class IncomingCallService {
 
       _isShowingIncomingCall = true;
 
-      final Widget screen;
-      if (isVideoCall) {
-        screen = VideoCallScreen(
-          participant: participant,
-          isOutgoing: false,
-          videoClient: _videoClient!,
-          callId: callId,
-          existingCall: call,
-          isGroupCall: true,
-          groupName: groupName,
-        );
-      } else {
-        screen = AudioCallScreen(
-          participant: participant,
-          isOutgoing: false,
-          videoClient: _videoClient!,
-          callId: callId,
-          existingCall: call,
-          isGroupCall: true,
-          groupName: groupName,
-        );
-      }
+      final screen = VideoCallScreen(
+        participant: participant,
+        isOutgoing: false,
+        videoClient: _videoClient!,
+        callId: callId,
+        existingCall: call,
+        isGroupCall: true,
+        groupName: groupName,
+      );
 
       Navigator.of(
         context,

@@ -11,6 +11,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   final StreamVideo videoClient;
   final bool isOutgoing;
   final Call? existingCall;
+  final bool autoAccept;
 
   Timer? _callTimer;
   StreamSubscription<CallState>? _callStateSubscription;
@@ -26,13 +27,14 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     bool isGroupCall = false,
     String? groupName,
     List<AudioCallParticipant> groupParticipants = const [],
+    this.autoAccept = false,
   }) : super(
          AudioCallState(
            participant: participant,
            callId: callId,
            phase: CallPhase.initial,
            isVideoCall: isVideoCall,
-           isVideoOn: isVideoCall,
+           isVideoOn: false,
            isGroupCall: isGroupCall,
            groupName: groupName,
            groupParticipants: groupParticipants,
@@ -129,6 +131,11 @@ class AudioCallCubit extends Cubit<AudioCallState> {
         _subscribeToCallEvents(call);
 
         _safeEmit(state.copyWith(phase: CallPhase.incoming, call: call));
+
+        // Auto-accept if requested (e.g. when accepting from in-chat banner)
+        if (autoAccept) {
+          await acceptCall();
+        }
       }
     } catch (e) {
       debugPrint('Error initializing call: $e');
@@ -189,8 +196,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
       final connectOptions = CallConnectOptions(
         microphone: TrackOption.enabled(),
-        camera:
-            state.isVideoCall ? TrackOption.enabled() : TrackOption.disabled(),
+        camera: TrackOption.disabled(),
       );
 
       await state.call!.join(connectOptions: connectOptions);
@@ -253,11 +259,10 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       // Accept the incoming call
       await state.call!.accept();
 
-      // Join the call with camera enabled for video calls
+      // Join the call with camera off — user can toggle it on during the call
       final connectOptions = CallConnectOptions(
         microphone: TrackOption.enabled(),
-        camera:
-            state.isVideoCall ? TrackOption.enabled() : TrackOption.disabled(),
+        camera: TrackOption.disabled(),
       );
       await state.call!.join(connectOptions: connectOptions);
 
