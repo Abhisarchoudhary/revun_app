@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -24,6 +25,7 @@ class VideoCallScreen extends StatelessWidget {
   final String? groupName;
   final List<AudioCallParticipant> groupParticipants;
   final bool autoAccept;
+  final int initialDurationSeconds;
 
   const VideoCallScreen({
     super.key,
@@ -37,6 +39,7 @@ class VideoCallScreen extends StatelessWidget {
     this.groupName,
     this.groupParticipants = const [],
     this.autoAccept = false,
+    this.initialDurationSeconds = 0,
   });
 
   @override
@@ -54,6 +57,8 @@ class VideoCallScreen extends StatelessWidget {
             groupName: groupName,
             groupParticipants: groupParticipants,
             autoAccept: autoAccept,
+            incomingCallCubit: context.read<IncomingCallCubit>(),
+            initialDurationSeconds: initialDurationSeconds,
           )..initializeCall(),
       child: _VideoCallScreenBody(onDeclineWithMessage: onDeclineWithMessage),
     );

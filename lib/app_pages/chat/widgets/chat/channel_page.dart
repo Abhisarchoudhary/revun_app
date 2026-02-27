@@ -1,11 +1,12 @@
-import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_state.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -42,10 +43,6 @@ class _ChannelPageState extends State<ChannelPage> {
   Message? _editingMessage;
 
   bool _isBlocked = false;
-
-  // Incoming call state
-  stream_video.Call? _incomingCall;
-  StreamSubscription<stream_video.Call?>? _incomingCallSubscription;
 
   // Multi-select state
   bool _isSelectionMode = false;
@@ -357,24 +354,10 @@ class _ChannelPageState extends State<ChannelPage> {
       channel.markRead();
       _initBlockState();
     });
-    _listenForIncomingCalls();
-  }
-
-  void _listenForIncomingCalls() {
-    try {
-      final videoClient = stream_video.StreamVideo.instance;
-      _incomingCallSubscription = videoClient.state.incomingCall.listen((call) {
-        if (!mounted) return;
-        setState(() => _incomingCall = call);
-      });
-    } catch (_) {
-      // Video client not available
-    }
   }
 
   @override
   void dispose() {
-    _incomingCallSubscription?.cancel();
     _searchController.dispose();
     _searchFocusNode.dispose();
     _inputFocusNode.dispose();
@@ -409,7 +392,17 @@ class _ChannelPageState extends State<ChannelPage> {
               : _buildAppBar(context),
       body: Column(
         children: [
-          if (_incomingCall != null) _buildIncomingCallBanner(),
+          BlocBuilder<IncomingCallCubit, IncomingCallState>(
+            builder: (context, incomingCallState) {
+              if (incomingCallState.hasActiveCall) {
+                return _buildActiveCallBanner(context, incomingCallState);
+              }
+              if (incomingCallState.hasIncomingCall) {
+                return _buildIncomingCallBanner(context);
+              }
+              return const SizedBox.shrink();
+            },
+          ),
           Expanded(
             child: StreamMessageListView(
               showFloatingDateDivider: false,
@@ -1417,9 +1410,104 @@ class _ChannelPageState extends State<ChannelPage> {
     return false;
   }
 
-  Widget _buildIncomingCallBanner() {
-    final call = _incomingCall;
-    if (call == null) return const SizedBox.shrink();
+  Widget _buildActiveCallBanner(
+    BuildContext context,
+    IncomingCallState callState,
+  ) {
+    return GestureDetector(
+      onTap: () => _navigateToActiveCall(context, callState),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(
+            bottom:
+                BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Call in progress',
+                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    'You answered',
+                    style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              decoration: BoxDecoration(
+                color: AppColors.backButtonBGColor,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 8.r,
+                    height: 8.r,
+                    decoration: const BoxDecoration(
+                      color: AppColors.errorColor,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  Text(
+                    callState.activeCallFormattedDuration,
+                    style: AppTextStyleSU.medium14(AppColors.primaryText),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _navigateToActiveCall(
+    BuildContext context,
+    IncomingCallState callState,
+  ) {
+    final participant = callState.activeCallParticipant;
+    final call = callState.activeCall;
+    final callId = callState.activeCallId;
+    if (participant == null || call == null || callId == null) return;
+
+    final channel = StreamChannel.of(context).channel;
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => VideoCallScreen(
+          participant: participant,
+          isOutgoing: false,
+          videoClient: stream_video.StreamVideo.instance,
+          callId: callId,
+          existingCall: call,
+          isGroupCall: callState.isActiveCallGroup,
+          groupName: callState.activeCallGroupName,
+          autoAccept: true,
+          initialDurationSeconds: callState.activeCallDurationSeconds,
+          onDeclineWithMessage: (message) {
+            channel.sendMessage(Message(text: message));
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildIncomingCallBanner(BuildContext context) {
+    final incomingCallCubit = context.read<IncomingCallCubit>();
+    final channel = StreamChannel.of(context).channel;
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -1449,7 +1537,7 @@ class _ChannelPageState extends State<ChannelPage> {
           ),
           // Reject button
           GestureDetector(
-            onTap: () => _rejectIncomingCall(call),
+            onTap: () => incomingCallCubit.rejectCall(),
             child: Container(
               width: 48.r,
               height: 48.r,
@@ -1472,7 +1560,11 @@ class _ChannelPageState extends State<ChannelPage> {
           SizedBox(width: 12.w),
           // Accept button
           GestureDetector(
-            onTap: () => _acceptIncomingCall(call),
+            onTap: () => incomingCallCubit.acceptCall(
+              onDeclineWithMessage: (message) {
+                channel.sendMessage(Message(text: message));
+              },
+            ),
             child: Container(
               width: 48.r,
               height: 48.r,
@@ -1492,58 +1584,6 @@ class _ChannelPageState extends State<ChannelPage> {
         ],
       ),
     );
-  }
-
-  void _acceptIncomingCall(stream_video.Call call) {
-    setState(() => _incomingCall = null);
-    final callState = call.state.value;
-    final currentUserId = stream_video.StreamVideo.instance.currentUser.id;
-
-    String callerId = '';
-    String callerName = 'Unknown';
-    String? callerAvatar;
-    for (final member in callState.callMembers) {
-      if (member.userId != currentUserId) {
-        callerId = member.userId;
-        callerName = member.name.isNotEmpty ? member.name : member.userId;
-        callerAvatar = member.image;
-        break;
-      }
-    }
-
-    final participant = AudioCallParticipant(
-      id: callerId,
-      name: callerName,
-      avatarUrl: callerAvatar,
-    );
-
-    final channel = StreamChannel.of(context).channel;
-
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder:
-            (_) => VideoCallScreen(
-              participant: participant,
-              isOutgoing: false,
-              videoClient: stream_video.StreamVideo.instance,
-              callId: call.id,
-              existingCall: call,
-              autoAccept: true,
-              onDeclineWithMessage: (message) {
-                channel.sendMessage(Message(text: message));
-              },
-            ),
-      ),
-    );
-  }
-
-  void _rejectIncomingCall(stream_video.Call call) async {
-    setState(() => _incomingCall = null);
-    try {
-      await call.reject(reason: stream_video.CallRejectReason.decline());
-    } catch (e) {
-      debugPrint('Error rejecting call: $e');
-    }
   }
 
   void _startVoiceCall(
