@@ -1,5 +1,19 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../common_widget/app_common_button_container.dart';
+import '../../../../common_widget/loading_indicator.dart';
+import '../../../../theme/app_colors.dart';
+import '../../../../utils/app_textstyle_su.dart';
 
 enum GenderType {
   male("Male"),

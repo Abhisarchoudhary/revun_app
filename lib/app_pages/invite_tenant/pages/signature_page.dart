@@ -26,10 +26,13 @@ class _SignaturePageState extends State<SignaturePage> {
         child: Column(
           children: [
             32.verticalSpace,
-            RichText(text: TextSpan(children: [
-              TextSpan(text: "Choose how you want to",style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
-              TextSpan(text: " sign",style: AppTextStyleSU.semiBold20(AppColors.blueSegment)),
-            ],),),
+            Align(
+              alignment: AlignmentGeometry.centerLeft,
+              child: RichText(text: TextSpan(children: [
+                TextSpan(text: "Choose how you want to",style: AppTextStyleSU.semiBold20(AppColors.primaryText)),
+                TextSpan(text: " sign",style: AppTextStyleSU.semiBold20(AppColors.blueSegment)),
+              ],),),
+            ),
             24.verticalSpace,
             Container(
               height: 124.h,
@@ -49,9 +52,12 @@ class _SignaturePageState extends State<SignaturePage> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(width: 2, color: AppColors.primaryColor)
                 ),
-                child: SfSignaturePad(
-                  key: _signatureKey,
-                  backgroundColor: Colors.white,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: SfSignaturePad(
+                    key: _signatureKey,
+                    backgroundColor: Colors.white,
+                  ),
                 ),
               ),
             ),

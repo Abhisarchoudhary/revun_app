@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.
 import 'package:rypm_app/app_pages/chat/utils.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart' as stream_chat;
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 /// Video call screen that handles incoming, outgoing, and active video call states.
@@ -26,6 +27,7 @@ class VideoCallScreen extends StatelessWidget {
   final List<AudioCallParticipant> groupParticipants;
   final bool autoAccept;
   final int initialDurationSeconds;
+  final stream_chat.Channel? chatChannel;
 
   const VideoCallScreen({
     super.key,
@@ -40,6 +42,7 @@ class VideoCallScreen extends StatelessWidget {
     this.groupParticipants = const [],
     this.autoAccept = false,
     this.initialDurationSeconds = 0,
+    this.chatChannel,
   });
 
   @override
@@ -59,6 +62,7 @@ class VideoCallScreen extends StatelessWidget {
             autoAccept: autoAccept,
             incomingCallCubit: context.read<IncomingCallCubit>(),
             initialDurationSeconds: initialDurationSeconds,
+            chatChannel: chatChannel,
           )..initializeCall(),
       child: _VideoCallScreenBody(onDeclineWithMessage: onDeclineWithMessage),
     );
@@ -112,7 +116,6 @@ class _VideoCallScreenBody extends StatelessWidget {
 
   Widget _buildErrorScreen(BuildContext context, String errorMessage) {
     return Scaffold(
-      backgroundColor: const Color(0xFF111111),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

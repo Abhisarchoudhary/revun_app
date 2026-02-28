@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
+import 'package:rypm_app/app_pages/my_stays/view/lease_agreement_status.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
@@ -71,7 +72,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                               [
                                 'Information',
                                 'Documents',
-                                'Tenants/occupants'
+                                'Tenants/Occupants'
                               ][index],
                               style: _tabController.index == index ? AppTextStyleSU
                                   .semiBold16(AppColors.primaryText) : AppTextStyleSU
@@ -231,7 +232,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                       // ),
                       32.verticalSpace,
                       Text(
-                        "Lease summery",
+                        "Lease Summery",
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -352,7 +353,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                       ),
                       32.verticalSpace,
                       Text(
-                        "Deposits & pre-payments",
+                        "Deposits & Pre-payments",
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -399,7 +400,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                       ),
                       24.verticalSpace,
                       Text(
-                        "Parking and storage",
+                        "Parking and Storage",
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -418,7 +419,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                                 Expanded(
                                   child: Text(
                                     "Parking",
-                                    style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                                    style: AppTextStyleSU.regular16(AppColors.primaryText),
                                   ),
                                 ),
                                 Text(
@@ -435,7 +436,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                                 Expanded(
                                   child: Text(
                                     "Storage/locker",
-                                    style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                                    style: AppTextStyleSU.regular16(AppColors.primaryText),
                                   ),
                                 ),
                                 Text(
@@ -502,8 +503,14 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                           ],
                         ),
                       ),
+                      32.verticalSpace,
 
-                      // 24.verticalSpace,
+                      Text(
+                        "Contingencies",
+                        style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                      ),
+                      24.verticalSpace,
+                      Text("Blinds must be installed in all rooms, and the property should be professionally cleaned.",style: AppTextStyleSU.regular16(AppColors.subTextColor),),
                       // if (!widget.buttonshow!)
                       //   AppCommonButton(
                       //     width: double.infinity,
@@ -530,7 +537,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                       InkWell(
                         onTap: () async {
                           bool? isDone = await Navigator.push(context, MaterialPageRoute(builder: (context) => OfferSignAgreementPage(),));
-                          if(isDone != null) {
+                          if(isDone == true) {
                             setState(() {
                               isSigned = true;
                             });
@@ -562,13 +569,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                                                 24.verticalSpace,
                       InkWell(
                         onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                "This will be working after Integration",
-                              ),
-                            ),
-                          );
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => LeaseAgreementStatus(),));
                         },
                         child: Row(
                           children: [

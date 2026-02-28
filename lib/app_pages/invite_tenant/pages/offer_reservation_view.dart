@@ -25,8 +25,8 @@ class OfferReservationView extends StatefulWidget {
 class _OfferReservationViewState extends State<OfferReservationView> {
 
   final List<Map<String, String>> userData = [
-    {"image": "assets/my_stays/profile1.png", "name": "John D."},
-    {"image": "assets/my_stays/name.png", "name": "Emily C."},
+    {"image": "assets/my_stays/profile1.png", "name": "John D"},
+    {"image": "assets/my_stays/name.png", "name": "Emily C"},
   ];
 bool isSigned = false;
   @override

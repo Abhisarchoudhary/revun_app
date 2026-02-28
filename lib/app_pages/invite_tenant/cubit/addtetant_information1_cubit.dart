@@ -1,10 +1,15 @@
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/api/api_service/account_details.dart';
 import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetant_information1_state.dart';
 import 'package:rypm_app/models/account_details/personal_information_step1_model.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/utils/constants.dart' as constants;
+import 'package:rypm_app/utils/navigation.dart';
 
+import '../../personal_information/cubit/personal_information_state.dart' hide ErrorMessage;
 
 class AddTenantPersonalInformation1Cubit
     extends Cubit<AddTenantPersonalInformation1State> {

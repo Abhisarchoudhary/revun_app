@@ -1452,4 +1452,6 @@ class ImagePath {
   static const String cornerUpRight = '$_svgIconPath/corner_up_right.svg';
   static const String starCircleRounded =
       '$_svgIconPath/star_circle_rounded.svg';
+  static const String callReceived = '$_svgIconPath/call_received.svg';
+  static const String videoCall = '$_svgIconPath/video_call.svg';
 }

@@ -1421,8 +1421,7 @@ class _ChannelPageState extends State<ChannelPage> {
         decoration: BoxDecoration(
           color: Colors.white,
           border: Border(
-            bottom:
-                BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
+            bottom: BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
           ),
         ),
         child: Row(
@@ -1487,20 +1486,22 @@ class _ChannelPageState extends State<ChannelPage> {
 
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => VideoCallScreen(
-          participant: participant,
-          isOutgoing: false,
-          videoClient: stream_video.StreamVideo.instance,
-          callId: callId,
-          existingCall: call,
-          isGroupCall: callState.isActiveCallGroup,
-          groupName: callState.activeCallGroupName,
-          autoAccept: true,
-          initialDurationSeconds: callState.activeCallDurationSeconds,
-          onDeclineWithMessage: (message) {
-            channel.sendMessage(Message(text: message));
-          },
-        ),
+        builder:
+            (_) => VideoCallScreen(
+              participant: participant,
+              isOutgoing: false,
+              videoClient: stream_video.StreamVideo.instance,
+              callId: callId,
+              existingCall: call,
+              isGroupCall: callState.isActiveCallGroup,
+              groupName: callState.activeCallGroupName,
+              autoAccept: true,
+              initialDurationSeconds: callState.activeCallDurationSeconds,
+              chatChannel: channel,
+              onDeclineWithMessage: (message) {
+                channel.sendMessage(Message(text: message));
+              },
+            ),
       ),
     );
   }
@@ -1560,11 +1561,12 @@ class _ChannelPageState extends State<ChannelPage> {
           SizedBox(width: 12.w),
           // Accept button
           GestureDetector(
-            onTap: () => incomingCallCubit.acceptCall(
-              onDeclineWithMessage: (message) {
-                channel.sendMessage(Message(text: message));
-              },
-            ),
+            onTap:
+                () => incomingCallCubit.acceptCall(
+                  onDeclineWithMessage: (message) {
+                    channel.sendMessage(Message(text: message));
+                  },
+                ),
             child: Container(
               width: 48.r,
               height: 48.r,
@@ -1638,8 +1640,11 @@ class _ChannelPageState extends State<ChannelPage> {
         }).toList();
 
     // Generate a unique call ID using channel ID
+    // Sanitize channel ID: Stream Video only allows a-z, 0-9, _, -
+    final sanitizedChannelId =
+        channel.id!.replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '');
     final callId =
-        'call_${channel.id}_${DateTime.now().millisecondsSinceEpoch}';
+        'call_${sanitizedChannelId}_${DateTime.now().millisecondsSinceEpoch}';
 
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -1652,6 +1657,7 @@ class _ChannelPageState extends State<ChannelPage> {
               isGroupCall: isGroup,
               groupName: isGroup ? displayName : null,
               groupParticipants: isGroup ? groupParticipants : const [],
+              chatChannel: channel,
               onDeclineWithMessage: (message) {
                 channel.sendMessage(Message(text: message));
               },
