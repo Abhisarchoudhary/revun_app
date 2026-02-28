@@ -169,6 +169,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
           ? SfPdfViewer.asset(
         'assets/legal/offer_sign_agreement.pdf',
         key: _pdfViewerKey,
+        canShowPageLoadingIndicator: true,
       )
           : SfPdfViewer.file(
         File(signedPdfPath!),

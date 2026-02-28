@@ -89,11 +89,19 @@ class CustomMessageWidget extends StatelessWidget {
     CustomAttachmentTypes.documents,
   };
 
+  /// Whether this message is a call history message (data stored in extraData)
+  bool get _isCallMessage => isCallType();
+
+  bool isCallType() {
+    var extra = message.extraData['custom'] as Map?;
+    return extra?.containsKey("callType") ?? false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
-      onLongPress: onLongPress,
+      onTap: !_isCallMessage ? onTap : null,
+      onLongPress: !_isCallMessage ? onLongPress : null,
       child: Container(
         color:
             isSelected
@@ -106,7 +114,7 @@ class CustomMessageWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (isSelectionMode) ...[
+            if (isSelectionMode && !_isCallMessage) ...[
               SizedBox(width: 8.w),
               _buildCheckbox(),
               SizedBox(width: 8.w),
@@ -187,6 +195,9 @@ class CustomMessageWidget extends StatelessWidget {
   }
 
   Widget _buildBubble(BuildContext context) {
+    // Call messages get a special card-style bubble
+    if (_isCallMessage) return _buildCallMessageBubble(context);
+
     final borderRadius = BorderRadius.only(
       topLeft: Radius.circular(12.r),
       topRight: Radius.circular(12.r),
@@ -231,9 +242,7 @@ class CustomMessageWidget extends StatelessWidget {
                     child: Text(
                       'Edited',
                       textAlign: TextAlign.right,
-                      style: AppTextStyleSU.regular12(
-                        AppColors.secondaryText,
-                      ),
+                      style: AppTextStyleSU.regular12(AppColors.secondaryText),
                     ),
                   ),
               ],
@@ -259,6 +268,112 @@ class CustomMessageWidget extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildCallMessageBubble(BuildContext context) {
+    final extraData = message.extraData['custom'] as Map;
+
+    final callType = extraData['callType'] as String? ?? 'audio';
+    final status = extraData['callStatus'] as String? ?? 'completed';
+    final durationSeconds = extraData['durationSeconds'] as int?;
+
+    final isVideo = callType == 'video';
+    final isMissed = status == 'missed';
+    final isNoAnswer = status == 'no_answer';
+
+    // Title: "Video call" or "Voice call" or "Missed call"
+    final String title;
+    if (isMissed) {
+      title = 'Missed call';
+    } else if (isVideo) {
+      title = 'Video call';
+    } else {
+      title = 'Voice call';
+    }
+
+    // Duration text
+    String? durationText;
+    if (isNoAnswer) {
+      durationText = 'No answer';
+    } else if (durationSeconds != null && durationSeconds > 0) {
+      final minutes = durationSeconds ~/ 60;
+      final secs = durationSeconds % 60;
+      durationText = '$minutes:${secs.toString().padLeft(2, '0')}';
+    }
+
+    // Time of the message
+    final createdAt = message.createdAt;
+    final hour = createdAt.hour;
+    final minute = createdAt.minute;
+    final period = hour >= 12 ? 'PM' : 'AM';
+    final displayHour = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
+    final timeText =
+        '${displayHour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} $period';
+
+    // Icon and colors
+    final String svgIcon;
+    final Color iconColor;
+
+    if (isMissed) {
+      svgIcon = ImagePath.callIcon;
+      iconColor = AppColors.errorColor;
+    } else if (isVideo) {
+      svgIcon = ImagePath.videoIcon;
+      iconColor = AppColors.greenText;
+    } else {
+      svgIcon = ImagePath.callIcon;
+      iconColor = AppColors.greenText;
+    }
+
+    // Build info text: "Voice call  -  0:16  |  02:58 PM"
+    final parts = <String>[title];
+    if (durationText != null) {
+      parts.add(durationText);
+    }
+    parts.add(timeText);
+
+    return Container(
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.of(context).size.width * 0.72,
+      ),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: iconColor.withAlpha(20),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: iconColor.withAlpha(50)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SvgIcon(assetPath: svgIcon, color: iconColor),
+          SizedBox(width: 10.w),
+          Flexible(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: title,
+                    style: AppTextStyleSU.semiBold14(
+                      isMissed ? AppColors.errorColor : AppColors.primaryText,
+                    ),
+                  ),
+                  if (durationText != null) ...[
+                    TextSpan(
+                      text: '  -  $durationText',
+                      style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                    ),
+                  ],
+                  TextSpan(
+                    text: '  |  $timeText',
+                    style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/api/api_service/chat_services.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'package:rypm_app/app_pages/chat/services/incoming_call_service.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
@@ -90,6 +91,9 @@ class ChatCubit extends Cubit<ChatState> {
 
       // Initialize incoming call service to listen for incoming calls
       IncomingCallService.instance.initialize(videoClient, chatClient: client);
+
+      // Start incoming call cubit listener
+      context.read<IncomingCallCubit>().startListening(videoClient);
 
       emit(
         state.copyWith(

@@ -3,6 +3,8 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart' as stream_chat;
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 import 'audio_call_state.dart';
@@ -11,10 +13,14 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   final StreamVideo videoClient;
   final bool isOutgoing;
   final Call? existingCall;
+  final bool autoAccept;
+  final IncomingCallCubit? incomingCallCubit;
+  final stream_chat.Channel? chatChannel;
 
   Timer? _callTimer;
   StreamSubscription<CallState>? _callStateSubscription;
   StreamSubscription<StreamCallEvent>? _callEventsSubscription;
+  bool _callHistorySent = false;
 
   AudioCallCubit({
     required AudioCallParticipant participant,
@@ -26,16 +32,21 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     bool isGroupCall = false,
     String? groupName,
     List<AudioCallParticipant> groupParticipants = const [],
+    this.autoAccept = false,
+    this.incomingCallCubit,
+    int initialDurationSeconds = 0,
+    this.chatChannel,
   }) : super(
          AudioCallState(
            participant: participant,
            callId: callId,
            phase: CallPhase.initial,
            isVideoCall: isVideoCall,
-           isVideoOn: isVideoCall,
+           isVideoOn: false,
            isGroupCall: isGroupCall,
            groupName: groupName,
            groupParticipants: groupParticipants,
+           callDurationSeconds: initialDurationSeconds,
          ),
        );
 
@@ -77,6 +88,9 @@ class AudioCallCubit extends Cubit<AudioCallState> {
           memberIds: memberIds,
           ringing: true,
           members: [MemberRequest(userId: currentUserId, role: 'host')],
+          custom: {
+            if (chatChannel?.id != null) 'chatChannelId': chatChannel!.id!,
+          },
         );
 
         if (isClosed) return;
@@ -98,6 +112,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
           debugPrint("Waiting for other party to accept...");
         } else {
+          debugPrint('${result}');
           debugPrint('Failed to create call: ${result.getDataOrNull()}');
           _safeEmit(
             state.copyWith(
@@ -129,6 +144,20 @@ class AudioCallCubit extends Cubit<AudioCallState> {
         _subscribeToCallEvents(call);
 
         _safeEmit(state.copyWith(phase: CallPhase.incoming, call: call));
+
+        // Auto-accept if requested (e.g. when accepting from in-chat banner)
+        if (autoAccept) {
+          // Check if the call is already connected (re-entering from active call banner)
+          final currentStatus = call.state.value.status;
+          if (currentStatus.isConnected) {
+            debugPrint('Call already connected, resuming active state');
+            _safeEmit(state.copyWith(phase: CallPhase.active, call: call));
+            _startCallTimer();
+            _notifyActiveCall();
+            return;
+          }
+          await acceptCall();
+        }
       }
     } catch (e) {
       debugPrint('Error initializing call: $e');
@@ -189,8 +218,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
       final connectOptions = CallConnectOptions(
         microphone: TrackOption.enabled(),
-        camera:
-            state.isVideoCall ? TrackOption.enabled() : TrackOption.disabled(),
+        camera: TrackOption.disabled(),
       );
 
       await state.call!.join(connectOptions: connectOptions);
@@ -204,6 +232,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       if (currentStatus.isConnected && state.phase != CallPhase.active) {
         _safeEmit(state.copyWith(phase: CallPhase.active));
         _startCallTimer();
+        _notifyActiveCall();
       }
     } catch (e) {
       debugPrint('Error joining call after acceptance: $e');
@@ -229,6 +258,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       if (state.phase != CallPhase.active) {
         _safeEmit(state.copyWith(phase: CallPhase.active));
         _startCallTimer();
+        _notifyActiveCall();
       }
     } else if (status.isDisconnected) {
       // Call disconnected - end the call
@@ -253,11 +283,10 @@ class AudioCallCubit extends Cubit<AudioCallState> {
       // Accept the incoming call
       await state.call!.accept();
 
-      // Join the call with camera enabled for video calls
+      // Join the call with camera off — user can toggle it on during the call
       final connectOptions = CallConnectOptions(
         microphone: TrackOption.enabled(),
-        camera:
-            state.isVideoCall ? TrackOption.enabled() : TrackOption.disabled(),
+        camera: TrackOption.disabled(),
       );
       await state.call!.join(connectOptions: connectOptions);
 
@@ -274,6 +303,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
         log('Call already connected, transitioning to active');
         _safeEmit(state.copyWith(phase: CallPhase.active));
         _startCallTimer();
+        _notifyActiveCall();
       }
     } catch (e) {
       debugPrint('Error accepting call: $e');
@@ -289,6 +319,12 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   /// End or decline the call
   Future<void> endCall() async {
     _stopCallTimer();
+    incomingCallCubit?.clearActiveCall();
+
+    // Send call history message for completed calls
+    if (state.callDurationSeconds > 0) {
+      _sendCallHistoryMessage(status: 'completed');
+    }
 
     try {
       // Stop screen share foreground service if active
@@ -328,6 +364,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
   /// Cancel outgoing call
   Future<void> cancelCall() async {
+    _sendCallHistoryMessage(status: 'no_answer');
     try {
       if (state.call != null) {
         await state.call!.reject(reason: CallRejectReason.cancel());
@@ -344,6 +381,17 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   /// Handle call ended event
   void _handleCallEnded() {
     _stopCallTimer();
+    incomingCallCubit?.clearActiveCall();
+
+    // Send call history based on whether the call was active
+    if (state.callDurationSeconds > 0) {
+      _sendCallHistoryMessage(status: 'completed');
+    } else if (state.phase == CallPhase.outgoing) {
+      _sendCallHistoryMessage(status: 'no_answer');
+    } else if (!isOutgoing && state.phase != CallPhase.active) {
+      _sendCallHistoryMessage(status: 'missed');
+    }
+
     if (state.phase != CallPhase.ended) {
       _safeEmit(state.copyWith(phase: CallPhase.ended));
     }
@@ -524,6 +572,38 @@ class AudioCallCubit extends Cubit<AudioCallState> {
     } catch (e) {
       debugPrint('Error flipping camera: $e');
     }
+  }
+
+  /// Send a call history message to the chat channel
+  void _sendCallHistoryMessage({required String status}) {
+    if (chatChannel == null || _callHistorySent) return;
+    _callHistorySent = true;
+
+    chatChannel!.sendMessage(
+      stream_chat.Message(
+        extraData: {
+          'custom': {
+            'callType': state.isVideoCall ? 'video' : 'audio',
+            'callStatus': status,
+            if (state.callDurationSeconds > 0)
+              'durationSeconds': state.callDurationSeconds,
+          },
+        },
+      ),
+    );
+  }
+
+  /// Notify the global IncomingCallCubit that a call is active
+  void _notifyActiveCall() {
+    if (state.call == null) return;
+    incomingCallCubit?.setActiveCall(
+      call: state.call!,
+      participant: state.participant,
+      callId: state.callId,
+      initialDurationSeconds: state.callDurationSeconds,
+      isGroup: state.isGroupCall,
+      groupName: state.groupName,
+    );
   }
 
   /// Start the call duration timer

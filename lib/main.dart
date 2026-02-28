@@ -40,6 +40,7 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'app_pages/bank_details/cubit/bank_details_cubit.dart';
+import 'app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'app_pages/bank_details/cubit/introductory_video_cubit.dart';
 import 'app_pages/emergency_contact/cubit/emergency_contact_cubit.dart';
 import 'app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
@@ -261,6 +262,7 @@ class MyApp extends StatelessWidget {
         BlocProvider<SupportTicketCubit>(create: (_) => SupportTicketCubit()),
         BlocProvider<AccountDetailCubit>(create: (_) => AccountDetailCubit()),
         BlocProvider<ValidatePasswordCubit>(create: (_) => ValidatePasswordCubit()),
+        BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
       ],
       child: ScreenUtilInit(
         // designSize: const Size(360, 690),

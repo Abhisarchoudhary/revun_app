@@ -1,11 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_state.dart';
 import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
@@ -19,7 +21,6 @@ import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
 import 'dialogs/report_message_page.dart';
 import 'dialogs/report_user_page.dart';
-import '../audio_call/audio_call_screen.dart';
 import '../video_call/video_call_screen.dart';
 import 'custom_message_input.dart';
 import 'custom_message_widget.dart';
@@ -391,6 +392,17 @@ class _ChannelPageState extends State<ChannelPage> {
               : _buildAppBar(context),
       body: Column(
         children: [
+          BlocBuilder<IncomingCallCubit, IncomingCallState>(
+            builder: (context, incomingCallState) {
+              if (incomingCallState.hasActiveCall) {
+                return _buildActiveCallBanner(context, incomingCallState);
+              }
+              if (incomingCallState.hasIncomingCall) {
+                return _buildIncomingCallBanner(context);
+              }
+              return const SizedBox.shrink();
+            },
+          ),
           Expanded(
             child: StreamMessageListView(
               showFloatingDateDivider: false,
@@ -1144,16 +1156,6 @@ class _ChannelPageState extends State<ChannelPage> {
       actions: [
         IconButton(
           onPressed: () {
-            _startVideoCall(context, displayName, avatarUrl);
-          },
-          icon: Icon(
-            Icons.videocam_outlined,
-            color: AppColors.primaryColor,
-            size: 24.sp,
-          ),
-        ),
-        IconButton(
-          onPressed: () {
             _startVoiceCall(context, displayName, avatarUrl);
           },
           icon: Icon(
@@ -1408,6 +1410,184 @@ class _ChannelPageState extends State<ChannelPage> {
     return false;
   }
 
+  Widget _buildActiveCallBanner(
+    BuildContext context,
+    IncomingCallState callState,
+  ) {
+    return GestureDetector(
+      onTap: () => _navigateToActiveCall(context, callState),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(
+            bottom: BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Call in progress',
+                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    'You answered',
+                    style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              decoration: BoxDecoration(
+                color: AppColors.backButtonBGColor,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 8.r,
+                    height: 8.r,
+                    decoration: const BoxDecoration(
+                      color: AppColors.errorColor,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  Text(
+                    callState.activeCallFormattedDuration,
+                    style: AppTextStyleSU.medium14(AppColors.primaryText),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _navigateToActiveCall(
+    BuildContext context,
+    IncomingCallState callState,
+  ) {
+    final participant = callState.activeCallParticipant;
+    final call = callState.activeCall;
+    final callId = callState.activeCallId;
+    if (participant == null || call == null || callId == null) return;
+
+    final channel = StreamChannel.of(context).channel;
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => VideoCallScreen(
+              participant: participant,
+              isOutgoing: false,
+              videoClient: stream_video.StreamVideo.instance,
+              callId: callId,
+              existingCall: call,
+              isGroupCall: callState.isActiveCallGroup,
+              groupName: callState.activeCallGroupName,
+              autoAccept: true,
+              initialDurationSeconds: callState.activeCallDurationSeconds,
+              chatChannel: channel,
+              onDeclineWithMessage: (message) {
+                channel.sendMessage(Message(text: message));
+              },
+            ),
+      ),
+    );
+  }
+
+  Widget _buildIncomingCallBanner(BuildContext context) {
+    final incomingCallCubit = context.read<IncomingCallCubit>();
+    final channel = StreamChannel.of(context).channel;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          bottom: BorderSide(color: AppColors.lightGrayBorderColor, width: 1),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Incoming voice call',
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  'Not answered yet',
+                  style: AppTextStyleSU.regular14(AppColors.secondaryText),
+                ),
+              ],
+            ),
+          ),
+          // Reject button
+          GestureDetector(
+            onTap: () => incomingCallCubit.rejectCall(),
+            child: Container(
+              width: 48.r,
+              height: 48.r,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.errorColor,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(14.0.sp),
+                child: Transform.rotate(
+                  angle: 2.35,
+                  child: SvgIcon(
+                    assetPath: ImagePath.callIcon,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: 12.w),
+          // Accept button
+          GestureDetector(
+            onTap:
+                () => incomingCallCubit.acceptCall(
+                  onDeclineWithMessage: (message) {
+                    channel.sendMessage(Message(text: message));
+                  },
+                ),
+            child: Container(
+              width: 48.r,
+              height: 48.r,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.verifyColor,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(14.0.sp),
+                child: SvgIcon(
+                  assetPath: ImagePath.callIcon,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _startVoiceCall(
     BuildContext context,
     String displayName,
@@ -1460,80 +1640,11 @@ class _ChannelPageState extends State<ChannelPage> {
         }).toList();
 
     // Generate a unique call ID using channel ID
+    // Sanitize channel ID: Stream Video only allows a-z, 0-9, _, -
+    final sanitizedChannelId =
+        channel.id!.replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '');
     final callId =
-        'call_${channel.id}_${DateTime.now().millisecondsSinceEpoch}';
-
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder:
-            (ctx) => AudioCallScreen(
-              participant: primaryParticipant,
-              isOutgoing: true,
-              videoClient: videoClient,
-              callId: callId,
-              isGroupCall: isGroup,
-              groupName: isGroup ? displayName : null,
-              groupParticipants: isGroup ? groupParticipants : const [],
-              onDeclineWithMessage: (message) {
-                channel.sendMessage(Message(text: message));
-              },
-            ),
-      ),
-    );
-  }
-
-  void _startVideoCall(
-    BuildContext context,
-    String displayName,
-    String? avatarUrl,
-  ) {
-    final channel = StreamChannel.of(context).channel;
-    final currentUser = StreamChat.of(context).currentUser;
-
-    final stream_video.StreamVideo videoClient;
-    try {
-      videoClient = stream_video.StreamVideo.instance;
-    } catch (e) {
-      Fluttertoast.showToast(
-        msg: 'Call service not available',
-        toastLength: Toast.LENGTH_SHORT,
-      );
-      return;
-    }
-
-    final otherMembers =
-        channel.state?.members
-            .where((m) => m.userId != currentUser?.id)
-            .toList() ??
-        [];
-
-    final isGroup = otherMembers.length > 1;
-
-    // For 1-on-1: use the single other user. For group: use first member as primary.
-    final primaryParticipant =
-        otherMembers.isNotEmpty
-            ? AudioCallParticipant(
-              id: otherMembers.first.userId ?? '',
-              name:
-                  otherMembers.first.user?.name ??
-                  otherMembers.first.userId ??
-                  'Unknown',
-              avatarUrl: otherMembers.first.user?.image,
-            )
-            : const AudioCallParticipant(id: '', name: 'Unknown');
-
-    // Build group participants list
-    final groupParticipants =
-        otherMembers.map((m) {
-          return AudioCallParticipant(
-            id: m.userId ?? '',
-            name: m.user?.name ?? m.userId ?? 'Unknown',
-            avatarUrl: m.user?.image,
-          );
-        }).toList();
-
-    final callId =
-        'vcall_${channel.id}_${DateTime.now().millisecondsSinceEpoch}';
+        'call_${sanitizedChannelId}_${DateTime.now().millisecondsSinceEpoch}';
 
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -1546,6 +1657,7 @@ class _ChannelPageState extends State<ChannelPage> {
               isGroupCall: isGroup,
               groupName: isGroup ? displayName : null,
               groupParticipants: isGroup ? groupParticipants : const [],
+              chatChannel: channel,
               onDeclineWithMessage: (message) {
                 channel.sendMessage(Message(text: message));
               },

@@ -2,14 +2,17 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_tenants.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_adults.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../common_widget/app_common_button_container.dart';
+import '../../../common_widget/loading_indicator.dart';
 import '../../../theme/app_colors.dart';
 import '../../../utils/app_textstyle_su.dart';
 import '../../personal_information/cubit/personal_information_cubit.dart';

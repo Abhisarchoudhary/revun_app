@@ -3,7 +3,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
-import 'package:rypm_app/app_pages/chat/widgets/audio_call/audio_call_screen.dart';
 import 'package:rypm_app/app_pages/chat/widgets/video_call/video_call_screen.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart' as chat;
@@ -147,13 +146,8 @@ class IncomingCallService {
       avatarUrl: callerInfo.avatarUrl,
     );
 
-    // Extract channel ID from call ID (format: call_<channelId>_<timestamp> or vcall_<channelId>_<timestamp>)
-    String? channelId;
-    final parts = call.id.split('_');
-    if (parts.length >= 3) {
-      // Skip the prefix (call or vcall) and drop the last part (timestamp)
-      channelId = parts.sublist(1, parts.length - 1).join('_');
-    }
+    // Get channel ID from call's custom data (set by the caller)
+    final channelId = callState.custom['chatChannelId'] as String?;
 
     void sendDeclineMessage(String message) {
       if (_chatClient == null || channelId == null) {
@@ -167,36 +161,26 @@ class IncomingCallService {
       log('IncomingCallService: Sent decline message to channel $channelId');
     }
 
-    final Widget screen;
-    if (isVideo) {
-      screen = VideoCallScreen(
-        participant: participant,
-        isOutgoing: false,
-        videoClient: _videoClient!,
-        callId: call.id,
-        existingCall: call,
-        isGroupCall: isGroup,
-        groupName: groupName,
-        onDeclineWithMessage: (message) {
-          log('IncomingCallService: Video call declined with message');
-          sendDeclineMessage(message);
-        },
-      );
-    } else {
-      screen = AudioCallScreen(
-        participant: participant,
-        isOutgoing: false,
-        videoClient: _videoClient!,
-        callId: call.id,
-        existingCall: call,
-        isGroupCall: isGroup,
-        groupName: groupName,
-        onDeclineWithMessage: (message) {
-          log('IncomingCallService: Call declined with message');
-          sendDeclineMessage(message);
-        },
-      );
-    }
+    // Get the chat channel for call history messages
+    final chatChannel =
+        (_chatClient != null && channelId != null)
+            ? _chatClient!.channel('messaging', id: channelId)
+            : null;
+
+    final screen = VideoCallScreen(
+      participant: participant,
+      isOutgoing: false,
+      videoClient: _videoClient!,
+      callId: call.id,
+      existingCall: call,
+      isGroupCall: isGroup,
+      groupName: groupName,
+      chatChannel: chatChannel,
+      onDeclineWithMessage: (message) {
+        log('IncomingCallService: Call declined with message');
+        sendDeclineMessage(message);
+      },
+    );
 
     Navigator.of(
       context,
@@ -339,28 +323,23 @@ class IncomingCallService {
 
       _isShowingIncomingCall = true;
 
-      final Widget screen;
-      if (isVideoCall) {
-        screen = VideoCallScreen(
-          participant: participant,
-          isOutgoing: false,
-          videoClient: _videoClient!,
-          callId: callId,
-          existingCall: call,
-          isGroupCall: true,
-          groupName: groupName,
-        );
-      } else {
-        screen = AudioCallScreen(
-          participant: participant,
-          isOutgoing: false,
-          videoClient: _videoClient!,
-          callId: callId,
-          existingCall: call,
-          isGroupCall: true,
-          groupName: groupName,
-        );
-      }
+      // Get channel ID from call's custom data (set by the caller)
+      final channelId = callState.custom['chatChannelId'] as String?;
+      final chatChannel =
+          (_chatClient != null && channelId != null)
+              ? _chatClient!.channel('messaging', id: channelId)
+              : null;
+
+      final screen = VideoCallScreen(
+        participant: participant,
+        isOutgoing: false,
+        videoClient: _videoClient!,
+        callId: callId,
+        existingCall: call,
+        isGroupCall: true,
+        groupName: groupName,
+        chatChannel: chatChannel,
+      );
 
       Navigator.of(
         context,
