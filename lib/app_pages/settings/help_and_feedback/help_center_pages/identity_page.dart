@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -173,7 +174,12 @@ class IdentityPage extends StatelessWidget {
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             20.verticalSpace,
-            _buildRelatedLink("How do I change my password or email?"),
+            _buildRelatedLink("How do I change my password or email?", () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ChangePasswordPage()),
+              );
+            }),
 
             // 20.verticalSpace,
             // _buildRelatedLink("How do I change my phone number?"),
@@ -245,9 +251,12 @@ class IdentityPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "$number. ",
-            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Text(
+              "$number. ",
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ),
           Expanded(
             child: Text.rich(
@@ -294,7 +303,7 @@ class IdentityPage extends StatelessWidget {
         children: [
           Text(
             text,
-            style: AppTextStyleSU.regular14(
+            style: AppTextStyleSU.regular16(
               AppColors.blueSegment,
             ).copyWith(fontWeight: FontWeight.w700),
           ),
@@ -306,9 +315,11 @@ class IdentityPage extends StatelessWidget {
   }
 
   // Helper for Related Topic Links
-  Widget _buildRelatedLink(String text) {
+  Widget _buildRelatedLink(String text, VoidCallback onTap) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        onTap();
+      },
       child: Text(text, style: AppTextStyleSU.regular16(AppColors.blueSegment)),
     );
   }

@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/navigation.dart';
+
+class SubletUnitPage extends StatelessWidget {
+  const SubletUnitPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppbar(title: 'FAQs'),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildBreadcrumb(
+              "Help center > Property Management > ",
+              "Can I sublet my unit?",
+            ),
+            const SizedBox(height: 20),
+            Text(
+              "Can I sublet my unit?",
+              style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              "Subletting is permitted subject to Owner Approval and the terms of your lease.",
+              style: AppTextStyleSU.regular16(AppColors.primaryText)
+                  .copyWith(height: 1.4),
+            ),
+            const SizedBox(height: 28),
+            Text(
+              "Instructions",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+            ),
+            const SizedBox(height: 12),
+            _buildNumberedStep(1, const [
+              TextSpan(text: "You must submit a Sublet Request through the "),
+              TextSpan(
+                text: "Support Center",
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(text: "."),
+            ]),
+            _buildNumberedStep(2, const [
+              TextSpan(
+                  text:
+                      "Provide the Proposed Subtenant's contact info; they must pass the same Identity and Credit Verification as a standard tenant. You remain legally responsible for the lease and rent payments during the sublet period. A small administrative fee may apply for processing the new paperwork."),
+            ]),
+            const SizedBox(height: 24),
+            _buildActionLink("Go to Support Center"),
+            const SizedBox(height: 40),
+            _buildFooterSupport(context),
+            const SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBreadcrumb(String prefix, String current) {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: prefix,
+            style: AppTextStyleSU.regular14(AppColors.subTextColor2)
+                .copyWith(height: 1.4),
+          ),
+          TextSpan(
+            text: current,
+            style: AppTextStyleSU.regular14(AppColors.blueSegment)
+                .copyWith(height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNumberedStep(int number, List<InlineSpan> spans) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "$number. ",
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          ),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: spans,
+                style: AppTextStyleSU.regular16(AppColors.primaryText)
+                    .copyWith(height: 1.4),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionLink(String text) {
+    return GestureDetector(
+      onTap: () {},
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            text,
+            style: AppTextStyleSU.regular16(AppColors.blueSegment)
+                .copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(width: 6),
+          const Icon(Icons.open_in_new, size: 18, color: AppColors.blueSegment),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFooterSupport(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Did not find your answer? Write to us",
+          style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
+        ),
+        const SizedBox(height: 23),
+        GestureDetector(
+          onTap: () {},
+          child: Text(
+            "support@rypm.com",
+            style: AppTextStyleSU.regular14(AppColors.primaryColor)
+                .copyWith(fontWeight: FontWeight.w500),
+          ),
+        ),
+        const SizedBox(height: 24),
+        Text(
+          "Could not find your answer?",
+          style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
+        ),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: OutlinedButton(
+            onPressed: () {
+              NavigationService.navigateTo(AppRoutes.supportRequestsPage);
+            },
+            style: OutlinedButton.styleFrom(
+              backgroundColor: Colors.white,
+              side: const BorderSide(
+                color: AppColors.primaryColor,
+                width: 1.5,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: Text(
+              "Raise a ticket",
+              style: AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                  .copyWith(fontSize: 16),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

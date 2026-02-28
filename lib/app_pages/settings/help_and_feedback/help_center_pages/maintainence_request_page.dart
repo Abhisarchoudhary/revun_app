@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/account_detail_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -24,11 +25,15 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: "Help center > Stays & Maintenance > ",
-                    style: AppTextStyleSU.regular14(AppColors.subTextColor2).copyWith(height: 1.4),
+                    style: AppTextStyleSU.regular14(
+                      AppColors.subTextColor2,
+                    ).copyWith(height: 1.4),
                   ),
                   TextSpan(
                     text: "My maintenance request hasn't been answered yet.",
-                    style: AppTextStyleSU.regular14(AppColors.blueSegment).copyWith(height: 1.4),
+                    style: AppTextStyleSU.regular14(
+                      AppColors.blueSegment,
+                    ).copyWith(height: 1.4),
                   ),
                 ],
               ),
@@ -99,9 +104,7 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
                 text: "In progress",
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(
-                text: ": When service is in progress.",
-              ),
+              TextSpan(text: ": When service is in progress."),
             ]),
             _buildNumberedStep(4, const [
               TextSpan(
@@ -116,7 +119,12 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
             24.verticalSpace,
 
             // Action link (copied pattern from change password screen)
-            _buildActionLink("Change password"),
+            _buildActionLink("Change password", () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => AccountDetailPage()),
+              );
+            }),
 
             40.verticalSpace,
 
@@ -180,9 +188,12 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "$number. ",
-            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Text(
+              "$number. ",
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ),
           Expanded(
             child: Text.rich(
@@ -199,9 +210,11 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
     );
   }
 
-  Widget _buildActionLink(String text) {
+  Widget _buildActionLink(String text, VoidCallback onTap) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        onTap();
+      },
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -218,4 +231,3 @@ class MaintenanceRequestPendingPage extends StatelessWidget {
     );
   }
 }
-

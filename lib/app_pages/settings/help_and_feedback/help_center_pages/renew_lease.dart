@@ -149,9 +149,12 @@ class RenewLeasePage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "$number. ",
-            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Text(
+              "$number. ",
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ),
           Expanded(
             child: Text.rich(
