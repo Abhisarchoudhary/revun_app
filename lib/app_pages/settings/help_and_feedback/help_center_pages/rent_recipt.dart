@@ -44,7 +44,7 @@ class RentReceiptTaxSeasonPage extends StatelessWidget {
               "Where can I find my rent receipts for tax season?",
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
-            20.verticalSpace,
+            30.verticalSpace,
 
             // --- BODY PARAGRAPH ---
             Text(

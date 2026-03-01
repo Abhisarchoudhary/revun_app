@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/autopay_setup_cancel_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/document_vault_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/emergency_in_home_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/how_to_report_harassment_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/how_to_report_maintenance_issue_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/identity_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/list_property_homeswipe_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/maintainence_request_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/pay_rent_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/renew_lease.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/rent_recipt.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/stay_safe_meeting_roommate_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/sublet_unit_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/tenant_stops_paying_rent_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/view_financial_statement_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/wallet_add_withdraw_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -24,14 +35,16 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
   late final List<String> _commonTopics;
   late List<String> _filteredTopics;
   bool _showSuggestions = false;
+  bool _topicsExpanded = false;
 
   // Map common topics to a logical category.
   final Map<String, String> _topicCategory = {
     'How do I change my password or email?': 'Getting Started & Account',
     'How do I verify my identity?': 'Getting Started & Account',
+
     // Stay & Maintenance
-    'How do I pay my rent online?': 'Stay & Maintenance',
     'My maintenance request hasn\'t been answered yet.': 'Stay & Maintenance',
+    'How do I pay my rent online?': 'Stay & Maintenance',
     'How do I report a maintenance issue in my home?': 'Stay & Maintenance',
     // Document Vault & Privacy
     'What documents are required for the Document Vault?':
@@ -46,13 +59,13 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
     'How do I add or withdraw money from my Wallet?': 'Wallet & Payments',
     'How do I set up or cancel AutoPay for my rent?': 'Wallet & Payments',
     // Property Management
-    'Where can I find my rent receipts for tax season?': 'Property Management',
-    'How do I renew my lease or give notice to leave?': 'Property Management',
+    'Where can I find my rent receipts for tax season?': 'Stay & Maintenance',
+    'How do I renew my lease or give notice to leave?': 'Stay & Maintenance',
     'Can I sublet my unit?': 'Property Management',
     'How do I view my property\'s financial statement?': 'Property Management',
     'What happens if my tenant stops paying rent?': 'Property Management',
     'How do I list a new property on HomeSwipe?': 'Property Management',
-    'How do I list a new property on Revun?': 'Property Management',
+    // 'How do I list a new property on Revun?': 'Property Management',
   };
 
   @override
@@ -76,7 +89,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
       'How can I stay safe when meeting a potential roommate?',
       'How do I add or withdraw money from my Wallet?',
       'How do I set up or cancel AutoPay for my rent?',
-      'How do I list a new property on Revun?',
+      // 'How do I list a new property on Revun?',
     ];
     _filteredTopics = List<String>.from(_commonTopics);
   }
@@ -192,7 +205,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             ),
             if (_showSuggestions) _buildSearchSuggestions(),
             20.verticalSpace,
-            // 3. Common Topics Section
+            // 3. Common Topics Section (top 10 by default; expand to show all)
             Text(
               'Common topics',
               style: AppTextStyleSU.bold16(
@@ -200,17 +213,29 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             14.verticalSpace,
-            ..._filteredTopics.map(_buildLinkText),
+            ...(_topicsExpanded
+                    ? _filteredTopics
+                    : _filteredTopics.take(10).toList())
+                .map(_buildLinkText),
 
             const SizedBox(height: 20),
-            Center(
-              child: Text(
-                'View all topics',
-                style: AppTextStyleSU.bold14(
-                  AppColors.subTextColor2,
-                ).copyWith(fontWeight: FontWeight.w600),
+            if (_filteredTopics.length > 10)
+              Center(
+                child: InkWell(
+                  onTap: () {
+                    setState(() => _topicsExpanded = !_topicsExpanded);
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.h),
+                    child: Text(
+                      _topicsExpanded ? 'Show less' : 'View all topics',
+                      style: AppTextStyleSU.bold14(
+                        AppColors.subTextColor2,
+                      ).copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
               ),
-            ),
             const SizedBox(height: 40),
 
             // 4. Categories Section
@@ -263,15 +288,15 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             //   'Technical Support',
             //   'App bugs, Crashes, Data export',
             // ),
-            const SizedBox(height: 20),
-            Center(
-              child: Text(
-                'Load all categories',
-                style: AppTextStyleSU.regular14(
-                  AppColors.subTextColor2,
-                ).copyWith(fontWeight: FontWeight.w700),
-              ),
-            ),
+            // const SizedBox(height: 20),
+            // Center(
+            //   child: Text(
+            //     'Load all categories',
+            //     style: AppTextStyleSU.regular14(
+            //       AppColors.subTextColor2,
+            //     ).copyWith(fontWeight: FontWeight.w700),
+            //   ),
+            // ),
             const SizedBox(height: 40),
           ],
         ),
@@ -282,7 +307,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
   // Helper for the Blue Link Questions
   Widget _buildLinkText(String text) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 12.h),
+      padding: EdgeInsets.symmetric(vertical: 15.h),
       child: InkWell(
         onTap: () {
           _navigateToTopic(text);
@@ -313,7 +338,7 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
           bottomLeft: Radius.circular(8),
           bottomRight: Radius.circular(8),
         ),
-        border: Border.all(color: AppColors.backButtonBorderColor),
+        border: Border.all(color: AppColors.buttonDisabledColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
@@ -447,11 +472,18 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
         );
         break;
       case 'My maintenance request hasn\'t been answered yet.':
-      case 'How do I report a maintenance issue in my home?':
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => const MaintenanceRequestPendingPage(),
+          ),
+        );
+        break;
+      case 'How do I report a maintenance issue in my home?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const HowToReportMaintenanceIssuePage(),
           ),
         );
         break;
@@ -467,6 +499,88 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
           MaterialPageRoute(
             builder: (context) => const RentReceiptTaxSeasonPage(),
           ),
+        );
+        break;
+      case 'What should I do in case of an emergency in my home?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const EmergencyInHomePage()),
+        );
+        break;
+      case 'How do I report harassment or inappropriate behavior?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const HowToReportHarassmentPage(),
+          ),
+        );
+        break;
+      case 'How can I stay safe when meeting a potential roommate?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const StaySafeMeetingRoommatePage(),
+          ),
+        );
+        break;
+      case 'What happens if my tenant stops paying rent?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const TenantStopsPayingRentPage(),
+          ),
+        );
+        break;
+      case 'How do I view my property\'s financial statement?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ViewFinancialStatementPage(),
+          ),
+        );
+        break;
+      // case 'How do I list a new property on Revun?':
+      //   Navigator.push(
+      //     context,
+      //     MaterialPageRoute(
+      //       builder: (context) => const ListPropertyRevunPage(),
+      //     ),
+      //   );
+      //   break;
+      case 'How do I list a new property on HomeSwipe?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ListPropertyHomeSwipePage(),
+          ),
+        );
+        break;
+      case 'Can I sublet my unit?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const SubletUnitPage()),
+        );
+        break;
+      case 'How do I add or withdraw money from my Wallet?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const WalletAddWithdrawPage(),
+          ),
+        );
+        break;
+      case 'How do I set up or cancel AutoPay for my rent?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const AutoPaySetupCancelPage(),
+          ),
+        );
+        break;
+      case 'What documents are required for the Document Vault?':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const DocumentVaultPage()),
         );
         break;
       default:

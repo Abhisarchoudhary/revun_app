@@ -114,7 +114,7 @@ class ChangePasswordPage extends StatelessWidget {
             // Change Password Link
             _buildActionLink("Change password"),
 
-            20.verticalSpace,
+            24.verticalSpace,
 
             // --- TO CHANGE EMAIL SECTION ---
             Text(
@@ -262,9 +262,12 @@ class ChangePasswordPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "$number. ",
-            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Text(
+              "$number. ",
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ),
           Expanded(
             child: Text.rich(
@@ -311,7 +314,7 @@ class ChangePasswordPage extends StatelessWidget {
         children: [
           Text(
             text,
-            style: AppTextStyleSU.regular14(
+            style: AppTextStyleSU.regular16(
               AppColors.blueSegment,
             ).copyWith(fontWeight: FontWeight.w700),
           ),
