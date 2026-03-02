@@ -197,3 +197,13 @@ flutter:
           weight: 700
         - asset: assets/fonts/Helvetica-Bold.ttf
           weight: 900
+    - family: HelveticaNeue
+      fonts:
+        - asset: assets/fonts/HelveticaNeueLTW0545Light.otf
+          weight: 400
+        - asset: assets/fonts/HelveticaNeueLTW0555Roman.otf
+          weight: 500
+        - asset: assets/fonts/HelveticaNeueLTW0585Heavy.otf
+          weight: 700
+        - asset: assets/fonts/HelveticaNeueLTW0585Heavy.otf
+          weight: 900

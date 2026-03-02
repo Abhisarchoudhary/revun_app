@@ -113,15 +113,16 @@ class IncomingCallCubit extends Cubit<IncomingCallState> {
 
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => VideoCallScreen(
-          participant: caller,
-          isOutgoing: false,
-          videoClient: StreamVideo.instance,
-          callId: call.id,
-          existingCall: call,
-          autoAccept: true,
-          onDeclineWithMessage: onDeclineWithMessage,
-        ),
+        builder:
+            (_) => VideoCallScreen(
+              participant: caller,
+              isOutgoing: false,
+              videoClient: StreamVideo.instance,
+              callId: call.id,
+              existingCall: call,
+              autoAccept: true,
+              onDeclineWithMessage: onDeclineWithMessage,
+            ),
       ),
     );
   }
@@ -163,14 +164,16 @@ class IncomingCallCubit extends Cubit<IncomingCallState> {
     _activeCallTimer?.cancel();
     _activeCallSubscription?.cancel();
 
-    emit(state.copyWith(
-      activeCall: call,
-      activeCallParticipant: participant,
-      activeCallId: callId,
-      activeCallDurationSeconds: initialDurationSeconds,
-      isActiveCallGroup: isGroup,
-      activeCallGroupName: groupName,
-    ));
+    emit(
+      state.copyWith(
+        activeCall: call,
+        activeCallParticipant: participant,
+        activeCallId: callId,
+        activeCallDurationSeconds: initialDurationSeconds,
+        isActiveCallGroup: isGroup,
+        activeCallGroupName: groupName,
+      ),
+    );
 
     // Start the banner timer
     _activeCallTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -178,9 +181,11 @@ class IncomingCallCubit extends Cubit<IncomingCallState> {
         timer.cancel();
         return;
       }
-      emit(state.copyWith(
-        activeCallDurationSeconds: state.activeCallDurationSeconds + 1,
-      ));
+      emit(
+        state.copyWith(
+          activeCallDurationSeconds: state.activeCallDurationSeconds + 1,
+        ),
+      );
     });
 
     // Monitor call state for remote hangup
@@ -191,6 +196,20 @@ class IncomingCallCubit extends Cubit<IncomingCallState> {
     });
 
     log('IncomingCallCubit: Active call set: ${call.id}');
+  }
+
+  /// Clear the incoming call state while preserving active call state
+  void clearIncomingCall() {
+    emit(
+      IncomingCallState(
+        activeCall: state.activeCall,
+        activeCallParticipant: state.activeCallParticipant,
+        activeCallDurationSeconds: state.activeCallDurationSeconds,
+        isActiveCallGroup: state.isActiveCallGroup,
+        activeCallGroupName: state.activeCallGroupName,
+        activeCallId: state.activeCallId,
+      ),
+    );
   }
 
   /// Clear the active call (when call ends)
