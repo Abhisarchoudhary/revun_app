@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyleSU {
+  static const fontFamily = "Helvetica-Neue";
+
   static TextStyle _regular(
     double size,
     Color color, {
@@ -11,7 +13,7 @@ class AppTextStyleSU {
     return TextStyle(
       fontWeight: FontWeight.w400,
       fontStyle: FontStyle.normal,
-      fontFamily: "Helvetica",
+      fontFamily: fontFamily,
       fontSize: size.sp.toInt().toDouble(),
       height: textHeight ?? 1.sp,
       letterSpacing: 0,
@@ -27,7 +29,7 @@ class AppTextStyleSU {
     double? textHeight,
   }) {
     return TextStyle(
-      fontFamily: "Helvetica",
+      fontFamily: fontFamily,
       fontWeight: FontWeight.w500,
       fontSize: size.sp.toInt().toDouble(),
       height: textHeight ?? 1.sp,
@@ -44,7 +46,7 @@ class AppTextStyleSU {
     double? textHeight,
   }) {
     return TextStyle(
-      fontFamily: "Helvetica",
+      fontFamily: fontFamily,
       fontWeight: FontWeight.w700,
       fontSize: size.sp.toInt().toDouble(),
       height: textHeight ?? 1.sp,
@@ -61,7 +63,7 @@ class AppTextStyleSU {
     double? textHeight,
   }) {
     return TextStyle(
-      fontFamily: "Helvetica",
+      fontFamily: fontFamily,
       fontWeight: FontWeight.w700,
       fontSize: size.sp.toInt().toDouble(),
       height: textHeight ?? 1.sp,
