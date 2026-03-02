@@ -11,6 +11,7 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'custom_attachments/custom_attachment_types.dart';
 import 'custom_attachments/custom_attachment_widgets.dart';
+import 'voice_recording_message_player.dart';
 
 class CustomMessageWidget extends StatelessWidget {
   const CustomMessageWidget({
@@ -526,6 +527,15 @@ class CustomMessageWidget extends StatelessWidget {
           ),
         );
       }
+    }
+
+    for (final att in grouped.remove('voiceRecording') ?? <Attachment>[]) {
+      widgets.add(
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+          child: VoiceRecordingMessagePlayer(attachment: att, message: message),
+        ),
+      );
     }
 
     for (final att in grouped.remove('image') ?? <Attachment>[]) {

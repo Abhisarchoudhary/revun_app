@@ -107,6 +107,7 @@ dependencies:
   saver_gallery: ^4.1.0
   stream_video_flutter: ^1.2.3
   stream_chat_flutter: ^9.23.0
+  just_audio: ^0.10.5
   syncfusion_flutter_pdfviewer: ^32.2.3
   syncfusion_flutter_signaturepad: ^32.2.3
   syncfusion_flutter_pdf: ^32.2.3

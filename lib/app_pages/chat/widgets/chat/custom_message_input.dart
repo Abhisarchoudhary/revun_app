@@ -12,6 +12,7 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'attachment_picker_bottom_sheet.dart';
 import 'custom_attachments/custom_attachment_types.dart';
 import 'location_picker_screen.dart';
+import 'voice_recorder_widget.dart';
 
 class CustomMessageInput extends StatefulWidget {
   /// Callback when an attachment type is selected
@@ -72,6 +73,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
   final ImagePicker _imagePicker = ImagePicker();
   bool _hasText = false;
   bool _isSending = false;
+  bool _isRecording = false;
 
   @override
   void initState() {
@@ -520,8 +522,26 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
   }
 
   void _onVoicePressed() {
-    // TODO: Implement voice recording
-    debugPrint('Voice recording pressed');
+    _focusNode.unfocus();
+    setState(() => _isRecording = true);
+  }
+
+  Future<void> _onVoiceRecordingSend(Attachment attachment) async {
+    setState(() => _isRecording = false);
+    if (_isSending) return;
+    setState(() => _isSending = true);
+    try {
+      final channel = StreamChannel.of(context).channel;
+      await channel.sendMessage(Message(attachments: [attachment]));
+    } catch (e) {
+      debugPrint('Error sending voice recording: $e');
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+  }
+
+  void _onVoiceRecordingCancel() {
+    setState(() => _isRecording = false);
   }
 
   @override
@@ -548,22 +568,28 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
               _buildReplyPreview(),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (widget.editingMessage == null) ...[
-                    _buildAttachmentButton(),
-                    SizedBox(width: 12.w),
-                  ],
-                  Expanded(child: _buildTextField()),
-                  if (_hasText) ...[
-                    SizedBox(width: 12.w),
-                    widget.editingMessage != null
-                        ? _buildEditConfirmButton()
-                        : _buildSendButton(),
-                  ],
-                ],
-              ),
+              child:
+                  _isRecording
+                      ? VoiceRecorderWidget(
+                        onSend: _onVoiceRecordingSend,
+                        onCancel: _onVoiceRecordingCancel,
+                      )
+                      : Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          if (widget.editingMessage == null) ...[
+                            _buildAttachmentButton(),
+                            SizedBox(width: 12.w),
+                          ],
+                          Expanded(child: _buildTextField()),
+                          if (_hasText) ...[
+                            SizedBox(width: 12.w),
+                            widget.editingMessage != null
+                                ? _buildEditConfirmButton()
+                                : _buildSendButton(),
+                          ],
+                        ],
+                      ),
             ),
           ],
         ),
