@@ -134,10 +134,11 @@ class CustomMessageWidget extends StatelessWidget {
                             : MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      if (!isMyMessage) ...[
-                        _buildAvatarSlot(),
-                        SizedBox(width: 8.w),
-                      ],
+                      // NOTE: Avatar widget for other message
+                      // if (!isMyMessage) ...[
+                      //   _buildAvatarSlot(),
+                      //   SizedBox(width: 8.w),
+                      // ],
                       Flexible(child: _buildBubble(context)),
                     ],
                   ),
@@ -198,6 +199,8 @@ class CustomMessageWidget extends StatelessWidget {
     // Call messages get a special card-style bubble
     if (_isCallMessage) return _buildCallMessageBubble(context);
 
+    final showTail = !isMyMessage && !isLastUser;
+
     final borderRadius = BorderRadius.only(
       topLeft: Radius.circular(12.r),
       topRight: Radius.circular(12.r),
@@ -208,7 +211,7 @@ class CustomMessageWidget extends StatelessWidget {
     final bubbleColor =
         isBeingEdited ? Colors.white : AppColors.selectedBGColor;
 
-    final bubble = Container(
+    Widget bubble = Container(
       constraints: BoxConstraints(
         maxWidth: MediaQuery.of(context).size.width * 0.72,
       ),
@@ -251,6 +254,24 @@ class CustomMessageWidget extends StatelessWidget {
         ),
       ),
     );
+
+    // Add tail arrow for first message in a group from other user
+    if (showTail) {
+      bubble = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          bubble,
+          Positioned(
+            top: 14.h,
+            left: -6.w,
+            child: CustomPaint(
+              size: Size(6.w, 10.h),
+              painter: _BubbleArrowPainter(color: bubbleColor),
+            ),
+          ),
+        ],
+      );
+    }
 
     if (!message.pinned) return bubble;
 
@@ -737,4 +758,31 @@ class CustomMessageWidget extends StatelessWidget {
     if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
     return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
   }
+}
+
+class _BubbleArrowPainter extends CustomPainter {
+  final Color color;
+
+  _BubbleArrowPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint =
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.fill;
+
+    final path =
+        Path()
+          ..moveTo(size.width, 0)
+          ..lineTo(0, size.height / 2)
+          ..lineTo(size.width, size.height)
+          ..close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _BubbleArrowPainter oldDelegate) =>
+      color != oldDelegate.color;
 }

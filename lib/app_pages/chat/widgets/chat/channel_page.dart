@@ -1641,10 +1641,9 @@ class _ChannelPageState extends State<ChannelPage> {
 
     // Generate a unique call ID using channel ID
     // Sanitize channel ID: Stream Video only allows a-z, 0-9, _, -
-    final sanitizedChannelId =
-        channel.id!.replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '');
+    final uniqueIdentifier = Uuid().v4();
     final callId =
-        'call_${sanitizedChannelId}_${DateTime.now().millisecondsSinceEpoch}';
+        'call_${uniqueIdentifier}_${DateTime.now().millisecondsSinceEpoch}';
 
     Navigator.of(context).push(
       MaterialPageRoute(
