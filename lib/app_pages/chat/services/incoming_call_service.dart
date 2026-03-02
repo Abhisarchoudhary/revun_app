@@ -150,15 +150,18 @@ class IncomingCallService {
     final channelId = callState.custom['chatChannelId'] as String?;
 
     void sendDeclineMessage(String message) {
+      debugPrint(callState.toString());
       if (_chatClient == null || channelId == null) {
-        log(
+        debugPrint(
           'IncomingCallService: Cannot send decline message – no chat client or channel ID',
         );
         return;
       }
       final channel = _chatClient!.channel('messaging', id: channelId);
       channel.sendMessage(chat.Message(text: message));
-      log('IncomingCallService: Sent decline message to channel $channelId');
+      debugPrint(
+        'IncomingCallService: Sent decline message to channel $channelId',
+      );
     }
 
     // Get the chat channel for call history messages

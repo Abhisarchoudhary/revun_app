@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyleSU {
-  static const fontFamily = "Helvetica-Neue";
+  static const fontFamily = "HelveticaNeue";
 
   static TextStyle _regular(
     double size,
