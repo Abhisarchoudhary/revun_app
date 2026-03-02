@@ -319,6 +319,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
   /// End or decline the call
   Future<void> endCall() async {
     _stopCallTimer();
+    incomingCallCubit?.clearIncomingCall();
     incomingCallCubit?.clearActiveCall();
 
     // Send call history message for completed calls
@@ -350,6 +351,7 @@ class AudioCallCubit extends Cubit<AudioCallState> {
 
   /// Reject the call (for incoming calls)
   Future<void> rejectCall() async {
+    incomingCallCubit?.clearIncomingCall();
     try {
       if (state.call != null) {
         await state.call!.reject(reason: CallRejectReason.decline());

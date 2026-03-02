@@ -198,6 +198,20 @@ class IncomingCallCubit extends Cubit<IncomingCallState> {
     log('IncomingCallCubit: Active call set: ${call.id}');
   }
 
+  /// Clear the incoming call state while preserving active call state
+  void clearIncomingCall() {
+    emit(
+      IncomingCallState(
+        activeCall: state.activeCall,
+        activeCallParticipant: state.activeCallParticipant,
+        activeCallDurationSeconds: state.activeCallDurationSeconds,
+        isActiveCallGroup: state.isActiveCallGroup,
+        activeCallGroupName: state.activeCallGroupName,
+        activeCallId: state.activeCallId,
+      ),
+    );
+  }
+
   /// Clear the active call (when call ends)
   void clearActiveCall() {
     _activeCallTimer?.cancel();
