@@ -319,6 +319,8 @@ class ChatListTile extends StatelessWidget {
         return 'Sent a video';
       } else if (attachment.type == 'file') {
         return 'Sent a file';
+      } else {
+        return 'Attachment';
       }
     }
 
