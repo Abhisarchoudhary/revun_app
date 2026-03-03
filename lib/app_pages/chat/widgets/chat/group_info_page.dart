@@ -354,7 +354,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
         ),
         ...allMembers.map((member) {
           final isCurrentUser = member.userId == currentUser?.id;
-          final isOwner = member.channelRole == 'owner';
+          final isOwner = channel.createdBy?.id == currentUser?.id;
           final name = member.user?.name ?? member.userId ?? 'Unknown';
           final image = member.user?.image;
           final initials = getInitials(name);
