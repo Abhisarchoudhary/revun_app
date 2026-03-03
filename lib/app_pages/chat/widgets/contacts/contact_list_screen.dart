@@ -185,7 +185,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
           icon: Icons.dialpad,
           title: 'Call a number',
           onTap: () {
-            // TODO: Open dialer
+            NavigationService.navigateTo(AppRoutes.dialerScreen);
           },
         ),
       ],

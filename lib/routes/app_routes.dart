@@ -198,4 +198,5 @@ abstract class AppRoutes {
   static const supportRequestsPage = '/supportRequestsPage';
   static const walletPage = '/wallet_page';
   static const createContactScreen = '/createContactScreen';
+  static const dialerScreen = '/dialerScreen';
 }

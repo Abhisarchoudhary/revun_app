@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
+import 'package:rypm_app/app_pages/chat/cubit/twilio_voice/twilio_voice_cubit.dart';
+import 'package:rypm_app/app_pages/chat/widgets/twilio_voice/dialer_screen.dart';
 import 'package:rypm_app/app_pages/add_event/add_event_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
@@ -1238,6 +1240,15 @@ abstract class AppPages {
       case AppRoutes.createContactScreen:
         return MaterialPageRoute(
           builder: (_) => CreateContactScreen(),
+          settings: settings,
+        );
+      case AppRoutes.dialerScreen:
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) => TwilioVoiceCubit()..initialize(),
+                child: const DialerScreen(),
+              ),
           settings: settings,
         );
       default:

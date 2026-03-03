@@ -6,6 +6,9 @@ class ApiUrl {
 
   static String get baseUrl => domain + midUrl;
 
+  /// Voice API uses a different base path (NOT /api/v2)
+  static String get voiceBaseUrl => '$domain/api/voice';
+
   // static createAPIUrl(String endPoint) => baseUrl + endPoint;
 
   /// -------------------------  Property -------------------------

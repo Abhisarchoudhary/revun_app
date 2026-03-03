@@ -112,8 +112,14 @@ dependencies:
   syncfusion_flutter_signaturepad: ^32.2.3
   syncfusion_flutter_pdf: ^32.2.3
   flutter_markdown_plus: ^1.0.7
+  twilio_voice: ^0.3.2+2
 #  mapbox_maps_flutter:
 #  mapbox_maps_flutter_draw:
+
+dependency_overrides:
+  # twilio_voice requires js ^0.7.1 but flutter_secure_storage_web requires js ^0.6.3
+  # This override is safe since the app targets mobile only (not web)
+  js: ^0.7.1
 
 dev_dependencies:
   flutter_test:
