@@ -15,6 +15,7 @@ import 'calls_tab.dart';
 import 'channel_page.dart';
 import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
+import 'group_info_page.dart';
 import 'chat_list_tile.dart';
 import 'chat_search_screen.dart';
 
@@ -644,8 +645,8 @@ class _ChannelListPageState extends State<ChannelListPage>
 
     switch (value) {
       case 'group_info':
-        // TODO: Navigate to group info page
         _exitSelectionMode();
+        _navigateToGroupInfo(context, channel);
         break;
       case 'profile':
         // TODO: Navigate to user profile
@@ -804,6 +805,19 @@ class _ChannelListPageState extends State<ChannelListPage>
         Fluttertoast.showToast(msg: 'Failed to delete chat');
       }
     }
+  }
+
+  void _navigateToGroupInfo(BuildContext context, Channel channel) {
+    final client = StreamChat.of(context).client;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => StreamChat(
+          client: client,
+          child: GroupInfoPage(channel: channel),
+        ),
+      ),
+    );
   }
 
   void _navigateToSearch(BuildContext context) {
