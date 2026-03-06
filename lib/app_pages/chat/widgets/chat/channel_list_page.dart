@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat_search/chat_search_cubit.dart';
 import 'package:rypm_app/app_pages/chat/widgets/contacts/contact_list_screen.dart';
@@ -12,6 +13,9 @@ import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'calls_tab.dart';
 import 'channel_page.dart';
+import 'dialogs/delete_chat_dialog.dart';
+import 'dialogs/mute_notification_dialog.dart';
+import 'group_info_page.dart';
 import 'chat_list_tile.dart';
 import 'chat_search_screen.dart';
 
@@ -62,6 +66,7 @@ class _ChannelListPageState extends State<ChannelListPage>
     );
 
     _channelListController!.addListener(_onChannelListLoaded);
+    _channelListController!.addListener(_ensurePinnedChannelsFirst);
   }
 
   bool _blockedChannelsFetched = false;
@@ -80,6 +85,46 @@ class _ChannelListPageState extends State<ChannelListPage>
 
     _blockedChannelsFetched = true;
     _fetchBlockedUserChannels();
+  }
+
+  /// Ensures pinned channels always appear at the top of the list.
+  /// Uses an already-sorted check to prevent infinite listener loops.
+  void _ensurePinnedChannelsFirst() {
+    final controller = _channelListController;
+    if (controller == null) return;
+
+    try {
+      final channels = controller.currentItems;
+      if (channels.isEmpty) return;
+
+      final pinned = <Channel>[];
+      final unpinned = <Channel>[];
+
+      for (final channel in channels) {
+        if (channel.extraData['pinned'] == true) {
+          pinned.add(channel);
+        } else {
+          unpinned.add(channel);
+        }
+      }
+
+      // Nothing to reorder if no pinned channels
+      if (pinned.isEmpty) return;
+
+      // Check if already in correct order (all pinned before all unpinned)
+      final expectedOrder = [...pinned, ...unpinned];
+      bool needsSort = false;
+      for (int i = 0; i < channels.length; i++) {
+        if (channels[i].cid != expectedOrder[i].cid) {
+          needsSort = true;
+          break;
+        }
+      }
+
+      if (!needsSort) return;
+
+      controller.channels = expectedOrder;
+    } catch (_) {}
   }
 
   Future<void> _fetchBlockedUserChannels() async {
@@ -123,6 +168,7 @@ class _ChannelListPageState extends State<ChannelListPage>
   void dispose() {
     _tabController.dispose();
     _channelListController?.removeListener(_onChannelListLoaded);
+    _channelListController?.removeListener(_ensurePinnedChannelsFirst);
     _channelListController?.dispose();
     super.dispose();
   }
@@ -428,6 +474,18 @@ class _ChannelListPageState extends State<ChannelListPage>
     );
   }
 
+  bool _isSelectedChannelGroup() {
+    if (_selectedChannels.length != 1) return false;
+    final channel = _selectedChannels.first;
+    final currentUser = StreamChat.of(context).currentUser;
+    final otherMembers =
+        channel.state?.members
+            .where((m) => m.userId != currentUser?.id)
+            .toList() ??
+        [];
+    return otherMembers.length > 1;
+  }
+
   Widget _buildSelectionBar() {
     final count = _selectedChannelIds.length;
     final isSingle = count == 1;
@@ -463,85 +521,167 @@ class _ChannelListPageState extends State<ChannelListPage>
               borderRadius: BorderRadius.circular(12.r),
             ),
             offset: Offset(0, 48.h),
-            onSelected: (value) {
-              // TODO: Implement selection actions
-              _exitSelectionMode();
-            },
+            onSelected: (value) => _handleSelectionAction(value),
             itemBuilder:
                 (context) =>
                     isSingle
-                        ? [
-                          _buildPopupItem(
-                            icon: Icons.person_outline_rounded,
-                            svgPath: ImagePath.personOutlinedSvg,
-                            label: 'Profile',
-                            value: 'profile',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.notifications_off_outlined,
-                            svgPath: ImagePath.muteIcon,
-                            label: 'Mute',
-                            value: 'mute',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.mark_email_unread_outlined,
-                            svgPath: ImagePath.messageCheck,
-                            label: 'Mark as unread',
-                            value: 'mark_unread',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.push_pin_outlined,
-                            svgPath: ImagePath.pin,
-                            label: 'Pin to top',
-                            value: 'pin',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.delete_outline,
-                            svgPath: ImagePath.delete,
-                            label: 'Delete chat',
-                            value: 'delete',
-                          ),
-                          _buildPopupItem(
-                            label: 'Block',
-                            value: 'block',
-                            color: AppColors.errorColor,
-                          ),
-                          _buildPopupItem(
-                            label: 'Report',
-                            value: 'report',
-                            color: AppColors.errorColor,
-                          ),
-                        ]
-                        : [
-                          _buildPopupItem(
-                            icon: Icons.group_add_outlined,
-                            svgPath: ImagePath.personAdd,
-                            label: 'Create group chat',
-                            value: 'create_group',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.notifications_off_outlined,
-                            svgPath: ImagePath.muteIcon,
-                            label: 'Mute',
-                            value: 'mute',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.mark_email_unread_outlined,
-                            svgPath: ImagePath.messageCheck,
-                            label: 'Mark as unread',
-                            value: 'mark_unread',
-                          ),
-                          _buildPopupItem(
-                            icon: Icons.delete_outline,
-                            svgPath: ImagePath.delete,
-                            label: 'Delete chats',
-                            value: 'delete',
-                          ),
-                        ],
+                        ? _isSelectedChannelGroup()
+                            ? _buildGroupChatMenuItems()
+                            : _buildDirectChatMenuItems()
+                        : _buildMultiSelectMenuItems(),
           ),
         ],
       ),
     );
+  }
+
+  List<PopupMenuItem<String>> _buildGroupChatMenuItems() {
+    return [
+      _buildPopupItem(
+        svgPath: ImagePath.personOutlinedSvg,
+        label: 'Group info',
+        value: 'group_info',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.muteIcon,
+        label: 'Mute',
+        value: 'mute',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.messageCheck,
+        label: 'Mark as unread',
+        value: 'mark_unread',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.pin,
+        label: 'Pin to top',
+        value: 'pin',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.delete,
+        label: 'Delete chat',
+        value: 'delete',
+      ),
+      _buildPopupItem(
+        label: 'Report group',
+        value: 'report_group',
+        color: AppColors.errorColor,
+      ),
+    ];
+  }
+
+  List<PopupMenuItem<String>> _buildDirectChatMenuItems() {
+    return [
+      _buildPopupItem(
+        svgPath: ImagePath.personOutlinedSvg,
+        label: 'Profile',
+        value: 'profile',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.muteIcon,
+        label: 'Mute',
+        value: 'mute',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.messageCheck,
+        label: 'Mark as unread',
+        value: 'mark_unread',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.pin,
+        label: 'Pin to top',
+        value: 'pin',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.delete,
+        label: 'Delete chat',
+        value: 'delete',
+      ),
+      _buildPopupItem(
+        label: 'Block',
+        value: 'block',
+        color: AppColors.errorColor,
+      ),
+      _buildPopupItem(
+        label: 'Report',
+        value: 'report',
+        color: AppColors.errorColor,
+      ),
+    ];
+  }
+
+  List<PopupMenuItem<String>> _buildMultiSelectMenuItems() {
+    return [
+      _buildPopupItem(
+        svgPath: ImagePath.personAdd,
+        label: 'Create group chat',
+        value: 'create_group',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.muteIcon,
+        label: 'Mute',
+        value: 'mute',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.messageCheck,
+        label: 'Mark as unread',
+        value: 'mark_unread',
+      ),
+      _buildPopupItem(
+        svgPath: ImagePath.delete,
+        label: 'Delete chats',
+        value: 'delete',
+      ),
+    ];
+  }
+
+  void _handleSelectionAction(String value) {
+    if (_selectedChannels.isEmpty) {
+      _exitSelectionMode();
+      return;
+    }
+
+    final channel = _selectedChannels.first;
+
+    switch (value) {
+      case 'group_info':
+        _exitSelectionMode();
+        _navigateToGroupInfo(context, channel);
+        break;
+      case 'profile':
+        // TODO: Navigate to user profile
+        _exitSelectionMode();
+        break;
+      case 'mute':
+        _handleMute(channel);
+        _exitSelectionMode();
+        break;
+      case 'mark_unread':
+        _handleMarkUnread(channel);
+        _exitSelectionMode();
+        break;
+      case 'pin':
+        _handlePinToggle(channel);
+        _exitSelectionMode();
+        break;
+      case 'delete':
+        _handleDeleteChat(channel);
+        _exitSelectionMode();
+        break;
+      case 'block':
+        // TODO: Handle block user
+        _exitSelectionMode();
+        break;
+      case 'report':
+      case 'report_group':
+        // TODO: Handle report
+        _exitSelectionMode();
+        break;
+      case 'create_group':
+        // TODO: Handle create group chat
+        _exitSelectionMode();
+        break;
+    }
   }
 
   Widget _buildFilterChip(String label, int index) {
@@ -571,6 +711,110 @@ class _ChannelListPageState extends State<ChannelListPage>
               isSelected
                   ? AppTextStyleSU.bold16(AppColors.textWhiteColor)
                   : AppTextStyleSU.regular16(AppColors.primaryColor),
+        ),
+      ),
+    );
+  }
+
+  void _handleMute(Channel channel) async {
+    if (channel.isMuted) {
+      try {
+        await channel.unmute();
+        if (mounted) {
+          Fluttertoast.showToast(msg: 'Chat unmuted');
+        }
+      } catch (e) {
+        if (mounted) {
+          Fluttertoast.showToast(msg: 'Failed to unmute chat');
+        }
+      }
+      return;
+    }
+
+    final result = await showDialog<MuteDuration>(
+      context: context,
+      builder: (context) => const MuteNotificationDialog(),
+    );
+
+    if (result == null) return;
+
+    try {
+      await channel.mute(expiration: result.duration);
+      if (mounted) {
+        Fluttertoast.showToast(
+          msg: result == MuteDuration.forever
+              ? 'Chat muted'
+              : 'Chat muted for ${result.label}',
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to mute chat');
+      }
+    }
+  }
+
+  void _handleMarkUnread(Channel channel) async {
+    try {
+      final lastMessage = channel.state?.lastMessage;
+      if (lastMessage != null) {
+        await channel.markUnread(lastMessage.id);
+      }
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Marked as unread');
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to mark as unread');
+      }
+    }
+  }
+
+  void _handlePinToggle(Channel channel) async {
+    final isPinned = channel.extraData['pinned'] == true;
+    try {
+      await channel.updatePartial(set: {'pinned': !isPinned});
+      if (mounted) {
+        Fluttertoast.showToast(
+          msg: isPinned ? 'Unpinned' : 'Pinned to top',
+        );
+        _ensurePinnedChannelsFirst();
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to update pin');
+      }
+    }
+  }
+
+  void _handleDeleteChat(Channel channel) async {
+    final result = await showDialog<DeleteChatResult>(
+      context: context,
+      builder: (context) => const DeleteChatDialog(),
+    );
+
+    if (result == null) return;
+
+    try {
+      await channel.hide(clearHistory: true);
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Chat deleted');
+      }
+    } catch (e) {
+      if (mounted) {
+        Fluttertoast.showToast(msg: 'Failed to delete chat');
+      }
+    }
+  }
+
+  void _navigateToGroupInfo(BuildContext context, Channel channel) {
+    final client = StreamChat.of(context).client;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => StreamChat(
+          client: client,
+          child: GroupInfoPage(channel: channel),
         ),
       ),
     );

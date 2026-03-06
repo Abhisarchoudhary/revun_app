@@ -1454,4 +1454,6 @@ class ImagePath {
       '$_svgIconPath/star_circle_rounded.svg';
   static const String callReceived = '$_svgIconPath/call_received.svg';
   static const String videoCall = '$_svgIconPath/video_call.svg';
+  static const String calendar15 = '$_svgIconPath/calendar_15.svg';
+  static const String bellRinging = '$_svgIconPath/bell_ringing.svg';
 }
