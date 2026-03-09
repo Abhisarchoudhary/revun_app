@@ -2,13 +2,18 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:rypm_app/api/api_service/chat_services.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/contact_list/contact_list_cubit.dart';
 import 'package:rypm_app/app_pages/chat/cubit/contact_list/contact_list_state.dart';
 import 'package:rypm_app/app_pages/chat/model/contact_model.dart';
+import 'package:rypm_app/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/navigation.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class ContactListScreen extends StatelessWidget {
   const ContactListScreen({super.key});
@@ -31,11 +36,69 @@ class _ContactListScreenBody extends StatefulWidget {
 
 class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
   final TextEditingController _searchController = TextEditingController();
+  bool _isCreatingChannel = false;
 
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  Future<void> _onContactTap(ContactModel contact) async {
+    if (_isCreatingChannel) return;
+
+    setState(() => _isCreatingChannel = true);
+
+    try {
+      final chatState = context.read<ChatCubit>().state;
+      if (!chatState.isConnected || chatState.client == null) {
+        Fluttertoast.showToast(msg: 'Chat is not connected');
+        return;
+      }
+
+      // Create channel via backend API
+      // tenantId is auto-populated from JWT on the backend
+      final response = await ChatService.createChannel(
+        channelType: 'one_to_one',
+        userId: contact.id,
+      );
+
+      if (response == null || response.data == null) {
+        Fluttertoast.showToast(msg: 'Failed to create channel');
+        return;
+      }
+
+      final channelData = response.data!;
+
+      // Use the stream channel ID to open the channel via Stream SDK
+      final client = chatState.client!;
+      final channel = client.channel(
+        channelData.streamChannelType,
+        id: channelData.channelId,
+      );
+      await channel.watch();
+
+      if (!mounted) return;
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => StreamChat(
+            client: client,
+            child: StreamChannel(
+              channel: channel,
+              child: const ChannelPage(),
+            ),
+          ),
+        ),
+      );
+    } catch (e) {
+      Fluttertoast.showToast(msg: 'Failed to open chat');
+    } finally {
+      if (mounted) {
+        setState(() => _isCreatingChannel = false);
+      }
+    }
   }
 
   @override
@@ -224,9 +287,7 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
 
   Widget _buildContactTile(ContactModel contact) {
     return InkWell(
-      onTap: () {
-        // TODO: Handle contact tap
-      },
+      onTap: () => _onContactTap(contact),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
         child: Row(

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/api/api_service/chat_services.dart';
 import 'package:rypm_app/app_pages/chat/model/contact_model.dart';
 
 import 'contact_list_state.dart';
@@ -6,15 +7,26 @@ import 'contact_list_state.dart';
 class ContactListCubit extends Cubit<ContactListState> {
   ContactListCubit() : super(const ContactListState());
 
-  /// Initialize and load contacts
+  /// Load contacts from GET /chat/my-agents
   Future<void> loadContacts() async {
     emit(state.copyWith(status: ContactListStatus.loading));
 
     try {
-      // TODO: Replace with actual API call
-      await Future.delayed(const Duration(milliseconds: 500));
+      final response = await ChatService.getMyAgents();
 
-      final contacts = _getSampleContacts();
+      if (response == null || !response.success) {
+        emit(
+          state.copyWith(
+            status: ContactListStatus.error,
+            errorMessage: response?.message ?? 'Failed to load contacts',
+          ),
+        );
+        return;
+      }
+
+      final contacts =
+          response.data.map((agent) => ContactModel.fromAgent(agent)).toList();
+
       emit(
         state.copyWith(
           status: ContactListStatus.loaded,
@@ -81,79 +93,5 @@ class ContactListCubit extends Cubit<ContactListState> {
         filteredContacts: filteredContacts,
       ),
     );
-  }
-
-  /// Sample contacts data - replace with API response later
-  List<ContactModel> _getSampleContacts() {
-    return const [
-      // Favorites
-      ContactModel(
-        id: '1',
-        name: 'Amelia W',
-        avatarUrl: 'https://i.pravatar.cc/150?img=1',
-        isFavorite: true,
-      ),
-      ContactModel(
-        id: '2',
-        name: 'Bella F',
-        avatarUrl: 'https://i.pravatar.cc/150?img=2',
-        isFavorite: true,
-      ),
-      // A
-      ContactModel(
-        id: '3',
-        name: 'Aiden O',
-        avatarUrl: 'https://i.pravatar.cc/150?img=3',
-      ),
-      ContactModel(
-        id: '4',
-        name: 'Amelia W',
-        avatarUrl: 'https://i.pravatar.cc/150?img=4',
-      ),
-      ContactModel(
-        id: '5',
-        name: 'Asher S',
-        avatarUrl: 'https://i.pravatar.cc/150?img=5',
-      ),
-      // B
-      ContactModel(
-        id: '6',
-        name: 'Benny T',
-        avatarUrl: 'https://i.pravatar.cc/150?img=6',
-      ),
-      ContactModel(
-        id: '7',
-        name: 'Bella E',
-        avatarUrl: 'https://i.pravatar.cc/150?img=7',
-      ),
-      // C
-      ContactModel(
-        id: '8',
-        name: 'Charlie M',
-        avatarUrl: 'https://i.pravatar.cc/150?img=8',
-      ),
-      ContactModel(
-        id: '9',
-        name: 'Chloe R',
-        avatarUrl: 'https://i.pravatar.cc/150?img=9',
-      ),
-      // D
-      ContactModel(
-        id: '10',
-        name: 'Daniel K',
-        avatarUrl: 'https://i.pravatar.cc/150?img=10',
-      ),
-      // E
-      ContactModel(
-        id: '11',
-        name: 'Emma L',
-        avatarUrl: 'https://i.pravatar.cc/150?img=11',
-      ),
-      ContactModel(
-        id: '12',
-        name: 'Ethan P',
-        avatarUrl: 'https://i.pravatar.cc/150?img=12',
-      ),
-    ];
   }
 }
