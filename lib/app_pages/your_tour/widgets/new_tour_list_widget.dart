@@ -52,7 +52,6 @@ class NewTourListWidget extends StatelessWidget {
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
               child: Container(
-                height: 158.h,
                 width: MediaQuery.of(context).size.width,
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 decoration: BoxDecoration(color: AppColors.iconOverlayColor),
@@ -321,36 +320,37 @@ class NewTourListWidget extends StatelessWidget {
       case PropertyScheduleStatus.pending:
         return Row(
           children: [
-            if(timeDifference.inHours <= 24 && timeDifference.inHours >= 4)
+            if (timeDifference.inHours <= 24 && timeDifference.inHours >= 4)
               AppCommonButton(
-              height: 50.h,
-              backgroundColor: Colors.white,
-              borderWidth: 0,
-              padding: EdgeInsets.symmetric(horizontal: 34.w),
-              fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
-              borderRadius: BorderRadius.circular(16.r),
-              text: "Confirm",
-              onPressed: () async {
-                if(!isUserFaceVerified) {
-                  context.read<YourTourCubit>().updateTourDetail(tour);
-                  await showDialog(
-                  context: NavigationService.context,
-                  builder: (context) => ConfirmTourDialogWidget(),
-                  );
-                  return;
-                }
-                if (timeDifference.inHours >= 24 ||
-                    timeDifference.inHours <= 4) {
-                  showDialog(
-                    context: NavigationService.context,
-                    builder: (context) => DonnotMissTourWidget(date: tour.date),
-                  );
-                  return;
-                }
-                context.read<YourTourCubit>().confirmTour(tour, context);
-              },
-            )
-              else
+                height: 50.h,
+                backgroundColor: Colors.white,
+                borderWidth: 0,
+                padding: EdgeInsets.symmetric(horizontal: 34.w),
+                fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                borderRadius: BorderRadius.circular(16.r),
+                text: "Confirm",
+                onPressed: () async {
+                  if (!isUserFaceVerified) {
+                    context.read<YourTourCubit>().updateTourDetail(tour);
+                    await showDialog(
+                      context: NavigationService.context,
+                      builder: (context) => ConfirmTourDialogWidget(),
+                    );
+                    return;
+                  }
+                  if (timeDifference.inHours >= 24 ||
+                      timeDifference.inHours <= 4) {
+                    showDialog(
+                      context: NavigationService.context,
+                      builder:
+                          (context) => DonnotMissTourWidget(date: tour.date),
+                    );
+                    return;
+                  }
+                  context.read<YourTourCubit>().confirmTour(tour, context);
+                },
+              )
+            else
               AppCommonButton(
                 height: 50.h,
                 backgroundColor: Colors.white,
@@ -435,7 +435,11 @@ class NewTourListWidget extends StatelessWidget {
                   );
                 },
                 cancelAnywayTap: () {
-                  context.read<YourTourCubit>().cancelAnywayTap(tour.id!,tour.propertyId ?? staticPropertyID!, context);
+                  context.read<YourTourCubit>().cancelAnywayTap(
+                    tour.id!,
+                    tour.propertyId ?? staticPropertyID!,
+                    context,
+                  );
                 },
               ),
         );
