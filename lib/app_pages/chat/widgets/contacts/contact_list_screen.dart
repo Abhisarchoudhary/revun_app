@@ -56,11 +56,10 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
         return;
       }
 
-      // Create channel via backend API
-      // tenantId is auto-populated from JWT on the backend
-      final response = await ChatService.createChannel(
-        channelType: 'one_to_one',
-        userId: contact.id,
+      // Create or get one-to-one channel via backend API
+      final response = await ChatService.getOrCreateOneToOneChannel(
+        otherUserId: contact.id,
+        otherUserType: 'user',
       );
 
       if (response == null || response.data == null) {
@@ -83,16 +82,18 @@ class _ContactListScreenBodyState extends State<_ContactListScreenBody> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => StreamChat(
-            client: client,
-            child: StreamChannel(
-              channel: channel,
-              child: const ChannelPage(),
-            ),
-          ),
+          builder:
+              (_) => StreamChat(
+                client: client,
+                child: StreamChannel(
+                  channel: channel,
+                  child: const ChannelPage(),
+                ),
+              ),
         ),
       );
     } catch (e) {
+      debugPrint('Failed to open chat: $e');
       Fluttertoast.showToast(msg: 'Failed to open chat');
     } finally {
       if (mounted) {

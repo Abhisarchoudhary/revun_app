@@ -136,7 +136,12 @@ class _ChannelListPageState extends State<ChannelListPage>
           onPressed: () async {
             await Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ContactListScreen()),
+              MaterialPageRoute(
+                builder: (_) => BlocProvider.value(
+                  value: context.read<ChatCubit>(),
+                  child: const ContactListScreen(),
+                ),
+              ),
             );
             // Refresh channel list when returning from contact screen
             _channelListCubit?.refresh();

@@ -97,6 +97,7 @@ class ApiUrl {
   /// -------------------------  Chat -------------------------
   static String get chatToken => '/chat/token';
   static String get chatChannels => '/chat/channels';
+  static String get chatChannelsOneToOne => '/chat/channels/one-to-one';
   static String get chatMyAgents => '/chat/my-agents';
 
   /// -------------------------  Tenant Account -------------------------

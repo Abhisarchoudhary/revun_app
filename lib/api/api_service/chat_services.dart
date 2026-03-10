@@ -70,6 +70,23 @@ class ChatService {
     return null;
   }
 
+  static Future<CreateChannelResponseModel?> getOrCreateOneToOneChannel({
+    required String otherUserId,
+    required String otherUserType,
+  }) async {
+    final body = <String, dynamic>{
+      'otherUserId': otherUserId,
+      'otherUserType': otherUserType,
+    };
+
+    var data = await BaseService().post(ApiUrl.chatChannelsOneToOne, data: body);
+
+    if (data != null) {
+      return CreateChannelResponseModel.fromJson(data);
+    }
+    return null;
+  }
+
   static Future<AgentListResponseModel?> getMyAgents() async {
     var data = await BaseService().get(ApiUrl.chatMyAgents);
 
