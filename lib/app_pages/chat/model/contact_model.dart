@@ -1,26 +1,46 @@
+import 'package:rypm_app/app_pages/chat/model/channel_response_model.dart';
+
 class ContactModel {
   final String id;
   final String name;
   final String? avatarUrl;
+  final String? email;
+  final String? phoneNumber;
   final bool isFavorite;
 
   const ContactModel({
     required this.id,
     required this.name,
     this.avatarUrl,
+    this.email,
+    this.phoneNumber,
     this.isFavorite = false,
   });
+
+  /// Create from AgentData returned by GET /chat/my-agents
+  factory ContactModel.fromAgent(AgentData agent) {
+    return ContactModel(
+      id: agent.id,
+      name: agent.fullName.isNotEmpty ? agent.fullName : (agent.email ?? 'Agent'),
+      email: agent.email,
+      phoneNumber: agent.phoneNumber,
+    );
+  }
 
   ContactModel copyWith({
     String? id,
     String? name,
     String? avatarUrl,
+    String? email,
+    String? phoneNumber,
     bool? isFavorite,
   }) {
     return ContactModel(
       id: id ?? this.id,
       name: name ?? this.name,
       avatarUrl: avatarUrl ?? this.avatarUrl,
+      email: email ?? this.email,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
       isFavorite: isFavorite ?? this.isFavorite,
     );
   }

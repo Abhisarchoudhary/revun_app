@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/channel_list/channel_list_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/channel_list/channel_list_state.dart';
 import 'package:rypm_app/app_pages/chat/cubit/chat_search/chat_search_cubit.dart';
 import 'package:rypm_app/app_pages/chat/widgets/contacts/contact_list_screen.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -29,7 +31,7 @@ class ChannelListPage extends StatefulWidget {
 class _ChannelListPageState extends State<ChannelListPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  StreamChannelListController? _channelListController;
+  ChannelListCubit? _channelListCubit;
   int _selectedFilter = 0; // 0 = All, 1 = Unread
 
   // Selection mode state
@@ -49,127 +51,21 @@ class _ChannelListPageState extends State<ChannelListPage>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_channelListController == null) {
-      _initChannelListController();
+    if (_channelListCubit == null) {
+      _initChannelList();
     }
   }
 
-  void _initChannelListController() {
+  void _initChannelList() {
     final client = StreamChat.of(context).client;
-    final userId = StreamChat.of(context).currentUser!.id;
-
-    _channelListController = StreamChannelListController(
-      client: client,
-      filter: Filter.in_('members', [userId]),
-      channelStateSort: const [SortOption('last_message_at')],
-      eventHandler: _BlockAwareChannelListEventHandler(client),
-    );
-
-    _channelListController!.addListener(_onChannelListLoaded);
-    _channelListController!.addListener(_ensurePinnedChannelsFirst);
-  }
-
-  bool _blockedChannelsFetched = false;
-
-  void _onChannelListLoaded() {
-    if (_blockedChannelsFetched) return;
-    final controller = _channelListController;
-    if (controller == null) return;
-
-    // Wait until channels have loaded successfully
-    try {
-      controller.currentItems;
-    } catch (_) {
-      return;
-    }
-
-    _blockedChannelsFetched = true;
-    _fetchBlockedUserChannels();
-  }
-
-  /// Ensures pinned channels always appear at the top of the list.
-  /// Uses an already-sorted check to prevent infinite listener loops.
-  void _ensurePinnedChannelsFirst() {
-    final controller = _channelListController;
-    if (controller == null) return;
-
-    try {
-      final channels = controller.currentItems;
-      if (channels.isEmpty) return;
-
-      final pinned = <Channel>[];
-      final unpinned = <Channel>[];
-
-      for (final channel in channels) {
-        if (channel.extraData['pinned'] == true) {
-          pinned.add(channel);
-        } else {
-          unpinned.add(channel);
-        }
-      }
-
-      // Nothing to reorder if no pinned channels
-      if (pinned.isEmpty) return;
-
-      // Check if already in correct order (all pinned before all unpinned)
-      final expectedOrder = [...pinned, ...unpinned];
-      bool needsSort = false;
-      for (int i = 0; i < channels.length; i++) {
-        if (channels[i].cid != expectedOrder[i].cid) {
-          needsSort = true;
-          break;
-        }
-      }
-
-      if (!needsSort) return;
-
-      controller.channels = expectedOrder;
-    } catch (_) {}
-  }
-
-  Future<void> _fetchBlockedUserChannels() async {
-    final client = StreamChat.of(context).client;
-    final controller = _channelListController;
-    if (controller == null) return;
-
-    try {
-      final userId = client.state.currentUser?.id;
-      if (userId == null) return;
-
-      // Query hidden channels (blocked user channels are marked hidden)
-      final hiddenChannels =
-          await client
-              .queryChannels(
-                filter: Filter.and([
-                  Filter.in_('members', [userId]),
-                  Filter.equal('hidden', true),
-                ]),
-                channelStateSort: const [SortOption('last_message_at')],
-              )
-              .last;
-
-      if (hiddenChannels.isEmpty || !mounted) return;
-
-      final currentChannels = controller.currentItems;
-      final existingCids = currentChannels.map((c) => c.cid).toSet();
-
-      final channelsToAdd =
-          hiddenChannels.where((c) => !existingCids.contains(c.cid)).toList();
-
-      if (channelsToAdd.isNotEmpty) {
-        controller.channels = [...currentChannels, ...channelsToAdd];
-      }
-    } catch (_) {
-      // Best-effort — blocked user channels are optional
-    }
+    _channelListCubit = ChannelListCubit(client: client);
+    _channelListCubit!.loadChannels();
   }
 
   @override
   void dispose() {
     _tabController.dispose();
-    _channelListController?.removeListener(_onChannelListLoaded);
-    _channelListController?.removeListener(_ensurePinnedChannelsFirst);
-    _channelListController?.dispose();
+    _channelListCubit?.close();
     super.dispose();
   }
 
@@ -237,11 +133,19 @@ class _ChannelListPageState extends State<ChannelListPage>
         SizedBox(width: 8.w),
         _buildCircularIconButton(
           icon: Icons.add,
-          onPressed: () {
-            Navigator.push(
+          onPressed: () async {
+            await Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => ContactListScreen()),
+              MaterialPageRoute(
+                builder:
+                    (_) => BlocProvider.value(
+                      value: context.read<ChatCubit>(),
+                      child: const ContactListScreen(),
+                    ),
+              ),
             );
+            // Refresh channel list when returning from contact screen
+            _channelListCubit?.refresh();
           },
         ),
         SizedBox(width: 16.w),
@@ -262,12 +166,7 @@ class _ChannelListPageState extends State<ChannelListPage>
       child: Row(
         children: [
           if (svgPath != null)
-            SvgIcon(
-              assetPath: svgPath,
-              height: 20.sp,
-              width: 20.sp,
-              // color: itemColor,
-            )
+            SvgIcon(assetPath: svgPath, height: 20.sp, width: 20.sp)
           else if (icon != null)
             Icon(icon, size: 20.sp, color: itemColor)
           else
@@ -312,7 +211,6 @@ class _ChannelListPageState extends State<ChannelListPage>
             children: [
               SvgIcon(
                 assetPath: icon,
-
                 color:
                     isSelected
                         ? AppColors.primaryColor
@@ -346,57 +244,105 @@ class _ChannelListPageState extends State<ChannelListPage>
   Widget _buildChatsTab() {
     final client = StreamChat.of(context).client;
 
-    return Column(
-      children: [
-        _buildFilterChips(),
-        Expanded(
-          child: StreamChannelListView(
-            controller: _channelListController!,
-            separatorBuilder: (_, __, ___) => SizedBox(height: 6.h),
-            itemBuilder: (context, channels, index, defaultWidget) {
-              // On first item, check if any channel has unread messages
-              if (_selectedFilter == 1 && index == 0) {
-                final hasUnread = channels.any(
-                  (channel) => (channel.state?.unreadCount ?? 0) > 0,
-                );
-                if (!hasUnread) {
-                  // Return empty state for index 0, and SizedBox.shrink for rest
-                  return _buildNoUnreadState(context);
-                }
-              }
+    return BlocBuilder<ChannelListCubit, ChannelListState>(
+      bloc: _channelListCubit,
+      builder: (context, state) {
+        if (state.isLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-              final channel = channels[index];
+        if (state.status == ChannelListStatus.error) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Error loading chats',
+                  style: AppTextStyleSU.medium14(AppColors.secondaryText),
+                ),
+                SizedBox(height: 16.h),
+                ElevatedButton(
+                  onPressed: () => _channelListCubit?.loadChannels(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          );
+        }
 
-              // Filter for unread if selected
-              if (_selectedFilter == 1) {
-                final unreadCount = channel.state?.unreadCount ?? 0;
-                if (unreadCount == 0) {
-                  return const SizedBox.shrink();
-                }
-              }
+        final channels = state.streamChannels;
 
-              return ChatListTile(
-                channel: channel,
-                isSelected: _selectedChannelIds.contains(channel.id),
-                onTap:
-                    _isSelectionMode
-                        ? () => _toggleChannelSelection(channel)
-                        : () => _navigateToChannel(context, client, channel),
-                onLongPress:
-                    _isSelectionMode
-                        ? null
-                        : () => _enterSelectionMode(channel),
-              );
-            },
-            emptyBuilder: (context) => _buildEmptyState(context),
-            loadingBuilder:
-                (context) => const Center(child: CircularProgressIndicator()),
-            errorBuilder:
-                (context, error) =>
-                    Center(child: Text('Error loading chats: $error')),
-          ),
-        ),
-      ],
+        if (channels.isEmpty) {
+          return Column(
+            children: [
+              _buildFilterChips(),
+              Expanded(child: _buildEmptyState(context)),
+            ],
+          );
+        }
+
+        // Apply unread filter
+        final displayChannels =
+            _selectedFilter == 1
+                ? channels
+                    .where((ch) => (ch.state?.unreadCount ?? 0) > 0)
+                    .toList()
+                : channels;
+
+        // Sort: pinned first, then by last_message_at
+        final sorted = List<Channel>.from(displayChannels);
+        sorted.sort((a, b) {
+          final aPinned = a.extraData['pinned'] == true;
+          final bPinned = b.extraData['pinned'] == true;
+          if (aPinned && !bPinned) return -1;
+          if (!aPinned && bPinned) return 1;
+          final aTime = a.lastMessageAt ?? a.createdAt;
+          final bTime = b.lastMessageAt ?? b.createdAt;
+          if (aTime == null && bTime == null) return 0;
+          if (aTime == null) return 1;
+          if (bTime == null) return -1;
+          return bTime.compareTo(aTime);
+        });
+
+        return Column(
+          children: [
+            _buildFilterChips(),
+            Expanded(
+              child:
+                  _selectedFilter == 1 && sorted.isEmpty
+                      ? _buildNoUnreadState(context)
+                      : RefreshIndicator(
+                        onRefresh: () => _channelListCubit!.refresh(),
+                        child: ListView.separated(
+                          itemCount: sorted.length,
+                          separatorBuilder: (_, __) => SizedBox(height: 6.h),
+                          itemBuilder: (context, index) {
+                            final channel = sorted[index];
+                            return ChatListTile(
+                              channel: channel,
+                              isSelected: _selectedChannelIds.contains(
+                                channel.id,
+                              ),
+                              onTap:
+                                  _isSelectionMode
+                                      ? () => _toggleChannelSelection(channel)
+                                      : () => _navigateToChannel(
+                                        context,
+                                        client,
+                                        channel,
+                                      ),
+                              onLongPress:
+                                  _isSelectionMode
+                                      ? null
+                                      : () => _enterSelectionMode(channel),
+                            );
+                          },
+                        ),
+                      ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -408,13 +354,10 @@ class _ChannelListPageState extends State<ChannelListPage>
   }
 
   Widget _buildNoUnreadState(BuildContext context) {
-    var deviceHeight = MediaQuery.of(context).size.height;
-
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(height: deviceHeight * 0.2),
           SvgIcon(
             assetPath: ImagePath.chatIcon,
             color: AppColors.lightText,
@@ -429,7 +372,6 @@ class _ChannelListPageState extends State<ChannelListPage>
           SizedBox(height: 8.h),
           Text(
             "Start a new conversation to get started",
-            // style: TextStyle(fontSize: 14.sp, color: AppColors.lightText),
             style: AppTextStyleSU.regular16(AppColors.primaryColor),
           ),
         ],
@@ -742,9 +684,10 @@ class _ChannelListPageState extends State<ChannelListPage>
       await channel.mute(expiration: result.duration);
       if (mounted) {
         Fluttertoast.showToast(
-          msg: result == MuteDuration.forever
-              ? 'Chat muted'
-              : 'Chat muted for ${result.label}',
+          msg:
+              result == MuteDuration.forever
+                  ? 'Chat muted'
+                  : 'Chat muted for ${result.label}',
         );
       }
     } catch (e) {
@@ -775,10 +718,7 @@ class _ChannelListPageState extends State<ChannelListPage>
     try {
       await channel.updatePartial(set: {'pinned': !isPinned});
       if (mounted) {
-        Fluttertoast.showToast(
-          msg: isPinned ? 'Unpinned' : 'Pinned to top',
-        );
-        _ensurePinnedChannelsFirst();
+        Fluttertoast.showToast(msg: isPinned ? 'Unpinned' : 'Pinned to top');
       }
     } catch (e) {
       if (mounted) {
@@ -799,6 +739,7 @@ class _ChannelListPageState extends State<ChannelListPage>
       await channel.hide(clearHistory: true);
       if (mounted) {
         Fluttertoast.showToast(msg: 'Chat deleted');
+        _channelListCubit?.refresh();
       }
     } catch (e) {
       if (mounted) {
@@ -812,10 +753,11 @@ class _ChannelListPageState extends State<ChannelListPage>
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => StreamChat(
-          client: client,
-          child: GroupInfoPage(channel: channel),
-        ),
+        builder:
+            (_) => StreamChat(
+              client: client,
+              child: GroupInfoPage(channel: channel),
+            ),
       ),
     );
   }
@@ -863,54 +805,5 @@ class _ChannelListPageState extends State<ChannelListPage>
             ),
       ),
     );
-  }
-}
-
-/// Custom event handler that keeps blocked user channels visible in the list.
-///
-/// When a user is blocked, Stream Chat hides the 1-on-1 channel and fires a
-/// `channel.hidden` event. The default handler removes it from the list.
-/// This handler skips removal if the channel was hidden due to blocking.
-class _BlockAwareChannelListEventHandler with StreamChannelListEventHandler {
-  _BlockAwareChannelListEventHandler(this._client);
-
-  final StreamChatClient _client;
-
-  @override
-  void onChannelHidden(Event event, StreamChannelListController controller) {
-    final channelCid = event.cid ?? event.channel?.cid;
-    if (channelCid == null) {
-      super.onChannelHidden(event, controller);
-      return;
-    }
-
-    // Check if this channel's other member is blocked
-    final currentUser = _client.state.currentUser;
-    final blockedUserIds = currentUser?.blockedUserIds ?? [];
-    if (blockedUserIds.isEmpty) {
-      super.onChannelHidden(event, controller);
-      return;
-    }
-
-    final channels = controller.currentItems;
-    final channel = channels.where((c) => c.cid == channelCid).firstOrNull;
-
-    if (channel != null) {
-      final otherMembers =
-          channel.state?.members
-              .where((m) => m.userId != currentUser?.id)
-              .toList() ??
-          [];
-      final isBlockedUserChannel =
-          otherMembers.isNotEmpty &&
-          blockedUserIds.contains(otherMembers.first.userId);
-
-      if (isBlockedUserChannel) {
-        // Keep blocked user channels in the list — don't remove
-        return;
-      }
-    }
-
-    super.onChannelHidden(event, controller);
   }
 }
