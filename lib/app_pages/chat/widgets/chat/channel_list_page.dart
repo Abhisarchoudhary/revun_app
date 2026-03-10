@@ -137,10 +137,11 @@ class _ChannelListPageState extends State<ChannelListPage>
             await Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => BlocProvider.value(
-                  value: context.read<ChatCubit>(),
-                  child: const ContactListScreen(),
-                ),
+                builder:
+                    (_) => BlocProvider.value(
+                      value: context.read<ChatCubit>(),
+                      child: const ContactListScreen(),
+                    ),
               ),
             );
             // Refresh channel list when returning from contact screen
@@ -165,11 +166,7 @@ class _ChannelListPageState extends State<ChannelListPage>
       child: Row(
         children: [
           if (svgPath != null)
-            SvgIcon(
-              assetPath: svgPath,
-              height: 20.sp,
-              width: 20.sp,
-            )
+            SvgIcon(assetPath: svgPath, height: 20.sp, width: 20.sp)
           else if (icon != null)
             Icon(icon, size: 20.sp, color: itemColor)
           else
@@ -285,11 +282,12 @@ class _ChannelListPageState extends State<ChannelListPage>
         }
 
         // Apply unread filter
-        final displayChannels = _selectedFilter == 1
-            ? channels
-                .where((ch) => (ch.state?.unreadCount ?? 0) > 0)
-                .toList()
-            : channels;
+        final displayChannels =
+            _selectedFilter == 1
+                ? channels
+                    .where((ch) => (ch.state?.unreadCount ?? 0) > 0)
+                    .toList()
+                : channels;
 
         // Sort: pinned first, then by last_message_at
         final sorted = List<Channel>.from(displayChannels);
@@ -310,30 +308,37 @@ class _ChannelListPageState extends State<ChannelListPage>
           children: [
             _buildFilterChips(),
             Expanded(
-              child: _selectedFilter == 1 && sorted.isEmpty
-                  ? _buildNoUnreadState(context)
-                  : RefreshIndicator(
-                      onRefresh: () => _channelListCubit!.refresh(),
-                      child: ListView.separated(
-                        itemCount: sorted.length,
-                        separatorBuilder: (_, __) => SizedBox(height: 6.h),
-                        itemBuilder: (context, index) {
-                          final channel = sorted[index];
-                          return ChatListTile(
-                            channel: channel,
-                            isSelected:
-                                _selectedChannelIds.contains(channel.id),
-                            onTap: _isSelectionMode
-                                ? () => _toggleChannelSelection(channel)
-                                : () =>
-                                    _navigateToChannel(context, client, channel),
-                            onLongPress: _isSelectionMode
-                                ? null
-                                : () => _enterSelectionMode(channel),
-                          );
-                        },
+              child:
+                  _selectedFilter == 1 && sorted.isEmpty
+                      ? _buildNoUnreadState(context)
+                      : RefreshIndicator(
+                        onRefresh: () => _channelListCubit!.refresh(),
+                        child: ListView.separated(
+                          itemCount: sorted.length,
+                          separatorBuilder: (_, __) => SizedBox(height: 6.h),
+                          itemBuilder: (context, index) {
+                            final channel = sorted[index];
+                            return ChatListTile(
+                              channel: channel,
+                              isSelected: _selectedChannelIds.contains(
+                                channel.id,
+                              ),
+                              onTap:
+                                  _isSelectionMode
+                                      ? () => _toggleChannelSelection(channel)
+                                      : () => _navigateToChannel(
+                                        context,
+                                        client,
+                                        channel,
+                                      ),
+                              onLongPress:
+                                  _isSelectionMode
+                                      ? null
+                                      : () => _enterSelectionMode(channel),
+                            );
+                          },
+                        ),
                       ),
-                    ),
             ),
           ],
         );
@@ -349,13 +354,10 @@ class _ChannelListPageState extends State<ChannelListPage>
   }
 
   Widget _buildNoUnreadState(BuildContext context) {
-    var deviceHeight = MediaQuery.of(context).size.height;
-
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(height: deviceHeight * 0.2),
           SvgIcon(
             assetPath: ImagePath.chatIcon,
             color: AppColors.lightText,
@@ -682,9 +684,10 @@ class _ChannelListPageState extends State<ChannelListPage>
       await channel.mute(expiration: result.duration);
       if (mounted) {
         Fluttertoast.showToast(
-          msg: result == MuteDuration.forever
-              ? 'Chat muted'
-              : 'Chat muted for ${result.label}',
+          msg:
+              result == MuteDuration.forever
+                  ? 'Chat muted'
+                  : 'Chat muted for ${result.label}',
         );
       }
     } catch (e) {
@@ -715,9 +718,7 @@ class _ChannelListPageState extends State<ChannelListPage>
     try {
       await channel.updatePartial(set: {'pinned': !isPinned});
       if (mounted) {
-        Fluttertoast.showToast(
-          msg: isPinned ? 'Unpinned' : 'Pinned to top',
-        );
+        Fluttertoast.showToast(msg: isPinned ? 'Unpinned' : 'Pinned to top');
       }
     } catch (e) {
       if (mounted) {
@@ -752,10 +753,11 @@ class _ChannelListPageState extends State<ChannelListPage>
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => StreamChat(
-          client: client,
-          child: GroupInfoPage(channel: channel),
-        ),
+        builder:
+            (_) => StreamChat(
+              client: client,
+              child: GroupInfoPage(channel: channel),
+            ),
       ),
     );
   }
