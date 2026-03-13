@@ -977,28 +977,43 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.keyAccessPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => KeyAccessPage(),
+          builder: (_) => KeyAccessPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.keysProvidedPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => KeysProvidedPage(),
+          builder: (_) => KeysProvidedPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.uploadImageForKeysPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => UploadImageForKeysPage(),
+          builder: (_) => UploadImageForKeysPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.lockboxPhotoPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => LockboxPhotoPage(),
+          builder: (_) => LockboxPhotoPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.setPricingPage:
+        final bool isEditMode =
+            (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
+            false;
         return MaterialPageRoute(
-          builder: (_) => SetPricingPage(),
+          builder: (_) => SetPricingPage(isEditMode: isEditMode),
           settings: settings,
         );
       case AppRoutes.creditReportWidget:

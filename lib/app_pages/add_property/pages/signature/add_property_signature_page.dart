@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
@@ -9,6 +11,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/api/api_service/property_services.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 
 class AddPropertySignaturePage extends StatefulWidget {
   const AddPropertySignaturePage({super.key});
@@ -252,14 +257,83 @@ class _AddPropertySignaturePageState extends State<AddPropertySignaturePage> {
           AppCommonButtonContainer(
             text: "Next",
             height: 50.h,
-            onPressed: () {
-              context.read<AddPropertyCubit>().initKeyAccess();
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const KeyAccessPage(),
-                ),
-              );
+            onPressed: () async {
+              final cubit = context.read<AddPropertyCubit>();
+              final propertyId = cubit.state.propertyId;
+
+              if (isApiIntegrationDone) {
+                // Try all three pads — use whichever has strokes
+                ui.Image? image;
+
+                // 1. Bottom drawing pad (primary)
+                final bottomPaths = _signatureKey.currentState?.toPathList();
+                if (bottomPaths != null && bottomPaths.isNotEmpty) {
+                  image = await _signatureKey.currentState?.toImage(pixelRatio: 3.0);
+                }
+
+                // 2. Signature option in top card
+                if (image == null) {
+                  final sigPaths = _signatureOptionKey.currentState?.toPathList();
+                  if (sigPaths != null && sigPaths.isNotEmpty) {
+                    image = await _signatureOptionKey.currentState?.toImage(pixelRatio: 3.0);
+                  }
+                }
+
+                // 3. Initials option in top card
+                if (image == null) {
+                  final initPaths = _initialsKey.currentState?.toPathList();
+                  if (initPaths != null && initPaths.isNotEmpty) {
+                    image = await _initialsKey.currentState?.toImage(pixelRatio: 3.0);
+                  }
+                }
+
+                if (image == null) {
+                  ShowAppMessage.showToast(
+                    "Please draw your signature before proceeding.",
+                    type: ToastType.error,
+                  );
+                  return;
+                }
+
+                // Composite the signature onto a white background
+                final recorder = ui.PictureRecorder();
+                final canvas = Canvas(recorder);
+                final paint = Paint()..color = Colors.white;
+                canvas.drawRect(
+                  Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+                  paint,
+                );
+                canvas.drawImage(image, Offset.zero, Paint());
+                final picture = recorder.endRecording();
+                final composited = await picture.toImage(image.width, image.height);
+
+                final byteData = await composited.toByteData(format: ui.ImageByteFormat.png);
+                if (byteData == null) return;
+
+                final bytes = byteData.buffer.asUint8List();
+                final base64String = "data:image/png;base64,${base64Encode(bytes)}";
+
+                if (propertyId != null) {
+                  cubit.showLoadingDialog();
+                  final result = await PropertyServices.signDocument(
+                    propertyId: propertyId,
+                    signatureData: base64String,
+                  );
+                  if (context.mounted) Navigator.pop(context); // dismiss loading
+
+                  if (result == null) return;
+                }
+              }
+
+              if (context.mounted) {
+                cubit.initKeyAccess();
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const KeyAccessPage(),
+                  ),
+                );
+              }
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,

@@ -563,13 +563,9 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                         text: widget.isEditMode ? "Save" : "Next",
                         isDisabled: isDisabled(),
                         onPressed: () {
-                          if (widget.isEditMode) {
-                            Navigator.pop(context);
-                          } else {
-                            context
-                                .read<AddPropertyCubit>()
-                                .onAddPropertySave();
-                          }
+                          context.read<AddPropertyCubit>().onAddPropertySave(
+                            isEditMode: widget.isEditMode,
+                          );
                         },
                         borderRadius: BorderRadius.circular(16.r),
                       );

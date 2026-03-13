@@ -63,6 +63,7 @@ class ApiUrl {
   static String getTourSlotsUrl(String propertyId) =>
       '/tour-scheduling/$propertyId/available-slots';
   static String get tourScheduleAvailableDaysUrl => '/tour-scheduling/available-days';
+  static String get signDocumentUrl => '/properties2/sign-document';
 
   static String getUserDetailsUrl = '/tour-scheduling';
   static String fetchTourAndTaskList = '/tour-scheduling/scheduled';

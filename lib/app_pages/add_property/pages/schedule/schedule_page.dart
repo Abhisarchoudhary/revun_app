@@ -6,6 +6,8 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
 
 class SchedulePage extends StatefulWidget {
@@ -239,6 +241,9 @@ class _SchedulePageState extends State<SchedulePage> {
             onPressed:
                 _isFormValid
                     ? () {
+                      final meetingPref = _selectedOption == 0 ? "Voice Call" : "Video Call";
+                      context.read<AddPropertyCubit>().setMeetingPreference(meetingPref);
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(

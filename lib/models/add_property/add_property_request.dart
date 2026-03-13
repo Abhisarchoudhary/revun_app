@@ -1,4 +1,3 @@
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 
 class AddPropertyRequest {
   String? propertyId;
@@ -10,11 +9,25 @@ class AddPropertyRequest {
   String? province;
   String? country;
   String? postalCode;
+  String? unitNumber;
+  String? listingType;
+  String? featuredService;
+  String? meetingPreference;
+  String? ownership;
+  String? companyName;
+  String? corporationNumber;
+  String? taxId;
+  String? companyPhoneNumber;
+  String? companyWebsite;
+  String? companyLocation;
+  String? companyLatitude;
+  String? companyLongitude;
   String? bedrooms;
   double? bathrooms;
   int? parkingGarage;
   int? squareFeet;
   int? price;
+  bool? utilities;
   String? latitude;
   String? longitude;
   String? currency;
@@ -41,11 +54,25 @@ class AddPropertyRequest {
     this.province,
     this.country,
     this.postalCode,
+    this.unitNumber,
+    this.listingType,
+    this.featuredService,
+    this.meetingPreference,
+    this.ownership,
+    this.companyName,
+    this.corporationNumber,
+    this.taxId,
+    this.companyPhoneNumber,
+    this.companyWebsite,
+    this.companyLocation,
+    this.companyLatitude,
+    this.companyLongitude,
     this.bedrooms,
     this.bathrooms,
     this.parkingGarage,
     this.squareFeet,
     this.price,
+    this.utilities,
     this.latitude,
     this.longitude,
     this.currency,
@@ -70,16 +97,29 @@ class AddPropertyRequest {
     if (propertyType != null) data["property_type"] = propertyType;
     if (houseType != null) data["house_type"] = houseType;
     if (address != null) data["address"] = address;
-    if (streetAddress != null) data["street_address"] = streetAddress;
+    if (unitNumber != null) data["unit_no"] = unitNumber;
     if (city != null) data["city"] = city;
     if (province != null) data["province"] = province;
     if (country != null) data["country"] = country;
     if (postalCode != null) data["postal_code"] = postalCode;
+    if (listingType != null) data["listing_type"] = listingType;
+    if (featuredService != null) data["featured_service"] = featuredService;
+    if (meetingPreference != null) data["meeting_preference"] = meetingPreference;
+    if (ownership != null) data["ownership"] = ownership;
+    if (companyName != null) data["company_name"] = companyName;
+    if (corporationNumber != null) data["corporation_number"] = corporationNumber;
+    if (taxId != null) data["tax_id"] = taxId;
+    if (companyPhoneNumber != null) data["company_phone_number"] = companyPhoneNumber;
+    if (companyWebsite != null) data["company_website"] = companyWebsite;
+    if (companyLocation != null) data["company_location"] = companyLocation;
+    if (companyLatitude != null) data["company_latitude"] = companyLatitude;
+    if (companyLongitude != null) data["company_longitude"] = companyLongitude;
     if (bedrooms != null) data["bedrooms"] = bedrooms;
     if (bathrooms != null) data["bathrooms"] = bathrooms;
     if (parkingGarage != null) data["parking_garage"] = parkingGarage;
     if (squareFeet != null) data["square_feet"] = squareFeet;
     if (price != null) data["price"] = price;
+    if (utilities != null) data["utilities"] = utilities;
     if (latitude != null) data["latitude"] = latitude;
     if (longitude != null) data["longitude"] = longitude;
     if (currency != null) data["currency"] = currency;
@@ -395,7 +435,7 @@ class PropertyKeys {
   String? lockboxZoomedPhotoUrl;
   int? totalKeySets;
   String? keysPhotoUrl;
-  KeysData? keysData;
+  Map<String, int>? keysData;
 
   PropertyKeys({
     this.keyAccessType,
@@ -418,83 +458,19 @@ class PropertyKeys {
     if (lockboxZoomedPhotoUrl != null) data["lockbox_zoomed_photo_url"] = lockboxZoomedPhotoUrl;
     if (totalKeySets != null) data["total_key_sets"] = totalKeySets;
     if (keysPhotoUrl != null) data["keys_photo_url"] = keysPhotoUrl;
-    if (keysData != null) data["keys_data"] = keysData?.toJson();
+    
+    if (keysData != null && keysData!.isNotEmpty) {
+      final Map<String, dynamic> dynamicKeys = {};
+      keysData!.forEach((key, quantity) {
+        dynamicKeys[key] = {"quantity": quantity};
+      });
+      data["keys_data"] = dynamicKeys;
+    }
     
     return data;
   }
 }
 
-class KeysData {
-  BackDoor? frontDoor;
-  BackDoor? backDoor;
-  BackDoor? sideDoor;
-  BackDoor? bedroomDoor;
-  BackDoor? mailbox;
-  BackDoor? pool;
-  BackDoor? elevator;
-  BackDoor? laundryRoom;
-  BackDoor? garage;
-
-  KeysData({
-    this.frontDoor,
-    this.backDoor,
-    this.sideDoor,
-    this.bedroomDoor,
-    this.mailbox,
-    this.pool,
-    this.elevator,
-    this.laundryRoom,
-    this.garage,
-  });
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = {};
-    
-    if (frontDoor != null) data["front_door"] = frontDoor?.toJson();
-    if (backDoor != null) data["back_door"] = backDoor?.toJson();
-    if (sideDoor != null) data["side_door"] = sideDoor?.toJson();
-    if (bedroomDoor != null) data["bedroom_door"] = bedroomDoor?.toJson();
-    if (mailbox != null) data["mailbox"] = mailbox?.toJson();
-    if (pool != null) data["pool"] = pool?.toJson();
-    if (elevator != null) data["elevator"] = elevator?.toJson();
-    if (laundryRoom != null) data["laundry_room"] = laundryRoom?.toJson();
-    if (garage != null) data["garage"] = garage?.toJson();
-    
-    return data;
-  }
-}
-
-class BackDoor {
-  int? quantity;
-  List<LocationElement>? locations;
-
-  BackDoor({this.quantity, this.locations});
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = {};
-    
-    if (quantity != null) data["quantity"] = quantity;
-    if (locations != null) data["locations"] = List<dynamic>.from(locations!.map((x) => x.toJson()));
-    
-    return data;
-  }
-}
-
-class LocationElement {
-  KeyLocation? location;
-  int? quantity;
-
-  LocationElement({this.location, this.quantity});
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = {};
-    
-    if (location != null) data["location"] = location?.displayName;
-    if (quantity != null) data["quantity"] = quantity;
-    
-    return data;
-  }
-}
 
 class RoomDetail {
   String? type;

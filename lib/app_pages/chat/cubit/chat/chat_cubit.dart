@@ -61,7 +61,7 @@ class ChatCubit extends Cubit<ChatState> {
           info: stream_video.UserInfo(id: tokenData.userId, name: displayName),
         ),
         userToken: tokenData.token,
-        options: const stream_video.StreamVideoOptions(
+        options: stream_video.StreamVideoOptions(
           keepConnectionsAliveWhenInBackground: true,
         ),
       );

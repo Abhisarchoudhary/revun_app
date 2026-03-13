@@ -496,10 +496,19 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
           AppCommonButtonContainer(
             text: widget.isEditMode ? "Save" : "Next",
             height: 50.h,
-            onPressed: () {
+            onPressed: () async {
               if (isValid) {
                 if (widget.isEditMode) {
-                  Navigator.pop(context);
+                  final success =
+                      await context
+                          .read<AddPropertyCubit>()
+                          .submitFullProperty();
+                  if (success && context.mounted) {
+                    Navigator.of(context).popUntil((route) {
+                      return route.isFirst ||
+                          route.settings.name == 'EditPropertyDetailsPage';
+                    });
+                  }
                 } else {
                   // Navigate to Ownership page
                   Navigator.push(

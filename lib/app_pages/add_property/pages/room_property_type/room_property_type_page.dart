@@ -1,6 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -236,6 +238,9 @@ class _RoomPropertyTypePageState extends State<RoomPropertyTypePage> {
             height: 50.h,
             onPressed: isValid
                 ? () {
+                    final selectedType = _propertyTypes[_selectedIndex!].name;
+                    context.read<AddPropertyCubit>().setRoomPropertyType(selectedType);
+
                     // Navigate to Pin Your Property page with unit number field
                     Navigator.push(
                       context,

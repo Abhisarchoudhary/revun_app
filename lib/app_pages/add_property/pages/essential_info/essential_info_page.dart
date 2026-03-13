@@ -509,7 +509,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
                           propertyType.contains('Coach') ||
                           propertyType == 'Condominium' ||
                           propertyType.contains('Apartment');
-                      // Navigate to next step
+                      // Always navigate to ParkingStoragePage as it is part of Essential Info
                       Navigator.push(
                         context,
                         MaterialPageRoute(

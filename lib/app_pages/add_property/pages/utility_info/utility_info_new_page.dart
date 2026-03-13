@@ -9,7 +9,6 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 
 class UtilityItem {
@@ -488,14 +487,13 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                 _isFormValid
                     ? () {
                       if (widget.isEditMode) {
-                        Navigator.pop(context);
+                        context
+                            .read<AddPropertyCubit>()
+                            .utilitiesInfoSaveClicked(isEditMode: true);
                       } else {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const AddMoreDetailsPage(),
-                          ),
-                        );
+                        context
+                            .read<AddPropertyCubit>()
+                            .utilitiesInfoSaveClicked(isEditMode: false);
                       }
                     }
                     : () {},

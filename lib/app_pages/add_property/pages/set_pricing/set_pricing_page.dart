@@ -14,7 +14,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class SetPricingPage extends StatefulWidget {
-  const SetPricingPage({super.key});
+  final bool isEditMode;
+
+  const SetPricingPage({super.key, this.isEditMode = false});
 
   @override
   State<SetPricingPage> createState() => _SetPricingPageState();
@@ -196,7 +198,9 @@ class _SetPricingPageState extends State<SetPricingPage> {
                     onPressed: () {
                       context
                           .read<AddPropertyCubit>()
-                          .setPricingPageSaveClicked();
+                          .setPricingPageSaveClicked(
+                            isEditMode: widget.isEditMode,
+                          );
                     },
                     borderRadius: BorderRadius.circular(16.r),
                   );

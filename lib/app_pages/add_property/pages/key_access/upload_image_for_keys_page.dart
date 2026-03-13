@@ -17,7 +17,9 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class UploadImageForKeysPage extends StatefulWidget {
-  const UploadImageForKeysPage({super.key});
+  final bool isEditMode;
+
+  const UploadImageForKeysPage({super.key, this.isEditMode = false});
 
   @override
   State<UploadImageForKeysPage> createState() => _UploadImageForKeysPageState();
@@ -148,7 +150,9 @@ class _UploadImageForKeysPageState extends State<UploadImageForKeysPage> {
                   onPressed: () {
                     context
                         .read<AddPropertyCubit>()
-                        .uploadImageForKeysSaveClicked();
+                        .uploadImageForKeysSaveClicked(
+                          isEditMode: widget.isEditMode,
+                        );
                   },
                   borderRadius: BorderRadius.circular(16.r),
                 ),

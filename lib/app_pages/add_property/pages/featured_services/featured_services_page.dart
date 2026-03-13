@@ -6,6 +6,8 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/schedule/schedule_page.dart';
 
 class FeaturedServicesPage extends StatefulWidget {
@@ -366,6 +368,12 @@ class _FeaturedServicesPageState extends State<FeaturedServicesPage> {
             height: 50.h,
             onPressed: _isFormValid
                 ? () {
+                    // Collect selected titles and join with comma
+                    final selectedTitles = _selectedServices.map((idx) => _services[idx].title).toList();
+                    final formattedString = selectedTitles.join(', ');
+
+                    context.read<AddPropertyCubit>().setFeaturedService(formattedString);
+
                     Navigator.push(
                       context,
                       MaterialPageRoute(

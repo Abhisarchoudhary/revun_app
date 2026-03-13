@@ -227,37 +227,49 @@ class _KeysProvidedPageState extends State<KeysProvidedPage> {
                       text: widget.isEditMode ? "Save" : "Next",
                       height: 50.h,
                       isDisabled: false,
-                      onPressed: () {
+                      onPressed: () async {
                         if (widget.isEditMode) {
-                          Navigator.of(context).popUntil((route) {
-                            return route.isFirst ||
-                                route.settings.name ==
-                                    'EditPropertyDetailsPage';
-                          });
+                          final success =
+                              await context
+                                  .read<AddPropertyCubit>()
+                                  .submitFullProperty();
+                          if (success && context.mounted) {
+                            Navigator.of(context).popUntil((route) {
+                              return route.isFirst ||
+                                  route.settings.name ==
+                                      'EditPropertyDetailsPage';
+                            });
+                          }
                         } else {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => BottomNavigationBarView(
-                                    initialIndex: 4,
-                                    pages: [
-                                      PropertiesView(),
-                                      Center(
-                                        child: Text("Page in under build..."),
-                                      ),
-                                      Center(
-                                        child: Text("Page in under build..."),
-                                      ),
-                                      ChatView(),
-                                      PropertyDashboardPage(),
-                                    ],
-                                    onPageLoadDialog:
-                                        (context) =>
-                                            const PropertyListedDialog(),
-                                  ),
-                            ),
-                          );
+                          final success =
+                              await context
+                                  .read<AddPropertyCubit>()
+                                  .submitFullProperty();
+                          if (success && mounted) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (context) => BottomNavigationBarView(
+                                      initialIndex: 4,
+                                      pages: [
+                                        PropertiesView(),
+                                        Center(
+                                          child: Text("Page in under build..."),
+                                        ),
+                                        Center(
+                                          child: Text("Page in under build..."),
+                                        ),
+                                        ChatView(),
+                                        PropertyDashboardPage(),
+                                      ],
+                                      onPageLoadDialog:
+                                          (context) =>
+                                              const PropertyListedDialog(),
+                                    ),
+                              ),
+                            );
+                          }
                         }
                       },
                       borderRadius: BorderRadius.circular(16.r),

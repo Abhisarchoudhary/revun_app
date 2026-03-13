@@ -235,6 +235,21 @@ class PropertyServices {
     return data;
   }
 
+  static Future<Map<String, dynamic>?> signDocument({
+    required String propertyId,
+    required String signatureData,
+  }) async {
+    var data = await BaseService().post(
+      ApiUrl.signDocumentUrl,
+      data: {
+        "property_id": propertyId,
+        "signature_data": signatureData,
+        "document_type": "property_listing",
+      },
+    );
+    return data;
+  }
+
   static Future<Map<String, dynamic>?> uploadPropertyImages({
     required List<String> filePaths,
     required String propertyId,

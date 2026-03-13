@@ -232,6 +232,10 @@ class _OwnershipPageState extends State<OwnershipPage> {
             text: "Next",
             height: 50.h,
             onPressed: () {
+              final ownershipName =
+                  _selectedOption == 0 ? "Personally Owned" : "Company Owned";
+              context.read<AddPropertyCubit>().setOwnership(ownershipName);
+
               if (_selectedOption == 0) {
                 Navigator.push(
                   context,

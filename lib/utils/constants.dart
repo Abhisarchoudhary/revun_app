@@ -20,6 +20,9 @@ bool isGetPreApprovedTileTapped = false;
 
 bool isUserFaceVerified = false;
 
+// Flag to toggle API calls during the Add Property flow
+bool isApiIntegrationDone = false;
+
 enum ApiResponseState { loading, success, error, noData }
 
 enum PropertyScheduleStatus { pending, confirmed, cancelled, completed }
@@ -947,42 +950,15 @@ final List serviceList = [
     'title': 'Repairs & Install',
     'image': ImagePath.serviceImage,
     'serviceList': [
-      {
-        'title': "Plumbing",
-        'image': ImagePath.serviceImage,
-      },
-      {
-        'title': "Electrical",
-        'image': ImagePath.serviceImage,
-      },
-      {
-        'title': "Hot Water Tank",
-        'image': ImagePath.serviceImage,
-      },
-      {
-        'title': "Appliances",
-        'image': ImagePath.serviceImage,
-      },
-      {
-        'title': "Drain Issues",
-        'image': ImagePath.serviceImage,
-      },
-    ]
+      {'title': "Plumbing", 'image': ImagePath.serviceImage},
+      {'title': "Electrical", 'image': ImagePath.serviceImage},
+      {'title': "Hot Water Tank", 'image': ImagePath.serviceImage},
+      {'title': "Appliances", 'image': ImagePath.serviceImage},
+      {'title': "Drain Issues", 'image': ImagePath.serviceImage},
+    ],
   },
-  {
-    'title': 'Electrical & Plumbing',
-    'image': ImagePath.serviceImage,
-  },
-  {
-    'title': 'Heating & Cooling',
-    'image': ImagePath.serviceImage,
-  },
-  {
-    'title': 'Cleaning & Exterior',
-    'image': ImagePath.serviceImage,
-  },
-  {
-    'title': 'Inspection & Safety',
-    'image': ImagePath.serviceImage,
-  },
+  {'title': 'Electrical & Plumbing', 'image': ImagePath.serviceImage},
+  {'title': 'Heating & Cooling', 'image': ImagePath.serviceImage},
+  {'title': 'Cleaning & Exterior', 'image': ImagePath.serviceImage},
+  {'title': 'Inspection & Safety', 'image': ImagePath.serviceImage},
 ];

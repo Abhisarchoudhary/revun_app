@@ -5,6 +5,8 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/featured_services/featured_services_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/set_monthly_rent/set_monthly_rent_page.dart';
 
@@ -264,6 +266,9 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
             text: "Next",
             height: 50.h,
             onPressed: () {
+              final listingType = _selectedOption == 0 ? "List on MLS & other platforms" : "Book a consultation";
+              context.read<AddPropertyCubit>().setListingType(listingType);
+
               if (_selectedOption == 1) {
                 // Book a consultation → Featured Services
                 Navigator.push(

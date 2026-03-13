@@ -344,14 +344,21 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
             height: 50.h,
             onPressed:
                 _isFormValid
-                    ? () {
+                    ? () async {
                       if (widget.isEditMode) {
-                        // Pop back to EditPropertyDetailsPage (2 pages: EssentialInfo + ParkingStorage)
-                        Navigator.of(context).popUntil((route) {
-                          // Pop until we reach the EditPropertyDetailsPage
-                          return route.isFirst ||
-                              route.settings.name == 'EditPropertyDetailsPage';
-                        });
+                        final success =
+                            await context
+                                .read<AddPropertyCubit>()
+                                .submitFullProperty();
+                        if (success && context.mounted) {
+                          // Pop back to EditPropertyDetailsPage (2 pages: EssentialInfo + ParkingStorage)
+                          Navigator.of(context).popUntil((route) {
+                            // Pop until we reach the EditPropertyDetailsPage
+                            return route.isFirst ||
+                                route.settings.name ==
+                                    'EditPropertyDetailsPage';
+                          });
+                        }
                       } else {
                         Navigator.push(
                           context,

@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/api/api_service/tour_and_task_services.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/schedule/schedule_confirmation_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/models/tour_and_task/create_tour_model.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'dart:developer';
+import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -30,52 +37,52 @@ class PickDateTimePage extends StatefulWidget {
 }
 
 class _PickDateTimePageState extends State<PickDateTimePage> {
-  // Selected date index (0-3 for the 4 future days)
+  // Selected date index
   int? _selectedDateIndex;
 
-  // Selected time
-  String? _selectedTime;
+  // Selected time slot
+  AvailableTimeSlot? _selectedTimeSlot;
 
-  // Generate future 4 days starting from today
-  late List<DateTime> _futureDates;
-
-  // Available time slots
-  final List<String> _timeSlots = [
-    '9 AM',
-    '9:30 AM',
-    '10 AM',
-    '10:30 AM',
-    '11 AM',
-    '11:30 AM',
-    '12 PM',
-    '12:30 PM',
-    '1 PM',
-    '1:30 PM',
-    '2 PM',
-  ];
+  bool _isLoading = true;
+  TourSlotsData? _tourSlotsData;
 
   @override
   void initState() {
     super.initState();
-    _generateFutureDates();
+    _fetchDates();
   }
 
-  void _generateFutureDates() {
-    final tomorrow = DateTime.now().add(const Duration(days: 1)); // Start from tomorrow
-    _futureDates = List.generate(4, (index) => tomorrow.add(Duration(days: index)));
+  Future<void> _fetchDates() async {
+    final cubit = context.read<AddPropertyCubit>();
+    if (cubit.state.propertyId != null) {
+      final response = await TourAndTaskServices.fetchTourSlots(cubit.state.propertyId!);
+      if (mounted) {
+        setState(() {
+          _tourSlotsData = response?.data;
+          _isLoading = false;
+        });
+      }
+    } else {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   String get _appBarTitle => 'Schedule';
 
   String get _monthYear {
-    if (_futureDates.isNotEmpty) {
-      return DateFormat('MMMM yyyy').format(_futureDates.first);
+    if (_tourSlotsData?.availableDatesList != null && _tourSlotsData!.availableDatesList!.isNotEmpty) {
+      final firstDate = _tourSlotsData!.availableDatesList!.first.availableDate;
+      if (firstDate != null) {
+        return DateFormat('MMMM yyyy').format(firstDate);
+      }
     }
     return '';
   }
 
   bool get _isFormValid {
-    return _selectedDateIndex != null && _selectedTime != null;
+    return _selectedDateIndex != null && _selectedTimeSlot != null;
   }
 
   @override
@@ -114,7 +121,12 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
                 ),
                 32.verticalSpace,
                 // Date Selection Row
-                _buildDateSelector(),
+                if (_isLoading)
+                  const Center(child: CircularProgressIndicator())
+                else if (_tourSlotsData?.availableDatesList == null || _tourSlotsData!.availableDatesList!.isEmpty)
+                  const Center(child: Text("No available dates Found"))
+                else
+                  _buildDateSelector(),
               ],
             ),
           ),
@@ -136,21 +148,22 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
               ),
             ),
             // Scrollable Time Slots
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: ListView.separated(
-                  padding: EdgeInsets.only(bottom: 24.h),
-                  itemCount: _timeSlots.length,
-                  separatorBuilder: (context, index) => 12.verticalSpace,
-                  itemBuilder: (context, index) {
-                    final time = _timeSlots[index];
-                    final isSelected = _selectedTime == time;
-                    return _buildTimeSlotItem(time: time, isSelected: isSelected);
-                  },
+            if (_tourSlotsData?.availableDatesList != null && _tourSlotsData!.availableDatesList!.isNotEmpty)
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: ListView.separated(
+                    padding: EdgeInsets.only(bottom: 24.h),
+                    itemCount: _tourSlotsData!.availableDatesList![_selectedDateIndex!].availableTimeSlotsList?.length ?? 0,
+                    separatorBuilder: (context, index) => 12.verticalSpace,
+                    itemBuilder: (context, index) {
+                      final timeSlot = _tourSlotsData!.availableDatesList![_selectedDateIndex!].availableTimeSlotsList![index];
+                      final isSelected = _selectedTimeSlot == timeSlot;
+                      return _buildTimeSlotItem(timeSlot: timeSlot, isSelected: isSelected);
+                    },
+                  ),
                 ),
               ),
-            ),
           ] else ...[
             const Spacer(),
           ],
@@ -208,10 +221,11 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
   }
 
   Widget _buildDateSelector() {
+    final dates = _tourSlotsData!.availableDatesList!;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: List.generate(4, (index) {
-        final date = _futureDates[index];
+      children: List.generate(dates.length > 4 ? 4 : dates.length, (index) {
+        final date = dates[index].availableDate!;
         final isSelected = _selectedDateIndex == index;
         return _buildDateCard(
           date: date,
@@ -220,7 +234,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
             setState(() {
               _selectedDateIndex = index;
               // Reset time selection when date changes
-              _selectedTime = null;
+              _selectedTimeSlot = null;
             });
           },
         );
@@ -301,13 +315,13 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
   }
 
   Widget _buildTimeSlotItem({
-    required String time,
+    required AvailableTimeSlot timeSlot,
     required bool isSelected,
   }) {
     return GestureDetector(
       onTap: () {
         setState(() {
-          _selectedTime = time;
+          _selectedTimeSlot = timeSlot;
         });
       },
       child: Container(
@@ -326,7 +340,7 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
         ),
         child: Center(
           child: Text(
-            time,
+            timeSlot.formattedTimeDisplay ?? timeSlot.slotStartTime ?? '',
             style: AppTextStyleSU.semiBold16(
               AppColors.primaryColor,
               textHeight: 1.0,
@@ -350,23 +364,61 @@ class _PickDateTimePageState extends State<PickDateTimePage> {
           AppCommonButtonContainer(
             text: "Next",
             height: 50.h,
-            onPressed: () {
+            onPressed: () async {
               if (_isFormValid) {
                 // Get selected date and time
-                final selectedDate = _futureDates[_selectedDateIndex!];
-                final selectedTime = _selectedTime!;
-                // Navigate to Schedule Confirmation page
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ScheduleConfirmationPage(
-                      callType: widget.callType,
-                      callImagePath: widget.callImagePath,
-                      selectedDate: selectedDate,
-                      selectedTime: selectedTime,
+                final selectedDate = _selectedTimeSlot!.slotDatetime ?? _tourSlotsData!.availableDatesList![_selectedDateIndex!].availableDate!;
+                final selectedTime = _selectedTimeSlot!.formattedTimeDisplay ?? _selectedTimeSlot!.slotStartTime ?? '';
+                final agentId = _selectedTimeSlot!.assignedAgentId;
+
+                final cubit = context.read<AddPropertyCubit>();
+                cubit.showLoadingDialog();
+
+                try {
+                  // Make the API Call on Next
+                  if (isApiIntegrationDone) {
+                    final propertyId = cubit.state.propertyId;
+                    
+                    if (propertyId != null) {
+                      final createTourRequest = CreateTourRequest(
+                        propertyId: propertyId,
+                        date: selectedDate,
+                        typeOfTour: 'virtual', // hardcoded per request
+                        agentId: agentId,
+                      );
+                      await TourAndTaskServices.createTour(createTourRequest);
+                    }
+                  }
+
+                } catch (e) {
+                  log("Error creating tour on next: $e");
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("Failed to schedule tour slot.")),
+                    );
+                  }
+                } finally {
+                  // Close the loading dialog
+                  if (context.mounted) {
+                    Navigator.of(context, rootNavigator: true).pop();
+                  }
+                }
+
+                if (context.mounted) {
+                  // Navigate to Schedule Confirmation page
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ScheduleConfirmationPage(
+                        callType: widget.callType,
+                        callImagePath: widget.callImagePath,
+                        selectedDate: selectedDate,
+                        selectedTime: selectedTime,
+                        agentId: agentId,
+                      ),
                     ),
-                  ),
-                );
+                  );
+                }
               }
             },
             borderRadius: BorderRadius.circular(16.r),

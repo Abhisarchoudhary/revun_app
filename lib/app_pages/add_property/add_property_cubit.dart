@@ -19,6 +19,7 @@ import 'package:rypm_app/models/add_property/add_tour_schedule_request.dart';
 import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
 class AddPropertyCubit extends Cubit<AddPropertyState> {
@@ -326,8 +327,17 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     emit(state.copyWith(companyDetailsState: const CompanyDetailsState()));
   }
 
-  void onAddPropertySave() {
-    NavigationService.navigateTo(AppRoutes.essentialInfoPage);
+  Future<void> onAddPropertySave({bool isEditMode = false}) async {
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      NavigationService.navigateTo(AppRoutes.essentialInfoPage);
+    }
   }
 
   /// ADD PROPERTY FLOW METHODS - END
@@ -415,52 +425,82 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  Future<void> essentialInfoSaveButtonPressed() async {
+  void setListingType(String type) {
+    emit(state.copyWith(listingType: type));
+  }
+
+  void setFeaturedService(String service) {
+    emit(state.copyWith(featuredService: service));
+  }
+
+  void setMeetingPreference(String pref) {
+    emit(state.copyWith(meetingPreference: pref));
+  }
+
+  void setRoomPropertyType(String roomType) {
+    emit(state.copyWith(roomPropertyType: roomType));
+  }
+
+  void setOwnership(String type) {
+    emit(state.copyWith(ownership: type));
+  }
+
+  Future<void> essentialInfoSaveButtonPressed({bool isEditMode = false}) async {
     try {
       // Show loading dialog
       showLoadingDialog();
 
-      // TODO: API temporarily disabled for testing
-      // Call API to add property
-      // final response = await PropertyServices.addProperty(
-      //   request: AddPropertyRequest(
-      //     propertyType: state.selectedPropertyType!.value,
-      //     houseType: state.selectedPartOfHouse!.displayName,
-      //     address: state.addPropertyData!.streetAddress!,
-      //     streetAddress: state.addPropertyData!.streetAddress!,
-      //     city: state.addPropertyData!.city!,
-      //     province: state.addPropertyData!.province!,
-      //     postalCode: state.addPropertyData!.postalCode!,
-      //     country: state.addPropertyData!.country!,
-      //     latitude: state.addPropertyData!.lat!,
-      //     longitude: state.addPropertyData!.lng!,
-      //     bedrooms: state.essentialInfoData!.selectedNumberOfBedrooms!,
-      //     bathrooms: double.parse(
-      //       state.essentialInfoData!.selectedNumberOfBathrooms!,
-      //     ),
-      //     squareFeet: int.parse(state.essentialInfoData!.squareFeet!),
-      //     availableDate: state.essentialInfoData!.availableDate!.toUtc(),
-      //     parkingGarage: int.parse(
-      //       state.essentialInfoData!.selectedNumberOfParking!,
-      //     ),
-      //     lockerStorage: int.parse(
-      //       state.essentialInfoData!.selectedNumberOfLocker!,
-      //     ),
-      //   ),
-      // );
-      // final propertyID = response["data"]["property"]["id"];
-
-      // Mock property ID for testing
-      final propertyID =
-          "mock-property-id-${DateTime.now().millisecondsSinceEpoch}";
-      emit(state.copyWith(propertyId: propertyID));
+      if (isApiIntegrationDone) {
+        final response = await PropertyServices.addProperty(
+          request: AddPropertyRequest(
+            propertyType: state.selectedPropertyType!.value,
+            houseType: state.selectedPartOfHouse!.displayName,
+            address: state.addPropertyData!.streetAddress!,
+            streetAddress: state.addPropertyData!.streetAddress!,
+            city: state.addPropertyData!.city!,
+            province: state.addPropertyData!.province!,
+            postalCode: state.addPropertyData!.postalCode!,
+            country: state.addPropertyData!.country!,
+            latitude: state.addPropertyData!.lat!,
+            longitude: state.addPropertyData!.lng!,
+            bedrooms: state.essentialInfoData!.selectedNumberOfBedrooms!,
+            bathrooms: double.parse(
+              state.essentialInfoData!.selectedNumberOfBathrooms!,
+            ),
+            squareFeet: int.parse(state.essentialInfoData!.squareFeet!),
+            availableDate: state.essentialInfoData!.availableDate!.toUtc(),
+            parkingGarage: int.parse(
+              state.essentialInfoData!.selectedNumberOfParking!,
+            ),
+            lockerStorage: int.parse(
+              state.essentialInfoData!.selectedNumberOfLocker!,
+            ),
+          ),
+        );
+        final propertyID = response["data"]["property"]["id"];
+        emit(state.copyWith(propertyId: propertyID));
+      } else {
+        // Mock property ID for testing
+        final propertyID =
+            "mock-property-id-${DateTime.now().millisecondsSinceEpoch}";
+        emit(state.copyWith(propertyId: propertyID));
+      }
     } catch (e) {
       log("Error showing loading dialog: $e");
     } finally {
       Navigator.of(NavigationService.context).pop(); // Close the dialog
     }
-    if (state.propertyId != null) {
-      NavigationService.navigateTo(AppRoutes.propertyAssessmentPage);
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      if (state.propertyId != null) {
+        NavigationService.navigateTo(AppRoutes.propertyAssessmentPage);
+      }
     }
   }
 
@@ -525,18 +565,21 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       ),
     );
     try {
-      // TODO: API temporarily disabled for testing
-      // await TourAndTaskServices.fetchTourSlots(state.propertyId!).then((value) {
-      //   if (value != null) {
-      //     emit(
-      //       state.copyWith(
-      //         propertyAssessmentData: state.propertyAssessmentData?.copyWith(
-      //           tourSlotsData: value.data,
-      //         ),
-      //       ),
-      //     );
-      //   }
-      // });
+      if (isApiIntegrationDone) {
+        await TourAndTaskServices.fetchTourSlots(state.propertyId!).then((
+          value,
+        ) {
+          if (value != null) {
+            emit(
+              state.copyWith(
+                propertyAssessmentData: state.propertyAssessmentData?.copyWith(
+                  tourSlotsData: value.data,
+                ),
+              ),
+            );
+          }
+        });
+      }
     } catch (e) {
       log("Error fetching tour slots: $e");
     }
@@ -643,19 +686,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     try {
       showLoadingDialog();
       log("Property ID: ${state.propertyId}");
-      // TODO: API temporarily disabled for testing
-      // await PropertyServices.addProperty(
-      //   request: AddPropertyRequest(
-      //     propertyId: state.propertyId!,
-      //     propertyStatus:
-      //         state.propertyStatusData?.selectedPropertyStatus?.name.firstUpper,
-      //     propertyAssessmentSetting:
-      //         state
-      //             .propertyAssessmentData
-      //             ?.selectedPropertyAssessmentType
-      //             ?.displayName,
-      //   ),
-      // );
+      if (isApiIntegrationDone) {
+        await PropertyServices.addProperty(
+          request: AddPropertyRequest(
+            propertyId: state.propertyId!,
+            propertyStatus:
+                state
+                    .propertyStatusData
+                    ?.selectedPropertyStatus
+                    ?.name
+                    .firstUpper,
+            propertyAssessmentSetting:
+                state
+                    .propertyAssessmentData
+                    ?.selectedPropertyAssessmentType
+                    ?.displayName,
+          ),
+        );
+      }
     } catch (e) {
       log("Error in propertyStatusSaveClicked: $e");
     } finally {
@@ -723,32 +771,44 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  Future<void> propertyStatusDetailsSaveClicked() async {
+  Future<void> propertyStatusDetailsSaveClicked({
+    bool isEditMode = false,
+  }) async {
     try {
       showLoadingDialog();
-      // TODO: API temporarily disabled for testing
-      // final response = await PropertyServices.addPropertyOccupancy(
-      //   request: AddPropertyOccupancyRequest(
-      //     noticePeriod:
-      //         state.propertyStatusData?.selectedNoticePeriod?.displayName,
-      //     occupancyStatus: "Occupied",
-      //     occupantEmail: state.propertyStatusData?.tenantEmail,
-      //     occupantFirstName: state.propertyStatusData?.tenantFirstName,
-      //     occupantLastName: state.propertyStatusData?.tenantLastName,
-      //     occupantPhone:
-      //         state.propertyStatusData?.tenantPhoneNumber?.completeNumber,
-      //     propertyId: state.propertyId!,
-      //     whoOccupied: state.propertyStatusData?.selectedOccupantType?.name,
-      //   ),
-      // );
-      // log("Add Property Occupancy Response: $response");
+      if (isApiIntegrationDone) {
+        final response = await PropertyServices.addPropertyOccupancy(
+          request: AddPropertyOccupancyRequest(
+            noticePeriod:
+                state.propertyStatusData?.selectedNoticePeriod?.displayName,
+            occupancyStatus: "Occupied",
+            occupantEmail: state.propertyStatusData?.tenantEmail,
+            occupantFirstName: state.propertyStatusData?.tenantFirstName,
+            occupantLastName: state.propertyStatusData?.tenantLastName,
+            occupantPhone:
+                state.propertyStatusData?.tenantPhoneNumber?.completeNumber,
+            propertyId: state.propertyId!,
+            whoOccupied: state.propertyStatusData?.selectedOccupantType?.name,
+          ),
+        );
+        log("Add Property Occupancy Response: $response");
+      }
     } catch (e) {
       log("Error showing loading dialog: $e");
       return;
     } finally {
       Navigator.of(NavigationService.context).pop(); // Close the dialog
     }
-    NavigationService.navigateTo(AppRoutes.utilityInfoNewPage);
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      NavigationService.navigateTo(AppRoutes.utilityInfoNewPage);
+    }
   }
 
   /// PROPERTY STATUS PAGE METHODS - END
@@ -836,25 +896,28 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
 
       log("Saving Occupant Details: ${request.toJson()}");
 
-      // TODO: API temporarily disabled for testing
-      // final response = await PropertyServices.addPropertyOccupancy(request: request);
-
-      Navigator.of(NavigationService.context).pop(); // Close loading
-
-      // Mock success for testing
-      return true;
-
-      // if (response != null && response.success == true) {
-      //    // Optionally update state if we want to track this locally, though not strictly needed for flow if we just move on.
-      //    // But for consistency let's assume we might need it.
-      //    // For now, just return true to proceed.
-      //    return true;
-      // } else {
-      //   ScaffoldMessenger.of(NavigationService.context).showSnackBar(
-      //     SnackBar(content: Text(response?.message ?? "Failed to save occupant details")),
-      //   );
-      //   return false;
-      // }
+      if (isApiIntegrationDone) {
+        final response = await PropertyServices.addPropertyOccupancy(
+          request: request,
+        );
+        Navigator.of(NavigationService.context).pop(); // Close loading
+        if (response != null && response.success == true) {
+          return true;
+        } else {
+          ScaffoldMessenger.of(NavigationService.context).showSnackBar(
+            SnackBar(
+              content: Text(
+                response?.message ?? "Failed to save occupant details",
+              ),
+            ),
+          );
+          return false;
+        }
+      } else {
+        Navigator.of(NavigationService.context).pop(); // Close loading
+        // Mock success for testing
+        return true;
+      }
     } catch (e) {
       Navigator.of(NavigationService.context).pop(); // Close loading
       log("Error saving occupant details: $e");
@@ -865,7 +928,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  Future<void> utilitiesInfoSaveClicked() async {
+  Future<void> utilitiesInfoSaveClicked({bool isEditMode = false}) async {
     try {
       showLoadingDialog();
       late Utilities electricityUtility;
@@ -914,14 +977,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         ),
       );
       log("Utilities Info Request: ${request.toJson()}");
-      // TODO: API temporarily disabled for testing
-      // await PropertyServices.addProperty(request: request);
+      if (isApiIntegrationDone) {
+        await PropertyServices.addProperty(request: request);
+      }
     } catch (e) {
       log("Error saving utilities info: $e");
     } finally {
       Navigator.of(NavigationService.context).pop(); // Close the dialog
     }
-    NavigationService.navigateTo(AppRoutes.addMoreDetailsPage);
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      NavigationService.navigateTo(AppRoutes.addMoreDetailsPage);
+    }
   }
 
   /// UTILITIES INFO PAGE METHODS - END
@@ -1002,14 +1075,14 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void detailedInfoSaveClicked({bool isEditMode = false}) {
+  Future<void> detailedInfoSaveClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.kitchenDetailedInfoPage,
       arguments: {'isEditMode': isEditMode},
     );
   }
 
-  void detailedInfoSkipClicked({bool isEditMode = false}) {
+  Future<void> detailedInfoSkipClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.kitchenDetailedInfoPage,
       arguments: {'isEditMode': isEditMode},
@@ -1241,38 +1314,18 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void kitchenDetailedInfoSaveClicked({bool isEditMode = false}) {
-    if (!isEditMode) {
-      // Reset bedroom list and index when starting fresh flow from kitchen
-      emit(
-        state.copyWith(
-          bedroomInfoStateList: [],
-          currentBedroomIndex: 1,
-          currentBathroomIndex: 1,
-        ),
-      );
-    } else if (state.bedroomInfoStateList == null ||
-        state.bedroomInfoStateList!.isEmpty) {
-      emit(
-        state.copyWith(
-          bedroomInfoStateList: [],
-          currentBedroomIndex: 1,
-          currentBathroomIndex: 1,
-        ),
-      );
-    } else {
-      // If in edit mode and list exists, we don't clear it. We just set the index to 1.
-      emit(state.copyWith(currentBedroomIndex: 1, currentBathroomIndex: 1));
-    }
+  Future<void> kitchenDetailedInfoSaveClicked({bool isEditMode = false}) async {
+    // Reset bedroom list and index when starting fresh flow from kitchen
+    emit(
+      state.copyWith(
+        bedroomInfoStateList: [],
+        currentBedroomIndex: 1,
+        currentBathroomIndex: 1,
+      ),
+    );
 
     // Navigate to Bedroom page
-    // We need to initialize the first bedroom state if we are going to edit it.
     var nextBedroom = BedroomInfoState.initial();
-    if (isEditMode &&
-        state.bedroomInfoStateList != null &&
-        state.bedroomInfoStateList!.isNotEmpty) {
-      nextBedroom = state.bedroomInfoStateList![0];
-    }
     emit(
       state.copyWith(
         bedroomInfoState: nextBedroom,
@@ -1286,7 +1339,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void kitchenDetailedInfoSkipClicked({bool isEditMode = false}) {
+  Future<void> kitchenDetailedInfoSkipClicked({bool isEditMode = false}) async {
     // Reset bedroom list and index when starting fresh flow from kitchen
     emit(state.copyWith(bedroomInfoStateList: [], currentBedroomIndex: 1));
     NavigationService.navigateTo(
@@ -1719,11 +1772,44 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void enSuiteBathroomSaveClicked({bool isEditMode = false}) {
-    bathroomSaveFromEnSuite(isEditMode: isEditMode);
+  Future<void> enSuiteBathroomSaveClicked({bool isEditMode = false}) async {
+    log("Nav: En-Suite Save.");
+
+    if (state.bedroomInfoState?.bathroomInfoState == null) {
+      log("Error: En-Suite save clicked but bathroomInfoState is null");
+      return;
+    }
+
+    // 1. Update the corresponding bedroom with this en-suite
+    final List<BedroomInfoState> newBedroomList = List<BedroomInfoState>.from(
+      state.bedroomInfoStateList ?? [],
+    );
+    final int index = state.currentBedroomIndex - 1;
+
+    if (index >= 0 && index < newBedroomList.length) {
+      newBedroomList[index] = newBedroomList[index].copyWith(
+        bathroomInfoState: state.bedroomInfoState!.bathroomInfoState!,
+      );
+    } else {
+      // This case should ideally not happen if bedroomSaveClicked was called first
+      log("Warning: En-suite save called for non-existent bedroom index.");
+    }
+
+    emit(
+      state.copyWith(
+        bedroomInfoStateList: newBedroomList,
+        isEnSuiteBathroomFlow: false,
+      ),
+    );
+
+    // 2. Next Step
+    await _advanceToNextStep(
+      isEditMode ? index + 1 : newBedroomList.length,
+      isEditMode: isEditMode,
+    );
   }
 
-  void enSuiteBathroomSkipClicked({bool isEditMode = false}) {
+  Future<void> enSuiteBathroomSkipClicked({bool isEditMode = false}) async {
     log("Nav: En-Suite Skip.");
 
     final List<BathroomInfoState> newBathroomList =
@@ -1738,13 +1824,13 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       ),
     );
 
-    _advanceToNextStep(
+    await _advanceToNextStep(
       state.bedroomInfoStateList?.length ?? 0,
       isEditMode: isEditMode,
     );
   }
 
-  void bathroomSaveIndependent({bool isEditMode = false}) {
+  Future<void> bathroomSaveIndependent({bool isEditMode = false}) async {
     log("Nav: Independent Save.");
 
     // 1. Calculate what the new list will look like
@@ -1802,20 +1888,23 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       emit(state.copyWith(bathroomInfoStateList: newBathroomList));
       log("Nav: Baths Done. To Laundry.");
       if (isEditMode) {
-        NavigationService.navigatorKey.currentState?.popUntil(
-          (route) => route.settings.name == 'EditPropertyDetailsPage',
-        );
+        final success = await submitFullProperty();
+        if (success) {
+          NavigationService.navigatorKey.currentState?.popUntil(
+            (route) => route.settings.name == 'EditPropertyDetailsPage',
+          );
+        }
       } else {
         NavigationService.navigateTo(AppRoutes.laundryPage);
       }
     }
   }
 
-  void bathroomSaveClicked({bool isEditMode = false}) {
-    bathroomSaveIndependent(isEditMode: isEditMode);
+  Future<void> bathroomSaveClicked({bool isEditMode = false}) async {
+    await bathroomSaveIndependent(isEditMode: isEditMode);
   }
 
-  void bathroomSkipClicked({bool isEditMode = false}) {
+  Future<void> bathroomSkipClicked({bool isEditMode = false}) async {
     log("Nav: Independent Skip.");
 
     final List<BathroomInfoState> newBathroomList =
@@ -1855,16 +1944,22 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       emit(state.copyWith(bathroomInfoStateList: newBathroomList));
       log("Nav: Baths Done. To Laundry.");
       if (isEditMode) {
-        NavigationService.navigatorKey.currentState?.popUntil(
-          (route) => route.settings.name == 'EditPropertyDetailsPage',
-        );
+        final success = await submitFullProperty();
+        if (success) {
+          NavigationService.navigatorKey.currentState?.popUntil(
+            (route) => route.settings.name == 'EditPropertyDetailsPage',
+          );
+        }
       } else {
         NavigationService.navigateTo(AppRoutes.laundryPage);
       }
     }
   }
 
-  void _advanceToNextStep(int currentBedroomCount, {bool isEditMode = false}) {
+  Future<void> _advanceToNextStep(
+    int currentBedroomCount, {
+    bool isEditMode = false,
+  }) async {
     // Parse bedroom count - handle formats like "3" or "3 + Den"
     final bedroomString =
         state.essentialInfoData?.selectedNumberOfBedrooms ?? '0';
@@ -1891,7 +1986,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
           arguments: {'isEditMode': isEditMode},
         );
       } else {
-        _checkIndependentBathroomLoop(
+        await _checkIndependentBathroomLoop(
           state.bathroomInfoStateList?.length ?? 0,
           isEditMode: isEditMode,
         );
@@ -1899,10 +1994,10 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void _checkIndependentBathroomLoop(
+  Future<void> _checkIndependentBathroomLoop(
     int totalBathroomsFilled, {
     bool isEditMode = false,
-  }) {
+  }) async {
     final targetIndependent =
         int.tryParse(
           state.essentialInfoData?.selectedNumberOfBathrooms ?? '0',
@@ -1938,9 +2033,8 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     } else {
       log("Nav: Baths Done. To Laundry.");
       if (isEditMode) {
-        if (NavigationService.navigatorKey.currentState?.canPop() ?? false) {
-          NavigationService.navigatorKey.currentState?.pop();
-        } else {
+        final success = await submitFullProperty();
+        if (success) {
           NavigationService.navigatorKey.currentState?.popUntil(
             (route) => route.settings.name == 'EditPropertyDetailsPage',
           );
@@ -2618,15 +2712,15 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     NavigationService.navigateTo(AppRoutes.denFurniturePage);
   }
 
-  void denSaveClicked({bool isEditMode = false}) {
-    _checkIndependentBathroomLoop(
+  Future<void> denSaveClicked({bool isEditMode = false}) async {
+    await _checkIndependentBathroomLoop(
       state.bathroomInfoStateList?.length ?? 0,
       isEditMode: isEditMode,
     );
   }
 
-  void denSkipClicked({bool isEditMode = false}) {
-    _checkIndependentBathroomLoop(
+  Future<void> denSkipClicked({bool isEditMode = false}) async {
+    await _checkIndependentBathroomLoop(
       state.bathroomInfoStateList?.length ?? 0,
       isEditMode: isEditMode,
     );
@@ -2943,14 +3037,14 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void laundrySaveClicked({bool isEditMode = false}) {
+  Future<void> laundrySaveClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.parkingPage,
       arguments: {'isEditMode': isEditMode},
     );
   }
 
-  void laundrySkipClicked({bool isEditMode = false}) {
+  Future<void> laundrySkipClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.parkingPage,
       arguments: {'isEditMode': isEditMode},
@@ -3089,14 +3183,14 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void parkingSaveClicked({bool isEditMode = false}) {
+  Future<void> parkingSaveClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.outdoorAmenitiesPage,
       arguments: {'isEditMode': isEditMode},
     );
   }
 
-  void parkingSkipClicked({bool isEditMode = false}) {
+  Future<void> parkingSkipClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.outdoorAmenitiesPage,
       arguments: {'isEditMode': isEditMode},
@@ -3136,14 +3230,14 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void outdoorAmenitiesSkipClicked({bool isEditMode = false}) {
+  Future<void> outdoorAmenitiesSkipClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.recreationalAmenitiesPage,
       arguments: {'isEditMode': isEditMode},
     );
   }
 
-  void outdoorAmenitiesSaveClicked({bool isEditMode = false}) {
+  Future<void> outdoorAmenitiesSaveClicked({bool isEditMode = false}) async {
     NavigationService.navigateTo(
       AppRoutes.recreationalAmenitiesPage,
       arguments: {'isEditMode': isEditMode},
@@ -3183,21 +3277,31 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void recreationalAmenitiesSaveClicked({bool isEditMode = false}) {
+  Future<void> recreationalAmenitiesSaveClicked({
+    bool isEditMode = false,
+  }) async {
     if (isEditMode) {
-      NavigationService.navigatorKey.currentState?.popUntil(
-        (route) => route.settings.name == 'EditPropertyDetailsPage',
-      );
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
     } else {
       NavigationService.navigateTo(AppRoutes.selectTourSchedulePage);
     }
   }
 
-  void recreationalAmenitiesSkipClicked({bool isEditMode = false}) {
+  Future<void> recreationalAmenitiesSkipClicked({
+    bool isEditMode = false,
+  }) async {
     if (isEditMode) {
-      NavigationService.navigatorKey.currentState?.popUntil(
-        (route) => route.settings.name == 'EditPropertyDetailsPage',
-      );
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
     } else {
       NavigationService.navigateTo(AppRoutes.selectTourSchedulePage);
     }
@@ -3325,8 +3429,9 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         );
 
         log("Saving Tour Schedule: ${request.toJson()}");
-        // TODO: API temporarily disabled for testing
-        // await PropertyServices.saveTourSchedule(request: request);
+        if (isApiIntegrationDone) {
+          await PropertyServices.saveTourSchedule(request: request);
+        }
       }
 
       Navigator.of(NavigationService.context).pop(); // Close loading
@@ -3555,20 +3660,48 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void keysProvidedSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.uploadImageForKeysPage);
-  }
-
-  void uploadImageForKeysSaveClicked() {
-    if (state.keyAccessState?.ownerAvailableOrNot == OwnerAvailableOrNot.yes) {
-      NavigationService.navigateTo(AppRoutes.setPricingPage);
+  Future<void> keysProvidedSaveClicked({bool isEditMode = false}) async {
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
     } else {
-      NavigationService.navigateTo(AppRoutes.lockboxPhotoPage);
+      NavigationService.navigateTo(AppRoutes.uploadImageForKeysPage);
     }
   }
 
-  void lockboxPhotoPageSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.setPricingPage);
+  Future<void> uploadImageForKeysSaveClicked({bool isEditMode = false}) async {
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      if (state.keyAccessState?.ownerAvailableOrNot ==
+          OwnerAvailableOrNot.yes) {
+        NavigationService.navigateTo(AppRoutes.setPricingPage);
+      } else {
+        NavigationService.navigateTo(AppRoutes.lockboxPhotoPage);
+      }
+    }
+  }
+
+  Future<void> lockboxPhotoPageSaveClicked({bool isEditMode = false}) async {
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      NavigationService.navigateTo(AppRoutes.setPricingPage);
+    }
   }
 
   void updateKeyImage(int index, String filePath) {
@@ -3623,8 +3756,17 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  void setPricingPageSaveClicked() {
-    NavigationService.navigateTo(AppRoutes.selectImageOptionPage);
+  Future<void> setPricingPageSaveClicked({bool isEditMode = false}) async {
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      NavigationService.navigateTo(AppRoutes.selectImageOptionPage);
+    }
   }
 
   ///
@@ -3759,11 +3901,20 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     }
   }
 
-  void addPhotosSaveClicked({bool isEditMode = false}) {
-    NavigationService.navigateTo(
-      AppRoutes.addVideoPage,
-      arguments: {'isEditMode': isEditMode},
-    );
+  Future<void> addPhotosSaveClicked({bool isEditMode = false}) async {
+    if (isEditMode) {
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
+    } else {
+      NavigationService.navigateTo(
+        AppRoutes.addVideoPage,
+        arguments: {'isEditMode': isEditMode},
+      );
+    }
   }
 
   void networkVideoUrlChanged(String value) {
@@ -3798,11 +3949,14 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     NavigationService.navigateTo(AppRoutes.progressPreviewPage);
   }
 
-  void addVideoSaveClicked({bool isEditMode = false}) {
+  Future<void> addVideoSaveClicked({bool isEditMode = false}) async {
     if (isEditMode) {
-      NavigationService.navigatorKey.currentState?.popUntil(
-        (route) => route.settings.name == 'EditPropertyDetailsPage',
-      );
+      final success = await submitFullProperty();
+      if (success) {
+        NavigationService.navigatorKey.currentState?.popUntil(
+          (route) => route.settings.name == 'EditPropertyDetailsPage',
+        );
+      }
     } else {
       NavigationService.navigateTo(AppRoutes.termsAndConditionsPage);
     }
@@ -3853,21 +4007,24 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
 
     try {
       log("Creating draft property to initialize ID...");
-      // TODO: API temporarily disabled for testing
-      // Send empty request as requested
-      // final response = await PropertyServices.addProperty(request: AddPropertyRequest());
-
-      // if (response != null && response["data"] != null && response["data"]["property"] != null) {
-      //   final newId = response["data"]["property"]["id"];
-      //   log("Draft Property Created. ID: $newId");
-      //   emit(state.copyWith(propertyId: newId));
-      // }
-
-      // Mock property ID for testing
-      final newId =
-          "mock-draft-property-${DateTime.now().millisecondsSinceEpoch}";
-      log("Mock Draft Property Created. ID: $newId");
-      emit(state.copyWith(propertyId: newId));
+      if (isApiIntegrationDone) {
+        final response = await PropertyServices.addProperty(
+          request: AddPropertyRequest(),
+        );
+        if (response != null &&
+            response["data"] != null &&
+            response["data"]["property"] != null) {
+          final newId = response["data"]["property"]["id"];
+          log("Draft Property Created. ID: $newId");
+          emit(state.copyWith(propertyId: newId));
+        }
+      } else {
+        // Mock property ID for testing
+        final newId =
+            "mock-draft-property-${DateTime.now().millisecondsSinceEpoch}";
+        log("Mock Draft Property Created. ID: $newId");
+        emit(state.copyWith(propertyId: newId));
+      }
     } catch (e) {
       log("Error creating draft property: $e");
       // Silently fail or log, as blocking flow might be annoying if ID is created later anyway
@@ -3894,7 +4051,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         propertyId: state.propertyId,
         // Basic Info
         propertyType: state.selectedPropertyType?.value,
-        houseType: state.selectedPartOfHouse?.displayName,
+        houseType: state.selectedPartOfHouse?.displayName ?? state.roomPropertyType,
 
         // Address
         address: state.addPropertyData?.streetAddress,
@@ -3903,8 +4060,23 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         province: state.addPropertyData?.province,
         postalCode: state.addPropertyData?.postalCode,
         country: state.addPropertyData?.country,
+        unitNumber: state.addPropertyData?.unitNumber,
         latitude: state.addPropertyData?.lat,
         longitude: state.addPropertyData?.lng,
+
+        // Listing Options
+        listingType: state.listingType,
+        featuredService: state.featuredService,
+        meetingPreference: state.meetingPreference,
+        ownership: state.ownership,
+        companyName: state.companyDetailsState?.companyName,
+        corporationNumber: state.companyDetailsState?.corporationNumber,
+        taxId: state.companyDetailsState?.taxId,
+        companyPhoneNumber: state.companyDetailsState?.companyPhoneNumber,
+        companyWebsite: state.companyDetailsState?.website,
+        companyLocation: state.companyDetailsState?.companyAddress,
+        companyLatitude: state.companyDetailsState?.companyLat?.toString(),
+        companyLongitude: state.companyDetailsState?.companyLng?.toString(),
 
         // Specs
         bedrooms: state.essentialInfoData?.selectedNumberOfBedrooms,
@@ -3935,6 +4107,7 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
             state.pricingInfoState?.price != null
                 ? int.tryParse(state.pricingInfoState!.price!)
                 : null,
+        utilities: state.pricingInfoState?.utilityIncluded,
         currency:
             "CAD", // Defaulting to CAD as seen in other contexts or should be from state if available
         // Status
@@ -3950,9 +4123,9 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
       log("Full Payload: ${fullRequest.toJson()}");
 
       // 5. Send to API
-      // TODO: API temporarily disabled for testing
-      // Using addProperty as the main upsert endpoint based on previous findings
-      // await PropertyServices.addProperty(request: fullRequest);
+      if (isApiIntegrationDone) {
+        await PropertyServices.addProperty(request: fullRequest);
+      }
 
       Navigator.of(NavigationService.context).pop(); // Close loading
       return true;
@@ -4110,82 +4283,26 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     final stateKeys = state.keyAccessState;
     if (stateKeys == null) return PropertyKeys();
 
-    // KeysData has properties: frontDoor, backDoor, sideDoor...
-    // We need to iterate our list and populate this single object.
-    // RETRYING Key Collection with correct model understanding:
-    // PropertyKeys has `keysData` which is of type `KeysData`.
-    // `KeysData` has properties: frontDoor, backDoor, sideDoor...
-    // We need to iterate our list and populate this single object.
-
-    KeysData finalKeysData = KeysData();
+    Map<String, int> finalKeysData = {};
 
     if (stateKeys.keysProvided != null) {
       for (var key in stateKeys.keysProvided!) {
-        // Fix: key might be null if the list allows nullable items
         if (key == null) continue;
 
-        if (key.locations != null && key.locations!.isNotEmpty) {
-          // Map locations string to LocationElement
-          List<LocationElement> locElements =
-              key.locations!.map((l) {
-                KeyLocation? enumVal;
-                // Try to find matching enum by display name
-                try {
-                  enumVal = KeyLocation.values.firstWhere(
-                    (e) => e.displayName == l,
-                  );
-                } catch (_) {}
-                return LocationElement(location: enumVal, quantity: 1);
-              }).toList();
-
-          BackDoor backDoorObj = BackDoor(
-            quantity: key.locations!.length,
-            locations: locElements,
-          );
-
-          // Map title to KeysData field
-          switch (key.title) {
-            case "Front Door":
-              finalKeysData.frontDoor = backDoorObj;
-              break;
-            case "Back Door":
-              finalKeysData.backDoor = backDoorObj;
-              break;
-            case "Side Door":
-              finalKeysData.sideDoor = backDoorObj;
-              break;
-            case "Bedroom Door":
-              finalKeysData.bedroomDoor = backDoorObj;
-              break;
-            case "Mailbox":
-              finalKeysData.mailbox = backDoorObj;
-              break;
-            case "Pool":
-              finalKeysData.pool = backDoorObj;
-              break;
-            case "Elevator":
-              finalKeysData.elevator = backDoorObj;
-              break;
-            // "Laundry room" -> laundryRoom (note case sensitivity in switch)
-            case "Laundry room":
-              finalKeysData.laundryRoom = backDoorObj;
-              break;
-            case "Garage":
-              finalKeysData.garage = backDoorObj;
-              break;
-            default:
-              break;
-          }
-        }
+        String formattedKey = key.title.toLowerCase().replaceAll(' ', '_').replaceAll('/', '').replaceAll('__', '_');
+        finalKeysData[formattedKey] = key.locations?.length ?? 0;
       }
     }
 
+    String? keyAccessType;
+    if (stateKeys.keyLocation != null) {
+      keyAccessType = stateKeys.keyLocation!.toLowerCase().replaceAll(' ', '_');
+    }
+
     return PropertyKeys(
-      keyAccessType:
-          stateKeys.ownerAvailableOrNot == OwnerAvailableOrNot.yes
-              ? "meet_owner"
-              : "lockbox_and_front_desk",
+      keyAccessType: keyAccessType ?? "lockbox_and_front_desk",
       lockboxProvided: stateKeys.lockboxPhotoURL != null,
+      lockboxCode: stateKeys.keyLocationCode,
       lockboxPhotoUrl: stateKeys.lockboxPhotoURL,
       lockboxZoomedPhotoUrl: stateKeys.lockboxZoomedPhotoURL,
       keysData: finalKeysData,

@@ -1,4 +1,6 @@
 import 'dart:ui';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
 import 'package:rypm_app/app_pages/chat/chat_view.dart';
 import 'package:rypm_app/app_pages/properties/properties_view.dart';
@@ -10,6 +12,7 @@ import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'dart:developer';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/app_pages/add_property/pages/schedule/schedule_success_dialog.dart';
 
@@ -18,6 +21,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
   final String callImagePath; // voice-call.png or video-call.png
   final DateTime selectedDate;
   final String selectedTime;
+  final String? agentId;
 
   const ScheduleConfirmationPage({
     super.key,
@@ -25,6 +29,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
     required this.callImagePath,
     required this.selectedDate,
     required this.selectedTime,
+    this.agentId,
   });
 
   @override
@@ -98,38 +103,22 @@ class ScheduleConfirmationPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Voice/Video Call row with person icon
-        _buildInfoRow(
-          icon: Icons.person_outline,
-          text: callType,
-        ),
+        _buildInfoRow(icon: Icons.person_outline, text: callType),
         8.verticalSpace,
         // Date row with calendar icon
-        _buildInfoRow(
-          icon: Icons.calendar_today_outlined,
-          text: formattedDate,
-        ),
+        _buildInfoRow(icon: Icons.calendar_today_outlined, text: formattedDate),
         8.verticalSpace,
         // Time row with clock icon
-        _buildInfoRow(
-          icon: Icons.access_time_outlined,
-          text: selectedTime,
-        ),
+        _buildInfoRow(icon: Icons.access_time_outlined, text: selectedTime),
       ],
     );
   }
 
-  Widget _buildInfoRow({
-    required IconData icon,
-    required String text,
-  }) {
+  Widget _buildInfoRow({required IconData icon, required String text}) {
     // CSS: 16px icon, 18px text, 8px gap, color #001D3D
     return Row(
       children: [
-        Icon(
-          icon,
-          size: 16.r,
-          color: AppColors.primaryColor,
-        ),
+        Icon(icon, size: 16.r, color: AppColors.primaryColor),
         8.horizontalSpace,
         Text(
           text,
@@ -215,9 +204,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
               textHeight: 20 / 16,
             ),
             children: [
-              const TextSpan(
-                text: "We'll contact you through the ",
-              ),
+              const TextSpan(text: "We'll contact you through the "),
               TextSpan(
                 text: 'in-app chat',
                 style: AppTextStyleSU.semiBold16(
@@ -225,9 +212,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
                   textHeight: 20 / 16,
                 ),
               ),
-              const TextSpan(
-                text: ' at the scheduled time.',
-              ),
+              const TextSpan(text: ' at the scheduled time.'),
             ],
           ),
         ),
@@ -262,10 +247,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
                     height: 40.h,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white,
-                        width: 1.5,
-                      ),
+                      border: Border.all(color: Colors.white, width: 1.5),
                       image: const DecorationImage(
                         image: AssetImage(ImagePath.profileImageRounded),
                         fit: BoxFit.cover,
@@ -317,35 +299,49 @@ class ScheduleConfirmationPage extends StatelessWidget {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
             text: "Schedule",
             height: 50.h,
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => BottomNavigationBarView(
-                    initialIndex: 4,
-                    pages: [
-                      PropertiesView(),
-                      Center(child: Text("Page in under build...")),
-                      Center(child: Text("Page in under build...")),
-                      ChatView(),
-                      PropertyDashboardPage(),
-                    ],
-                    onPageLoadDialog: (context) => ScheduleSuccessDialog(
-                      callImagePath: callImagePath,
-                      selectedDate: selectedDate,
+            onPressed: () async {
+              try {
+                // Submit full property details first
+                final success = await context.read<AddPropertyCubit>().submitFullProperty();
+                
+                if (success && context.mounted) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => BottomNavigationBarView(
+                            initialIndex: 4,
+                            pages: [
+                              PropertiesView(),
+                              Center(child: Text("Page in under build...")),
+                              Center(child: Text("Page in under build...")),
+                              ChatView(),
+                              PropertyDashboardPage(),
+                            ],
+                            onPageLoadDialog:
+                                (context) => ScheduleSuccessDialog(
+                                  callImagePath: callImagePath,
+                                  selectedDate: selectedDate,
+                                ),
+                          ),
                     ),
-                  ),
-                ),
-              );
+                  );
+                }
+              } catch (e) {
+                log("Error scheduling property: $e");
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Failed to submit property.")),
+                  );
+                }
+              }
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
@@ -377,6 +373,4 @@ class ScheduleConfirmationPage extends StatelessWidget {
       }),
     );
   }
-
-
 }

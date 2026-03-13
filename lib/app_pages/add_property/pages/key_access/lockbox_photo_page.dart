@@ -16,7 +16,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class LockboxPhotoPage extends StatefulWidget {
-  const LockboxPhotoPage({super.key});
+  final bool isEditMode;
+
+  const LockboxPhotoPage({super.key, this.isEditMode = false});
 
   @override
   State<LockboxPhotoPage> createState() => _LockboxPhotoPageState();
@@ -257,7 +259,9 @@ class _LockboxPhotoPageState extends State<LockboxPhotoPage> {
                   onPressed: () {
                     context
                         .read<AddPropertyCubit>()
-                        .lockboxPhotoPageSaveClicked();
+                        .lockboxPhotoPageSaveClicked(
+                          isEditMode: widget.isEditMode,
+                        );
                   },
                   borderRadius: BorderRadius.circular(16.r),
                 );

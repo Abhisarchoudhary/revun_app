@@ -31,6 +31,11 @@ class AddPropertyState {
   final String? propertyId;
   final PropertyType? selectedPropertyType;
   final PartOfHouse? selectedPartOfHouse;
+  final String? listingType;
+  final String? featuredService;
+  final String? meetingPreference;
+  final String? roomPropertyType;
+  final String? ownership;
   final AddPropertyData? addPropertyData;
   final EssentialInfoData? essentialInfoData;
   final PropertyAssessmentData? propertyAssessmentData;
@@ -63,6 +68,11 @@ class AddPropertyState {
     this.propertyId,
     this.selectedPropertyType,
     this.selectedPartOfHouse,
+    this.listingType,
+    this.featuredService,
+    this.meetingPreference,
+    this.roomPropertyType,
+    this.ownership,
     this.addPropertyData,
     this.essentialInfoData,
     this.propertyAssessmentData,
@@ -96,6 +106,11 @@ class AddPropertyState {
     String? propertyId,
     NullableValue<PropertyType>? selectedPropertyType,
     NullableValue<PartOfHouse>? selectedPartOfHouse,
+    String? listingType,
+    String? featuredService,
+    String? meetingPreference,
+    String? roomPropertyType,
+    String? ownership,
     AddPropertyData? addPropertyData,
     EssentialInfoData? essentialInfoData,
     PropertyAssessmentData? propertyAssessmentData,
@@ -134,6 +149,11 @@ class AddPropertyState {
           selectedPartOfHouse != null
               ? selectedPartOfHouse.value
               : this.selectedPartOfHouse,
+      listingType: listingType ?? this.listingType,
+      featuredService: featuredService ?? this.featuredService,
+      meetingPreference: meetingPreference ?? this.meetingPreference,
+      roomPropertyType: roomPropertyType ?? this.roomPropertyType,
+      ownership: ownership ?? this.ownership,
       addPropertyData: addPropertyData ?? this.addPropertyData,
       essentialInfoData: essentialInfoData ?? this.essentialInfoData,
       propertyAssessmentData:
