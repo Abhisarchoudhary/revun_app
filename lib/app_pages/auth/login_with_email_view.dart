@@ -79,12 +79,12 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                   if (isLoginWithEmail) {
                     backgroundColor =
                         isButtonEnabled
-                            ? AppColors.primaryColor
+                            ? AppColors.newPrimaryColor
                             : AppColors.lightGrayBorderColor;
                   } else {
                     backgroundColor =
                         isEmailValid
-                            ? AppColors.primaryColor
+                            ? AppColors.newPrimaryColor
                             : AppColors.lightGrayBorderColor;
                   }
                   final errorMsg =
@@ -103,8 +103,8 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                       //   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       // ),
                       RichText(text: TextSpan(children: [
-                        TextSpan(text: 'Login with ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
-                        TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
+                        TextSpan(text: 'Sign in with ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
+                        TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
                           ],
                         ),
                       ),
@@ -239,9 +239,6 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                         child: AppCommonButton(
                           text: buttonText,
                           isLoading: state.isLoading,
-                          // fontStyle: AppTextStyleSU.semiBold18(
-                          //   AppColors.textWhiteColor,
-                          // ),
                           onPressed: () async {
                             print(
                               "isLoginWithEmail ==> ${isLoginWithEmail} bininun ==> $isButtonEnabled",
@@ -309,19 +306,15 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                             SizedBox(
                               height: 40.h,
                               child: AppCommonButton(
-                                text: 'Log in without password',
+                                text: 'Login without password',
                                 fontStyle: AppTextStyleSU.semiBold16(
-                                  AppColors.primaryText,
+                                  AppColors.newPrimaryColor,
                                 ),
                                 onPressed: () {
                                   context
                                       .read<AuthCubit>()
                                       .loginWithoutPassword(true);
                                   Navigator.of(context).pop();
-                                  // NavigationService.navigateTo(
-                                  //   AppRoutes.checkYourEmail,
-                                  //   arguments: state.email,
-                                  // );
                                   NavigationService.navigateTo(
                                     AppRoutes.loginWithEmailView,
                                     // arguments: false
@@ -340,7 +333,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                                     AppColors.textWhiteColor,
                                 backgroundColor: AppColors.textWhiteColor,
                                 borderRadius: BorderRadius.circular(16.r),
-                                borderColor: AppColors.primaryText,
+                                borderColor: AppColors.newPrimaryColor,
                               ),
                             ),
                           ],

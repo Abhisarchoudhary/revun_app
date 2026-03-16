@@ -93,7 +93,7 @@ class AppCommonDialog extends StatelessWidget {
                                 AppColors.textWhiteColor,
                               ),
                               onPressed: onPrimaryPressed,
-                              backgroundColor: AppColors.primaryColor,
+                              backgroundColor: AppColors.newPrimaryColor,
                               disabledBackgroundColor:
                                   AppColors.lightGrayBorderColor,
                               borderRadius: BorderRadius.circular(16.h),

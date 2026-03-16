@@ -51,6 +51,10 @@ class AppColors {
   static const Color activeBorderColor = Color(0xFF99A1AF);
   // Text color
   static const Color primaryText = Color(0xFF001D3D);
+
+  static const Color newPrimaryColor = Color(0xFF176FEB);
+
+
   static const Color lightText = Color(0xFF99A1AF);
   static const Color secondaryText = Color(0xFF727B8C);
   static const Color textWhiteColor = Color(0xFFFFFFFF);

@@ -93,23 +93,8 @@ class CustomBottomNavBar extends StatelessWidget {
                       SvgPicture.asset(ImagePath.chatBottomIcon),
                       _profileNavIcon(isActive: false),
                     ],
-
-                    // inactiveIcons: [
-                    //   for (var iconPath in [
-                    //     ImagePath.homeBottomIcon,
-                    //     ImagePath.homeServicesIcon,
-                    //     ImagePath.rypmBottomIcon,
-                    //     ImagePath.chatBottomIcon,
-                    //     ImagePath.accountBottomIcon,
-                    //   ])
-                    //     SizedBox(
-                    //       height: 32.h,
-                    //       width: 32.w,
-                    //       child: ClipRRect(child: SvgPicture.asset(iconPath)),
-                    //     ),
-                    // ],
-                    color: AppColors.primaryColor.withOpacity(.5),
-                    circleColor: AppColors.tabBGColor,
+                    color: AppColors.primaryColor.withValues(alpha: 0.5),
+                    circleColor: AppColors.newPrimaryColor,
                     height: 70.h,
                     circleWidth: 45.w,
                     activeIndex: currentIndex,

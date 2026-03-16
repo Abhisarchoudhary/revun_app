@@ -113,16 +113,27 @@ class _LoginViewState extends State<LoginView> {
                           ),
                         ),
                       ),
-                    12.verticalSpace,
+                    33.verticalSpace,
                     SvgIcon(
                       assetPath: ImagePath.logoIcon,
                       width: 91.w,
                       height: 110.h,
                     ),
                     16.verticalSpace,
-                    Text(
-                      'Log in to RYPM',
-                      style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                    RichText(
+                      text: TextSpan(
+                        text: 'Sign in to ',
+                        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                        children: [
+                          TextSpan(
+                              text: 'Revun',
+                              style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+                              children: [
+
+                              ]
+                          )
+                        ]
+                      ),
                     ),
                     63.verticalSpace,
                     Align(
@@ -389,7 +400,7 @@ class _LoginViewState extends State<LoginView> {
                                   }
                                 },
                                 isDisabled: !isActive,
-                                backgroundColor: AppColors.primaryColor,
+                                backgroundColor: AppColors.newPrimaryColor,
                                 // isActive
                                 //     ? AppColors.primaryColor
                                 //     : AppColors.disableButtonColor,
@@ -646,7 +657,7 @@ class _LoginViewState extends State<LoginView> {
                                 TextSpan(
                                   text: "Sign Up",
                                   style: AppTextStyleSU.semiBold16(
-                                    AppColors.primaryText,
+                                    AppColors.newPrimaryColor,
                                     textHeight: 1.20,
                                   ).copyWith(letterSpacing: .32),
                                 ),

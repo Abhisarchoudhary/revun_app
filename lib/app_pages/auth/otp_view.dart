@@ -103,23 +103,23 @@ class _OTPViewState extends State<OTPView> {
                                 state.otpTextColor!,
                               ),
                               borderColor:
-                                  state.otpMessage.isNotEmpty
+                                  state.otpMessage.isEmpty
                                       ? AppColors.fieldBorderColor
-                                      : AppColors.fieldBorderColor,
+                                      : AppColors.newPrimaryColor,
                               disabledBorderColor:
                                   state.otpMessage.isNotEmpty
                                       ? AppColors.lightText
                                       : AppColors.fieldBorderColor,
                               enabledBorderColor:
-                                  state.otpMessage.isNotEmpty
-                                      ? Colors.red
-                                      : state.otp.length == 6
-                                      ? AppColors.fieldBorderColor
-                                      : AppColors.fieldBorderColor,
+                                  state.otpMessage.isEmpty
+                                      ? (state.isOtpButtonEnabled
+                                          ? AppColors.newPrimaryColor
+                                          : AppColors.fieldBorderColor)
+                                      : AppColors.errorColor,
                               focusedBorderColor:
-                                  state.otpMessage.isNotEmpty
-                                      ? AppColors.fieldBorderColor
-                                      : AppColors.lightText,
+                                  state.otpMessage.isEmpty
+                                      ? AppColors.newPrimaryColor
+                                      : AppColors.fieldBorderColor,
 
                               borderRadius: BorderRadius.circular(8.w),
                               showFieldAsBox: true,
@@ -140,13 +140,13 @@ class _OTPViewState extends State<OTPView> {
                               : 'We sent 6-digit code to ${widget.countryCode} ${widget.phoneNumber}',
                           textAlign: TextAlign.left,
                           style:
-                              state.otpMessage.isNotEmpty
-                                  ? AppTextStyleSU.regular14(
-                                    AppColors.errorColor,
+                              state.otpMessage.isEmpty
+                                  ? AppTextStyleSU.regular16(
+                                    AppColors.secondaryText,
                                     textHeight: 1.28,
                                   ).copyWith(letterSpacing: .32)
-                                  : AppTextStyleSU.regular16(
-                                    AppColors.lightText,
+                                  : AppTextStyleSU.regular14(
+                                    AppColors.errorColor,
                                     textHeight: 1.28,
                                   ).copyWith(letterSpacing: .32),
                         ),
@@ -235,12 +235,10 @@ class _OTPViewState extends State<OTPView> {
                               }
                             },
                             isDisabled: !isActive,
-                            // backgroundColor:
-                            //     isActive
-                            //         ? AppColors.primaryColor
-                            //         : AppColors.lightGrayBorderColor,
-                            // disabledBackgroundColor:
-                            //     AppColors.lightGrayBorderColor,
+                            backgroundColor:
+                                isActive
+                                    ? AppColors.newPrimaryColor
+                                    : AppColors.lightGrayBorderColor,
                             borderRadius: BorderRadius.circular(16),
                             borderColor: AppColors.lightGrayBorderColor,
                           ),

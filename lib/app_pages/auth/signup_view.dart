@@ -188,7 +188,7 @@ class _SignUpViewState extends State<SignUpView> {
         final bool isOtpClickable =
             state.isEmailValid && !state.isResendClicked;
         final Color textColor =
-            isOtpClickable ? AppColors.primaryText : AppColors.lightText;
+            isOtpClickable ? AppColors.primaryText : AppColors.secondaryText;
         final hasAgreement = state.toggleAgreement;
         final hasVerification =
             signUpModel?.authType == AuthType.loginWithMobile.name ||
@@ -219,7 +219,7 @@ class _SignUpViewState extends State<SignUpView> {
                   children: [
                     Checkbox(
                       value: state.toggleAgreement,
-                      activeColor: AppColors.primaryColor,
+                      activeColor: AppColors.newPrimaryColor,
                       checkColor: Colors.white,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       visualDensity: VisualDensity.compact,
@@ -249,7 +249,7 @@ class _SignUpViewState extends State<SignUpView> {
                               TextSpan(
                                 text: 'Agree and Continue',
                                 style: AppTextStyleSU.semiBold14(
-                                  AppColors.primaryText,
+                                  AppColors.newPrimaryColor,
                                   textHeight: 1.6,
                                 ),
                               ),
@@ -263,7 +263,7 @@ class _SignUpViewState extends State<SignUpView> {
                               TextSpan(
                                 text: 'Terms of Services',
                                 style: AppTextStyleSU.semiBold14(
-                                  AppColors.primaryText,
+                                  AppColors.newPrimaryColor,
                                   textHeight: 1.6,
                                 ),
                                 recognizer:
@@ -279,7 +279,7 @@ class _SignUpViewState extends State<SignUpView> {
                               TextSpan(
                                 text: 'Privacy Policy',
                                 style: AppTextStyleSU.semiBold14(
-                                  AppColors.primaryText,
+                                  AppColors.newPrimaryColor,
                                 ).copyWith(height: 1.6),
                                 recognizer:
                                     TapGestureRecognizer()..onTap = () {},
@@ -299,9 +299,7 @@ class _SignUpViewState extends State<SignUpView> {
                   width: double.infinity,
                   height: 50.h,
                   text: 'Agree and continue',
-                  // fontStyle: AppTextStyleSU.semiBold18(
-                  //   AppColors.textWhiteColor,
-                  // ),
+                  backgroundColor: AppColors.newPrimaryColor,
                   isLoading: state.isLoading,
                   isDisabled: !isVerified,
                   onPressed: () async {
@@ -432,16 +430,6 @@ class _SignUpViewState extends State<SignUpView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       24.verticalSpace,
-                      // if (isFromScheduleTour == true) ...[
-                      //   Text(
-                      //     "Schedule tour",
-                      //     style: AppTextStyleSU.semiBold14(
-                      //       AppColors.lightText,
-                      //     ),
-                      //   ),
-                      //   8.verticalSpace,
-                      // ],
-                      // if (isFromScheduleTour == true)
                       RichText(
                         text: TextSpan(
                           text: "Help Us Get To",
@@ -452,7 +440,7 @@ class _SignUpViewState extends State<SignUpView> {
                             TextSpan(
                               text: " Know",
                               style: AppTextStyleSU.semiBold24(
-                                AppColors.blueSegment2,
+                                AppColors.newPrimaryColor,
                               ),
                             ),
                             TextSpan(text: " You."),
@@ -472,7 +460,7 @@ class _SignUpViewState extends State<SignUpView> {
                         'First name (as per ID)',
                         textAlign: TextAlign.left,
                         style: AppTextStyleSU.regular16(
-                          AppColors.lightText,
+                          AppColors.secondaryText,
                         ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
@@ -494,14 +482,14 @@ class _SignUpViewState extends State<SignUpView> {
                                   (value) => context
                                       .read<AuthCubit>()
                                       .onFirstNameChanged(value),
-                              focusedColor: AppColors.lightText,
+                              focusedColor: AppColors.secondaryText,
                               hintText: '',
                               hintStyle: AppTextStyleSU.regular14(
                                 AppColors.primaryText,
                               ),
                               borderColor:
                                   hasValue
-                                      ? AppColors.lightText
+                                      ? AppColors.secondaryText
                                       : AppColors.backButtonBorderColor,
                             );
                           },
@@ -513,7 +501,7 @@ class _SignUpViewState extends State<SignUpView> {
                         'Last name (as per ID)',
                         textAlign: TextAlign.left,
                         style: AppTextStyleSU.regular16(
-                          AppColors.lightText,
+                          AppColors.secondaryText,
                         ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
@@ -535,14 +523,14 @@ class _SignUpViewState extends State<SignUpView> {
                                   (value) => context
                                       .read<AuthCubit>()
                                       .onLastNameChanged(value),
-                              focusedColor: AppColors.lightText,
+                              focusedColor: AppColors.secondaryText,
                               hintText: '',
                               hintStyle: AppTextStyleSU.regular14(
                                 AppColors.primaryText,
                               ),
                               borderColor:
                                   hasValue
-                                      ? AppColors.lightText
+                                      ? AppColors.secondaryText
                                       : AppColors.backButtonBorderColor,
                             );
                           },
@@ -551,419 +539,16 @@ class _SignUpViewState extends State<SignUpView> {
                       8.verticalSpace,
                       Text(
                         'Make sure it matches with your government ID name',
-                        // textAlign: TextAlign.left,
                         style: AppTextStyleSU.regular14(
-                          AppColors.lightText,
+                          AppColors.secondaryText,
                         ).copyWith(letterSpacing: 0.38),
                       ),
-
-                      // 24.verticalSpace,
-                      // Text(
-                      //   'Email',
-                      //   textAlign: TextAlign.left,
-                      //   style: AppTextStyleSU.semiBold18(
-                      //     AppColors.primaryText,
-                      //   ),
-                      // ),
-                      // 12.verticalSpace,
-                      // Text(
-                      //   'Valid email ID',
-                      //   textAlign: TextAlign.left,
-                      //   style: AppTextStyleSU.regular14(AppColors.lightText),
-                      // ),
-                      // 4.verticalSpace,
-                      // Builder(
-                      //   builder: (context) {
-                      //     bool checkIgnorePointer() {
-                      //       if (isFromScheduleTour == true) {
-                      //         return false;
-                      //       }
-                      //       if (signUpModel?.authType ==
-                      //           AuthType
-                      //               .signupWithEmail
-                      //               .name /* &&
-                      //           state.isVerifyEmailClicked*/ ) {
-                      //         return true;
-                      //       } else if (signUpModel?.authType ==
-                      //               AuthType.signupWithEmail.name &&
-                      //           state.isVerifyEmailClicked) {
-                      //         return true;
-                      //       } else if (signUpModel?.authType ==
-                      //               AuthType.googleSignup.name &&
-                      //           state.isVerifyEmailClicked) {
-                      //         return true;
-                      //       } else if (signUpModel?.authType !=
-                      //               AuthType.signupWithEmail.name &&
-                      //           signUpModel?.authType !=
-                      //               AuthType.googleSignup.name &&
-                      //           signUpModel?.authType !=
-                      //               AuthType.loginWithMobile.name) {
-                      //         return true;
-                      //       }
-                      //       return false;
-                      //     }
-                      //
-                      //     return IgnorePointer(
-                      //       ignoring: checkIgnorePointer(),
-                      //       child: ConstrainedBox(
-                      //         constraints: BoxConstraints(minHeight: 50.h),
-                      //         child: BlocBuilder<AuthCubit, AuthState>(
-                      //           builder: (context, state) {
-                      //             final hasValue =
-                      //                 emailController.text.isNotEmpty;
-                      //             return AppTextField(
-                      //               controller: emailController,
-                      //               focusNode: _emailFocusNode,
-                      //               textInputAction: TextInputAction.next,
-                      //               onSubmitted: (value) {
-                      //                 _phoneFocusNode.requestFocus();
-                      //               },
-                      //               hintText:
-                      //                   ((signUpModel?.authType ==
-                      //                               AuthType
-                      //                                   .signupWithEmail
-                      //                                   .name) ||
-                      //                           (signUpModel?.authType ==
-                      //                               AuthType
-                      //                                   .googleSignup
-                      //                                   .name))
-                      //                       ? (signUpModel?.email ?? '')
-                      //                       : '',
-                      //               hintStyle: AppTextStyleSU.regular14(
-                      //                 AppColors.lightText,
-                      //               ),
-                      //               onChanged: (email) {
-                      //                 context
-                      //                     .read<AuthCubit>()
-                      //                     .onEmailChanged(email);
-                      //               },
-                      //               readOnly:
-                      //                   (signUpModel?.authType ==
-                      //                           AuthType
-                      //                               .signupWithEmail
-                      //                               .name ||
-                      //                       signUpModel?.authType ==
-                      //                           AuthType.googleSignup.name),
-                      //               validator: (value) {
-                      //                 if (value != null &&
-                      //                     value.isNotEmpty &&
-                      //                     !Constants.isValidEmail(value)) {
-                      //                   return '';
-                      //                 }
-                      //                 return null;
-                      //               },
-                      //               filled: true,
-                      //               keyboardType: TextInputType.emailAddress,
-                      //               fillColor:
-                      //                   (signUpModel?.authType ==
-                      //                               AuthType
-                      //                                   .signupWithEmail
-                      //                                   .name ||
-                      //                           signUpModel?.authType ==
-                      //                               AuthType
-                      //                                   .googleSignup
-                      //                                   .name)
-                      //                       ? AppColors.backButtonBorderColor
-                      //                       : AppColors.textWhiteColor,
-                      //               borderColor:
-                      //                   hasValue
-                      //                       ? AppColors.lightText
-                      //                       : AppColors.backButtonBorderColor,
-                      //
-                      //               focusedColor:
-                      //                   hasValue
-                      //                       ? AppColors.lightText
-                      //                       : AppColors.primaryColor,
-                      //               suffixIcon:
-                      //                   (signUpModel?.authType ==
-                      //                               AuthType
-                      //                                   .signupWithEmail
-                      //                                   .name ||
-                      //                           signUpModel?.authType ==
-                      //                               AuthType
-                      //                                   .googleSignup
-                      //                                   .name)
-                      //                       ? SizedBox.shrink()
-                      //                       : state.isVerifyEmailClicked
-                      //                       ? Container(
-                      //                         width: 100.w,
-                      //                         alignment:
-                      //                             Alignment.centerRight,
-                      //                         padding: EdgeInsets.all(12.w),
-                      //                         child: Row(
-                      //                           mainAxisAlignment:
-                      //                               MainAxisAlignment.end,
-                      //                           children: [
-                      //                             Text(
-                      //                               'Verified',
-                      //                               style:
-                      //                                   AppTextStyleSU.semiBold14(
-                      //                                     AppColors.lightText,
-                      //                                   ),
-                      //                             ),
-                      //                             4.horizontalSpace,
-                      //                             SvgIcon(
-                      //                               height: 16.h,
-                      //                               width: 16.w,
-                      //                               assetPath:
-                      //                                   ImagePath
-                      //                                       .verifiedIcon,
-                      //                             ),
-                      //                           ],
-                      //                         ),
-                      //                       )
-                      //                       : GestureDetector(
-                      //                         onTap: () async {
-                      //                           FocusScope.of(
-                      //                             context,
-                      //                           ).unfocus();
-                      //                           _otpEmailController =
-                      //                               TextEditingController(
-                      //                                 text: '',
-                      //                               );
-                      //                           final result = await context
-                      //                               .read<AuthCubit>()
-                      //                               .sendOtpApiCall(
-                      //                                 type: 'email',
-                      //                               );
-                      //                           if (result.success) {
-                      //                             context
-                      //                                 .read<AuthCubit>()
-                      //                                 .sendOTPEmail(true);
-                      //                           }
-                      //                         },
-                      //                         child: Container(
-                      //                           padding: EdgeInsets.only(
-                      //                             right: 16.w,
-                      //                           ),
-                      //                           width: 120.w,
-                      //                           child: Align(
-                      //                             alignment:
-                      //                                 Alignment.centerRight,
-                      //                             child:
-                      //                                 state.isLoading
-                      //                                     ? SizedBox(
-                      //                                       width: 24,
-                      //                                       height: 24,
-                      //                                       child: CircularProgressIndicator(
-                      //                                         color:
-                      //                                             AppColors
-                      //                                                 .primaryColor,
-                      //                                         strokeWidth: 2,
-                      //                                       ),
-                      //                                     )
-                      //                                     : Text(
-                      //                                       state.isSendOtpClickedEmail
-                      //                                           ? 'Re-Send OTP'
-                      //                                           : 'Send OTP',
-                      //
-                      //                                       style:
-                      //                                           AppTextStyleSU.semiBold14(
-                      //                                             textColor,
-                      //                                           ),
-                      //                                     ),
-                      //                           ),
-                      //                         ),
-                      //                       ),
-                      //             );
-                      //           },
-                      //         ),
-                      //       ),
-                      //     );
-                      //   },
-                      // ),
-                      //
-                      // Visibility(
-                      //   visible: state.isSendOtpClickedEmail,
-                      //   // visible: state.isSendOtpClicked cdv,
-                      //   child: Column(
-                      //     crossAxisAlignment: CrossAxisAlignment.start,
-                      //     children: [
-                      //       16.verticalSpace,
-                      //       Text(
-                      //         'OTP for email ID verification',
-                      //         textAlign: TextAlign.left,
-                      //         style: AppTextStyleSU.regular12(
-                      //           AppColors.subHeadingText,
-                      //         ),
-                      //       ),
-                      //       4.verticalSpace,
-                      //       SizedBox(
-                      //         height: 50.h,
-                      //         child: BlocBuilder<AuthCubit, AuthState>(
-                      //           builder: (context, state) {
-                      //             final hasValue =
-                      //                 _otpEmailController.text.isNotEmpty;
-                      //             return AppTextField(
-                      //               controller: _otpEmailController,
-                      //               focusNode: _otpEmailFocusNode,
-                      //               textInputAction: TextInputAction.done,
-                      //               onSubmitted: (value) {
-                      //                 // Close keyboard on OTP field
-                      //                 FocusScope.of(context).unfocus();
-                      //               },
-                      //               hintText: '',
-                      //               maxLength: 6,
-                      //               onChanged: (otp) {
-                      //                 context.read<AuthCubit>().setOtp(otp);
-                      //               },
-                      //               keyboardType: TextInputType.number,
-                      //               hintStyle: AppTextStyleSU.regular14(
-                      //                 AppColors.primaryText,
-                      //               ),
-                      //               borderColor:
-                      //                   hasValue
-                      //                       ? AppColors.lightText
-                      //                       : AppColors.backButtonBorderColor,
-                      //
-                      //               focusedColor:
-                      //                   hasValue
-                      //                       ? AppColors.lightText
-                      //                       : AppColors.primaryColor,
-                      //
-                      //               suffixIcon: GestureDetector(
-                      //                 onTap: () async {
-                      //                   FocusScope.of(context).unfocus();
-                      //
-                      //                   AuthDataResponseModel?
-                      //                   authDataResponseModel = await context
-                      //                       .read<AuthCubit>()
-                      //                       .verifyOtpApiCall('email');
-                      //                   if (authDataResponseModel != null) {
-                      //                     context
-                      //                         // =======
-                      //                         //                                                 4.horizontalSpace,
-                      //                         //                                                 SvgIcon(
-                      //                         //                                                   height: 16.h,
-                      //                         //                                                   width: 16.w,
-                      //                         //                                                   assetPath:
-                      //                         //                                                       ImagePath.verifiedIcon,
-                      //                         //                                                 ),
-                      //                         //                                               ],
-                      //                         //                                             ),
-                      //                         //                                           )
-                      //                         //                                           : GestureDetector(
-                      //                         //                                             onTap: () async {
-                      //                         //                                               FocusScope.of(context).unfocus();
-                      //                         //                                               _otpEmailController =
-                      //                         //                                                   TextEditingController(
-                      //                         //                                                     text: '',
-                      //                         //                                                   );
-                      //                         //                                               final result = await context
-                      //                         // >>>>>>> staging_development
-                      //                         .read<AuthCubit>()
-                      //                         .isVerifiedEmail(true);
-                      //                     context
-                      //                         .read<AuthCubit>()
-                      //                         .onEmailChanged(
-                      //                           emailController.text,
-                      //                         );
-                      //                     context
-                      //                         .read<AuthCubit>()
-                      //                         .sendOTPEmail(false);
-                      //                   } else {}
-                      //                 },
-                      //                 child: Container(
-                      //                   alignment: Alignment.centerRight,
-                      //                   padding: EdgeInsets.only(right: 14.w),
-                      //                   width: 70.w,
-                      //                   child:
-                      //                       state.isLoadingVerify &&
-                      //                               state
-                      //                                   .isSendOtpClickedEmail
-                      //                           ? SizedBox(
-                      //                             width: 24,
-                      //                             height: 24,
-                      //                             child:
-                      //                                 CircularProgressIndicator(
-                      //                                   color:
-                      //                                       AppColors
-                      //                                           .primaryColor,
-                      //                                   strokeWidth: 2,
-                      //                                 ),
-                      //                           )
-                      //                           : Text(
-                      //                             'Verify',
-                      //                             style:
-                      //                                 AppTextStyleSU.semiBold14(
-                      //                                   AppColors.primaryText,
-                      //                                 ),
-                      //                           ),
-                      //                 ),
-                      //                 // <<<<<<< auth_ui
-                      //               ),
-                      //             );
-                      //             // =======
-                      //             //                                 ),
-                      //             //                               ),
-                      //             //                             );
-                      //             //                           },
-                      //             //                         ),
-                      //
-                      //             //                         Visibility(
-                      //             //                           visible: state.isSendOtpClickedEmail,
-                      //             //                           // visible: state.isSendOtpClicked cdv,
-                      //             //                           child: Column(
-                      //             //                             crossAxisAlignment: CrossAxisAlignment.start,
-                      //             //                             children: [
-                      //             //                               16.verticalSpace,
-                      //             //                               Text(
-                      //             //                                 'OTP for email verification',
-                      //             //                                 textAlign: TextAlign.left,
-                      //             //                                 style: AppTextStyleSU.regular12(
-                      //             //                                   AppColors.subHeadingText,
-                      //             //                                 ),
-                      //             //                               ),
-                      //             //                               4.verticalSpace,
-                      //             //                               SizedBox(
-                      //             //                                 height: 50.h,
-                      //             //                                 child: AppTextField(
-                      //             //                                   controller: _otpEmailController,
-                      //             //                                   hintText: '',
-                      //             //                                   maxLength: 6,
-                      //             //                                   onChanged: (otp) {
-                      //             //                                     context.read<AuthCubit>().setOtp(otp);
-                      //             //                                   },
-                      //             //                                   keyboardType: TextInputType.number,
-                      //             //                                   hintStyle: AppTextStyleSU.regular14(
-                      //             //                                     AppColors.primaryText,
-                      //             //                                   ),
-                      //             //                                   focusedColor: AppColors.lightText,
-                      //             //                                   borderColor: AppColors.backButtonBorderColor,
-                      //             //                                   suffixIcon: GestureDetector(
-                      //             //                                     onTap: () async {
-                      //             //                                       FocusScope.of(context).unfocus();
-                      //
-                      //             //                                       AuthDataResponseModel?
-                      //             //                                       authDataResponseModel = await context
-                      //             //                                           .read<AuthCubit>()
-                      //             //                                           .verifyOtpApiCall('email');
-                      //             //                                       if (authDataResponseModel != null) {
-                      //             //                                         context
-                      //             //                                             .read<AuthCubit>()
-                      //             //                                             .isVerifiedEmail(true);
-                      //             //                                         context
-                      //             //                                             .read<AuthCubit>()
-                      //             //                                             .onEmailChanged(
-                      //             //                                               emailController.text,
-                      //             //                                             );
-                      //             //                                         context.read<AuthCubit>().sendOTPEmail(
-                      //             //                                           false,
-                      //             //                                         );
-                      //             //                                       } else {}
-                      //             // >>>>>>> staging_development
-                      //           },
-                      //         ),
-                      //       ),
-                      //     ],
-                      //   ),
-                      // ),
                       32.verticalSpace,
                       Text(
                         'Mobile number',
                         textAlign: TextAlign.left,
                         style: AppTextStyleSU.regular16(
-                          AppColors.lightText,
+                          AppColors.secondaryText,
                         ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
@@ -1085,7 +670,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 dropdownTextStyle: AppTextStyleSU.regular14(
                                   signUpModel?.authType ==
                                           AuthType.loginWithMobile.name
-                                      ? AppColors.lightText
+                                      ? AppColors.secondaryText
                                       : AppColors.primaryColor,
                                 ),
                                 initialCountryCode:
@@ -1123,7 +708,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   ),
                                   hintText: '(XXX) XXX-XXXX',
                                   hintStyle: AppTextStyleSU.regular14(
-                                    AppColors.lightText,
+                                    AppColors.secondaryText,
                                   ),
                                   // Your custom style
                                   contentPadding: const EdgeInsets.symmetric(
@@ -1147,7 +732,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(8),
                                     borderSide: BorderSide(
-                                      color: AppColors.lightText,
+                                      color: AppColors.secondaryText,
                                       width: 1.5,
                                     ),
                                   ),
@@ -1243,7 +828,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                                 ? AppColors
                                                                     .primaryText
                                                                 : AppColors
-                                                                    .lightText,
+                                                                    .secondaryText,
                                                           ),
                                                         ),
                                               ),
@@ -1258,7 +843,7 @@ class _SignUpViewState extends State<SignUpView> {
                                           signUpModel?.authType ==
                                               AuthType.googleSignup.name)
                                       ? AppColors.primaryText
-                                      : AppColors.lightText,
+                                      : AppColors.secondaryText,
                                 ),
                               ),
                             ),
@@ -1276,7 +861,7 @@ class _SignUpViewState extends State<SignUpView> {
                           'Get your phone number verified',
                           textAlign: TextAlign.left,
                           style: AppTextStyleSU.regular14(
-                            AppColors.lightText,
+                            AppColors.secondaryText,
                             textHeight: 1.40,
                           ).copyWith(letterSpacing: 0.38),
                         ),
@@ -1329,7 +914,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   final otp = value.replaceAll(" ", "");
                                   context.read<AuthCubit>().setOtp(otp);
                                 },
-                                focusedColor: AppColors.lightText,
+                                focusedColor: AppColors.secondaryText,
                                 borderColor: AppColors.backButtonBorderColor,
                                 suffixIcon: GestureDetector(
                                   onTap: () async {
