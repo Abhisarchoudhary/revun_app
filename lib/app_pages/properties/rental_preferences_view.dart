@@ -8,7 +8,6 @@ import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dar
 import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
 import 'package:rypm_app/app_pages/properties/widgets/bottom_buttons_widget.dart';
 import 'package:rypm_app/app_pages/properties/widgets/counter_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/find_roommate_section_widget.dart';
 import 'package:rypm_app/app_pages/properties/widgets/furnished_section_widget.dart';
 import 'package:rypm_app/app_pages/properties/widgets/location_section_widget.dart';
 import 'package:rypm_app/app_pages/properties/widgets/move_in_date_section_widget.dart';
@@ -402,7 +401,7 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                   // Furnished Section
                   FurnishedSectionWidget(),
 
-                  32.verticalSpace,
+                  28.verticalSpace,
 
                   // Property Features Section
                   PropertyFeaturesSectionWidget(
@@ -420,7 +419,7 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                   //
                   // 32.verticalSpace,
 
-                  FindRoommateSectionWidget(),
+                  //FindRoommateSectionWidget(),
                   32.verticalSpace,
                 ],
               ),

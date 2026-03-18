@@ -40,7 +40,7 @@ class FeatureCategoryWidget extends StatelessWidget {
             ? const SizedBox.shrink()
             : Text(
           category,
-          style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+          style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
         16.verticalSpace,
         GridView.builder(

@@ -28,7 +28,7 @@ class BottomButtonsWidget extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(color: state.isClearAllActive ? AppColors.primaryColor : AppColors.disableButtonColor),
+                  border: Border.all(color: state.isClearAllActive ? AppColors.newPrimaryColor : AppColors.disableButtonColor),
                 ),
                 child: TextButton(
                   onPressed: () {
@@ -58,7 +58,7 @@ class BottomButtonsWidget extends StatelessWidget {
                   },
                   child: Text(
                     'Clear All',
-                    style: AppTextStyleSU.semiBold18(state.isClearAllActive ? AppColors.primaryColor : AppColors.disableButtonColor),
+                    style: AppTextStyleSU.semiBold18(state.isClearAllActive ? AppColors.newPrimaryColor : AppColors.disableButtonColor),
                   ),
                 ),
               ),
@@ -69,7 +69,7 @@ class BottomButtonsWidget extends StatelessWidget {
               child: Container(
                 height: 48.h,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
+                  color: AppColors.newPrimaryColor,
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: TextButton(

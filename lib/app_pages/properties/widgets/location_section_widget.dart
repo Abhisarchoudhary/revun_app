@@ -32,88 +32,6 @@ class LocationSectionWidgetState extends State<LocationSectionWidget> {
   bool showSuggestions = false;
   bool showLocalitiesSuggestions = false;
   final Debouncer _debouncer = Debouncer(milliseconds: 500);
-
-  // List of available cities for suggestions
-  // final List<String> availableCities = [
-  //   "Toronto",
-  //   "Mississauga",
-  //   "Ottawa",
-  //   "Vaughan",
-  //   "Brampton",
-  //   "Hamilton",
-  //   "London",
-  //   "Markham",
-  //   "Kitchener",
-  //   "Windsor",
-  //   "Richmond Hill",
-  //   "Oakville",
-  //   "Burlington",
-  //   "Greater Sudbury",
-  //   "Oshawa",
-  //   "Barrie",
-  //   "St. Catharines",
-  //   "Cambridge",
-  //   "Kingston",
-  //   "Guelph",
-  //   "Thunder Bay",
-  //   "Waterloo",
-  //   "Sarnia",
-  //   "Peterborough",
-  //   "Belleville",
-  //   "Sault Ste. Marie",
-  //   "Cornwall",
-  //   "North Bay",
-  //   "Chatham",
-  //   "Timmins",
-  //   "Orillia",
-  //   "Brantford",
-  //   "Newmarket",
-  //   "Pickering",
-  //   "Ajax",
-  //   "Whitby",
-  //   "Milton",
-  //   "Niagara Falls",
-  //   "Halton Hills",
-  //   "Aurora",
-  //   "Welland",
-  //   "Caledon",
-  //   "Clarington",
-  //   "Georgina",
-  //   "New Tecumseth",
-  //   "Bradford West Gwillimbury",
-  //   "Innisfil",
-  //   "Orangeville",
-  //   "Cobourg",
-  //   "Port Colborne",
-  //   "Brockville",
-  //   "Pembroke",
-  //   "Owen Sound",
-  //   "St. Thomas",
-  //   "Stratford",
-  //   "Woodstock",
-  //   "Brant",
-  //   "Haldimand",
-  //   "Norfolk",
-  //   "Haldimand County",
-  //   "Norfolk County",
-  //   "Brant County",
-  //   "Elgin County",
-  //   "Oxford County",
-  //   "Perth County",
-  //   "Huron County",
-  //   "Grey County",
-  //   "Bruce County",
-  //   "Simcoe County",
-  //   "Dufferin County",
-  //   "Wellington County",
-  //   "Waterloo Region",
-  //   "Halton Region",
-  //   "Peel Region",
-  //   "York Region",
-  //   "Durham Region",
-  // ];
-
-  // List of available localities for suggestions
   final List<String> availableLocalities = [
     "Queen St",
     "Portland St",
@@ -305,8 +223,8 @@ class LocationSectionWidgetState extends State<LocationSectionWidget> {
                     focusNode: cityFocusNode,
                     hintText: "Search City",
                     borderRadius: 8.r,
-                    borderColor: AppColors.backButtonBorderColor,
-                    focusedColor: AppColors.backButtonBorderColor,
+                    borderColor: AppColors.fieldBorderColor,
+                    focusedColor: AppColors.fieldBorderColor,
                     hintStyle: AppTextStyleSU.regular14(AppColors.lightText),
                     prefixIconConstraints: BoxConstraints(minWidth: 40.w),
                     prefixIcon:
@@ -366,39 +284,13 @@ class LocationSectionWidgetState extends State<LocationSectionWidget> {
                         context.read<MapCubit>().fetchCitySuggestions(value);
                         setState(() {
                           showSuggestions = true;
-                          // citySuggestions = filtered;
                         });
                       });
-                      // if (value.isNotEmpty) {
-                      //   final filtered =
-                      //       availableCities
-                      //           .where(
-                      //             (city) => city.toLowerCase().contains(
-                      //               value.toLowerCase(),
-                      //             ),
-                      //           )
-                      //           .take(5)
-                      //           .toList();
-                      //
-                      //   setState(() {
-                      //     showSuggestions = filtered.isNotEmpty;
-                      //     citySuggestions = filtered;
-                      //   });
-                      //   print(
-                      //     'Suggestions updated: showSuggestions=$showSuggestions, count=${filtered.length}',
-                      //   );
-                      // } else {
-                      //   setState(() {
-                      //     showSuggestions = false;
-                      //     citySuggestions = [];
-                      //   });
-                      // }
                     },
                   );
                 },
               ),
 
-              // Suggestions Dropdown - Full width overlay
               if (showSuggestions)
                 BlocBuilder<MapCubit, MapState>(
                   builder: (context, mapState) {
@@ -488,13 +380,16 @@ class LocationSectionWidgetState extends State<LocationSectionWidget> {
                               vertical: 12.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.textWhiteColor,
+                              color: state.data?.city == city
+                                  ? AppColors.newPrimaryColor.withValues(alpha: 0.04)
+                                  : AppColors.textWhiteColor,
                               borderRadius: BorderRadius.circular(8.r),
                               border: Border.all(
                                 color:
                                     state.data?.city == city
-                                        ? AppColors.primaryColor
+                                        ? AppColors.newPrimaryColor
                                         : AppColors.outlineBorderColor,
+                                width: 1.5
                               ),
                             ),
                             child: Text(
@@ -508,239 +403,6 @@ class LocationSectionWidgetState extends State<LocationSectionWidget> {
                       }).toList(),
                 ),
               ),
-              // // Search Localities
-              // ValueListenableBuilder<TextEditingValue>(
-              //   valueListenable: searchController,
-              //   builder: (context, value, child) {
-              //     return AppTextField(
-              //       controller: searchController,
-              //       focusNode: localitiesFocusNode,
-              //       prefixIcon:
-              //           value.text.isNotEmpty
-              //               ? SvgPicture.asset(
-              //                 ImagePath.location1,
-              //                 fit: BoxFit.scaleDown,
-              //                 height: 20,
-              //                 width: 20,
-              //               )
-              //               : SvgPicture.asset(
-              //                 ImagePath.location2,
-              //                 fit: BoxFit.scaleDown,
-              //                 height: 20,
-              //                 width: 20,
-              //               ),
-              //
-              //       hintText: "Search localities or landmarks",
-              //       borderRadius: 8.r,
-              //       focusedColor: AppColors.backButtonBorderColor,
-              //       hintStyle: AppTextStyleSU.regular14(AppColors.lightText),
-              //       borderColor: AppColors.backButtonBorderColor,
-              //       onChanged: (value) {
-              //         // Save localities text as user types
-              //         TextFieldStorage.saveLocalitiesText(value);
-              //
-              //         // Check if we already have 3 selected locations
-              //         final currentState =
-              //             context.read<RentalPreferencesCubit>().state;
-              //         if (currentState.data!.localities!.length >= 3) {
-              //           setState(() {
-              //             showLocalitiesSuggestions = false;
-              //             localitiesSuggestions = [];
-              //           });
-              //           return;
-              //         }
-              //
-              //         if (value.isNotEmpty) {
-              //           final filtered =
-              //               availableLocalities
-              //                   .where(
-              //                     (locality) =>
-              //                         locality.toLowerCase().contains(
-              //                           value.toLowerCase(),
-              //                         ) &&
-              //                         !currentState.data!.localities!.contains(
-              //                           locality,
-              //                         ), // Exclude already selected
-              //                   )
-              //                   .take(5)
-              //                   .toList();
-              //
-              //           setState(() {
-              //             showLocalitiesSuggestions = filtered.isNotEmpty;
-              //             localitiesSuggestions = filtered;
-              //           });
-              //           print(
-              //             'Localities suggestions updated: showLocalitiesSuggestions=$showLocalitiesSuggestions, count=${filtered.length}',
-              //           );
-              //         } else {
-              //           // Show all localities when field is empty (for easy selection)
-              //           final filtered =
-              //               availableLocalities
-              //                   .where(
-              //                     (locality) =>
-              //                         !currentState.data!.localities!.contains(
-              //                           locality,
-              //                         ),
-              //                   ) // Exclude already selected
-              //                   .take(5)
-              //                   .toList();
-              //           setState(() {
-              //             showLocalitiesSuggestions = filtered.isNotEmpty;
-              //             localitiesSuggestions = filtered;
-              //           });
-              //         }
-              //       },
-              //     );
-              //   },
-              // ),
-
-              // Localities Suggestions Dropdown - Full width overlay
-              // if (showLocalitiesSuggestions)
-              //   Container(
-              //     width: double.infinity,
-              //     margin: EdgeInsets.only(top: 8.h),
-              //     decoration: BoxDecoration(
-              //       color: Colors.white,
-              //       borderRadius: BorderRadius.circular(8.r),
-              //       border: Border.all(
-              //         color: AppColors.outlineBorderColor,
-              //         width: 1,
-              //       ),
-              //       boxShadow: [
-              //         BoxShadow(
-              //           color: Colors.grey.withOpacity(0.3),
-              //           spreadRadius: 1,
-              //           blurRadius: 5,
-              //           offset: Offset(0, 2),
-              //         ),
-              //       ],
-              //     ),
-              //     child: Column(
-              //       mainAxisSize: MainAxisSize.min,
-              //       children: [
-              //         // Show limit message if 3 locations are selected
-              //         if (state.data!.localities!.length >= 3)
-              //           Container(
-              //             width: double.infinity,
-              //             padding: EdgeInsets.symmetric(
-              //               horizontal: 16.w,
-              //               vertical: 12.h,
-              //             ),
-              //             child: Row(
-              //               children: [
-              //                 Icon(
-              //                   Icons.info_outline,
-              //                   color: AppColors.lightText,
-              //                   size: 16,
-              //                 ),
-              //                 8.horizontalSpace,
-              //                 Expanded(
-              //                   child: Text(
-              //                     "Maximum 3 locations selected",
-              //                     style: AppTextStyleSU.regular14(
-              //                       AppColors.lightText,
-              //                     ),
-              //                   ),
-              //                 ),
-              //               ],
-              //             ),
-              //           )
-              //         else
-              //           // Show suggestions
-              //           ...localitiesSuggestions.map((locality) {
-              //             return GestureDetector(
-              //               onTap: () => _selectLocality(locality),
-              //               child: Container(
-              //                 width: double.infinity,
-              //                 padding: EdgeInsets.symmetric(
-              //                   horizontal: 16.w,
-              //                   vertical: 12.h,
-              //                 ),
-              //                 decoration: BoxDecoration(
-              //                   border: Border(
-              //                     bottom: BorderSide(
-              //                       color: AppColors.outlineBorderColor
-              //                           .withOpacity(0.2),
-              //                       width: 0.5,
-              //                     ),
-              //                   ),
-              //                 ),
-              //                 child: Row(
-              //                   children: [
-              //                     Icon(
-              //                       Icons.location_on,
-              //                       color: AppColors.primaryColor,
-              //                       size: 16,
-              //                     ),
-              //                     8.horizontalSpace,
-              //                     Expanded(
-              //                       child: Text(
-              //                         locality,
-              //                         style: AppTextStyleSU.regular14(
-              //                           AppColors.primaryText,
-              //                         ),
-              //                       ),
-              //                     ),
-              //                   ],
-              //                 ),
-              //               ),
-              //             );
-              //           }).toList(),
-              //       ],
-              //     ),
-              //   ),
-              // 12.verticalSpace,
-              // Selected Locations
-              // if (state.data!.localities!.isNotEmpty)
-              //   Wrap(
-              //     spacing: 8.w,
-              //     runSpacing: 8.h,
-              //     children:
-              //         state.data!.localities!.map((location) {
-              //           return Container(
-              //             padding: EdgeInsets.symmetric(
-              //               horizontal: 12.w,
-              //               vertical: 6.h,
-              //             ),
-              //             decoration: BoxDecoration(
-              //               borderRadius: BorderRadius.circular(16.r),
-              //               border: Border.all(
-              //                 color: AppColors.outlineBorderColor,
-              //               ),
-              //             ),
-              //             child: Row(
-              //               mainAxisSize: MainAxisSize.min,
-              //               children: [
-              //                 Text(
-              //                   location,
-              //                   style: AppTextStyleSU.regular12(
-              //                     AppColors.primaryColor,
-              //                   ),
-              //                 ),
-              //                 12.horizontalSpace,
-              //                 GestureDetector(
-              //                   onTap:
-              //                       () => context
-              //                           .read<RentalPreferencesCubit>()
-              //                           .removeLocation(location),
-              //                   child: Container(
-              //                     padding: const EdgeInsets.all(4),
-              //                     decoration: BoxDecoration(
-              //                       color: AppColors.unselectedStar,
-              //                       shape: BoxShape.circle,
-              //                     ),
-              //                     child: Icon(
-              //                       Icons.close,
-              //                       size: 12,
-              //                       color: AppColors.textWhiteColor,
-              //                     ),
-              //                   ),
-              //                 ),
-              //               ],
-              //             ),
-              //           );
-              //         }).toList(),
-              //   ),
             ],
           ),
         );

@@ -68,7 +68,7 @@ class PropertyTypeSectionWidget extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18.r),
               border: isSelected ? Border.all(
-                color: AppColors.primaryColor,
+                color: AppColors.newPrimaryColor,
                 width: 3,
               ) : null,
             ),

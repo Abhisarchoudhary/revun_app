@@ -94,56 +94,56 @@ class PropertyFeaturesSectionWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            InkWell(
-              onTap: () => context.read<RentalPreferencesCubit>().togglePropertyFeatures(),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Property Features",
-                    style: state.showPropertyFeatures ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.primaryText),
-                  ),
-                  Row(
-                    children: [
-                      if (state.showPropertyFeatures && _getSelectedFeaturesCount(state.data).toString().padLeft(2, '0') != "00") ...[
-                        Container(
-                          height: 24.h,
-                          width: 24.w,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: AppColors.backButtonBGColor,
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            _getSelectedFeaturesCount(state.data).toString().padLeft(2, '0'),
-                            style: AppTextStyleSU.regular14(
-                              AppColors.primaryText,
-                            ),
-                          ),
-                        ),
-                      ],
-                      8.horizontalSpace,
-                      Container(
-                        height: 40.h,
-                        width: 40.w,
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color:state.showPropertyFeatures ? AppColors.backButtonBGColor : null,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(
-                          state.showPropertyFeatures
-                              ? Icons.keyboard_arrow_up
-                              : Icons.keyboard_arrow_down,
-                          color: AppColors.primaryColor,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            // InkWell(
+            //   onTap: () => context.read<RentalPreferencesCubit>().togglePropertyFeatures(),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       Text(
+            //         "Property Features",
+            //         style: state.showPropertyFeatures ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.primaryText),
+            //       ),
+            //       Row(
+            //         children: [
+            //           if (state.showPropertyFeatures && _getSelectedFeaturesCount(state.data).toString().padLeft(2, '0') != "00") ...[
+            //             Container(
+            //               height: 24.h,
+            //               width: 24.w,
+            //               alignment: Alignment.center,
+            //               decoration: BoxDecoration(
+            //                 color: AppColors.backButtonBGColor,
+            //                 borderRadius: BorderRadius.circular(8.r),
+            //               ),
+            //               child: Text(
+            //                 _getSelectedFeaturesCount(state.data).toString().padLeft(2, '0'),
+            //                 style: AppTextStyleSU.regular14(
+            //                   AppColors.primaryText,
+            //                 ),
+            //               ),
+            //             ),
+            //           ],
+            //           8.horizontalSpace,
+            //           Container(
+            //             height: 40.h,
+            //             width: 40.w,
+            //             alignment: Alignment.center,
+            //             padding: EdgeInsets.all(6),
+            //             decoration: BoxDecoration(
+            //               color:state.showPropertyFeatures ? AppColors.backButtonBGColor : null,
+            //               borderRadius: BorderRadius.circular(8),
+            //             ),
+            //             child: Icon(
+            //               state.showPropertyFeatures
+            //                   ? Icons.keyboard_arrow_up
+            //                   : Icons.keyboard_arrow_down,
+            //               color: AppColors.primaryColor,
+            //             ),
+            //           ),
+            //         ],
+            //       ),
+            //     ],
+            //   ),
+            // ),
             if (state.showPropertyFeatures) ...[
               32.verticalSpace,
               ...propertyFeatures.entries.map(
