@@ -131,14 +131,14 @@ class MapControlButtons extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   constraints: BoxConstraints(minWidth: 88.w),
                   decoration: ShapeDecoration(
                       color: selected == label
-                              ? AppColors.primaryColor
-                              : AppColors.primaryColor.withOpacity(.5),
+                              ? AppColors.newPrimaryColor
+                              : Color(0xFF3D6195).withValues(alpha: 0.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),

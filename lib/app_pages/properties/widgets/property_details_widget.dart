@@ -28,12 +28,15 @@ class PropertyDetailsWidget extends StatefulWidget {
 
 class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
   late List<String> images;
-   late bool isLiked;
+  late bool isLiked;
+  late bool isNew;
 
   @override
   void initState() {
     images = getShuffledImages();
-  isLiked = widget.propertyData.liked ?? false;
+    isLiked = widget.propertyData.liked ?? false;
+    isNew = widget.propertyData.isNewProperty ?? false;
+    print("isNew: $isNew");
     super.initState();
   }
 
@@ -41,7 +44,10 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        NavigationService.navigateTo(AppRoutes.propertyDetailsView, arguments: {"id": widget.propertyData.id},);
+        NavigationService.navigateTo(
+          AppRoutes.propertyDetailsView,
+          arguments: {"id": widget.propertyData.id},
+        );
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,6 +91,10 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                     Positioned(
                       bottom: 0,
                       child: ClipRRect(
+                        borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(16),
+                          bottomRight: Radius.circular(16),
+                        ),
                         child: BackdropFilter(
                           filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
                           child: Container(
@@ -101,19 +111,24 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Expanded(
                                             child: Padding(
-                                              padding: const EdgeInsets.only(top: 4.0),
+                                              padding: const EdgeInsets.only(
+                                                top: 4.0,
+                                              ),
                                               child: Text(
                                                 " \$${NumberFormat('#,###').format(widget.propertyData.price)}",
-                                                style: AppTextStyleSU.semiBold18(
-                                                  AppColors.textWhiteColor,
-                                                ),
+                                                style:
+                                                    AppTextStyleSU.semiBold18(
+                                                      AppColors.textWhiteColor,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -126,7 +141,9 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                removeTrailingZeros(widget.propertyData.bedrooms),
+                                                removeTrailingZeros(
+                                                  widget.propertyData.bedrooms,
+                                                ),
                                                 // "2",
                                                 style: AppTextStyleSU.regular14(
                                                   AppColors.textWhiteColor,
@@ -141,7 +158,9 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                removeTrailingZeros(widget.propertyData.bathrooms),
+                                                removeTrailingZeros(
+                                                  widget.propertyData.bathrooms,
+                                                ),
                                                 // "2",
                                                 style: AppTextStyleSU.regular14(
                                                   AppColors.textWhiteColor,
@@ -153,8 +172,10 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                       ),
                                       // 5.verticalSpace,
                                       Row(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
                                         children: [
                                           SvgPicture.asset(
                                             ImagePath.mapOutlinePinIcon,
@@ -201,20 +222,25 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                           int index = Random().nextInt(115);
                           if (!isLiked) {
                             isLiked = true;
-                            await context.read<WishListCubit>().addToLikedApiCall(widget.propertyData.id!);
+                            await context
+                                .read<WishListCubit>()
+                                .addToLikedApiCall(widget.propertyData.id!);
                             showModalBottomSheet(
                               context: context,
                               isScrollControlled: true,
                               backgroundColor: Colors.transparent,
                               barrierColor: Colors.transparent,
                               builder:
-                                  (c) =>
-                                      WishlistBottomSheet(propertyId: widget.propertyData.id!),
+                                  (c) => WishlistBottomSheet(
+                                    propertyId: widget.propertyData.id!,
+                                  ),
                             );
                             // isPropertyLiked = true;
                           } else {
                             isLiked = false;
-                            await context.read<WishListCubit>().removeLikedApiCall([widget.propertyData.id!]);
+                            await context
+                                .read<WishListCubit>()
+                                .removeLikedApiCall([widget.propertyData.id!]);
                             print("Hellooooooo");
                             // isPropertyLiked = false;
                           }
@@ -230,6 +256,37 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                         ),
                       ),
                     ),
+                    if (isNew)
+                      Positioned(
+                        left: 16,
+                        top: 16,
+                        child: GestureDetector(
+                          onTap: () => NavigationService.goBack,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                              child: Container(
+                                width: 114,
+                                height: 32,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: Color(
+                                    0xFF3D6195,
+                                  ).withValues(alpha: 0.5),
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                child: Text(
+                                  "New Listing",
+                                  style: AppTextStyleSU.semiBold16(
+                                    AppColors.textWhiteColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     Positioned(
                       right: 16,
                       top: 16,
@@ -244,7 +301,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                               width: 40,
                               padding: EdgeInsets.all(13),
                               decoration: BoxDecoration(
-                                color: AppColors.primaryColor.withAlpha(76),
+                                color: Color(0xFF3D6195).withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: SvgPicture.asset(ImagePath.closeIcon),
@@ -258,7 +315,13 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
               ),
             ),
           ),
-          Align(alignment: Alignment.center,child: Text("Amazing properties",style: AppTextStyleSU.semiBold16(AppColors.primaryText),)),
+          Align(
+            alignment: Alignment.center,
+            child: Text(
+              "Amazing properties",
+              style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+            ),
+          ),
         ],
       ),
     );
@@ -274,7 +337,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
           width: 40,
           padding: EdgeInsets.all(9),
           decoration: BoxDecoration(
-            color: AppColors.primaryColor.withAlpha(76),
+            color: Color(0xFF3D6195).withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(100),
           ),
           child: SvgPicture.asset(iconPath),

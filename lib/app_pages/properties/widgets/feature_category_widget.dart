@@ -69,10 +69,10 @@ class FeatureCategoryWidget extends StatelessWidget {
                   vertical: 12.h,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected ? AppColors.dividerColor  : Colors.white,
+                  color: isSelected ? AppColors.newPrimaryColor.withValues(alpha: 0.04)  : Colors.white,
                   borderRadius: BorderRadius.circular(48.r),
                   border: Border.all(
-                    color: isSelected ? AppColors.primaryColor : Colors.grey[300]!,
+                    color: isSelected ? AppColors.newPrimaryColor : Colors.grey[300]!,
                     width: isSelected ? 2.w : 1.w,
                   ),
                 ),

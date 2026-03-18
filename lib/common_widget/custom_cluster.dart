@@ -7,9 +7,11 @@ import 'package:rypm_app/utils/image_path.dart';
 
 class CustomClusterWidget extends StatelessWidget {
   final int count;
+  final bool isNew;
 
   const CustomClusterWidget({
     required this.count,
+    required this.isNew,
     super.key,
   });
   @override
@@ -19,34 +21,36 @@ class CustomClusterWidget extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           // Bubble background for the date
-
           Container(
-              padding: EdgeInsets.fromLTRB(10.w, 8.h, 7.w, 6.h),
-              // padding: EdgeInsets.symmetric(vertical: 6.0.h),
-              decoration: BoxDecoration(
-                color: Colors.white, // Bubble background color
-                borderRadius: BorderRadius.circular(40),
-                border: Border.all(color: AppColors.textClayColor)
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(
-                    ImagePath.buildingMarkerIcon,
-                    width: 24.w,
-                    height: 14.h,
-                  ),
-                  4.horizontalSpace,
-                  Text(
-                    "$count Units",
-                    style: count > 10 ?  AppTextStyleSU.regular16(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.primaryText),
-                    // fontSize: 14,
-                    // fontWeight: FontWeight.bold,
-                    // color: Colors.white,
-                  ),
-                ],
-              ),
+            padding: EdgeInsets.fromLTRB(7.w, 8.h, 7.w, 6.h),
+            // padding: EdgeInsets.symmetric(vertical: 6.0.h),
+            decoration: BoxDecoration(
+              color: Colors.white, // Bubble background color
+              borderRadius: BorderRadius.circular(40),
+              border: Border.all(color: AppColors.textClayColor),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  ImagePath.buildingMarkerIcon,
+                  width: 24.w,
+                  height: 14.h,
+                ),
+                4.horizontalSpace,
+                Text(
+                  "$count Units",
+                  style:
+                      count > 10
+                          ? AppTextStyleSU.regular16(AppColors.primaryText)
+                          : AppTextStyleSU.regular18(AppColors.primaryText),
+                  // fontSize: 14,
+                  // fontWeight: FontWeight.bold,
+                  // color: Colors.white,
+                ),
+              ],
+            ),
           ),
 
           // Pointer at the bottom of the bubble
@@ -63,6 +67,24 @@ class CustomClusterWidget extends StatelessWidget {
             ),
           ),
 
+          if (isNew)
+            Positioned(
+              top: -10,
+              right: 8,
+              child: Container(
+                width: 34,
+                height: 18,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.newPrimaryColor,
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Text(
+                  "New",
+                  style: AppTextStyleSU.semiBold12(AppColors.textWhiteColor),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -79,11 +101,12 @@ class PointerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()..color = color;
 
-    final Path path = Path()
-      ..moveTo(0, 0) // Start at the top-left
-      ..lineTo(size.width / 2, size.height) // Draw to the bottom center
-      ..lineTo(size.width, 0) // Draw to the top-right
-      ..close(); // Close the path
+    final Path path =
+        Path()
+          ..moveTo(0, 0) // Start at the top-left
+          ..lineTo(size.width / 2, size.height) // Draw to the bottom center
+          ..lineTo(size.width, 0) // Draw to the top-right
+          ..close(); // Close the path
 
     canvas.drawPath(path, paint);
   }
