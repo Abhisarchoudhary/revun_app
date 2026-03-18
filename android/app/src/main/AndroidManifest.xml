@@ -32,7 +32,7 @@
     </queries>
 
     <application
-        android:label="RYPM"
+        android:label="Revun"
         android:name="${applicationName}"
         android:enableOnBackInvokedCallback="true"
         android:theme="@style/AppTheme"
