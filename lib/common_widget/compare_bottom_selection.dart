@@ -43,7 +43,7 @@ class _CompareBottomSelectionState extends State<CompareBottomSelection> {
             bottom: 42,
           ),
           decoration: ShapeDecoration(
-            color: AppColors.primaryColor.withOpacity(.5),
+            color: Color(0xFF3D6195).withValues(alpha: 0.5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(16),

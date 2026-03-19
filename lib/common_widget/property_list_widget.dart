@@ -247,7 +247,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
           //             ),
           //           ),
           Visibility(
-            visible: !widget.myProperty,
+            visible: !widget.myProperty && !widget.showCheckBox,
             child: Positioned(
               right: 64.w,
               top: 16.h,
@@ -277,7 +277,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                       Set<WidgetState> states,
                     ) {
                       if (states.contains(WidgetState.selected)) {
-                        return AppColors.primaryColor; // filled when checked
+                        return AppColors.newPrimaryColor; // filled when checked
                       }
                       return Colors.white; // white background before selected
                     }),
@@ -292,13 +292,17 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
             ),
           ),
           Visibility(
-            visible: !widget.myProperty,
+            visible: !widget.myProperty && !widget.showCheckBox,
             child: Positioned(
               right: 16.w,
               top: 16.h,
               child: InkWell(
                 onTap: widget.onHeartTap,
                 child: overlayIcon(
+                  color:
+                      widget.isFavourite
+                          ? Color(0xFFEB1C26).withValues(alpha: 0.2)
+                          : null,
                   iconPath:
                       widget.isFavourite
                           ? ImagePath.propertyFilledHeartIcon
@@ -326,9 +330,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
           ),
           4.horizontalSpace,
           Container(
-            constraints: BoxConstraints(
-              maxWidth: 200.w,
-            ),
+            constraints: BoxConstraints(maxWidth: 200.w),
             child: Text(
               widget.address,
               style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
@@ -339,22 +341,14 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
         ],
       ),
       Spacer(),
-      SvgPicture.asset(
-        ImagePath.propertyBadIcon,
-        height: 32.h,
-        width: 32.w,
-      ),
+      SvgPicture.asset(ImagePath.propertyBadIcon, height: 32.h, width: 32.w),
       4.horizontalSpace,
       Text(
         removeTrailingZeros(widget.bed.toString()),
         style: AppTextStyleSU.regular18(AppColors.textWhiteColor),
       ),
       16.horizontalSpace,
-      SvgPicture.asset(
-        ImagePath.propertyBathIcon,
-        height: 32.h,
-        width: 32.w,
-      ),
+      SvgPicture.asset(ImagePath.propertyBathIcon, height: 32.h, width: 32.w),
       4.horizontalSpace,
       Text(
         removeTrailingZeros(widget.bath.toString()),
@@ -429,13 +423,13 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
     ],
   );
 
-  Widget overlayIcon({required String iconPath}) {
+  Widget overlayIcon({Color? color, required String iconPath}) {
     return Container(
       height: 40,
       width: 40,
       padding: EdgeInsets.all(9),
       decoration: BoxDecoration(
-        color: AppColors.backgroundColor,
+        color: color ?? AppColors.backgroundColor,
         borderRadius: BorderRadius.circular(100),
       ),
       child: SvgPicture.asset(iconPath),

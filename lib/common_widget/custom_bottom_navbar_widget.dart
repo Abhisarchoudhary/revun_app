@@ -32,7 +32,7 @@ class CustomBottomNavBar extends StatelessWidget {
           height: 110.h,
           child: ClipRect(
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
+              filter: ImageFilter.blur(sigmaX: 10.6, sigmaY: 10.6),
               child: Container(color: Colors.transparent),
             ),
           ),
@@ -104,7 +104,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       SvgPicture.asset(ImagePath.chatBottomIcon),
                       _profileNavIcon(isActive: false),
                     ],
-                    color: AppColors.primaryColor.withValues(alpha: 0.5),
+                    color: Color(0xFF3D6195).withValues(alpha: 0.5),
                     circleColor: AppColors.newPrimaryColor,
                     height: 70.h,
                     circleWidth: 45.w,
@@ -126,7 +126,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 ),
               ),
               Container(
-                color: AppColors.primaryColor.withOpacity(.5),
+                color: Color(0xFF3D6195).withValues(alpha: 0.5),
                 height: 41.h,
               ),
             ],
