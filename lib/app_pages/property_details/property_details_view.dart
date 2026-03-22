@@ -2527,7 +2527,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               height: 105.h,
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               decoration: BoxDecoration(
-                color: AppColors.primaryColor.withOpacity(0.5),
+                color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(8.w),
                   topRight: Radius.circular(8.w),
@@ -2536,51 +2536,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Stack(
-                  //   children: [
-                  //     CircleAvatar(
-                  //       backgroundImage: AssetImage(ImagePath.profileImage1),
-                  //       radius: 20,
-                  //     ),
-                  //     Positioned(
-                  //       bottom: 0,
-                  //       right: 0,
-                  //       child: SvgIcon(
-                  //         assetPath: ImagePath.imageVerifiedIcon,
-                  //         height: 14.h,
-                  //         width: 14.w,
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
-                  //
-                  // 12.horizontalSpace,
-                  //
-                  // // Name and Role
-                  // Expanded(
-                  //   flex: 2,
-                  //   child: Column(
-                  //     crossAxisAlignment: CrossAxisAlignment.start,
-                  //     children: [
-                  //       6.verticalSpace,
-                  //       Text(
-                  //         "Mark A.",
-                  //         style: AppTextStyleSU.semiBold16(
-                  //           AppColors.textWhiteColor,
-                  //         ),
-                  //       ),
-                  //       4.verticalSpace,
-                  //       Text(
-                  //         "Owner",
-                  //         style: AppTextStyleSU.regular12(AppColors.textWhiteColor),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  //
-                  // 12.horizontalSpace,
-
-                  // Buttons (Reserve + Schedule)
                   Expanded(
                     child: AppCommonButtonContainer(
                       height: 50.h,
@@ -2814,7 +2769,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                           widget.isShowReserveDetails != null
                               ? 'Reserve'
                               : 'Schedule Tour',
-                      backgroundColor: AppColors.primaryColor,
+                      backgroundColor: AppColors.newPrimaryColor,
                       // padding: EdgeInsets.symmetric(
                       //   horizontal: 24.w,
                       // ),

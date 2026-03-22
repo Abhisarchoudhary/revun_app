@@ -12,6 +12,7 @@ class AppColors {
   static const Color tabBGColor = Color(0xFF001D3D);
   static const Color iconBoundryColor = Color(0xFFF6FDFF);
 
+  static const Color newSurfaceColor = Color(0xFF3D6195);
   static const Color iconOverlayColor = Color(0x4D20364D);
 
   static const Color primaryButtonColor = Color(0xFF20364D);
