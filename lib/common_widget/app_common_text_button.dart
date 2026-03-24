@@ -38,7 +38,7 @@ class AppCommonTextButton extends StatelessWidget {
   });
 
   Color get finalTextColor =>
-      isDisabled ? disabledTextColor! : (textColor ?? AppColors.primaryColor);
+      isDisabled ? disabledTextColor! : (textColor ?? AppColors.newPrimaryColor);
 
   @override
   Widget build(BuildContext context) {

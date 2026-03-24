@@ -145,6 +145,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                     ],
                   ),
           body: SafeArea(
+            bottom: false,
             child: Column(
               children: [
                 (widget.wishListIndex == 0
@@ -158,10 +159,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                     ? AppLoader()
                     : (widget.wishListIndex == 0
                         ? state.likedPropertiesList?.isEmpty == true
-                        : state
-                                .wishlistDetailsModel
-                                ?.properties
-                                ?.isEmpty ==
+                        : state.wishlistDetailsModel?.properties?.isEmpty ==
                             true)
                     ? Align(
                       alignment: Alignment.topCenter,
@@ -178,8 +176,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                             shrinkWrap: true,
                             itemCount:
                                 widget.wishListIndex == 0
-                                    ? (state.likedPropertiesList?.length ??
-                                        0)
+                                    ? (state.likedPropertiesList?.length ?? 0)
                                     : state
                                             .wishlistDetailsModel
                                             ?.properties
@@ -232,9 +229,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                       .updateCurrentMenuOption('compare');
                                 },
                                 onHeartTap: () {
-                                  wishListCubit.deleteWishlistItem(
-                                    property!,
-                                  );
+                                  wishListCubit.deleteWishlistItem(property!);
                                   if (widget.wishListIndex == 0) {
                                     wishListCubit.removeLikedApiCall([
                                       property.id!,
@@ -273,16 +268,13 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                   bottom: 40.h,
                                   child: GestureDetector(
                                     onTap:
-                                        () =>
-                                            wishListCubit.onTapBottomButton(
-                                              state.wishlistTitle ?? '',
-                                              widget.wishListIndex,
-                                              widget.id,
-                                            ),
+                                        () => wishListCubit.onTapBottomButton(
+                                          state.wishlistTitle ?? '',
+                                          widget.wishListIndex,
+                                          widget.id,
+                                        ),
                                     child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(
-                                        16.r,
-                                      ),
+                                      borderRadius: BorderRadius.circular(16.r),
                                       child: BackdropFilter(
                                         filter: ImageFilter.blur(
                                           sigmaX: 15,
@@ -296,13 +288,12 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                             horizontal: 24.w,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: const Color(0x80001D3D),
-                                            borderRadius:
-                                                BorderRadius.circular(16.r),
+                                            color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+                                            borderRadius: BorderRadius.circular(
+                                              16.r,
+                                            ),
                                             border: Border.all(
-                                              color: const Color(
-                                                0xFFD1D5DC,
-                                              ),
+                                              color: AppColors.textWhiteColor,
                                               width: 1.5,
                                             ),
                                           ),
@@ -316,13 +307,11 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                                 height: 24.h,
                                                 width: 24.w,
                                                 _getBottomButtonIcon(
-                                                  state.currentMenuOption ??
-                                                      '',
+                                                  state.currentMenuOption ?? '',
                                                 ),
                                                 colorFilter:
                                                     const ColorFilter.mode(
-                                                      AppColors
-                                                          .textWhiteColor,
+                                                      AppColors.textWhiteColor,
                                                       BlendMode.srcIn,
                                                     ),
                                               ),
@@ -336,8 +325,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                                         .capitalize(),
                                                 style:
                                                     AppTextStyleSU.semiBold16(
-                                                      AppColors
-                                                          .textWhiteColor,
+                                                      AppColors.textWhiteColor,
                                                       textHeight: 1.3,
                                                     ),
                                               ),
@@ -354,43 +342,45 @@ class _WishlistListPageState extends State<WishlistListPage> {
                     ),
 
                 (widget.wishListIndex == 0
-                    ? state.likedPropertiesList?.isEmpty == true
-                    : state.wishlistDetailsModel?.properties?.isEmpty ==
-                    true)
+                        ? state.likedPropertiesList?.isEmpty == true
+                        : state.wishlistDetailsModel?.properties?.isEmpty ==
+                            true)
                     ? Expanded(
                       child: Column(
-                                        children: [
-                      const Spacer(),
-                      Text(
-                        "Start saving properties to see them in All saved.\n"
+                        children: [
+                          const Spacer(),
+                          Text(
+                            "Start saving properties to see them in All saved.\n"
                             "Once you’ve saved some, you can create wishlists\n"
                             "to keep them organized.",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.subTextColor,
-                        ),
-                      ),
-                      16.verticalSpace,
-                      GestureDetector(
-                        onTap: () {},
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 16),
-                          alignment: Alignment.center,
-                          height: 50.h,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.newPrimaryColor,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            "Browse Properties",
-                            style: AppTextStyleSU.semiBold18(
-                              AppColors.textWhiteColor,
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor,
                             ),
                           ),
-                        ),
+                          16.verticalSpace,
+                          GestureDetector(
+                            onTap: () {},
+                            child: Container(
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              alignment: Alignment.center,
+                              height: 50.h,
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: AppColors.newPrimaryColor,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                "Browse Properties",
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.textWhiteColor,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                                        ],
-                                      ),
                     )
                     : SizedBox.shrink(),
               ],
@@ -437,15 +427,10 @@ class _WishlistListPageState extends State<WishlistListPage> {
                   icon: ImagePath.wishlistDeleteIcon,
                   value: 'delete liked',
                   isSelected: currentSelection == 'delete liked',
+                  color: Color(0xFFEB1C26),
                 ),
               ]
               : [
-                // _buildPopupMenuItem(
-                //   title: "Add to wishlist",
-                //   icon: ImagePath.addCircleIcon,
-                //   value: 'add',
-                //   isSelected: currentSelection == 'add',
-                // ),
                 _buildPopupMenuItem(
                   title: "Move",
                   icon: ImagePath.moveIcon,
@@ -469,6 +454,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                   icon: ImagePath.wishlistDeleteIcon,
                   value: 'delete',
                   isSelected: currentSelection == 'delete',
+                  color: Color(0xFFEB1C26),
                 ),
               ],
       elevation: 4,
@@ -533,6 +519,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
     required String icon,
     required String value,
     required isSelected,
+    Color? color,
   }) {
     return PopupMenuItem(
       value: value,
@@ -559,7 +546,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                     isSelected
                         ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
                         : ColorFilter.mode(
-                          AppColors.primaryColor,
+                          color ?? AppColors.primaryColor,
                           BlendMode.srcIn,
                         ),
               ),
@@ -569,7 +556,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                 style: AppTextStyleSU.regular16(
                   isSelected
                       ? AppColors.textWhiteColor
-                      : AppColors.primaryColor,
+                      : color ?? AppColors.primaryColor,
                 ),
               ),
             ],
