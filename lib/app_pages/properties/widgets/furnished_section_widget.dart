@@ -32,7 +32,7 @@ class FurnishedSectionWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color:
                         state.data?.furnished == true
-                            ? AppColors.primaryColor
+                            ? AppColors.newPrimaryColor
                             : AppColors.lightText,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
@@ -54,7 +54,7 @@ class FurnishedSectionWidget extends StatelessWidget {
                               Icons.check,
                               color:
                               state.data?.furnished == true
-                                      ? AppColors.primaryColor
+                                      ? AppColors.newPrimaryColor
                                       : Colors.grey[600],
                               size: 16,
                             ),

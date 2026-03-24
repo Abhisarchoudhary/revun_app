@@ -22,81 +22,20 @@ class EmptyWishlistWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Column(
-        // mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          215.verticalSpace,
-          SvgPicture.asset(ImagePath.emptyWishlistIcon),
-          20.verticalSpace,
-          Text(
-            "Start Liking",
-            style: AppTextStyleSU.semiBold20(AppColors.textBlackColor),
+          55.verticalSpace,
+          Image.asset(
+            "assets/images/add_property/no_saved_properties.png",
+            width: 350,
+            height: 350,
+            fit: BoxFit.fitHeight,
           ),
-          16.verticalSpace,
-          Text(
-            "Save properties to your",
-            // textAlign: TextAlign.center,
-            style: AppTextStyleSU.regular16(AppColors.textBlackColor),
-          ),
-          4.verticalSpace,
-          RichText(text: TextSpan(
-            children: [
-              TextSpan(text: wishlistName,style: AppTextStyleSU.semiBold16(AppColors.primaryText,textHeight: 1.5)),
-              TextSpan(text: " wishlist.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.5)),
-            ]
-          ),),
-          // Text(
-          //   "$wishlistName wishlist",
-          //   textAlign: TextAlign.center,
-          //   style: AppTextStyleSU.regular14(AppColors.textBlackColor),
-          // ),
-          24.verticalSpace,
-          InkWell(
-            onTap: () {
-              context.read<WishListCubit>().updateCurrentMenuOption(null);
-              showModalBottomSheet(
-                barrierColor: Colors.transparent,
-                context: context,
-                builder:
-                    (context) => SelectFromLikedBottomSheet(
-                      onDoneTap: (selectedList) async {
-                        context.read<WishListCubit>().addToWishlist(
-                          wishListId,
-                          selectedList,
-                        );
-                        await context.read<WishListCubit>().addToWishListApiCall(
-                          selectedList.map((e) => e.id!).toList(),
-                          // [wishListId],
-                          wishListId,
-                        );
-                        context.read<WishListCubit>().getAllWishlistApiCall();
-
-                        NavigationService.goBack;
-                      },
-                    ),
-                isScrollControlled: true,
-                useSafeArea: true,
-              );
-            },
-            child: Container(
-              width: 177.w,
-              height: 50.h,
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              decoration: BoxDecoration(
-                color: AppColors.primaryColor,
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(ImagePath.addCircleIcon,color: Colors.white,height: 17.h,width: 17.w,),
-                  10.horizontalSpace,
-                  Text(
-                    "Add to wishlist",
-                    style: AppTextStyleSU.regular18(AppColors.textWhiteColor),
-                  ),
-                ],
-              ),
+          Padding(
+            padding: const EdgeInsets.only(top: 12.0),
+            child: Text(
+              "No Saved Properties Yet",
+              style: AppTextStyleSU.semiBold20(AppColors.activeBorderColor),
             ),
           ),
         ],

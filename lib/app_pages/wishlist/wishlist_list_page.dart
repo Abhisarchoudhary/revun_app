@@ -25,7 +25,12 @@ class WishlistListPage extends StatefulWidget {
   final String title;
   final String id;
   final int wishListIndex;
-  const WishlistListPage({super.key,required this.title, required this.id, required this.wishListIndex});
+  const WishlistListPage({
+    super.key,
+    required this.title,
+    required this.id,
+    required this.wishListIndex,
+  });
   // const WishlistListPage({super.key, required this.wishListIndex});
 
   @override
@@ -51,12 +56,12 @@ class _WishlistListPageState extends State<WishlistListPage> {
 
   @override
   void initState() {
-
     final wishListCubit = context.read<WishListCubit>();
     wishListCubit.updateWishlistTitle(widget.title);
 
-    widget.wishListIndex !=0 ? wishListCubit.getWishlistDetailsApiCall(widget.id):
-    wishListCubit.getAllLikedApiCall();
+    widget.wishListIndex != 0
+        ? wishListCubit.getWishlistDetailsApiCall(widget.id)
+        : wishListCubit.getAllLikedApiCall();
     super.initState();
   }
 
@@ -66,194 +71,320 @@ class _WishlistListPageState extends State<WishlistListPage> {
     return BlocBuilder<WishListCubit, WishListState>(
       builder: (context, state) {
         return Scaffold(
-          appBar: state.showBottomButton ? AppBar(
-            backgroundColor: Colors.white,
-            leading: GestureDetector(
-              onTap: () => context.read<WishListCubit>().updateCurrentMenuOption(""),
-              child: Container(
-                height: 40.h,
-                width: 40.w,
-                margin:  EdgeInsets.fromLTRB(12.w, 8, 8, 8),
-                padding: const EdgeInsets.all(12.0),
-                decoration: BoxDecoration(
-                  // color: AppColors.backButtonBGColor,
-                  // borderRadius: BorderRadius.circular(60.r),
-                  // border: Border.all(
-                  //   color: AppColors.backButtonBorderColor,
-                  //   width: 1.5,
-                  // ),
-                ),
-                child: SvgPicture.asset(ImagePath.closeIcon,
-                    color: Colors.black),
-              ),
-            ),
-            leadingWidth: 60.w,
-            actions: [
-              Text("${state.selectedItemsList.length} Selected",style: AppTextStyleSU.semiBold16(AppColors.primaryColor),),
-              16.horizontalSpace,
-            ],
-          ) : CommonAppbar(
-            title: state.wishlistTitle ?? '',
-            actions: [
-              if(widget.wishListIndex == 0 ? state.likedPropertiesList?.isNotEmpty == true : state.wishlistDetailsModel?.properties?.isNotEmpty == true)
-                GestureDetector(
-                onTapDown: (details) {
-                  _showCustomMenu(
-                    context,
-                    details.globalPosition,
-                    state.currentMenuOption,
-                    state.wishlistTitle ?? '',
-                  );
-                },
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 7.h),
-                  child: const Icon(
-                    Icons.more_vert,
-                    color: Colors.black,
-                    size: 22,
-                  ),
-                ),
-              ),
-              16.horizontalSpace,
-            ],
-          ),
-          body: Column(
-            children: [
-              (widget.wishListIndex == 0 ? state.likedPropertiesList?.isEmpty == true : state.wishlistDetailsModel?.properties?.isEmpty == true)
-                  ? const SizedBox.shrink()
-                  : 24.verticalSpace,
-
-              Expanded(
-                child: state.isLoading ? AppLoader() : (widget.wishListIndex == 0 ? state.likedPropertiesList?.isEmpty == true : state.wishlistDetailsModel?.properties?.isEmpty == true)
-                        ? Align(
-                          alignment: Alignment.topCenter,
-                          child: EmptyWishlistWidget(
-                            wishlistName: state.wishlistTitle ?? '',
-                            wishListId: widget.id,
-                          ),
-                        )
-                        : Stack(
-                          alignment: Alignment.topCenter,
-                          children: [
-                            ListView.separated(
-                              shrinkWrap: true,
-                              itemCount: widget.wishListIndex == 0 ? (state.likedPropertiesList?.length??0) : state.wishlistDetailsModel?.properties?.length ?? 0,
-                              physics: const BouncingScrollPhysics(),
-                              padding: EdgeInsets.only(bottom: 110),
-                              separatorBuilder:
-                                  (context, index) => 24.verticalSpace,
-                              itemBuilder: (context, index) {
-                                PropertiesListData? property = (widget.wishListIndex == 0 ? state.likedPropertiesList![index] : state.wishlistDetailsModel?.properties?[index]);
-                                return PropertyListWidget(
-                                  price: (property?.price ?? 0).toDouble(),
-                                  onTap: () {
-                                    NavigationService.navigateTo(
-                                      AppRoutes.propertyDetailsView,
-                                      arguments: {"id": property?.id},
-                                    );
-                                  },
-                                  image: property?.thumbnailUrl??'',
-                                  address: (property?.city != null && property?.province != null) ? [property?.city,property?.province].join(",") : "-",
-                                  // address: property?.address??'',
-                                  bed: property?.bedrooms??'',
-                                  bath: property?.bathrooms.toString()??'',
-                                  isFavourite: true,
-                                  showCheckBox: state.showBottomButton,
-                                  selectedCheckBox: state.selectedItemsList
-                                      .contains(property),
-                                  onChangeCheckbox: (value) {
-                                    wishListCubit.updateSelectedWishListItems(
-                                      property!,
-                                      value!,
-                                    );
-                                  },
-                                  onCompareTap: () {
-                                    context.read<WishListCubit>().updateCurrentMenuOption('compare');
-                                  },
-                                  onHeartTap: () {
-                                    wishListCubit.deleteWishlistItem(property!);
-                                    if(widget.wishListIndex == 0) {
-                                      wishListCubit.removeLikedApiCall([property.id!]);
-                                    } else {
-                                      wishListCubit.deleteWishlistProperties(propertyIds: [property.id!], wishlistId: widget.id);
-                                    }
-                                    context.read<WishListCubit>().getAllWishlistApiCall();
-                                    // wishListCubit.unFavoriteProperty(
-                                    //   index: index,
-                                    //   mainWishlistIndex: widget.wishListIndex,
-                                    // );
-                                  },
-                                );
-                              },
+          appBar:
+              state.showBottomButton
+                  ? AppBar(
+                    backgroundColor: Colors.white,
+                    leading: GestureDetector(
+                      onTap:
+                          () => context
+                              .read<WishListCubit>()
+                              .updateCurrentMenuOption(""),
+                      child: Container(
+                        height: 40.h,
+                        width: 40.w,
+                        margin: EdgeInsets.fromLTRB(12.w, 8, 8, 8),
+                        padding: const EdgeInsets.all(12.0),
+                        decoration: BoxDecoration(
+                          // color: AppColors.backButtonBGColor,
+                          // borderRadius: BorderRadius.circular(60.r),
+                          // border: Border.all(
+                          //   color: AppColors.backButtonBorderColor,
+                          //   width: 1.5,
+                          // ),
+                        ),
+                        child: SvgPicture.asset(
+                          ImagePath.closeIcon,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                    leadingWidth: 60.w,
+                    actions: [
+                      Text(
+                        "${state.selectedItemsList.length} Selected",
+                        style: AppTextStyleSU.semiBold16(
+                          AppColors.primaryColor,
+                        ),
+                      ),
+                      16.horizontalSpace,
+                    ],
+                  )
+                  : CommonAppbar(
+                    title: state.wishlistTitle ?? '',
+                    actions: [
+                      if (widget.wishListIndex == 0
+                          ? state.likedPropertiesList?.isNotEmpty == true
+                          : state
+                                  .wishlistDetailsModel
+                                  ?.properties
+                                  ?.isNotEmpty ==
+                              true)
+                        GestureDetector(
+                          onTapDown: (details) {
+                            _showCustomMenu(
+                              context,
+                              details.globalPosition,
+                              state.currentMenuOption,
+                              state.wishlistTitle ?? '',
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 7.w,
+                              vertical: 7.h,
                             ),
+                            child: const Icon(
+                              Icons.more_vert,
+                              color: Colors.black,
+                              size: 22,
+                            ),
+                          ),
+                        ),
+                      16.horizontalSpace,
+                    ],
+                  ),
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                (widget.wishListIndex == 0
+                        ? state.likedPropertiesList?.isEmpty == true
+                        : state.wishlistDetailsModel?.properties?.isEmpty ==
+                            true)
+                    ? const SizedBox.shrink()
+                    : 24.verticalSpace,
 
-                            /// Bottom button
-                            state.currentMenuOption == "compare" ? Positioned(bottom: 0,child: CompareBottomSelection(propertiesList: state.selectedItemsList,)) : Visibility(
-                              visible: state.showBottomButton && state.selectedItemsList.isNotEmpty,
-                              child: Positioned(
-                                bottom: 40.h,
-                                child: GestureDetector(
-                                  onTap:
-                                      () => wishListCubit.onTapBottomButton(
-                                        state.wishlistTitle ?? '',
-                                        widget.wishListIndex,
-                                        widget.id
-                                      ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(16.r),
-                                    child: BackdropFilter(
-                                      filter: ImageFilter.blur(
-                                        sigmaX: 15,
-                                        sigmaY: 15,
-                                      ),
-                                      child: Container(
-                                        height: 50.h,
-                                        // width: 147.w,
-                                        padding: EdgeInsets.symmetric(vertical: 12.h,horizontal: 24.w),
-                                        decoration: BoxDecoration(
-                                          color: const Color(0x80001D3D),
-                                          borderRadius: BorderRadius.circular(
-                                            16.r,
-                                          ),
-                                          border: Border.all(
-                                            color: const Color(0xFFD1D5DC),
-                                            width: 1.5,
-                                          ),
+                state.isLoading
+                    ? AppLoader()
+                    : (widget.wishListIndex == 0
+                        ? state.likedPropertiesList?.isEmpty == true
+                        : state.wishlistDetailsModel?.properties?.isEmpty ==
+                            true)
+                    ? Align(
+                      alignment: Alignment.topCenter,
+                      child: EmptyWishlistWidget(
+                        wishlistName: state.wishlistTitle ?? '',
+                        wishListId: widget.id,
+                      ),
+                    )
+                    : Expanded(
+                      child: Stack(
+                        alignment: Alignment.topCenter,
+                        children: [
+                          ListView.separated(
+                            shrinkWrap: true,
+                            itemCount:
+                                widget.wishListIndex == 0
+                                    ? (state.likedPropertiesList?.length ?? 0)
+                                    : state
+                                            .wishlistDetailsModel
+                                            ?.properties
+                                            ?.length ??
+                                        0,
+                            physics: const BouncingScrollPhysics(),
+                            padding: EdgeInsets.only(bottom: 110),
+                            separatorBuilder:
+                                (context, index) => 24.verticalSpace,
+                            itemBuilder: (context, index) {
+                              PropertiesListData? property =
+                                  (widget.wishListIndex == 0
+                                      ? state.likedPropertiesList![index]
+                                      : state
+                                          .wishlistDetailsModel
+                                          ?.properties?[index]);
+                              return PropertyListWidget(
+                                price: (property?.price ?? 0).toDouble(),
+                                onTap: () {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.propertyDetailsView,
+                                    arguments: {"id": property?.id},
+                                  );
+                                },
+                                image: property?.thumbnailUrl ?? '',
+                                address:
+                                    (property?.city != null &&
+                                            property?.province != null)
+                                        ? [
+                                          property?.city,
+                                          property?.province,
+                                        ].join(",")
+                                        : "-",
+                                // address: property?.address??'',
+                                bed: property?.bedrooms ?? '',
+                                bath: property?.bathrooms.toString() ?? '',
+                                isFavourite: true,
+                                showCheckBox: state.showBottomButton,
+                                selectedCheckBox: state.selectedItemsList
+                                    .contains(property),
+                                onChangeCheckbox: (value) {
+                                  wishListCubit.updateSelectedWishListItems(
+                                    property!,
+                                    value!,
+                                  );
+                                },
+                                onCompareTap: () {
+                                  context
+                                      .read<WishListCubit>()
+                                      .updateCurrentMenuOption('compare');
+                                },
+                                onHeartTap: () {
+                                  wishListCubit.deleteWishlistItem(property!);
+                                  if (widget.wishListIndex == 0) {
+                                    wishListCubit.removeLikedApiCall([
+                                      property.id!,
+                                    ]);
+                                  } else {
+                                    wishListCubit.deleteWishlistProperties(
+                                      propertyIds: [property.id!],
+                                      wishlistId: widget.id,
+                                    );
+                                  }
+                                  context
+                                      .read<WishListCubit>()
+                                      .getAllWishlistApiCall();
+                                  // wishListCubit.unFavoriteProperty(
+                                  //   index: index,
+                                  //   mainWishlistIndex: widget.wishListIndex,
+                                  // );
+                                },
+                              );
+                            },
+                          ),
+
+                          /// Bottom button
+                          state.currentMenuOption == "compare"
+                              ? Positioned(
+                                bottom: 0,
+                                child: CompareBottomSelection(
+                                  propertiesList: state.selectedItemsList,
+                                ),
+                              )
+                              : Visibility(
+                                visible:
+                                    state.showBottomButton &&
+                                    state.selectedItemsList.isNotEmpty,
+                                child: Positioned(
+                                  bottom: 40.h,
+                                  child: GestureDetector(
+                                    onTap:
+                                        () => wishListCubit.onTapBottomButton(
+                                          state.wishlistTitle ?? '',
+                                          widget.wishListIndex,
+                                          widget.id,
                                         ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          children: [
-                                            SvgPicture.asset(
-                                              height: 24.h,
-                                              width: 24.w,
-                                              _getBottomButtonIcon(
-                                                state.currentMenuOption ?? '',
-                                              ),
-                                              colorFilter: const ColorFilter.mode(AppColors.textWhiteColor, BlendMode.srcIn),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(16.r),
+                                      child: BackdropFilter(
+                                        filter: ImageFilter.blur(
+                                          sigmaX: 15,
+                                          sigmaY: 15,
+                                        ),
+                                        child: Container(
+                                          height: 50.h,
+                                          // width: 147.w,
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 12.h,
+                                            horizontal: 24.w,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+                                            borderRadius: BorderRadius.circular(
+                                              16.r,
                                             ),
-                                            10.horizontalSpace,
-                                            Text(
-                                              state.currentMenuOption == "delete liked" ? "Delete" : (state.currentMenuOption ?? '')
-                                                  .capitalize(),
-                                              style: AppTextStyleSU.semiBold16(
-                                                AppColors.textWhiteColor,
-                                                textHeight: 1.3
-                                              ),
+                                            border: Border.all(
+                                              color: AppColors.textWhiteColor,
+                                              width: 1.5,
                                             ),
-                                          ],
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              SvgPicture.asset(
+                                                height: 24.h,
+                                                width: 24.w,
+                                                _getBottomButtonIcon(
+                                                  state.currentMenuOption ?? '',
+                                                ),
+                                                colorFilter:
+                                                    const ColorFilter.mode(
+                                                      AppColors.textWhiteColor,
+                                                      BlendMode.srcIn,
+                                                    ),
+                                              ),
+                                              10.horizontalSpace,
+                                              Text(
+                                                state.currentMenuOption ==
+                                                        "delete liked"
+                                                    ? "Delete"
+                                                    : (state.currentMenuOption ??
+                                                            '')
+                                                        .capitalize(),
+                                                style:
+                                                    AppTextStyleSU.semiBold16(
+                                                      AppColors.textWhiteColor,
+                                                      textHeight: 1.3,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
+                        ],
+                      ),
+                    ),
+
+                (widget.wishListIndex == 0
+                        ? state.likedPropertiesList?.isEmpty == true
+                        : state.wishlistDetailsModel?.properties?.isEmpty ==
+                            true)
+                    ? Expanded(
+                      child: Column(
+                        children: [
+                          const Spacer(),
+                          Text(
+                            "Start saving properties to see them in All saved.\n"
+                            "Once you’ve saved some, you can create wishlists\n"
+                            "to keep them organized.",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor,
                             ),
-                          ],
-                        ),
-              ),
-            ],
+                          ),
+                          16.verticalSpace,
+                          GestureDetector(
+                            onTap: () {},
+                            child: Container(
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              alignment: Alignment.center,
+                              height: 50.h,
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: AppColors.newPrimaryColor,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                "Browse Properties",
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.textWhiteColor,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                    : SizedBox.shrink(),
+              ],
+            ),
           ),
         );
       },
@@ -276,59 +407,56 @@ class _WishlistListPageState extends State<WishlistListPage> {
         borderRadius: BorderRadius.circular(4.r),
         side: BorderSide(color: AppColors.backButtonBorderColor),
       ),
-      items: widget.wishListIndex == 0
-          ? [
-        _buildPopupMenuItem(
-          title: "Add to wishlist",
-          icon: ImagePath.addIcon,
-          value: 'add to wishlist',
-          isSelected: currentSelection == 'add to wishlist',
-        ),
-        _buildPopupMenuItem(
-          title: "Compare",
-          icon: ImagePath.compareIcon,
-          value: 'compare',
-          isSelected: currentSelection == 'compare',
-        ),
-        _buildPopupMenuItem(
-          title: "Delete",
-          icon: ImagePath.wishlistDeleteIcon,
-          value: 'delete liked',
-          isSelected: currentSelection == 'delete liked',
-        ),
-      ]
-          : [
-        // _buildPopupMenuItem(
-        //   title: "Add to wishlist",
-        //   icon: ImagePath.addCircleIcon,
-        //   value: 'add',
-        //   isSelected: currentSelection == 'add',
-        // ),
-        _buildPopupMenuItem(
-          title: "Move",
-          icon: ImagePath.moveIcon,
-          value: 'move',
-          isSelected: currentSelection == 'move',
-        ),
-        _buildPopupMenuItem(
-          title: "Compare",
-          icon: ImagePath.compareIcon,
-          value: 'compare',
-          isSelected: currentSelection == 'compare',
-        ),
-        _buildPopupMenuItem(
-          title: "Rename",
-          icon: ImagePath.renameIcon,
-          value: 'rename',
-          isSelected: currentSelection == 'rename',
-        ),
-        _buildPopupMenuItem(
-          title: "Delete",
-          icon: ImagePath.wishlistDeleteIcon,
-          value: 'delete',
-          isSelected: currentSelection == 'delete',
-        ),
-      ],
+      items:
+          widget.wishListIndex == 0
+              ? [
+                _buildPopupMenuItem(
+                  title: "Add to wishlist",
+                  icon: ImagePath.addIcon,
+                  value: 'add to wishlist',
+                  isSelected: currentSelection == 'add to wishlist',
+                ),
+                _buildPopupMenuItem(
+                  title: "Compare",
+                  icon: ImagePath.compareIcon,
+                  value: 'compare',
+                  isSelected: currentSelection == 'compare',
+                ),
+                _buildPopupMenuItem(
+                  title: "Delete",
+                  icon: ImagePath.wishlistDeleteIcon,
+                  value: 'delete liked',
+                  isSelected: currentSelection == 'delete liked',
+                  color: Color(0xFFEB1C26),
+                ),
+              ]
+              : [
+                _buildPopupMenuItem(
+                  title: "Move",
+                  icon: ImagePath.moveIcon,
+                  value: 'move',
+                  isSelected: currentSelection == 'move',
+                ),
+                _buildPopupMenuItem(
+                  title: "Compare",
+                  icon: ImagePath.compareIcon,
+                  value: 'compare',
+                  isSelected: currentSelection == 'compare',
+                ),
+                _buildPopupMenuItem(
+                  title: "Rename",
+                  icon: ImagePath.renameIcon,
+                  value: 'rename',
+                  isSelected: currentSelection == 'rename',
+                ),
+                _buildPopupMenuItem(
+                  title: "Delete",
+                  icon: ImagePath.wishlistDeleteIcon,
+                  value: 'delete',
+                  isSelected: currentSelection == 'delete',
+                  color: Color(0xFFEB1C26),
+                ),
+              ],
       elevation: 4,
       color: Colors.white,
     ).then((value) {
@@ -341,10 +469,11 @@ class _WishlistListPageState extends State<WishlistListPage> {
             builder:
                 (context) => SelectFromLikedBottomSheet(
                   onDoneTap: (selectedList) async {
-                    await context.read<WishListCubit>().addToWishListApiCall(selectedList.map((e) => e.id!,).toList(), widget.id);
-                    context.read<WishListCubit>().addMoreToWishList(
+                    await context.read<WishListCubit>().addToWishListApiCall(
+                      selectedList.map((e) => e.id!).toList(),
                       widget.id,
                     );
+                    context.read<WishListCubit>().addMoreToWishList(widget.id);
                     context.read<WishListCubit>().getAllWishlistApiCall();
                     NavigationService.goBack;
                   },
@@ -364,7 +493,10 @@ class _WishlistListPageState extends State<WishlistListPage> {
                         value,
                         index: widget.wishListIndex,
                       );
-                      context.read<WishListCubit>().renameWishlist(wishlistId: widget.id, name: value);
+                      context.read<WishListCubit>().renameWishlist(
+                        wishlistId: widget.id,
+                        name: value,
+                      );
                     }
                     NavigationService.goBack;
                   },
@@ -387,6 +519,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
     required String icon,
     required String value,
     required isSelected,
+    Color? color,
   }) {
     return PopupMenuItem(
       value: value,
@@ -412,13 +545,18 @@ class _WishlistListPageState extends State<WishlistListPage> {
                 colorFilter:
                     isSelected
                         ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
-                        : ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
+                        : ColorFilter.mode(
+                          color ?? AppColors.primaryColor,
+                          BlendMode.srcIn,
+                        ),
               ),
               8.horizontalSpace,
               Text(
                 title,
                 style: AppTextStyleSU.regular16(
-                  isSelected ? AppColors.textWhiteColor : AppColors.primaryColor,
+                  isSelected
+                      ? AppColors.textWhiteColor
+                      : color ?? AppColors.primaryColor,
                 ),
               ),
             ],

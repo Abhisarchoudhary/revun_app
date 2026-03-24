@@ -281,7 +281,7 @@ class MyApp extends StatelessWidget {
                 data: StreamChatThemeData(),
                 child: MaterialApp(
                   useInheritedMediaQuery: true,
-                  title: 'RYMP',
+                  title: 'Revun',
                   theme: appThemeData,
                   debugShowCheckedModeBanner: false,
                   onGenerateRoute: AppPages.generateRoute,

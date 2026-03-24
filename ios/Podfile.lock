@@ -336,6 +336,10 @@ PODS:
     - Flutter
   - thermal (0.0.1):
     - Flutter
+  - twilio_voice (0.0.1):
+    - Flutter
+    - TwilioVoice (~> 6.13.1)
+  - TwilioVoice (6.13.6)
   - url_launcher_ios (0.0.1):
     - Flutter
   - video_compress (0.3.0):
@@ -388,6 +392,7 @@ DEPENDENCIES:
   - stream_webrtc_flutter (from `.symlinks/plugins/stream_webrtc_flutter/ios`)
   - syncfusion_flutter_pdfviewer (from `.symlinks/plugins/syncfusion_flutter_pdfviewer/ios`)
   - thermal (from `.symlinks/plugins/thermal/ios`)
+  - twilio_voice (from `.symlinks/plugins/twilio_voice/ios`)
   - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
   - video_compress (from `.symlinks/plugins/video_compress/ios`)
   - video_player_avfoundation (from `.symlinks/plugins/video_player_avfoundation/darwin`)
@@ -441,6 +446,7 @@ SPEC REPOS:
     - SDWebImage
     - SDWebImageWebPCoder
     - SwiftyGif
+    - TwilioVoice
 
 EXTERNAL SOURCES:
   audio_session:
@@ -525,6 +531,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/syncfusion_flutter_pdfviewer/ios"
   thermal:
     :path: ".symlinks/plugins/thermal/ios"
+  twilio_voice:
+    :path: ".symlinks/plugins/twilio_voice/ios"
   url_launcher_ios:
     :path: ".symlinks/plugins/url_launcher_ios/ios"
   video_compress:
@@ -622,6 +630,8 @@ SPEC CHECKSUMS:
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
   syncfusion_flutter_pdfviewer: 90dc48305d2e33d4aa20681d1e98ddeda891bc14
   thermal: d4c48be750d1ddbab36b0e2dcb2471531bc8df41
+  twilio_voice: c589d839176f560d93d7abc4630844a1dad28b90
+  TwilioVoice: 04e059fd28d95423b971e823b1c1c1d6737e4e1b
   url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
   video_compress: f2133a07762889d67f0711ac831faa26f956980e
   video_player_avfoundation: dd410b52df6d2466a42d28550e33e4146928280a

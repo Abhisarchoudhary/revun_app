@@ -39,7 +39,9 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
       builder:
           (context, state) => Container(
             margin: EdgeInsets.symmetric(horizontal: 16.w),
-            constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height/1.5),
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height / 1.5,
+            ),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(24.r),
@@ -80,13 +82,13 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               (context) => CreateWishlistPopWidget(
                                 onCreatePressed: (value) async {
                                   print("Hello ==> $value");
-                                  if (value != null ||
-                                      value!.isNotEmpty) {
-                                    await context.read<WishListCubit>().createWishlistApiCall(value);
-                                    context.read<WishListCubit>().getAllWishlistApiCall();
-                                    // widget.currentWishlistIndex =
-                                    //     widget.currentWishlistIndex + 1;
-                                    // setState(() {});
+                                  if (value != null || value!.isNotEmpty) {
+                                    await context
+                                        .read<WishListCubit>()
+                                        .createWishlistApiCall(value);
+                                    context
+                                        .read<WishListCubit>()
+                                        .getAllWishlistApiCall();
                                   }
                                   NavigationService.goBack;
                                 },
@@ -95,11 +97,27 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                       },
                       child: Padding(
                         padding: EdgeInsets.only(right: 8.w),
-                        child: SvgPicture.asset(
-                          ImagePath.addIcon,
-                          height: 28.h,
-                          width: 28.h,
-                          colorFilter: ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              ImagePath.addIcon,
+                              height: 24.h,
+                              width: 24.h,
+                              colorFilter: ColorFilter.mode(
+                                AppColors.newPrimaryColor,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            4.horizontalSpace,
+                            Text(
+                              "New",
+                              style: AppTextStyleSU.semiBold18(
+                                AppColors.newPrimaryColor,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -108,33 +126,70 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                 20.verticalSpace,
                 Flexible(
                   child: GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2,mainAxisSpacing: 16,crossAxisSpacing: 24,mainAxisExtent: 173.h),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 16,
+                      crossAxisSpacing: 24,
+                      mainAxisExtent: 173.h,
+                    ),
                     itemCount:
-                        state.getAllWishlistModel?.data?.where(
-                              (item) => item.id != widget.currentWishlistId && item.name != "All Saved",
+                        state.getAllWishlistModel?.data
+                            ?.where(
+                              (item) =>
+                                  item.id != widget.currentWishlistId &&
+                                  item.name != "All Saved",
                             )
-                            .length ?? 0,
+                            .length ??
+                        0,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
-                      final wishlistItem = state.getAllWishlistModel?.data?.where(
-                            (item) => item.id != widget.currentWishlistId && item.name != "All Saved",).toList()[index];
+                      final wishlistItem =
+                          state.getAllWishlistModel?.data
+                              ?.where(
+                                (item) =>
+                                    item.id != widget.currentWishlistId &&
+                                    item.name != "All Saved",
+                              )
+                              .toList()[index];
                       return GestureDetector(
                         onTap: () async {
                           setState(() => selectedIndex = index ?? 0);
-                          if(widget.isFromAdd) {
-                            await context.read<WishListCubit>().addToWishListApiCall(state.selectedItemsList.map((e) => e.id!,).toList(), wishlistItem!.id!);
-                             NavigationService.goBack;
-                             NavigationService.goBack;
-                             context.read<WishListCubit>().updateCurrentMenuOption('');
-                             context.read<WishListCubit>().getAllWishlistApiCall();
-                             NavigationService.navigateTo(AppRoutes.wishlistListView,arguments: {
-                               "title": wishlistItem.name,
-                               "id": wishlistItem.id,
-                               "wishListIndex": state.getAllWishlistModel?.data?.indexOf(wishlistItem),
-                             });
+                          if (widget.isFromAdd) {
+                            await context
+                                .read<WishListCubit>()
+                                .addToWishListApiCall(
+                                  state.selectedItemsList
+                                      .map((e) => e.id!)
+                                      .toList(),
+                                  wishlistItem!.id!,
+                                );
+                            NavigationService.goBack;
+                            NavigationService.goBack;
+                            context
+                                .read<WishListCubit>()
+                                .updateCurrentMenuOption('');
+                            context
+                                .read<WishListCubit>()
+                                .getAllWishlistApiCall();
+                            NavigationService.navigateTo(
+                              AppRoutes.wishlistListView,
+                              arguments: {
+                                "title": wishlistItem.name,
+                                "id": wishlistItem.id,
+                                "wishListIndex": state.getAllWishlistModel?.data
+                                    ?.indexOf(wishlistItem),
+                              },
+                            );
                           } else {
                             NavigationService.goBack;
-                            moveConfirmDialog(context, wishlistItem?.name ?? '',state.getAllWishlistModel?.data?.indexOf(wishlistItem!)??0);
+                            moveConfirmDialog(
+                              context,
+                              wishlistItem?.name ?? '',
+                              state.getAllWishlistModel?.data?.indexOf(
+                                    wishlistItem!,
+                                  ) ??
+                                  0,
+                            );
                           }
                         },
                         child: ClipRRect(
@@ -148,7 +203,8 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               //   width: double.infinity,
                               //   fit: BoxFit.cover,
                               // ),
-                              AppCacheImage(url: "",
+                              AppCacheImage(
+                                url: "",
                                 height: 173.h,
                                 width: double.infinity,
                                 fit: BoxFit.cover,
@@ -178,29 +234,24 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                                       ),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment
-                                                .spaceBetween,
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           Expanded(
                                             child: Text(
                                               wishlistItem?.name ?? '',
-                                              style:
-                                                  AppTextStyleSU.semiBold18(
-                                                    AppColors
-                                                        .textWhiteColor,
-                                                  ),
+                                              style: AppTextStyleSU.semiBold18(
+                                                AppColors.textWhiteColor,
+                                              ),
                                               maxLines: 1,
-                                              overflow:
-                                                  TextOverflow.ellipsis,
+                                              overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
                                           Text(
-                                            (wishlistItem?.count??0).toString(),
-                                            style:
-                                                AppTextStyleSU.regular16(
-                                                  AppColors
-                                                      .textWhiteColor,
-                                                ),
+                                            (wishlistItem?.count ?? 0)
+                                                .toString(),
+                                            style: AppTextStyleSU.regular16(
+                                              AppColors.textWhiteColor,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -212,27 +263,38 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               Positioned(
                                 right: 12.w,
                                 top: 12.h,
-                                child: selectedIndex == index ? Container(
-                                  height: 20.h,
-                                  width: 20.w,
-                                  // padding: EdgeInsets.all(4),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      color: AppColors.primaryColor,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: AppColors.textWhiteColor)
-                                  ),
-                                  child: Icon(Icons.check,size: 16,color: Colors.white,),
-                                ) :Container(
-                                  height: 24.h,
-                                  width: 24.w,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.white,
-                                    border: Border.all(color: AppColors.primaryColor)
-                                  ),
-                                ),
-                              )
+                                child:
+                                    selectedIndex == index
+                                        ? Container(
+                                          height: 20.h,
+                                          width: 20.w,
+                                          // padding: EdgeInsets.all(4),
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.newPrimaryColor,
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color: AppColors.textWhiteColor,
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            Icons.check,
+                                            size: 16,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                        : Container(
+                                          height: 24.h,
+                                          width: 24.w,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.white,
+                                            border: Border.all(
+                                              color: AppColors.newPrimaryColor,
+                                            ),
+                                          ),
+                                        ),
+                              ),
                             ],
                           ),
                         ),
@@ -248,7 +310,11 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
     );
   }
 
-  moveConfirmDialog(BuildContext context, String wishlistName, int itemOriginalIndex) {
+  moveConfirmDialog(
+    BuildContext context,
+    String wishlistName,
+    int itemOriginalIndex,
+  ) {
     showDialog(
       context: context,
       barrierColor: Colors.transparent,
@@ -274,45 +340,40 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                     children: [
                       Text(
                         "Remove from this wishlist? ",
-                        style: AppTextStyleSU.semiBold20(AppColors.textBlackColor),
+                        style: AppTextStyleSU.semiBold20(
+                          AppColors.textBlackColor,
+                        ),
                       ),
                       20.verticalSpace,
                       RichText(
                         textAlign: TextAlign.center,
                         text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "This will remove the selected properties from your current wishlist and transfer them to your",
-                            style: AppTextStyleSU.regular16(
-                              AppColors.textBlackColor,
-                              textHeight: 1.25,
+                          children: [
+                            TextSpan(
+                              text:
+                                  "This will remove the selected properties from your current wishlist and transfer them to your",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.textBlackColor,
+                                textHeight: 1.25,
+                              ),
                             ),
-                          ),
-                          TextSpan(
-                            text: " $wishlistName",
-                            style: AppTextStyleSU.semiBold16(
-                              AppColors.textBlackColor,
-                              textHeight: 1.25,
+                            TextSpan(
+                              text: " $wishlistName",
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.textBlackColor,
+                                textHeight: 1.25,
+                              ),
                             ),
-                          ),
-                          TextSpan(
-                            text: " wishlist.",
-                            style: AppTextStyleSU.regular16(
-                              AppColors.textBlackColor,
-                              textHeight: 1.25,
+                            TextSpan(
+                              text: " wishlist.",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.textBlackColor,
+                                textHeight: 1.25,
+                              ),
                             ),
-                          ),
-                        ]
-                      ),),
-                      // Text(
-                      //   // "This will remove property from this collection and move them to Ontario. Properties will still be saved in “Liked”",
-                      //   "This will remove the selected properties from your current wishlist and transfer them to your $wishlistName wishlist.",
-                      //   style: AppTextStyleSU.regular16(
-                      //     AppColors.textBlackColor,
-                      //     textHeight: 1.25,
-                      //   ),
-                      //   textAlign: TextAlign.center,
-                      // ),
+                          ],
+                        ),
+                      ),
                       16.verticalSpace,
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -322,7 +383,9 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               text: "Cancel",
                               onPressed: () => NavigationService.goBack,
                               borderRadius: BorderRadius.circular(16.r),
-                              fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+                              fontStyle: AppTextStyleSU.regular18(
+                                AppColors.primaryText,
+                              ),
                             ),
                           ),
                           15.horizontalSpace,

@@ -44,7 +44,7 @@ class CheckYourEmailView extends StatelessWidget {
                   16.verticalSpace,
                   RichText(text: TextSpan(children: [
                     TextSpan(text: 'Check your ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
-                    TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
+                    TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
                       ],
                     ),
                   ),
@@ -52,18 +52,22 @@ class CheckYourEmailView extends StatelessWidget {
                   Center(
                     child: Image.asset(
                       ImagePath.emailLinkImage,
-                      height: 150.h,
-                      width: 220.w,
+                      height: 240.h,
+                      width: 260.w,
                       fit: BoxFit.fill,
                     ),
                   ),
                   24.verticalSpace,
-                  Text(
-                    'We sent you an email with a link that will log you in at $email',
-                    textAlign: TextAlign.left,
-                    style: AppTextStyleSU.regular16(
-                      AppColors.primaryText,
-                    ).copyWith(height: 1.25),
+                  RichText(
+                    text: TextSpan(text: 'We sent you an email with a link that will log you in at ',
+                        style: AppTextStyleSU.regular16(
+                          AppColors.primaryText,
+                        ).copyWith(height: 1.25),
+                    children: [
+                      TextSpan(text: email, style: AppTextStyleSU.regular16(
+                        AppColors.newPrimaryColor,
+                      ).copyWith(height: 1.25),)
+                    ])
                   ),
                   20.verticalSpace,
                   BlocBuilder<AuthCubit, AuthState>(
@@ -90,7 +94,7 @@ class CheckYourEmailView extends StatelessWidget {
                             //   );
                             // }
                           },
-                          backgroundColor: AppColors.primaryColor,
+                          backgroundColor: AppColors.newPrimaryColor,
                           disabledBackgroundColor:
                               AppColors.lightGrayBorderColor,
                           borderRadius: BorderRadius.circular(16),

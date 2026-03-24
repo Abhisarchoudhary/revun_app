@@ -55,9 +55,10 @@ class _MoveInDateSectionWidgetState extends State<MoveInDateSectionWidget> {
                 onTap: () async {
                   final picked = await showCustomDatePicker(
                     context: context,
-                    initialDate: state.data?.moveInDate != null
-                        ? DateTime.parse(state.data!.moveInDate!)
-                        : DateTime.now(),
+                    // initialDate: state.data?.moveInDate != null
+                    //     ? DateTime.parse(state.data!.moveInDate!)
+                    //     : DateTime.now(),
+                    initialDate: DateTime.now(),
                     firstDate: DateTime.now(),
                     lastDate: DateTime.now().add(const Duration(days: 365)),
                   );

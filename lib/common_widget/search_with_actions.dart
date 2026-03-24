@@ -193,8 +193,7 @@ class SearchWithActions extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.transparent,
-          // color: AppColors.backButtonBGColor,
+          color: AppColors.backButtonBGColor,
           // border: Border.all(color: AppColors.lightGrayBorderColor, width: 1.5),
         ),
         child: SvgPicture.asset(

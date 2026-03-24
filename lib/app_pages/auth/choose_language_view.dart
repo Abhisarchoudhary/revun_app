@@ -55,7 +55,9 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
         child: SafeArea(
             child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.h),
-          child: AppCommonButton(text: "Save", onPressed: () => NavigationService.goBack),
+          child: AppCommonButton(text: "Save",
+              onPressed: () => NavigationService.goBack,
+          backgroundColor: AppColors.newPrimaryColor,),
           ),
         ),
       ),
@@ -72,7 +74,7 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
               children: [
                 TextSpan(
                   text: "Language",
-                  style: AppTextStyleSU.semiBold24(AppColors.blueSegment)
+                  style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)
                 )
               ]
             ),),
@@ -85,7 +87,7 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
             selectedLanguageIndex != null ? Container(
               padding: EdgeInsets.all(8),
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.primaryText),
+                border: Border.all(color: AppColors.newPrimaryColor),
                 borderRadius: BorderRadius.circular(48.r),
               ),
               child: Row(
@@ -98,8 +100,8 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
                     height: 16.h,
                     width: 16.w,
                     decoration: BoxDecoration(
-                        color: AppColors.primaryText,
-                        border: Border.all(color: AppColors.primaryText),
+                        color: AppColors.newPrimaryColor,
+                        border: Border.all(color: AppColors.newPrimaryColor),
                         shape: BoxShape.circle
                     ),
                     child: Icon(Icons.check,color: Colors.white,size: 13.sp),
@@ -139,7 +141,7 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
                     child: Container(
                       padding: EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        border: isSelected ? Border.all(color: AppColors.primaryText) : null,
+                        border: isSelected ? Border.all(color: AppColors.newPrimaryColor) : null,
                         borderRadius: BorderRadius.circular(48.r),
                       ),
                       child: Row(
@@ -152,8 +154,8 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
                             height: 16.h,
                             width: 16.w,
                             decoration: BoxDecoration(
-                                color: isSelected ? AppColors.primaryText : null,
-                              border: Border.all(color: AppColors.primaryText),
+                                color: isSelected ? AppColors.newPrimaryColor : null,
+                              border: Border.all(color: AppColors.newPrimaryColor),
                               shape: BoxShape.circle
                             ),
                             child: isSelected ? Icon(Icons.check,color: Colors.white,size: 13.sp,) : null,

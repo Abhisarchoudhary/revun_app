@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -801,39 +802,62 @@ Future<DateTime?> showCustomDatePicker({
       return Theme(
         data: theme.copyWith(
           colorScheme: theme.colorScheme.copyWith(
-            primary: AppColors.primaryColor, // selected circle color
+            primary: AppColors.newPrimaryColor, // selected circle color
             onPrimary: Colors.white, // text color on selected date
             onSurface: AppColors.primaryText, // normal text color
           ),
           textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(
-              foregroundColor: AppColors.primaryColor,
+              foregroundColor: AppColors.newPrimaryColor,
             ),
           ),
         ),
-        child: AlertDialog(
-          contentPadding: EdgeInsets.zero,
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28.r),
-          ),
-          title: Text(
-            'Select Date',
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
-            ),
-          ),
-          content: SizedBox(
-            height: 350,
-            width: 361.w,
-            child: StatefulBuilder(
-              builder: (context, setStateCalendar) {
-                return CalendarDatePicker(
+        child: StatefulBuilder(
+          builder: (context, setStateCalendar) {
+            return AlertDialog(
+              contentPadding: EdgeInsets.zero,
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(28.r),
+              ),
+              insetPadding: EdgeInsets.zero,
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  20.verticalSpace,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: Text(
+                      'Select Date',
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    ),
+                  ),
+                  32.verticalSpace,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: Text(
+                      intl.DateFormat('EEE, MMM, d yyyy').format(selectedDate),
+                      style: AppTextStyleSU.regular30(AppColors.primaryText),
+                    ),
+                  ),
+                  12.verticalSpace,
+                  Container(
+                    height: 1.5,
+                    width: double.infinity,
+                    color: AppColors.fieldBorderColor,
+                  ),
+                ],
+              ),
+              titlePadding: const EdgeInsets.all(0),
+              content: SizedBox(
+                height: 344.h,
+                width: 361.w,
+                child: CalendarDatePicker(
                   initialDate: selectedDate,
                   firstDate: firstDate,
                   lastDate: lastDate,
                   currentDate: selectedDate,
+                  initialCalendarMode: DatePickerMode.day,
                   onDateChanged: (date) {
                     setStateCalendar(() => selectedDate = date);
                   },
@@ -849,75 +873,67 @@ Future<DateTime?> showCustomDatePicker({
                       );
                     });
                   },
-                );
-              },
-            ),
-            // child: CalendarDatePicker(
-            //   initialDate: selectedDate,
-            //   firstDate: firstDate,
-            //   lastDate: lastDate,
-            //   currentDate: selectedDate,
-            //   onDateChanged: (date) {
-            //     selectedDate = date;
-            //   },
-            // ),
-          ),
-          actionsPadding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 16.h,
-          ),
-          actionsAlignment: MainAxisAlignment.spaceBetween,
-          actions: [
-            Row(
-              children: [
-                // CANCEL - TextButton (Outlined style)
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => Navigator.pop(context, null),
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 16,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      foregroundColor: AppColors.primaryColor,
-                      backgroundColor: Colors.transparent,
-                    ),
-                    child: Text(
-                      'Cancel',
-                      style: AppTextStyleSU.regular18(AppColors.primaryColor),
-                    ),
-                  ),
                 ),
-
-                16.horizontalSpace,
-
-                // CONFIRM - TextButton (Filled style)
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => Navigator.pop(context, selectedDate),
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 16,
+              ),
+              actionsPadding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+              actionsAlignment: MainAxisAlignment.spaceBetween,
+              actions: [
+                Row(
+                  children: [
+                    // CANCEL - TextButton (Outlined style)
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Navigator.pop(context, null),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          foregroundColor: AppColors.primaryColor,
+                          backgroundColor: Colors.transparent,
+                        ),
+                        child: Text(
+                          'Cancel',
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryColor,
+                          ),
+                        ),
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.r),
+                    ),
+
+                    16.horizontalSpace,
+
+                    // CONFIRM - TextButton (Filled style)
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Navigator.pop(context, selectedDate),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          foregroundColor: AppColors.primaryColor,
+                          backgroundColor: Colors.transparent,
+                        ),
+                        child: Text(
+                          'Confirm',
+                          style: AppTextStyleSU.semiBold18(
+                            AppColors.newPrimaryColor,
+                          ),
+                        ),
                       ),
-                      foregroundColor: AppColors.primaryColor,
-                      backgroundColor: Colors.transparent,
                     ),
-                    child: Text(
-                      'Confirm',
-                      style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
-                    ),
-                  ),
+                  ],
                 ),
               ],
-            ),
-          ],
+            );
+          },
         ),
       );
     },

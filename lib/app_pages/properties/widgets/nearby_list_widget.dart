@@ -61,10 +61,10 @@ class _NearbyListWidgetState extends State<NearbyListWidget> {
         return ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10.0),
+            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.primaryColor.withAlpha(127),
+                color: Color(0xFF3D6195).withValues(alpha: 0.5),
               ),
               child: Stack(
                 children: [

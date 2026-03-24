@@ -31,6 +31,7 @@ import 'package:rypm_app/utils/debouncer.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
+
 class PlaceClusterItem with cluster.ClusterItem {
   final LatLng latLng;
   final void Function() onTap;
@@ -38,12 +39,15 @@ class PlaceClusterItem with cluster.ClusterItem {
   final String? price;
   final String? iconPath;
 
+  final bool isNew;
+
   PlaceClusterItem({
     required this.latLng,
     required this.id,
     required this.onTap,
     this.price,
     this.iconPath,
+    this.isNew = false,
   });
 
   @override
@@ -84,7 +88,10 @@ class MapCubit extends Cubit<MapState> {
       bedroom: bedroom,
       bathroom: bathroom,
       currentRangeValues: currentRangeValues,
-      propertyType: selectedPropertyTypes?.isNotEmpty == true ? selectedPropertyTypes : null,
+      propertyType:
+          selectedPropertyTypes?.isNotEmpty == true
+              ? selectedPropertyTypes
+              : null,
       parking: parking,
       moveInDate: moveInDate,
     );
@@ -94,8 +101,10 @@ class MapCubit extends Cubit<MapState> {
   }
 
   changeEnableCompareSelection(bool value) {
-    if(value == false) {
-      emit(state.copyWith(enableCompareSelection: value,selectedProperties: []));
+    if (value == false) {
+      emit(
+        state.copyWith(enableCompareSelection: value, selectedProperties: []),
+      );
       return;
     }
     emit(state.copyWith(enableCompareSelection: value));
@@ -122,7 +131,7 @@ class MapCubit extends Cubit<MapState> {
       latitude: latitude,
       longitude: longitude,
       radius: radius,
-      pageSize: 200
+      pageSize: 200,
     );
     if (property != null) {
       // final allMarket = property.data?.map((e) => LatLng(JsonHelper.toDouble(e.latitude) ?? 0.0, JsonHelper.toDouble(e.longitude) ?? 0.0)).toList();
@@ -170,7 +179,10 @@ class MapCubit extends Cubit<MapState> {
               (preferenceData.data?.priceMax ?? 9999).toDouble(),
             ),
             parking: preferenceData.data?.parking,
-            selectedPropertyTypes: preferenceData.data?.propertyType != null ? [preferenceData.data!.propertyType!] : [],
+            selectedPropertyTypes:
+                preferenceData.data?.propertyType != null
+                    ? [preferenceData.data!.propertyType!]
+                    : [],
             moveInDate: preferenceData.data?.moveInDate,
           ),
         );
@@ -200,7 +212,7 @@ class MapCubit extends Cubit<MapState> {
         ),
       );
       if (token != null) {
-        await setFilterSelection(isClearFilter,NavigationService.context);
+        await setFilterSelection(isClearFilter, NavigationService.context);
         await loadPropertiesList(
           bedroom: bedroom,
           bathroom: bathroom,
@@ -219,7 +231,7 @@ class MapCubit extends Cubit<MapState> {
           selectedPropertyTypes: selectedPropertyTypes,
         );
       }
-    } catch(error) {
+    } catch (error) {
       dev.log("Error in updateFilterValues: $error");
     } finally {
       // StackDialogLoader.hide();
@@ -268,138 +280,161 @@ class MapCubit extends Cubit<MapState> {
   //   await PropertyServices.setRentalPreferences(bodyData: bodyData);
   // }
 
-  Future<void> setFilterSelection(bool isClearFilter,BuildContext context) async {
-   try {
-     // StackDialogLoader.show();
-     // Create bodyData with only non-null and non-empty values
-     var bodyData = <String, dynamic>{};
+  Future<void> setFilterSelection(
+    bool isClearFilter,
+    BuildContext context,
+  ) async {
+    try {
+      // StackDialogLoader.show();
+      // Create bodyData with only non-null and non-empty values
+      var bodyData = <String, dynamic>{};
 
-     // Helper function to add value only if it's not null and not empty
-     void addIfValid(String key, dynamic value) {
-       if (value != null && value.toString().isNotEmpty) {
-         bodyData[key] = value;
-       }
-     }
+      // Helper function to add value only if it's not null and not empty
+      void addIfValid(String key, dynamic value) {
+        if (value != null && value.toString().isNotEmpty) {
+          bodyData[key] = value;
+        }
+      }
 
-     // Helper function to add boolean value only if it's not null
-     void addBoolIfValid(String key, bool? value) {
-       if (value != null) {
-         bodyData[key] = value;
-       }
-     }
+      // Helper function to add boolean value only if it's not null
+      void addBoolIfValid(String key, bool? value) {
+        if (value != null) {
+          bodyData[key] = value;
+        }
+      }
 
-     final preferenceState = context.read<RentalPreferencesCubit>().state.data;
-     // Basic filter values
-     addIfValid("price_min", preferenceState?.priceMin);
-     addIfValid("price_max", preferenceState?.priceMax);
-     addIfValid("bedrooms", preferenceState?.bedrooms);
-     addIfValid("bathrooms", preferenceState?.bathrooms);
-     addIfValid("parking", preferenceState?.parking);
-     addIfValid("move_in_date", preferenceState?.moveInDate);
-     addIfValid("city", preferenceState?.city);
+      final preferenceState = context.read<RentalPreferencesCubit>().state.data;
+      // Basic filter values
+      addIfValid("price_min", preferenceState?.priceMin);
+      addIfValid("price_max", preferenceState?.priceMax);
+      addIfValid("bedrooms", preferenceState?.bedrooms);
+      addIfValid("bathrooms", preferenceState?.bathrooms);
+      addIfValid("parking", preferenceState?.parking);
+      addIfValid("move_in_date", preferenceState?.moveInDate);
+      addIfValid("city", preferenceState?.city);
 
-     // Add localities if not empty
-     if (preferenceState?.localities != null && preferenceState!.localities!.isNotEmpty) {
-       bodyData["localities"] = preferenceState!.localities;
-     }
+      // Add localities if not empty
+      if (preferenceState?.localities != null &&
+          preferenceState!.localities!.isNotEmpty) {
+        bodyData["localities"] = preferenceState!.localities;
+      }
 
-     // Add property_type only if there are selected types
-     if (preferenceState?.propertyType != null && preferenceState!.propertyType!.isNotEmpty) {
-       bodyData["property_type"] = preferenceState.propertyType;
-     } else if (preferenceState?.propertyType != null) {
-       bodyData["property_type"] = preferenceState!.propertyType;
-     }
+      // Add property_type only if there are selected types
+      if (preferenceState?.propertyType != null &&
+          preferenceState!.propertyType!.isNotEmpty) {
+        bodyData["property_type"] = preferenceState.propertyType;
+      } else if (preferenceState?.propertyType != null) {
+        bodyData["property_type"] = preferenceState!.propertyType;
+      }
 
-     // Add furnished status
-     addBoolIfValid("furnished", preferenceState?.furnished);
+      // Add furnished status
+      addBoolIfValid("furnished", preferenceState?.furnished);
 
-     // Parking & Transportation features
-     addBoolIfValid("remote_garage", preferenceState?.remoteGarage);
-     addBoolIfValid("visitor_parking", preferenceState?.visitorParking);
-     addBoolIfValid("parking_garage", preferenceState?.parkingGarage);
-     addBoolIfValid("subway_access", preferenceState?.subwayAccess);
-     addBoolIfValid("bus_transit", preferenceState?.busTransit);
-     addBoolIfValid("car_wash", preferenceState?.carWash);
-     addBoolIfValid("ev_charging_station", preferenceState?.evChargingStation);
-     addBoolIfValid("bike_storage", preferenceState?.bikeStorage);
-     addBoolIfValid("parking_security", preferenceState?.parkingSecurity);
-     addBoolIfValid("wheelchair_access", preferenceState?.wheelchairAccess);
+      // Parking & Transportation features
+      addBoolIfValid("remote_garage", preferenceState?.remoteGarage);
+      addBoolIfValid("visitor_parking", preferenceState?.visitorParking);
+      addBoolIfValid("parking_garage", preferenceState?.parkingGarage);
+      addBoolIfValid("subway_access", preferenceState?.subwayAccess);
+      addBoolIfValid("bus_transit", preferenceState?.busTransit);
+      addBoolIfValid("car_wash", preferenceState?.carWash);
+      addBoolIfValid("ev_charging_station", preferenceState?.evChargingStation);
+      addBoolIfValid("bike_storage", preferenceState?.bikeStorage);
+      addBoolIfValid("parking_security", preferenceState?.parkingSecurity);
+      addBoolIfValid("wheelchair_access", preferenceState?.wheelchairAccess);
 
-     // Outdoor Amenities
-     addBoolIfValid("barbecue_area", preferenceState?.barbecueArea);
-     addBoolIfValid("rooftop_patio", preferenceState?.rooftopPatio);
-     addBoolIfValid("outdoor_pool", preferenceState?.outdoorPool);
-     addBoolIfValid("outdoor_games", preferenceState?.outdoorGames);
-     addBoolIfValid("patio", preferenceState?.patio);
-     addBoolIfValid("child_play_area", preferenceState?.childPlayArea);
-     addBoolIfValid("cabanas", preferenceState?.cabanas);
-     addBoolIfValid("fire_pit", preferenceState?.firePit);
-     addBoolIfValid("jacuzzi", preferenceState?.jacuzzi);
-     addBoolIfValid("garden_lawn", preferenceState?.gardenLawn);
-     addBoolIfValid("sports_facility", preferenceState?.sportsFacility);
-     addBoolIfValid("outdoor_light", preferenceState?.outdoorLight);
-     addBoolIfValid("fencing", preferenceState?.fencing);
+      // Outdoor Amenities
+      addBoolIfValid("barbecue_area", preferenceState?.barbecueArea);
+      addBoolIfValid("rooftop_patio", preferenceState?.rooftopPatio);
+      addBoolIfValid("outdoor_pool", preferenceState?.outdoorPool);
+      addBoolIfValid("outdoor_games", preferenceState?.outdoorGames);
+      addBoolIfValid("patio", preferenceState?.patio);
+      addBoolIfValid("child_play_area", preferenceState?.childPlayArea);
+      addBoolIfValid("cabanas", preferenceState?.cabanas);
+      addBoolIfValid("fire_pit", preferenceState?.firePit);
+      addBoolIfValid("jacuzzi", preferenceState?.jacuzzi);
+      addBoolIfValid("garden_lawn", preferenceState?.gardenLawn);
+      addBoolIfValid("sports_facility", preferenceState?.sportsFacility);
+      addBoolIfValid("outdoor_light", preferenceState?.outdoorLight);
+      addBoolIfValid("fencing", preferenceState?.fencing);
 
-     // Recreational Amenities
-     addBoolIfValid("meeting_room", preferenceState?.meetingRoom);
-     addBoolIfValid("gym", preferenceState?.gym);
-     addBoolIfValid("game_room", preferenceState?.gameRoom);
-     // addBoolIfValid("library", preferenceState?.dataLibrary); // Note: mapping to "library" in API
-     addBoolIfValid("billiards_room", preferenceState?.billiardsRoom);
-     addBoolIfValid("steam_room", preferenceState?.steamRoom);
-     addBoolIfValid("basketball", preferenceState?.basketball);
-     addBoolIfValid("indoor_pool", preferenceState?.indoorPool);
-     addBoolIfValid("piano_lounge", preferenceState?.pianoLounge);
-     addBoolIfValid("golf_range", preferenceState?.golfRange);
-     addBoolIfValid("yoga_pilates_room", preferenceState?.yogaPilatesRoom);
-     addBoolIfValid("rec_room", preferenceState?.recRoom);
-     addBoolIfValid("party_room", preferenceState?.partyRoom);
-     addBoolIfValid("movie_room", preferenceState?.movieRoom);
-     addBoolIfValid("whirlpool", preferenceState?.whirlpool);
-     addBoolIfValid("sauna", preferenceState?.sauna);
-     addBoolIfValid("tennis", preferenceState?.tennis);
-     addBoolIfValid("bowling_alley", preferenceState?.bowlingAlley);
-     addBoolIfValid("mini_bar", preferenceState?.miniBar);
+      // Recreational Amenities
+      addBoolIfValid("meeting_room", preferenceState?.meetingRoom);
+      addBoolIfValid("gym", preferenceState?.gym);
+      addBoolIfValid("game_room", preferenceState?.gameRoom);
+      // addBoolIfValid("library", preferenceState?.dataLibrary); // Note: mapping to "library" in API
+      addBoolIfValid("billiards_room", preferenceState?.billiardsRoom);
+      addBoolIfValid("steam_room", preferenceState?.steamRoom);
+      addBoolIfValid("basketball", preferenceState?.basketball);
+      addBoolIfValid("indoor_pool", preferenceState?.indoorPool);
+      addBoolIfValid("piano_lounge", preferenceState?.pianoLounge);
+      addBoolIfValid("golf_range", preferenceState?.golfRange);
+      addBoolIfValid("yoga_pilates_room", preferenceState?.yogaPilatesRoom);
+      addBoolIfValid("rec_room", preferenceState?.recRoom);
+      addBoolIfValid("party_room", preferenceState?.partyRoom);
+      addBoolIfValid("movie_room", preferenceState?.movieRoom);
+      addBoolIfValid("whirlpool", preferenceState?.whirlpool);
+      addBoolIfValid("sauna", preferenceState?.sauna);
+      addBoolIfValid("tennis", preferenceState?.tennis);
+      addBoolIfValid("bowling_alley", preferenceState?.bowlingAlley);
+      addBoolIfValid("mini_bar", preferenceState?.miniBar);
 
-     // Building Features
-     addBoolIfValid("keyless_entry", preferenceState?.keylessEntry);
-     addBoolIfValid("buzzer_system", preferenceState?.buzzerSystem);
-     addBoolIfValid("onsite_staff", preferenceState?.onsiteStaff);
-     addBoolIfValid("elevator", preferenceState?.elevator);
-     addBoolIfValid("security_onsite", preferenceState?.securityOnsite);
-     addBoolIfValid("concierge_service", preferenceState?.conciergeService);
-     addBoolIfValid("bicycle_storage", preferenceState?.bicycleStorage);
-     addBoolIfValid("guest_suite", preferenceState?.guestSuite);
-     addBoolIfValid("laundry_facility", preferenceState?.laundryFacility);
-     addBoolIfValid("lawn_snow", preferenceState?.lawnSnow);
-     addBoolIfValid("pet_spa", preferenceState?.petSpa);
+      // Building Features
+      addBoolIfValid("keyless_entry", preferenceState?.keylessEntry);
+      addBoolIfValid("buzzer_system", preferenceState?.buzzerSystem);
+      addBoolIfValid("onsite_staff", preferenceState?.onsiteStaff);
+      addBoolIfValid("elevator", preferenceState?.elevator);
+      addBoolIfValid("security_onsite", preferenceState?.securityOnsite);
+      addBoolIfValid("concierge_service", preferenceState?.conciergeService);
+      addBoolIfValid("bicycle_storage", preferenceState?.bicycleStorage);
+      addBoolIfValid("guest_suite", preferenceState?.guestSuite);
+      addBoolIfValid("laundry_facility", preferenceState?.laundryFacility);
+      addBoolIfValid("lawn_snow", preferenceState?.lawnSnow);
+      addBoolIfValid("pet_spa", preferenceState?.petSpa);
 
-     // Utilities (Note: these are "not covered" fields in your model)
-     addBoolIfValid("electricity_not_covered_by_rent", preferenceState?.electricityNotCoveredByRent);
-     addBoolIfValid("water_not_covered_by_rent", preferenceState?.waterNotCoveredByRent);
-     addBoolIfValid("gas_not_covered_by_rent", preferenceState?.gasNotCoveredByRent);
-     addBoolIfValid("hot_water_tank_not_covered_by_rent", preferenceState?.hotWaterTankNotCoveredByRent);
-     addBoolIfValid("internet_not_covered_by_rent", preferenceState?.internetNotCoveredByRent);
-     addBoolIfValid("cable_tv_not_covered_by_rent", preferenceState?.cableTvNotCoveredByRent);
+      // Utilities (Note: these are "not covered" fields in your model)
+      addBoolIfValid(
+        "electricity_not_covered_by_rent",
+        preferenceState?.electricityNotCoveredByRent,
+      );
+      addBoolIfValid(
+        "water_not_covered_by_rent",
+        preferenceState?.waterNotCoveredByRent,
+      );
+      addBoolIfValid(
+        "gas_not_covered_by_rent",
+        preferenceState?.gasNotCoveredByRent,
+      );
+      addBoolIfValid(
+        "hot_water_tank_not_covered_by_rent",
+        preferenceState?.hotWaterTankNotCoveredByRent,
+      );
+      addBoolIfValid(
+        "internet_not_covered_by_rent",
+        preferenceState?.internetNotCoveredByRent,
+      );
+      addBoolIfValid(
+        "cable_tv_not_covered_by_rent",
+        preferenceState?.cableTvNotCoveredByRent,
+      );
 
-     // Always add clear filter flag
-     bodyData["clear"] = isClearFilter;
+      // Always add clear filter flag
+      bodyData["clear"] = isClearFilter;
 
-     // // Add tenant_id if available
-     // if (state.data?.tenantId != null) {
-     //   bodyData["tenant_id"] = state.data!.tenantId;
-     // }
-     //
-     // // Add id if available (for update operations)
-     // if (state.data?.id != null) {
-     //   bodyData["id"] = state.data!.id;
-     // }
+      // // Add tenant_id if available
+      // if (state.data?.tenantId != null) {
+      //   bodyData["tenant_id"] = state.data!.tenantId;
+      // }
+      //
+      // // Add id if available (for update operations)
+      // if (state.data?.id != null) {
+      //   bodyData["id"] = state.data!.id;
+      // }
 
-     // print("Sending rental preferences data: $bodyData");
-     await PropertyServices.setRentalPreferences(bodyData: bodyData);
-   } finally {
-     // StackDialogLoader.hide();
-   }
+      // print("Sending rental preferences data: $bodyData");
+      await PropertyServices.setRentalPreferences(bodyData: bodyData);
+    } finally {
+      // StackDialogLoader.hide();
+    }
   }
 
   void initClusterManager(Set<Marker> markers, GoogleMapController controller) {
@@ -450,7 +485,6 @@ class MapCubit extends Cubit<MapState> {
         !isCluster && cluster.items.first.id == state.selectedMarkerId;
 
     Uint8List? iconBytes;
-    print("isSelected ==> ${isSelected}, marker ud ==> ${state.selectedMarkerId}");
     if (isCluster) {
       // Use different icon if it’s a cluster
       // iconBytes = await getResizedMarkerIcon(ImagePath.propertyMapImage, 150);
@@ -494,11 +528,14 @@ class MapCubit extends Cubit<MapState> {
         iconBytes = await getMarkerWithTextOverlay(
           assetPath: iconPath,
           // assetPath: "${iconPath.replaceAll('.png', '$colorVariant.png')}",
-          text: "${price??0.0}",
+          text: "${price ?? 0.0}",
           targetWidth: 200,
           targetHeight: 150,
           fontSize: 48,
-          textColor: cluster.items.first.id == state.selectedMarkerId ? AppColors.textWhiteColor : AppColors.primaryText,
+          textColor:
+              cluster.items.first.id == state.selectedMarkerId
+                  ? AppColors.textWhiteColor
+                  : AppColors.primaryText,
         );
       }
     }
@@ -511,6 +548,7 @@ class MapCubit extends Cubit<MapState> {
           iconBytes == null
               ? await CustomClusterWidget(
                 count: cluster.count,
+                isNew: cluster.items.any((item) => item.isNew),
               ).toBitmapDescriptor(
                 logicalSize: const Size(100, 110),
                 imageSize: Size(90 * pixelRatio, 110 * pixelRatio),
@@ -609,13 +647,18 @@ class MapCubit extends Cubit<MapState> {
 
     final polygon = Polygon(
       polygonId: const PolygonId('user_polygon'),
-      points: list,
-      strokeWidth: 4,
+      points: const [
+        LatLng(-89, 0),
+        LatLng(89, 0),
+        LatLng(89, 179.999),
+        LatLng(-89, 179.999),
+      ],
+      visible: true,
+      holes: [list],
+      strokeWidth: 3,
       strokeColor: AppColors.primaryColor,
-      fillColor: AppColors.primaryColor.withOpacity(.3),
-      // fillColor: Color(0x9920364D),
+      fillColor: Color(0xFF3D6195).withValues(alpha: 0.2),
     );
-
     emit(
       state.copyWith(
         circlePolygons: {polygon},
@@ -666,18 +709,29 @@ class MapCubit extends Cubit<MapState> {
               .points;
 
       for (var latLng in state.propertiesModel!.data!) {
-        if (_isPointInsidePolygon(LatLng(JsonHelper.toDouble(latLng.latitude) ?? 0.0, JsonHelper.toDouble(latLng.longitude) ?? 0.0), polygonPoints)) {
+        if (_isPointInsidePolygon(
+          LatLng(
+            JsonHelper.toDouble(latLng.latitude) ?? 0.0,
+            JsonHelper.toDouble(latLng.longitude) ?? 0.0,
+          ),
+          polygonPoints,
+        )) {
           clusterItems.add(
             PlaceClusterItem(
-              latLng: LatLng(JsonHelper.toDouble(latLng.latitude) ?? 0.0, JsonHelper.toDouble(latLng.longitude) ?? 0.0),
+              latLng: LatLng(
+                JsonHelper.toDouble(latLng.latitude) ?? 0.0,
+                JsonHelper.toDouble(latLng.longitude) ?? 0.0,
+              ),
               id: latLng.id.toString(),
               price: latLng.price.toString(),
+              isNew: latLng.isNewProperty ?? false,
               onTap: () {
                 emit(state.copyWith(selectedMarkerId: latLng.id));
                 showDialog(
                   barrierColor: Colors.transparent,
                   context: NavigationService.context,
-                  builder: (context) => PropertyDetailsWidget(propertyData: latLng),
+                  builder:
+                      (context) => PropertyDetailsWidget(propertyData: latLng),
                 );
               },
             ),
@@ -688,15 +742,20 @@ class MapCubit extends Cubit<MapState> {
       for (var latLng in state.propertiesModel!.data!) {
         clusterItems.add(
           PlaceClusterItem(
-            latLng: LatLng(JsonHelper.toDouble(latLng.latitude) ?? 0.0, JsonHelper.toDouble(latLng.longitude) ?? 0.0),
+            latLng: LatLng(
+              JsonHelper.toDouble(latLng.latitude) ?? 0.0,
+              JsonHelper.toDouble(latLng.longitude) ?? 0.0,
+            ),
             id: latLng.id.toString(),
             price: latLng.price.toString(),
+            isNew: latLng.isNewProperty ?? false,
             onTap: () {
               // emit(state.copyWith(selectedMarkerId: latLng.id));
               showDialog(
                 barrierColor: Colors.transparent,
                 context: NavigationService.context,
-                builder: (context) => PropertyDetailsWidget(propertyData: latLng),
+                builder:
+                    (context) => PropertyDetailsWidget(propertyData: latLng),
               );
             },
           ),
@@ -763,7 +822,10 @@ class MapCubit extends Cubit<MapState> {
         text: text,
         style: TextStyle(
           fontFamily: "Helvetica",
-          fontWeight: textColor == AppColors.textWhiteColor ? FontWeight.w700 : FontWeight.w400,
+          fontWeight:
+              textColor == AppColors.textWhiteColor
+                  ? FontWeight.w700
+                  : FontWeight.w400,
           fontSize: fontSize,
           height: 1,
           color: textColor,
@@ -822,7 +884,7 @@ class MapCubit extends Cubit<MapState> {
     mapType, {
     required String mapPinPath,
     required GoogleMapController googleMapController,
-        bool isGoOnFirstMarker = false,
+    bool isGoOnFirstMarker = false,
   }) {
     emit(state.copyWith(localInfoSelectedIndex: index));
     // context.read<MapCubit>().fetchNearbyStores(mapType);
@@ -861,109 +923,43 @@ class MapCubit extends Cubit<MapState> {
       Dio dio = Dio();
       final response = await dio.get(url);
       if (response.statusCode == 200) {
-        if(state.mapOptionSelection != 'Local Info' || state.mapOptionSelection == "") {
+        if (state.mapOptionSelection != 'Local Info' ||
+            state.mapOptionSelection == "") {
           return;
         }
         final List data = response.data['results'] as List;
         final String? nextPageToken = response.data['next_page_token'];
-        print("nextPageToken ===> ${nextPageToken}");
-        // final Map<String, Uint8List> iconCache = {};
-
-        // String getIconFromPlaceTypes(List types) {
-        //   final filteredTypes = types.where((t) => t != 'establishment').toList();
-        //   for (var info in localInfoList.skip(1)) {
-        //     final searchText = info['searchText'] ?? '';
-        //     if (searchText.isEmpty) continue;
-        //     final searchTerms = searchText.split('|');
-        //     if (filteredTypes.any(
-        //           (t) => searchTerms.contains(t.toString().toLowerCase()),
-        //     )) {
-        //       return info['mapPinIcon'];
-        //     }
-        //   }
-        //   return ImagePath.mapAllPinImage;
-        // }
 
         Set<Marker> markers = {};
-        // if (mapPinPath == ImagePath.mapAllPinImage) {
-        //   final List<PlaceClusterItem> clusterItems = [];
-        //
-        //   for (var result in data) {
-        //     final latLng = LatLng(
-        //       result['geometry']['location']['lat'],
-        //       result['geometry']['location']['lng'],
-        //     );
-        //     final List types = result['types'] ?? [];
-        //     final String iconPath = getIconFromPlaceTypes(types);
-        //     if (iconPath == ImagePath.mapAllPinImage) continue;
-        //
-        //     Uint8List iconBytes;
-        //     if (iconCache.containsKey(iconPath)) {
-        //       iconBytes = iconCache[iconPath]!;
-        //     } else {
-        //       iconBytes = await getResizedMarkerIcon(iconPath, 80, 80);
-        //       iconCache[iconPath] = iconBytes;
-        //     }
-        //
-        //     clusterItems.add(
-        //       PlaceClusterItem(
-        //         latLng: latLng,
-        //         id: latLng.toString(),
-        //         price: '',
-        //         onTap: () {
-        //           showStepDialog(
-        //             NavigationService.context,
-        //             GooglePlaceDetailsModel.fromJson(result),
-        //             isCloseDial: true,
-        //           );
-        //         },
-        //         iconPath: iconPath,
-        //       ),
-        //     );
-        //   }
-        //
-        //   markers = clusterItems
-        //       .map(
-        //         (e) => Marker(
-        //       markerId: MarkerId(e.id),
-        //       position: e.latLng,
-        //       icon: BitmapDescriptor.bytes(iconCache[e.iconPath]!),
-        //       onTap: e.onTap,
-        //     ),
-        //   )
-        //       .toSet();
-        //
-        //   initClusterManagerFromItems(clusterItems, mapController!);
-        // } else {
-          if (pagetoken != null) {
-            markers.addAll(state.displayMarkers);
-          }
-          final Uint8List localInfoIcon = await getResizedMarkerIcon(
-            mapPinPath,
-            Platform.isIOS ? 40 : 50,
-            Platform.isIOS ? 40 : 50,
+        if (pagetoken != null) {
+          markers.addAll(state.displayMarkers);
+        }
+        final Uint8List localInfoIcon = await getResizedMarkerIcon(
+          mapPinPath,
+          Platform.isIOS ? 40 : 50,
+          Platform.isIOS ? 40 : 50,
+        );
+        for (var result in data) {
+          final latLng = LatLng(
+            JsonHelper.toDouble(result['geometry']['location']['lat']) ?? 0.0,
+            JsonHelper.toDouble(result['geometry']['location']['lng']) ?? 0.0,
           );
-          for (var result in data) {
-            final latLng = LatLng(
-              JsonHelper.toDouble(result['geometry']['location']['lat'])??0.0,
-              JsonHelper.toDouble(result['geometry']['location']['lng'])??0.0,
-            );
-            markers.add(
-              Marker(
-                markerId: MarkerId(latLng.toString()),
-                position: latLng,
-                icon: BitmapDescriptor.bytes(localInfoIcon),
-                onTap: () {
-                  showStepDialog(
-                    NavigationService.context,
-                    GooglePlaceDetailsModel.fromJson(result),
-                    isCloseDial: true,
-                  );
-                },
-              ),
-            );
-          }
-          initClusterManager(markers, mapController!);
+          markers.add(
+            Marker(
+              markerId: MarkerId(latLng.toString()),
+              position: latLng,
+              icon: BitmapDescriptor.bytes(localInfoIcon),
+              onTap: () {
+                showStepDialog(
+                  NavigationService.context,
+                  GooglePlaceDetailsModel.fromJson(result),
+                  isCloseDial: true,
+                );
+              },
+            ),
+          );
+        }
+        initClusterManager(markers, mapController!);
         // }
 
         if (pagetoken != null) {
@@ -978,8 +974,8 @@ class MapCubit extends Cubit<MapState> {
             ),
           );
         } else {
-          if(isGoOnFirstMarker) {
-            if(markers.isNotEmpty) {
+          if (isGoOnFirstMarker) {
+            if (markers.isNotEmpty) {
               changeLocation(googleMapController, markers.first.position);
             }
           }
@@ -994,8 +990,11 @@ class MapCubit extends Cubit<MapState> {
         }
         if (pagetoken == null) {
           await Future.delayed(Duration(seconds: 2));
-          print("state.mapOptionSelection ==> 2222 ${state.mapOptionSelection}");
-          if(state.mapOptionSelection != 'Local Info' || state.mapOptionSelection == "") {
+          print(
+            "state.mapOptionSelection ==> 2222 ${state.mapOptionSelection}",
+          );
+          if (state.mapOptionSelection != 'Local Info' ||
+              state.mapOptionSelection == "") {
             return;
           }
           fetchNearbyStores(
@@ -1049,7 +1048,6 @@ class MapCubit extends Cubit<MapState> {
         resetAll();
       }
     } else {
-
       emit(state.copyWith(mapOptionSelection: option));
       if (option == 'Local Info') {
         onLocalInfoSelected(
@@ -1101,7 +1099,7 @@ class MapCubit extends Cubit<MapState> {
         loadInitialLocation(googleMapController);
         return; // Permission denied
       }
-    }else if (permission == LocationPermission.deniedForever) {
+    } else if (permission == LocationPermission.deniedForever) {
       showDialog(
         context: NavigationService.context,
         builder: (context) => LocationPermissionWidget(),
@@ -1220,7 +1218,10 @@ class MapCubit extends Cubit<MapState> {
     }
   }
 
-  Future<void> fetchCitySuggestions(String query, {bool isNavigateOnFirst = false}) async {
+  Future<void> fetchCitySuggestions(
+    String query, {
+    bool isNavigateOnFirst = false,
+  }) async {
     if (query.isEmpty) {
       emit(state.copyWith(citySuggestions: []));
       return;
@@ -1239,21 +1240,16 @@ class MapCubit extends Cubit<MapState> {
       dev.log("response ==> $response");
       final predictions = response.data['predictions'] as List<dynamic>;
       // final cities = predictions.map((e) => e['description'] as String).toList();
-      if(isNavigateOnFirst) {
-        LatLng? cityLatLng = await getLatLngFromPlaceId(predictions[0]['place_id']);
+      if (isNavigateOnFirst) {
+        LatLng? cityLatLng = await getLatLngFromPlaceId(
+          predictions[0]['place_id'],
+        );
         if (cityLatLng != null) {
-          print("cityLatLng ==> $cityLatLng",);
-          final cameraUpdate =
-          CameraUpdate.newCameraPosition(
-            CameraPosition(
-              target:
-              cityLatLng,
-              zoom: 16,
-            ),
+          print("cityLatLng ==> $cityLatLng");
+          final cameraUpdate = CameraUpdate.newCameraPosition(
+            CameraPosition(target: cityLatLng, zoom: 16),
           );
-          mapController?.moveCamera(
-            cameraUpdate,
-          );
+          mapController?.moveCamera(cameraUpdate);
         }
       }
       emit(state.copyWith(citySuggestions: predictions));
@@ -1341,7 +1337,8 @@ class MapCubit extends Cubit<MapState> {
       builder:
           (c) => ReviewSheetWidget(
             reviews: reviews.result!,
-            title: title ?? localInfoList[state.localInfoSelectedIndex]['title'],
+            title:
+                title ?? localInfoList[state.localInfoSelectedIndex]['title'],
             place: googlePlaceDetailsModel,
             openOnClose: openOnClose,
           ),

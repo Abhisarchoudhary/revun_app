@@ -243,7 +243,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                 values: RangeValues(state.data?.priceMin?.toDouble() ?? 1000, state.data?.priceMax?.toDouble()?? 9999),
                 min: 1500,
                 max: 9999,
-                activeColor: AppColors.primaryColor,
+                activeColor: AppColors.newPrimaryColor,
                 inactiveColor: Colors.grey[300],
                 onChanged: (RangeValues values) {
                   context.read<RentalPreferencesCubit>().updatePriceRange(

@@ -116,7 +116,7 @@ class RentalPreferencesState {
       ),
       citySearchText: "",
       localitiesSearchText: "",
-      showPropertyFeatures: false,
+      showPropertyFeatures: true,
       showIncludedUtilities: false,
       showAllFeatures: {},
       showAllUtilities: {},

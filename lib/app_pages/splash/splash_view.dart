@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_enums.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
@@ -48,21 +49,27 @@ class _SplashViewState extends State<SplashView> {
       body: Container(
         height: double.infinity,
         width: double.infinity,
-        color: AppColors.primaryColor,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF85AFFF),
+              Color(0xFF155CC8),
+            ],
+          ),
+        ),
         child: SafeArea(
           child: Column(
-            // mainAxisAlignment: MainAxisAlignment.center,
-            // crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 185),
-              Image.asset(ImagePath.splashImage, height: 186, width: 155),
-              const SizedBox(height: 32),
+              Image.asset(ImagePath.splashImage, height: 96, width: 96),
+              const SizedBox(height: 14),
               Text(
-                "RYPM",
-                style: TextStyle(
-                  color: AppColors.textWhiteColor,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w700,
+                "Revun",
+                style: AppTextStyleSU.bold32(
+                  AppColors.textWhiteColor
                 ),
               ),
             ],
