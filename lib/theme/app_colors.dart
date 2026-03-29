@@ -71,7 +71,7 @@ class AppColors {
   static const Color blueSegment = Color(0xFF005CE6);
   static const Color blueSegment2 = Color(0xFF0052B3);
   static const Color subHeadingText = Color(0xFF4A5565);
-  static const Color errorTextColor = Color(0xFFCE0000);
+  static const Color errorTextColor = Color(0xFFEB1C26);
   static const Color buttonDisabledColor = Color(0xFF9AA2B0);
 
   static const Color dividerColor = Color(0xFFF9FAFB);

@@ -126,13 +126,13 @@ class _LoginViewState extends State<LoginView> {
                         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                         children: [
                           TextSpan(
-                              text: 'Revun',
-                              style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
-                              children: [
-
-                              ]
-                          )
-                        ]
+                            text: 'Revun',
+                            style: AppTextStyleSU.semiBold24(
+                              AppColors.newPrimaryColor,
+                            ),
+                            children: [],
+                          ),
+                        ],
                       ),
                     ),
                     63.verticalSpace,
@@ -151,193 +151,181 @@ class _LoginViewState extends State<LoginView> {
                       children: [
                         BlocBuilder<AuthCubit, AuthState>(
                           builder: (context, state) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                IntlPhoneField(
-                                  pickerDialogStyle: PickerDialogStyle(
-                                    backgroundColor: AppColors.textWhiteColor,
-                                    countryCodeStyle: AppTextStyleSU.regular16(
-                                      AppColors.primaryText,
-                                    ),
-                                    countryNameStyle: AppTextStyleSU.regular16(
-                                      AppColors.primaryText,
-                                    ),
-                                    listTileDivider: Container(),
-                                    listTilePadding: EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 10,
-                                    ),
-                                    searchFieldCursorColor:
-                                        AppColors.primaryColor,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 16,
-                                    ),
-                                    searchFieldInputDecoration: InputDecoration(
-                                      border: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: AppColors.fieldBorderColor,
-                                        ),
-                                      ),
-                                      hintText: 'Search',
-                                      hintStyle: AppTextStyleSU.regular18(
-                                        AppColors.primaryText.withOpacity(.3),
-                                      ),
-                                      prefixIcon: Padding(
-                                        padding: const EdgeInsets.only(
-                                          left: 16.0,
-                                          bottom: 2,
-                                        ),
-                                        child: SvgIcon(
-                                          assetPath: ImagePath.searchGreyIcon,
-                                          height: 16.h,
-                                          width: 16.w,
-                                        ),
-                                      ),
-                                      prefixIconConstraints: BoxConstraints(
-                                        maxWidth: 42,
-                                        minWidth: 38,
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: AppColors.fieldBorderColor,
-                                        ),
-                                      ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: AppColors.fieldBorderColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  autovalidateMode:
-                                      AutovalidateMode.onUserInteraction,
-                                  controller: phoneController,
-                                  inputFormatters: [phoneMaskFormatter],
-                                  disableLengthCheck: true,
-                                  showDropdownIcon: false,
-                                  flagsButtonPadding: EdgeInsets.only(
-                                    left: 8.w,
-                                  ),
-                                  dropdownTextStyle: AppTextStyleSU.regular18(
-                                    AppColors.primaryText,
-                                  ),
-                                  dropdownDecoration: BoxDecoration(
-                                    color: Colors.transparent,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  onCountryChanged: (country) {
-                                    final rawNumber =
-                                        phoneMaskFormatter
-                                            .getUnmaskedText(); // removes mask
-                                    final isValid = constants
-                                        .isValidPhoneNumber(rawNumber);
-                                    final isTenDigits = rawNumber.length == 10;
-                                    // Prevent duplicate countryCode display
-                                    if (rawNumber.isEmpty) {
-                                      phoneController.clear();
-                                    }
-
-                                    print('isValid--$isValid');
-
-                                    context.read<AuthCubit>().onPhoneChanged(
-                                      countryCode: '+${country.dialCode}',
-                                      countryISOCode: country.code,
-                                      phoneController.text,
-                                      isButtonEnabled:
-                                          isTenDigits &&
-                                          isValid, // or keep previous state
-                                      showError:
-                                          isTenDigits && !isValid
-                                              ? 'Invalid mobile number. Try Again!'
-                                              : null,
-                                    );
-                                  },
-                                  initialCountryCode: 'CA',
-                                  onChanged: (phone) {
-                                    final rawNumber =
-                                        phoneMaskFormatter
-                                            .getUnmaskedText(); // removes mask
-                                    final isValid = constants
-                                        .isValidPhoneNumber(rawNumber);
-                                    final isTenDigits = rawNumber.length == 10;
-                                    // Prevent duplicate countryCode display
-                                    if (rawNumber.isEmpty) {
-                                      phoneController.clear();
-                                    }
-
-                                    print('isValid--$isValid');
-                                    context.read<AuthCubit>().onPhoneChanged(
-                                      countryCode: phone.countryCode,
-                                      countryISOCode: phone.countryISOCode,
-                                      phone.number,
-                                      isButtonEnabled: isTenDigits && isValid,
-                                      showError:
-                                          isTenDigits && !isValid
-                                              ? 'Invalid mobile number. Try Again!'
-                                              : null,
-                                    );
-                                  },
-                                  decoration: InputDecoration(
-                                    errorBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: Colors.red.shade400,
-                                        width: 1,
-                                      ),
-                                    ),
-                                    hintText: '(XXX) XXX-XXXX',
-                                    hintStyle: AppTextStyleSU.regular16(
-                                      AppColors.lightText,
-                                    ),
-                                    // Your custom style
-                                    contentPadding: EdgeInsets.symmetric(
-                                      horizontal: 12.w,
-                                      vertical: 16.h,
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: AppColors.fieldBorderColor,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: AppColors.backButtonBorderColor,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: AppColors.lightText,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                  ),
-                                  style: AppTextStyleSU.regular18(
-                                    AppColors.primaryText,
-                                  ),
-                                  validator: (value) {
-                                    if (value?.number.isEmpty == true) {
-                                      return 'Please enter phone number';
-                                    }
-                                    return null;
-                                  },
+                            return IntlPhoneField(
+                              pickerDialogStyle: PickerDialogStyle(
+                                backgroundColor: AppColors.textWhiteColor,
+                                countryCodeStyle: AppTextStyleSU.regular16(
+                                  AppColors.primaryText,
                                 ),
-                                // Show error text if present
-                                if (state.phoneErrorText != null)
-                                  Text(
-                                    state.phoneErrorText!,
-                                    style: AppTextStyleSU.semiBold14(
-                                      AppColors.errorTextColor,
-                                      textHeight: 1.4,
-                                    ).copyWith(letterSpacing: .38),
+                                countryNameStyle: AppTextStyleSU.regular16(
+                                  AppColors.primaryText,
+                                ),
+                                listTileDivider: Container(),
+                                listTilePadding: EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 10,
+                                ),
+                                searchFieldCursorColor:
+                                    AppColors.primaryColor,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 16,
+                                ),
+                                searchFieldInputDecoration: InputDecoration(
+                                  border: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: AppColors.fieldBorderColor,
+                                    ),
                                   ),
-                              ],
+                                  hintText: 'Search',
+                                  hintStyle: AppTextStyleSU.regular18(
+                                    AppColors.primaryText.withOpacity(.3),
+                                  ),
+                                  prefixIcon: Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 16.0,
+                                      bottom: 2,
+                                    ),
+                                    child: SvgIcon(
+                                      assetPath: ImagePath.searchGreyIcon,
+                                      height: 16.h,
+                                      width: 16.w,
+                                    ),
+                                  ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    maxWidth: 42,
+                                    minWidth: 38,
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: AppColors.fieldBorderColor,
+                                    ),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: AppColors.fieldBorderColor,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              controller: phoneController,
+                              inputFormatters: [phoneMaskFormatter],
+                              disableLengthCheck: true,
+                              showDropdownIcon: false,
+                              flagsButtonPadding: EdgeInsets.only(
+                                left: 8.w,
+                              ),
+                              dropdownTextStyle: AppTextStyleSU.regular18(
+                                AppColors.primaryText,
+                              ),
+                              dropdownDecoration: BoxDecoration(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              onCountryChanged: (country) {
+                                final rawNumber =
+                                    phoneMaskFormatter
+                                        .getUnmaskedText(); // removes mask
+                                final isValid = constants
+                                    .isValidPhoneNumber(rawNumber);
+                                final isTenDigits = rawNumber.length == 10;
+                                // Prevent duplicate countryCode display
+                                if (rawNumber.isEmpty) {
+                                  phoneController.clear();
+                                }
+
+                                print('isValid--$isValid');
+
+                                context.read<AuthCubit>().onPhoneChanged(
+                                  countryCode: '+${country.dialCode}',
+                                  countryISOCode: country.code,
+                                  phoneController.text,
+                                  isButtonEnabled:
+                                      isTenDigits &&
+                                      isValid, // or keep previous state
+                                  showError:
+                                      isTenDigits && !isValid
+                                          ? 'Invalid mobile number. Try Again!'
+                                          : null,
+                                );
+                              },
+                              initialCountryCode: 'CA',
+                              onChanged: (phone) {
+                                final rawNumber =
+                                    phoneMaskFormatter
+                                        .getUnmaskedText(); // removes mask
+                                final isValid = constants
+                                    .isValidPhoneNumber(rawNumber);
+                                final isTenDigits = rawNumber.length == 10;
+                                // Prevent duplicate countryCode display
+                                if (rawNumber.isEmpty) {
+                                  phoneController.clear();
+                                }
+
+                                print('isValid--$isValid');
+                                context.read<AuthCubit>().onPhoneChanged(
+                                  countryCode: phone.countryCode,
+                                  countryISOCode: phone.countryISOCode,
+                                  phone.number,
+                                  isButtonEnabled: isTenDigits && isValid,
+                                  showError:
+                                      isTenDigits && !isValid
+                                          ? 'Invalid mobile number. Try Again!'
+                                          : null,
+                                );
+                              },
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: state.phoneErrorText != null
+                                    ? AppColors.errorTextColor.withValues(alpha: 0.05)
+                                    : AppColors.textWhiteColor,
+                                errorText: state.phoneErrorText,
+                                errorBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: AppColors.errorTextColor,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                hintText: '(XXX) XXX-XXXX',
+                                hintStyle: AppTextStyleSU.regular16(
+                                  AppColors.lightText,
+                                ),
+                                // Your custom style
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 0,
+                                  vertical: 0,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: AppColors.fieldBorderColor,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: AppColors.backButtonBorderColor,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: AppColors.lightText,
+                                    width: 1.5,
+                                  ),
+                                ),
+                              ),
+                              style: AppTextStyleSU.regular18(
+                                AppColors.primaryText,
+                              ),
+                              validator: (value) {
+                                return null;
+                              },
                             );
                           },
                         ),

@@ -32,30 +32,27 @@ class FurnishedSectionWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color:
                         state.data?.furnished == true
-                            ? AppColors.newPrimaryColor
-                            : AppColors.lightText,
+                            ? Color(0xFFD6E5FB)
+                            : AppColors.disableButtonColor,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   child: Stack(
                     children: [
                       AnimatedPositioned(
                         duration: Duration(milliseconds: 200),
-                        left: state.data?.furnished == true ? 17.w : -5.w,
+                        left: state.data?.furnished == true ? 14.w : -5.w,
                         top: 3.h,
                         child: Container(
                           width: 40.w,
                           height: 24.h,
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: state.data?.furnished == true ? AppColors.blueSegment : Colors.white,
                             shape: BoxShape.circle,
                           ),
                           child: state.data?.furnished == true ? Center(
                             child: Icon(
                               Icons.check,
-                              color:
-                              state.data?.furnished == true
-                                      ? AppColors.newPrimaryColor
-                                      : Colors.grey[600],
+                              color: AppColors.textWhiteColor,
                               size: 16,
                             ),
                           ) : null,

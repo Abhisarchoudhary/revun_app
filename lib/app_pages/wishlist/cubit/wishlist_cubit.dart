@@ -345,7 +345,7 @@ class WishListCubit extends Cubit<WishListState> {
                 );
                 NavigationService.goBack;
               },
-              titleText: "Delete from wishlist",
+              titleText: "Delete From Wishlist",
               onDeletePressed: () async {
                 if(state.currentMenuOption == "delete liked") {
                   // for(int i = 0; i < state.selectedItemsList.length; i++) {

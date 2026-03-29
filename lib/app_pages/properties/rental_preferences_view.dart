@@ -294,27 +294,9 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<RentalPreferencesCubit, RentalPreferencesState>(
-      listenWhen: (previous, current) => previous.data?.bathrooms != current.data?.bathrooms
-      || previous.data?.bedrooms != current.data?.bedrooms || previous.data?.priceMin != current.data?.priceMin || previous.data?.priceMax != current.data?.priceMax
-       || previous.data?.parking != current.data?.parking || previous.data?.propertyType != current.data?.propertyType || previous.data?.moveInDate != current.data?.moveInDate || previous.data?.furnished != current.data?.furnished,
+      listenWhen: (previous, current) => previous.data != current.data,
       listener: (context, state) {
         print("Rental Preferences Updated ==> ${state.data?.propertyType}");
-        context.read<RentalPreferencesCubit>().activateClearAllButtonToggle(true);
-        // Save values to MapCubit whenever they change
-        // _debouncer.run(() {
-        //   context.read<MapCubit>().updateFilterValues(
-        //     isClearFilter: false,
-        //     bedroom: state.data?.bedrooms,
-        //     bathroom: state.data?.bathrooms,
-        //     currentRangeValues: RangeValues(
-        //       (state.data?.priceMin ?? 0).toDouble(),
-        //       (state.data?.priceMax ?? 0).toDouble(),
-        //     ),
-        //     parking: state.data?.parking,
-        //     selectedPropertyTypes: state.data?.propertyType,
-        //     moveInDate: state.data?.moveInDate?.toString(),
-        //   );
-        // });
         _debouncer.run(() {
           if(mounted) {
             context.read<MapCubit>().setFilterSelection(false,context).then((value) {

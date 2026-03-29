@@ -12,9 +12,7 @@ class ApiUrl {
   // static createAPIUrl(String endPoint) => baseUrl + endPoint;
 
   /// -------------------------  Property -------------------------
-  // static String get propertiesUrl => '/properties';
   static String get propertiesUrl => '/properties2';
-  static String get propertyDetailsUrl => '/properties2';
   static String get propertyOccupancyUrl => '/properties2/occupancy';
   static String get similarPropertiesUrl => '/properties2/similar';
   static String get propertyAttachmentsUploadBulkUrl => '/property-attachments/upload-bulk';

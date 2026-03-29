@@ -1,6 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
-import 'dart:ui';
+import 'dart:ui' as dui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,15 +8,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' as intl;
+import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
 import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:rypm_app/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_tetants.dart';
 import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_properties_page.dart';
+import 'package:rypm_app/app_pages/property_details/property_detail_calculator.dart';
 import 'package:rypm_app/app_pages/property_details/widgets/building_feature_widget.dart';
 import 'package:rypm_app/app_pages/property_details/widgets/unit_feature_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
@@ -28,6 +29,7 @@ import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
 import 'package:rypm_app/common_widget/compare_bottom_selection.dart';
 import 'package:rypm_app/config/static_function.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/properties_list_model.dart';
 import 'package:rypm_app/models/property_details_model.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
@@ -45,7 +47,6 @@ import '../../utils/image_path.dart';
 import '../../utils/navigation.dart';
 import '../../utils/strings.dart';
 import '../../utils/svg_icon.dart';
-import '../invite_tenant/cubit/add_tentants_cubit.dart';
 import 'cubit/property_detail_cubit.dart';
 import 'cubit/property_detail_state.dart';
 import 'know_the_place.dart';
@@ -68,6 +69,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   final double _currentZoom = 15.0;
 
   bool isCompareActive = false;
+
+  final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
 
   List<PropertiesListData> compareProperty = [];
   @override
@@ -278,7 +281,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(17),
                                       child: BackdropFilter(
-                                        filter: ImageFilter.blur(
+                                        filter: dui.ImageFilter.blur(
                                           sigmaX: 4,
                                           sigmaY: 4,
                                         ),
@@ -357,82 +360,209 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         ),
       ),
     );
-    // return Scaffold(
-    //   body:,
-    //   bottomNavigationBar: _buildBottomBar(context),
-    // );
   }
 
   Widget _buildDetailsSection(BuildContext context, PropertyDetailsData? data) {
     final addressLine1 = data?.address ?? '';
-    final List<dynamic> addressParts =
-        [
-          data?.city.toString(),
-          data?.province.toString(),
-          data?.postalCode.toString(),
-        ].where((e) => e != null && e.trim().isNotEmpty).toList();
-    final addressLine2 = addressParts.join(', ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        32.verticalSpace,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      // text: '\$1650/',
+                      text: '\$${removeTrailingZeros(data?.price ?? '0')}',
+                      style: AppTextStyleSU.semiBold28(AppColors.primaryText),
+                    ),
+                    TextSpan(
+                      text: '/month',
+                      style: AppTextStyleSU.regular20(
+                        AppColors.primaryText,
+                      ), // Smaller font size
+                    ),
+                  ],
+                ),
+              ),
+              Builder(
+                builder: (_) {
+                  final createdAt = data?.createdAt;
+                  String label = '';
+
+                  if (createdAt != null) {
+                    final now = DateTime.now();
+                    final difference = now.difference(createdAt);
+                    final days = difference.inDays;
+
+                    if (days <= 0) {
+                      label = 'Listed today';
+                    } else if (days == 1) {
+                      label = 'Listed 1 day ago';
+                    } else {
+                      label = 'Listed $days days ago';
+                    }
+                  }
+
+                  return Text(
+                    label,
+                    style: AppTextStyleSU.regular15(AppColors.subTextColor),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+        16.verticalSpace,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Row(
+            children: [
+              _iconText(ImagePath.bedIcon, '${data?.bedrooms ?? 3} Bedrooms'),
+              10.horizontalSpace,
+              _iconText(
+                ImagePath.bathroomIcon,
+                '${data?.bathrooms ?? 2} Bathroom',
+              ),
+              10.horizontalSpace,
+              _iconText(ImagePath.parkingIcon, '2 Parking'),
+            ],
+          ),
+        ),
+        16.verticalSpace,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.string(
+                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 1.875C6.89453 1.875 4.375 4.27305 4.375 7.22656C4.375 10.625 8.125 16.0105 9.50195 17.8707C9.55911 17.9492 9.63402 18.0131 9.72058 18.0572C9.80713 18.1012 9.90288 18.1242 10 18.1242C10.0971 18.1242 10.1929 18.1012 10.2794 18.0572C10.366 18.0131 10.4409 17.9492 10.498 17.8707C11.875 16.0113 15.625 10.6277 15.625 7.22656C15.625 4.27305 13.1055 1.875 10 1.875Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 9.375C11.0355 9.375 11.875 8.53553 11.875 7.5C11.875 6.46447 11.0355 5.625 10 5.625C8.96447 5.625 8.125 6.46447 8.125 7.5C8.125 8.53553 8.96447 9.375 10 9.375Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+              ),
+              4.horizontalSpace,
+              Expanded(
+                child: RichText(
+                  text: TextSpan(
+                    text: addressLine1,
+                    style: AppTextStyleSU.regular18(
+                      AppColors.primaryText,
+                    ).copyWith(height: 1.38),
+                    children: [
+                      TextSpan(
+                        text: " • ${data?.city}",
+                        style: AppTextStyleSU.regular18(
+                          AppColors.subTextColor,
+                        ).copyWith(height: 1.38),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        40.verticalSpace,
+        _tabBars(),
+        40.verticalSpace,
+        _body(context, data),
+        50.verticalSpace,
+      ],
+    );
+  }
+
+  Widget _tabBars() {
+    final tabs = [" Details ", " Key facts ", " Calculator "];
+
+    return ValueListenableBuilder<int>(
+      valueListenable: _selectedIndex,
+      builder: (context, value, _) {
+        return SizedBox(
+          width: getScreenWidth(),
+          child: Row(
+            children: List.generate(tabs.length, (index) {
+              final bool isActive = value == index;
+              final TextSpan span = TextSpan(
+                text: tabs[index],
+                style:
+                    isActive
+                        ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                        : AppTextStyleSU.regular16(AppColors.secondaryText),
+              );
+
+              final double textWidth = getScreenWidth() / 3 - 24;
+
+              return Expanded(
+                child: GestureDetector(
+                  onTap: () => _selectedIndex.value = index,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      RichText(text: span),
+                      12.verticalSpace,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        height: 2.h,
+                        width: isActive ? textWidth : 0,
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryColor,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _body(BuildContext context, PropertyDetailsData? data) =>
+      ValueListenableBuilder(
+        valueListenable: _selectedIndex,
+        builder: (_, __, ___) {
+          switch (_selectedIndex.value) {
+            case 0:
+              return _propertyDetailView(context, data);
+            case 1:
+              return _keyFacts(data);
+            case 2:
+              return PropertyDetailCalculator();
+          }
+          return SizedBox.shrink();
+        },
+      );
+
+  Widget _iconText(String icon, String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SvgIcon(assetPath: icon, height: 20.h, color: AppColors.primaryColor),
+        4.horizontalSpace,
+        Text(
+          text,
+          overflow: TextOverflow.ellipsis,
+          maxLines: 1,
+          style: AppTextStyleSU.regular15(AppColors.primaryText),
+        ),
+      ],
+    );
+  }
+
+  Widget _propertyDetailView(BuildContext context, PropertyDetailsData? data) {
     final buildingFeatureList = [
-      SectionItem(
-        title: "Property Info",
-        features: [
-          FeatureItem(
-            title: "Address",
-            subTitle: data?.address ?? '',
-            iconPath: ImagePath.addressIcon,
-          ),
-          FeatureItem(
-            title: "City",
-            subTitle: data?.city ?? '',
-            iconPath: ImagePath.cityIcon,
-          ),
-          FeatureItem(
-            title: "Province",
-            subTitle: data?.province ?? '',
-            iconPath: ImagePath.provinceIcon,
-          ),
-          FeatureItem(
-            title: "Postal/Zip Code",
-            subTitle: data?.postalCode ?? '',
-            iconPath: ImagePath.postalCodeZipIcon,
-          ),
-          FeatureItem(
-            title: "Country",
-            subTitle: data?.country ?? '',
-            iconPath: ImagePath.unitCountryIcon,
-          ),
-          FeatureItem(
-            title: "Category",
-            subTitle: "Condominium",
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Date of Construction",
-            subTitle: "Ontario",
-            iconPath: ImagePath.dateOfConstructionIcon,
-          ),
-          FeatureItem(
-            title: "Number of Floors",
-            subTitle: "06",
-            iconPath: ImagePath.numberOfFloorsIcon,
-          ),
-          FeatureItem(
-            title: "Condo corporation",
-            subTitle: "TSCC-135",
-            iconPath: ImagePath.condoCorporationIcon,
-          ),
-          FeatureItem(
-            title: "Building Name",
-            subTitle: "SeventyFive",
-            iconPath: ImagePath.buildingNameIcon,
-          ),
-          FeatureItem(
-            title: "Building Management",
-            subTitle: "Del Property Management",
-            iconPath: ImagePath.buildingManagementIcon,
-          ),
-        ],
-      ),
       SectionItem(
         title: "Parking & Transportation",
         // isShowImage: true,
@@ -689,7 +819,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             title: "Available Date",
             subTitle:
                 data?.availableDate != null
-                    ? DateFormat(
+                    ? intl.DateFormat(
                       "MMM d, yyyy",
                     ).format(data!.availableDate!).toString()
                     : '', //"Sep 1, 2025"
@@ -1522,127 +1652,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        32.verticalSpace,
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  // text: '\$1650/',
-                  text: '\$${removeTrailingZeros(data?.price ?? '0')}/',
-                  style: AppTextStyleSU.semiBold28(AppColors.primaryText),
-                ),
-                TextSpan(
-                  text: 'Mo',
-                  style: AppTextStyleSU.semiBold20(
-                    AppColors.primaryText,
-                  ), // Smaller font size
-                ),
-              ],
-            ),
-          ),
-        ),
-        16.verticalSpace,
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(top: 4.h),
-                child: SvgIcon(
-                  assetPath: ImagePath.mapPinIcon,
-                  height: 14.h,
-                  width: 10.w,
-                  color: AppColors.primaryColor,
-                ),
-              ),
-              4.horizontalSpace,
-              Expanded(
-                child: Text(
-                  '$addressLine1\n$addressLine2',
-                  // '704-75 Portland St.\nMississauga, ON, M5V 2M9, Canada',
-                  style: AppTextStyleSU.semiBold18(
-                    AppColors.primaryText,
-                  ).copyWith(height: 1.38),
-                ),
-              ),
-            ],
-          ),
-        ),
-        16.verticalSpace,
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Row(
-            children: [
-              _iconText(ImagePath.bedIcon, '${data?.bedrooms ?? 3} Bedrooms'),
-              10.horizontalSpace,
-              _iconText(
-                ImagePath.bathroomIcon,
-                '${data?.bathrooms ?? 2} Bathroom',
-              ),
-              10.horizontalSpace,
-              _iconText(ImagePath.parkingIcon, '2 Parking'),
-            ],
-          ),
-        ),
-        // Visibility(
-        //   visible: widget.isShowReserveDetails != null,
-        //   replacement: 0.verticalSpace,
-        //   child: 32.verticalSpace,
-        // ),
-        // Visibility(
-        //   visible: widget.isShowReserveDetails != null,
-        //   child: Padding(
-        //     padding: EdgeInsets.symmetric(horizontal: 16.w),
-        //     child: Text(
-        //       "Tour Details",
-        //       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-        //     ),
-        //   ),
-        // ),
-        // Visibility(
-        //   visible: widget.isShowReserveDetails != null,
-        //   replacement: 0.verticalSpace,
-        //   child: 24.verticalSpace,
-        // ),
-        // Visibility(
-        //   visible: widget.isShowReserveDetails != null,
-        //   child: _buildSchedule(context),
-        // ),
-        40.verticalSpace,
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Text(
-            "Property Type",
-            style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-          ),
-        ),
-        24.verticalSpace,
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 16.w),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(width: 1.5, color: AppColors.backButtonBGColor),
-          ),
-          child: ListTile(
-            leading: SvgIcon(
-              assetPath: ImagePath.detachedHouseIcon,
-              height: 40.h,
-              width: 40.w,
-            ),
-            title: Text(
-              'Detached House',
-              style: AppTextStyleSU.regular16(AppColors.primaryText),
-            ),
-            subtitle: Text(
-              'Full House',
-              style: AppTextStyleSU.regular14(AppColors.lightText),
-            ),
-          ),
-        ),
-        40.verticalSpace,
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
@@ -1664,12 +1673,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
         ),
         24.verticalSpace,
-        // _unitFeatures(context, data),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: BuildingFeatureWidget(sections: buildingFeatureList),
         ),
-        // _buildingFeatures(context, data),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: _whatsNearBy(context, data),
@@ -1680,34 +1687,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: ourOwnerWidget(),
+          child: meetTheAgentWidget(),
         ),
         _similarUnits(context),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: _lineGraph(context, data),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: _progressBarProperty(context, data),
-        ),
-        50.verticalSpace,
-      ],
-    );
-  }
-
-  Widget _iconText(String icon, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        SvgIcon(assetPath: icon, height: 20.h, color: AppColors.primaryColor),
-        4.horizontalSpace,
-        Text(
-          text,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 1,
-          style: AppTextStyleSU.regular15(AppColors.primaryText),
-        ),
       ],
     );
   }
@@ -1799,19 +1781,19 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     );
   }
 
-  ourOwnerWidget() {
+  meetTheAgentWidget() {
     return InkWell(
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => OwnerProfileScreen()),
+          MaterialPageRoute(builder: (context) => AgentProfileScreen()),
         );
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Meet The Owner",
+            "Meet The Agent",
             style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
           ),
           24.verticalSpace,
@@ -1819,10 +1801,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             children: [
               Stack(
                 children: [
-                  // CircleAvatar(
-                  //   backgroundImage: AssetImage(ImagePath.profileImage1),
-                  //   radius: 60,
-                  // ),
                   Container(
                     height: 120.h,
                     width: 120.w,
@@ -1854,27 +1832,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                     "Mark A",
                     style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                   ),
-                  // 48.verticalSpace,
-                  // Container(
-                  //   padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 11.h),
-                  //   decoration: BoxDecoration(
-                  //     color: AppColors.backButtonBGColor,
-                  //     borderRadius: BorderRadius.circular(50.r)
-                  //   ),
-                  //   child: Row(
-                  //     children: [
-                  //       SvgPicture.asset(
-                  //         ImagePath.chatBottomIcon, height: 21.h, width: 21.w,
-                  //         colorFilter: const ColorFilter.mode(
-                  //           AppColors.primaryColor,
-                  //           BlendMode.srcIn,
-                  //         ),
-                  //       ),
-                  //       11.horizontalSpace,
-                  //       Text("Chat",style: AppTextStyleSU.regular16(AppColors.primaryColor),),
-                  //     ],
-                  //   ),
-                  // ),
                 ],
               ),
             ],
@@ -1909,10 +1866,11 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           textBaseline: TextBaseline.ideographic,
                           children: [
-                            SvgPicture.asset(
-                              ImagePath.starOutLineIcon,
-                              height: 14.h,
-                              width: 14.w,
+                            SvgPicture.string(
+                              '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.35742 0.987305C7.61541 0.404412 8.38459 0.404412 8.64258 0.987305L10.0498 4.16797C10.3085 4.75291 10.8466 5.1684 11.4824 5.24707L14.8174 5.65918C15.3937 5.73044 15.6939 6.52581 15.2119 6.99121L12.7461 9.36914C12.287 9.81193 12.0868 10.4642 12.2061 11.0908L12.8613 14.5264C12.9939 15.2225 12.3061 15.6348 11.8242 15.3535L8.89355 13.6436C8.33923 13.3199 7.66077 13.3199 7.10645 13.6436L4.17578 15.3535C3.69395 15.6348 3.00606 15.2225 3.13867 14.5264L3.79395 11.0908C3.91315 10.4642 3.71298 9.81193 3.25391 9.36914L0.788086 6.99121C0.306062 6.5258 0.606334 5.73044 1.18262 5.65918L4.51758 5.24707C5.15338 5.1684 5.6915 4.75291 5.9502 4.16797L7.35742 0.987305Z" stroke="#6A7282" stroke-width="1.1"/>
+</svg>
+''',
                             ),
                             4.horizontalSpace,
                             Padding(
@@ -1920,7 +1878,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                               child: Text(
                                 "Rating",
                                 style: AppTextStyleSU.regular16(
-                                  AppColors.lightText,
+                                  AppColors.subTextColor,
                                 ),
                               ),
                             ),
@@ -1947,18 +1905,21 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SvgPicture.asset(
-                            ImagePath.pointIcon,
-                            height: 16,
-                            width: 16,
+                          SvgPicture.string(
+                            '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.75 16.5V6C3.75 3.879 3.75 2.81775 4.40925 2.15925C5.06775 1.5 6.129 1.5 8.25 1.5H9.75C11.871 1.5 12.9323 1.5 13.5908 2.15925C14.25 2.81775 14.25 3.879 14.25 6V16.5H3.75Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.25 16.5H15.75M9 3.75V9.75M12 6.75H6M6 8.25V5.25C6 4.00875 6.25875 3.75 7.5 3.75H10.5C11.7412 3.75 12 4.00875 12 5.25V8.25C12 9.49125 11.7412 9.75 10.5 9.75H7.5C6.25875 9.75 6 9.49125 6 8.25Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.00502 12.75H5.99902" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
                           ),
                           4.horizontalSpace,
                           Padding(
                             padding: const EdgeInsets.only(top: 3.0),
                             child: Text(
-                              "Points",
+                              "Tours",
                               style: AppTextStyleSU.regular16(
-                                AppColors.lightText,
+                                AppColors.subTextColor,
                               ),
                             ),
                           ),
@@ -1992,23 +1953,29 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         ),
                         8.verticalSpace,
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            SvgPicture.asset(
-                              ImagePath.homeBottomIcon,
-                              height: 16,
-                              width: 16,
-                              colorFilter: const ColorFilter.mode(
-                                Color(0xFF99A1AF),
-                                BlendMode.srcIn,
-                              ),
+                            SvgPicture.string(
+                              '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_30894_1414)">
+<path d="M8.62432 1.56821L14.6407 6.3171C14.7947 6.43842 14.907 6.60473 14.9621 6.79287C15.0171 6.98101 15.0121 7.18163 14.9479 7.36682C14.8836 7.552 14.7631 7.71254 14.6033 7.82609C14.4436 7.93965 14.2523 8.00057 14.0563 8.00038H13.5993V10.4501C13.5993 12.4294 13.5993 13.4198 12.9841 14.0343C12.3695 14.6495 11.3792 14.6495 9.39982 14.6495H6.60019C4.62084 14.6495 3.63047 14.6495 3.01595 14.0343C2.40073 13.4198 2.40073 12.4294 2.40073 10.4501V8.00038H1.94369C1.74766 8.00057 1.55645 7.93965 1.39666 7.82609C1.23687 7.71254 1.11645 7.552 1.05215 7.36682C0.987858 7.18163 0.982886 6.98101 1.03793 6.79287C1.09298 6.60473 1.2053 6.43842 1.35927 6.3171L7.37568 1.56821C7.55353 1.42788 7.77346 1.35156 8 1.35156C8.22654 1.35156 8.44648 1.42788 8.62432 1.56821Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.74954 14.6494V11.4998C9.74954 10.8454 9.74954 10.5185 9.60886 10.2749C9.51672 10.1153 9.3842 9.98282 9.22461 9.89068C8.98104 9.75 8.65419 9.75 7.99977 9.75C7.34536 9.75 7.0185 9.75 6.77493 9.89068C6.61535 9.98282 6.48282 10.1153 6.39068 10.2749C6.25 10.5185 6.25 10.8454 6.25 11.4998V14.6494" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_30894_1414">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+''',
                             ),
                             4.horizontalSpace,
                             Padding(
                               padding: const EdgeInsets.only(top: 3.0),
                               child: Text(
-                                "Properties",
+                                "Listings",
                                 style: AppTextStyleSU.regular16(
-                                  AppColors.lightText,
+                                  AppColors.subTextColor,
                                 ),
                               ),
                             ),
@@ -2042,6 +2009,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               children: [
                 Text(
                   Strings.knowThePlaceShotDesc,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 1.3,
@@ -2050,45 +2019,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                 20.verticalSpace,
               ],
             ),
-            // Positioned(
-            //   bottom: 0,
-            //   left: 0,
-            //   right: 0,
-            //   child: Container(
-            //     height: 110.h,
-            //     decoration: BoxDecoration(
-            //       borderRadius: const BorderRadius.vertical(
-            //         bottom: Radius.circular(16),
-            //       ),
-            //       gradient: LinearGradient(
-            //         begin: Alignment.topCenter,
-            //         end: Alignment.bottomCenter,
-            //         colors: [
-            //           Colors.white.withOpacity(0.0),
-            //           Colors.white.withOpacity(0.7),
-            //           Colors.white,
-            //           Colors.white,
-            //         ],
-            //       ),
-            //     ),
-            //     alignment: Alignment.bottomCenter,
-            //     child: InkWell(
-            //       onTap: () {
-            //         Navigator.push(
-            //           context,
-            //           MaterialPageRoute(builder: (_) => KnowThePlace()),
-            //         );
-            //       },
-            //       child: Container(
-            //         padding: const EdgeInsets.only(bottom: 12),
-            //         child: Text(
-            //           'Show More',
-            //           style: AppTextStyleSU.semiBold14(AppColors.primaryText),
-            //         ),
-            //       ),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
         14.verticalSpace,
@@ -2181,7 +2111,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                             bottom: Radius.circular(12),
                           ),
                           child: BackdropFilter(
-                            filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                            filter: dui.ImageFilter.blur(
+                              sigmaX: 7.1,
+                              sigmaY: 7.1,
+                            ),
                             child: Container(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 10.h,
@@ -2199,7 +2132,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     children: [
                                       Expanded(
                                         child: Text(
-                                          "\$${NumberFormat('#,###').format(property?.price)}",
+                                          "\$${intl.NumberFormat('#,###').format(property?.price)}",
                                           style: AppTextStyleSU.semiBold18(
                                             AppColors.textWhiteColor,
                                           ),
@@ -2270,7 +2203,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         top: 16,
                         child: ClipRRect(
                           child: BackdropFilter(
-                            filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                            filter: dui.ImageFilter.blur(
+                              sigmaX: 15,
+                              sigmaY: 15,
+                            ),
                             child: CommonOverlayIcon(
                               padding: EdgeInsets.all(9),
                               iconPath: ImagePath.propertyShareIcon,
@@ -2362,141 +2298,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     );
   }
 
-  Widget _lineGraph(BuildContext context, PropertyDetailsData? data) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        40.verticalSpace,
-        Text(
-          Strings.medianLeasedTitle,
-          style: AppTextStyleSU.semiBold20(
-            AppColors.primaryText,
-            textHeight: 1.2,
-          ),
-        ),
-        24.verticalSpace,
-        Text(
-          Strings.pickering,
-          style: AppTextStyleSU.regular16(AppColors.primaryText),
-        ),
-        24.verticalSpace,
-
-        // Container(height: 300, child: LineChartWidget()),
-        SvgIcon(
-          assetPath: ImagePath.chartImage,
-          width: MediaQuery.of(context).size.width,
-          height: 157.h,
-        ),
-
-        36.verticalSpace,
-
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Text(
-              Strings.daysOnMarket,
-              style: AppTextStyleSU.semiBold18(AppColors.greenText),
-            ),
-            8.verticalSpace,
-            Text(
-              Strings.daysOnMarketDesc,
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryText,
-                textHeight: 1.3,
-              ),
-            ),
-          ],
-        ),
-        36.verticalSpace,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Text(
-              Strings.medianPrice,
-              style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-            ),
-            12.verticalSpace,
-            Text(
-              Strings.medianPriceDesc,
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryText,
-                textHeight: 1.3,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _progressBarProperty(BuildContext context, PropertyDetailsData? data) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        52.verticalSpace,
-        Text(
-          Strings.propertyTypeDistTitle,
-          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-        ),
-        24.verticalSpace,
-        Text(
-          Strings.pickering,
-          style: AppTextStyleSU.regular16(AppColors.primaryText),
-        ),
-
-        24.verticalSpace,
-        Image.asset(ImagePath.progressImage, fit: BoxFit.cover, height: 102),
-        5.verticalSpace,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("0%", style: AppTextStyleSU.semiBold12(AppColors.lightText)),
-              Text(
-                "100%",
-                style: AppTextStyleSU.semiBold12(AppColors.lightText),
-              ),
-            ],
-          ),
-        ),
-
-        12.verticalSpace,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            rowDistribution("Houses", AppColors.greenText),
-            rowDistribution("Basements", AppColors.blueSegment),
-            rowDistribution("Condos", AppColors.verifyColor),
-            rowDistribution("Apartments", AppColors.primaryColor),
-          ],
-        ),
-
-        36.verticalSpace,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Text(
-              Strings.condoAptTitile,
-              style: AppTextStyleSU.semiBold18(AppColors.greenText),
-            ),
-            8.verticalSpace,
-            Text(
-              Strings.condoAptTitileDesc,
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryText,
-                textHeight: 1.3,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
 
@@ -2510,7 +2311,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8.w),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+              filter: dui.ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 decoration: BoxDecoration(
@@ -2639,7 +2440,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     AuthType.loginWithMobile.name,
                                 // deviceToken: authState.userData?.fcmToken,
                               );
-                              log("model ==> ${model.toJson()}");
                               context.read<AuthCubit>().init(
                                 args: {
                                   "isFromScheduleTour": true,
@@ -2770,9 +2570,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                               ? 'Reserve'
                               : 'Schedule Tour',
                       backgroundColor: AppColors.newPrimaryColor,
-                      // padding: EdgeInsets.symmetric(
-                      //   horizontal: 24.w,
-                      // ),
                       borderRadius: const BorderRadius.all(Radius.circular(16)),
                       fontStyle: AppTextStyleSU.semiBold18(
                         AppColors.textWhiteColor,
@@ -2807,7 +2604,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         }
                       },
                       borderWidth: 1.5,
-                      borderColor: AppColors.primaryColor,
+                      borderColor: AppColors.newPrimaryColor,
                     ),
                   ),
                 ],
@@ -2815,283 +2612,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             ),
       ],
     );
-  }
-
-  Widget _buildSchedule(BuildContext context) {
-    final double screenWidth = MediaQuery.of(context).size.width;
-
-    return Container(
-      width: screenWidth,
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
-      padding: EdgeInsets.all(10.h),
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.fieldBorderColor),
-        color: AppColors.textWhiteColor,
-        borderRadius: BorderRadius.all(Radius.circular(20.r)),
-      ),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SvgIcon(
-                assetPath: ImagePath.calenderIcon,
-                width: 13.w,
-                height: 14.h,
-                color: AppColors.primaryColor,
-              ),
-              4.horizontalSpace,
-              Text(
-                'Thu, May 15',
-                style: AppTextStyleSU.semiBold14(AppColors.textBlackColor),
-              ),
-              6.horizontalSpace,
-              SvgIcon(
-                assetPath: ImagePath.clockIcon,
-                width: 14.w,
-                height: 14.h,
-                color: AppColors.primaryColor,
-              ),
-              4.horizontalSpace,
-              Text(
-                '10:30 PM',
-                style: AppTextStyleSU.semiBold14(AppColors.textBlackColor),
-              ),
-              Spacer(),
-              AppCommonButtonContainer(
-                height: 32.w,
-                backgroundColor: AppColors.backButtonBGColor,
-                text: '+ Invite',
-                padding: EdgeInsets.symmetric(horizontal: 10),
-                borderRadius: const BorderRadius.all(Radius.circular(16)),
-                fontStyle: AppTextStyleSU.semiBold12(AppColors.primaryColor),
-                onPressed: () {
-                  NavigationService.navigateTo(
-                    AppRoutes.inviteTenantView,
-                    arguments: true,
-                  );
-                },
-              ),
-              10.horizontalSpace,
-              GestureDetector(
-                onTap: () {
-                  openGoogleMapsDirections("43.6480,43.6480");
-                },
-                child: SvgIcon(
-                  assetPath: ImagePath.googleMapIcon,
-                  height: 32.h,
-                  width: 32.w,
-                ),
-              ),
-              10.horizontalSpace,
-              GestureDetector(
-                onTap: () {
-                  openUber(destLat: "43.6480", destLng: "43.6480");
-                },
-                child: SvgIcon(
-                  assetPath: ImagePath.uberIcon,
-                  height: 32.h,
-                  width: 32.w,
-                ),
-              ),
-            ],
-          ),
-          10.verticalSpace,
-          SvgIcon(assetPath: ImagePath.dividerFadedIcon, height: 2),
-          SizedBox(
-            height: 36.h,
-            child: GestureDetector(
-              onTap: () {
-                setState(() {
-                  isTimelineExpanded = !isTimelineExpanded;
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                width: double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "Timeline",
-                      style: AppTextStyleSU.semiBold14(
-                        AppColors.textBlackColor,
-                      ),
-                    ),
-                    4.horizontalSpace,
-                    Icon(
-                      size: 24.w,
-                      isTimelineExpanded
-                          ? Icons.keyboard_arrow_up_rounded
-                          : Icons.keyboard_arrow_down_rounded,
-                      color: AppColors.textBlackColor,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (isTimelineExpanded)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: Column(
-                children: _buildTimelineItems(date, time, currentStageIndex: 0),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  List<Widget> _buildTimelineItems(
-    String date,
-    String time, {
-    int currentStageIndex = 0,
-  }) {
-    final timelineData = [
-      {
-        'title': 'Scheduled',
-        'desc': 'Tenant has scheduled a showing with the agent.',
-        'icon': ImagePath.scheduledIcon,
-      },
-      {
-        'title': 'Confirmed',
-        'desc': 'Tenant confirms the showing via the RYPM app.',
-        'icon': ImagePath.rightIcon,
-      },
-      {
-        'title': 'Arrived',
-        'desc': 'Tenant arrives at the property for the showing.',
-        'icon': ImagePath.arrivedIcon,
-      },
-      {
-        'title': 'Departed',
-        'desc': 'Tenant completes the showing with the Agent.',
-        'icon': ImagePath.departedIcon,
-      },
-    ];
-
-    return List.generate(timelineData.length, (index) {
-      final item = timelineData[index];
-      final isCompleted = index <= currentStageIndex;
-
-      return IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Timeline column (line + icon)
-            Column(
-              children: [
-                // Top line (except first item)
-                if (index != 0)
-                  Container(
-                    width: 1,
-                    height: 16.h,
-                    color: AppColors.primaryColor,
-                  ),
-
-                // Step circle with icon
-                Container(
-                  width: 32.w,
-                  height: 32.w,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color:
-                        isCompleted ? AppColors.textBlackColor : Colors.white,
-                    border: Border.all(
-                      color:
-                          isCompleted
-                              ? AppColors.textBlackColor
-                              : AppColors.backButtonBGColor,
-                      width: 1.5,
-                    ),
-                  ),
-                  padding: EdgeInsets.all(6.w),
-                  child: SvgIcon(
-                    assetPath: item['icon'] as String,
-                    width: 16.w,
-                    height: 16.w,
-                    color: isCompleted ? Colors.white : AppColors.primaryColor,
-                  ),
-                ),
-
-                // Bottom line (except last item)
-                if (index != timelineData.length - 1)
-                  Expanded(
-                    child: Container(width: 1, color: AppColors.primaryColor),
-                  ),
-              ],
-            ),
-
-            12.horizontalSpace,
-
-            // Content
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item['title'] as String,
-                            style: AppTextStyleSU.semiBold14(
-                              AppColors.textBlackColor,
-                            ),
-                          ),
-                        ),
-                        6.horizontalSpace,
-                        SvgIcon(
-                          assetPath: ImagePath.clockIcon,
-                          width: 12.w,
-                          height: 12.w,
-                          color: AppColors.lightText,
-                        ),
-                        6.horizontalSpace,
-                        Text(
-                          time,
-                          style: AppTextStyleSU.regular12(AppColors.lightText),
-                        ),
-                        2.horizontalSpace,
-                      ],
-                    ),
-                    4.verticalSpace,
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item['desc'] as String,
-                            style: AppTextStyleSU.regular12(
-                              AppColors.lightText,
-                              textHeight: 1.3,
-                            ),
-                          ),
-                        ),
-                        28.horizontalSpace,
-                        SvgIcon(
-                          assetPath: ImagePath.calenderIcon,
-                          width: 12.w,
-                          height: 12.w,
-                          color: AppColors.lightText,
-                        ),
-                        6.horizontalSpace,
-                        Text(
-                          date,
-                          style: AppTextStyleSU.regular12(AppColors.lightText),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    });
   }
 
   Widget rowDistribution(String title, Color color) {
@@ -3124,67 +2644,356 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     );
   }
 
-  // Widget _buildBottomBar(BuildContext context) {
-  //   return Container(
-  //     height: 80.h,
-  //     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-  //     decoration: BoxDecoration(
-  //       color: AppColors.lightBg.withOpacity(0.5),
-  //       borderRadius: const BorderRadius.only(
-  //         topLeft: Radius.circular(8),
-  //         topRight: Radius.circular(8),
-  //       ),
-  //     ),
-  //     child: Row(
-  //       crossAxisAlignment: CrossAxisAlignment.start,
-  //       children: [
-  //         CircleAvatar(
-  //           backgroundImage: AssetImage('assets/images/profile_image.png'),
-  //           radius: 20,
-  //         ),
-  //         10.horizontalSpace,
-  //         Expanded(
-  //           child: Column(
-  //             crossAxisAlignment: CrossAxisAlignment.start,
-  //             children: [
-  //               6.verticalSpace,
-  //               Text(
-  //                 "Mark A.",
-  //                 style: AppTextStyleSU.semiBold14(AppColors.textWhiteColor),
-  //               ),
-  //               4.verticalSpace,
-  //               Text(
-  //                 "Property Owner",
-  //                 style: AppTextStyleSU.regular12(AppColors.textWhiteColor),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //         AppCommonButtonContainer(
-  //           height: 44.h,
-  //           width: 84.w,
-  //           text: 'Reserve',
-  //           backgroundColor: Colors.transparent,
-  //           borderRadius: BorderRadius.all(Radius.circular(16)),
-  //           fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
-  //           onPressed: () {},
-  //           borderWidth: 1.5,
-  //           borderColor: AppColors.textWhiteColor,
-  //         ),
-  //         8.horizontalSpace,
-  //         AppCommonButtonContainer(
-  //           height: 44.h,
-  //           width: 124.w,
-  //           text: 'Schedule Tour',
-  //           backgroundColor: AppColors.primaryColor,
-  //           borderRadius: BorderRadius.all(Radius.circular(16)),
-  //           fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
-  //           onPressed: () {},
-  //           borderWidth: 1.5,
-  //           borderColor: AppColors.primaryColor,
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
+  Widget _keyFacts(PropertyDetailsData? data) {
+    final details2 = data?.propertyDetails2;
+    final keyFactsSections = [
+      SectionItem(
+        title: "Listing Information",
+        features: [
+          FeatureItem(
+            title: "Price",
+            subTitle: "\$${removeTrailingZeros(data?.price ?? '0')}/month",
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "MLS Listing ID",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Listed by",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Days on Market",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Listing Start Date",
+            subTitle: data?.createdAt != null
+                ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
+                : '',
+            iconPath: ImagePath.dateOfConstructionIcon,
+          ),
+          FeatureItem(
+            title: "Available Date",
+            subTitle: data?.availableDate != null
+                ? intl.DateFormat("MMM d, yyyy").format(data!.availableDate!)
+                : '',
+            iconPath: ImagePath.dateOfConstructionIcon,
+          ),
+          FeatureItem(
+            title: "Status",
+            subTitle: data?.propertyStatus ?? '',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Currency",
+            subTitle: data?.currency ?? '',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Data source",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+        ],
+      ),
+
+      SectionItem(
+        title: "Property Info",
+        features: [
+          FeatureItem(
+            title: "Unit No.",
+            subTitle: "-",  // Not available in data (unit_no not mapped in model)
+            iconPath: ImagePath.unitSquareFeetIcon,
+          ),
+          FeatureItem(
+            title: "Address",
+            subTitle: data?.address ?? '',
+            iconPath: ImagePath.addressIcon,
+          ),
+          FeatureItem(
+            title: "City",
+            subTitle: data?.city ?? '',
+            iconPath: ImagePath.cityIcon,
+          ),
+          FeatureItem(
+            title: "Province",
+            subTitle: data?.province ?? '',
+            iconPath: ImagePath.provinceIcon,
+          ),
+          FeatureItem(
+            title: "Postal/Zip Code",
+            subTitle: data?.postalCode ?? '',
+            iconPath: ImagePath.postalCodeZipIcon,
+          ),
+          FeatureItem(
+            title: "Country",
+            subTitle: data?.country ?? '',
+            iconPath: ImagePath.unitCountryIcon,
+          ),
+          FeatureItem(
+            title: "Community",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Municipality",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Fronting on",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Portion for rent",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Category",
+            subTitle: data?.propertyType ?? '',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "House Type",
+            subTitle: data?.houseType ?? '',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Square Feet",
+            subTitle: removeTrailingZeros(data?.squareFeet ?? '0'),
+            iconPath: ImagePath.unitSquareFeetIcon,
+          ),
+          FeatureItem(
+            title: "Style",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Condo corporation",
+            subTitle: "-",  // Not available in data (condoCorporationNumber not mapped in model)
+            iconPath: ImagePath.condoCorporationIcon,
+          ),
+          FeatureItem(
+            title: "Building Name",
+            subTitle: "-",  // Not available in data (buildingName not mapped in model)
+            iconPath: ImagePath.buildingNameIcon,
+          ),
+          FeatureItem(
+            title: "Building MGMT",
+            subTitle: "-",  // Not available in data (buildingManagedBy not mapped in model)
+            iconPath: ImagePath.buildingManagementIcon,
+          ),
+          FeatureItem(
+            title: "Building Age",
+            subTitle: "-",  // Not available in data (yearBuilt not mapped in model)
+            iconPath: ImagePath.dateOfConstructionIcon,
+          ),
+          FeatureItem(
+            title: "Construction",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Tax",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+        ],
+      ),
+
+      SectionItem(
+        title: "Rooms Info",
+        features: [
+          FeatureItem(
+            title: "Bedrooms",
+            subTitle: removeTrailingZeros(data?.bedrooms ?? '0'),
+            iconPath: ImagePath.unitBedIcon,
+          ),
+          FeatureItem(
+            title: "Bathrooms",
+            subTitle: removeTrailingZeros(data?.bathrooms ?? '0'),
+            iconPath: ImagePath.unitBathroomIcon,
+          ),
+          FeatureItem(
+            title: "Bathroom detail",
+            subTitle: "-",  // Not available in data (shower_bath_type not aggregated at property level)
+            iconPath: ImagePath.unitBathroomIcon,
+          ),
+          FeatureItem(
+            title: "Basement type",
+            subTitle: details2?.basementDetails?.toString() ?? '-',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Kitchen",
+            subTitle: "-",
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Total Rooms",
+            subTitle: '${details2?.roomDetails?.length ?? 0}',
+            iconPath: ImagePath.categoryIcon,
+          ),
+        ],
+      ),
+
+      SectionItem(
+        title: "Utilities Info",
+        features: [
+          FeatureItem(
+            title: "Water",
+            subTitle: details2?.waterProvider ?? '',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Cooling",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Heating type",
+            subTitle: "-",  // Not available in data (centralHvac/heatingAcUnit not mapped in model)
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Heating fuel",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Electricity",
+            subTitle: details2?.electricityNotCoveredByRent == true
+                ? 'Not Included'
+                : 'Included',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Gas",
+            subTitle: details2?.gasNotCoveredByRent == true
+                ? 'Not Included'
+                : 'Included',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Cable",
+            subTitle: details2?.cableTvNotCoveredByRent == true
+                ? 'Not Included'
+                : 'Included',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Internet",
+            subTitle: details2?.internetNotCoveredByRent == true
+                ? 'Not Included'
+                : 'Included',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Hot Water Tank",
+            subTitle: details2?.hotWaterTankNotCoveredByRent == true
+                ? 'Not Included'
+                : 'Included',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Telephone",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+        ],
+      ),
+
+      SectionItem(
+        title: "Parking Info",
+        features: [
+          FeatureItem(
+            title: "Garage",
+            subTitle: details2?.parkingGarage == true ? 'Yes' : 'No',
+            iconPath: ImagePath.unitParkingIcon,
+          ),
+          FeatureItem(
+            title: "Total parking",
+            subTitle: removeTrailingZeros(data?.parkingGarage ?? '0'),
+            iconPath: ImagePath.unitParkingIcon,
+          ),
+          FeatureItem(
+            title: "Locker Storage",
+            subTitle: removeTrailingZeros(data?.lockerStorage ?? '0'),
+            iconPath: ImagePath.unitParkingIcon,
+          ),
+        ],
+      ),
+
+      SectionItem(
+        title: "Land Info",
+        features: [
+          FeatureItem(
+            title: "Sewer",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Frontage",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Depth",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Lot size",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Cross Street",
+            subTitle: "-",  // Not available in data
+            iconPath: ImagePath.categoryIcon,
+          ),
+        ],
+      ),
+    ];
+
+    return ListView.separated(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      itemCount: keyFactsSections.length,
+      primary: false,
+      shrinkWrap: true,
+      itemBuilder: (ctx, index) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              keyFactsSections[index].title,
+              style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+            ),
+            ...keyFactsSections[index].features.map((e) => Padding(
+              padding: const EdgeInsets.only(top: 16.0),
+              child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text(
+                  e.title,
+                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                ),
+                Text(
+                  e.subTitle,
+                  style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                ),
+              ]),
+            )),
+          ],
+        );
+      },
+      separatorBuilder: (_, index) => 40.verticalSpace,
+    );
+  }
 }

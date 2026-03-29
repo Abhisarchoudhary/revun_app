@@ -12,6 +12,11 @@
 .swiftpm/
 migrate_working_dir/
 
+#ai related
+.claude
+.cursor
+CLAUDE.md
+
 # IntelliJ related
 *.iml
 *.ipr

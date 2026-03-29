@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:rypm_app/api/api_url.dart';
+import 'package:rypm_app/api/custom_pretty_dio_logger.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 
 import '../utils/constants.dart';
@@ -10,14 +12,18 @@ class BaseService {
   Dio getDio() {
     Dio dio = Dio();
     dio.interceptors.add(
-      LogInterceptor(
-        error: true,
-        responseBody: true,
-        responseHeader: true,
-        request: true,
-        requestBody: true,
-        requestHeader: true,
-      ),
+        CustomPrettyDioLogger(
+          convertFormData: true,
+          showCUrl: true,
+          requestHeader: false,
+          queryParameters: true,
+          requestBody: true,
+          responseHeader: true,
+          responseBody: true,
+          error: true,
+          showProcessingTime: true,
+          canShowLog: kDebugMode,
+        )
     );
     dio.options = BaseOptions(
         baseUrl: ApiUrl.baseUrl,

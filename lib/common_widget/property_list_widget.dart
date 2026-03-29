@@ -252,9 +252,17 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
             alignment: Alignment.topRight,
             child: Padding(
               padding: EdgeInsets.only(top: 3.6.h),
-              child: Text(
-                "\$${NumberFormat('#,###').format(widget.price)}",
-                style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+              child: RichText(
+                text: TextSpan(
+                  text: "\$${NumberFormat('#,###').format(widget.price)}",
+                  style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                    children: [
+                      TextSpan(
+                        text: "/month",
+                        style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
+                      )
+                    ],
+                ),
               ),
             ),
           ),

@@ -41,7 +41,7 @@ class DeleteFromWishlistDialog extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    titleText ?? "Delete from wishlist",
+                    titleText ?? "Delete From Wishlist",
                     style: AppTextStyleSU.semiBold20(AppColors.textBlackColor),
                   ),
                   24.verticalSpace,

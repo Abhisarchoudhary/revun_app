@@ -413,6 +413,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -432,9 +433,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
   final List<Map<String, dynamic>> sections = [
     {
       "title": "Video",
-      "images": [
-        ImagePath.tempPropertyKitchenImage,
-      ],
+      "images": [ImagePath.tempPropertyKitchenImage],
     },
     // {
     //   "title": "Exterior",
@@ -488,16 +487,11 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
     },
     {
       "title": "Den",
-      "images": [
-        ImagePath.denImage,
-      ],
+      "images": [ImagePath.denImage],
     },
     {
       "title": "Laundry & HVAC",
-      "images": [
-        ImagePath.tempLaundryIcon,
-        ImagePath.tempLaundryIcon,
-      ],
+      "images": [ImagePath.tempLaundryIcon, ImagePath.tempLaundryIcon],
     },
     {
       "title": "Parking & Transport",
@@ -619,7 +613,8 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
 
   final Map<String, GlobalKey> sectionKeys = {};
   final ScrollController verticalScrollController = ScrollController();
-  final ItemScrollController horizontalScrollController = ItemScrollController();
+  final ItemScrollController horizontalScrollController =
+      ItemScrollController();
   String activeTitle = 'Video';
 
   @override
@@ -717,27 +712,29 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
             controller: verticalScrollController,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: sections.map((section) {
-                final title = section['title'];
-                final images = List<String>.from(section['images']);
-                return Container(
-                  key: sectionKeys[title],
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (title != 'Video')
-                      40.verticalSpace,
-                      if (title != 'Video')
-                        Text(
-                          title,
-                          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-                        ),
-                      24.verticalSpace,
-                      buildImageLayout(images, title),
-                    ],
-                  ),
-                );
-              }).toList(),
+              children:
+                  sections.map((section) {
+                    final title = section['title'];
+                    final images = List<String>.from(section['images']);
+                    return Container(
+                      key: sectionKeys[title],
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (title != 'Video') 40.verticalSpace,
+                          if (title != 'Video')
+                            Text(
+                              title,
+                              style: AppTextStyleSU.semiBold20(
+                                AppColors.primaryText,
+                              ),
+                            ),
+                          24.verticalSpace,
+                          buildImageLayout(images, title),
+                        ],
+                      ),
+                    );
+                  }).toList(),
             ),
           ),
           Stack(
@@ -749,11 +746,17 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                   child: Container(
                     height: 160.h,
                     padding: EdgeInsets.symmetric(vertical: 10.h),
-                    decoration: BoxDecoration(color: AppColors.primaryColor.withOpacity(0.3)),
+                    decoration: BoxDecoration(
+                      color: AppColors.newSurfaceColor.withValues(alpha: 0.3),
+                    ),
                     child: ScrollablePositionedList.separated(
                       scrollDirection: Axis.horizontal,
                       itemScrollController: horizontalScrollController,
-                      padding: EdgeInsets.only(right: 8.w, left: 145.w, bottom: 24.h),
+                      padding: EdgeInsets.only(
+                        right: 8.w,
+                        left: 145.w,
+                        bottom: 24.h,
+                      ),
                       itemCount: sections.length - 1,
                       separatorBuilder: (context, index) => 10.horizontalSpace,
                       itemBuilder: (context, index) {
@@ -769,7 +772,10 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8.r),
                               border: Border.all(
-                                color: isActive ? Colors.white : Colors.transparent,
+                                color:
+                                    isActive
+                                        ? Colors.white
+                                        : Colors.transparent,
                               ),
                             ),
                             child: Stack(
@@ -785,9 +791,14 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                   ),
                                 ),
                                 ClipRRect(
-                                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.r)),
+                                  borderRadius: BorderRadius.vertical(
+                                    bottom: Radius.circular(8.r),
+                                  ),
                                   child: BackdropFilter(
-                                    filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                                    filter: ImageFilter.blur(
+                                      sigmaX: 15,
+                                      sigmaY: 15,
+                                    ),
                                     child: Container(
                                       width: 116.w,
                                       height: 24.h,
@@ -797,7 +808,9 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                       ),
                                       child: Text(
                                         title,
-                                        style: AppTextStyleSU.semiBold14(AppColors.textWhiteColor),
+                                        style: AppTextStyleSU.semiBold14(
+                                          AppColors.textWhiteColor,
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -818,14 +831,18 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                 child: Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.horizontal(right: Radius.circular(16.r)),
+                      borderRadius: BorderRadius.horizontal(
+                        right: Radius.circular(16.r),
+                      ),
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                         child: Container(
                           width: 142.w,
                           height: 136.h,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withOpacity(0.5),
+                            color: AppColors.newPrimaryColor.withValues(
+                              alpha: 0.5,
+                            ),
                           ),
                         ),
                       ),
@@ -845,9 +862,10 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                   decoration: BoxDecoration(
                                     color: Colors.transparent,
                                     border: Border.all(
-                                      color: activeTitle == sections[0]['title']
-                                          ? Colors.white
-                                          : Colors.transparent,
+                                      color:
+                                          activeTitle == sections[0]['title']
+                                              ? Colors.white
+                                              : Colors.transparent,
                                     ),
                                   ),
                                   child: Image.asset(
@@ -860,9 +878,14 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                             Align(
                               alignment: Alignment.bottomCenter,
                               child: ClipRRect(
-                                borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.r)),
+                                borderRadius: BorderRadius.vertical(
+                                  bottom: Radius.circular(8.r),
+                                ),
                                 child: BackdropFilter(
-                                  filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                                  filter: ImageFilter.blur(
+                                    sigmaX: 7.1,
+                                    sigmaY: 7.1,
+                                  ),
                                   child: Container(
                                     width: 116.w,
                                     height: 24.h,
@@ -872,14 +895,20 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                     ),
                                     child: Text(
                                       sections[0]['title'],
-                                      style: AppTextStyleSU.semiBold14(AppColors.textWhiteColor),
+                                      style: AppTextStyleSU.semiBold14(
+                                        AppColors.textWhiteColor,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
                             Center(
-                              child: Icon(Icons.play_circle_outline, size: 28, color: Colors.white),
+                              child: Icon(
+                                Icons.play_circle_outline,
+                                size: 28,
+                                color: Colors.white,
+                              ),
                             ),
                           ],
                         ),
@@ -906,18 +935,36 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: GestureDetector(
-              onTap: () => NavigationService.navigateTo(AppRoutes.photoDetailsView, arguments: {
-                'photo': images,
-                'title': title,
-              }),
-              child: Stack(
-                children: [
-                  ClipRRect(borderRadius: BorderRadius.circular(8),child: Image.asset(images[i], fit: BoxFit.cover, width: double.infinity, height: 200)),
-                  if (isVideo)
-                    Positioned(top: 16.h,right: 16.w,child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(color: Colors.black.withOpacity(0.5), shape: BoxShape.circle),child: const Icon(Icons.volume_off, size: 24, color: Colors.white))),
-                ],
+              onTap:
+                  () => NavigationService.navigateTo(
+                    AppRoutes.photoDetailsView,
+                    arguments: {'photo': images, 'title': title},
+                  ),
+              child: SizedBox(
+                height: isVideo ? 361 : 280,
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        images[i],
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        height: isVideo ? 361 : 280,
+                      ),
+                    ),
+                    if (isVideo)
+                      Align(
+                        alignment: Alignment.center,
+                        child: SvgPicture.string(
+                          '''<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M25 45C28.7428 45 32.1345 44.1227 35.1755 42.3685C38.2455 40.614 40.6432 38.2162 42.3685 35.1755C44.1227 32.1052 45 28.7135 45 25C45 21.2572 44.1227 17.8655 42.3685 14.8245C40.6432 11.7544 38.2455 9.35672 35.1755 7.63157C32.1345 5.8772 28.7428 5 25 5C21.2865 5 17.8947 5.8772 14.8245 7.63157C11.7836 9.35672 9.38597 11.7544 7.63157 14.8245C5.8772 17.8655 5 21.2572 5 25C5 28.7135 5.8772 32.1052 7.63157 35.1755C9.38597 38.2162 11.7836 40.614 14.8245 42.3685C17.8947 44.1227 21.2865 45 25 45ZM25 50C20.497 50 16.3158 48.889 12.4561 46.6668C8.62572 44.4152 5.5848 41.3742 3.33332 37.5438C1.1111 33.6842 0 29.503 0 25C0 20.4678 1.1111 16.2865 3.33332 12.4561C5.5848 8.62572 8.62572 5.59942 12.4561 3.3772C16.3158 1.12572 20.497 0 25 0C29.5322 0 33.7135 1.12572 37.5438 3.3772C41.3742 5.59942 44.4005 8.64035 46.6227 12.5C48.8742 16.3304 50 20.497 50 25C50 29.503 48.8742 33.6842 46.6227 37.5438C44.4005 41.3742 41.3597 44.4152 37.5 46.6668C33.6695 48.889 29.503 50 25 50ZM35.2192 22.2367C35.9795 22.6755 36.4912 23.2455 36.7545 23.9473C37.0175 24.649 37.0175 25.351 36.7545 26.0527C36.4912 26.7545 35.9795 27.3245 35.2192 27.7632L22.2367 35.2632C21.5057 35.6725 20.7747 35.804 20.0437 35.658C19.3129 35.5117 18.6988 35.1608 18.2017 34.6053C17.7339 34.0205 17.5 33.3187 17.5 32.5V17.5C17.5 16.6813 17.7339 15.9795 18.2017 15.3947C18.6988 14.8099 19.3129 14.4591 20.0437 14.3421C20.7747 14.1959 21.5057 14.3275 22.2367 14.7368L35.2192 22.2367Z" fill="white"/>
+</svg>
+''',
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -929,13 +976,25 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
           rowChildren.add(
             Expanded(
               child: Padding(
-                padding: EdgeInsets.only(left: j == 1 ? 4 : 0, right: j == 0 ? 4 : 0),
+                padding: EdgeInsets.only(
+                  left: j == 1 ? 4 : 0,
+                  right: j == 0 ? 4 : 0,
+                ),
                 child: GestureDetector(
-                  onTap: () => NavigationService.navigateTo(AppRoutes.photoDetailsView, arguments: {
-                    'photo': images,
-                    'title': title,
-                  }),
-                  child: ClipRRect(borderRadius: BorderRadius.circular(8),child: Image.asset(images[i], fit: BoxFit.cover, width: double.infinity, height: 176.h)),
+                  onTap:
+                      () => NavigationService.navigateTo(
+                        AppRoutes.photoDetailsView,
+                        arguments: {'photo': images, 'title': title},
+                      ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(
+                      images[i],
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: 176.h,
+                    ),
+                  ),
                 ),
               ),
             ),

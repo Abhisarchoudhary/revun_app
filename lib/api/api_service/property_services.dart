@@ -77,7 +77,7 @@ class PropertyServices {
     required String propertyId,
   }) async {
     var data = await BaseService().get(
-      "${ApiUrl.propertyDetailsUrl}/$propertyId",
+      "${ApiUrl.propertiesUrl}/$propertyId",
     );
     if (data != null) {
       return PropertyDetailsModel.fromJson(data);
@@ -123,7 +123,7 @@ class PropertyServices {
     required String propertyId,
   }) async {
     var data = await BaseService().get(
-      "${ApiUrl.propertyDetailsUrl}/$propertyId",
+      "${ApiUrl.propertiesUrl}/$propertyId",
     );
     if (data != null) {
       return PropertyDetailsModel.fromJson(data);

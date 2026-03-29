@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:rypm_app/app_pages/properties/widgets/custom_range_slider_thumb.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/text_field_storage.dart';
@@ -36,7 +37,10 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
 
     // Initialize Cubit values
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<RentalPreferencesCubit>().updatePriceRange(minAllowed, maxAllowed);
+      context.read<RentalPreferencesCubit>().updatePriceRange(
+        minAllowed,
+        maxAllowed,
+      );
     });
   }
 
@@ -55,7 +59,9 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
       double? typed = double.tryParse(value);
       if (typed == null || typed < minAllowed) typed = minAllowed;
 
-      double currentMax = double.tryParse(_maxController.text.replaceAll("+", "")) ?? maxAllowed;
+      double currentMax =
+          double.tryParse(_maxController.text.replaceAll("+", "")) ??
+          maxAllowed;
 
       // Ensure min <= max
       if (typed > currentMax) typed = currentMax;
@@ -66,7 +72,10 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
       );
 
       TextFieldStorage.saveMinPrice(typed.toString());
-      context.read<RentalPreferencesCubit>().updatePriceRange(typed, currentMax);
+      context.read<RentalPreferencesCubit>().updatePriceRange(
+        typed,
+        currentMax,
+      );
       setState(() {});
     });
   }
@@ -83,14 +92,18 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
       // Ensure max >= min
       if (typed < currentMin) typed = currentMin;
 
-      _maxController.text = typed.toInt() == maxAllowed ? "9,999+" : typed.toInt().toString();
+      _maxController.text =
+          typed.toInt() == maxAllowed ? "9,999+" : typed.toInt().toString();
       _maxController.text = NumberFormat('#,###').format(typed.toInt());
       _maxController.selection = TextSelection.fromPosition(
         TextPosition(offset: _maxController.text.length),
       );
 
       TextFieldStorage.saveMaxPrice(typed.toString());
-      context.read<RentalPreferencesCubit>().updatePriceRange(currentMin, typed);
+      context.read<RentalPreferencesCubit>().updatePriceRange(
+        currentMin,
+        typed,
+      );
       setState(() {});
     });
   }
@@ -105,13 +118,18 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
         // Sync controllers with Cubit state
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (_minController.text != minValue.toInt().toString()) {
-            _minController.text = NumberFormat('#,###').format(minValue.toInt());
+            _minController.text = NumberFormat(
+              '#,###',
+            ).format(minValue.toInt());
             _minController.selection = TextSelection.fromPosition(
               TextPosition(offset: _minController.text.length),
             );
           }
 
-          String maxText = maxValue.toInt() == maxAllowed ? "9,999+" : maxValue.toInt().toString();
+          String maxText =
+              maxValue.toInt() == maxAllowed
+                  ? "9,999+"
+                  : maxValue.toInt().toString();
           if (_maxController.text != maxText) {
             // _maxController.text = maxText;
             _maxController.text = NumberFormat('#,###').format(maxValue);
@@ -127,7 +145,10 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
             // 10.verticalSpace,
             Row(
               children: [
-                Text("Price", style: AppTextStyleSU.regular18(AppColors.primaryText)),
+                Text(
+                  "Price",
+                  style: AppTextStyleSU.regular18(AppColors.primaryText),
+                ),
                 Spacer(),
                 Row(
                   children: [
@@ -137,9 +158,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.r),
-                        border: Border.all(
-                          color: Colors.grey[300]!,
-                        )
+                        border: Border.all(color: Colors.grey[300]!),
                       ),
                       child: Row(
                         children: [
@@ -170,9 +189,22 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                               maxLength: 5,
                               keyboardType: TextInputType.number,
                               textAlign: TextAlign.start,
-                              style: AppTextStyleSU.regular16(AppColors.primaryText),
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                              decoration: const InputDecoration(contentPadding: EdgeInsets.zero,counterText: "",focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),border: OutlineInputBorder(borderSide: BorderSide.none)),
+                              style: AppTextStyleSU.regular16(
+                                AppColors.primaryText,
+                              ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                              ],
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                counterText: "",
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide.none,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide.none,
+                                ),
+                              ),
                               onChanged: _onMinChanged,
                             ),
                           ),
@@ -180,15 +212,18 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                       ),
                     ),
                     12.horizontalSpace,
-                    Text("to", style: AppTextStyleSU.regular14(AppColors.primaryText)),
+                    Text(
+                      "to",
+                      style: AppTextStyleSU.regular14(AppColors.primaryText),
+                    ),
                     12.horizontalSpace,
                     Container(
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8.r),
-                          border: Border.all(
-                            color: AppColors.lightGrayBorderColor,
-                          )
+                        borderRadius: BorderRadius.circular(8.r),
+                        border: Border.all(
+                          color: AppColors.lightGrayBorderColor,
+                        ),
                       ),
                       child: Row(
                         children: [
@@ -219,9 +254,22 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                               maxLength: 5,
                               keyboardType: TextInputType.number,
                               textAlign: TextAlign.start,
-                              style: AppTextStyleSU.regular16(AppColors.primaryText),
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                              decoration: const InputDecoration(contentPadding: EdgeInsets.zero,counterText: "",focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),border: OutlineInputBorder(borderSide: BorderSide.none)),
+                              style: AppTextStyleSU.regular16(
+                                AppColors.primaryText,
+                              ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                              ],
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                counterText: "",
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide.none,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide.none,
+                                ),
+                              ),
                               onChanged: _onMaxChanged,
                             ),
                           ),
@@ -235,16 +283,21 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
             16.verticalSpace,
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
-                trackHeight: 2,
-                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
-                overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+                trackHeight: 8,
+                activeTrackColor: AppColors.newPrimaryColor,
+                inactiveTrackColor: AppColors.disableButtonColor,
+                thumbColor: AppColors.newPrimaryColor,
+                overlayColor: AppColors.newPrimaryColor.withValues(alpha: 0.2),
+                rangeThumbShape: CustomRangeThumbShape(),
+                overlayShape: SliderComponentShape.noOverlay,
               ),
               child: RangeSlider(
-                values: RangeValues(state.data?.priceMin?.toDouble() ?? 1000, state.data?.priceMax?.toDouble()?? 9999),
+                values: RangeValues(
+                  state.data?.priceMin?.toDouble() ?? 1000,
+                  state.data?.priceMax?.toDouble() ?? 9999,
+                ),
                 min: 1500,
                 max: 9999,
-                activeColor: AppColors.newPrimaryColor,
-                inactiveColor: Colors.grey[300],
                 onChanged: (RangeValues values) {
                   context.read<RentalPreferencesCubit>().updatePriceRange(
                     values.start,
@@ -252,19 +305,23 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                   );
 
                   // Always show actual values in text fields
-                  _minController.text = NumberFormat('#,###').format(values.start.round()).toString();
+                  _minController.text =
+                      NumberFormat(
+                        '#,###',
+                      ).format(values.start.round()).toString();
                   // Show 9999+ format for maximum value
                   _maxController.text =
                       values.end.round() == 9999
                           ? "9,999+"
-                          : NumberFormat('#,###').format(values.end.round()).toString();
+                          : NumberFormat(
+                            '#,###',
+                          ).format(values.end.round()).toString();
                   _maxController.selection = TextSelection.fromPosition(
                     TextPosition(offset: _maxController.text.length),
                   );
                   _minController.selection = TextSelection.fromPosition(
                     TextPosition(offset: _minController.text.length),
                   );
-
 
                   // Save to local storage
                   TextFieldStorage.saveMinPrice(
@@ -281,16 +338,14 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
   }
 }
 
-
-
 class ThousandsSeparatorInputFormatter extends TextInputFormatter {
   final NumberFormat _formatter = NumberFormat('#,###');
 
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue,
-      TextEditingValue newValue,
-      ) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     String newText = newValue.text.replaceAll(',', '');
 
     if (newText.isEmpty) {

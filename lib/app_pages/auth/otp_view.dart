@@ -64,7 +64,7 @@ class _OTPViewState extends State<OTPView> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: Strings.enterCode,
+        titleText: "Enter code",
       ),
       resizeToAvoidBottomInset: true,
       body: Padding(
@@ -99,6 +99,13 @@ class _OTPViewState extends State<OTPView> {
                               numberOfFields: 6,
                               fieldWidth: 50.w,
                               fieldHeight: 50.h,
+                              filled: true,
+                              fillColor:
+                                  state.otpMessage.isEmpty
+                                      ? Colors.white
+                                      : AppColors.errorTextColor.withValues(
+                                        alpha: 0.05,
+                                      ),
                               textStyle: AppTextStyleSU.semiBold16(
                                 state.otpTextColor!,
                               ),

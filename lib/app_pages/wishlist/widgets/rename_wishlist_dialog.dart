@@ -58,7 +58,7 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
               child: Column(
                 children: [
                   Text(
-                    "Rename this wishlist",
+                    "Rename This Wishlist",
                     style: AppTextStyleSU.semiBold20(
                       AppColors.textBlackColor,
                     ),

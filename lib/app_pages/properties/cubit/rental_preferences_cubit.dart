@@ -120,7 +120,7 @@ class RentalPreferencesCubit extends Cubit<RentalPreferencesState> {
     // Create a copy with the updated feature based on field name
     final updatedData = _updateFeatureInData(currentData, featureName, value);
 
-    emit(state.copyWith(data: updatedData));
+    emit(state.copyWith(data: updatedData, isClearAllActive: true));
   }
 
   void toggleUtilitySelection(String utilityName, bool value) {
@@ -130,7 +130,7 @@ class RentalPreferencesCubit extends Cubit<RentalPreferencesState> {
     // Create a copy with the updated utility based on field name
     final updatedData = _updateFeatureInData(currentData, utilityName, value);
 
-    emit(state.copyWith(data: updatedData));
+    emit(state.copyWith(data: updatedData, isClearAllActive: true));
   }
 
   RentalPreferencesData _updateFeatureInData(RentalPreferencesData data, String fieldName, bool value) {

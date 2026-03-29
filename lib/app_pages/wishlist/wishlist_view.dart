@@ -66,14 +66,6 @@ class _WishlistViewState extends State<WishlistView> {
                         width: 40.w,
                         margin: EdgeInsets.fromLTRB(12.w, 8, 8, 8),
                         padding: const EdgeInsets.all(12.0),
-                        decoration: BoxDecoration(
-                          // color: AppColors.backButtonBGColor,
-                          // borderRadius: BorderRadius.circular(60.r),
-                          // border: Border.all(
-                          //   color: AppColors.backButtonBorderColor,
-                          //   width: 1.5,
-                          // ),
-                        ),
                         child: SvgPicture.asset(
                           ImagePath.closeIcon,
                           color: Colors.black,
@@ -468,7 +460,7 @@ class _WishlistViewState extends State<WishlistView> {
                                         children: [
                                           const Spacer(),
                                           Visibility(
-                                            visible: fullWishList.isEmpty,
+                                            visible: fullWishList.first.count == 0,
                                             child: Text(
                                               "You need to save properties before you can create\n"
                                                   "a wishlist. Once you’ve saved some, you can\n"
@@ -481,14 +473,7 @@ class _WishlistViewState extends State<WishlistView> {
                                           16.verticalSpace,
                                           GestureDetector(
                                             onTap: () {
-                                              NavigationService.navigateTo(
-                                                AppRoutes.wishlistListView,
-                                                arguments: {
-                                                  "title": fullWishList[0].name,
-                                                  "id": fullWishList[0].id,
-                                                  "wishListIndex": 0,
-                                                },
-                                              );
+                                              Navigator.popUntil(context, (route) => route.settings.name == AppRoutes.bottomNavigationBarView);
                                             },
                                             child: Container(
                                               margin: const EdgeInsets.symmetric(
@@ -535,7 +520,7 @@ class _WishlistViewState extends State<WishlistView> {
                                       context: NavigationService.context,
                                       builder:
                                           (context) => DeleteFromWishlistDialog(
-                                            titleText: "Delete selected wishlist",
+                                            titleText: "Delete Selected Wishlist",
                                             onDeletePressed: () {
                                               context
                                                   .read<WishListCubit>()
@@ -699,7 +684,6 @@ class _WishlistViewState extends State<WishlistView> {
         itemBuilder: (context, index) {
           index = index + 1;
           return InkWell(
-            // onTap: () => NavigationService.navigateTo(AppRoutes.wishlistListView,arguments: {"title":state.wishListItems[index].name,"count":state.wishListItems[index].propertyCount}),
             onTap: () {
               if (state.showWishlistDelete) {
                 if (state.selectedWishlistItemsList.contains(index)) {
