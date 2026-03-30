@@ -7,9 +7,9 @@ class SelectTourTypeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        40.verticalSpace,
+        32.verticalSpace,
         RadioImageTile(tourType: TourType.inPerson),
-        40.verticalSpace,
+        16.verticalSpace,
         RadioImageTile(tourType: TourType.virtual),
         Spacer(),
         AppCommonButtonContainer(
@@ -20,6 +20,7 @@ class SelectTourTypeWidget extends StatelessWidget {
           isDisabled:
               context.watch<ScheduleTourCubit>().state.selectedTourType == null,
           text: "Continue",
+          backgroundColor: AppColors.newPrimaryColor,
           borderRadius: BorderRadius.circular(16.r),
         ),
       ],

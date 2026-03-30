@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -33,6 +32,7 @@ import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/common_widget/tour_status_stepper.dart';
 import 'package:rypm_app/config/static_function.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/account_details/account_information_model.dart';
 import 'package:rypm_app/models/properties_list_model.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';

@@ -15,11 +15,12 @@ class RadioImageTile extends StatelessWidget {
           child: Center(
             child: Container(
               height: 229.h,
-              width: 229.w,
+              width: getScreenWidth() - 32,
+
               decoration: BoxDecoration(
                 border:
                     state.selectedTourType == tourType
-                        ? Border.all(width: 2, color: AppColors.primaryColor)
+                        ? Border.all(width: 2, color: AppColors.newPrimaryColor)
                         : null,
                 borderRadius: BorderRadius.circular(16.r),
                 image: DecorationImage(

@@ -89,7 +89,7 @@ class CreditReportGeneratingDialog extends StatelessWidget {
                           textHeight: 1.25,
                         ),
                         children: [
-                          const TextSpan(text: "Your"),
+                          const TextSpan(text: "We’re generating your credit report now. This may take a moment. You can continue using the app in the meantime."),
                           TextSpan(
                             text: " credit report",
                             style: AppTextStyleSU.semiBold16(

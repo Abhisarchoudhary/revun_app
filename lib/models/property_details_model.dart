@@ -66,6 +66,32 @@ class PropertyDetailsData {
   String? country;
   String? latitude;
   String? longitude;
+  String? unitNo;
+  String? ownership;
+  String? companyName;
+  String? corporationNumber;
+  String? taxId;
+  String? companyPhoneNumber;
+  String? companyWebsite;
+  String? companyLocation;
+  String? mlsListingId;
+  String? listedBy;
+  String? dataSource;
+  String? community;
+  String? municipality;
+  String? frontingOn;
+  String? portionForRent;
+  String? style;
+  String? construction;
+  num? tax;
+  String? heatingFuel;
+  String? telephone;
+  String? sewer;
+  String? frontage;
+  String? depth;
+  String? lotSize;
+  String? crossStreet;
+  num? kitchen;
   DateTime? availableDate;
   String? bedrooms;
   num? bathrooms;
@@ -106,6 +132,32 @@ class PropertyDetailsData {
     this.country,
     this.latitude,
     this.longitude,
+    this.unitNo,
+    this.ownership,
+    this.companyName,
+    this.corporationNumber,
+    this.taxId,
+    this.companyPhoneNumber,
+    this.companyWebsite,
+    this.companyLocation,
+    this.mlsListingId,
+    this.listedBy,
+    this.dataSource,
+    this.community,
+    this.municipality,
+    this.frontingOn,
+    this.portionForRent,
+    this.style,
+    this.construction,
+    this.tax,
+    this.heatingFuel,
+    this.telephone,
+    this.sewer,
+    this.frontage,
+    this.depth,
+    this.lotSize,
+    this.crossStreet,
+    this.kitchen,
     this.availableDate,
     this.bedrooms,
     this.bathrooms,
@@ -147,6 +199,32 @@ class PropertyDetailsData {
     country: json["country"],
     latitude: json["latitude"],
     longitude: json["longitude"],
+    unitNo: json["unit_no"],
+    ownership: json["ownership"],
+    companyName: json["company_name"],
+    corporationNumber: json["corporation_number"],
+    taxId: json["tax_id"],
+    companyPhoneNumber: json["company_phone_number"],
+    companyWebsite: json["company_website"],
+    companyLocation: json["company_location"],
+    mlsListingId: json["mls_listing_id"],
+    listedBy: json["listed_by"],
+    dataSource: json["data_source"],
+    community: json["community"],
+    municipality: json["municipality"],
+    frontingOn: json["fronting_on"],
+    portionForRent: json["portion_for_rent"],
+    style: json["style"],
+    construction: json["construction"],
+    tax: json["tax"],
+    heatingFuel: json["heating_fuel"],
+    telephone: json["telephone"],
+    sewer: json["sewer"],
+    frontage: json["frontage"],
+    depth: json["depth"],
+    lotSize: json["lot_size"],
+    crossStreet: json["cross_street"],
+    kitchen: json["kitchen"],
     availableDate: json["available_date"] == null ? null : DateTime.parse(json["available_date"]),
     bedrooms: json["bedrooms"],
     bathrooms: json["bathrooms"],
@@ -188,6 +266,32 @@ class PropertyDetailsData {
     "country": country,
     "latitude": latitude,
     "longitude": longitude,
+    "unit_no": unitNo,
+    "ownership": ownership,
+    "company_name": companyName,
+    "corporation_number": corporationNumber,
+    "tax_id": taxId,
+    "company_phone_number": companyPhoneNumber,
+    "company_website": companyWebsite,
+    "company_location": companyLocation,
+    "mls_listing_id": mlsListingId,
+    "listed_by": listedBy,
+    "data_source": dataSource,
+    "community": community,
+    "municipality": municipality,
+    "fronting_on": frontingOn,
+    "portion_for_rent": portionForRent,
+    "style": style,
+    "construction": construction,
+    "tax": tax,
+    "heating_fuel": heatingFuel,
+    "telephone": telephone,
+    "sewer": sewer,
+    "frontage": frontage,
+    "depth": depth,
+    "lot_size": lotSize,
+    "cross_street": crossStreet,
+    "kitchen": kitchen,
     "available_date": availableDate?.toIso8601String(),
     "bedrooms": bedrooms,
     "bathrooms": bathrooms,
@@ -230,6 +334,32 @@ class PropertyDetailsData {
     String? country,
     String? latitude,
     String? longitude,
+    String? unitNo,
+    String? ownership,
+    String? companyName,
+    String? corporationNumber,
+    String? taxId,
+    String? companyPhoneNumber,
+    String? companyWebsite,
+    String? companyLocation,
+    String? mlsListingId,
+    String? listedBy,
+    String? dataSource,
+    String? community,
+    String? municipality,
+    String? frontingOn,
+    String? portionForRent,
+    String? style,
+    String? construction,
+    num? tax,
+    String? heatingFuel,
+    String? telephone,
+    String? sewer,
+    String? frontage,
+    String? depth,
+    String? lotSize,
+    String? crossStreet,
+    num? kitchen,
     DateTime? availableDate,
     String? bedrooms,
     num? bathrooms,
@@ -270,6 +400,32 @@ class PropertyDetailsData {
       country: country ?? this.country,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
+      unitNo: unitNo ?? this.unitNo,
+      ownership: ownership ?? this.ownership,
+      companyName: companyName ?? this.companyName,
+      corporationNumber: corporationNumber ?? this.corporationNumber,
+      taxId: taxId ?? this.taxId,
+      companyPhoneNumber: companyPhoneNumber ?? this.companyPhoneNumber,
+      companyWebsite: companyWebsite ?? this.companyWebsite,
+      companyLocation: companyLocation ?? this.companyLocation,
+      mlsListingId: mlsListingId ?? this.mlsListingId,
+      listedBy: listedBy ?? this.listedBy,
+      dataSource: dataSource ?? this.dataSource,
+      community: community ?? this.community,
+      municipality: municipality ?? this.municipality,
+      frontingOn: frontingOn ?? this.frontingOn,
+      portionForRent: portionForRent ?? this.portionForRent,
+      style: style ?? this.style,
+      construction: construction ?? this.construction,
+      tax: tax ?? this.tax,
+      heatingFuel: heatingFuel ?? this.heatingFuel,
+      telephone: telephone ?? this.telephone,
+      sewer: sewer ?? this.sewer,
+      frontage: frontage ?? this.frontage,
+      depth: depth ?? this.depth,
+      lotSize: lotSize ?? this.lotSize,
+      crossStreet: crossStreet ?? this.crossStreet,
+      kitchen: kitchen ?? this.kitchen,
       availableDate: availableDate ?? this.availableDate,
       bedrooms: bedrooms ?? this.bedrooms,
       bathrooms: bathrooms ?? this.bathrooms,
@@ -352,6 +508,12 @@ class PropertyDetails2 {
   bool? outdoorGames;
   bool? patio;
   bool? childPlayArea;
+  String? condoCorporationNumber;
+  String? buildingName;
+  String? buildingManagedBy;
+  String? yearBuilt;
+  String? centralHvac;
+  String? heatingAcUnit;
   bool? cabanas;
   bool? firePit;
   bool? jacuzzi;
