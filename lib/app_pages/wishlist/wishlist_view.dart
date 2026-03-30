@@ -203,7 +203,6 @@ class _WishlistViewState extends State<WishlistView> {
                                                       }
                                                       return Image.asset(
                                                         tempImage[getRandomBedUpTo3()],
-                                                        // url: fullWishList[index].properties?[index].thumbnailUrl,
                                                         height: double.infinity,
                                                         fit: BoxFit.cover,
                                                       );

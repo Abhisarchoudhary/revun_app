@@ -50,7 +50,7 @@ class AllWishlistData {
   String? id;
   String? name;
   int? count;
-  List<PropertiesListData>? properties;
+  List<String>? properties;
 
   AllWishlistData({this.id, this.name, this.count, this.properties});
 
@@ -59,9 +59,9 @@ class AllWishlistData {
     name = json['name'];
     count = json['count'];
     if (json['properties'] != null) {
-      properties = <PropertiesListData>[];
+      properties = <String>[];
       json['properties'].forEach((v) {
-        properties!.add(PropertiesListData.fromJson(v));
+        properties!.add(v);
       });
     }
   }
@@ -72,7 +72,7 @@ class AllWishlistData {
     data['name'] = this.name;
     data['count'] = this.count;
     if (this.properties != null) {
-      data['properties'] = this.properties!.map((v) => v.toJson()).toList();
+      data['properties'] = this.properties!.map((v) => v).toList();
     }
     return data;
   }
@@ -81,7 +81,7 @@ class AllWishlistData {
     String? id,
     String? name,
     int? count,
-    List<PropertiesListData>? properties,
+    List<String>? properties,
   }) {
     return AllWishlistData(
       id: id ?? this.id,
