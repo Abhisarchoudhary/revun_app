@@ -227,7 +227,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                         height: 50.h,
                         text: 'Skip',
                         onPressed: () {
-                          Navigator.of(context).pop();
+                          Navigator.pop(context);
                           context.read<ScheduleTourCubit>().continueToNextStep3(
                             false,
                           );
@@ -255,12 +255,16 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                                   "Government Assistance") {
                             showAdditionalIncomeDialog(context);
                           } else {
+                            Navigator.pop(context);
                             context
                                 .read<ScheduleTourCubit>()
                                 .addSourceOfIncomeMap();
                             context
                                 .read<ScheduleTourCubit>()
                                 .callSourceOfIncomeApi();
+                            context
+                                .read<ScheduleTourCubit>()
+                                .continueToNextStep3(false);
                           }
                         },
                       ),
@@ -344,11 +348,12 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               _occupationSearchController.clear();
             },
             onSecondaryPressed: () {
-              Navigator.of(context).pop();
+              Navigator.pop(context);
               context.read<ScheduleTourCubit>().addSourceOfIncomeMap();
               context
                   .read<ScheduleTourCubit>()
-                  .callSourceOfIncomeApi();
+                  .callSourceOfIncomeApi(); // Close the dialog
+              // context.read<ScheduleTourCubit>().continueToNextStep3(false);
             },
           ),
     );

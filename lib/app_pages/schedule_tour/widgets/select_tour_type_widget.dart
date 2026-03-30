@@ -5,35 +5,23 @@ class SelectTourTypeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    return Column(
       children: [
-        SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(
-            children: [
-              32.verticalSpace,
-              RadioImageTile(tourType: TourType.inPerson),
-              16.verticalSpace,
-              RadioImageTile(tourType: TourType.virtual),
-            ],
-          ),
-        ),
-        Column(
-          children: [
-            Spacer(),
-            AppCommonButtonContainer(
-              height: 50.h,
-              onPressed: () {
-                context.read<ScheduleTourCubit>().continueToNextStep1();
-              },
-              isDisabled:
-                  context.watch<ScheduleTourCubit>().state.selectedTourType ==
-                  null,
-              text: "Continue",
-              backgroundColor: AppColors.newPrimaryColor,
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-          ],
+        32.verticalSpace,
+        RadioImageTile(tourType: TourType.inPerson),
+        16.verticalSpace,
+        RadioImageTile(tourType: TourType.virtual),
+        Spacer(),
+        AppCommonButtonContainer(
+          height: 50.h,
+          onPressed: () {
+            context.read<ScheduleTourCubit>().continueToNextStep1();
+          },
+          isDisabled:
+              context.watch<ScheduleTourCubit>().state.selectedTourType == null,
+          text: "Continue",
+          backgroundColor: AppColors.newPrimaryColor,
+          borderRadius: BorderRadius.circular(16.r),
         ),
       ],
     );
