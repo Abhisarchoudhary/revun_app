@@ -414,7 +414,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                     height: 50.h,
                     backgroundColor:
                         context.read<SourceOfIncomeCubit>().validateStep2()
-                            ? AppColors.primaryColor
+                            ? AppColors.newPrimaryColor
                             : AppColors.lightWhiteTextColor,
                     onPressed: () async {
                       _handleFormSubmit();

@@ -26,6 +26,7 @@ import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
+import 'package:rypm_app/common_widget/app_dialog_loader.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
@@ -177,14 +178,6 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Text(
-              //   "Schedule Tour",
-              //   style: AppTextStyleSU.semiBold16(
-              //     AppColors.lightText,
-              //     textHeight: 18 / 16,
-              //   ),
-              // ),
-              // 24.verticalSpace,
               Padding(
                 padding: EdgeInsets.all(16),
                 child: ScheduleTourTitleWidget(),

@@ -326,7 +326,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
         color: color ?? AppColors.backgroundColor,
         borderRadius: BorderRadius.circular(100),
       ),
-      child: SvgPicture.asset(iconPath),
+      child: SvgPicture.asset(iconPath, fit: BoxFit.contain,),
     );
   }
 }

@@ -449,8 +449,8 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
   callSourceOfIncomeApi() async {
     final isSuccess =await AccountDetailsService.saveSourceOfIncome(state.sourceOfIncomeList);
     if(isSuccess != null) {
-      continueToNextStep3(false);
       NavigationService.goBack;
+      continueToNextStep3(false);
       emit(state.copyWith(sourceOfIncomeList: []));
     }
   }

@@ -342,8 +342,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                               ?.isEmpty ==
                                           true)
                                   ? SafeArea(
-                                    child: Expanded(
-                                      child: Column(
+                                    child: Column(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
@@ -390,7 +389,6 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                           ),
                                         ],
                                       ),
-                                    ),
                                   )
                                   : SizedBox.shrink(),
                         ),
@@ -545,7 +543,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
           constraints: BoxConstraints(minWidth: 180.w, maxWidth: 180.w),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(6.r),
-            color: isSelected ? AppColors.primaryColor : null,
+            color: isSelected ? AppColors.newPrimaryColor : null,
           ),
           child: Row(
             children: [

@@ -37,12 +37,12 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 4:
             return RichText(
               text: TextSpan(
-                text: "Almost done—just",
+                text: "Review & Confirm Your",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " check!",
-                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
+                    text: " Tour",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
               ),

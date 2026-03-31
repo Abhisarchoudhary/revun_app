@@ -30,7 +30,6 @@ class WishlistView extends StatefulWidget {
 }
 
 class _WishlistViewState extends State<WishlistView> {
-
   final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
 
   @override
@@ -160,7 +159,8 @@ class _WishlistViewState extends State<WishlistView> {
                                                 NavigationService.navigateTo(
                                                   AppRoutes.wishlistListView,
                                                   arguments: {
-                                                    "title": fullWishList[0].name,
+                                                    "title":
+                                                        fullWishList[0].name,
                                                     "id": fullWishList[0].id,
                                                     "wishListIndex": 0,
                                                   },
@@ -168,11 +168,11 @@ class _WishlistViewState extends State<WishlistView> {
                                               }
                                             },
                                             child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(
-                                                8.r,
-                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.r),
                                               child: Stack(
-                                                alignment: Alignment.bottomCenter,
+                                                alignment:
+                                                    Alignment.bottomCenter,
                                                 children: [
                                                   GridView.builder(
                                                     itemCount: 4,
@@ -195,7 +195,8 @@ class _WishlistViewState extends State<WishlistView> {
                                                                   .count ??
                                                               0)) {
                                                         return Container(
-                                                          height: double.infinity,
+                                                          height:
+                                                              double.infinity,
                                                           color:
                                                               AppColors
                                                                   .lightGrayBorderColor,
@@ -211,9 +212,10 @@ class _WishlistViewState extends State<WishlistView> {
                                                   ClipRRect(
                                                     borderRadius:
                                                         BorderRadius.vertical(
-                                                          bottom: Radius.circular(
-                                                            8.r,
-                                                          ),
+                                                          bottom:
+                                                              Radius.circular(
+                                                                8.r,
+                                                              ),
                                                         ),
                                                     child: BackdropFilter(
                                                       filter: ImageFilter.blur(
@@ -299,13 +301,15 @@ class _WishlistViewState extends State<WishlistView> {
                                                                     true,
                                                               );
                                                           await Future.delayed(
-                                                            Durations.extralong4,
+                                                            Durations
+                                                                .extralong4,
                                                           );
                                                           NavigationService.navigateTo(
                                                             AppRoutes
                                                                 .wishlistListView,
                                                             arguments: {
-                                                              "title": data?.name,
+                                                              "title":
+                                                                  data?.name,
                                                               "id": data?.id,
                                                               "wishListIndex":
                                                                   state
@@ -321,14 +325,15 @@ class _WishlistViewState extends State<WishlistView> {
                                               );
                                             },
                                             child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(
-                                                8.r,
-                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.r),
                                               child: Stack(
-                                                alignment: Alignment.bottomCenter,
+                                                alignment:
+                                                    Alignment.bottomCenter,
                                                 children: [
                                                   Image.asset(
-                                                    ImagePath.createWishlistImage,
+                                                    ImagePath
+                                                        .createWishlistImage,
                                                     height: 173.h,
                                                     fit: BoxFit.fitWidth,
                                                   ),
@@ -359,9 +364,10 @@ class _WishlistViewState extends State<WishlistView> {
                                                   ClipRRect(
                                                     borderRadius:
                                                         BorderRadius.vertical(
-                                                          bottom: Radius.circular(
-                                                            8.r,
-                                                          ),
+                                                          bottom:
+                                                              Radius.circular(
+                                                                8.r,
+                                                              ),
                                                         ),
                                                     child: BackdropFilter(
                                                       filter: ImageFilter.blur(
@@ -376,20 +382,20 @@ class _WishlistViewState extends State<WishlistView> {
                                                             ),
                                                         alignment:
                                                             Alignment.center,
-                                                        decoration: BoxDecoration(
-                                                          color: AppColors
-                                                              .primaryColor
-                                                              .withValues(
-                                                                alpha: 0.3,
-                                                              ),
-                                                        ),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                              color: AppColors
+                                                                  .primaryColor
+                                                                  .withValues(
+                                                                    alpha: 0.3,
+                                                                  ),
+                                                            ),
                                                         child: Text(
                                                           'Create Wishlist',
-                                                          style:
-                                                              AppTextStyleSU.semiBold18(
-                                                                AppColors
-                                                                    .textWhiteColor,
-                                                              ),
+                                                          style: AppTextStyleSU.semiBold18(
+                                                            AppColors
+                                                                .textWhiteColor,
+                                                          ),
                                                           maxLines: 1,
                                                           overflow:
                                                               TextOverflow
@@ -459,11 +465,12 @@ class _WishlistViewState extends State<WishlistView> {
                                         children: [
                                           const Spacer(),
                                           Visibility(
-                                            visible: fullWishList.first.count == 0,
+                                            visible:
+                                                fullWishList.first.count == 0,
                                             child: Text(
                                               "You need to save properties before you can create\n"
-                                                  "a wishlist. Once you’ve saved some, you can\n"
-                                                  "organize them into wishlists.",
+                                              "a wishlist. Once you’ve saved some, you can\n"
+                                              "organize them into wishlists.",
                                               style: AppTextStyleSU.regular16(
                                                 AppColors.subTextColor,
                                               ),
@@ -472,25 +479,34 @@ class _WishlistViewState extends State<WishlistView> {
                                           16.verticalSpace,
                                           GestureDetector(
                                             onTap: () {
-                                              Navigator.popUntil(context, (route) => route.settings.name == AppRoutes.bottomNavigationBarView);
+                                              Navigator.popUntil(
+                                                context,
+                                                (route) =>
+                                                    route.settings.name ==
+                                                    AppRoutes
+                                                        .bottomNavigationBarView,
+                                              );
                                             },
                                             child: Container(
-                                              margin: const EdgeInsets.symmetric(
-                                                horizontal: 16,
-                                              ),
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 16,
+                                                  ),
                                               alignment: Alignment.center,
                                               height: 50.h,
                                               width: double.infinity,
                                               decoration: BoxDecoration(
-                                                color: AppColors.newPrimaryColor,
+                                                color:
+                                                    AppColors.newPrimaryColor,
                                                 borderRadius:
                                                     BorderRadius.circular(16),
                                               ),
                                               child: Text(
                                                 "Browse Properties",
-                                                style: AppTextStyleSU.semiBold18(
-                                                  AppColors.textWhiteColor,
-                                                ),
+                                                style:
+                                                    AppTextStyleSU.semiBold18(
+                                                      AppColors.textWhiteColor,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -508,7 +524,9 @@ class _WishlistViewState extends State<WishlistView> {
                                 bottom: 40.h,
                                 child: GestureDetector(
                                   onTap: () {
-                                    if (state.selectedWishlistItemsList.isEmpty) {
+                                    if (state
+                                        .selectedWishlistItemsList
+                                        .isEmpty) {
                                       ShowAppMessage.showToast(
                                         "Please select at least one wishlist to delete",
                                         type: ToastType.error,
@@ -519,7 +537,8 @@ class _WishlistViewState extends State<WishlistView> {
                                       context: NavigationService.context,
                                       builder:
                                           (context) => DeleteFromWishlistDialog(
-                                            titleText: "Delete Selected Wishlist",
+                                            titleText:
+                                                "Delete Selected Wishlist",
                                             onDeletePressed: () {
                                               context
                                                   .read<WishListCubit>()
@@ -542,8 +561,8 @@ class _WishlistViewState extends State<WishlistView> {
                                     borderRadius: BorderRadius.circular(16.r),
                                     child: BackdropFilter(
                                       filter: ImageFilter.blur(
-                                        sigmaX: 10,
-                                        sigmaY: 10,
+                                        sigmaX: 15,
+                                        sigmaY: 15,
                                       ),
                                       child: Container(
                                         padding: EdgeInsets.symmetric(
@@ -551,7 +570,7 @@ class _WishlistViewState extends State<WishlistView> {
                                           horizontal: 40.w,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: const Color(0x80001D3D),
+                                          color: Color(0xFF3D6195).withValues(alpha: 0.5),
                                           borderRadius: BorderRadius.circular(
                                             16.r,
                                           ),
@@ -566,10 +585,11 @@ class _WishlistViewState extends State<WishlistView> {
                                               height: 16.h,
                                               width: 14.w,
                                               ImagePath.wishlistDeleteIcon,
-                                              colorFilter: const ColorFilter.mode(
-                                                AppColors.textWhiteColor,
-                                                BlendMode.srcIn,
-                                              ),
+                                              colorFilter:
+                                                  const ColorFilter.mode(
+                                                    AppColors.textWhiteColor,
+                                                    BlendMode.srcIn,
+                                                  ),
                                             ),
                                             10.horizontalSpace,
                                             Text(
@@ -614,9 +634,9 @@ class _WishlistViewState extends State<WishlistView> {
               final TextSpan span = TextSpan(
                 text: tabs[index],
                 style:
-                isActive
-                    ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
-                    : AppTextStyleSU.regular16(AppColors.secondaryText),
+                    isActive
+                        ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                        : AppTextStyleSU.regular16(AppColors.secondaryText),
               );
 
               final TextPainter textPainter = TextPainter(
@@ -656,8 +676,8 @@ class _WishlistViewState extends State<WishlistView> {
     );
   }
 
-  Widget _gridView(state, fullWishList) {
-    if (fullWishList.skip(1).length == 0) {
+  Widget _gridView(state, List<AllWishlistData> fullWishList) {
+    if (fullWishList.skip(1).isEmpty) {
       return Container(
         padding: const EdgeInsets.only(top: 55.0),
         alignment: Alignment.center,
@@ -712,40 +732,24 @@ class _WishlistViewState extends State<WishlistView> {
               child: Stack(
                 alignment: Alignment.bottomCenter,
                 children: [
-                  // state.wishListItems[index].name == 'Liked'
-                  //     ? GridView.builder(
-                  //       itemCount: 4,
-                  //       physics: NeverScrollableScrollPhysics(),
-                  //       gridDelegate:
-                  //           SliverGridDelegateWithFixedCrossAxisCount(
-                  //             crossAxisCount: 2,
-                  //             mainAxisSpacing: 5,
-                  //             crossAxisSpacing: 5,
-                  //           ),
-                  //       itemBuilder:
-                  //           (context, index) => Image.asset(
-                  //             // imageList[index],
-                  //             ImagePath.tempPropertyKitchenImage,
-                  //             height: double.infinity,
-                  //             fit: BoxFit.cover,
-                  //           ),
-                  //     )
-                  //     : Image.asset(
-                  //       // tempImage[getRandomBedUpTo3()],
-                  //       state.wishListItems[index].image,
-                  //       height: double.infinity,
-                  //       width: double.infinity,
-                  //       fit: BoxFit.cover,
-                  //     ),
-                  AppCacheImage(
-                    url:
-                        fullWishList[index].properties?.isNotEmpty == true
-                            ? fullWishList[index].properties?.first.thumbnailUrl
-                            : "",
-                    // tempImage[0],
-                    height: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+                  fullWishList[index].properties?.isEmpty == true
+                      ? Image.asset(
+                        tempImage[0],
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                      )
+                      : AppCacheImage(
+                        key:
+                            fullWishList[index].id == null
+                                ? UniqueKey()
+                                : Key(fullWishList[index].id!),
+                        url:
+                            fullWishList[index].properties?.isEmpty == true
+                                ? tempImage[0]
+                                : fullWishList[index].properties?.first,
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
                   ClipRRect(
                     borderRadius: BorderRadius.vertical(
                       bottom: Radius.circular(8.r),
@@ -801,7 +805,8 @@ class _WishlistViewState extends State<WishlistView> {
                               Set<WidgetState> states,
                             ) {
                               if (states.contains(WidgetState.selected)) {
-                                return AppColors.primaryColor; // When selected
+                                return AppColors
+                                    .newPrimaryColor; // When selected
                               }
                               return Colors.white; // When unselected
                             }),
@@ -811,7 +816,7 @@ class _WishlistViewState extends State<WishlistView> {
                                         index,
                                       )
                                       ? Colors.white
-                                      : AppColors.primaryColor,
+                                      : AppColors.newPrimaryColor,
                               width: 1.5,
                             ),
                             shape: RoundedRectangleBorder(

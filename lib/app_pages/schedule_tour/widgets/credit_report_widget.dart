@@ -76,7 +76,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: RichText(
               text: TextSpan(
-                text: "Strengthen Your",
+                text: "Strengthen Your ",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
@@ -211,15 +211,11 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                               ),
                         ),
                       );
-                      // Navigator.of(context).pushNamed(
-                      //   AppRoutes.roommateSourceOfIncomeView,
-                      //   arguments: {"showPopUp": true},
-                      // );
                     } else {
-                      NavigationService.goBack;
                       context.read<ScheduleTourCubit>().continueToNextStep3(
                         false,
                       );
+                      Navigator.pop(context);
                     }
                   },
                 ),
