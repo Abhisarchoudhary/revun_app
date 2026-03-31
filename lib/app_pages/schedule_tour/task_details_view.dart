@@ -7,7 +7,6 @@ class TaskDetailsView extends StatefulWidget {
   // final String? propertyId;
   // final String? tourStatus;
   final String taskId;
-
   // final TaskData taskDetails;
   const TaskDetailsView({super.key, required this.taskId});
 
@@ -28,13 +27,11 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
   final Map<String, BitmapDescriptor> _markerIconCache = {};
 
   bool isFetchingSimilarProperties = false;
-
   // late ScheduleTourState state;
   bool isCompareActive = false;
 
   List<PropertiesListData> compareProperty = [];
   TaskData? taskDetails;
-
   @override
   void initState() {
     super.initState();
@@ -169,12 +166,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                             mapType: MapType.normal,
                             initialCameraPosition: CameraPosition(
                               target: LatLng(
-                                double.parse(
-                                  taskDetails?.latitude ?? "62.393303",
-                                ),
-                                double.parse(
-                                  taskDetails?.longitude ?? "-96.8181455",
-                                ),
+                            double.parse(taskDetails?.latitude ?? "62.393303"),
+                    double.parse(taskDetails?.longitude ?? "-96.8181455"),
                               ),
                               zoom: 15, // Increased zoom for better visibility
                             ),
@@ -1297,7 +1290,6 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
 
 class _BottomTaskButton extends StatelessWidget {
   final TaskData taskDetails;
-
   const _BottomTaskButton({super.key, required this.taskDetails});
 
   @override

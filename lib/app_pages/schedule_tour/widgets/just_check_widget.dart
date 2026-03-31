@@ -2,7 +2,6 @@ part of '../schedule_tour_view.dart';
 
 class JustCheckWidget extends StatelessWidget {
   const JustCheckWidget({super.key, required this.useThreeStep, this.tourId});
-
   final bool useThreeStep;
   final String? tourId;
 
@@ -67,7 +66,7 @@ class JustCheckWidget extends StatelessWidget {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  24.verticalSpace,
+                  12.verticalSpace,
                   Row(
                     children: [
                       SvgIcon(
@@ -139,25 +138,20 @@ class JustCheckWidget extends StatelessWidget {
                           right: 0,
                           child: ClipRRect(
                             child: BackdropFilter(
-                              filter: ImageFilter.blur(
-                                sigmaX: 7.1,
-                                sigmaY: 7.1,
-                              ),
+                              filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 16,
                                   vertical: 10,
                                 ),
                                 width: MediaQuery.of(context).size.width,
-                                decoration: BoxDecoration(
-                                  color: AppColors.iconOverlayColor,
-                                ),
+                                decoration: BoxDecoration(color: AppColors.iconOverlayColor),
                                 child: Row(
                                   children: [
                                     Align(
                                       alignment: Alignment.topRight,
                                       child: Text(
-                                        "\$${data?.price ?? ''}",
+                                        "\$${data?.price??''}",
                                         // "\$${NumberFormat('#,###').format(data.price)}",
                                         style: AppTextStyleSU.semiBold24(
                                           AppColors.textWhiteColor,
@@ -172,9 +166,7 @@ class JustCheckWidget extends StatelessWidget {
                                     ),
                                     4.horizontalSpace,
                                     Text(
-                                      removeTrailingZeros(
-                                        data?.bedrooms.toString(),
-                                      ),
+                                      removeTrailingZeros(data?.bedrooms.toString()),
                                       style: AppTextStyleSU.regular18(
                                         AppColors.textWhiteColor,
                                       ),
@@ -187,9 +179,7 @@ class JustCheckWidget extends StatelessWidget {
                                     ),
                                     4.horizontalSpace,
                                     Text(
-                                      removeTrailingZeros(
-                                        data?.bathrooms.toString(),
-                                      ),
+                                      removeTrailingZeros(data?.bathrooms.toString()),
                                       style: AppTextStyleSU.regular18(
                                         AppColors.textWhiteColor,
                                       ),
@@ -204,10 +194,7 @@ class JustCheckWidget extends StatelessWidget {
                     ),
                   ),
                   24.verticalSpace,
-                  Text(
-                    "Location details:",
-                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                  ),
+                  Text("Location details:",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
                   12.verticalSpace,
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,10 +223,7 @@ class JustCheckWidget extends StatelessWidget {
                     ],
                   ),
                   24.verticalSpace,
-                  Text(
-                    "Meeting with:",
-                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                  ),
+                  Text("Meeting with:",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
                   12.verticalSpace,
                   Row(
                     children: [
@@ -292,11 +276,7 @@ class JustCheckWidget extends StatelessWidget {
                         ],
                       ),
                       const Spacer(),
-                      Image.asset(
-                        "assets/images/move_smart_rentals.png",
-                        width: 48,
-                        height: 48,
-                      ),
+                      Image.asset("assets/images/move_smart_rentals.png", width: 48, height: 48,),
                     ],
                   ),
                   10.verticalSpace,
@@ -360,22 +340,16 @@ class _Dialog extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   RichText(
-                    text: TextSpan(
-                      text: "Tour Scheduled ",
-                      style: AppTextStyleSU.semiBold20(
-                        AppColors.primaryText,
-                        textHeight: 20 / 16,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: "Successfully!",
-                          style: AppTextStyleSU.semiBold20(
+                    text: TextSpan(text: "Tour Scheduled ",
+                    style: AppTextStyleSU.semiBold20(
+                      AppColors.primaryText,
+                      textHeight: 20 / 16,
+                    ), children: [
+                      TextSpan(text: "Successfully!", style: AppTextStyleSU.semiBold20(
                             AppColors.newPrimaryColor,
                             textHeight: 20 / 16,
-                          ),
-                        ),
-                      ],
-                    ),
+                          ))
+                        ])
                   ),
                   24.verticalSpace,
                   ClipRRect(
@@ -393,15 +367,15 @@ class _Dialog extends StatelessWidget {
                   24.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text: "Confirm your tour within 24 hours",
+                      text:
+                          "Confirm your tour within 24 hours",
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                       children: [
                         TextSpan(
-                          text:
-                              " of the scheduled time to avoid cancellation.\n\n",
+                          text: " of the scheduled time to avoid cancellation.\n\n",
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -450,9 +424,7 @@ class _Dialog extends StatelessWidget {
                             },
                             height: 50.h,
                             text: "Tour Details",
-                            fontStyle: AppTextStyleSU.semiBold16(
-                              AppColors.primaryColor,
-                            ),
+                            fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),
@@ -466,9 +438,7 @@ class _Dialog extends StatelessWidget {
                             },
                             height: 50.h,
                             text: "Done",
-                            fontStyle: AppTextStyleSU.semiBold16(
-                              AppColors.newPrimaryColor,
-                            ),
+                            fontStyle: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
                             borderRadius: BorderRadius.circular(16.r),
                           ),
                         ),

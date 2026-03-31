@@ -568,11 +568,6 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                     ),
                   ),
                 ),
-                // suffixIcon: SizedBox(
-                //   height: 16.h,
-                //   width: 16.w,
-                //   child: Icon(Icons.keyboard_arrow_down),
-                // ),
                 onTap: () {
                   context.read<ScheduleTourCubit>().selectPreferredMoveInDate(
                     context,
@@ -602,14 +597,14 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                       final isEnabled = state.preferredMoveInDate != null;
                       context.read<ScheduleTourCubit>().validateAndShowError();
                       if (isEnabled) {
-                        // context.read<ScheduleTourCubit>().continueToNextStep3(
-                        //   false,
-                        // );
                         try {
                           // AppDialogLoader.show();
                           AccountInfoResponse? data =
                               await AccountDetailsService.getAccountInformation();
                           if (data != null) {
+                            // AppDialogLoader.hide();
+
+
                             if (data.data?.sourceOfIncome?.isNotEmpty == true) {
                               context
                                   .read<ScheduleTourCubit>()

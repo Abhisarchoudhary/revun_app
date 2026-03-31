@@ -26,6 +26,7 @@ import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
+import 'package:rypm_app/common_widget/app_dialog_loader.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
