@@ -54,10 +54,21 @@ class CancelConfirmDialog extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       24.horizontalSpace,
-                      Text(
-                        "Tour Canceled",
-                        textAlign: TextAlign.center,
-                        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                      RichText(
+                        text: TextSpan(
+                          text: "Tour ",
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.primaryText,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: "Canceled",
+                              style: AppTextStyleSU.semiBold24(
+                                AppColors.errorColor,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       GestureDetector(
                         onTap: () {
@@ -79,7 +90,7 @@ class CancelConfirmDialog extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8.0),
                     child: Text(
-                      "No worries—your tour is off the calendar.\nFeel free to reschedule whenever you're ready.",
+                      "Your tour has been canceled. You can reschedule anytime.",
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
@@ -88,38 +99,22 @@ class CancelConfirmDialog extends StatelessWidget {
                     ),
                   ),
                   24.verticalSpace,
-                  TourListWidget(tour: tour,showTourLabel: true,),
+                  TourListWidget(
+                    tour: tour,
+                    showTourLabel: false,
+                    showLabel: false,
+                  ),
                   16.verticalSpace,
                   Row(
                     children: [
-                      // GestureDetector(
-                      //   onTap: firstButtonTap,
-                      //   child: Container(
-                      //     height: 50.h,
-                      //     padding: EdgeInsets.symmetric(horizontal: 14.w),
-                      //     decoration: BoxDecoration(
-                      //       color: AppColors.textWhiteColor,
-                      //       borderRadius: BorderRadius.circular(16.r),
-                      //       border: Border.all(
-                      //         color: AppColors.primaryText,
-                      //         width: 1.5,
-                      //       ),
-                      //     ),
-                      //     child: Center(
-                      //       child: Text(
-                      //         "Reschedule",
-                      //         style: AppTextStyleSU.semiBold16(
-                      //           AppColors.primaryText,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      // 16.horizontalSpace,
                       Expanded(
-                        child: AppCommonTextButton(text: "Browse more listings", onPressed: secondButtonTap,fontStyle: AppTextStyleSU.semiBold16(
-                          AppColors.primaryText,
-                        ),),
+                        child: AppCommonTextButton(
+                          text: "Browse more listings",
+                          onPressed: secondButtonTap,
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.newPrimaryColor,
+                          ),
+                        ),
                       ),
                     ],
                   ),

@@ -32,7 +32,6 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:intl/intl.dart' as intl;
 
 part 'widgets/calendar_map_widget.dart';
 part 'widgets/empty_tour_list_widget.dart';
@@ -196,83 +195,9 @@ class _YourTourViewState extends State<YourTourView> {
         ),
         body: BlocBuilder<YourTourCubit, YourTourState>(
           builder: (context, state) {
-            var tourList = state.tourAndTaskResponse?.data?.tours ?? [];
-            var taskList = state.tourAndTaskResponse?.data?.tasks ?? [];
-            // 🧮 Apply filter to both lists
-            switch (state.selectedFilter) {
-              case TourAndTaskFilter.scheduled:
-                tourList =
-                    tourList
-                        .where(
-                          (t) =>
-                              t.propertyScheduleStatus ==
-                              PropertyScheduleStatus.pending,
-                        )
-                        .toList();
-                taskList =
-                    taskList
-                        .where(
-                          (t) =>
-                              t.status?.toLowerCase() ==
-                              PropertyScheduleStatus.pending.name,
-                        )
-                        .toList();
-                break;
-              // case TourAndTaskFilter.confirmed:
-              //   tourList = tourList.where((t) => t.propertyScheduleStatus == PropertyScheduleStatus.confirmed).toList();
-              //   taskList = taskList.where((t) => t.status?.toLowerCase() == PropertyScheduleStatus.confirmed.name).toList();
-              //   break;
-              case TourAndTaskFilter.canceled:
-                tourList =
-                    tourList
-                        .where(
-                          (t) =>
-                              t.propertyScheduleStatus ==
-                              PropertyScheduleStatus.cancelled,
-                        )
-                        .toList();
-                taskList =
-                    taskList
-                        .where(
-                          (t) =>
-                              t.status?.toLowerCase() ==
-                              PropertyScheduleStatus.cancelled.name,
-                        )
-                        .toList();
-                break;
-              case TourAndTaskFilter.completed:
-                tourList =
-                    tourList
-                        .where(
-                          (t) =>
-                              t.propertyScheduleStatus ==
-                              PropertyScheduleStatus.completed,
-                        )
-                        .toList();
-                taskList =
-                    taskList
-                        .where(
-                          (t) =>
-                              t.status?.toLowerCase() ==
-                              PropertyScheduleStatus.completed.name,
-                        )
-                        .toList();
-                break;
-              case TourAndTaskFilter.all:
-                break;
-            }
-
-            // 🧩 Combine into one list
-            final combinedList = [
-              ...tourList.map(
-                (t) => {'date': t.date!, 'isTask': false, 'data': t},
-              ),
-              ...taskList.map(
-                (t) => {'date': t.date!, 'isTask': true, 'data': t},
-              ),
-            ];
-
-            // 🕒 Sort by date
+            List<Map<String, dynamic>> combinedList = _getCombinedTourTaskList(
+              state,
+            );
             combinedList.sort(
               (a, b) =>
                   (a['date'] as DateTime).compareTo(b['date'] as DateTime),
@@ -440,29 +365,12 @@ class _YourTourViewState extends State<YourTourView> {
                           }),
                         ),
                       ),
+
                     // CalendarMapWidget(),
-                    if (_visibleDate != null && combinedList.isNotEmpty)
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 8.h,
-                        ),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            DateFormat(
-                              'EEEE, d MMM',
-                            ).format(_visibleDate ?? DateTime.now()),
-                            style: AppTextStyleSU.semiBold20(
-                              AppColors.primaryText,
-                            ),
-                          ),
-                        ),
-                      ),
                     Expanded(
                       child: ListView(
                         shrinkWrap: true,
-                        physics: const BouncingScrollPhysics(),
+                        physics: const AlwaysScrollableScrollPhysics(),
                         padding: EdgeInsets.only(bottom: 24, top: 12),
                         // controller: scrollController,
                         controller: _sheetScrollController,
@@ -626,6 +534,77 @@ class _YourTourViewState extends State<YourTourView> {
     );
   }
 
+  List<Map<String, dynamic>> _getCombinedTourTaskList(YourTourState state) {
+    var tourList = state.tourAndTaskResponse?.data?.tours ?? [];
+    var taskList = state.tourAndTaskResponse?.data?.tasks ?? [];
+    // 🧮 Apply filter to both lists
+    switch (state.selectedFilter) {
+      case TourAndTaskFilter.scheduled:
+        tourList =
+            tourList
+                .where(
+                  (t) =>
+                      t.propertyScheduleStatus ==
+                      PropertyScheduleStatus.pending,
+                )
+                .toList();
+        taskList =
+            taskList
+                .where(
+                  (t) =>
+                      t.status?.toLowerCase() ==
+                      PropertyScheduleStatus.pending.name,
+                )
+                .toList();
+        break;
+      case TourAndTaskFilter.canceled:
+        tourList =
+            tourList
+                .where(
+                  (t) =>
+                      t.propertyScheduleStatus ==
+                      PropertyScheduleStatus.cancelled,
+                )
+                .toList();
+        taskList =
+            taskList
+                .where(
+                  (t) =>
+                      t.status?.toLowerCase() ==
+                      PropertyScheduleStatus.cancelled.name,
+                )
+                .toList();
+        break;
+      case TourAndTaskFilter.completed:
+        tourList =
+            tourList
+                .where(
+                  (t) =>
+                      t.propertyScheduleStatus ==
+                      PropertyScheduleStatus.completed,
+                )
+                .toList();
+        taskList =
+            taskList
+                .where(
+                  (t) =>
+                      t.status?.toLowerCase() ==
+                      PropertyScheduleStatus.completed.name,
+                )
+                .toList();
+        break;
+      case TourAndTaskFilter.all:
+        break;
+    }
+
+    List<Map<String, dynamic>> combinedList = [
+      ...tourList.map((t) => {'date': t.date!, 'isTask': false, 'data': t}),
+      ...taskList.map((t) => {'date': t.date!, 'isTask': true, 'data': t}),
+    ];
+
+    return combinedList;
+  }
+
   Widget _toursList(combinedList) {
     return ListView.builder(
       physics: NeverScrollableScrollPhysics(),
@@ -679,21 +658,6 @@ class _YourTourViewState extends State<YourTourView> {
               ),
               16.verticalSpace,
             ],
-            // if (showDateHeader) ...[
-            //   Padding(
-            //     padding: EdgeInsets.symmetric(
-            //       horizontal: 16.w,
-            //     ),
-            //     child: Text(
-            //       formattedDate,
-            //       style:
-            //       AppTextStyleSU.semiBold20(
-            //         AppColors.primaryText,
-            //       ),
-            //     ),
-            //   ),
-            //   16.verticalSpace,
-            // ],
             GestureDetector(
               onTap: () {
                 if (isTask) {
@@ -707,13 +671,6 @@ class _YourTourViewState extends State<YourTourView> {
                   );
                 } else {
                   final tourData = data as Tour;
-                  // NavigationService.navigateTo(
-                  //   AppRoutes.propertyDetailsView,
-                  //   arguments: {
-                  //     "scheduled": data,
-                  //     "id": (data as Tour).propertyId,
-                  //   },
-                  // );
                   print("tour icon ==> ${tourData.id}");
                   if (tourData.propertyScheduleStatus ==
                       PropertyScheduleStatus.completed) {

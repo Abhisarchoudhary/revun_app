@@ -51,7 +51,7 @@ class CancelShowingDialog extends StatelessWidget {
                     children: [
                       20.horizontalSpace,
                       Text(
-                        "Change of plans?",
+                        "Reschedule instead?",
                         textAlign: TextAlign.center,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.primaryText,
@@ -78,7 +78,7 @@ class CancelShowingDialog extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      "We get it! Would you like to reschedule instead of canceling?",
+                      "Would you like to reschedule this tour instead of canceling?",
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
@@ -89,39 +89,26 @@ class CancelShowingDialog extends StatelessWidget {
                   24.verticalSpace,
                   Row(
                     children: [
-                      // GestureDetector(
-                      //   onTap: cancelAnywayTap,
-                      //   child: Container(
-                      //     height: 44.h,
-                      //     padding: EdgeInsets.symmetric(horizontal: 14.w),
-                      //     decoration: BoxDecoration(
-                      //       color: AppColors.textWhiteColor,
-                      //       borderRadius: BorderRadius.circular(16.r),
-                      //       border: Border.all(
-                      //         color: AppColors.primaryText,
-                      //         width: 1.5,
-                      //       ),
-                      //     ),
-                      //     child: Center(
-                      //       child: Text(
-                      //         "Cancel Anyway",
-                      //         style: AppTextStyleSU.semiBold16(
-                      //           AppColors.primaryText,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
                       Expanded(
-                        child: AppCommonTextButton(text: "Cancel Anyway", onPressed: cancelAnywayTap,
-                          fontStyle: AppTextStyleSU.regular16(AppColors.errorTextColor),
+                        child: AppCommonTextButton(
+                          text: "Cancel Anyway",
+                          onPressed: cancelAnywayTap,
+                          fontStyle: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                          ),
                         ),
                       ),
                       Expanded(
                         child: AppCommonTextButton(
-                          padding: EdgeInsets.symmetric(horizontal: 15.w,vertical: 13.h),
-                          text: "Reschedule Tour", onPressed: rescheduleTap,
-                          fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 15.w,
+                            vertical: 13.h,
+                          ),
+                          text: "Reschedule Tour",
+                          onPressed: rescheduleTap,
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.newPrimaryColor,
+                          ),
                         ),
                       ),
                     ],

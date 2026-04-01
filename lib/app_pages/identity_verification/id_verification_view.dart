@@ -322,6 +322,7 @@ import 'package:rypm_app/utils/svg_icon.dart';
 
 class IDVerificationView extends StatefulWidget {
   final bool isFrontSide;
+
   const IDVerificationView({super.key, required this.isFrontSide});
 
   @override
@@ -402,15 +403,6 @@ class _IDVerificationViewState extends State<IDVerificationView>
 
       final detectedBox = objects.first.boundingBox;
       final imageSize = Size(image.width.toDouble(), image.height.toDouble());
-      // final transformedBox = _transformRectToScreen(detectedBox, previewSize!, imageSize);
-      //
-      // final isInside = targetFrameRect != null &&
-      //     targetFrameRect!.contains(transformedBox.topLeft) &&
-      //     targetFrameRect!.contains(transformedBox.bottomRight);
-
-      // if (isInside) {
-      //   targetFrameRect = transformedBox;
-      // }
 
       final transformedBox = _transformRectToScreen(
         detectedBox,
@@ -433,14 +425,6 @@ class _IDVerificationViewState extends State<IDVerificationView>
       final isSizeValid = coverageRatio >= minBoundingBoxCoverageRatio;
 
       final isInside = insideFrame && isSizeValid;
-
-      // if (isInside) {
-      //   targetFrameRect = transformedBox;
-      // }
-      print('Image size: ${image.width}x${image.height}');
-      print('Preview size: ${previewSize?.width}x${previewSize?.height}');
-      print('Screen size: ${MediaQuery.of(context).size}');
-      print("isInside ==> $isInside");
 
       setState(() {
         isCardDetected = isInside;
@@ -526,24 +510,26 @@ class _IDVerificationViewState extends State<IDVerificationView>
     // Load image into memory
     File? croppedImage = await _cropImage(File(file.path));
     if (croppedImage == null) return;
-    await Navigator.push(context,
-        MaterialPageRoute(builder: (context) =>
-            CommonCropperPage(
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (context) => CommonCropperPage(
               originalFile: File(croppedImage.path),
               isFront: true,
               onUploadPress: (file) {
-                context.read<IdentityCubit>().uploadImage(file, widget.isFrontSide);
+                context.read<IdentityCubit>().uploadImage(
+                  file,
+                  widget.isFrontSide,
+                );
                 Navigator.pop(context, file);
                 NavigationService.navigateTo(
                   AppRoutes.idUploadView,
-                  arguments: {
-                    'isMultiple': true,
-                    'idName': "",
-                  },
+                  arguments: {'isMultiple': true, 'idName': ""},
                 );
               },
             ),
-        )
+      ),
     );
     // Navigator.pop(NavigationService.context, croppedFile);
   }
@@ -650,7 +636,9 @@ class _IDVerificationViewState extends State<IDVerificationView>
                         const Spacer(),
                         Text(
                           widget.isFrontSide ? 'Front side' : 'Back side',
-                          style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.textWhiteColor,
+                          ),
                         ),
                         const Spacer(),
                         const SizedBox(width: 24),
@@ -665,9 +653,7 @@ class _IDVerificationViewState extends State<IDVerificationView>
                       right: 20,
                       child: Container(
                         width: double.infinity,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 22.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 22.w),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(24.r),
@@ -795,8 +781,10 @@ class _IDVerificationViewState extends State<IDVerificationView>
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  SvgPicture.asset(widget.isFrontSide
-                                      ? ImagePath.identityCardIcon : ImagePath.uploadBackIcon,
+                                  SvgPicture.asset(
+                                    widget.isFrontSide
+                                        ? ImagePath.identityCardIcon
+                                        : ImagePath.uploadBackIcon,
                                     height: 18.h,
                                     width: 22.w,
                                     fit: BoxFit.fitWidth,
@@ -821,23 +809,25 @@ class _IDVerificationViewState extends State<IDVerificationView>
                               //     textHeight: 1.5,
                               //   ),
                               // ),
-                              RichText(text: TextSpan(
-                                text: "Place your ID in the center of the frame, ensure good lighting, and tap ",
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.primaryText,
-                                  textHeight: 1.5,
-                                ),
-                                children: [
-                                  TextSpan(
-                                    text: "Capture.",
-                                    style: AppTextStyleSU.semiBold16(
-                                      AppColors.primaryColor,
-                                      textHeight: 1.5,
-                                    ),
+                              RichText(
+                                text: TextSpan(
+                                  text:
+                                      "Place your ID in the center of the frame, ensure good lighting, and tap ",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                    textHeight: 1.5,
                                   ),
-                                ],
+                                  children: [
+                                    TextSpan(
+                                      text: "Capture.",
+                                      style: AppTextStyleSU.semiBold16(
+                                        AppColors.primaryColor,
+                                        textHeight: 1.5,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                              )
                             ],
                           ),
                         ),
@@ -855,13 +845,13 @@ class _IDVerificationViewState extends State<IDVerificationView>
                           source: ImageSource.gallery,
                         );
                         if (image != null) {
-                          context.read<IdentityCubit>().uploadImage(File(image.path??''), widget.isFrontSide);
+                          context.read<IdentityCubit>().uploadImage(
+                            File(image.path ?? ''),
+                            widget.isFrontSide,
+                          );
                           NavigationService.navigateTo(
                             AppRoutes.idUploadView,
-                            arguments: {
-                              'isMultiple': true,
-                              'idName': "",
-                            },
+                            arguments: {'isMultiple': true, 'idName': ""},
                           );
                           // Navigator.pop(context, File(image.path));
                         }
@@ -878,11 +868,22 @@ class _IDVerificationViewState extends State<IDVerificationView>
                     right: 24.w,
                     child: InkWell(
                       onTap: () async {
-                        FilePickerResult? result = await FilePicker.platform.pickFiles(
-                          allowMultiple: false,
-                          type: FileType.custom,
-                          allowedExtensions: [ 'jpg', 'jpeg', 'png', 'heic', 'heif', 'bmp', 'gif', 'tiff', 'tif'],
-                        );
+                        FilePickerResult? result = await FilePicker.platform
+                            .pickFiles(
+                              allowMultiple: false,
+                              type: FileType.custom,
+                              allowedExtensions: [
+                                'jpg',
+                                'jpeg',
+                                'png',
+                                'heic',
+                                'heif',
+                                'bmp',
+                                'gif',
+                                'tiff',
+                                'tif',
+                              ],
+                            );
                         if (result?.files.isNotEmpty == true) {
                           // await Navigator.push(context,
                           //     MaterialPageRoute(builder: (context) =>
@@ -903,14 +904,14 @@ class _IDVerificationViewState extends State<IDVerificationView>
                           //         ),
                           //     )
                           // );
-                          context.read<IdentityCubit>().uploadImage(File(result?.files.first.path??''), widget.isFrontSide);
+                          context.read<IdentityCubit>().uploadImage(
+                            File(result?.files.first.path ?? ''),
+                            widget.isFrontSide,
+                          );
                           // Navigator.pop(context, file);
                           NavigationService.navigateTo(
                             AppRoutes.idUploadView,
-                            arguments: {
-                              'isMultiple': true,
-                              'idName': "",
-                            },
+                            arguments: {'isMultiple': true, 'idName': ""},
                           );
                           // if (croppedFile == null) return;
                           // Navigator.pop(context, File(croppedFile));

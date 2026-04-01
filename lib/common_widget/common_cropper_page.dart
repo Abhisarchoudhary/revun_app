@@ -35,7 +35,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
   bool isProcessing = false;
 
   Future<void> _cropAndReturn() async {
-    if(!isCropImage) {
+    if (!isCropImage) {
       widget.onUploadPress(widget.originalFile);
       return;
     }
@@ -150,7 +150,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
               "perfectly within the lines for an accurate capture.",
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
-                Color(0xFFA7BBCE),
+                AppColors.subTextColor,
                 textHeight: 1.25,
               ),
             ),
@@ -166,8 +166,11 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
                 onPressed: _cropAndReturn,
                 isLoading: isProcessing,
                 width: double.infinity,
+                backgroundColor: AppColors.newPrimaryColor,
+                borderColor: Colors.transparent,
               ),
-            ) /*Container(
+            ),
+            /*Container(
               margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               width: double.infinity,
               child: ElevatedButton(
@@ -186,7 +189,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
                   style: TextStyle(fontSize: 18, color: Colors.white),
                 ),
               ),
-            )*/,
+            )*/
           ),
         ],
       ),
@@ -198,10 +201,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          // color: Colors.grey.shade200,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(shape: BoxShape.circle),
         child: SvgIcon(
           assetPath: icon,
           color: AppColors.primaryColor,

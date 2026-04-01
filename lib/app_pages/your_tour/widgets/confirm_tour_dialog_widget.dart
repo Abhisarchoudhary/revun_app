@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ConfirmTourDialogWidget extends StatelessWidget {
   final bool isFromPropertyDetails;
+
   const ConfirmTourDialogWidget({
     super.key,
     this.isFromPropertyDetails = false,
@@ -35,33 +36,24 @@ class ConfirmTourDialogWidget extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: RichText(
-                      textAlign: TextAlign.center,
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "verify",
-                            style: AppTextStyleSU.semiBold20(
-                              AppColors.primaryText,
-                              textHeight: 1.20,
-                            ),
-                          ),
-                          TextSpan(
-                            text: " your profile",
-                            style: AppTextStyleSU.regular20(
-                              AppColors.primaryText,
-                              textHeight: 1.20,
-                            ),
-                          ),
-                        ],
-                        text: "To confirm the tour we will need you to ",
-                        style: AppTextStyleSU.regular20(
-                          AppColors.primaryText,
-                          textHeight: 1.20,
-                        ),
+                  RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: "Verify Your Identity To Continue\n\n",
+                      style: AppTextStyleSU.semiBold20(
+                        AppColors.primaryText,
+                        textHeight: 1.20,
                       ),
+                      children: [
+                        TextSpan(
+                          text:
+                              "For everyone’s safety, identity verification is required.",
+                          style: AppTextStyleSU.regular20(
+                            AppColors.primaryText,
+                            textHeight: 1.20,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   40.verticalSpace,
@@ -70,7 +62,7 @@ class ConfirmTourDialogWidget extends StatelessWidget {
                     height: 144.h,
                     width: 144.w,
                   ),
-                  24.verticalSpace,
+                  40.verticalSpace,
                   Row(
                     children: [
                       Expanded(
@@ -84,7 +76,6 @@ class ConfirmTourDialogWidget extends StatelessWidget {
                         ),
                       ),
                       Expanded(
-                        flex: 2,
                         child: AppCommonTextButton(
                           borderRadius: BorderRadius.circular(16.r),
                           text: "Verify Now",

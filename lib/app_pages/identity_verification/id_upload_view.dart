@@ -19,6 +19,7 @@ import 'package:rypm_app/utils/svg_icon.dart';
 class IdUploadView extends StatelessWidget {
   final bool isMultipleUpload;
   final String idName;
+
   const IdUploadView({
     super.key,
     required this.isMultipleUpload,
@@ -42,9 +43,13 @@ class IdUploadView extends StatelessWidget {
                 Column(
                   children: [
                     Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16.r),
-                        border: state.frontSideImage != null ? null : Border.all(color: AppColors.fieldBorderColor),
+                        border:
+                            state.frontSideImage != null
+                                ? null
+                                : Border.all(color: AppColors.fieldBorderColor),
                       ),
                       child:
                           state.frontSideImage != null
@@ -75,8 +80,11 @@ class IdUploadView extends StatelessWidget {
                                             vertical: 15.h,
                                           ),
                                           decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
-                                            color: AppColors.primaryColor.withOpacity(.3),
+                                            borderRadius: BorderRadius.vertical(
+                                              bottom: Radius.circular(16.r),
+                                            ),
+                                            color: AppColors.primaryColor
+                                                .withOpacity(.3),
                                           ),
                                           child: Row(
                                             children: [
@@ -84,8 +92,7 @@ class IdUploadView extends StatelessWidget {
                                                 "Government ID (Front side)",
                                                 style:
                                                     AppTextStyleSU.semiBold16(
-                                                      AppColors
-                                                          .textWhiteColor,
+                                                      AppColors.textWhiteColor,
                                                     ),
                                               ),
                                             ],
@@ -97,8 +104,7 @@ class IdUploadView extends StatelessWidget {
                                 ),
                               )
                               : InkWell(
-                                onTap:
-                                    () => identityCubit.idVerification(),
+                                onTap: () => identityCubit.idVerification(),
                                 child: Padding(
                                   padding: EdgeInsets.all(20.h),
                                   child: Column(
@@ -156,10 +162,9 @@ class IdUploadView extends StatelessWidget {
                                               // Optional spacing between title and subtitle
                                               Text(
                                                 "PDF, JPEG or PNG only",
-                                                style:
-                                                    AppTextStyleSU.regular14(
-                                                      AppColors.primaryColor,
-                                                    ),
+                                                style: AppTextStyleSU.regular14(
+                                                  AppColors.primaryColor,
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -176,31 +181,42 @@ class IdUploadView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: () => showDialog(
-                              context: context,
-                              builder: (context,) => CustomConfirmDialog(
-                                title: "Replace this item?",
-                                description: "Are you sure you want to replace this item?",
-                                confirmText: "Replace",
-                                onConfirm: () {
-                                  identityCubit.removeFrontSideImage();
-                                  NavigationService.goBack;
-                                  identityCubit.idVerification();
-                                },
-                                cancelText: "Cancel",
-                                onCancel: () => NavigationService.goBack,
-                              ),
-                            ),
+                            onTap:
+                                () => showDialog(
+                                  context: context,
+                                  builder:
+                                      (context) => CustomConfirmDialog(
+                                        title: "Replace this item?",
+                                        description:
+                                            "Are you sure you want to replace this item?",
+                                        confirmText: "Replace",
+                                        confirmTextColor:
+                                            AppColors.primaryColor,
+                                        onConfirm: () {
+                                          identityCubit.removeFrontSideImage();
+                                          NavigationService.goBack;
+                                          identityCubit.idVerification();
+                                        },
+                                        cancelText: "Cancel",
+                                        onCancel:
+                                            () => NavigationService.goBack,
+                                      ),
+                                ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 SvgPicture.asset(
                                   ImagePath.docReplaceIcon,
-                                  height: 24.h,
-                                  width: 24.h,
+                                  height: 20.h,
+                                  width: 20.h,
                                 ),
                                 4.horizontalSpace,
-                                Text("Replace",style: AppTextStyleSU.regular18(AppColors.primaryColor),)
+                                Text(
+                                  "Replace",
+                                  style: AppTextStyleSU.regular18(
+                                    AppColors.primaryColor,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -216,7 +232,12 @@ class IdUploadView extends StatelessWidget {
                                 width: 24.h,
                               ),
                               4.horizontalSpace,
-                              Text("Download",style: AppTextStyleSU.semiBold18(AppColors.primaryText),)
+                              Text(
+                                "Download",
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.primaryText,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -225,29 +246,80 @@ class IdUploadView extends StatelessWidget {
                     32.verticalSpace,
                     Visibility(
                       visible:
-                          (state.frontSideImage != null &&
-                              isMultipleUpload) ||
+                          (state.frontSideImage != null && isMultipleUpload) ||
                           (isMultipleUpload && state.backSideImage != null),
                       child: Container(
-                        height: 230.h,
+                        height: 204.h,
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
                         decoration: BoxDecoration(
                           color: AppColors.dividerColor,
                           borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(
-                            color: AppColors.fieldBorderColor,
-                          ),
+                          border: Border.all(color: AppColors.fieldBorderColor),
                         ),
                         child:
-                            state.backSideImage != null
-                                ? ClipRRect(
-                              borderRadius: BorderRadius.circular(16.r),
-                              child: Column(
-                                children: [
-                                  Stack(
+                            state.backSideImage == null
+                                ? InkWell(
+                                  onTap: () => identityCubit.idVerification(),
+                                  child: Padding(
+                                    padding: EdgeInsets.all(16.h),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "Back Side",
+                                          style: AppTextStyleSU.semiBold16(
+                                            AppColors.primaryColor,
+                                          ),
+                                        ),
+                                        11.verticalSpace,
+                                        Align(
+                                          alignment: Alignment.center,
+                                          child: SvgPicture.asset(
+                                            ImagePath.uploadBackIcon,
+                                            height: 80.h,
+                                            width: 101.w,
+                                          ),
+                                        ),
+                                        17.verticalSpace,
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Align(
+                                              alignment: Alignment.center,
+                                              child: Text(
+                                                "Upload or scan Government ID",
+                                                style:
+                                                    AppTextStyleSU.semiBold16(
+                                                      AppColors.primaryColor,
+                                                    ),
+                                              ),
+                                            ),
+                                            8.verticalSpace,
+                                            Text(
+                                              "PDF, JPEG or PNG only",
+                                              style: AppTextStyleSU.regular16(
+                                                AppColors.primaryColor,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                                : ClipRRect(
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  child: Stack(
                                     alignment: Alignment.bottomCenter,
                                     children: [
                                       ClipRRect(
-                                        borderRadius: BorderRadius.circular(16.r),
+                                        borderRadius: BorderRadius.circular(
+                                          16.r,
+                                        ),
                                         child: Image.file(
                                           state.backSideImage!,
                                           fit: BoxFit.fill,
@@ -268,18 +340,24 @@ class IdUploadView extends StatelessWidget {
                                               vertical: 15.h,
                                             ),
                                             decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
-                                              color: AppColors.primaryColor.withOpacity(.3),
+                                              borderRadius:
+                                                  BorderRadius.vertical(
+                                                    bottom: Radius.circular(
+                                                      16.r,
+                                                    ),
+                                                  ),
+                                              color: AppColors.primaryColor
+                                                  .withOpacity(.3),
                                             ),
                                             child: Row(
                                               children: [
                                                 Text(
                                                   "Government ID (Back side)",
                                                   style:
-                                                  AppTextStyleSU.semiBold16(
-                                                    AppColors
-                                                        .textWhiteColor,
-                                                  ),
+                                                      AppTextStyleSU.semiBold16(
+                                                        AppColors
+                                                            .textWhiteColor,
+                                                      ),
                                                 ),
                                               ],
                                             ),
@@ -287,62 +365,6 @@ class IdUploadView extends StatelessWidget {
                                         ),
                                       ),
                                     ],
-                                  ),
-                                  16.verticalSpace,
-                                ],
-                              ),
-                            )
-                                : InkWell(
-                                  onTap:
-                                      () => identityCubit.idVerification(),
-                                  child: Padding(
-                                    padding: EdgeInsets.all(16.h),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Back Side",
-                                          style: AppTextStyleSU.semiBold16(
-                                            AppColors.primaryColor,
-                                          ),
-                                        ),
-                                        11.verticalSpace,
-                                        Align(
-                                          alignment: Alignment.center,
-                                          child: SvgPicture.asset(
-                                            ImagePath.uploadBackIcon,
-                                            height: 80.h,
-                                            width: 101.w,
-                                          ),
-                                        ),
-                                        17.verticalSpace,
-                                        Column(
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Align(
-                                              alignment: Alignment.center,
-                                              child: Text(
-                                                "Upload or scan Government ID",
-                                                style:
-                                                AppTextStyleSU.semiBold16(AppColors.primaryColor),
-                                              ),
-                                            ),
-                                            8.verticalSpace,
-                                            // Optional spacing between title and subtitle
-                                            Text(
-                                              "PDF, JPEG or PNG only",
-                                              style:
-                                              AppTextStyleSU.regular16(
-                                                AppColors
-                                                    .primaryColor,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        24.verticalSpace,
-                                      ],
-                                    ),
                                   ),
                                 ),
                       ),
@@ -353,15 +375,16 @@ class IdUploadView extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              if(state.backSideImage == null) {
+                              if (state.backSideImage == null) {
                                 return;
                               }
                               showDialog(
                                 context: context,
-                                builder: (context,) =>
-                                    CustomConfirmDialog(
+                                builder:
+                                    (context) => CustomConfirmDialog(
                                       title: "Replace this item?",
-                                      description: "Are you sure you want to replace this item?",
+                                      description:
+                                          "Are you sure you want to replace this item?",
                                       confirmText: "Replace",
                                       onConfirm: () {
                                         identityCubit.removeBackSideImage();
@@ -372,18 +395,28 @@ class IdUploadView extends StatelessWidget {
                                       onCancel: () => NavigationService.goBack,
                                     ),
                               );
-                              },
+                            },
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 SvgIcon(
-                                  assetPath:ImagePath.docReplaceIcon,
+                                  assetPath: ImagePath.docReplaceIcon,
                                   height: 24.h,
                                   width: 24.h,
-                                  color:state.backSideImage == null ? AppColors.disableButtonColor : AppColors.primaryColor,
+                                  color:
+                                      state.backSideImage == null
+                                          ? AppColors.disableButtonColor
+                                          : AppColors.primaryColor,
                                 ),
                                 4.horizontalSpace,
-                                Text("Replace",style: AppTextStyleSU.regular18(state.backSideImage != null? AppColors.primaryColor:AppColors.disableButtonColor),)
+                                Text(
+                                  "Replace",
+                                  style: AppTextStyleSU.regular18(
+                                    state.backSideImage != null
+                                        ? AppColors.primaryColor
+                                        : AppColors.disableButtonColor,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -396,36 +429,46 @@ class IdUploadView extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 SvgIcon(
-                                  assetPath: state.backSideImage != null ? ImagePath.downloadIcon:ImagePath.uploadIcon,
+                                  assetPath:
+                                      state.backSideImage != null
+                                          ? ImagePath.downloadIcon
+                                          : ImagePath.uploadIcon,
                                   height: 24.h,
                                   width: 24.h,
-                                  color: AppColors.primaryColor,
+                                  color: AppColors.newPrimaryColor,
                                 ),
                                 4.horizontalSpace,
-                                Text(state.backSideImage != null ? "Download" : "Upload",style: AppTextStyleSU.semiBold18(AppColors.primaryText),)
+                                Text(
+                                  state.backSideImage != null
+                                      ? "Download"
+                                      : "Upload",
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.newPrimaryColor,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
                         ),
                       ],
-                    )
-
+                    ),
                   ],
                 ),
                 Spacer(),
                 24.verticalSpace,
                 AppCommonButton(
-                  isDisabled: state.frontSideImage == null || state.backSideImage == null,
+                  isDisabled:
+                      state.frontSideImage == null ||
+                      state.backSideImage == null,
                   text: "Continue",
+                  backgroundColor: AppColors.newPrimaryColor,
+                  borderColor: Colors.transparent,
                   onPressed: () async {
                     if ((!isMultipleUpload && state.frontSideImage != null) ||
                         (state.frontSideImage != null &&
                             state.backSideImage != null)) {
-                      NavigationService.navigateTo(
-                        AppRoutes.selfieOnboardView,
-                      );
+                      NavigationService.navigateTo(AppRoutes.selfieOnboardView);
                     } else {
-                      // NavigationService.navigateTo(AppRoutes.youAreVerifiedView);
                       identityCubit.idVerification();
                     }
                     // print("id capture ==> ${idCapture}");

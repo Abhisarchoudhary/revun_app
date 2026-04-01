@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -6,61 +8,73 @@ import 'package:rypm_app/utils/constants.dart';
 
 class TourStatusLabel extends StatelessWidget {
   final PropertyScheduleStatus status;
-  const TourStatusLabel({super.key, required this.status});
+  final String? expiresIn;
+
+  const TourStatusLabel({super.key, required this.status, this.expiresIn});
 
   @override
   Widget build(BuildContext context) {
     switch (status) {
       case PropertyScheduleStatus.confirmed:
-        return _TourStatusLabel(
-          backgroundColor: AppColors.confirmedStatusColor,
-          text: "Confirmed",
+        return _tourStatusLabel(
+          backgroundColor: AppColors.verifyColor.withValues(alpha: 0.64),
+          text: "Confirmed Tour",
         );
       case PropertyScheduleStatus.pending:
-        return _TourStatusLabel(
-          backgroundColor: AppColors.scheduledStatusColor,
-          text: "Scheduled",
+        return _tourStatusLabel(
+          backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
+          text: "Scheduled Tour",
         );
       case PropertyScheduleStatus.cancelled:
-        return _TourStatusLabel(
-          backgroundColor: AppColors.cancelledStatusColor,
-          text: "Cancelled",
+        return _tourStatusLabel(
+          backgroundColor: AppColors.errorColor.withValues(alpha: 0.64),
+          text: "Cancelled Tour",
         );
       case PropertyScheduleStatus.completed:
-        return _TourStatusLabel(
-          backgroundColor: AppColors.textWhiteColor,
-          text: "Completed",
+        return _tourStatusLabel(
+          backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
+          text: "Completed Tour",
         );
     }
   }
-}
 
-class _TourStatusLabel extends StatelessWidget {
-  final String text;
-  final Color backgroundColor;
-  const _TourStatusLabel({
-    this.text = 'Confirmed',
-    this.backgroundColor = Colors.green,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 24.h,
-      alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Text(
-        text,
-        style: AppTextStyleSU.semiBold16(
-          text == "Completed"
-              ? AppColors.primaryColor
-              : AppColors.textWhiteColor,
+  Widget _tourStatusLabel({
+    required Color backgroundColor,
+    required String text,
+  }) => ClipRRect(
+    child: BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+      child: Container(
+        alignment: Alignment.center,
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: RichText(
+          text: TextSpan(
+            text: text,
+            style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+            children:
+                expiresIn == null
+                    ? null
+                    : [
+                      TextSpan(
+                        text: "  •  ",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                      TextSpan(
+                        text: expiresIn,
+                        style: AppTextStyleSU.regular16(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                    ],
+          ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

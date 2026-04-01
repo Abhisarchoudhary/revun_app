@@ -22,23 +22,50 @@ class SelfieOnboardView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             24.verticalSpace,
-            Text("Next, Take A Selfie",style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),),
+            RichText(
+              text: TextSpan(
+                text: "Take a ",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+                children: [
+                  TextSpan(
+                    text: "selfie",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+                  ),
+                ],
+              ),
+            ),
             32.verticalSpace,
-            Text("For your security, we’ll confirm your identity by matching your selfie with the government-issued ID you submitted.",style: AppTextStyleSU.regular16(AppColors.textBlackColor,textHeight: 1.6),),
+            Text(
+              "For your security, we’ll confirm your identity by matching your selfie with the government-issued ID you submitted.",
+              style: AppTextStyleSU.regular16(
+                AppColors.primaryColor,
+                textHeight: 1.6,
+              ),
+            ),
             24.verticalSpace,
-            Image.asset(ImagePath.takeSelfieImage,height: 393.h,fit: BoxFit.fill,),
+            Image.asset(
+              ImagePath.takeSelfieImage,
+              height: 393.h,
+              fit: BoxFit.fitHeight,
+            ),
             Spacer(),
             AppCommonButton(
               fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
-              text: "Continue", onPressed: () {
-              // NavigationService.navigateTo(AppRoutes.youAreVerifiedView);
-              // NavigationService.navigateTo(AppRoutes.youAreVerifiedView);
-              showDialog<File?>(
-                context: context,
-                useSafeArea: false,
-                builder: (context) => FaceVerificationView(),
-              );
-            },height: 50.h,width: double.infinity,),
+              text: "Continue",
+              backgroundColor: AppColors.newPrimaryColor,
+              borderColor: Colors.transparent,
+              onPressed: () {
+                // NavigationService.navigateTo(AppRoutes.youAreVerifiedView);
+                // NavigationService.navigateTo(AppRoutes.youAreVerifiedView);
+                showDialog<File?>(
+                  context: context,
+                  useSafeArea: false,
+                  builder: (context) => FaceVerificationView(),
+                );
+              },
+              height: 50.h,
+              width: double.infinity,
+            ),
             24.verticalSpace,
           ],
         ),

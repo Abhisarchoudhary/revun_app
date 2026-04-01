@@ -16,6 +16,7 @@ class CustomConfirmDialog extends StatelessWidget {
   final VoidCallback onConfirm;
   final VoidCallback? onCancel;
   final bool showSpace;
+  final Color? confirmTextColor;
 
   const CustomConfirmDialog({
     super.key,
@@ -28,6 +29,7 @@ class CustomConfirmDialog extends StatelessWidget {
     this.cancelText,
     this.onCancel,
     this.showSpace = true,
+    this.confirmTextColor,
   });
 
   @override
@@ -66,56 +68,34 @@ class CustomConfirmDialog extends StatelessWidget {
                   ? Row(
                     children: [
                       Expanded(
-                        child: AppCommonTextButton(text: cancelText!, onPressed: onCancel!,fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),),
+                        child: AppCommonTextButton(
+                          text: cancelText!,
+                          onPressed: onCancel!,
+                          fontStyle: AppTextStyleSU.regular18(
+                            AppColors.primaryText,
+                          ),
+                        ),
                       ),
                       12.horizontalSpace,
                       Expanded(
-                        child: AppCommonTextButton(text: confirmText, onPressed: onConfirm),
+                        child: AppCommonTextButton(
+                          text: confirmText,
+                          onPressed: onConfirm,
+                          textColor: confirmTextColor,
+                        ),
                       ),
                     ],
                   )
                   : Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      AppCommonTextButton(text: confirmText, onPressed: onConfirm),
+                      AppCommonTextButton(
+                        text: confirmText,
+                        onPressed: onConfirm,
+                        textColor: confirmTextColor,
+                      ),
                     ],
                   ),
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.center,
-              //   children: [
-              //     if (showCancel) ...[
-              //       OutlinedButton(
-              //         style: OutlinedButton.styleFrom(
-              //           foregroundColor: const Color(0xFF001C3D),
-              //           side: const BorderSide(color: Color(0xFF001C3D)),
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(12),
-              //           ),
-              //           padding: const EdgeInsets.symmetric(
-              //             horizontal: 24, vertical: 12,
-              //           ),
-              //         ),
-              //         onPressed: onCancel,
-              //         child: Text(cancelText!),
-              //       ),
-              //       16.horizontalSpace,
-              //     ],
-              //     ElevatedButton(
-              //       style: ElevatedButton.styleFrom(
-              //         backgroundColor: const Color(0xFF001C3D),
-              //         foregroundColor: Colors.white,
-              //         padding: const EdgeInsets.symmetric(
-              //           horizontal: 24, vertical: 12,
-              //         ),
-              //         shape: RoundedRectangleBorder(
-              //           borderRadius: BorderRadius.circular(12),
-              //         ),
-              //       ),
-              //       onPressed: onConfirm,
-              //       child: Text(confirmText),
-              //     ),
-              //   ],
-              // ),
             ],
           ),
         ),
