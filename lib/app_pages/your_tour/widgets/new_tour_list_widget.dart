@@ -228,14 +228,7 @@ class NewTourListWidget extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               text: "Book Again",
               onPressed: () {
-                NavigationService.navigateTo(
-                  AppRoutes.scheduleTourView,
-                  arguments: ScheduleTourArguments(
-                    useThreeStep: true,
-                    propertyId: tour.propertyId ?? staticPropertyID!,
-                    tourId: tour.id,
-                  ),
-                );
+                // TODO: Not Interested action
               },
             ),
             const Spacer(),
@@ -249,7 +242,9 @@ class NewTourListWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.r),
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               text: "Reserve",
-              onPressed: () => _reserve(context),
+              onPressed: () {
+                // TODO: Reserve action
+              },
             ),
           ],
         );
@@ -374,7 +369,9 @@ class NewTourListWidget extends StatelessWidget {
               borderColor: Colors.transparent,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               text: "Reserve",
-              onPressed: () => _reserve(context),
+              onPressed: () {
+                // TODO: Not Interested action
+              },
             ),
             const Spacer(),
             AppCommonButton(
@@ -401,38 +398,6 @@ class NewTourListWidget extends StatelessWidget {
           ],
         );
     }
-  }
-
-  _reserve(context) async {
-    final timeDifference = tour.date?.difference(DateTime.now());
-    if (!isUserFaceVerified) {
-      await showDialog(
-        context: NavigationService.context,
-        builder: (context) => ConfirmTourDialogWidget(),
-      );
-      return;
-    }
-    if (timeDifference!.inHours >= 24 || timeDifference.inHours <= 4) {
-      showDialog(
-        context: NavigationService.context,
-        builder: (context) => DonnotMissTourWidget(date: tour.date),
-      );
-      return;
-    }
-    final tourC = Tour(
-      id: tour.id,
-      propertyId: tour.propertyId ?? staticPropertyID!,
-      date: tour.date,
-      property: Property(
-        thumbnailImage: tour.property?.thumbnailImage,
-        id: tour.property?.id,
-        latitude: tour.property?.latitude,
-        longitude: tour.property?.longitude,
-        address: tour.property?.address,
-      ),
-      // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
-    );
-    context.read<YourTourCubit>().confirmTour(tourC, context);
   }
 
   AppCommonOutlineButton buildCancelButton() {
