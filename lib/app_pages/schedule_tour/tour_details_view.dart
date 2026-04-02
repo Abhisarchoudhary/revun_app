@@ -137,6 +137,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   @override
   Widget build(BuildContext context) {
     print("isCancelButtonActive ==> ${widget.isCancelButtonActive}");
+    print("tourStatus ==> ${widget.tourStatus}");
     final List<dynamic> addressParts =
         [
           tourDetailsData?.property?.address,
@@ -295,13 +296,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                               ),
                             ),
                             Positioned(
-                              top:
-                                  (tourDetailsData?.propertyScheduleStatus ==
-                                              PropertyScheduleStatus.pending &&
-                                          tourDetailsData!.date!.hour <= 24 &&
-                                          tourDetailsData!.date!.hour >= 4)
-                                      ? 465.h
-                                      : 435.h,
+                              top: 485.h,
                               right: 16.w,
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(24.r),
@@ -1425,9 +1420,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                     child: Container(
-                      height: 108.h,
                       width: getScreenWidth(),
-                      padding: EdgeInsets.fromLTRB(16, 16, 16, 42),
+                      padding: EdgeInsets.only(left: 16, top: 16, right: 16),
                       decoration: BoxDecoration(
                         color: AppColors.newSurfaceColor.withValues(alpha: .5),
                         borderRadius: BorderRadius.only(
@@ -1436,63 +1430,91 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         ),
                       ),
                       child:
-                          widget.isCancelButtonActive == true
-                              ? Row(
+                          widget.tourStatus ==
+                                  PropertyScheduleStatus.cancelled.name
+                              ? Column(
                                 children: [
-                                  AppCommonOutlineButton(
-                                    borderWidth: 1.5,
-                                    borderRadius: BorderRadius.circular(16),
-                                    borderColor: Colors.transparent,
-                                    textColor: AppColors.activeBorderColor,
-                                    text: "Cancel",
-                                    onPressed: () {},
+                                  AppCommonButton(
+                                    width: getScreenWidth() - 32,
+                                    text: "Book Again",
+                                    backgroundColor: Colors.transparent,
+                                    borderColor: Colors.white,
+                                    onPressed: () async {
+                                      NavigationService.navigateTo(
+                                        AppRoutes.scheduleTourView,
+                                        arguments: ScheduleTourArguments(
+                                          useThreeStep: true,
+                                          propertyId:
+                                              widget.propertyId ??
+                                              staticPropertyID!,
+                                          tourId: widget.tourId,
+                                        ),
+                                      );
+                                    },
                                   ),
-                                  16.horizontalSpace,
-                                  Expanded(
-                                    child: AppCommonButton(
-                                      text: "Reserve",
-                                      backgroundColor: Colors.transparent,
-                                      borderColor: Colors.white,
-                                      onPressed: () async {
-                                        final timeDifference = tourDetailsData
-                                            ?.date
-                                            ?.difference(DateTime.now());
-                                        if (!isUserFaceVerified) {
-                                          await showDialog(
-                                            context: NavigationService.context,
-                                            builder:
-                                                (context) =>
-                                                    ConfirmTourDialogWidget(),
-                                          );
-                                          return;
-                                        }
-                                        if (timeDifference!.inHours >= 24 ||
-                                            timeDifference.inHours <= 4) {
-                                          showDialog(
-                                            context: NavigationService.context,
-                                            builder:
-                                                (context) =>
-                                                    DonnotMissTourWidget(
-                                                      date:
-                                                          tourDetailsData?.date,
-                                                    ),
-                                          );
-                                          return;
-                                        }
-                                        NavigationService.navigateTo(
-                                          AppRoutes.offerMoveInSelectionView,
-                                        );
-                                        // final tour = Tour(
-                                        //   id: tourDetailsData?.id,
-                                        //   propertyId: tourDetailsData?.propertyId ?? staticPropertyID!,
-                                        //   date: tourDetailsData?.date,
-                                        //   property: Property(thumbnailImage: tourDetailsData?.property?.thumbnailUrl,id: tourDetailsData?.property?.id,latitude: tourDetailsData?.property?.latitude,longitude: tourDetailsData?.property?.longitude,address: tourDetailsData?.property?.address),
-                                        //   // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
-                                        // );
-                                        // context.read<YourTourCubit>().confirmTour(tour, context);
-                                      },
-                                    ),
+                                  42.verticalSpace,
+                                ],
+                              )
+                              : widget.isCancelButtonActive == true
+                              ? Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      AppCommonOutlineButton(
+                                        borderWidth: 1.5,
+                                        borderRadius: BorderRadius.circular(16),
+                                        borderColor: Colors.transparent,
+                                        textColor: AppColors.activeBorderColor,
+                                        text: "Cancel",
+                                        onPressed: () {},
+                                      ),
+                                      16.horizontalSpace,
+                                      Expanded(
+                                        child: AppCommonButton(
+                                          text: "Reserve",
+                                          backgroundColor: Colors.transparent,
+                                          borderColor: Colors.white,
+                                          onPressed: () async {
+                                            final timeDifference =
+                                                tourDetailsData?.date
+                                                    ?.difference(
+                                                      DateTime.now(),
+                                                    );
+                                            if (!isUserFaceVerified) {
+                                              await showDialog(
+                                                context:
+                                                    NavigationService.context,
+                                                builder:
+                                                    (context) =>
+                                                        ConfirmTourDialogWidget(),
+                                              );
+                                              return;
+                                            }
+                                            if (timeDifference!.inHours >= 24 ||
+                                                timeDifference.inHours <= 4) {
+                                              showDialog(
+                                                context:
+                                                    NavigationService.context,
+                                                builder:
+                                                    (context) =>
+                                                        DonnotMissTourWidget(
+                                                          date:
+                                                              tourDetailsData
+                                                                  ?.date,
+                                                        ),
+                                              );
+                                              return;
+                                            }
+                                            NavigationService.navigateTo(
+                                              AppRoutes
+                                                  .offerMoveInSelectionView,
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ],
                                   ),
+                                  42.verticalSpace,
                                 ],
                               )
                               : BottomTourButton(tourDetails: tourDetailsData!),
@@ -1603,7 +1625,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
         widget.tourDetails.date!.hour <= 24 &&
         widget.tourDetails.date!.hour >= 4;
 
-    if (widget.tourDetails.propertyScheduleStatus ==
+    if (widget.tourDetails.propertyScheduleStatus !=
         PropertyScheduleStatus.completed) {
       return Column(
         mainAxisSize: MainAxisSize.min,
@@ -1691,6 +1713,8 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                 Expanded(
                   child: AppCommonButton(
                     text: "Join meet now",
+                    backgroundColor: AppColors.newPrimaryColor,
+                    borderColor: Colors.transparent,
                     onPressed: () async {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -1705,7 +1729,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                 ),
               ],
             ),
-          26.verticalSpace,
+          42.verticalSpace,
         ],
       );
     }
@@ -1887,6 +1911,8 @@ class _BottomTourButtonState extends State<BottomTourButton> {
               Expanded(
                 child: AppCommonButton(
                   text: "Confirm",
+                  backgroundColor: AppColors.newPrimaryColor,
+                  borderColor: Colors.transparent,
                   onPressed: () async {
                     final timeDifference = widget.tourDetails.date?.difference(
                       DateTime.now(),

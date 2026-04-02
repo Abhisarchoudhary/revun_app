@@ -1,21 +1,18 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/tour_list_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
 class TimeAdjustedDialogWidget extends StatelessWidget {
   final DateTime newDateTime;
   final Tour tour;
+
   const TimeAdjustedDialogWidget({
     super.key,
     required this.newDateTime,
@@ -37,9 +34,19 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Text(
-                "Time Adjusted!",
-                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+              RichText(
+                text: TextSpan(
+                  text: "Time ",
+                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: "Updated",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               24.verticalSpace,
               RichText(
@@ -47,7 +54,7 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "Your tour has been rescheduled with a\n",
+                      text: "Your tour has been rescheduled by",
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -55,22 +62,14 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                     ),
                     TextSpan(
                       text:
-                          "${newDateTime.difference(tour.date ?? DateTime.now()).inMinutes.abs()}-min ",
+                          "${newDateTime.difference(tour.date ?? DateTime.now()).inMinutes.abs()} minutes ",
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                     ),
                     TextSpan(
-                      text:
-                          "delay \n",
-                      style: AppTextStyleSU.regular16(
-                        AppColors.primaryText,
-                        textHeight: 20 / 16,
-                      ),
-                    ),
-                    TextSpan(
-                      text: "\nWe've informed the host — see you soon!",
+                      text: "\n\nYour agent, Anthony M, has been notified.",
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -80,7 +79,7 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                 ),
               ),
               24.verticalSpace,
-              Container(
+              SizedBox(
                 width: MediaQuery.of(context).size.width * .9,
                 child: Stack(
                   children: [
@@ -88,33 +87,6 @@ class TimeAdjustedDialogWidget extends StatelessWidget {
                       tour: tour,
                       showLabel: false,
                       newDateTime: DateFormat('hh:mm a').format(newDateTime),
-                    ),
-                    Positioned(
-                      top: 16.h,
-                      left: 16.w,
-                      child: TourStatusLabel(
-                        status: PropertyScheduleStatus.confirmed,
-                      ),
-                    ),
-                    Positioned(
-                      top: 16.h,
-                      right: 16.w,
-                      child: ClipRRect(
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12.w,
-                              vertical: 4.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryText.withAlpha(76),
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                            child: Text("Tour",style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),),
-                          ),
-                        ),
-                      ),
                     ),
                   ],
                 ),
