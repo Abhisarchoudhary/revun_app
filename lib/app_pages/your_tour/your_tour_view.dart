@@ -685,13 +685,16 @@ class _YourTourViewState extends State<YourTourView> {
                       ),
                     );
                   } else {
+                    print(
+                      "tour status ==> ${tourData.propertyScheduleStatus.name}",
+                    );
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder:
                             (context) => TourDetailsView(
                               tourId: tourData.id!,
-                              tourStatus: tourData.status,
+                              tourStatus: tourData.propertyScheduleStatus.name,
                               propertyId: tourData.propertyId,
                             ),
                       ),
