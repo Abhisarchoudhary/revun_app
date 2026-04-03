@@ -1317,7 +1317,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                               SizedBox(height: 160.h),
                                             ...e.features.map((feature) {
                                               return Container(
-                                                height: 67.7,
+                                                height: 66.h,
                                                 alignment: Alignment.bottomLeft,
                                                 margin: EdgeInsets.only(left: 16.w),
                                                 child: IntrinsicHeight(

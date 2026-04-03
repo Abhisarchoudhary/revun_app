@@ -26,6 +26,7 @@ import 'package:rypm_app/utils/navigation.dart';
 class NewTourListWidget extends StatelessWidget {
   final Tour tour;
   final Duration timeDifference;
+
   NewTourListWidget({super.key, required this.tour})
     : timeDifference = tour.date?.difference(DateTime.now()) ?? Duration.zero;
 
@@ -181,7 +182,16 @@ class NewTourListWidget extends StatelessWidget {
         Positioned(
           top: 16.h,
           left: 16.w,
-          child: TourStatusLabel(status: tour.propertyScheduleStatus),
+          child: TourStatusLabel(
+            status: tour.propertyScheduleStatus,
+            expiresIn:
+                (tour.propertyScheduleStatus ==
+                            PropertyScheduleStatus.pending &&
+                        timeDifference.inHours <= 24 &&
+                        timeDifference.inHours >= 4)
+                    ? "Expires in ${timeDifference.inHours}h ${timeDifference.inMinutes.remainder(60)}m"
+                    : null,
+          ),
         ),
         if (tour.propertyScheduleStatus == PropertyScheduleStatus.confirmed)
           Positioned(
@@ -197,35 +207,6 @@ class NewTourListWidget extends StatelessWidget {
               ),
             ),
           ),
-        Visibility(
-          visible:
-              tour.propertyScheduleStatus == PropertyScheduleStatus.pending &&
-              timeDifference.inHours <= 24 &&
-              timeDifference.inHours >= 4,
-          child: Positioned(
-            top: 16.h,
-            right: 16.w,
-            child: ClipRRect(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 4.h,
-                    horizontal: 10.w,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryColor.withAlpha(76),
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                  child: Text(
-                    "Auto Cancels:  ${timeDifference.inHours} hrs ${timeDifference.inMinutes.remainder(60)} mins",
-                    style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -239,46 +220,52 @@ class NewTourListWidget extends StatelessWidget {
         return Row(
           children: [
             AppCommonButton(
-              height: 50.h,
-              width: 130.w,
-              backgroundColor: Colors.white,
-              fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
-              borderRadius: BorderRadius.circular(16.r),
-              borderWidth: 0,
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: "Reserve",
-              onPressed: () {
-                // TODO: Reserve action
-              },
-            ),
-            12.horizontalSpace,
-            AppCommonOutlineButton(
-              height: 50.h,
+              height: 42.h,
               fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
               borderRadius: BorderRadius.circular(16.r),
-              borderColor: Colors.white,
+              borderColor: Colors.transparent,
+              backgroundColor: Colors.transparent,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
-              text: "Not Interested",
+              text: "Book Again",
               onPressed: () {
-                // TODO: Not Interested action
+                NavigationService.navigateTo(
+                  AppRoutes.scheduleTourView,
+                  arguments: ScheduleTourArguments(
+                    useThreeStep: true,
+                    propertyId: tour.propertyId ?? staticPropertyID!,
+                    tourId: tour.id,
+                  ),
+                );
               },
             ),
             const Spacer(),
-            Text(
-              "Tour",
-              style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+            AppCommonButton(
+              height: 42.h,
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.white,
+              borderWidth: 1.5,
+              width: 229,
+              fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+              borderRadius: BorderRadius.circular(16.r),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              text: "Reserve",
+              onPressed: () => _reserve(context),
             ),
           ],
         );
       case PropertyScheduleStatus.confirmed:
         return Row(
           children: [
+            buildCancelButton(),
+            const Spacer(),
             AppCommonButton(
-              height: 50.h,
-              backgroundColor: Colors.white,
-              fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+              height: 42.h,
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.white,
+              borderWidth: 1.5,
+              width: 229,
+              fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
               borderRadius: BorderRadius.circular(16.r),
-              borderWidth: 0,
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               text: "Running Late?",
               onPressed: () {
@@ -288,8 +275,6 @@ class NewTourListWidget extends StatelessWidget {
                 );
               },
             ),
-            12.horizontalSpace,
-            buildCancelButton(),
             const Spacer(),
             GestureDetector(
               onTap:
@@ -320,13 +305,17 @@ class NewTourListWidget extends StatelessWidget {
       case PropertyScheduleStatus.pending:
         return Row(
           children: [
+            buildCancelButton(),
+            const Spacer(),
             if (timeDifference.inHours <= 24 && timeDifference.inHours >= 4)
               AppCommonButton(
-                height: 50.h,
-                backgroundColor: Colors.white,
-                borderWidth: 0,
+                height: 42.h,
+                backgroundColor: Colors.transparent,
+                borderColor: Colors.white,
+                borderWidth: 1.5,
+                width: 229,
+                fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
                 padding: EdgeInsets.symmetric(horizontal: 34.w),
-                fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 borderRadius: BorderRadius.circular(16.r),
                 text: "Confirm",
                 onPressed: () async {
@@ -352,11 +341,13 @@ class NewTourListWidget extends StatelessWidget {
               )
             else
               AppCommonButton(
-                height: 50.h,
-                backgroundColor: Colors.white,
-                borderWidth: 0,
+                height: 42.h,
+                backgroundColor: Colors.transparent,
+                borderColor: Colors.white,
+                borderWidth: 1.5,
+                width: 229,
+                fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
-                fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 borderRadius: BorderRadius.circular(16.r),
                 text: "Reschedule",
                 onPressed: () {
@@ -370,26 +361,32 @@ class NewTourListWidget extends StatelessWidget {
                   );
                 },
               ),
-            12.horizontalSpace,
-            buildCancelButton(),
-            const Spacer(),
-            Text(
-              "Tour",
-              style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
-            ),
           ],
         );
       case PropertyScheduleStatus.cancelled:
         return Row(
           children: [
             AppCommonButton(
-              height: 50.h,
-              backgroundColor: Colors.white,
-              borderWidth: 0,
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+              height: 42.h,
+              fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
               borderRadius: BorderRadius.circular(16.r),
-              text: "Reschedule",
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.transparent,
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              text: "Reserve",
+              onPressed: () => _reserve(context),
+            ),
+            const Spacer(),
+            AppCommonButton(
+              height: 42.h,
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.white,
+              borderWidth: 1.5,
+              width: 229,
+              fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              borderRadius: BorderRadius.circular(16.r),
+              text: "Book Again",
               onPressed: () {
                 NavigationService.navigateTo(
                   AppRoutes.scheduleTourView,
@@ -401,22 +398,49 @@ class NewTourListWidget extends StatelessWidget {
                 );
               },
             ),
-            const Spacer(),
-            Text(
-              "Tour",
-              style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
-            ),
           ],
         );
     }
   }
 
+  _reserve(context) async {
+    final timeDifference = tour.date?.difference(DateTime.now());
+    if (!isUserFaceVerified) {
+      await showDialog(
+        context: NavigationService.context,
+        builder: (context) => ConfirmTourDialogWidget(),
+      );
+      return;
+    }
+    if (timeDifference!.inHours >= 24 || timeDifference.inHours <= 4) {
+      showDialog(
+        context: NavigationService.context,
+        builder: (context) => DonnotMissTourWidget(date: tour.date),
+      );
+      return;
+    }
+    final tourC = Tour(
+      id: tour.id,
+      propertyId: tour.propertyId ?? staticPropertyID!,
+      date: tour.date,
+      property: Property(
+        thumbnailImage: tour.property?.thumbnailImage,
+        id: tour.property?.id,
+        latitude: tour.property?.latitude,
+        longitude: tour.property?.longitude,
+        address: tour.property?.address,
+      ),
+      // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+    );
+    context.read<YourTourCubit>().confirmTour(tourC, context);
+  }
+
   AppCommonOutlineButton buildCancelButton() {
     return AppCommonOutlineButton(
-      height: 50.h,
+      height: 42.h,
       fontStyle: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
       borderRadius: BorderRadius.circular(16.r),
-      borderColor: Colors.white,
+      borderColor: Colors.transparent,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       text: "Cancel",
       onPressed: () {

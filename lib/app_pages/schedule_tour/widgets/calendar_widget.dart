@@ -55,9 +55,11 @@ class CalendarWidget extends StatelessWidget {
                       decoration:
                           isSelected
                               ? BoxDecoration(
-                            color: AppColors.selectedBGColor,
+                                color: AppColors.newPrimaryColor.withValues(
+                                  alpha: 0.04,
+                                ),
                                 border: Border.all(
-                                  color: AppColors.primaryColor,
+                                  color: AppColors.newPrimaryColor,
                                   width: 1.5,
                                 ),
                                 borderRadius: BorderRadius.circular(16.r),
@@ -107,16 +109,14 @@ class CalendarWidget extends StatelessWidget {
             if (state.selectedDate != null)
               RichText(
                 text: TextSpan(
-                  text: "Pick a ",
+                  text: "Choose Your Tour ",
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "time",
-                      style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
-                    ),
-                    TextSpan(
-                      text: " for your event.",
-                      style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                      text: "Time",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
                     ),
                   ],
                 ),
@@ -136,17 +136,23 @@ class CalendarWidget extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16.r),
-                        color: state.selectedTimeSlot !=
-                                selectedDate
-                                    ?.availableTimeSlotsList?[index]
-                                    .slotDatetime
-                            ? null
-                            : AppColors.selectedBGColor,
+                        color:
+                            state.selectedTimeSlot ==
+                                    selectedDate
+                                        ?.availableTimeSlotsList?[index]
+                                        .slotDatetime
+                                ? AppColors.newPrimaryColor.withValues(
+                                  alpha: 0.04,
+                                )
+                                : null,
                         border: Border.all(
                           color:
-                              state.selectedTimeSlot != selectedDate?.availableTimeSlotsList?[index].slotDatetime
-                                  ? AppColors.selectedBGColor
-                                  : AppColors.primaryColor,
+                              state.selectedTimeSlot ==
+                                      selectedDate
+                                          ?.availableTimeSlotsList?[index]
+                                          .slotDatetime
+                                  ? AppColors.newPrimaryColor
+                                  : AppColors.selectedBGColor,
                           width: 1.5,
                         ),
                       ),
@@ -199,6 +205,7 @@ class CalendarWidget extends StatelessWidget {
                   }
                 }
               },
+              backgroundColor: AppColors.newPrimaryColor,
               isDisabled:
                   state.selectedDate == null || state.selectedTimeSlot == null,
               text: "Continue",

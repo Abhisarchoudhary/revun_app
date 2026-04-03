@@ -17,6 +17,7 @@ class TourListWidget extends StatelessWidget {
   final bool showTourLabel;
   final String? newDateTime;
   final Duration timeDifference;
+
   TourListWidget({
     super.key,
     required this.tour,
@@ -102,35 +103,25 @@ class TourListWidget extends StatelessWidget {
                                     width: 1.5,
                                     color: Colors.grey,
                                   ),
-                                  if(newDateTime == null)
-                                  16.horizontalSpace,
-                                  if(newDateTime == null)
-                                  SvgPicture.asset(
-                                    ImagePath.clockIcon,
-                                    colorFilter: const ColorFilter.mode(
-                                      Colors.white,
-                                      BlendMode.srcIn,
+                                  if (newDateTime == null) 16.horizontalSpace,
+                                  if (newDateTime == null)
+                                    SvgPicture.asset(
+                                      ImagePath.clockIcon,
+                                      colorFilter: const ColorFilter.mode(
+                                        Colors.white,
+                                        BlendMode.srcIn,
+                                      ),
+                                      height: 14.h,
+                                      width: 14.w,
                                     ),
-                                    height: 14.h,
-                                    width: 14.w,
-                                  ),
-                                  if(newDateTime == null)
-                                  4.horizontalSpace,
-                                  if(newDateTime == null)
-                                  Text(
-                                    DateFormat('hh:mm a').format(date),
-                                    style: AppTextStyleSU.semiBold16(
-                                      AppColors.textWhiteColor,
-                                    ).copyWith(
-                                      // decoration:
-                                      //     tour.propertyScheduleStatus ==
-                                      //             PropertyScheduleStatus
-                                      //                 .cancelled || newDateTime != null
-                                      //         ? TextDecoration.lineThrough
-                                      //         : TextDecoration.none,
-                                      // decorationColor: Colors.white,
+                                  if (newDateTime == null) 4.horizontalSpace,
+                                  if (newDateTime == null)
+                                    Text(
+                                      DateFormat('hh:mm a').format(date),
+                                      style: AppTextStyleSU.semiBold16(
+                                        AppColors.textWhiteColor,
+                                      ),
                                     ),
-                                  ),
                                   if (newDateTime != null) 16.horizontalSpace,
                                   if (newDateTime != null)
                                     SvgPicture.asset(
@@ -197,36 +188,37 @@ class TourListWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if(showTourLabel)
-                  Positioned(
-                    top: 12.h,
-                    right: 12.w,
-                    child: ClipRRect(
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 4.h,
-                            horizontal: 12.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withOpacity(.3),
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          child: Text(
-                            "Tour",
-                            style: AppTextStyleSU.semiBold16(
-                              AppColors.textWhiteColor,
+                  if (showTourLabel)
+                    Positioned(
+                      top: 12.h,
+                      right: 12.w,
+                      child: ClipRRect(
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 4.h,
+                              horizontal: 12.w,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor.withOpacity(.3),
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                            child: Text(
+                              "Tour",
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.textWhiteColor,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                   Visibility(
                     visible:
                         tour.propertyScheduleStatus ==
-                        PropertyScheduleStatus.pending,
+                            PropertyScheduleStatus.pending &&
+                        showLabel,
                     child: Positioned(
                       top: 8.h,
                       right: 8.w,

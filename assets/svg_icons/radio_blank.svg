@@ -1,3 +1,9 @@
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="8" cy="8" r="7.25" fill="#F9FAFB" stroke="#001D3D" stroke-width="1.5"/>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <foreignObject x="-8" y="-8" width="40" height="40"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(4px);clip-path:url(#bgblur_0_30244_284386_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="8">
+    <rect width="24" height="24" rx="12" fill="white"/>
+    <path d="M12 2C17.5139 2 22 6.48614 22 12C22 17.5139 17.5139 22 12 22C6.48614 22 2 17.5139 2 12C2 6.48614 6.48614 2 12 2ZM12 2.5C6.75886 2.5 2.5 6.75886 2.5 12C2.5 17.2411 6.75886 21.5 12 21.5C17.2411 21.5 21.5 17.2411 21.5 12C21.5 6.75886 17.2411 2.5 12 2.5Z" fill="white" stroke="#176FEB"/>
+</g>
+    <defs>
+        <clipPath id="bgblur_0_30244_284386_clip_path" transform="translate(8 8)"><rect width="24" height="24" rx="12"/>
+        </clipPath></defs>
 </svg>

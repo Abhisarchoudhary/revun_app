@@ -37,6 +37,7 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
 
   CameraController? _cameraController;
   List<CameraDescription>? cameras;
+
   // bool _hasPermission = false;
 
   @override
@@ -49,7 +50,8 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
   Future<void> _initCamera() async {
     cameras = await availableCameras();
     final frontCam = cameras!.firstWhere(
-            (cam) => cam.lensDirection == CameraLensDirection.front);
+      (cam) => cam.lensDirection == CameraLensDirection.front,
+    );
     _cameraController = CameraController(
       frontCam,
       ResolutionPreset.low,
@@ -99,7 +101,10 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
     final rotation = InputImageRotationValue.fromRawValue(sensorOrientation);
     if (rotation == null) return null;
 
-    final format = Platform.isIOS ? InputImageFormatValue.fromRawValue(image.format.raw) : InputImageFormat.nv21;
+    final format =
+        Platform.isIOS
+            ? InputImageFormatValue.fromRawValue(image.format.raw)
+            : InputImageFormat.nv21;
     if (format == null) return null;
 
     final allBytes = WriteBuffer();
@@ -130,7 +135,9 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
       await Future.delayed(Duration(milliseconds: 500));
       final file = await _cameraController!.takePicture();
       print('✅ Captured: ${file.path}');
-      context.read<IdentityCubit>().updateUserFaceVerificationImage(File(file.path));
+      context.read<IdentityCubit>().updateUserFaceVerificationImage(
+        File(file.path),
+      );
       // Properly call the navigation methods
       NavigationService.goBack; // ✅ Add parentheses to call the function
       NavigationService.navigateTo(AppRoutes.youAreVerifiedView); // ✅
@@ -168,15 +175,15 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
               children: [
                 _cameraController != null
                     ? SizedBox.expand(
-                  child: FittedBox(
-                    fit: BoxFit.cover,
-                    child: SizedBox(
-                      width: _cameraController!.value.previewSize!.height,
-                      height: _cameraController!.value.previewSize!.width,
-                      child: CameraPreview(_cameraController!),
-                    ),
-                  ),
-                )
+                      child: FittedBox(
+                        fit: BoxFit.cover,
+                        child: SizedBox(
+                          width: _cameraController!.value.previewSize!.height,
+                          height: _cameraController!.value.previewSize!.width,
+                          child: CameraPreview(_cameraController!),
+                        ),
+                      ),
+                    )
                     : Center(child: CircularProgressIndicator()),
                 if (_cameraController != null)
                   CustomPaint(
@@ -185,7 +192,7 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
                       progress: state.detectionProgress,
                     ),
                   ),
-                if(state.detectionProgress == 1.0)
+                if (state.detectionProgress == 1.0)
                   SvgPicture.asset(
                     ImagePath.greenCheckIcon,
                     height: 48.h,
@@ -203,12 +210,13 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
                       borderRadius: BorderRadius.circular(16.r),
                     ),
                     child: Text(
-                      state.detectedFace == null || state.detectionProgress.toInt() == 0
+                      state.detectedFace == null ||
+                              state.detectionProgress.toInt() == 0
                           ? "Center your face"
                           : state.detectionProgress.toInt() == 1
                           ? "Got it!"
                           : "Perfect stay right there",
-                      style: AppTextStyleSU.regular16(AppColors.textBlackColor),
+                      style: AppTextStyleSU.regular16(AppColors.primaryColor),
                     ),
                   ),
                 ),
@@ -251,35 +259,6 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
                     ],
                   ),
                 ),
-                // Positioned(
-                //   bottom: 30.h,
-                //   child: GestureDetector(
-                //     onTap: () async {
-                //       if(state.detectionProgress == 1) {
-                //       final file = await _cameraController!.takePicture();
-                //       print('✅ Captured: ${file.path}');
-                //       NavigationService.goBack;
-                //       NavigationService.navigateTo(AppRoutes.youAreVerifiedView);
-                //       } else {
-                //         print("Face is not detected");
-                //         ShowAppMessage.showToast("You're face is not detected yet",type: ToastType.error);
-                //       }
-                //       // Optionally: Navigator.push to preview screen
-                //     },
-                //     child: Container(
-                //       width: 72.w,
-                //       height: 70.h,
-                //       decoration: BoxDecoration(
-                //         color: Colors.white,
-                //         shape: BoxShape.circle,
-                //         border: Border.all(
-                //           width: 7,
-                //           color: Colors.grey.shade400,
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ),
               ],
             );
           },
@@ -295,15 +274,19 @@ class _FixedCirclePainter extends CustomPainter {
   final double progress;
   final double circleStrokeWidth;
 
-  _FixedCirclePainter(this.radius, {this.progress = 0.0, this.circleStrokeWidth = 10});
+  _FixedCirclePainter(
+    this.radius, {
+    this.progress = 0.0,
+    this.circleStrokeWidth = 10,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2.5);
     final rect = Rect.fromLTWH(0, 0, size.width, size.height);
 
-    final circlePath = Path()
-      ..addOval(Rect.fromCircle(center: center, radius: radius));
+    final circlePath =
+        Path()..addOval(Rect.fromCircle(center: center, radius: radius));
     final rectPath = Path()..addRect(rect);
 
     final overlayPath = Path.combine(
@@ -323,17 +306,18 @@ class _FixedCirclePainter extends CustomPainter {
       center,
       radius,
       Paint()
-      // ..color = Colors.white
+        // ..color = Colors.white
         ..color = progress > 0 ? Colors.white : Color(0xFFFF3D00)
         ..style = PaintingStyle.stroke
         ..strokeWidth = circleStrokeWidth,
     );
 
     if (progress > 0) {
-      final progressPaint = Paint()
-        ..color = Color(0xFF5EA500)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = circleStrokeWidth;
+      final progressPaint =
+          Paint()
+            ..color = Color(0xFF5EA500)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = circleStrokeWidth;
 
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: radius),
@@ -349,5 +333,3 @@ class _FixedCirclePainter extends CustomPainter {
   bool shouldRepaint(covariant _FixedCirclePainter oldDelegate) =>
       oldDelegate.progress != progress;
 }
-
-

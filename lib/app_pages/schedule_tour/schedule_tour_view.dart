@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -29,10 +28,13 @@ import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
+import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/common_widget/tour_status_stepper.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/config/static_function.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/account_details/account_information_model.dart';
 import 'package:rypm_app/models/properties_list_model.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
@@ -46,9 +48,6 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
-
-import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
 
 import '../../common_widget/common_overlay_icon.dart';
 
@@ -66,6 +65,7 @@ class ScheduleTourArguments {
   final bool useThreeStep;
   final String propertyId;
   final String? tourId;
+
   ScheduleTourArguments({
     this.useThreeStep = false,
     required this.propertyId,
@@ -83,6 +83,7 @@ class ScheduleTourArguments {
 
 class ScheduleTourView extends StatefulWidget {
   final ScheduleTourArguments arguments;
+
   const ScheduleTourView({super.key, required this.arguments});
 
   @override
@@ -177,16 +178,8 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Text(
-              //   "Schedule Tour",
-              //   style: AppTextStyleSU.semiBold16(
-              //     AppColors.lightText,
-              //     textHeight: 18 / 16,
-              //   ),
-              // ),
-              // 24.verticalSpace,
               Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: ScheduleTourTitleWidget(),
               ),
               if (context.watch<ScheduleTourCubit>().state.stepOfBooking == 1)

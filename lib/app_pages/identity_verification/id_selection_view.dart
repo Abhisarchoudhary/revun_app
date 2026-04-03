@@ -10,8 +10,8 @@ import 'package:rypm_app/app_pages/identity_verification/cubit/identity_state.da
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
@@ -52,20 +52,10 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                     style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                   ),
                   24.verticalSpace,
-                  // CommonDropdown(
-                  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //     padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 14.h),
-                  //     options: countryList,
-                  //     onChanged: (value) {
-                  //       context.read<IdentityCubit>().updateCountrySelection(value);
-                  //     },
-                  //     selectedValue: state.selectedCountry,
-                  //   ),
                   InkWell(
                     onTap: () {
                       showCountryPicker(
                         context: context,
-
                         countryListTheme: CountryListThemeData(
                           flagSize: 25,
                           backgroundColor: Colors.white,
@@ -262,12 +252,14 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                                 borderRadius: BorderRadius.circular(8.r),
                                 color:
                                     state.selectedIdCardIndex == index
-                                        ? AppColors.dividerColor
+                                        ? AppColors.newPrimaryColor.withValues(
+                                          alpha: 0.04,
+                                        )
                                         : null,
                                 border: Border.all(
                                   color:
                                       state.selectedIdCardIndex == index
-                                          ? AppColors.primaryColor
+                                          ? AppColors.newPrimaryColor
                                           : AppColors.fieldBorderColor,
                                   width:
                                       state.selectedIdCardIndex == index
@@ -345,6 +337,8 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                   AppCommonButton(
                     text: "Continue",
                     height: 50.h,
+                    backgroundColor: AppColors.newPrimaryColor,
+                    borderColor: Colors.transparent,
                     isDisabled: state.selectedIdCardIndex == -1,
                     fontStyle: AppTextStyleSU.semiBold18(
                       AppColors.textWhiteColor,

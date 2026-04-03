@@ -36,7 +36,7 @@ class AppCommonBulletDialog extends StatelessWidget {
         Positioned.fill(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: Container(color: AppColors.primaryColor.withOpacity(0.3)),
+            child: Container(color: AppColors.primaryColor.withValues(alpha: 0.3)),
           ),
         ),
         Center(
@@ -46,7 +46,7 @@ class AppCommonBulletDialog extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: AppColors.textWhiteColor,
-                borderRadius: BorderRadius.circular(16.r),
+                borderRadius: BorderRadius.circular(24.r),
               ),
               padding: EdgeInsets.all(20.h),
               child: Column(
@@ -98,13 +98,13 @@ class AppCommonBulletDialog extends StatelessWidget {
                                 height: 20.h,
                                 width: 20.w,
                                 fit: BoxFit.cover,
-                                color: AppColors.primaryColor,
+                                color: AppColors.newPrimaryColor,
                               ),
                             if (addition == true) 5.horizontalSpace,
                             Text(
                               primaryButtonText,
                               style: AppTextStyleSU.semiBold18(
-                                AppColors.primaryText,
+                                AppColors.newPrimaryColor,
                               ),
                             ),
                           ],

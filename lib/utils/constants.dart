@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' as intl;
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:intl/intl.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_enums.dart';
@@ -147,9 +147,8 @@ List localInfoList = [
     "title": "Transit",
     "image": ImagePath.busStopsIcon,
     "selectedImage": ImagePath.selectedGroceryStoresPinImage,
-    // "searchText": "subway_station|train_station|transit_station|metro_station|bus_station|transit_station|public_transport_stop",
     "searchText":
-        "subway_station|transit_terminal|ttc|bus_stop|streetcar_stop|ttc_bus|ttc_streetcar|subway_station|go_station|up_express|train_station|bus_station|transit_station|light_rail_station|streetcar_station|commuter_rail_station|bus_stop|public_transport_stop",
+        "subway_station|bus_station|transit_station|train_station|light_rail_station",
     "keyWords":
         "bus stop|bus terminal|public transport|transit|bus stand|intercity bus|local bus station|subway|metro|underground|train|rapid transit|tube|railway|commuter rail|subway|metro|underground|train|rapid transit|tube|railway|commuter rail",
     "mapPinIcon": ImagePath.transitPinImage,

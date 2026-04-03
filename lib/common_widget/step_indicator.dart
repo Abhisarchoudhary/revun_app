@@ -27,7 +27,7 @@ class StepIndicator extends StatelessWidget {
             decoration: BoxDecoration(
               color:
                   stepIndex + 1 <= index
-                      ? completedColor ?? AppColors.primaryColor
+                      ? completedColor ?? AppColors.newPrimaryColor
                       : pendingColor ?? AppColors.backButtonBorderColor,
               borderRadius: BorderRadius.circular(6.r),
             ),
@@ -72,7 +72,7 @@ class HalfStepIndicator extends StatelessWidget {
                       decoration: BoxDecoration(
                         color:
                             stepIndex * 2 + 1 <= index
-                                ? AppColors.primaryColor
+                                ? AppColors.newPrimaryColor
                                 : AppColors.backButtonBorderColor,
                         borderRadius:
                             stepIndex * 2 + 2 <= index
@@ -89,7 +89,7 @@ class HalfStepIndicator extends StatelessWidget {
                       decoration: BoxDecoration(
                         color:
                             stepIndex * 2 + 2 <= index
-                                ? AppColors.primaryColor
+                                ? AppColors.newPrimaryColor
                                 : AppColors.backButtonBorderColor,
                         borderRadius:
                             stepIndex * 2 + 2 <= index
@@ -142,7 +142,7 @@ class PercentageStepIndicator extends StatelessWidget {
                   child: Container(
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: AppColors.primaryColor,
+                      color: AppColors.newPrimaryColor,
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
@@ -157,7 +157,7 @@ class PercentageStepIndicator extends StatelessWidget {
             decoration: BoxDecoration(
               color:
                   stepIndex + 1 < currentStep
-                      ? AppColors.primaryColor
+                      ? AppColors.newPrimaryColor
                       : AppColors.backButtonBorderColor,
               borderRadius: BorderRadius.circular(6.r),
             ),

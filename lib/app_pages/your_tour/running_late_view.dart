@@ -80,14 +80,12 @@ class _RunningLateViewState extends State<RunningLateView> {
       desiredAccuracy: LocationAccuracy.high,
     );
 
-    if(position != null) {
+    if (position != null) {
       NavigationService.goBack;
-      ShowAppMessage.showToast(
-        "Location retrieve successfully!",
-      );
+      ShowAppMessage.showToast("Location retrieve successfully!");
     }
-
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<YourTourCubit, YourTourState>(
@@ -143,7 +141,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                                     Row(
                                       children: [
                                         SvgPicture.string(
-                                      '''<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          '''<svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M3.11111 7.2H4.66667V8.8H3.11111V7.2ZM14 3.2V14.4C14 15.28 13.3 16 12.4444 16H1.55556C1.143 16 0.747335 15.8314 0.455612 15.5314C0.163888 15.2313 0 14.8243 0 14.4L0.00777777 3.2C0.00777777 2.32 0.692222 1.6 1.55556 1.6H2.33333V0H3.88889V1.6H10.1111V0H11.6667V1.6H12.4444C13.3 1.6 14 2.32 14 3.2ZM1.55556 4.8H12.4444V3.2H1.55556V4.8ZM12.4444 14.4V6.4H1.55556V14.4H12.4444ZM9.33333 8.8H10.8889V7.2H9.33333V8.8ZM6.22222 8.8H7.77778V7.2H6.22222V8.8Z" fill="white"/>
                                 </svg>
                                 ''',
@@ -158,9 +156,10 @@ class _RunningLateViewState extends State<RunningLateView> {
                                         4.horizontalSpace,
                                         Text(
                                           // DateFormat('dd/MM/yyyy').parse(time.toString()).toString(), // Shows "15 May" instead of full date
-                                          DateFormat('EEE, MMM d').format(
-                                            widget.tour.date!,
-                                          ), // Shows "15 May" instead of full date
+                                          DateFormat(
+                                            'EEE, MMM d',
+                                          ).format(widget.tour.date!),
+                                          // Shows "15 May" instead of full date
                                           // "Hello",
                                           style:
                                               widget.tour.status ==
@@ -270,7 +269,12 @@ class _RunningLateViewState extends State<RunningLateView> {
                                   color: AppColors.primaryText.withAlpha(76),
                                   borderRadius: BorderRadius.circular(16.r),
                                 ),
-                                child: Text("Tour",style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),),
+                                child: Text(
+                                  "Tour",
+                                  style: AppTextStyleSU.semiBold16(
+                                    AppColors.textWhiteColor,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -288,12 +292,15 @@ class _RunningLateViewState extends State<RunningLateView> {
                   children: [
                     20.verticalSpace,
                     Text(
-                      "At what time will you reach on the destination?",
-                      style: AppTextStyleSU.semiBold18(AppColors.primaryText,textHeight: 1.15),
+                      "What time will you arrive?",
+                      style: AppTextStyleSU.semiBold18(
+                        AppColors.primaryText,
+                        textHeight: 1.15,
+                      ),
                     ),
                     12.verticalSpace,
                     Text(
-                      "You can extend your time by 15 minutes",
+                      "You can extend your arrival time by 15 minutes.",
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 14,
@@ -311,6 +318,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                       ),
                       itemBuilder: (context, index) {
                         return InkWell(
+                          borderRadius: BorderRadius.circular(16.r),
                           onTap: () {
                             context.read<YourTourCubit>().selectTime(
                               timeSlots[index],
@@ -319,11 +327,18 @@ class _RunningLateViewState extends State<RunningLateView> {
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(16.r),
+                              color:
+                                  timeSlots[index] ==
+                                          state.runningLateSelectedTime
+                                      ? AppColors.newPrimaryColor.withValues(
+                                        alpha: 0.04,
+                                      )
+                                      : null,
                               border: Border.all(
                                 color:
                                     timeSlots[index] ==
                                             state.runningLateSelectedTime
-                                        ? AppColors.primaryColor
+                                        ? AppColors.newPrimaryColor
                                         : AppColors.fieldBorderColor,
                                 width: 1.5,
                               ),
@@ -349,19 +364,35 @@ class _RunningLateViewState extends State<RunningLateView> {
                 child: Row(
                   children: [
                     Expanded(
-                        child: AppCommonOutlineButton(text: "", onPressed: () {
+                      child: AppCommonOutlineButton(
+                        text: "",
+                        borderColor: AppColors.newPrimaryColor,
+                        onPressed: () {
                           _onCurrentLocationSelected();
                         },
-                          padding: EdgeInsets.symmetric(horizontal: 18,vertical: 15),
-                          child: Row(
-                            children: [
-                              SvgIcon(assetPath:ImagePath.currentLocationIcon,height: 20,width: 20,),
-                              8.horizontalSpace,
-                              Text("Share location",style: AppTextStyleSU.semiBold15(AppColors.primaryText),),
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(16.r),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 15,
                         ),
+                        borderRadius: BorderRadius.circular(16.r),
+                        child: Row(
+                          children: [
+                            SvgIcon(
+                              assetPath: ImagePath.currentLocationIcon,
+                              height: 20,
+                              width: 20,
+                              color: AppColors.newPrimaryColor,
+                            ),
+                            8.horizontalSpace,
+                            Text(
+                              "Share location",
+                              style: AppTextStyleSU.semiBold15(
+                                AppColors.newPrimaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     16.horizontalSpace,
                     Expanded(
@@ -369,11 +400,15 @@ class _RunningLateViewState extends State<RunningLateView> {
                         isDisabled: state.runningLateSelectedTime == null,
                         height: 50.h,
                         width: double.infinity,
+                        backgroundColor: AppColors.newPrimaryColor,
+                        borderColor: AppColors.newPrimaryColor,
                         text: "Confirm",
                         onPressed: () {
                           if (state.runningLateSelectedTime != null) {
-                            context.read<YourTourCubit>().runningLateTourUpdate(context, widget.tour);
-
+                            context.read<YourTourCubit>().runningLateTourUpdate(
+                              context,
+                              widget.tour,
+                            );
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(

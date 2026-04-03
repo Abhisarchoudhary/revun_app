@@ -32,7 +32,6 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:intl/intl.dart' as intl;
 
 part 'widgets/calendar_map_widget.dart';
 part 'widgets/empty_tour_list_widget.dart';
@@ -196,83 +195,9 @@ class _YourTourViewState extends State<YourTourView> {
         ),
         body: BlocBuilder<YourTourCubit, YourTourState>(
           builder: (context, state) {
-            var tourList = state.tourAndTaskResponse?.data?.tours ?? [];
-            var taskList = state.tourAndTaskResponse?.data?.tasks ?? [];
-            // 🧮 Apply filter to both lists
-            switch (state.selectedFilter) {
-              case TourAndTaskFilter.scheduled:
-                tourList =
-                    tourList
-                        .where(
-                          (t) =>
-                              t.propertyScheduleStatus ==
-                              PropertyScheduleStatus.pending,
-                        )
-                        .toList();
-                taskList =
-                    taskList
-                        .where(
-                          (t) =>
-                              t.status?.toLowerCase() ==
-                              PropertyScheduleStatus.pending.name,
-                        )
-                        .toList();
-                break;
-              // case TourAndTaskFilter.confirmed:
-              //   tourList = tourList.where((t) => t.propertyScheduleStatus == PropertyScheduleStatus.confirmed).toList();
-              //   taskList = taskList.where((t) => t.status?.toLowerCase() == PropertyScheduleStatus.confirmed.name).toList();
-              //   break;
-              case TourAndTaskFilter.canceled:
-                tourList =
-                    tourList
-                        .where(
-                          (t) =>
-                              t.propertyScheduleStatus ==
-                              PropertyScheduleStatus.cancelled,
-                        )
-                        .toList();
-                taskList =
-                    taskList
-                        .where(
-                          (t) =>
-                              t.status?.toLowerCase() ==
-                              PropertyScheduleStatus.cancelled.name,
-                        )
-                        .toList();
-                break;
-              case TourAndTaskFilter.completed:
-                tourList =
-                    tourList
-                        .where(
-                          (t) =>
-                              t.propertyScheduleStatus ==
-                              PropertyScheduleStatus.completed,
-                        )
-                        .toList();
-                taskList =
-                    taskList
-                        .where(
-                          (t) =>
-                              t.status?.toLowerCase() ==
-                              PropertyScheduleStatus.completed.name,
-                        )
-                        .toList();
-                break;
-              case TourAndTaskFilter.all:
-                break;
-            }
-
-            // 🧩 Combine into one list
-            final combinedList = [
-              ...tourList.map(
-                (t) => {'date': t.date!, 'isTask': false, 'data': t},
-              ),
-              ...taskList.map(
-                (t) => {'date': t.date!, 'isTask': true, 'data': t},
-              ),
-            ];
-
-            // 🕒 Sort by date
+            List<Map<String, dynamic>> combinedList = _getCombinedTourTaskList(
+              state,
+            );
             combinedList.sort(
               (a, b) =>
                   (a['date'] as DateTime).compareTo(b['date'] as DateTime),
@@ -440,29 +365,12 @@ class _YourTourViewState extends State<YourTourView> {
                           }),
                         ),
                       ),
+
                     // CalendarMapWidget(),
-                    if (_visibleDate != null && combinedList.isNotEmpty)
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 8.h,
-                        ),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            DateFormat(
-                              'EEEE, d MMM',
-                            ).format(_visibleDate ?? DateTime.now()),
-                            style: AppTextStyleSU.semiBold20(
-                              AppColors.primaryText,
-                            ),
-                          ),
-                        ),
-                      ),
                     Expanded(
                       child: ListView(
                         shrinkWrap: true,
-                        physics: const BouncingScrollPhysics(),
+                        physics: const AlwaysScrollableScrollPhysics(),
                         padding: EdgeInsets.only(bottom: 24, top: 12),
                         // controller: scrollController,
                         controller: _sheetScrollController,
@@ -515,197 +423,7 @@ class _YourTourViewState extends State<YourTourView> {
                                         top: Radius.circular(16.r),
                                       ),
                                     ),
-                                    child: ListView.builder(
-                                      physics: NeverScrollableScrollPhysics(),
-                                      shrinkWrap: true,
-                                      padding: EdgeInsets.zero,
-                                      itemCount: combinedList.length,
-                                      itemBuilder: (context, index) {
-                                        final item = combinedList[index];
-                                        final date = item['date'] as DateTime;
-                                        final isTask = item['isTask'] as bool;
-                                        final data = item['data'];
-                                        final formattedDate = DateFormat(
-                                          'EEEE, d MMM',
-                                        ).format(date);
-
-                                        // 📅 Show date header when new day starts
-                                        final showDateHeader =
-                                            index == 0 ||
-                                            DateFormat('EEEE, d MMM').format(
-                                                  combinedList[index -
-                                                          1]['date']
-                                                      as DateTime,
-                                                ) !=
-                                                formattedDate;
-
-                                        return Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            if (showDateHeader) ...[
-                                              LayoutBuilder(
-                                                builder: (
-                                                  context,
-                                                  constraints,
-                                                ) {
-                                                  WidgetsBinding.instance
-                                                      .addPostFrameCallback((
-                                                        _,
-                                                      ) {
-                                                        final box =
-                                                            context.findRenderObject()
-                                                                as RenderBox?;
-                                                        if (box != null) {
-                                                          final position = box
-                                                              .localToGlobal(
-                                                                Offset.zero,
-                                                              );
-                                                          final offset =
-                                                              _sheetScrollController
-                                                                  .offset +
-                                                              position.dy;
-
-                                                          if (!_dateOffsets.any(
-                                                            (e) =>
-                                                                e.date == date,
-                                                          )) {
-                                                            _dateOffsets.add(
-                                                              DateSectionOffset(
-                                                                date,
-                                                                offset,
-                                                              ),
-                                                            );
-                                                            _dateOffsets.sort(
-                                                              (a, b) => a.offset
-                                                                  .compareTo(
-                                                                    b.offset,
-                                                                  ),
-                                                            );
-                                                          }
-                                                        }
-                                                      });
-                                                  return Padding(
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                          horizontal: 16.w,
-                                                        ),
-                                                    child: Text(
-                                                      formattedDate,
-                                                      style:
-                                                          AppTextStyleSU.semiBold20(
-                                                            AppColors
-                                                                .primaryText,
-                                                          ),
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                              16.verticalSpace,
-                                            ],
-                                            // if (showDateHeader) ...[
-                                            //   Padding(
-                                            //     padding: EdgeInsets.symmetric(
-                                            //       horizontal: 16.w,
-                                            //     ),
-                                            //     child: Text(
-                                            //       formattedDate,
-                                            //       style:
-                                            //       AppTextStyleSU.semiBold20(
-                                            //         AppColors.primaryText,
-                                            //       ),
-                                            //     ),
-                                            //   ),
-                                            //   16.verticalSpace,
-                                            // ],
-                                            GestureDetector(
-                                              onTap: () {
-                                                if (isTask) {
-                                                  final taskData =
-                                                      data as TaskData;
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder:
-                                                          (context) =>
-                                                              TaskDetailsView(
-                                                                taskId:
-                                                                    taskData
-                                                                        .id!,
-                                                              ),
-                                                    ),
-                                                  );
-                                                } else {
-                                                  final tourData = data as Tour;
-                                                  // NavigationService.navigateTo(
-                                                  //   AppRoutes.propertyDetailsView,
-                                                  //   arguments: {
-                                                  //     "scheduled": data,
-                                                  //     "id": (data as Tour).propertyId,
-                                                  //   },
-                                                  // );
-                                                  print(
-                                                    "tour icon ==> ${tourData.id}",
-                                                  );
-                                                  if (tourData
-                                                          .propertyScheduleStatus ==
-                                                      PropertyScheduleStatus
-                                                          .completed) {
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                        builder:
-                                                            (
-                                                              context,
-                                                            ) => EvenPinView(
-                                                              tourData:
-                                                                  tourData,
-                                                              isRatingEnable:
-                                                                  true,
-                                                            ),
-                                                      ),
-                                                    );
-                                                  } else {
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                        builder:
-                                                            (
-                                                              context,
-                                                            ) => TourDetailsView(
-                                                              tourId:
-                                                                  tourData.id!,
-                                                              tourStatus:
-                                                                  tourData
-                                                                      .status,
-                                                              propertyId:
-                                                                  tourData
-                                                                      .propertyId,
-                                                            ),
-                                                      ),
-                                                    );
-                                                  }
-                                                }
-                                              },
-                                              child:
-                                                  isTask
-                                                      ? TaskListWidget(
-                                                        tour: data as TaskData,
-                                                      )
-                                                      : NewTourListWidget(
-                                                        tour: data as Tour,
-                                                      ),
-                                            ),
-                                            if (index !=
-                                                combinedList.length - 1)
-                                              24.verticalSpace,
-                                            if (index ==
-                                                combinedList.length - 1)
-                                              8.verticalSpace,
-                                          ],
-                                        );
-                                      },
-                                    ),
+                                    child: _toursList(combinedList),
                                   );
                                 },
                               );
@@ -813,6 +531,187 @@ class _YourTourViewState extends State<YourTourView> {
           },
         ),
       ),
+    );
+  }
+
+  List<Map<String, dynamic>> _getCombinedTourTaskList(YourTourState state) {
+    var tourList = state.tourAndTaskResponse?.data?.tours ?? [];
+    var taskList = state.tourAndTaskResponse?.data?.tasks ?? [];
+    // 🧮 Apply filter to both lists
+    switch (state.selectedFilter) {
+      case TourAndTaskFilter.scheduled:
+        tourList =
+            tourList
+                .where(
+                  (t) =>
+                      t.propertyScheduleStatus ==
+                      PropertyScheduleStatus.pending,
+                )
+                .toList();
+        taskList =
+            taskList
+                .where(
+                  (t) =>
+                      t.status?.toLowerCase() ==
+                      PropertyScheduleStatus.pending.name,
+                )
+                .toList();
+        break;
+      case TourAndTaskFilter.canceled:
+        tourList =
+            tourList
+                .where(
+                  (t) =>
+                      t.propertyScheduleStatus ==
+                      PropertyScheduleStatus.cancelled,
+                )
+                .toList();
+        taskList =
+            taskList
+                .where(
+                  (t) =>
+                      t.status?.toLowerCase() ==
+                      PropertyScheduleStatus.cancelled.name,
+                )
+                .toList();
+        break;
+      case TourAndTaskFilter.completed:
+        tourList =
+            tourList
+                .where(
+                  (t) =>
+                      t.propertyScheduleStatus ==
+                      PropertyScheduleStatus.completed,
+                )
+                .toList();
+        taskList =
+            taskList
+                .where(
+                  (t) =>
+                      t.status?.toLowerCase() ==
+                      PropertyScheduleStatus.completed.name,
+                )
+                .toList();
+        break;
+      case TourAndTaskFilter.all:
+        break;
+    }
+
+    List<Map<String, dynamic>> combinedList = [
+      ...tourList.map((t) => {'date': t.date!, 'isTask': false, 'data': t}),
+      ...taskList.map((t) => {'date': t.date!, 'isTask': true, 'data': t}),
+    ];
+
+    return combinedList;
+  }
+
+  Widget _toursList(combinedList) {
+    return ListView.builder(
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      itemCount: combinedList.length,
+      itemBuilder: (context, index) {
+        final item = combinedList[index];
+        final date = item['date'] as DateTime;
+        final isTask = item['isTask'] as bool;
+        final data = item['data'];
+        final formattedDate = DateFormat('EEEE, d MMM').format(date);
+
+        // 📅 Show date header when new day starts
+        final showDateHeader =
+            index == 0 ||
+            DateFormat(
+                  'EEEE, d MMM',
+                ).format(combinedList[index - 1]['date'] as DateTime) !=
+                formattedDate;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (showDateHeader) ...[
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    final box = context.findRenderObject() as RenderBox?;
+                    if (box != null) {
+                      final position = box.localToGlobal(Offset.zero);
+                      final offset =
+                          _sheetScrollController.offset + position.dy;
+
+                      if (!_dateOffsets.any((e) => e.date == date)) {
+                        _dateOffsets.add(DateSectionOffset(date, offset));
+                        _dateOffsets.sort(
+                          (a, b) => a.offset.compareTo(b.offset),
+                        );
+                      }
+                    }
+                  });
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Text(
+                      formattedDate,
+                      style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                    ),
+                  );
+                },
+              ),
+              16.verticalSpace,
+            ],
+            GestureDetector(
+              onTap: () {
+                if (isTask) {
+                  final taskData = data as TaskData;
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => TaskDetailsView(taskId: taskData.id!),
+                    ),
+                  );
+                } else {
+                  final tourData = data as Tour;
+                  print("tour icon ==> ${tourData.id}");
+                  if (tourData.propertyScheduleStatus ==
+                      PropertyScheduleStatus.completed) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => EvenPinView(
+                              tourData: tourData,
+                              isRatingEnable: true,
+                            ),
+                      ),
+                    );
+                  } else {
+                    print(
+                      "tour status ==> ${tourData.propertyScheduleStatus.name}",
+                    );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => TourDetailsView(
+                              tourId: tourData.id!,
+                              tourStatus: tourData.propertyScheduleStatus.name,
+                              propertyId: tourData.propertyId,
+                            ),
+                      ),
+                    );
+                  }
+                }
+              },
+              child:
+                  isTask
+                      ? TaskListWidget(tour: data as TaskData)
+                      : NewTourListWidget(tour: data as Tour),
+            ),
+            if (index != combinedList.length - 1) 24.verticalSpace,
+            if (index == combinedList.length - 1) 8.verticalSpace,
+          ],
+        );
+      },
     );
   }
 

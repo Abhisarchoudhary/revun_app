@@ -191,8 +191,8 @@ class TaskData {
   String? postalCode;
   String? province;
   String? country;
-  double? latitude;
-  double? longitude;
+  String? latitude;
+  String? longitude;
   DateTime? date;
   DateTime? time;
   String? status;

@@ -25,10 +25,11 @@ class ScheduleSourceOfIncome extends StatefulWidget {
 }
 
 class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
-
-  final TextEditingController _monthlyIncomeController = TextEditingController();
+  final TextEditingController _monthlyIncomeController =
+      TextEditingController();
   final TextEditingController _schoolNameController = TextEditingController();
-  final TextEditingController _occupationSearchController = TextEditingController();
+  final TextEditingController _occupationSearchController =
+      TextEditingController();
 
   final FocusNode _monthlyIncomeFocusNode = FocusNode();
   final FocusNode _schoolNameFocusNode = FocusNode();
@@ -46,7 +47,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
       ),
       body: BlocBuilder<ScheduleTourCubit, ScheduleTourState>(
         builder: (context, state) {
-          print("state.selectedSourceOfIncome ===> ${state.selectedSourceOfIncome}");
+          print(
+            "state.selectedSourceOfIncome ===> ${state.selectedSourceOfIncome}",
+          );
 
           bool validateOption = _validateForm(state);
           return Padding(
@@ -57,13 +60,12 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                 20.verticalSpace,
                 RichText(
                   text: TextSpan(
-                    text: "Fast-track your",
-                    style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                    text: "Income",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                     children: [
                       TextSpan(
-                        text: " approval!",
-                        style: AppTextStyleSU.semiBold24(
-                            AppColors.blueSegment2),
+                        text: " details",
+                        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       ),
                     ],
                   ),
@@ -88,7 +90,8 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                       borderSide: BorderSide(
                         color: /*state.selectedOccupation != null
                     ? AppColors.lightText
-                    : */AppColors.fieldBorderColor,
+                    : */
+                            AppColors.fieldBorderColor,
                         width: 1.5,
                       ),
                     ),
@@ -119,17 +122,17 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                     style: AppTextStyleSU.regular16(AppColors.lightText),
                   ),
                   items:
-                  sourceOfIncomeOptions.map((String item) {
-                    return DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(
-                        item,
-                        style: AppTextStyleSU.regular16(
-                          AppColors.primaryText,
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                      sourceOfIncomeOptions.map((String item) {
+                        return DropdownMenuItem<String>(
+                          value: item,
+                          child: Text(
+                            item,
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryText,
+                            ),
+                          ),
+                        );
+                      }).toList(),
                   onChanged: (String? newValue) {
                     final cubit = context.read<ScheduleTourCubit>();
                     cubit.updateSourceOfIncome(newValue);
@@ -178,43 +181,43 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                   // SizedBox(height: 40.h),
                 ],
                 Spacer(),
-                if(state.selectedSourceOfIncome != null)
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 22.h,
-                  ),
-                  child: Center(
-                    child: AppCommonButtonContainer(
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              "This will be work after Api integration",
-                              textAlign: TextAlign.center,
+                if (state.selectedSourceOfIncome != null)
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 22.h,
+                    ),
+                    child: Center(
+                      child: AppCommonButtonContainer(
+                        onPressed: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "This will be work after Api integration",
+                                textAlign: TextAlign.center,
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                      borderRadius: BorderRadius.circular(16.r),
-                      text: 'Additional Income',
-                      width: 211.w,
-                      height: 40.h,
-                      borderWidth: 1.5,
-                      fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
-                      ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
-                      backgroundColor: AppColors.textWhiteColor,
-                      prefixIcon: Icon(
-                        Icons.add,
-                        color: AppColors.primaryColor,
-                        size: 20.sp,
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(16.r),
+                        text: 'Additional Income',
+                        width: 211.w,
+                        height: 40.h,
+                        borderWidth: 1.5,
+                        fontStyle: AppTextStyleSU.semiBold14(
+                          AppColors.newPrimaryColor,
+                        ),
+                        borderColor: AppColors.newPrimaryColor,
+                        textColor: AppColors.newPrimaryColor,
+                        backgroundColor: AppColors.textWhiteColor,
+                        prefixIcon: Icon(
+                          Icons.add,
+                          color: AppColors.newPrimaryColor,
+                          size: 20.sp,
+                        ),
                       ),
                     ),
                   ),
-                ),
                 Row(
                   children: [
                     // Skip button (30% width)
@@ -224,12 +227,14 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                         height: 50.h,
                         text: 'Skip',
                         onPressed: () {
-                          Navigator.pop(context);
-                          context.read<ScheduleTourCubit>().continueToNextStep3(false);
+                          Navigator.of(context).pop();
+                          context.read<ScheduleTourCubit>().continueToNextStep3(
+                            false,
+                          );
                         },
-                        borderColor: AppColors.primaryColor,
+                        borderColor: Colors.transparent,
                         backgroundColor: Colors.white,
-                        textColor: AppColors.primaryColor,
+                        textColor: AppColors.newPrimaryColor,
                       ),
                     ),
 
@@ -242,14 +247,20 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                         height: 50.h,
                         isDisabled: !validateOption,
                         text: 'Continue',
+                        borderColor: Colors.transparent,
+                        backgroundColor: AppColors.newPrimaryColor,
                         onPressed: () {
-                          if(state.selectedSourceOfIncome != null && state.selectedSourceOfIncome != "Government Assistance") {
+                          if (state.selectedSourceOfIncome != null &&
+                              state.selectedSourceOfIncome !=
+                                  "Government Assistance") {
                             showAdditionalIncomeDialog(context);
                           } else {
-                            Navigator.pop(context);
-                            context.read<ScheduleTourCubit>().addSourceOfIncomeMap();
-                            context.read<ScheduleTourCubit>().callSourceOfIncomeApi();
-                            context.read<ScheduleTourCubit>().continueToNextStep3(false);
+                            context
+                                .read<ScheduleTourCubit>()
+                                .addSourceOfIncomeMap();
+                            context
+                                .read<ScheduleTourCubit>()
+                                .callSourceOfIncomeApi();
                           }
                         },
                       ),
@@ -279,8 +290,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
     //     state.selectedSourceOfIncome == "Student - No Income";
     switch (state.selectedSourceOfIncome) {
       case "Employed":
-        return state.selectedOccupation != null &&
-            state.monthlyIncome != null;
+        return state.selectedOccupation != null && state.monthlyIncome != null;
       case "Self Employed":
         return state.selectedServiceProvided != null &&
             state.monthlyIncome != null;
@@ -288,8 +298,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
         return state.selectedGovernmentProgram != null &&
             state.monthlyIncome != null;
       case "Student - Supported by parents or osap":
-        return state.selectedSchoolName != null &&
-            state.monthlyIncome != null;
+        return state.selectedSchoolName != null && state.monthlyIncome != null;
       case "Student - No Income":
         return state.selectedSchoolName != null;
       default:
@@ -303,49 +312,53 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
       builder:
           (_) => AppCommonBulletDialog(
             addition: true,
-        title: "Have you included all your tax and government benefits?",
-        description:
-        "To ensure an accurate assessment, please check that you've added the following if applicable:",
-        bulletPoints: [
-          "Any Provincial or Territorial Benefits (e.g., Ontario Trillium Benefit)",
-          "Canada Child Benefit (CCB)",
-          "Canada Workers Benefit (CWB)",
-          "Climate Action Incentive Payment (CAIP)",
-          "Disability Tax Credit (DTC)",
-          "Employment Insurance (EI) benefits",
-          "GST/HST Credit",
-          "Old Age Security (OAS) / Guaranteed Income Supplement (GIS)",
-        ],
-        primaryButtonText: "Additional income",
-        secondaryButtonText: "Skip",
-        onPrimaryPressed: () {
-          context.read<ScheduleTourCubit>().addSourceOfIncomeMap();
-          Navigator.pop(context);
-          // Navigator.pop(context);
-          final cubit = context.read<ScheduleTourCubit>();
-          cubit.updateSourceOfIncome(null);
-          // Clear dependent fields when source of income changes
-          cubit.updateOccupation(null);
-          cubit.updateServiceProvided(null);
-          cubit.updateGovernmentProgram(null);
-          cubit.updateSchoolName(null);
-          cubit.updateMonthlyIncome(null);
-          _monthlyIncomeController.clear();
-          _schoolNameController.clear();
-          _occupationSearchController.clear();
-        },
-        onSecondaryPressed: () {
-          Navigator.pop(context);
-          context.read<ScheduleTourCubit>().addSourceOfIncomeMap();
-          context.read<ScheduleTourCubit>().callSourceOfIncomeApi();// Close the dialog
-          // context.read<ScheduleTourCubit>().continueToNextStep3(false);
-        },
-      ),
+            title: "Have you included all your tax and government benefits?",
+            description:
+                "To ensure an accurate assessment, please check that you've added the following if applicable:",
+            bulletPoints: [
+              "Any Provincial or Territorial Benefits (e.g., Ontario Trillium Benefit)",
+              "Canada Child Benefit (CCB)",
+              "Canada Workers Benefit (CWB)",
+              "Climate Action Incentive Payment (CAIP)",
+              "Disability Tax Credit (DTC)",
+              "Employment Insurance (EI) benefits",
+              "GST/HST Credit",
+              "Old Age Security (OAS) / Guaranteed Income Supplement (GIS)",
+            ],
+            primaryButtonText: "Additional income",
+            secondaryButtonText: "Skip",
+            onPrimaryPressed: () {
+              context.read<ScheduleTourCubit>().addSourceOfIncomeMap();
+              Navigator.pop(context);
+              // Navigator.pop(context);
+              final cubit = context.read<ScheduleTourCubit>();
+              cubit.updateSourceOfIncome(null);
+              // Clear dependent fields when source of income changes
+              cubit.updateOccupation(null);
+              cubit.updateServiceProvided(null);
+              cubit.updateGovernmentProgram(null);
+              cubit.updateSchoolName(null);
+              cubit.updateMonthlyIncome(null);
+              _monthlyIncomeController.clear();
+              _schoolNameController.clear();
+              _occupationSearchController.clear();
+            },
+            onSecondaryPressed: () {
+              Navigator.of(context).pop();
+              context.read<ScheduleTourCubit>().addSourceOfIncomeMap();
+              context
+                  .read<ScheduleTourCubit>()
+                  .callSourceOfIncomeApi();
+            },
+          ),
     );
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(title, style: AppTextStyleSU.regular16(AppColors.secondaryText));
+    return Text(
+      title,
+      style: AppTextStyleSU.regular16(AppColors.secondaryText),
+    );
   }
 
   Widget _buildConditionalFields(ScheduleTourState state) {
@@ -436,7 +449,8 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               borderSide: BorderSide(
                 color: /*state.selectedOccupation != null
                     ? AppColors.lightText
-                    : */AppColors.fieldBorderColor,
+                    : */
+                    AppColors.fieldBorderColor,
                 width: 1.5,
               ),
             ),
@@ -467,23 +481,21 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
           items:
-          serviceProvidedOptions.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
+              serviceProvidedOptions.map((String item) {
+                return DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(
+                    item,
 
-                style: AppTextStyleSU.regular16(
-                  AppColors.primaryText,
-                  textHeight: 20 / 16,
-                ),
-              ),
-            );
-          }).toList(),
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                      textHeight: 20 / 16,
+                    ),
+                  ),
+                );
+              }).toList(),
           onChanged: (String? newValue) {
-            context.read<ScheduleTourCubit>().updateServiceProvided(
-              newValue,
-            );
+            context.read<ScheduleTourCubit>().updateServiceProvided(newValue);
           },
           selectedItemBuilder: (context) {
             return serviceProvidedOptions.map((item) {
@@ -548,7 +560,8 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               borderSide: BorderSide(
                 color: /*state.selectedOccupation != null
                     ? AppColors.lightText
-                    : */AppColors.fieldBorderColor,
+                    : */
+                    AppColors.fieldBorderColor,
                 width: 1.5,
               ),
             ),
@@ -579,18 +592,18 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
           items:
-          governmentProgramsOptions.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
-                style: AppTextStyleSU.regular16(
-                  AppColors.primaryText,
-                  textHeight: 20 / 16,
-                ),
-              ),
-            );
-          }).toList(),
+              governmentProgramsOptions.map((String item) {
+                return DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(
+                    item,
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                      textHeight: 20 / 16,
+                    ),
+                  ),
+                );
+              }).toList(),
           selectedItemBuilder: (context) {
             return governmentProgramsOptions.map((item) {
               return Text(
@@ -605,9 +618,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             }).toList();
           },
           onChanged: (String? newValue) {
-            context.read<ScheduleTourCubit>().updateGovernmentProgram(
-              newValue,
-            );
+            context.read<ScheduleTourCubit>().updateGovernmentProgram(newValue);
           },
           buttonStyleData: const ButtonStyleData(
             padding: EdgeInsets.only(right: 8),
@@ -747,7 +758,8 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               borderSide: BorderSide(
                 color: /*state.selectedOccupation != null
                     ? AppColors.lightText
-                    : */AppColors.fieldBorderColor,
+                    : */
+                    AppColors.fieldBorderColor,
                 width: 1.5,
               ),
             ),
@@ -777,15 +789,16 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             'Select',
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
-          items: occupationList.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
-                style: AppTextStyleSU.regular16(AppColors.primaryText),
-              ),
-            );
-          }).toList(),
+          items:
+              occupationList.map((String item) {
+                return DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(
+                    item,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                );
+              }).toList(),
           onChanged: (String? newValue) {
             context.read<ScheduleTourCubit>().updateOccupation(newValue);
           },
@@ -841,7 +854,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               ],
               hintText: "\$0",
               onChanged: (value) {
-                context.read<ScheduleTourCubit>().updateMonthlyIncome(_monthlyIncomeController.text);
+                context.read<ScheduleTourCubit>().updateMonthlyIncome(
+                  _monthlyIncomeController.text,
+                );
               },
             ),
             4.verticalSpace,

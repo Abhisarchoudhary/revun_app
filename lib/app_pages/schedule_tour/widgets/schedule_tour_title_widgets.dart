@@ -11,12 +11,12 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 2:
             return RichText(
               text: TextSpan(
-                text: "Ready to tour? Pick a",
+                text: "Choose Your Tour",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " date!",
-                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
+                    text: " Date",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
               ),
@@ -24,12 +24,12 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 3:
             return RichText(
               text: TextSpan(
-                text: "Fast-track your",
+                text: "Preferred Move-In",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " approval!",
-                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
+                    text: " Date",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
               ),
@@ -37,12 +37,12 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 4:
             return RichText(
               text: TextSpan(
-                text: "Almost done—just",
+                text: "Review & Confirm Your",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " check!",
-                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
+                    text: " Tour",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
               ),
@@ -51,12 +51,12 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           default:
             return RichText(
               text: TextSpan(
-                text: "How would you like to",
+                text: "How Would You Like To",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " tour?",
-                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
+                    text: " Tour?",
+                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
               ),

@@ -2657,17 +2657,17 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "MLS Listing ID",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.mlsListingId ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Listed by",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.listedBy ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Days on Market",
-            subTitle: "-",  // Not available in data
+            subTitle: "-", // No field available
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2696,7 +2696,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Data source",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.dataSource ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2707,7 +2707,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Unit No.",
-            subTitle: "-",  // Not available in data (unit_no not mapped in model)
+            subTitle: data?.unitNo ?? '-',
             iconPath: ImagePath.unitSquareFeetIcon,
           ),
           FeatureItem(
@@ -2737,22 +2737,22 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Community",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.community ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Municipality",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.municipality ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Fronting on",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.frontingOn ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Portion for rent",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.portionForRent ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2772,37 +2772,37 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Style",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.style ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Condo corporation",
-            subTitle: "-",  // Not available in data (condoCorporationNumber not mapped in model)
+            subTitle: details2?.condoCorporationNumber ?? '-',
             iconPath: ImagePath.condoCorporationIcon,
           ),
           FeatureItem(
             title: "Building Name",
-            subTitle: "-",  // Not available in data (buildingName not mapped in model)
+            subTitle: details2?.buildingName ?? '-',
             iconPath: ImagePath.buildingNameIcon,
           ),
           FeatureItem(
             title: "Building MGMT",
-            subTitle: "-",  // Not available in data (buildingManagedBy not mapped in model)
+            subTitle: details2?.buildingManagedBy ?? '-',
             iconPath: ImagePath.buildingManagementIcon,
           ),
           FeatureItem(
             title: "Building Age",
-            subTitle: "-",  // Not available in data (yearBuilt not mapped in model)
+            subTitle: details2?.yearBuilt?.toString() ?? '-',
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
             title: "Construction",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.construction ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Tax",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.tax != null ? '${data!.tax}' : '-',
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2833,7 +2833,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Kitchen",
-            subTitle: "-",
+            subTitle: data?.kitchen != null ? removeTrailingZeros(data!.kitchen) : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2854,17 +2854,17 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Cooling",
-            subTitle: "-",  // Not available in data
+            subTitle: details2?.centralHvac != null ? (details2!.centralHvac == true ? 'Available' : 'Not Available') : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating type",
-            subTitle: "-",  // Not available in data (centralHvac/heatingAcUnit not mapped in model)
+            subTitle: details2?.heatingAcUnit != null ? 'Available' : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating fuel",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.heatingFuel ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2904,7 +2904,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Telephone",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.telephone ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2936,27 +2936,27 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Sewer",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.sewer ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Frontage",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.frontage ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Depth",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.depth ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Lot size",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.lotSize ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cross Street",
-            subTitle: "-",  // Not available in data
+            subTitle: data?.crossStreet ?? '-',
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2979,16 +2979,28 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             ...keyFactsSections[index].features.map((e) => Padding(
               padding: const EdgeInsets.only(top: 16.0),
               child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text(
-                  e.title,
-                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
-                ),
-                Text(
-                  e.subTitle,
-                  style: AppTextStyleSU.regular16(AppColors.primaryColor),
-                ),
-              ]),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      e.title,
+                      style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                    ),
+                  ),
+                  12.horizontalSpace,
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      e.subTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                      style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                    ),
+                  ),
+                ],
+              ),
             )),
           ],
         );

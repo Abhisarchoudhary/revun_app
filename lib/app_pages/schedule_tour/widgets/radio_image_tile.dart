@@ -2,6 +2,7 @@ part of '../schedule_tour_view.dart';
 
 class RadioImageTile extends StatelessWidget {
   const RadioImageTile({super.key, required this.tourType});
+
   final TourType tourType;
 
   @override
@@ -14,12 +15,13 @@ class RadioImageTile extends StatelessWidget {
           },
           child: Center(
             child: Container(
-              height: 229.h,
-              width: 229.w,
+              height: 263.h,
+              width: getScreenWidth() - 32,
+
               decoration: BoxDecoration(
                 border:
                     state.selectedTourType == tourType
-                        ? Border.all(width: 2, color: AppColors.primaryColor)
+                        ? Border.all(width: 2, color: AppColors.newPrimaryColor)
                         : null,
                 borderRadius: BorderRadius.circular(16.r),
                 image: DecorationImage(
@@ -41,8 +43,16 @@ class RadioImageTile extends StatelessWidget {
                         padding: EdgeInsets.only(left: 16.w, top: 16.h),
                         child:
                             state.selectedTourType == tourType
-                                ? SvgIcon(assetPath: ImagePath.radioCheckedIcon,height: 24.h,width: 24.w)
-                                : SvgIcon(assetPath: ImagePath.radioBlankIcon,height: 24.h,width: 24.w),
+                                ? SvgIcon(
+                                  assetPath: ImagePath.radioCheckedIcon,
+                                  height: 24.h,
+                                  width: 24.w,
+                                )
+                                : SvgIcon(
+                                  assetPath: ImagePath.radioBlankIcon,
+                                  height: 24.h,
+                                  width: 24.w,
+                                ),
                       ),
                     ),
                   ),

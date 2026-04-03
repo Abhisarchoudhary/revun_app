@@ -34,6 +34,7 @@ class ExpandablePlaceTile extends StatefulWidget {
 
 class _ExpandablePlaceTileState extends State<ExpandablePlaceTile> {
   GoogleReviewModel? _reviews;
+
   @override
   void initState() {
     super.initState();
@@ -104,19 +105,17 @@ class _ExpandablePlaceTileState extends State<ExpandablePlaceTile> {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.only(bottom: 4),
+                        padding: EdgeInsets.only(bottom: 3),
                         child: Icon(
                           Icons.star_rounded,
                           color: widget.descTextColor,
-                          size: 19,
+                          size: 17,
                         ),
                       ),
                       4.horizontalSpace,
                       Text(
                         place.rating?.toString() ?? '0',
-                        style: AppTextStyleSU.regular14(
-                          widget.titleTextColor,
-                        ),
+                        style: AppTextStyleSU.regular14(widget.titleTextColor),
                       ),
                     ],
                   ),
@@ -125,27 +124,14 @@ class _ExpandablePlaceTileState extends State<ExpandablePlaceTile> {
                     padding: const EdgeInsets.only(right: 24.0),
                     child: Text(
                       place.vicinity ?? '',
-                      style: AppTextStyleSU.regular16(widget.titleTextColor,textHeight: 1.25),
+                      style: AppTextStyleSU.regular16(
+                        widget.titleTextColor,
+                        textHeight: 1.25,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  // 4.verticalSpace,
-                  // _reviews != null
-                  //     ? Padding(
-                  //       padding: const EdgeInsets.only(right: 24.0),
-                  //       child: Text(
-                  //         _reviews?.result?.editorialSummary?.overview ??
-                  //             generateDescription(place),
-                  //         style: AppTextStyleSU.regular12(
-                  //           widget.titleTextColor,
-                  //           textHeight: 1.2,
-                  //         ),
-                  //         maxLines: 2,
-                  //         overflow: TextOverflow.ellipsis,
-                  //       ),
-                  //     )
-                  //     : SizedBox.shrink(),
                 ],
               ),
             ),

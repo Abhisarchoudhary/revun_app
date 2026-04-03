@@ -15,84 +15,88 @@ class VerificationOnboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(title: "Identity Verification", fontSize: 16.sp),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            Text(
-              "Let’s get you verified",
-              style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-            ),
-            24.verticalSpace,
-            Text(
-              "For your safety and a trusted experience, identity verification is required.",
-              style: AppTextStyleSU.semiBold18(
-                AppColors.primaryText,
-                textHeight: 24 / 18,
+      bottomNavigationBar: Container(
+        height: 104,
+        alignment: Alignment.topCenter,
+        padding: const EdgeInsets.only(top: 12, left: 16, right: 16),
+        child: AppCommonButton(
+          height: 50.h,
+          text: "Add ID",
+          borderColor: Colors.transparent,
+          backgroundColor: AppColors.newPrimaryColor,
+          fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+          onPressed:
+              () => NavigationService.navigateTo(AppRoutes.idSelectionView),
+          width: double.infinity,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+      ),
+      body: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              24.verticalSpace,
+              RichText(
+                text: TextSpan(
+                  text: "Verify Your ",
+                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: "Identity",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            16.verticalSpace,
-            Text(
-              "Please upload a valid photo ID to confirm your identity. This helps us maintain a secure environment for both you and our agents.",
-              style: AppTextStyleSU.regular16(
-                AppColors.primaryColor,
-                textHeight: 1.6,
+              24.verticalSpace,
+              Text(
+                "Identity verification is required for your safety and a trusted experience.",
+                style: AppTextStyleSU.semiBold18(
+                  AppColors.primaryText,
+                  textHeight: 24 / 18,
+                ),
               ),
-            ),
-            11.verticalSpace,
-            Image.asset(ImagePath.identityVerificationImage, height: 339.h),
-            Spacer(),
-            // 74.verticalSpace,
-            RichText(
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text: "Your info is handled according to our ",
-                    style: AppTextStyleSU.regular14(
-                      AppColors.primaryColor,
-                      textHeight: 20 / 14,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "Privacy Policy.",
-                    style: AppTextStyleSU.semiBold14(
-                      AppColors.primaryColor,
-                      isUnderline: true,
-                      textHeight: 20 / 14,
-                    ),
-                  ),
-                  TextSpan(
-                    text: " learn more about ",
-                    style: AppTextStyleSU.regular14(
-                      AppColors.primaryColor,
-                      textHeight: 20 / 14,
-                    ),
-                  ),
-                  TextSpan(
-                    text: "identity verification.",
-                    style: AppTextStyleSU.semiBold14(
-                      AppColors.primaryColor,
-                      isUnderline: true,
-                      textHeight: 20 / 14,
-                    ),
-                  ),
-                ],
+              24.verticalSpace,
+              Text(
+                "Please upload a valid photo ID to confirm your identity. This helps keep our platform secure.",
+                style: AppTextStyleSU.regular16(
+                  AppColors.subTextColor,
+                  textHeight: 1.6,
+                ),
               ),
-            ),
-            24.verticalSpace,
-            AppCommonButton(
-              height: 50.h,
-              text: "Add an ID",
-              fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
-              onPressed:
-                  () => NavigationService.navigateTo(AppRoutes.idSelectionView),
-              width: double.infinity,
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            42.verticalSpace,
-          ],
+              24.verticalSpace,
+              Image.asset(
+                ImagePath.identityVerificationImage,
+                height: 369.h,
+                fit: BoxFit.fitHeight,
+              ),
+              SizedBox(height: 16.h),
+              8.verticalSpace,
+              RichText(
+                text: TextSpan(
+                  text: "All information is handled according to our ",
+                  style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                  children: [
+                    TextSpan(
+                      text: "Privacy Policy",
+                      style: AppTextStyleSU.regular14(AppColors.primaryColor),
+                    ),
+                    TextSpan(
+                      text: ".",
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    ),
+                  ],
+                ),
+              ),
+              104.verticalSpace,
+            ],
+          ),
         ),
       ),
     );
