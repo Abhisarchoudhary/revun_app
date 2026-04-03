@@ -156,6 +156,44 @@ class Tour {
         json["property"] == null ? null : Property.fromJson(json["property"]),
   );
 
+  Tour copyWith({
+    String? id,
+    String? propertyId,
+    dynamic property2Id,
+    String? tenantId,
+    String? agentId,
+    DateTime? date,
+    DateTime? moveInDate,
+    int? monthlyIncome,
+    String? creditScore,
+    String? sourceOfIncome,
+    dynamic occupation,
+    String? status,
+    String? typeOfTour,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Property? property,
+  }) {
+    return Tour(
+      id: id ?? this.id,
+      propertyId: propertyId ?? this.propertyId,
+      property2Id: property2Id ?? this.property2Id,
+      tenantId: tenantId ?? this.tenantId,
+      agentId: agentId ?? this.agentId,
+      date: date ?? this.date,
+      moveInDate: moveInDate ?? this.moveInDate,
+      monthlyIncome: monthlyIncome ?? this.monthlyIncome,
+      creditScore: creditScore ?? this.creditScore,
+      sourceOfIncome: sourceOfIncome ?? this.sourceOfIncome,
+      occupation: occupation ?? this.occupation,
+      status: status ?? this.status,
+      typeOfTour: typeOfTour ?? this.typeOfTour,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      property: property ?? this.property,
+    );
+  }
+
   Map<String, dynamic> toJson() => {
     "id": id,
     "property_id": propertyId,

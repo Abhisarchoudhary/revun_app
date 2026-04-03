@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
-import 'package:rypm_app/app_pages/chat/cubit/twilio_voice/twilio_voice_cubit.dart';
-import 'package:rypm_app/app_pages/chat/widgets/twilio_voice/dialer_screen.dart';
 import 'package:rypm_app/app_pages/add_event/add_event_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
@@ -61,7 +59,9 @@ import 'package:rypm_app/app_pages/bank_details/bank_details_view.dart';
 import 'package:rypm_app/app_pages/bank_details/introductory_video_view.dart';
 import 'package:rypm_app/app_pages/bank_details/widgets/video_record_widget.dart';
 import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
+import 'package:rypm_app/app_pages/chat/cubit/twilio_voice/twilio_voice_cubit.dart';
 import 'package:rypm_app/app_pages/chat/widgets/contacts/create_contact_screen.dart';
+import 'package:rypm_app/app_pages/chat/widgets/twilio_voice/dialer_screen.dart';
 import 'package:rypm_app/app_pages/common_pages/error_page_view.dart';
 import 'package:rypm_app/app_pages/current_residence/add_location_view.dart';
 import 'package:rypm_app/app_pages/current_residence/current_residence_view1.dart';
@@ -145,13 +145,11 @@ import 'package:rypm_app/app_pages/settings/accessibility/text_size_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/account_detail_page.dart';
 import 'package:rypm_app/app_pages/settings/accounts_detail/account_phone_details_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/feedback_list_page.dart';
+import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/user_feedback_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_category_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_detail_page.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/identity_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_feedback_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_section_home_page.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/feedback/user_feedback_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/raise_ticket_home_page.dart';
 import 'package:rypm_app/app_pages/settings/media/media_setting_page.dart';
 import 'package:rypm_app/app_pages/settings/notification/notification_page.dart';
@@ -263,8 +261,9 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.propertiesMapView:
+        final tour = settings.arguments as Tour?;
         return MaterialPageRoute(
-          builder: (_) => GoogleMapWidget(),
+          builder: (_) => GoogleMapWidget(tour: tour),
           settings: settings,
         );
       case AppRoutes.bottomNavigationBarView:

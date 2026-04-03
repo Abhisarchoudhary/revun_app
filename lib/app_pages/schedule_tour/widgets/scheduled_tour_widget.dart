@@ -29,6 +29,7 @@ class ScheduledTourArguments {
 
 class ScheduledTourWidget extends StatefulWidget {
   final ScheduledTourArguments? args;
+
   ScheduledTourWidget({super.key, this.args}) {
     debugPrint("ScheduledTourWidget args: $args");
   }
@@ -69,19 +70,21 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
 
   void openDialog() {
     WidgetsBinding.instance.addPostFrameCallback(
-          (_) =>
-          showDialog(
-            context: context, builder: (context) {
-            return justListedWidget();
-          },
-          ),
+      (_) => showDialog(
+        context: context,
+        builder: (context) {
+          return justListedWidget();
+        },
+      ),
     );
   }
 
   Future<void> fetchSimilarProperties() async {
     isFetchingSimilarProperties = true;
     setState(() {});
-    await context.read<ScheduleTourCubit>().fetchSimilarProperties(widget.args?.propertyId);
+    await context.read<ScheduleTourCubit>().fetchSimilarProperties(
+      widget.args?.propertyId,
+    );
     isFetchingSimilarProperties = false;
     setState(() {});
     _addMarkers();
@@ -98,7 +101,9 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
             ?.map((e) {
               return MarkerData(
                 id: e.id.toString(),
-                title: formatPrice((e.price ?? 0).toString()),//"\$${e.price ?? 0}",
+                title: formatPrice(
+                  (e.price ?? 0).toString(),
+                ), //"\$${e.price ?? 0}",
                 position: LatLng(
                   double.tryParse(e.latitude ?? '43.6480') ?? 43.6480,
                   double.tryParse(e.longitude ?? '-79.3850') ?? -79.3850,
@@ -172,37 +177,11 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
         border: Border.all(color: AppColors.blackColor, width: 3.w),
         shape: BoxShape.circle,
       ),
-      child: (widget.args?.propertyImage != null)
-          ? Image.network(widget.args!.propertyImage!)
-          : Image.asset(ImagePath.tempHomeIcon),
-    )/*Container(
-      clipBehavior: Clip.hardEdge,
-      height: 96.h,
-      width: 96.w,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.textWhiteColor, width: 1.5.w),
-        color: AppColors.primaryColor.withAlpha(51),
-      ),
-      child: Center(
-        child: Container(
-          clipBehavior: Clip.hardEdge,
-          height: 50.h,
-          width: 50.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              image:
-                  (widget.args?.propertyImage != null)
-                      ? NetworkImage(widget.args!.propertyImage!)
-                      : AssetImage(ImagePath.tempHomeIcon) as ImageProvider,
-              fit: BoxFit.cover,
-            ),
-            border: Border.all(color: AppColors.textWhiteColor, width: 1.5.w),
-          ),
-        ),
-      ),
-    )*/.toBitmapDescriptor(
+      child:
+          (widget.args?.propertyImage != null)
+              ? Image.network(widget.args!.propertyImage!)
+              : Image.asset(ImagePath.tempHomeIcon),
+    ).toBitmapDescriptor(
       logicalSize: const Size(80, 80),
       imageSize: const Size(200, 200),
     );
@@ -238,7 +217,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
       markers = newMarkers;
       markersBackup = Set<Marker>.from(markers);
     });
-    if(mounted) {
+    if (mounted) {
       // openDialog();
     }
   }
@@ -274,7 +253,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                       borderRadius: BorderRadius.circular(16.r),
                       child: GoogleMap(
                         onTap: (argument) async {
-                          if(isMarkerSelected) {
+                          if (isMarkerSelected) {
                             // Store previously selected marker ID before resetting state
                             String? previousSelectedId = selectedMarkerId;
 
@@ -299,11 +278,28 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                         mapType: MapType.normal,
                         initialCameraPosition: CameraPosition(
                           target: LatLng(
-                            double.parse(widget.args?.latitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.latitude?.passNullIfEmpty ?? '43.6480'),
-                            double.parse(widget.args?.longitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.longitude?.passNullIfEmpty ?? '-79.3850'),
+                            double.parse(
+                              widget.args?.latitude?.passNullIfEmpty ??
+                                  state
+                                      .similarPropertiesResponse
+                                      ?.data
+                                      ?.referenceProperty
+                                      ?.latitude
+                                      ?.passNullIfEmpty ??
+                                  '43.6480',
+                            ),
+                            double.parse(
+                              widget.args?.longitude?.passNullIfEmpty ??
+                                  state
+                                      .similarPropertiesResponse
+                                      ?.data
+                                      ?.referenceProperty
+                                      ?.longitude
+                                      ?.passNullIfEmpty ??
+                                  '-79.3850',
+                            ),
                           ),
-                          zoom:
-                              15, // Increased zoom for better visibility
+                          zoom: 15, // Increased zoom for better visibility
                         ),
                         onMapCreated: (controller) async {
                           setState(() {
@@ -330,15 +326,18 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                             //   longitude: double.parse(widget.args?.longitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.longitude?.passNullIfEmpty ?? '-79.3850'),
                             //   latitude: double.parse(widget.args?.latitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.latitude?.passNullIfEmpty ?? '43.6480'),
                             //   imagePath: widget.args?.propertyImage,),));
-                            await NavigationService.navigateTo(AppRoutes.tourDetailsView,arguments: {
-                              // "longitude": double.parse(widget.args?.longitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.longitude?.passNullIfEmpty ?? '-79.3850'),
-                              //     "latitude":double.parse(widget.args?.latitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.latitude?.passNullIfEmpty ?? '43.6480'),
-                                  "imagePath":widget.args?.propertyImage,
-                                  "propertyId":widget.args?.propertyId,
-                                  "tourStatus":widget.args?.tourStatus,
-                                  "id": widget.args?.tourId ?? '',
-                                  "isCancelButtonActive": true,
-                            },);
+                            await NavigationService.navigateTo(
+                              AppRoutes.tourDetailsView,
+                              arguments: {
+                                // "longitude": double.parse(widget.args?.longitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.longitude?.passNullIfEmpty ?? '-79.3850'),
+                                //     "latitude":double.parse(widget.args?.latitude?.passNullIfEmpty ?? state.similarPropertiesResponse?.data?.referenceProperty?.latitude?.passNullIfEmpty ?? '43.6480'),
+                                "imagePath": widget.args?.propertyImage,
+                                "propertyId": widget.args?.propertyId,
+                                "tourStatus": widget.args?.tourStatus,
+                                "id": widget.args?.tourId ?? '',
+                                "isCancelButtonActive": true,
+                              },
+                            );
                             Navigator.pop(context);
                           },
                           child: SvgIcon(
@@ -349,72 +348,61 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                         ),
                       ),
                     ),
-                    if(isShowMoreTourPop)
-                    Positioned(
-                      top: 134.h,
-                      right: 19.w,
-                      left: 19.w,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-                          child: Container(
-                            padding: EdgeInsets.all(18.h),
-                            decoration: ShapeDecoration(
-                              color: AppColors.primaryColor.withOpacity(.5),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                            ),
-                            alignment: Alignment.centerRight,
-                            child: Column(
-                              children: [
-                                Text("Schedule More Tours",style: AppTextStyleSU.semiBold20(AppColors.textWhiteColor,textHeight: 24/20),),
-                                24.verticalSpace,
-                                RichText(
-                                  textAlign: TextAlign.center,
-                                  text: TextSpan(
-                                    text: "Don’t miss out - these similar listings ",
-                                    style: AppTextStyleSU.semiBold17(AppColors.textWhiteColor,textHeight: 24/20),
-                                    children: [
-                                      TextSpan(
-                                        text: "could be your perfect fit. Check them out before they’re gone!",
-                                        style: AppTextStyleSU.regular18(AppColors.textWhiteColor,textHeight: 24/20),
-                                      ),
-                                    ],
-                                  ),
+                    if (isShowMoreTourPop)
+                      Positioned(
+                        top: 134.h,
+                        right: 19.w,
+                        left: 19.w,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                            child: Container(
+                              padding: EdgeInsets.all(18.h),
+                              decoration: ShapeDecoration(
+                                color: AppColors.primaryColor.withOpacity(.5),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
                                 ),
-                              ],
+                              ),
+                              alignment: Alignment.centerRight,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    "Schedule More Tours",
+                                    style: AppTextStyleSU.semiBold20(
+                                      AppColors.textWhiteColor,
+                                      textHeight: 24 / 20,
+                                    ),
+                                  ),
+                                  24.verticalSpace,
+                                  RichText(
+                                    textAlign: TextAlign.center,
+                                    text: TextSpan(
+                                      text:
+                                          "Don’t miss out - these similar listings ",
+                                      style: AppTextStyleSU.semiBold17(
+                                        AppColors.textWhiteColor,
+                                        textHeight: 24 / 20,
+                                      ),
+                                      children: [
+                                        TextSpan(
+                                          text:
+                                              "could be your perfect fit. Check them out before they’re gone!",
+                                          style: AppTextStyleSU.regular18(
+                                            AppColors.textWhiteColor,
+                                            textHeight: 24 / 20,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    // Positioned(
-                    //   top: 16.h,
-                    //   right: 16.w,
-                    //   child: InkWell(
-                    //     onTap: () {
-                    //       Navigator.push(
-                    //         context,
-                    //         MaterialPageRoute(
-                    //           builder: (context) {
-                    //             return ExpandedMapWidget(
-                    //               args: widget.args,
-                    //               similarPropertiesResponse:
-                    //                   state.similarPropertiesResponse,
-                    //             );
-                    //           },
-                    //         ),
-                    //       );
-                    //     },
-                    //     child: SvgIcon(
-                    //       assetPath: ImagePath.expansionIcon,
-                    //       height: 30.h,
-                    //       width: 30.w,
-                    //     ),
-                    //   ),
-                    // ),
                     Visibility(
                       visible: showList && !isMarkerSelected,
                       child: DraggableScrollableSheet(
@@ -436,10 +424,14 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                 // 10.verticalSpace,
                                 SingleChildScrollView(
                                   controller: scrollController,
-                                  padding: EdgeInsets.only(top: 10.h,bottom: 24.h),
+                                  padding: EdgeInsets.only(
+                                    top: 10.h,
+                                    bottom: 24.h,
+                                  ),
                                   physics: const ClampingScrollPhysics(),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Center(
                                         child: Container(
@@ -447,16 +439,24 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                           width: 70.w,
                                           decoration: BoxDecoration(
                                             color: AppColors.textClayColor,
-                                            borderRadius:
-                                            BorderRadius.circular(8.r),
+                                            borderRadius: BorderRadius.circular(
+                                              8.r,
+                                            ),
                                           ),
                                         ),
                                       ),
                                       24.verticalSpace,
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                        child: Text("Similar Properties",style: AppTextStyleSU.semiBold20(AppColors.textWhiteColor),),
-                                      )
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16.0,
+                                        ),
+                                        child: Text(
+                                          "Similar Properties",
+                                          style: AppTextStyleSU.semiBold20(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -469,7 +469,9 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                     controller: scrollController,
                                     itemBuilder: (context, index) {
                                       return Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16.0,
+                                        ),
                                         child: PropertyWidget(
                                           property:
                                               state
@@ -480,8 +482,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                       );
                                     },
                                     separatorBuilder:
-                                        (context, index) =>
-                                            8.verticalSpace,
+                                        (context, index) => 8.verticalSpace,
                                     itemCount:
                                         state
                                             .similarPropertiesResponse
@@ -501,7 +502,10 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                     Visibility(
                       visible: isMarkerSelected && !showList,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 16),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16.0,
+                          vertical: 16,
+                        ),
                         child: Stack(
                           children: [
                             PropertyWidget(
@@ -516,8 +520,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                           ?.similarProperties
                                           ?.firstWhere(
                                             (prop) =>
-                                                prop.id ==
-                                                selectedMarkerId,
+                                                prop.id == selectedMarkerId,
                                           ),
                             ),
                             Positioned(
@@ -526,25 +529,67 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                               child: GestureDetector(
                                 onTap: () async {
                                   if (token == null) {
-                                    WishlistAuthenticationBottomSheet.show(context);
+                                    WishlistAuthenticationBottomSheet.show(
+                                      context,
+                                    );
                                     return;
                                   }
                                   if (!isLiked) {
                                     isLiked = true;
-                                    await context.read<WishListCubit>().addToLikedApiCall(state.similarPropertiesResponse?.data?.similarProperties?.firstWhere((prop) => prop.id == selectedMarkerId,).id ?? '');
+                                    await context
+                                        .read<WishListCubit>()
+                                        .addToLikedApiCall(
+                                          state
+                                                  .similarPropertiesResponse
+                                                  ?.data
+                                                  ?.similarProperties
+                                                  ?.firstWhere(
+                                                    (prop) =>
+                                                        prop.id ==
+                                                        selectedMarkerId,
+                                                  )
+                                                  .id ??
+                                              '',
+                                        );
                                     showModalBottomSheet(
                                       context: context,
                                       isScrollControlled: true,
                                       backgroundColor: Colors.transparent,
                                       barrierColor: Colors.transparent,
                                       builder:
-                                          (c) =>
-                                          WishlistBottomSheet(propertyId: state.similarPropertiesResponse?.data?.similarProperties?.firstWhere((prop) => prop.id == selectedMarkerId,).id ?? ''),
+                                          (c) => WishlistBottomSheet(
+                                            propertyId:
+                                                state
+                                                    .similarPropertiesResponse
+                                                    ?.data
+                                                    ?.similarProperties
+                                                    ?.firstWhere(
+                                                      (prop) =>
+                                                          prop.id ==
+                                                          selectedMarkerId,
+                                                    )
+                                                    .id ??
+                                                '',
+                                          ),
                                     );
                                     // isPropertyLiked = true;
                                   } else {
                                     isLiked = false;
-                                    await context.read<WishListCubit>().removeLikedApiCall([state.similarPropertiesResponse?.data?.similarProperties?.firstWhere((prop) => prop.id == selectedMarkerId,).id ?? '']);
+                                    await context
+                                        .read<WishListCubit>()
+                                        .removeLikedApiCall([
+                                          state
+                                                  .similarPropertiesResponse
+                                                  ?.data
+                                                  ?.similarProperties
+                                                  ?.firstWhere(
+                                                    (prop) =>
+                                                        prop.id ==
+                                                        selectedMarkerId,
+                                                  )
+                                                  .id ??
+                                              '',
+                                        ]);
                                     print("Hellooooooo");
                                     // isPropertyLiked = false;
                                   }
@@ -554,9 +599,9 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                 },
                                 child: overlayIcon(
                                   iconPath:
-                                  isLiked
-                                      ? ImagePath.propertyFilledHeartIcon
-                                      : ImagePath.propertyHeartIcon,
+                                      isLiked
+                                          ? ImagePath.propertyFilledHeartIcon
+                                          : ImagePath.propertyHeartIcon,
                                 ),
                               ),
                             ),
@@ -566,8 +611,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                               child: GestureDetector(
                                 onTap: () async {
                                   // Store previously selected marker ID before resetting state
-                                  String? previousSelectedId =
-                                      selectedMarkerId;
+                                  String? previousSelectedId = selectedMarkerId;
 
                                   // Reset state
                                   setState(() {
@@ -579,29 +623,37 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                   // Only update the previously selected marker
                                   if (previousSelectedId != null) {
                                     await _updateSingleMarker(
-                                    previousSelectedId,
+                                      previousSelectedId,
                                     );
 
                                     // Backup the current state
                                     setState(() {
-                                      markersBackup =
-                                      Set<Marker>.from(markers);
+                                      markersBackup = Set<Marker>.from(markers);
                                     });
                                   }
                                 },
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(100),
                                   child: BackdropFilter(
-                                    filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                                    filter: ImageFilter.blur(
+                                      sigmaX: 4,
+                                      sigmaY: 4,
+                                    ),
                                     child: Container(
                                       height: 40,
                                       width: 40,
                                       padding: EdgeInsets.all(13),
                                       decoration: BoxDecoration(
-                                        color: AppColors.primaryColor.withAlpha(76),
-                                        borderRadius: BorderRadius.circular(100),
+                                        color: AppColors.primaryColor.withAlpha(
+                                          76,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
                                       ),
-                                      child: SvgPicture.asset(ImagePath.closeIcon),
+                                      child: SvgPicture.asset(
+                                        ImagePath.closeIcon,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -713,8 +765,8 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
           margin: EdgeInsets.symmetric(horizontal: 16.w),
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24.r)
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24.r),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -727,9 +779,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                   Center(
                     child: Text(
                       "Just Listed!",
-                      style: AppTextStyleSU.semiBold24(
-                        AppColors.primaryText,
-                      ),
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     ),
                   ),
                   GestureDetector(
@@ -737,8 +787,8 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                     child: Container(
                       padding: EdgeInsets.all(8.h),
                       decoration: BoxDecoration(
-                          color: AppColors.primaryColor.withOpacity(.3),
-                          shape: BoxShape.circle
+                        color: AppColors.primaryColor.withOpacity(.3),
+                        shape: BoxShape.circle,
                       ),
                       child: SvgIcon(
                         assetPath: ImagePath.closeIcon,
@@ -750,7 +800,14 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                 ],
               ),
               16.verticalSpace,
-              Text("5 similar listings just hit the market in the same neighborhood you booked a tour.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.25),textAlign: TextAlign.center,),
+              Text(
+                "5 similar listings just hit the market in the same neighborhood you booked a tour.",
+                style: AppTextStyleSU.regular16(
+                  AppColors.primaryText,
+                  textHeight: 1.25,
+                ),
+                textAlign: TextAlign.center,
+              ),
               16.verticalSpace,
               SizedBox(
                 height: 286.h,
@@ -770,8 +827,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                               "-79.3832", // Default to Toronto
                             ),
                           ),
-                          zoom:
-                          15, // Increased zoom for better visibility
+                          zoom: 15, // Increased zoom for better visibility
                         ),
                         onMapCreated: (controller) async {
                           debugPrint("GoogleMap.onMapCreated called");
@@ -801,7 +857,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                 return ExpandedMapWidget(
                                   args: widget.args,
                                   similarPropertiesResponse:
-                                  state.similarPropertiesResponse,
+                                      state.similarPropertiesResponse,
                                 );
                               },
                             ),
@@ -818,14 +874,21 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                 ),
               ),
               16.verticalSpace,
-              Center(child: Text(" Don’t miss your chance to see them.",style: AppTextStyleSU.semiBold16(AppColors.primaryText,textHeight: 1.25),)),
+              Center(
+                child: Text(
+                  " Don’t miss your chance to see them.",
+                  style: AppTextStyleSU.semiBold16(
+                    AppColors.primaryText,
+                    textHeight: 1.25,
+                  ),
+                ),
+              ),
               16.verticalSpace,
             ],
           ),
         ),
       ],
     );
-
   }
 }
 
@@ -838,12 +901,21 @@ class PropertyWidget extends StatelessWidget {
   final PropertiesListData? property;
   final double imageHeight;
 
-  const PropertyWidget({super.key, this.borderColor, this.property, this.imageHeight = 220});
+  const PropertyWidget({
+    super.key,
+    this.borderColor,
+    this.property,
+    this.imageHeight = 220,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => NavigationService.navigateTo(AppRoutes.propertyDetailsView,arguments: {'id': property!.id!}),
+      onTap:
+          () => NavigationService.navigateTo(
+            AppRoutes.propertyDetailsView,
+            arguments: {'id': property!.id!},
+          ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: Container(
@@ -856,10 +928,10 @@ class PropertyWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.r),
                 child: Image(
                   image:
-                  property?.thumbnailUrl != null
-                      ? NetworkImage(property!.thumbnailUrl!)
-                      : AssetImage(ImagePath.tourTempImage1)
-                  as ImageProvider,
+                      property?.thumbnailUrl != null
+                          ? NetworkImage(property!.thumbnailUrl!)
+                          : AssetImage(ImagePath.tourTempImage1)
+                              as ImageProvider,
                   height: imageHeight.h,
                   width: double.infinity,
                   fit: BoxFit.cover,
@@ -891,7 +963,9 @@ class PropertyWidget extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Padding(
-                                        padding: const EdgeInsets.only(top: 4.0),
+                                        padding: const EdgeInsets.only(
+                                          top: 4.0,
+                                        ),
                                         child: Text(
                                           "\$${NumberFormat('#,###').format(property?.price ?? 0)}",
                                           style: AppTextStyleSU.semiBold18(
@@ -909,7 +983,9 @@ class PropertyWidget extends StatelessWidget {
                                         ),
                                         4.horizontalSpace,
                                         Text(
-                                          removeTrailingZeros(property?.bedrooms ?? 0),
+                                          removeTrailingZeros(
+                                            property?.bedrooms ?? 0,
+                                          ),
                                           // "2",
                                           style: AppTextStyleSU.regular14(
                                             AppColors.textWhiteColor,
@@ -924,7 +1000,9 @@ class PropertyWidget extends StatelessWidget {
                                         ),
                                         4.horizontalSpace,
                                         Text(
-                                          removeTrailingZeros(property?.bathrooms ?? 0),
+                                          removeTrailingZeros(
+                                            property?.bathrooms ?? 0,
+                                          ),
                                           // "2",
                                           style: AppTextStyleSU.regular14(
                                             AppColors.textWhiteColor,
@@ -934,7 +1012,6 @@ class PropertyWidget extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                // 5.verticalSpace,
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisAlignment: MainAxisAlignment.start,
@@ -951,8 +1028,8 @@ class PropertyWidget extends StatelessWidget {
                                     4.horizontalSpace,
                                     Expanded(
                                       child: Text(
-                                        property?.address ?? "1241-123 Main Street Niagara falls, ON.",
-                                        // "Portland St. Mississauga, ON",
+                                        property?.address ??
+                                            "1241-123 Main Street Niagara falls, ON.",
                                         style: AppTextStyleSU.regular16(
                                           AppColors.textWhiteColor,
                                         ),
@@ -974,217 +1051,7 @@ class PropertyWidget extends StatelessWidget {
             ],
           ),
         ),
-      )
-      /*Container(
-        padding: EdgeInsets.all(8.h),
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: AppColors.textWhiteColor,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: borderColor ?? AppColors.fieldBorderColor,
-            width: 1.5,
-          ),
-        ),
-        child: Row(
-          children: [
-            Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8.r),
-                  child: Image(
-                    image:
-                        property?.thumbnailUrl != null
-                            ? NetworkImage(property!.thumbnailUrl!)
-                            : AssetImage(ImagePath.tourTempImage1)
-                                as ImageProvider,
-                    height: 112.h,
-                    width: 129.w,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                // Positioned(
-                //   bottom: 8.h,
-                //   child: ClipRRect(
-                //     borderRadius: BorderRadius.circular(8.r),
-                //     child: BackdropFilter(
-                //       filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                //       child: Container(
-                //         height: 18.h,
-                //         padding: EdgeInsets.symmetric(horizontal: 6.w),
-                //         decoration: BoxDecoration(
-                //           color: Colors.white.withAlpha((0.3 * 255).toInt()),
-                //           borderRadius: BorderRadius.circular(8.r),
-                //         ),
-                //         child: Center(
-                //           child: Text(
-                //             "${property?.similarityScore ?? 0}% Match",
-                //             style: AppTextStyleSU.semiBold10(
-                //               AppColors.textWhiteColor,
-                //             ),
-                //           ),
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ),
-              ],
-            ),
-            8.horizontalSpace,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      8.verticalSpace,
-                      Row(
-                        children: [
-                          Text(
-                            "\$${NumberFormat("#,###").format(property?.price ?? 0)}",
-                            style: AppTextStyleSU.semiBold20(
-                              AppColors.primaryText,
-                            )
-                          ),
-                          Spacer(),
-                          Row(
-                            children: [
-                              SvgPicture.asset(
-                                ImagePath.propertyBadIcon,
-                                width: 24.w,
-                                height: 24.h,
-                                colorFilter: const ColorFilter.mode(
-                                  AppColors.primaryColor,
-                                  BlendMode.srcIn,
-                                ),
-                              ),
-                              3.horizontalSpace,
-                              Text(
-                                "${property?.bedrooms ?? 0}",
-                                style: AppTextStyleSU.regular14(
-                                  AppColors.primaryText,
-                                ),
-                              ),
-                            ],
-                          ),
-                          12.horizontalSpace,
-                          Row(
-                            children: [
-                              SvgPicture.asset(
-                                ImagePath.propertyBathIcon,
-                                width: 24.w,
-                                height: 24.h,
-                                colorFilter: const ColorFilter.mode(
-                                  AppColors.primaryColor,
-                                  BlendMode.srcIn,
-                                ),
-                              ),
-                              4.horizontalSpace,
-                              Text(
-                                "${property?.bathrooms ?? 0}",
-                                style: AppTextStyleSU.regular14(
-                                  AppColors.primaryText,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      16.verticalSpace,
-                      Row(
-                        children: [
-                          SvgIcon(
-                            assetPath: ImagePath.mapOutlinePinIcon,
-                            color: AppColors.primaryText,
-                            height: 16.h,
-                            width: 16.w,
-                          ),
-                          3.horizontalSpace,
-                          Expanded(
-                            child: Text(
-                              property?.address ??
-                                  "1241-123 Main Street Niagara falls, ON.",
-                              style: AppTextStyleSU.regular16(
-                                AppColors.primaryText,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                      // 12.verticalSpace,
-                      // Row(
-                      //   children: [
-                      //     SvgIcon(
-                      //       assetPath: ImagePath.byCar,
-                      //       color: AppColors.lightText,
-                      //       height: 14.h,
-                      //     ),
-                      //     4.horizontalSpace,
-                      //     Text(
-                      //       "5 min",
-                      //       style: AppTextStyleSU.regular14(AppColors.lightText),
-                      //     ),
-                      //     12.horizontalSpace,
-                      //     SvgIcon(
-                      //       assetPath: ImagePath.byWalk,
-                      //       color: AppColors.lightText,
-                      //       height: 14.h,
-                      //     ),
-                      //     4.horizontalSpace,
-                      //     Text(
-                      //       "15 min",
-                      //       style: AppTextStyleSU.regular14(AppColors.lightText),
-                      //     ),
-                      //     12.horizontalSpace,
-                      //     SvgIcon(
-                      //       assetPath: ImagePath.byTransit,
-                      //       color: AppColors.lightText,
-                      //       height: 14.h,
-                      //     ),
-                      //     4.horizontalSpace,
-                      //     Text(
-                      //       "10 min",
-                      //       style: AppTextStyleSU.regular14(AppColors.lightText),
-                      //     ),
-                      //   ],
-                      // ),
-                    ],
-                  ),
-                  AppCommonTextButton(
-                      text: "", onPressed: () {
-                    NavigationService.navigateTo(AppRoutes.propertyDetailsView,arguments: {'id': property!.id!});
-                    },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "View Details",
-                            style: AppTextStyleSU.semiBold16(
-                              AppColors.primaryText,
-                            ),
-                          ),
-                          12.horizontalSpace,
-                          SvgIcon(
-                            assetPath: ImagePath.rightArrow,
-                            color: AppColors.primaryText,
-                            height: 14.h,
-                            width: 14.w,
-                          ),
-                        ],
-                      ),
-
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      )*/,
+      ),
     );
   }
 }

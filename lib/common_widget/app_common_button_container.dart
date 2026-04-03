@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -21,6 +20,8 @@ class AppCommonButtonContainer extends StatelessWidget {
   final BorderRadius? borderRadius;
   final Widget? child;
   final Widget? prefixIcon;
+  final EdgeInsetsGeometry? prefixIconPadding;
+
   const AppCommonButtonContainer({
     super.key,
     required this.text,
@@ -38,6 +39,7 @@ class AppCommonButtonContainer extends StatelessWidget {
     this.borderRadius,
     this.child,
     this.prefixIcon,
+    this.prefixIconPadding,
   });
 
   @override
@@ -73,9 +75,12 @@ class AppCommonButtonContainer extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           if (prefixIcon != null) ...[
-                            10.horizontalSpace,
-                            prefixIcon!,
-                            10.horizontalSpace,
+                            Padding(
+                              padding:
+                                  prefixIconPadding ??
+                                  EdgeInsets.symmetric(horizontal: 10),
+                              child: prefixIcon!,
+                            ),
                           ],
                           Text(
                             text,
