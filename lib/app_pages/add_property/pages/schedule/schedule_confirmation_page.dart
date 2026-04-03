@@ -310,7 +310,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
               try {
                 // Submit full property details first
                 final success = await context.read<AddPropertyCubit>().submitFullProperty();
-                
+
                 if (success && context.mounted) {
                   Navigator.push(
                     context,

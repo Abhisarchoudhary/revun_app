@@ -15,6 +15,7 @@ class JustCheckWidget extends StatelessWidget {
       listener: (context, state) async {
         if (state.justCheckLoading) {
           // Show loading indicator
+          ///show success dialog here
           showDialog(
             context: context,
             barrierDismissible: false,
@@ -22,33 +23,25 @@ class JustCheckWidget extends StatelessWidget {
               return _Dialog(
                 selectedDate: state.selectedDate,
                 propertyImage: state.propertyDetails?.data?.thumbnailUrl,
+                tour: state.createTourResponse?.data,
               );
             },
           );
         } else {
-          final data = state.propertyDetails?.data;
-          final addressLine1 = data?.address ?? '';
-          final List<dynamic> addressParts =
-              [
-                data?.city.toString(),
-                data?.province.toString(),
-                data?.country.toString(),
-              ].where((e) => e != null && e.trim().isNotEmpty).toList();
-          final addressLine2 = addressParts.join(', ');
-          await NavigationService.navigateToReplacementAndRemove(
-            AppRoutes.scheduledTourWidgetView,
-            argument: ScheduledTourArguments(
-              propertyId: state.propertyId!,
-              tourId: state.createTourResponse?.data?.id,
-              propertyAddress: "$addressLine1, $addressLine2",
-              selectedDateTimeSlot: state.selectedTimeSlot,
-              tourStatus: state.createTourResponse?.data?.status,
-              propertyImage: data?.thumbnailUrl,
-              latitude: data?.latitude,
-              longitude: data?.longitude,
+          var tour = state.createTourResponse?.data?.copyWith(
+            property: Property(
+              id: state.propertyDetails!.data!.id,
+              latitude: state.propertyDetails!.data!.latitude,
+              longitude: state.propertyDetails!.data!.longitude,
+              address: state.propertyDetails!.data!.address,
+              city: state.propertyDetails!.data!.city,
+              thumbnailImage: state.propertyDetails!.data!.thumbnailUrl,
             ),
           );
-          NavigationService.navigateTo(AppRoutes.yourTourView);
+          NavigationService.navigateToReplacementAndRemove(
+            AppRoutes.propertiesMapView,
+            argument: tour,
+          );
         }
       },
       builder: (context, state) {
@@ -81,7 +74,7 @@ class JustCheckWidget extends StatelessWidget {
                       8.horizontalSpace,
                       Text(
                         state.selectedTourType == TourType.inPerson
-                            ? "In Person Tour"
+                            ? "In-Person Tour"
                             : "Virtual Tour",
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
@@ -156,11 +149,21 @@ class JustCheckWidget extends StatelessWidget {
                                   children: [
                                     Align(
                                       alignment: Alignment.topRight,
-                                      child: Text(
-                                        "\$${data?.price ?? ''}",
-                                        // "\$${NumberFormat('#,###').format(data.price)}",
-                                        style: AppTextStyleSU.semiBold24(
-                                          AppColors.textWhiteColor,
+                                      child: RichText(
+                                        text: TextSpan(
+                                          text: "\$${data?.price ?? ''}",
+                                          // "\$${NumberFormat('#,###').format(data.price)}",
+                                          style: AppTextStyleSU.semiBold24(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                          children: [
+                                            TextSpan(
+                                              text: "/month",
+                                              style: AppTextStyleSU.regular16(
+                                                AppColors.textWhiteColor,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     ),
@@ -205,7 +208,7 @@ class JustCheckWidget extends StatelessWidget {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Location details:",
+                    "Location Details:",
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -237,7 +240,7 @@ class JustCheckWidget extends StatelessWidget {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Meeting with:",
+                    "Meeting With:",
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -326,8 +329,9 @@ class JustCheckWidget extends StatelessWidget {
 class _Dialog extends StatelessWidget {
   final DateTime? selectedDate;
   final String? propertyImage;
+  final Tour? tour;
 
-  const _Dialog({this.selectedDate, this.propertyImage});
+  const _Dialog({this.selectedDate, this.propertyImage, this.tour});
 
   @override
   Widget build(BuildContext context) {
@@ -444,9 +448,19 @@ class _Dialog extends StatelessWidget {
                         Material(
                           child: AppCommonTextButton(
                             onPressed: () {
-                              context
-                                  .read<ScheduleTourCubit>()
-                                  .closeJustCheckLoading();
+                              if (tour == null) return;
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (context) => TourDetailsView(
+                                        tourId: tour!.id!,
+                                        tourStatus:
+                                            tour!.propertyScheduleStatus.name,
+                                        propertyId: tour!.propertyId,
+                                      ),
+                                ),
+                              );
                             },
                             height: 50.h,
                             text: "Tour Details",

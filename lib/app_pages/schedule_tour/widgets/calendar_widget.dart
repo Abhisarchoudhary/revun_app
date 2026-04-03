@@ -2,6 +2,7 @@ part of '../schedule_tour_view.dart';
 
 class CalendarWidget extends StatelessWidget {
   final bool useThreeStep;
+
   const CalendarWidget({super.key, required this.useThreeStep});
 
   @override
@@ -160,16 +161,9 @@ class CalendarWidget extends StatelessWidget {
                       child: Center(
                         child: Text(
                           selectedDate
-                                      ?.availableTimeSlotsList?[index]
-                                      .slotDatetime !=
-                                  null
-                              ? DateFormat('h:mm a').format(
-                                selectedDate
-                                        ?.availableTimeSlotsList?[index]
-                                        .slotDatetime ??
-                                    DateTime.now(),
-                              )
-                              : "",
+                                  ?.availableTimeSlotsList?[index]
+                                  .formattedTimeDisplay ??
+                              "",
                           style: AppTextStyleSU.semiBold18(
                             AppColors.primaryText,
                           ),

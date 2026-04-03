@@ -12,7 +12,13 @@ import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/constants.dart' show occupationList, token, staticPropertyID, sourceOfIncomeOptions, showCustomDatePicker;
+import 'package:rypm_app/utils/constants.dart'
+    show
+        occupationList,
+        token,
+        staticPropertyID,
+        sourceOfIncomeOptions,
+        showCustomDatePicker;
 import 'package:rypm_app/utils/navigation.dart';
 
 List<String> creditScoreList = [
@@ -254,7 +260,12 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
         creditScore: state.selectedCreditScore ?? "700 - 749",
         occupation: state.selectedOccupation,
         // monthlyIncome: 5000,
-        monthlyIncome: state.monthlyIncome == null ? 5000 : int.parse(state.monthlyIncome!.replaceAll("\$", "").replaceAll(",", "")),
+        monthlyIncome:
+            state.monthlyIncome == null
+                ? 5000
+                : int.parse(
+                  state.monthlyIncome!.replaceAll("\$", "").replaceAll(",", ""),
+                ),
         sourceOfIncome: state.selectedSourceOfIncome,
       );
       print("request: ${request.toJson()}");
@@ -330,7 +341,12 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
   }
 
   void selectPreferredMoveInDate(BuildContext context) {
-    showCustomDatePicker(context: context, initialDate: DateTime(DateTime.now().year, DateTime.now().month+1, 1),firstDate: DateTime.now(), lastDate: DateTime.now().add(Duration(days: 30)))/*showDatePicker(
+    showCustomDatePicker(
+      context: context,
+      initialDate: DateTime(DateTime.now().year, DateTime.now().month + 1, 1),
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(Duration(days: 30)),
+    ) /*showDatePicker(
       context: context,
       initialDate: state.preferredMoveInDate ?? DateTime.now(),
       firstDate: DateTime.now(),
@@ -345,7 +361,7 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
           child: child!,
         );
       },
-    )*/.then((selectedDate) {
+    )*/ .then((selectedDate) {
       if (selectedDate != null) {
         emit(state.copyWith(preferredMoveInDate: selectedDate));
       }
@@ -357,7 +373,9 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
       emit(state.copyWith(selectedSourceOfIncome: null));
       return;
     }
-    emit(state.copyWith(selectedSourceOfIncome: value, selectedOccupation: null));
+    emit(
+      state.copyWith(selectedSourceOfIncome: value, selectedOccupation: null),
+    );
   }
 
   Future<void> fetchSimilarProperties(String? propertyIds) async {
@@ -402,7 +420,6 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
     }
   }
 
-
   void updateSourceOfIncome(String? sourceOfIncome) {
     emit(state.copyWith(selectedSourceOfIncome: sourceOfIncome));
   }
@@ -429,26 +446,60 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
 
   addSourceOfIncomeMap() {
     print("state.sourceOfIncomeList ==> ${state.sourceOfIncomeList}");
-    var data =   {
+    var data = {
       "source_of_income": state.selectedSourceOfIncome,
       // "employer": "Google",
       "occupation": state.selectedOccupation,
       // "position_title": "SDE II",
       "start_date": "2021-01-15",
-      "monthly_income": int.parse(state.monthlyIncome!.replaceAll("\$", "").replaceAll(",", "")),
+      "monthly_income": int.parse(
+        state.monthlyIncome!.replaceAll("\$", "").replaceAll(",", ""),
+      ),
       // "manager_name": "Sundar Pichai",
       // "manager_phone_number": "1234567890",
       // "country_code":"+91",
       // "manager_email": "sundar@google.com",
       "government_program": state.selectedGovernmentProgram,
-      "service_provided":state.selectedServiceProvided,
+      "service_provided": state.selectedServiceProvided,
     };
-    emit(state.copyWith(sourceOfIncomeList: [...state.sourceOfIncomeList, data]));
+    emit(
+      state.copyWith(sourceOfIncomeList: [...state.sourceOfIncomeList, data]),
+    );
+  }
+
+  void removeSourceOfIncome(int index) {
+    final list = List<Map<String, dynamic>>.from(state.sourceOfIncomeList);
+    list.removeAt(index);
+    emit(state.copyWith(sourceOfIncomeList: list));
+  }
+
+  void updateSourceOfIncomeAt(int index, Map<String, dynamic> data) {
+    final list = List<Map<String, dynamic>>.from(state.sourceOfIncomeList);
+    list[index] = data;
+    emit(state.copyWith(sourceOfIncomeList: list));
+  }
+
+  void loadSourceOfIncomeForEditing(int index) {
+    final entry = state.sourceOfIncomeList[index];
+    emit(
+      state.copyWith(
+        selectedSourceOfIncome: entry['source_of_income'] as String?,
+        selectedOccupation: entry['occupation'] as String?,
+        selectedServiceProvided: entry['service_provided'] as String?,
+        selectedGovernmentProgram: entry['government_program'] as String?,
+        monthlyIncome:
+            entry['monthly_income'] != null
+                ? '\$${entry['monthly_income']}'
+                : null,
+      ),
+    );
   }
 
   callSourceOfIncomeApi() async {
-    final isSuccess =await AccountDetailsService.saveSourceOfIncome(state.sourceOfIncomeList);
-    if(isSuccess != null) {
+    final isSuccess = await AccountDetailsService.saveSourceOfIncome(
+      state.sourceOfIncomeList,
+    );
+    if (isSuccess != null) {
       NavigationService.goBack;
       continueToNextStep3(false);
       emit(state.copyWith(sourceOfIncomeList: []));

@@ -18,6 +18,7 @@ import 'package:rypm_app/utils/navigation.dart';
 
 class CreditReportWidget extends StatefulWidget {
   final Map<String, dynamic>? arguments;
+
   CreditReportWidget({super.key, this.arguments});
 
   @override
@@ -112,7 +113,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                         ),
                       ),
                       child: Text(
-                        "\$29 • One time Fee",
+                        "\$29 • One-time Fee",
                         style: AppTextStyleSU.semiBold16(
                           AppColors.textWhiteColor,
                         ),
