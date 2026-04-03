@@ -139,7 +139,6 @@ class _WishlistViewState extends State<WishlistView> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                8.verticalSpace,
                                 _tabBars(),
                                 if (!state.showWishlistDelete) 24.verticalSpace,
                                 if (!state.showWishlistDelete)
@@ -570,7 +569,9 @@ class _WishlistViewState extends State<WishlistView> {
                                           horizontal: 40.w,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: Color(0xFF3D6195).withValues(alpha: 0.5),
+                                          color: Color(
+                                            0xFF3D6195,
+                                          ).withValues(alpha: 0.5),
                                           borderRadius: BorderRadius.circular(
                                             16.r,
                                           ),
@@ -650,22 +651,24 @@ class _WishlistViewState extends State<WishlistView> {
               return Expanded(
                 child: GestureDetector(
                   onTap: () => _selectedIndex.value = index,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      RichText(text: span),
-                      12.verticalSpace,
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        height: 2.h,
-                        width: isActive ? textWidth : 0,
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryColor,
-                          borderRadius: BorderRadius.circular(2),
+                  child: SizedBox(
+                    height: 48,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        RichText(text: span),
+                        8.verticalSpace,
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 250),
+                          height: 2.h,
+                          width: isActive ? textWidth : 0,
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryColor,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );
