@@ -605,37 +605,25 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                           if (data != null) {
                             // AppDialogLoader.hide();
 
-                            bool? isShowSuccess =
-                                await NavigationService.navigateTo(
-                                  AppRoutes.creditReportWidget,
-                                  arguments: {"isRoommate": false},
+                            if (data.data?.sourceOfIncome?.isNotEmpty == true) {
+                              context
+                                  .read<ScheduleTourCubit>()
+                                  .continueToNextStep3(false);
+                            } else {
+                              // AppDialogLoader.hide();
+                              bool? isShowSuccess =
+                                  await NavigationService.navigateTo(
+                                    AppRoutes.creditReportWidget,
+                                    arguments: {"isRoommate": false},
+                                  );
+                              if (isShowSuccess == true) {
+                                showDialog(
+                                  context: context,
+                                  builder:
+                                      (context) => _CreditGeneratingDialog(),
                                 );
-                            if (isShowSuccess == true) {
-                              showDialog(
-                                context: context,
-                                builder: (context) => _CreditGeneratingDialog(),
-                              );
+                              }
                             }
-
-                            // if (data.data?.sourceOfIncome?.isNotEmpty == true) {
-                            //   context
-                            //       .read<ScheduleTourCubit>()
-                            //       .continueToNextStep3(false);
-                            // } else {
-                            //   // AppDialogLoader.hide();
-                            //   bool? isShowSuccess =
-                            //       await NavigationService.navigateTo(
-                            //         AppRoutes.creditReportWidget,
-                            //         arguments: {"isRoommate": false},
-                            //       );
-                            //   if (isShowSuccess == true) {
-                            //     showDialog(
-                            //       context: context,
-                            //       builder:
-                            //           (context) => _CreditGeneratingDialog(),
-                            //     );
-                            //   }
-                            // }
                           }
                         } finally {
                           // AppDialogLoader.hide();
