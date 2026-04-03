@@ -29,6 +29,7 @@ class AppCommonBulletDialog extends StatelessWidget {
     required this.onSecondaryPressed,
     this.addition,
   });
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -36,7 +37,9 @@ class AppCommonBulletDialog extends StatelessWidget {
         Positioned.fill(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: Container(color: AppColors.primaryColor.withValues(alpha: 0.3)),
+            child: Container(
+              color: AppColors.primaryColor.withValues(alpha: 0.3),
+            ),
           ),
         ),
         Center(
@@ -54,7 +57,7 @@ class AppCommonBulletDialog extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: AppTextStyleSU.semiBold16(
+                    style: AppTextStyleSU.semiBold20(
                       AppColors.primaryText,
                       textHeight: 20 / 16,
                     ),

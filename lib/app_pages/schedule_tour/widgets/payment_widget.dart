@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -11,6 +12,7 @@ import 'package:rypm_app/utils/navigation.dart';
 
 class PaymentWidget extends StatefulWidget {
   final Map<String, dynamic>? arguments;
+
   const PaymentWidget({super.key, this.arguments});
 
   @override
@@ -18,7 +20,9 @@ class PaymentWidget extends StatefulWidget {
 }
 
 class _PaymentWidgetState extends State<PaymentWidget> {
-  final ValueNotifier<int> _selectedPaymentMethod = ValueNotifier(0); // 0 = Apple Pay, 1 = Stripe
+  final ValueNotifier<int> _selectedPaymentMethod = ValueNotifier(
+    0,
+  ); // 0 = Apple Pay, 1 = Stripe
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +65,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                       ),
                       Text(
                         "\$29.00",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.primaryText,
-                        ),
+                        style: AppTextStyleSU.regular16(AppColors.primaryText),
                       ),
                     ],
                   ),
@@ -79,9 +81,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                       ),
                       Text(
                         "\$2.47",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.primaryText,
-                        ),
+                        style: AppTextStyleSU.regular16(AppColors.primaryText),
                       ),
                     ],
                   ),
@@ -109,7 +109,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
             ),
             16.verticalSpace,
             ValueListenableBuilder(
-                valueListenable: _selectedPaymentMethod,
+              valueListenable: _selectedPaymentMethod,
               builder: (context, value, child) {
                 return Container(
                   decoration: BoxDecoration(
@@ -137,11 +137,14 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                           ),
                           child: Row(
                             children: [
-                              _RadioDot(selected: _selectedPaymentMethod.value == 0),
+                              _RadioDot(
+                                selected: _selectedPaymentMethod.value == 0,
+                              ),
                               12.horizontalSpace,
                               Image.asset(
                                 "assets/images/apple_pay.png",
                                 height: 22,
+                                width: getScreenWidth() - 96,
                                 fit: BoxFit.fitHeight,
                               ),
                             ],
@@ -168,7 +171,9 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                           ),
                           child: Row(
                             children: [
-                              _RadioDot(selected: _selectedPaymentMethod.value == 1),
+                              _RadioDot(
+                                selected: _selectedPaymentMethod.value == 1,
+                              ),
                               12.horizontalSpace,
                               SvgPicture.string(
                                 '''<svg width="297" height="26" viewBox="0 0 297 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -244,7 +249,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                     ],
                   ),
                 );
-              }
+              },
             ),
             const Spacer(),
             Center(
@@ -278,6 +283,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
 
 class _RadioDot extends StatelessWidget {
   final bool selected;
+
   const _RadioDot({required this.selected});
 
   @override
@@ -287,10 +293,7 @@ class _RadioDot extends StatelessWidget {
       height: 20,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(
-          color: AppColors.primaryText,
-          width: 2,
-        ),
+        border: Border.all(color: AppColors.primaryText, width: 2),
       ),
       child:
           selected

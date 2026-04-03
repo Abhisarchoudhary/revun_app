@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart' show Tour;
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -17,6 +18,8 @@ class TourListWidget extends StatelessWidget {
   final bool showTourLabel;
   final String? newDateTime;
   final Duration timeDifference;
+  final bool onGoogleMap;
+  final VoidCallback? onCloseTapped;
 
   TourListWidget({
     super.key,
@@ -24,18 +27,21 @@ class TourListWidget extends StatelessWidget {
     this.showLabel = true,
     this.showTourLabel = false,
     this.newDateTime,
+    this.onGoogleMap = false,
+    this.onCloseTapped,
   }) : timeDifference = tour.date?.difference(DateTime.now()) ?? Duration.zero;
 
   @override
   Widget build(BuildContext context) {
     final date = tour.date;
     return SizedBox(
-      width: double.infinity,
+      width: onGoogleMap ? getScreenWidth() - 32 : double.infinity,
+      height: onGoogleMap ? 284.h : null,
       child: Material(
         child: Column(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: BorderRadius.circular(onGoogleMap ? 16.r : 8.r),
               child: Stack(
                 alignment: AlignmentDirectional.bottomStart,
                 children: [
@@ -45,7 +51,7 @@ class TourListWidget extends StatelessWidget {
                             ? AssetImage(ImagePath.tourTempImage1)
                             : NetworkImage(tour.property!.thumbnailImage!)
                                 as ImageProvider,
-                    height: 239.h,
+                    height: onGoogleMap ? 284.h : 239.h,
                     width: double.infinity,
                     fit: BoxFit.fill,
                   ),
@@ -188,6 +194,57 @@ class TourListWidget extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (onGoogleMap)
+                    Positioned(
+                      top: 16,
+                      right: 16,
+                      child: GestureDetector(
+                        onTap: () {
+                          onCloseTapped?.call();
+                        },
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: AppColors.newSurfaceColor.withValues(
+                                  alpha: 0.5,
+                                ),
+                                borderRadius: BorderRadius.circular(20),
+                                boxShadow: [
+                                  BoxShadow(
+                                    blurRadius: 8,
+                                    spreadRadius: 0,
+                                    offset: Offset(0, 0),
+                                    color: AppColors.newSurfaceColor.withValues(
+                                      alpha: 0.48,
+                                    ),
+                                  ),
+                                  BoxShadow(
+                                    blurRadius: 2,
+                                    spreadRadius: 0,
+                                    offset: Offset(0, 0),
+                                    color: AppColors.textWhiteColor.withValues(
+                                      alpha: 0.40,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              alignment: Alignment.center,
+                              child: SvgPicture.string(
+                                '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   if (showTourLabel)
                     Positioned(
                       top: 12.h,
@@ -218,7 +275,8 @@ class TourListWidget extends StatelessWidget {
                     visible:
                         tour.propertyScheduleStatus ==
                             PropertyScheduleStatus.pending &&
-                        showLabel,
+                        showLabel &&
+                        !onGoogleMap,
                     child: Positioned(
                       top: 8.h,
                       right: 8.w,
@@ -248,7 +306,7 @@ class TourListWidget extends StatelessWidget {
                 ],
               ),
             ),
-            8.verticalSpace,
+            if (!onGoogleMap) 8.verticalSpace,
           ],
         ),
       ),

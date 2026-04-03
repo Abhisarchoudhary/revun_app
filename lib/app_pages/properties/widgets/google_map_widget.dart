@@ -7,16 +7,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
 import 'package:rypm_app/app_pages/properties/cubit/map_state.dart';
 import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:rypm_app/app_pages/properties/widgets/destination_tile.dart';
 import 'package:rypm_app/app_pages/properties/widgets/map_toggle_button.dart';
 import 'package:rypm_app/app_pages/properties/widgets/nearby_list_widget.dart';
+import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/tour_list_widget.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/search_with_actions.dart';
 import 'package:rypm_app/common_widget/voice_search_button.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart' show Tour;
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
@@ -25,9 +29,12 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/stack_dialog_loader.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:widget_to_marker/widget_to_marker.dart';
 
 class GoogleMapWidget extends StatefulWidget {
-  const GoogleMapWidget({super.key});
+  final Tour? tour;
+
+  const GoogleMapWidget({this.tour, super.key});
 
   @override
   State<GoogleMapWidget> createState() => _GoogleMapWidgetState();
@@ -39,6 +46,8 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
   late List<String> recentSearchPlaceIdList = [];
   final ScrollController _nearbyScrollController = ScrollController();
   final ScrollController _scrollController = ScrollController();
+  Set<Marker> _tourMarkers = {};
+  bool _isTourMarkerSelected = false;
 
   final Debouncer _debouncer = Debouncer(milliseconds: 500);
   final TextEditingController _searchController = TextEditingController();
@@ -80,6 +89,120 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
       offset,
       duration: const Duration(milliseconds: 350),
       curve: Curves.easeOut,
+    );
+  }
+
+  LatLng? get _tourLatLng {
+    final lat = double.tryParse(widget.tour?.property?.latitude ?? '');
+    final lng = double.tryParse(widget.tour?.property?.longitude ?? '');
+    if (lat != null && lng != null) return LatLng(lat, lng);
+    return null;
+  }
+
+  Future<void> _addTourMarker({bool selected = false}) async {
+    if (widget.tour == null) return;
+    final tourLocation = _tourLatLng;
+    if (tourLocation == null) return;
+
+    final dateTime = widget.tour?.date;
+    final timeLabel =
+        dateTime != null
+            ? '${intl.DateFormat('h:mma').format(dateTime).toLowerCase()} ${intl.DateFormat('E').format(dateTime)}'
+            : '';
+
+    final borderColor =
+        selected
+            ? AppColors.newPrimaryColor
+            : AppColors.newSurfaceColor.withValues(alpha: 0.64);
+
+    final icon = await Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (timeLabel.isNotEmpty)
+          SizedBox(
+            width: 100,
+            height: 40,
+            child: Stack(
+              children: [
+                SvgPicture.string(
+                  selected
+                      ? '''<svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-12" y="-12" width="124" height="59.6641"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_29525_240109_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z" fill="#176FEB"/>
+<defs>
+<clipPath id="bgblur_0_29525_240109_clip_path" transform="translate(12 12)"><path d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z"/>
+</clipPath></defs>
+</svg>
+'''
+                      : '''<svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-12" y="-12" width="124" height="59.6646"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_29525_240021_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z" fill="#365B81" fill-opacity="0.5"/>
+<defs>
+<clipPath id="bgblur_0_29525_240021_clip_path" transform="translate(12 12)"><path d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z"/>
+</clipPath></defs>
+</svg>
+''',
+                ),
+                Container(
+                  alignment: Alignment.topCenter,
+                  padding: const EdgeInsets.only(top: 7),
+                  child: Text(
+                    timeLabel,
+                    style: AppTextStyleSU.regular14(Colors.white),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(color: borderColor, width: 3),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(35),
+            child:
+                (widget.tour?.property?.thumbnailImage != null)
+                    ? Image.network(
+                      widget.tour!.property!.thumbnailImage!,
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.cover,
+                    )
+                    : Image.asset(
+                      ImagePath.tempHomeIcon,
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.cover,
+                    ),
+          ),
+        ),
+      ],
+    ).toBitmapDescriptor(
+      logicalSize: const Size(100, 116),
+      imageSize: const Size(300, 326),
+    );
+
+    setState(() {
+      _tourMarkers = {
+        Marker(
+          markerId: const MarkerId('tour_property'),
+          position: tourLocation,
+          icon: icon,
+          onTap: () {
+            _isTourMarkerSelected = !_isTourMarkerSelected;
+            _addTourMarker(selected: _isTourMarkerSelected);
+          },
+        ),
+      };
+    });
+  }
+
+  void _moveCameraToTourLocation() {
+    final tourLocation = _tourLatLng;
+    if (tourLocation == null || _mapController == null) return;
+    _mapController!.animateCamera(
+      CameraUpdate.newCameraPosition(
+        CameraPosition(target: tourLocation, zoom: 16),
+      ),
     );
   }
 
@@ -143,7 +266,10 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     cubit.setMarkersInsidePolygon(isFilter: false);
                     final currentState =
                         context.read<RentalPreferencesCubit>().state;
-                    if (currentState.data?.city != null &&
+                    if (widget.tour != null) {
+                      _addTourMarker();
+                      _moveCameraToTourLocation();
+                    } else if (currentState.data?.city != null &&
                         currentState.data?.city.isNotEmpty) {
                       context.read<MapCubit>().fetchCitySuggestions(
                         currentState.data?.city,
@@ -152,8 +278,6 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     } else {
                       context.read<MapCubit>().loadInitialLocation(controller);
                     }
-                    // cubit.initClusterManager(state.allMarkers, controller);
-                    // context.read<MapCubit>().loadInitialLocation(controller);
                     setState(() {});
                   },
                   onCameraMove: (position) {
@@ -172,11 +296,25 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                       state.showNearBySheet,
                     );
                   },
-                  markers: state.displayMarkers,
+                  markers: {
+                    ...(_tourMarkers.isNotEmpty
+                        ? state.displayMarkers.where((m) {
+                          final tourLoc = _tourLatLng;
+                          if (tourLoc == null) return true;
+                          return m.position.latitude != tourLoc.latitude ||
+                              m.position.longitude != tourLoc.longitude;
+                        }).toSet()
+                        : state.displayMarkers),
+                    ..._tourMarkers,
+                  },
                   polygons: state.circlePolygons,
                   polylines: state.userPolyLines,
                   myLocationButtonEnabled: false,
                   myLocationEnabled: true,
+                  onTap: (_) {
+                    _isTourMarkerSelected = false;
+                    _addTourMarker(selected: _isTourMarkerSelected);
+                  },
                 ),
               ),
               Container(
@@ -742,7 +880,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                                                     index
                                                 ? AppColors.newPrimaryColor
                                                 : AppColors.primaryColor
-                                                    .withOpacity(.5),
+                                                    .withValues(alpha: .5),
                                         borderRadius: BorderRadius.circular(
                                           8.r,
                                         ),
@@ -986,10 +1124,12 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     }
                     if (label == "Draw" && state.mapOptionSelection != "Draw") {
                       cubit.toggleDrawing();
-                    } /* else if (label == "Draw" &&
+                    }
+                    /* else if (label == "Draw" &&
                         state.mapOptionSelection == "Draw") {
                       cubit.resetAll();
-                    }*/ else {
+                    }*/
+                    else {
                       cubit.disableDrawing();
                     }
                     if (label == "Satellite" ||
@@ -1059,7 +1199,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     decoration: BoxDecoration(
                       color:
                           state.locationEnable
-                              ? AppColors.primaryColor.withOpacity(.5)
+                              ? AppColors.primaryColor.withValues(alpha: .5)
                               : Colors.white,
                       shape: BoxShape.circle,
                     ),
@@ -1090,18 +1230,38 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     scrollController: _nearbyScrollController,
                   )
                   : SizedBox.shrink(),
-              // Visibility(
-              //   visible: state.showNearBySheet,
-              //   maintainInteractivity: true,
-              //   maintainSize: true,
-              //   maintainState: true,
-              //   maintainAnimation: true,
-              //   child: NearbyListWidget(
-              //   googlePlaceDetailsList: state.places,
-              //   title: localInfoList[state.localInfoSelectedIndex]['title'],
-              //     scrollController: _nearbyScrollController,
-              // ),
-              // )
+              if (_isTourMarkerSelected && widget.tour?.id != null)
+                Positioned(
+                  bottom: 16.h,
+                  left: 16.w,
+                  right: 16.w,
+                  child: SafeArea(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => TourDetailsView(
+                                  tourId: widget.tour!.id!,
+                                  tourStatus:
+                                      widget.tour!.propertyScheduleStatus.name,
+                                  propertyId: widget.tour!.propertyId,
+                                ),
+                          ),
+                        );
+                      },
+                      child: TourListWidget(
+                        tour: widget.tour!,
+                        onGoogleMap: true,
+                        onCloseTapped: () {
+                          _isTourMarkerSelected = false;
+                          _addTourMarker(selected: _isTourMarkerSelected);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
             ],
           );
         },
@@ -1119,8 +1279,10 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
       ),
     );
     _nearbyScrollController.dispose();
-    context.read<VoiceSearchCubit>().reset();
-    controller.dispose();
+    if (context.mounted) {
+      context.read<VoiceSearchCubit>().reset();
+      controller.dispose();
+    }
     super.dispose();
   }
 
