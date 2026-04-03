@@ -510,11 +510,21 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                             borderColor: Colors.transparent,
                             backgroundColor: AppColors.newPrimaryColor,
                             onPressed: () {
-                              if (_editingIndex != null) {
-                                _saveEditedIncome(showForm: false);
+                              if (state.selectedSourceOfIncome != null &&
+                                  state.selectedSourceOfIncome !=
+                                      "Government Assistance") {
+                                if (_editingIndex != null) {
+                                  _saveEditedIncome(showForm: false);
+                                } else {
+                                  _saveAndShowSummary();
+                                }
                               } else {
-                                // Save current income and go to summary
-                                _saveAndShowSummary();
+                                context
+                                    .read<ScheduleTourCubit>()
+                                    .addSourceOfIncomeMap();
+                                context
+                                    .read<ScheduleTourCubit>()
+                                    .callSourceOfIncomeApi();
                               }
                             },
                           ),
