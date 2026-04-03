@@ -535,6 +535,7 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
+            24.verticalSpace,
             Stack(
               children: [
                 Image.asset(
@@ -603,7 +604,6 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                               await AccountDetailsService.getAccountInformation();
                           if (data != null) {
                             // AppDialogLoader.hide();
-
 
                             if (data.data?.sourceOfIncome?.isNotEmpty == true) {
                               context
