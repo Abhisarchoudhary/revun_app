@@ -30,7 +30,7 @@ class RadioImageTile extends StatelessWidget {
                         ? ImagePath.inPerson
                         : ImagePath.virtualTour,
                   ),
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fitWidth,
                 ),
               ),
               child: Column(

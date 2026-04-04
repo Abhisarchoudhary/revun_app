@@ -107,7 +107,7 @@ class JustCheckWidget extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        DateFormat("h:mm a").format(state.selectedTimeSlot!),
+                        "${DateFormat("h:mm a").format(state.selectedTimeSlot!)} (Local Time)",
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                     ],
