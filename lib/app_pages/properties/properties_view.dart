@@ -9,8 +9,11 @@ import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
 import 'package:rypm_app/app_pages/properties/cubit/map_state.dart';
 import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
 import 'package:rypm_app/app_pages/properties/widgets/destination_tile.dart';
+import 'package:rypm_app/app_pages/properties/widgets/scheduled_tours_banner.dart';
 import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
+import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/property_list_widget.dart';
 import 'package:rypm_app/common_widget/search_with_actions.dart';
@@ -34,16 +37,19 @@ class PropertiesView extends StatefulWidget {
 class _PropertiesViewState extends State<PropertiesView> with RouteAware {
   final ScrollController _scrollController = ScrollController();
   final Debouncer _debouncer = Debouncer(milliseconds: 500);
+
   // int _centeredIndex = 0;
   late double
   itemHeight; // Adjust this value to match actual item height incl. spacing
   final TextEditingController _searchController = TextEditingController();
   final TextEditingController controller = TextEditingController();
+
   @override
   void initState() {
     super.initState();
     itemHeight = 404.h;
     context.read<MapCubit>().loadPropertiesList();
+    context.read<YourTourCubit>().fetchTour();
 
     // _scrollController.addListener(() {
     //   if (_scrollController.position.pixels >=
@@ -188,6 +194,26 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                                   ScrollViewKeyboardDismissBehavior.onDrag,
                               controller: _scrollController,
                               slivers: [
+                                BlocBuilder<YourTourCubit, YourTourState>(
+                                  builder: (context, tourState) {
+                                    final tours =
+                                        tourState
+                                            .tourAndTaskResponse
+                                            ?.data
+                                            ?.tours ??
+                                        [];
+                                    return SliverToBoxAdapter(
+                                      child: Column(
+                                        children: [
+                                          SimilarListingsNearbyBanner(
+                                            tours: tours,
+                                          ),
+                                          18.verticalSpace,
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                ),
                                 SliverList.separated(
                                   itemCount:
                                       state.propertiesModel?.data?.length ?? 0,

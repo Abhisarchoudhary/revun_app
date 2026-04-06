@@ -568,7 +568,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
               textAlign: TextAlign.center,
             ),
-            contentPadding: EdgeInsets.symmetric(vertical: 24),
+            contentPadding: EdgeInsets.symmetric(vertical: 24, horizontal: 20),
             insetPadding: const EdgeInsets.symmetric(horizontal: 16),
             actionsAlignment: MainAxisAlignment.spaceBetween,
             actionsPadding: EdgeInsets.fromLTRB(60, 0, 60, 20),
