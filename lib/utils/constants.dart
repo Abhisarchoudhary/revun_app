@@ -119,30 +119,6 @@ final featureTypeMap = {
 };
 
 List localInfoList = [
-  // {
-  //   "title": "All",
-  //   "image": ImagePath.allIcon,
-  //   "selectedImage": ImagePath.mapAllPinImage,
-  //   "searchText": "",
-  //   "keyWords": "",
-  //   "mapPinIcon": ImagePath.mapAllPinImage,
-  // },
-  //   {
-  //     "title": "Bus Stops",
-  //     "image": ImagePath.busStopsIcon,
-  //     "selectedImage": ImagePath.selectedGroceryStoresPinImage,
-  //     "searchText": "bus_station|transit_station|public_transport_stop",
-  //     "keyWords": "bus stop|bus terminal|public transport|transit|bus stand|intercity bus|local bus station|subway|metro|underground|train|rapid transit|tube|railway|commuter rail",
-  //     "mapPinIcon": ImagePath.mapFitnessPinImage
-  //   },
-  //   {
-  //     "title": "Subway Stations",
-  //     "image": ImagePath.busStopsIcon,
-  //     "selectedImage": ImagePath.selectedGroceryStoresPinImage,
-  //     "searchText": "subway_station|train_station|transit_station|metro_station",
-  //     "keyWords": "subway|metro|underground|train|rapid transit|tube|railway|commuter rail",
-  //     "mapPinIcon": ImagePath.mapFitnessPinImage
-  //   },
   {
     "title": "Transit",
     "image": ImagePath.busStopsIcon,
@@ -217,48 +193,6 @@ List localInfoList = [
         "gym|fitness club|yoga|pilates|crossfit|zumba|wellness spa|massage|relaxation|sports center|rehabilitation|personal trainer|boxing club",
     "mapPinIcon": ImagePath.mapFitnessPinImage,
   },
-
-  // {
-  //   "title": "Businesses",
-  //   "image": ImagePath.businessesIcon,
-  //   "selectedImage": ImagePath.mapAllPinImage,
-  //   "searchText": "establishment|finance|business|insurance_agency|accounting",
-  //   "keyWords":
-  //       "co-working space|tech company|BPO|bank|investment firm|car insurance|life insurance|chartered accountant|tax advisor",
-  //   "mapPinIcon": ImagePath.mapFitnessPinImage,
-  //   // "mapPinIcon": ImagePath.mapBusinessPinImage,
-  // },
-  // {
-  //   "title": "Shopping",
-  //   "image": ImagePath.shoppingIcon,
-  //   "selectedImage": ImagePath.mapAllPinImage,
-  //   "searchText":
-  //       "shopping_mall|clothing_store|department_store|jewelry_store|shoe_store",
-  //   "keyWords":
-  //       "mall|outlet mall|apparel|fashion boutique|lifestyle store|electronics|watches|gold|gems|sports shoes|formal shoes",
-  //   "mapPinIcon": ImagePath.mapShoppingPinImage,
-  // },
-  // {
-  //   "title": "Travel",
-  //   "image": ImagePath.travelIcon,
-  //   "selectedImage": ImagePath.mapAllPinImage,
-  //   "searchText": "travel_agency|airport|train_station|bus_station|taxi_stand",
-  //   "keyWords":
-  //       "international airport|domestic airport|railway station|bus stop|terminal|tours|visa services|cab|ride share",
-  //   // "mapPinIcon": ImagePath.mapTravelPinImage,
-  //   "mapPinIcon": ImagePath.defaultMapPinImage,
-  // },
-  // {
-  //   "title": "Services",
-  //   "image": ImagePath.servicesIcon,
-  //   "selectedImage": ImagePath.mapAllPinImage,
-  //   "searchText":
-  //       "establishment|car_repair|laundry|locksmith|plumber. electrician|beauty_salon",
-  //   "keyWords":
-  //       "auto mechanic|car service|dry cleaner|laundromat|key service|emergency locksmith|pipe repair|emergency plumbing|wiring|home repair|hair salon|makeup|waxing",
-  //   // "mapPinIcon": ImagePath.mapServicePinImage,
-  //   "mapPinIcon": ImagePath.defaultMapPinImage,
-  // },
 ];
 
 // Dropdown options - using existing app values (matching SourceOfIncomeType enum)

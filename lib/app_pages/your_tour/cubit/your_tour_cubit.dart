@@ -27,6 +27,7 @@ class YourTourCubit extends Cubit<YourTourState> {
 
   selectTime(DateTime? time) =>
       emit(state.copyWith(runningLateSelectedTime: NullableValue(time)));
+
   updateTourDetail(Tour tour) => emit(state.copyWith(tour: tour));
 
   updateSelectedFilter(TourAndTaskFilter filter) =>
@@ -42,7 +43,11 @@ class YourTourCubit extends Cubit<YourTourState> {
     fetchTour();
   }
 
-  Future<void> fetchTour({String? status,String? startDate, String? endDate}) async {
+  Future<void> fetchTour({
+    String? status,
+    String? startDate,
+    String? endDate,
+  }) async {
     if (token == null) {
       return;
     }
@@ -51,7 +56,7 @@ class YourTourCubit extends Cubit<YourTourState> {
       state.selectedDate,
       status,
       startDate,
-      endDate
+      endDate,
     );
     if (response != null) {
       emit(state.copyWith(tourAndTaskResponse: response));
@@ -59,7 +64,11 @@ class YourTourCubit extends Cubit<YourTourState> {
     emit(state.copyWith(isLoading: false));
   }
 
-  void cancelAnywayTap(String id, String propertyId, BuildContext context) async {
+  void cancelAnywayTap(
+    String id,
+    String propertyId,
+    BuildContext context,
+  ) async {
     // Close the first dialog
     Navigator.of(context).pop();
 
@@ -279,15 +288,18 @@ class YourTourCubit extends Cubit<YourTourState> {
         Color markerBorderColor() {
           switch (tour.propertyScheduleStatus) {
             case PropertyScheduleStatus.pending:
-              return AppColors.primaryColor;
+              return AppColors.newSurfaceColor.withValues(alpha: 0.3);
             case PropertyScheduleStatus.confirmed:
-              return AppColors.confirmedStatusColor;
+              return AppColors.verifyColor.withValues(alpha: 0.64);
             case PropertyScheduleStatus.cancelled:
-              return AppColors.cancelledStatusColor;
+              return AppColors.errorColor.withValues(alpha: 0.64);
             case PropertyScheduleStatus.completed:
               return AppColors.textWhiteColor;
           }
         }
+
+        final isCompleted =
+            tour.propertyScheduleStatus == PropertyScheduleStatus.completed;
 
         var icon = await Container(
           clipBehavior: Clip.hardEdge,
@@ -301,12 +313,26 @@ class YourTourCubit extends Cubit<YourTourState> {
                       ? NetworkImage(tour.property!.thumbnailImage!)
                       : AssetImage(ImagePath.tourTempImage1) as ImageProvider,
               fit: BoxFit.cover,
+              colorFilter:
+                  isCompleted
+                      ? const ColorFilter.mode(
+                        Color(0x99000000),
+                        BlendMode.darken,
+                      )
+                      : null,
             ),
-            border: Border.all(color: markerBorderColor(), width: 2.w),
+            border: Border.all(color: markerBorderColor(), width: 3.w),
           ),
           child:
-              tour.propertyScheduleStatus == PropertyScheduleStatus.completed
-                  ? Center(child: SvgIcon(assetPath: ImagePath.whiteCheckIcon))
+              isCompleted
+                  ? Center(
+                    child: SvgIcon(
+                      assetPath: ImagePath.whiteCheckIcon,
+                      height: 16.h,
+                      width: 16.w,
+                      color: Colors.white,
+                    ),
+                  )
                   : null,
         ).toBitmapDescriptor(
           logicalSize: const Size(100, 100),

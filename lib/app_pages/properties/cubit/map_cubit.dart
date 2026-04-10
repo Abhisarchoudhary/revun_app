@@ -645,23 +645,61 @@ class MapCubit extends Cubit<MapState> {
     final list = state.userPolyLineLatLngList;
     if (list.length < 3) return;
 
-    final polygon = Polygon(
+    // Build an outer ring as a bounding box around the drawn shape expanded
+    // with a generous padding. This guarantees the hole (user drawing) is
+    // geometrically inside the outer ring regardless of hemisphere, so the
+    // polygon renders correctly and dims everything outside the drawing.
+    double minLat = list.first.latitude;
+    double maxLat = list.first.latitude;
+    double minLng = list.first.longitude;
+    double maxLng = list.first.longitude;
+    for (final p in list) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+    const double pad = 30.0; // degrees of padding around drawn shape
+    final double outerMinLat = (minLat - pad).clamp(-89.0, 89.0);
+    final double outerMaxLat = (maxLat + pad).clamp(-89.0, 89.0);
+    final double outerMinLng = (minLng - pad).clamp(-179.9, 179.9);
+    final double outerMaxLng = (maxLng + pad).clamp(-179.9, 179.9);
+
+    // Outer masking polygon: large rect around the drawn shape with the
+    // user's drawing as a hole. Dims the area outside the drawn shape
+    // (matches the Figma design where everything outside the boundary is
+    // washed out with a translucent overlay).
+    // NOTE: its stroke renders around the outer (off-screen) rect, so we
+    // cannot rely on it to outline the drawn shape.
+    final maskPolygon = Polygon(
       polygonId: const PolygonId('user_polygon'),
-      points: const [
-        LatLng(-89, 0),
-        LatLng(89, 0),
-        LatLng(89, 179.999),
-        LatLng(-89, 179.999),
+      points: [
+        LatLng(outerMinLat, outerMinLng),
+        LatLng(outerMaxLat, outerMinLng),
+        LatLng(outerMaxLat, outerMaxLng),
+        LatLng(outerMinLat, outerMaxLng),
       ],
       visible: true,
       holes: [list],
-      strokeWidth: 3,
-      strokeColor: AppColors.primaryColor,
-      fillColor: Color(0xFF3D6195).withValues(alpha: 0.2),
+      strokeWidth: 0,
+      strokeColor: Colors.transparent,
+      fillColor: AppColors.newPrimaryColor.withValues(alpha: 0.15),
     );
+
+    // Outline polygon: renders a dark navy stroke around the user's drawn
+    // shape so the boundary stays on screen after drawing completes.
+    final outlinePolygon = Polygon(
+      polygonId: const PolygonId('user_polygon_outline'),
+      points: list,
+      visible: true,
+      strokeWidth: 4,
+      strokeColor: AppColors.primaryColor,
+      fillColor: Colors.transparent,
+    );
+
     emit(
       state.copyWith(
-        circlePolygons: {polygon},
+        circlePolygons: {maskPolygon, outlinePolygon},
         userPolyLines: {},
         userPolyLineLatLngList: [],
         drawPolygonEnabled: false,
@@ -700,13 +738,17 @@ class MapCubit extends Cubit<MapState> {
     final List<PlaceClusterItem> clusterItems = [];
 
     if (state.circlePolygons.isNotEmpty || isFilter) {
+      final userPolygon = state.circlePolygons.firstWhere(
+        (p) => p.polygonId.value == 'user_polygon',
+        orElse: () => Polygon(polygonId: PolygonId('')),
+      );
+      // The user-drawn shape is stored as a hole inside a world-covering
+      // rectangle (visual dimming trick in finalizePolygonFromPan). Use the
+      // hole for containment checks, not `.points` which is the outer mask.
       final polygonPoints =
-          state.circlePolygons
-              .firstWhere(
-                (p) => p.polygonId.value == 'user_polygon',
-                orElse: () => Polygon(polygonId: PolygonId('')),
-              )
-              .points;
+          userPolygon.holes.isNotEmpty
+              ? userPolygon.holes.first
+              : const <LatLng>[];
 
       for (var latLng in state.propertiesModel!.data!) {
         if (_isPointInsidePolygon(
@@ -1145,7 +1187,8 @@ class MapCubit extends Cubit<MapState> {
         queryParameters: {
           'place_id': placeId,
           'fields':
-              'review,rating,user_ratings_total,formatted_phone_number,geometry,editorial_summary,website', //geometry
+              'review,rating,user_ratings_total,formatted_phone_number,geometry,editorial_summary,website',
+          //geometry
           'key': googleApiKey,
         },
       );

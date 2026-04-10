@@ -92,7 +92,7 @@ class _YourTourViewState extends State<YourTourView> {
       pages: _eventsOnboardingPages(),
       child: Scaffold(
         appBar: CommonAppbar(
-          title: isShowFilter ? "" : "My events",
+          title: isShowFilter ? "" : "My Events",
           actions:
               isShowFilter
                   ? [
@@ -154,7 +154,7 @@ class _YourTourViewState extends State<YourTourView> {
                           Text(
                             "Apply",
                             style: AppTextStyleSU.semiBold18(
-                              AppColors.primaryText,
+                              AppColors.newPrimaryColor,
                             ),
                           ),
                         ],
@@ -365,6 +365,7 @@ class _YourTourViewState extends State<YourTourView> {
                           }),
                         ),
                       ),
+                    if (isShowFilter) 16.verticalSpace,
 
                     // CalendarMapWidget(),
                     Expanded(

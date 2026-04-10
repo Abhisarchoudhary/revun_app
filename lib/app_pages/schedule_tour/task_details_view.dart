@@ -227,39 +227,46 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                 ),
                               ),
                               // if(widget.tourStatus == PropertyScheduleStatus.confirmed.name)
-                              ClipRRect(
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(
-                                    sigmaX: 12,
-                                    sigmaY: 12,
-                                  ),
-                                  child: Container(
-                                    height: 48.h,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
+                              GestureDetector(
+                                onTap: () {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.safetyToolsView,
+                                  );
+                                },
+                                child: ClipRRect(
+                                  child: BackdropFilter(
+                                    filter: ImageFilter.blur(
+                                      sigmaX: 12,
+                                      sigmaY: 12,
                                     ),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.primaryColor.withOpacity(
-                                        .3,
+                                    child: Container(
+                                      height: 48.h,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 8,
                                       ),
-                                      borderRadius: BorderRadius.circular(24.r),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        SvgIcon(
-                                          assetPath: ImagePath.safetyIcon,
-                                          height: 24.h,
-                                          width: 24.w,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primaryColor.withOpacity(
+                                          .3,
                                         ),
-                                        4.horizontalSpace,
-                                        Text(
-                                          "Safety",
-                                          style: AppTextStyleSU.semiBold16(
-                                            AppColors.textWhiteColor,
+                                        borderRadius: BorderRadius.circular(24.r),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          SvgIcon(
+                                            assetPath: ImagePath.safetyIcon,
+                                            height: 24.h,
+                                            width: 24.w,
                                           ),
-                                        ),
-                                      ],
+                                          4.horizontalSpace,
+                                          Text(
+                                            "Safety",
+                                            style: AppTextStyleSU.semiBold16(
+                                              AppColors.textWhiteColor,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),

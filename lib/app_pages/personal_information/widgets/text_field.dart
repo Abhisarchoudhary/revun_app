@@ -19,6 +19,7 @@ class MyAccountTextField extends StatefulWidget {
   final TextCapitalization textCapitalization;
   final bool showCalendarIcon; // 👈 flag to show/hide
   final String? hintText; // 👈 hint when empty
+  final TextStyle? hintStyle; // 👈 hint style
   final VoidCallback? onCalendarTap; // 👈 callback for calendar tap
   final FocusNode? focusNode; // 👈 focus node for focus management
   final TextInputAction? textInputAction;
@@ -47,6 +48,7 @@ class MyAccountTextField extends StatefulWidget {
     this.hasError,
     this.showCalendarIcon = false, // 👈 default off
     this.hintText, // 👈 optional
+    this.hintStyle,
     this.onCalendarTap,
     this.focusNode,
     this.textInputAction,
@@ -266,8 +268,11 @@ class _MyAccountTextFieldState extends State<MyAccountTextField> {
             fillColor:
                 widget.backgroundColor ??
                 (widget.isEnabled == false ? AppColors.fieldBorderColor : null),
-            hintText: widget.hintText, // 👈 will show "Choose date"
-            hintStyle: AppTextStyleSU.regular18(AppColors.lightText),
+            hintText: widget.hintText,
+            // 👈 will show "Choose date"
+            hintStyle:
+                widget.hintStyle ??
+                AppTextStyleSU.regular18(AppColors.lightText),
           ),
 
           // decoration: InputDecoration(

@@ -8,6 +8,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/api/api_service/account_details.dart';
 import 'package:rypm_app/api/api_service/tour_and_task_services.dart';
+import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
+import 'package:rypm_app/app_pages/schedule_tour/rate_the_tour.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
@@ -49,6 +51,8 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
+import 'package:rypm_app/app_pages/schedule_tour/join_meeting_chat.dart';
+import 'package:rypm_app/app_pages/schedule_tour/meeting_preparation_screen.dart';
 import '../../common_widget/common_overlay_icon.dart';
 
 part 'task_details_view.dart';

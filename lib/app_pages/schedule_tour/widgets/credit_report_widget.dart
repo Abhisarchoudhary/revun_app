@@ -213,9 +213,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                         ),
                       );
                     } else {
-                      context.read<ScheduleTourCubit>().continueToNextStep3(
-                        false,
-                      );
+                      context.read<ScheduleTourCubit>().continueToStep4();
                       Navigator.pop(context);
                     }
                   },

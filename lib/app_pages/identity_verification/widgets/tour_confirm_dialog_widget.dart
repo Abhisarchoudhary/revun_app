@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/routes/app_pages.dart';
@@ -202,20 +201,15 @@ class TourConfirmDialogWidget extends StatelessWidget {
                   text: "Done",
                   onPressed: () {
                     NavigationService.navigateToReplacementAndRemove(
-                      AppRoutes.scheduledTourWidgetView,
-                      // untilRouteName: AppRoutes.yourTourView,
-                      argument: ScheduledTourArguments(
-                        propertyId: tour?.propertyId,
-                        latitude: tour?.property?.latitude,
-                        longitude: tour?.property?.longitude,
-                        propertyAddress: tour?.property?.address,
-                        propertyImage: tour?.property?.thumbnailImage,
-                        selectedDateTimeSlot: tour?.date,
-                        tourId: tour?.id,
-                        tourStatus: tour?.status,
-                      ),
+                      AppRoutes.tourDetailsView,
+                      argument: {
+                        "imagePath": tour?.property?.thumbnailImage,
+                        "propertyId": tour?.propertyId,
+                        "tourStatus": tour?.propertyScheduleStatus.name,
+                        "id": tour?.id,
+                      },
                     );
-                    NavigationService.navigateTo(AppRoutes.yourTourView);
+                    //NavigationService.navigateTo(AppRoutes.yourTourView);
                   },
                   width: double.infinity,
                   height: 50.h,

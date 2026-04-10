@@ -232,6 +232,10 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
     }
   }
 
+  void continueToStep4() {
+    emit(state.copyWith(stepOfBooking: 4));
+  }
+
   Future<void> continueToNextStep4(
     BuildContext context,
     bool useThreeStep, {

@@ -40,7 +40,8 @@ class FeedbackListPage extends StatelessWidget {
 
             // 1. Winter Survey (Active/New)
             _buildSurveyItem(
-              iconPath: ImagePath.fallSurveyIcon, // Snowflake
+              iconPath: ImagePath.fallSurveyIcon,
+              // Snowflake
               title: "Winter Survey (2026)",
               date: "11/01/2026",
               metaText: "4 questions",
@@ -51,17 +52,19 @@ class FeedbackListPage extends StatelessWidget {
 
             // 2. Fall Survey (Completed)
             _buildSurveyItem(
-              iconPath: ImagePath.fallSurveyIcon, // Leaf
+              iconPath: ImagePath.fallSurveyIcon,
+              // Leaf
               title: "Fall Survey (2025)",
               date: "02/11/2025",
               statusText: "5/5 answered",
-              statusColor: AppColors.confirmedStatusColor,
+              statusColor: AppColors.verifyColor,
             ),
             24.verticalSpace,
 
             // 3. Early Fall Survey (Missed)
             _buildSurveyItem(
-              iconPath: ImagePath.fallSurveyIcon, // Leaf
+              iconPath: ImagePath.fallSurveyIcon,
+              // Leaf
               title: "Early Fall Survey (2025)",
               date: "09/09/2025",
               statusText: "0/5 answered",

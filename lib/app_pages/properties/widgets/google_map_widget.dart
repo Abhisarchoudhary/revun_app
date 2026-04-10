@@ -48,6 +48,9 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
   final ScrollController _scrollController = ScrollController();
   Set<Marker> _tourMarkers = {};
   bool _isTourMarkerSelected = false;
+  bool _showTimeLabel = true;
+
+  static const double _zoomThreshold = 14.0;
 
   final Debouncer _debouncer = Debouncer(milliseconds: 500);
   final TextEditingController _searchController = TextEditingController();
@@ -118,7 +121,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
     final icon = await Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (timeLabel.isNotEmpty)
+        if (timeLabel.isNotEmpty && _showTimeLabel)
           SizedBox(
             width: 100,
             height: 40,
@@ -177,8 +180,8 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
         ),
       ],
     ).toBitmapDescriptor(
-      logicalSize: const Size(100, 116),
-      imageSize: const Size(300, 326),
+      logicalSize: _showTimeLabel ? const Size(100, 116) : const Size(76, 76),
+      imageSize: _showTimeLabel ? const Size(300, 326) : const Size(228, 228),
     );
 
     setState(() {
@@ -286,6 +289,21 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     FocusScope.of(context).unfocus();
                     if (state.showSearchSuggestion) {
                       cubit.changeSearchSuggestion(false);
+                    }
+                    if (widget.tour != null) {
+                      final shouldShowTourMarker =
+                          position.zoom >= _zoomThreshold;
+                      final isShowingTourMarker = _tourMarkers.isNotEmpty;
+                      if (shouldShowTourMarker && !isShowingTourMarker) {
+                        _showTimeLabel = true;
+                        _addTourMarker(selected: _isTourMarkerSelected);
+                      } else if (!shouldShowTourMarker && isShowingTourMarker) {
+                        // Zoomed out past threshold: remove tour marker so
+                        // the overlapping property marker becomes visible
+                        // along with all other property markers.
+                        _tourMarkers = {};
+                        _isTourMarkerSelected = false;
+                      }
                     }
                     setState(() {});
                   },
@@ -1103,6 +1121,16 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                   onSelected: (label) async {
                     print("label ==> $label");
                     print("mapOptionSelection ==> ${state.mapOptionSelection}");
+                    // Hide tour marker when Local Info, Map, or Draw is selected
+                    if (label == "Local Info" ||
+                        label == "Map" ||
+                        label == "Draw") {
+                      setState(() {
+                        _tourMarkers = {};
+                      });
+                    } else if (_tourMarkers.isEmpty && widget.tour != null) {
+                      _addTourMarker();
+                    }
                     if (label != state.mapOptionSelection) {
                       cubit.resetAll(resetMap: label == "Local Info");
                     }

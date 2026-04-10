@@ -20,6 +20,7 @@ import 'package:rypm_app/utils/navigation.dart';
 
 class PropertyDetailsWidget extends StatefulWidget {
   final PropertiesListData propertyData;
+
   const PropertyDetailsWidget({super.key, required this.propertyData});
 
   @override
@@ -123,12 +124,26 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                               padding: const EdgeInsets.only(
                                                 top: 4.0,
                                               ),
-                                              child: Text(
-                                                " \$${NumberFormat('#,###').format(widget.propertyData.price)}",
-                                                style:
-                                                    AppTextStyleSU.semiBold18(
-                                                      AppColors.textWhiteColor,
+                                              child: RichText(
+                                                text: TextSpan(
+                                                  text:
+                                                      " \$${NumberFormat('#,###').format(widget.propertyData.price)}",
+                                                  style:
+                                                      AppTextStyleSU.semiBold18(
+                                                        AppColors
+                                                            .textWhiteColor,
+                                                      ),
+                                                  children: [
+                                                    TextSpan(
+                                                      text: "/month",
+                                                      style:
+                                                          AppTextStyleSU.regular14(
+                                                            AppColors
+                                                                .textWhiteColor,
+                                                          ),
                                                     ),
+                                                  ],
+                                                ),
                                               ),
                                             ),
                                           ),

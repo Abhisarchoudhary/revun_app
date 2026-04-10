@@ -161,6 +161,9 @@ import 'package:rypm_app/app_pages/settings/privacy_and_security/privacy_and_sec
 import 'package:rypm_app/app_pages/settings/settings_page.dart';
 import 'package:rypm_app/app_pages/splash/splash_view.dart';
 import 'package:rypm_app/app_pages/vehicles/vehicles_view.dart';
+import 'package:rypm_app/app_pages/safety/report_safety_issue_view.dart';
+import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
+import 'package:rypm_app/app_pages/safety/safety_tools_view.dart';
 import 'package:rypm_app/app_pages/wallet/wallet_page.dart';
 import 'package:rypm_app/app_pages/wishlist/property_comparison_page.dart';
 import 'package:rypm_app/app_pages/wishlist/wishlist_list_page.dart';
@@ -1092,7 +1095,6 @@ abstract class AppPages {
                 propertyId: args['propertyId'] as String?,
                 tourStatus: args['tourStatus'] as String?,
                 tourId: args['id'] as String,
-                isCancelButtonActive: args['isCancelButtonActive'] as bool?,
               ),
           settings: settings,
         );
@@ -1263,6 +1265,21 @@ abstract class AppPages {
                 create: (context) => TwilioVoiceCubit()..initialize(),
                 child: const DialerScreen(),
               ),
+          settings: settings,
+        );
+      case AppRoutes.safetyToolsView:
+        return MaterialPageRoute(
+          builder: (_) => const SafetyToolsView(),
+          settings: settings,
+        );
+      case AppRoutes.reportSafetyIssueView:
+        return MaterialPageRoute(
+          builder: (_) => const ReportSafetyIssueView(),
+          settings: settings,
+        );
+      case AppRoutes.inviteGuestView:
+        return MaterialPageRoute(
+          builder: (_) => const InviteGuestView(),
           settings: settings,
         );
       default:

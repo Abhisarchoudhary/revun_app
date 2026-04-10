@@ -76,21 +76,26 @@ class _EvenPinViewState extends State<EvenPinView> {
       appBar: CommonAppbar(
         title: "Event",
         actions: [
-          Row(
-            children: [
-              SvgIcon(
-                assetPath: ImagePath.safetyIcon,
-                height: 22.h,
-                width: 22.w,
-                color: AppColors.primaryColor,
-              ),
-              4.horizontalSpace,
-              Text(
-                "Safety",
-                style: AppTextStyleSU.regular16(AppColors.primaryText),
-              ),
-              16.horizontalSpace,
-            ],
+          GestureDetector(
+            onTap: () {
+              NavigationService.navigateTo(AppRoutes.safetyToolsView);
+            },
+            child: Row(
+              children: [
+                SvgIcon(
+                  assetPath: ImagePath.safetyIcon,
+                  height: 22.h,
+                  width: 22.w,
+                  color: AppColors.primaryColor,
+                ),
+                4.horizontalSpace,
+                Text(
+                  "Safety",
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+                16.horizontalSpace,
+              ],
+            ),
           ),
         ],
       ),

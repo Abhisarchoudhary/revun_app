@@ -199,4 +199,11 @@ abstract class AppRoutes {
   static const walletPage = '/wallet_page';
   static const createContactScreen = '/createContactScreen';
   static const dialerScreen = '/dialerScreen';
+
+  // Invite to Tour
+  static const inviteGuestView = '/invite_guest_view';
+
+  // Safety
+  static const safetyToolsView = '/safety_tools_view';
+  static const reportSafetyIssueView = '/report_safety_issue_view';
 }

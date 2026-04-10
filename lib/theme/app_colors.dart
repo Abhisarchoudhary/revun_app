@@ -16,6 +16,7 @@ class AppColors {
   static const Color iconOverlayColor = Color(0x4D20364D);
 
   static const Color primaryButtonColor = Color(0xFF20364D);
+
   // static const Color disableButtonColor = Color(0xFFF3F4F6); // OLD color
   static const Color disableButtonColor = Color(0xFFE5E7EB);
   static const Color disableButtonTextColor = Color(0xFF99A1AF);
@@ -43,18 +44,13 @@ class AppColors {
   static const Color warningColor = Color(0xFFFBBC04);
   static const Color backgroundGrey = Color(0xFFB8B8B8); // #B8B8B8
 
-  /// Tour status color
-  static const Color confirmedStatusColor = Color(0xFF5EA500);
-  static const Color cancelledStatusColor = Color(0xFFE7000B);
-  static const Color scheduledStatusColor = Color(0xFF001D3D);
-
   static const Color fieldBorderColor = Color(0xFFF3F4F6);
   static const Color activeBorderColor = Color(0xFF99A1AF);
+
   // Text color
   static const Color primaryText = Color(0xFF001D3D);
 
   static const Color newPrimaryColor = Color(0xFF176FEB);
-
 
   static const Color lightText = Color(0xFF99A1AF);
   static const Color secondaryText = Color(0xFF727B8C);

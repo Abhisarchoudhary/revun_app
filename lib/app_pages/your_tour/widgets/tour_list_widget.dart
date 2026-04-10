@@ -62,7 +62,10 @@ class TourListWidget extends StatelessWidget {
                         filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                         child: Container(
                           height: 68.h,
-                          width: MediaQuery.of(context).size.width * .85,
+                          width:
+                              onGoogleMap
+                                  ? getScreenWidth() - 32
+                                  : getScreenWidth() * .85,
                           padding: EdgeInsets.symmetric(
                             horizontal: 12.w,
                             vertical: 12.h,

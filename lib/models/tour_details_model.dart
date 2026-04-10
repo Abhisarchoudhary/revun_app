@@ -151,23 +151,27 @@ class Agent {
   String? name;
   String? email;
   dynamic phoneNumber;
+  String? profilePhoto;
 
   Agent({
     this.name,
     this.email,
     this.phoneNumber,
+    this.profilePhoto,
   });
 
   factory Agent.fromJson(Map<String, dynamic> json) => Agent(
     name: json["name"],
     email: json["email"],
     phoneNumber: json["phone_number"],
+    profilePhoto: json["profile_photo"],
   );
 
   Map<String, dynamic> toJson() => {
     "name": name,
     "email": email,
     "phone_number": phoneNumber,
+    "profile_photo": profilePhoto,
   };
 }
 
