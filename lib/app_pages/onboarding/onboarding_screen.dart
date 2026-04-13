@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -81,34 +82,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.white, Color(0xFFEAF2FF)],
-            stops: [0.0, 0.95],
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          Expanded(
+            child: PageView.builder(
+              controller: _pageController,
+              itemCount: _pages.length,
+              onPageChanged: (index) => _currentPage.value = index,
+              itemBuilder: (context, index) {
+                final page = _pages[index];
+                return _OnboardingPage(data: page);
+              },
+            ),
           ),
-        ),
-        child: SafeArea(
-          bottom: false,
-          child: Column(
-            children: [
-              Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: _pages.length,
-                  onPageChanged: (index) => _currentPage.value = index,
-                  itemBuilder: (context, index) {
-                    final page = _pages[index];
-                    return _OnboardingPage(data: page);
-                  },
-                ),
-              ),
-              _buildBottomSection(),
-            ],
-          ),
-        ),
+          _buildBottomSection(),
+        ],
       ),
     );
   }
@@ -170,19 +159,51 @@ class _OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Stack(
       children: [
-        Expanded(
-          flex: 85,
-          child: Stack(
-            children: [
-              Positioned.fill(child: Image.asset(data.image, fit: BoxFit.fill)),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 80.h,
-                child: Container(
+        Positioned(
+          top: 0,
+          child: Image.asset(
+            data.image,
+            fit: BoxFit.fill,
+            height: 0.60 * getScreenHeight(),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: Container(
+            height: 0.65 * getScreenHeight(),
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment.center,
+                radius: 0.99,
+                colors: [Colors.white.withValues(alpha: 0), Colors.white],
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: 0,
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.white.withValues(alpha: 0),
+                  Colors.white.withValues(alpha: 0.90),
+                  Colors.white,
+                ],
+              ),
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                55.verticalSpace,
+                Container(
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
@@ -195,26 +216,20 @@ class _OnboardingPage extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          flex: 45,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
                 _GradientTitle(text: data.title),
                 SizedBox(height: 20.h),
-                Text(
-                  data.description,
-                  style: AppTextStyleSU.regular16(
-                    AppColors.primaryColor,
-                    textHeight: 1.375,
+                SizedBox(
+                  width: getScreenWidth() - 48,
+                  child: Text(
+                    data.description,
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryColor,
+                      textHeight: 1.375,
+                    ),
+                    maxLines: 3,
                   ),
                 ),
+                56.verticalSpace,
               ],
             ),
           ),
