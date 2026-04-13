@@ -34,7 +34,7 @@ class _SplashViewState extends State<SplashView> {
       );
     } else {
       loginOpeningPage == LoginOpeningPage.normal;
-      NavigationService.navigateToReplacement(AppRoutes.loginView);
+      NavigationService.navigateToReplacement(AppRoutes.onboarding);
     }
   }
 
