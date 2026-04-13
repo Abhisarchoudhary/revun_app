@@ -28,6 +28,17 @@ enum UserRole {
         return UserRole.tenant;
     }
   }
+
+  static UserRole fromString(String value) {
+    switch (value) {
+      case 'owner':
+        return UserRole.owner;
+      case 'realtor':
+        return UserRole.realtor;
+      default:
+        return UserRole.tenant;
+    }
+  }
 }
 
 class ChooseUserType extends StatefulWidget {
