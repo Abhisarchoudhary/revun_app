@@ -125,7 +125,8 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
         // Show additional income dialog
 
         context.read<SourceOfIncomeCubit>().showAdditionalIncomeDialog(
-          context,isGotoInvite: widget.showStepIndicator,
+          context,
+          isGotoInvite: widget.showStepIndicator,
           navigate: 1,
         );
       } else {
@@ -504,15 +505,24 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                 height: 40.h,
                 width: 188.w,
                 borderWidth: 1.5,
-                fontStyle: AppTextStyleSU.semiBold14(AppColors.primaryColor),
-                borderColor: AppColors.primaryColor,
-                textColor: AppColors.primaryColor,
+
+                fontStyle: AppTextStyleSU.semiBold14(AppColors.newPrimaryColor),
+                borderColor: AppColors.newPrimaryColor,
+                textColor: AppColors.newPrimaryColor,
                 backgroundColor: AppColors.textWhiteColor,
                 prefixIcon: SvgPicture.asset(
                   ImagePath.additionalIcon,
                   height: 16.h,
-                  width: 16.w,
+                  width: 16.h,
+                  color: AppColors.newPrimaryColor,
                 ),
+                // textColor: AppColors.primaryColor,
+                // backgroundColor: AppColors.textWhiteColor,
+                // prefixIcon: SvgPicture.asset(
+                //   ImagePath.additionalIcon,
+                //   height: 16.h,
+                //   width: 16.w,
+                // ),
               ),
               30.verticalSpace,
 

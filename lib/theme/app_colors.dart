@@ -75,4 +75,6 @@ class AppColors {
   static const Color darkYellowColor = Color(0xFFE8B931);
 
   static const Color chipBgColor = Color(0xFFFDE5E7);
+  static const Color guarantorBannerBg = Color(0x0A005CE6);
+  static const Color guarantorBannerBorder = Color(0xFF005CE6);
 }

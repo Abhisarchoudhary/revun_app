@@ -2,13 +2,10 @@ part of './app_pages.dart';
 
 abstract class AppRoutes {
   static const initialRoute = splash;
-
   // static const initialRoute = bottomNavigationBarView;
 
   static const splash = '/';
   static const loginView = '/login_view';
-  static const onboarding = '/onboarding';
-  static const chooseUserType = '/choose_user_type';
   static const chooseLanguageView = '/choose_language_view';
   static const signUpEmail = '/sign_up_email';
   static const loginWithEmailView = '/login_with_email_view';
@@ -44,17 +41,16 @@ abstract class AppRoutes {
   static const vehiclesViewList = '/vehicles_view_list';
   static const petsView = '/pets_view';
   static const petsViewList = '/pets_view_list';
+  static const petsPhotoView = '/pets_photo_view';
   static const scheduledTourWidgetView = '/scheduled_tour_widget_view';
   static const yourTourView = '/your_tour_view';
   static const addPropertyView = '/add_property_view';
   static const runningLateView = '/running_late_view';
-
   // static const yourTourDetailsView = '/your_tour_details_view';
   static const verificationOnboardView = '/verification_onboard_view';
   static const idSelectionView = '/id_selection_view';
   static const idUploadView = '/id_upload_view';
   static const selfieOnboardView = '/selfie_onboard_view';
-
   // static const iDVerificationView = '/id_verification_view';
   static const faceVerificationView = '/face_verification_view';
   static const youAreVerifiedView = '/you_are_verified_view';
@@ -211,4 +207,6 @@ abstract class AppRoutes {
   // Safety
   static const safetyToolsView = '/safety_tools_view';
   static const reportSafetyIssueView = '/report_safety_issue_view';
+
+  static const viewProfileAsUserView = '/view_profile_as_user_view';
 }

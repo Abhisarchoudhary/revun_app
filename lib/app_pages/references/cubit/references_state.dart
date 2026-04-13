@@ -5,6 +5,7 @@ class ReferencesState {
   final String? phoneNumber;
   final String? phoneCountryCode;
   final String? relationship;
+  final String? timeKnown;
   final String? phoneError;
   final bool isPhoneValid;
   final bool isEmailValid;
@@ -22,6 +23,7 @@ class ReferencesState {
     this.phoneNumber,
     this.phoneCountryCode,
     this.relationship,
+    this.timeKnown,
     this.phoneError,
     this.isPhoneValid = false,
     this.isEmailValid = false,
@@ -46,6 +48,7 @@ class ReferencesState {
     String? phoneNumber,
     String? phoneCountryCode,
     String? relationship,
+    String? timeKnown,
     String? phoneError,
     bool? isPhoneValid,
     bool? isEmailValid,
@@ -54,7 +57,7 @@ class ReferencesState {
     bool? showEmailError,
     bool? showPhoneError,
     bool? showRelationshipError,
-    bool? isLoading, // ✅ Added
+    bool? isLoading,
   }) {
     return ReferencesState(
       firstName: firstName ?? this.firstName,
@@ -63,6 +66,7 @@ class ReferencesState {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       phoneCountryCode: phoneCountryCode ?? this.phoneCountryCode,
       relationship: relationship ?? this.relationship,
+      timeKnown: timeKnown ?? this.timeKnown,
       phoneError: phoneError ?? this.phoneError,
       isPhoneValid: isPhoneValid ?? this.isPhoneValid,
       isEmailValid: isEmailValid ?? this.isEmailValid,
@@ -71,7 +75,7 @@ class ReferencesState {
       showEmailError: showEmailError ?? this.showEmailError,
       showPhoneError: showPhoneError ?? this.showPhoneError,
       showRelationshipError: showRelationshipError ?? this.showRelationshipError,
-      isLoading: isLoading ?? this.isLoading, // ✅ Keep existing unless overridden
+      isLoading: isLoading ?? this.isLoading,
     );
   }
 

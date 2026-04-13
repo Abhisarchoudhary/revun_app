@@ -74,7 +74,7 @@ class _VehicleListViewState extends State<VehicleListView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      "Delete selected vehicle?",
+                      "Delete Selected Vehicle?",
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -372,7 +372,12 @@ class _VehicleListViewState extends State<VehicleListView> {
                                             onChanged:
                                                 (value) =>
                                                     toggleSelection(index),
-                                            activeColor: AppColors.primaryColor,
+                                            activeColor:
+                                                AppColors.newPrimaryColor,
+                                            side: BorderSide(
+                                              color: AppColors.newPrimaryColor,
+                                              width: 2,
+                                            ),
                                             checkColor: Colors.white,
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
@@ -488,15 +493,15 @@ class _VehicleListViewState extends State<VehicleListView> {
                       text: 'Delete Vehicle',
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
+                        AppColors.errorColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.errorColor,
+                      textColor: AppColors.errorColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgIcon(
                         assetPath: ImagePath.deleteIcon2,
 
-                        color: AppColors.primaryColor,
+                        color: AppColors.errorColor,
                       ),
                     ),
                   )
@@ -522,15 +527,16 @@ class _VehicleListViewState extends State<VehicleListView> {
                       text: 'Additional Vehicle',
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
+                        AppColors.newPrimaryColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.newPrimaryColor,
+                      textColor: AppColors.newPrimaryColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgIcon(
                         assetPath: ImagePath.additionalIcon,
                         height: 14.h,
                         width: 14.w,
+                        color: AppColors.newPrimaryColor,
                       ),
                     ),
                   ),

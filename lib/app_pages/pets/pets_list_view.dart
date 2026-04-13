@@ -74,7 +74,7 @@ class _PetListViewState extends State<PetListView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      "Delete selected pets? ",
+                      "Delete Selected Pets? ",
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -293,8 +293,15 @@ class _PetListViewState extends State<PetListView> {
                                             onChanged:
                                                 (value) =>
                                                     toggleSelection(index),
-                                            activeColor: AppColors.primaryColor,
+                                            activeColor:
+                                                AppColors.newPrimaryColor,
                                             checkColor: Colors.white,
+                                            side: BorderSide(
+                                              color:
+                                                  AppColors
+                                                      .newPrimaryColor, // 👈 unchecked border color
+                                              width: 2,
+                                            ),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(2.r),
@@ -424,16 +431,16 @@ class _PetListViewState extends State<PetListView> {
                       text: 'Delete Pets',
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
+                        AppColors.errorTextColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.errorTextColor,
+                      textColor: AppColors.errorTextColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgIcon(
                         assetPath: ImagePath.deleteIcon,
                         height: 18.h,
                         width: 18.w,
-                        color: AppColors.primaryColor,
+                        color: AppColors.errorTextColor,
                       ),
                     ),
                   )
@@ -456,15 +463,16 @@ class _PetListViewState extends State<PetListView> {
                       text: 'Additional Pet',
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryColor,
+                        AppColors.newPrimaryColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.newPrimaryColor,
+                      textColor: AppColors.newPrimaryColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgIcon(
                         assetPath: ImagePath.additionalIcon,
                         height: 14.h,
                         width: 14.w,
+                        color: AppColors.newPrimaryColor,
                       ),
                     ),
                   ),
