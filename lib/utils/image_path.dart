@@ -1143,9 +1143,6 @@ class ImagePath {
       '$_profileSvgIconPath/Revun Tenant Container (2).png';
 
   static const String ratingIcon = '$_profileSvgIconPath/rating_star.svg';
-  static const String tenantRatingIcon = '$_profileSvgIconPath/Revun Tenant Rating.png';
-  static const String tenantVideoThumbnail = '$_profileSvgIconPath/Revun Tenant Video.jpg';
-  static const String tenantFrame = '$_profileSvgIconPath/Revun Tenant Frame.png';
 
   static const String bankDetails = '$_profileSvgIconPath/bank_details.svg';
   static const String careers = '$_profileSvgIconPath/careers.svg';
