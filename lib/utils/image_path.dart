@@ -1470,4 +1470,6 @@ class ImagePath {
       '$_svgIconPath/onboarding_property.svg';
   static const String onboardingRealtor =
       '$_svgIconPath/onboarding_realtor.svg';
+
+  static const String portfolioHouse = '$_imagePath/portfolio_house.png';
 }

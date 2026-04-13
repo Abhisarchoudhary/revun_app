@@ -14,13 +14,17 @@ import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class MyInvestmentsView extends StatefulWidget {
-  const MyInvestmentsView({super.key});
+  final bool fromHome;
+
+  const MyInvestmentsView({this.fromHome = false, super.key});
 
   @override
   State<MyInvestmentsView> createState() => _MyInvestmentsViewState();
@@ -68,46 +72,76 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
       bottomPadding: 18.h,
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: CommonAppbar(
-          titleWidget: ValueListenableBuilder(
-            valueListenable: _isCollapsed,
-            builder: (_, __, ___) {
-              return _isCollapsed.value
-                  ? RichText(
-                    text: TextSpan(
-                      text: "Portfolio No . ",
-                      style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                      children: [
-                        TextSpan(
-                          text: portfolioNumber,
-                          style: AppTextStyleSU.regular14(
-                            AppColors.primaryText,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                  : Text(
+        appBar:
+            widget.fromHome
+                ? AppBar(
+                  scrolledUnderElevation: 0,
+                  actionsPadding: EdgeInsets.only(left: 16),
+                  centerTitle: false,
+                  titleSpacing: 16,
+                  title: Text(
                     "My Investments",
-                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  );
-            },
-          ),
-          actions: [
-            IconButton(
-              onPressed: () {
-                // Handle menu action
-              },
-              icon: SvgIcon(
-                assetPath: ImagePath.more,
-                height: 18.h,
-                width: 4.w,
-                color: AppColors.primaryText,
-              ),
-            ),
-            12.horizontalSpace,
-          ],
-        ),
+                    style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  ),
+                  actions: [
+                    IconButton(
+                      onPressed: () {
+                        _handleMenuAction();
+                      },
+                      icon: SvgIcon(
+                        assetPath: ImagePath.more,
+                        height: 18.h,
+                        width: 4.w,
+                        color: AppColors.primaryText,
+                      ),
+                    ),
+                    12.horizontalSpace,
+                  ],
+                )
+                : CommonAppbar(
+                  titleWidget: ValueListenableBuilder(
+                    valueListenable: _isCollapsed,
+                    builder: (_, __, ___) {
+                      return _isCollapsed.value
+                          ? RichText(
+                            text: TextSpan(
+                              text: "Portfolio No . ",
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.primaryText,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: portfolioNumber,
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                          : Text(
+                            "My Investments",
+                            style: AppTextStyleSU.semiBold16(
+                              AppColors.primaryText,
+                            ),
+                          );
+                    },
+                  ),
+                  actions: [
+                    IconButton(
+                      onPressed: () {
+                        _handleMenuAction();
+                      },
+                      icon: SvgIcon(
+                        assetPath: ImagePath.more,
+                        height: 18.h,
+                        width: 4.w,
+                        color: AppColors.primaryText,
+                      ),
+                    ),
+                    12.horizontalSpace,
+                  ],
+                ),
         body: CustomScrollView(
           controller: _scrollController,
           slivers: [
@@ -117,8 +151,9 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    24.verticalSpace,
-                    _buildPortfolioSection(),
+                    if (widget.fromHome) _buildPortfolioCard(),
+                    if (!widget.fromHome) 24.verticalSpace,
+                    if (!widget.fromHome) _buildPortfolioSection(),
                     30.verticalSpace,
                   ],
                 ),
@@ -152,6 +187,117 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
       ),
     );
   }
+
+  Widget _buildPortfolioCard() {
+    return Padding(
+      padding: EdgeInsets.only(top: 32),
+      child: Column(
+        children: [
+          // Image card with gradient overlay and text
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12.r),
+            child: SizedBox(
+              height: 228.h,
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(ImagePath.portfolioHouse, fit: BoxFit.cover),
+                  // Dark gradient overlay
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        colors: [
+                          Colors.black.withValues(alpha: 0.7),
+                          Colors.black.withValues(alpha: 0.3),
+                          Colors.transparent,
+                        ],
+                        stops: const [0.0, 0.5, 1.0],
+                      ),
+                    ),
+                  ),
+                  // Bottom text content
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Text(
+                            'Start Building Your Portfolio',
+                            style: AppTextStyleSU.semiBold20(Colors.white),
+                          ),
+                        ),
+                        4.verticalSpace,
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 8.h,
+                          ),
+                          child: Text(
+                            'Add your first property to track offers/tours, income & expenses, maintenance requests, all in one place.',
+                            style: AppTextStyleSU.regular14(
+                              Colors.white.withValues(alpha: 0.9),
+                              textHeight: 1.3,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          12.verticalSpace,
+          // Action row: Learn more + List a Property button
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  // TODO: Navigate to learn more
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  child: Text(
+                    'Learn more',
+                    style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+                  ),
+                ),
+              ),
+              10.horizontalSpace,
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                    NavigationService.navigateTo(AppRoutes.addPropertyView);
+                  },
+                  child: Container(
+                    height: 42.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.newPrimaryColor,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      'List a Property',
+                      style: AppTextStyleSU.semiBold16(Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _handleMenuAction() {}
 
   List<OnboardingPageData> _investmentOnboardingPages() {
     var assetPath = 'assets/tutorial/investments';
