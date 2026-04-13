@@ -106,6 +106,8 @@ import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
+import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
+import 'package:rypm_app/app_pages/onboarding/onboarding_screen.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart'
     show PersonalInformationView, PersonalInformationView2;
 import 'package:rypm_app/app_pages/pets/pets_view.dart';
@@ -200,6 +202,16 @@ abstract class AppPages {
           builder:
               (_) =>
                   LoginView(args: settings.arguments as Map<String, dynamic>?),
+          settings: settings,
+        );
+      case AppRoutes.onboarding:
+        return MaterialPageRoute(
+          builder: (_) => OnboardingScreen(),
+          settings: settings,
+        );
+      case AppRoutes.chooseUserType:
+        return MaterialPageRoute(
+          builder: (_) => ChooseUserType(),
           settings: settings,
         );
       case AppRoutes.chooseLanguageView:

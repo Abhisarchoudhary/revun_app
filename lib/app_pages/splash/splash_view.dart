@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -35,11 +34,7 @@ class _SplashViewState extends State<SplashView> {
       );
     } else {
       loginOpeningPage == LoginOpeningPage.normal;
-      if(kDebugMode) {
-        NavigationService.navigateToReplacement(AppRoutes.loginView);
-      } else {
-        NavigationService.navigateToReplacement(AppRoutes.loginView);
-      }
+      NavigationService.navigateToReplacement(AppRoutes.onboarding);
     }
   }
 
@@ -53,10 +48,7 @@ class _SplashViewState extends State<SplashView> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF85AFFF),
-              Color(0xFF155CC8),
-            ],
+            colors: [Color(0xFF85AFFF), Color(0xFF155CC8)],
           ),
         ),
         child: SafeArea(
@@ -68,9 +60,7 @@ class _SplashViewState extends State<SplashView> {
               const SizedBox(height: 14),
               Text(
                 "Revun",
-                style: AppTextStyleSU.bold32(
-                  AppColors.textWhiteColor
-                ),
+                style: AppTextStyleSU.bold32(AppColors.textWhiteColor),
               ),
             ],
           ),

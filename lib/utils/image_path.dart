@@ -1456,4 +1456,18 @@ class ImagePath {
   static const String videoCall = '$_svgIconPath/video_call.svg';
   static const String calendar15 = '$_svgIconPath/calendar_15.svg';
   static const String bellRinging = '$_svgIconPath/bell_ringing.svg';
+
+  // Onboarding
+  static const String _onboardingPath = 'assets/onboarding';
+  static const String onboarding1 = '$_onboardingPath/onboarding_1.png';
+  static const String onboarding2 = '$_onboardingPath/onboarding_2.png';
+  static const String onboarding3 = '$_onboardingPath/onboarding_3.png';
+  static const String onboarding4 = '$_onboardingPath/onboarding_4.png';
+  static const String onboarding5 = '$_onboardingPath/onboarding_5.png';
+  static const String onboarding6 = '$_onboardingPath/onboarding_6.png';
+  static const String onboardingHome = '$_svgIconPath/onboarding_home.svg';
+  static const String onboardingProperty =
+      '$_svgIconPath/onboarding_property.svg';
+  static const String onboardingRealtor =
+      '$_svgIconPath/onboarding_realtor.svg';
 }

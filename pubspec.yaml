@@ -180,6 +180,7 @@ flutter:
     - assets/tutorial/schedule_tour/
     - assets/tutorial/get_verified/
     - assets/tutorial/settings/
+    - assets/onboarding/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
