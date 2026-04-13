@@ -65,15 +65,15 @@ class _AccountDetailsViewWithBottomBarState
         body: Stack(
           children: [
             pagesList[4],
-            if(_currentPageIndex != 0)
-            CustomBottomNavBar(
-              currentIndex: _currentPageIndex,
-              onTap: (index) {
-                setState(() {
-                  _currentPageIndex = index;
-                });
-              },
-            ),
+            if (_currentPageIndex != 0)
+              CustomBottomNavBar(
+                currentIndex: _currentPageIndex,
+                onTap: (index) {
+                  setState(() {
+                    _currentPageIndex = index;
+                  });
+                },
+              ),
           ],
         ),
       ),
@@ -279,6 +279,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         .onIntroductoryVideoTap();
                   },
                 ),
+                24.verticalSpace,
+                _buildGuarantorBanner(),
                 80.verticalSpace,
               ],
             );
@@ -288,25 +290,119 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
+  Widget _buildGuarantorBanner() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.only(
+        top: 16.h,
+        bottom: 16.h,
+        left: 24.w,
+        right: 24.w,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.guarantorBannerBg,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: AppColors.guarantorBannerBorder, width: 1.w),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Left — text content
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Let us be your\n",
+                        style: AppTextStyleSU.regular18(
+                          AppColors.primaryText,
+                          textHeight: 20 / 18,
+                        ),
+                      ),
+
+                      TextSpan(
+                        text: "Guarantor!",
+                        style: AppTextStyleSU.bold18(
+                          AppColors.primaryText,
+                          textHeight: 20 / 18,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                8.verticalSpace,
+                GestureDetector(
+                  onTap: () {
+                    // Handle Learn more
+                  },
+                  child: Text(
+                    "Learn more",
+                    style: AppTextStyleSU.bold16(
+                      AppColors.newPrimaryColor,
+                      textHeight: 24 / 16,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Right — Powered by overlaid on SingleKey logo
+          Stack(
+            alignment: Alignment.topRight,
+            children: [
+              Image.asset(
+                ImagePath.guarantorBanner,
+                height: 72.h,
+                width: 110.w,
+                fit: BoxFit.contain,
+              ),
+              Positioned(
+                top: 8.h,
+                right: 0,
+                child: Text(
+                  "Powered by",
+                  style: AppTextStyleSU.regular10(AppColors.subTextColor),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildProfileSection(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Profile picture with verification badge
-        Stack(
-          children: [
-            Container(
-              width: 120.w,
-              height: 120.h,
-              clipBehavior: Clip.antiAlias,
-              decoration: const BoxDecoration(shape: BoxShape.circle),
-              child: Image.asset(ImagePath.profile, fit: BoxFit.cover),
-            ),
-          ],
+        // SizedBox = photo height(100) + edit button overlap(16)
+        SizedBox(
+          width: 100.w,
+          height: 116.h,
+          child: Stack(
+            children: [
+              Positioned(
+                top: 0,
+                left: 0,
+                child: Container(
+                  width: 100.w,
+                  height: 100.h,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: const BoxDecoration(shape: BoxShape.circle),
+                  child: Image.asset(ImagePath.profile, fit: BoxFit.cover),
+                ),
+              ),
+            ],
+          ),
         ),
 
         16.horizontalSpace,
 
-        // Name, rating, and edit button
+        // Name + User ID
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,60 +411,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 "John D",
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
-              12.verticalSpace,
-              // Row(
-              //   children: [
-              //     Text(
-              //       "View profile as user",
-              //       style: AppTextStyleSU.regular18(
-              //         AppColors.subTextColor,
-              //       ).copyWith(letterSpacing: -0.03 * 18),
-              //     ),
-              //     8.horizontalSpace,
-              //     Icon(
-              //       Icons.arrow_forward_ios,
-              //       color: AppColors.primaryColor,
-              //       size: 12.sp,
-              //     ),
-              //   ],
-              // ),
-
-              // 12.verticalSpace,
-
-              // InkWell(
-              //   onTap: () {
-              //     // Handle edit profile
-              //   },
-              //   child: Container(
-              //     height: 40.h,
-              //     width: 137.w,
-              //     alignment: Alignment.center,
-              //     // padding: EdgeInsets.symmetric(
-              //     //   horizontal: 16.w,
-              //     //   vertical: 8.h,
-              //     // ),
-              //     decoration: BoxDecoration(
-              //       color: AppColors.backButtonBGColor,
-              //       borderRadius: BorderRadius.circular(50.r),
-              //       // border: Border.all(color: Colors.grey.shade300, width: 1),
-              //     ),
-              //     child: Row(
-              //       mainAxisSize: MainAxisSize.min,
-              //       children: [
-              //         Icon(
-              //           Icons.edit_outlined,
-              //           color: Colors.black,
-              //           size: 16.sp,
-              //         ),
-              //         8.horizontalSpace,
-              //         Text(
-              //           "Edit Profile",
-              //           style: AppTextStyleSU.regular16(AppColors.primaryText),
-              //         ),
-              //       ],
-              //     ),
-              //   ),
-              // ),
+              6.verticalSpace,
+              Text(
+                "User ID: 78945612",
+                style: AppTextStyleSU.regular14(AppColors.subTextColor),
+              ),
             ],
           ),
         ),
@@ -450,6 +497,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         if (title == "Documents Vault") {
           Navigator.pop(context);
           NavigationService.navigateTo(AppRoutes.documentsView);
+        } else if (title == "View profile as user") {
+          Navigator.pop(context);
+          NavigationService.navigateTo(AppRoutes.viewProfileAsUserView);
         }
         print("Tapped → $title");
       },

@@ -3,7 +3,7 @@ import 'package:rypm_app/app_pages/personal_information/cubit/personal_informati
 
 enum SourceOfIncomeType {
   employed("Employed"),
-  selfEmployed('Self Employed'),
+  selfEmployed('Self-employed'),
   governmentAssistance('Government Assistance'),
   studentNoIncome('Student - No Income'),
   studentSupported('Student - Supported by parents or osap');

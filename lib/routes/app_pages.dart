@@ -106,14 +106,13 @@ import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
-import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
-import 'package:rypm_app/app_pages/onboarding/onboarding_screen.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart'
     show PersonalInformationView, PersonalInformationView2;
 import 'package:rypm_app/app_pages/pets/pets_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photos_and_videos_view.dart';
 import 'package:rypm_app/app_pages/profile/profile_view.dart';
+import 'package:rypm_app/app_pages/profile/view_profile_view.dart';
 import 'package:rypm_app/app_pages/properties/properties_view.dart';
 import 'package:rypm_app/app_pages/properties/rental_preferences_view.dart';
 import 'package:rypm_app/app_pages/properties/widgets/google_map_widget.dart';
@@ -182,6 +181,7 @@ import '../app_pages/auth/turnon_notification_view.dart';
 import '../app_pages/emergency_contact/emergency_contact_view.dart';
 import '../app_pages/my_stays/transaction.dart';
 import '../app_pages/pets/pets_list_view.dart';
+import '../app_pages/pets/pets_photo_view.dart';
 import '../app_pages/references/references_view.dart';
 import '../app_pages/source_of_income/source_of_income_view.dart';
 import '../app_pages/source_of_income/widgets/source_of_income_list.dart';
@@ -202,16 +202,6 @@ abstract class AppPages {
           builder:
               (_) =>
                   LoginView(args: settings.arguments as Map<String, dynamic>?),
-          settings: settings,
-        );
-      case AppRoutes.onboarding:
-        return MaterialPageRoute(
-          builder: (_) => OnboardingScreen(),
-          settings: settings,
-        );
-      case AppRoutes.chooseUserType:
-        return MaterialPageRoute(
-          builder: (_) => ChooseUserType(),
           settings: settings,
         );
       case AppRoutes.chooseLanguageView:
@@ -463,6 +453,11 @@ abstract class AppPages {
       case AppRoutes.petsViewList:
         return MaterialPageRoute(
           builder: (_) => PetListView(),
+          settings: settings,
+        );
+      case AppRoutes.petsPhotoView:
+        return MaterialPageRoute(
+          builder: (_) => PetsPhotoView(),
           settings: settings,
         );
       case AppRoutes.accountDetailsView:
@@ -1292,6 +1287,11 @@ abstract class AppPages {
       case AppRoutes.inviteGuestView:
         return MaterialPageRoute(
           builder: (_) => const InviteGuestView(),
+          settings: settings,
+        );
+      case AppRoutes.viewProfileAsUserView:
+        return MaterialPageRoute(
+          builder: (_) => const ViewProfileView(),
           settings: settings,
         );
       default:

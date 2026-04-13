@@ -118,7 +118,10 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
     if (success) {
       // Handle navigation based on income type
       if (state.sourceOfIncomeType == SourceOfIncomeType.selfEmployed) {
-        context.read<SourceOfIncomeCubit>().showAdditionalIncomeDialog(context,isGotoInvite: widget.showStepIndicator);
+        context.read<SourceOfIncomeCubit>().showAdditionalIncomeDialog(
+          context,
+          isGotoInvite: widget.showStepIndicator,
+        );
         return;
       }
 
@@ -393,15 +396,16 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
 
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
-                        AppColors.primaryText,
+                        AppColors.newPrimaryColor,
                       ),
-                      borderColor: AppColors.primaryColor,
-                      textColor: AppColors.primaryColor,
+                      borderColor: AppColors.newPrimaryColor,
+                      textColor: AppColors.newPrimaryColor,
                       backgroundColor: AppColors.textWhiteColor,
                       prefixIcon: SvgPicture.asset(
                         ImagePath.additionalIcon,
                         height: 16.h,
                         width: 16.h,
+                        color: AppColors.newPrimaryColor,
                       ),
                     ),
                   );

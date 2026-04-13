@@ -493,6 +493,14 @@ class PetsCubit extends Cubit<PetsState> {
     print("Pet other type changed: '$value', isFormValid: $isFormValid");
   }
 
+  void updatePetPhoto(String? path) {
+    if (path == null) {
+      emit(state.copyWith(clearPetPhotoPath: true));
+    } else {
+      emit(state.copyWith(petPhotoPath: path));
+    }
+  }
+
   void onNextStep(BuildContext context) async {
     if (!validatePetForm()) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -700,8 +708,46 @@ class PetsCubit extends Cubit<PetsState> {
     return false;
   }
 
+  bool get isPhotoPageValid {
+    return isFormValid &&
+        state.petPhotoPath != null &&
+        state.petPhotoPath!.isNotEmpty;
+  }
+
   bool get isStep1Valid {
     return state.havePets != null;
+  }
+
+  // Validates step 1 (PetsView) — does NOT require gender/nurturing
+  bool get isPetDetailsValid {
+    if (state.havePets == null) return false;
+    if (state.havePets == HavePets.no) return true;
+    if (state.havePets == HavePets.yes) {
+      switch (state.petType) {
+        case PetType.dog:
+        case PetType.cat:
+          return state.petBreed != null &&
+              state.petBreed!.isNotEmpty &&
+              state.petWeight != null &&
+              state.petWeight!.isNotEmpty;
+        case PetType.bird:
+        case PetType.snake:
+          return state.petBreed != null &&
+              state.petBreed!.isNotEmpty &&
+              state.petWeight != null &&
+              state.petWeight!.isNotEmpty;
+        case PetType.hamster:
+          return true;
+        case PetType.other:
+          return state.petOtherType != null &&
+              state.petOtherType!.isNotEmpty &&
+              state.petWeight != null &&
+              state.petWeight!.isNotEmpty;
+        default:
+          return false;
+      }
+    }
+    return false;
   }
 
   bool get hasPets {
@@ -807,6 +853,10 @@ class PetsCubit extends Cubit<PetsState> {
         petOtherType:
             apiData['animal_description']?.toString() ??
             apiData['animalDescription']?.toString(),
+        petPhotoPath:
+            apiData['photo_url']?.toString() ??
+            apiData['photoUrl']?.toString() ??
+            apiData['photo']?.toString(),
       );
     } catch (e) {
       log('Error mapping API data to Pet: $e');
@@ -1058,26 +1108,29 @@ class PetsCubit extends Cubit<PetsState> {
   }
 
   void editPet(Pet pet, int index) {
-    emit(
-      state.copyWith(
-        currentEditingId: pet.id, // Set the ID for editing
-        havePets: HavePets.yes,
-        petType: pet.petType,
-        petBreed: pet.petBreed ?? '',
-        petWeight: pet.petWeight ?? '',
-        petGender: pet.petGender,
-        petNurturing: pet.petNurturing,
-        petOtherType: pet.petOtherType ?? '',
-        // Clear all errors
-        havePetsError: null,
-        petTypeError: null,
-        petBreedError: null,
-        petWeightError: null,
-        petGenderError: null,
-        petNurturingError: null,
-        petOtherTypeError: null,
-      ),
+    final updatedState = state.copyWith(
+      currentEditingId: pet.id,
+      havePets: HavePets.yes,
+      petType: pet.petType,
+      petBreed: pet.petBreed ?? '',
+      petWeight: pet.petWeight ?? '',
+      petGender: pet.petGender,
+      petNurturing: pet.petNurturing,
+      petOtherType: pet.petOtherType ?? '',
+      havePetsError: null,
+      petTypeError: null,
+      petBreedError: null,
+      petWeightError: null,
+      petGenderError: null,
+      petNurturingError: null,
+      petOtherTypeError: null,
     );
+
+    if (pet.petPhotoPath != null && pet.petPhotoPath!.isNotEmpty) {
+      emit(updatedState.copyWith(petPhotoPath: pet.petPhotoPath));
+    } else {
+      emit(updatedState.copyWith(clearPetPhotoPath: true));
+    }
     log('Editing pet with ID: ${pet.id}');
   }
 
@@ -1196,16 +1249,15 @@ class PetsCubit extends Cubit<PetsState> {
     emit(
       PetsState(
         currentEditingId: null,
-        havePets: null, // Set to null instead of keeping a value
+        havePets: null,
         petType: null,
         petBreed: null,
         petWeight: null,
         petGender: null,
         petNurturing: null,
         petOtherType: null,
-
-        pets: [], // Keep existing pets list
-        // Clear all errors
+        petPhotoPath: null,
+        pets: [],
         petTypeError: null,
         petBreedError: null,
         petWeightError: null,

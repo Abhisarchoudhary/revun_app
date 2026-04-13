@@ -8,6 +8,7 @@ class PetsState {
   final String? petBreed;
   final String? petWeight;
   final String? petOtherType;
+  final String? petPhotoPath;
   final List<Pet> pets;
   final ErrorMessage? havePetsError;
   final ErrorMessage? petNurturingError;
@@ -27,6 +28,7 @@ class PetsState {
     this.petBreed,
     this.petWeight,
     this.petOtherType,
+    this.petPhotoPath,
     this.pets = const [],
     this.havePetsError,
     this.petNurturingError,
@@ -47,6 +49,7 @@ class PetsState {
     String? petBreed,
     String? petWeight,
     String? petOtherType,
+    String? petPhotoPath,
     List<Pet>? pets,
     ErrorMessage? havePetsError,
     ErrorMessage? petNurturingError,
@@ -65,6 +68,7 @@ class PetsState {
     bool clearPetBreedError = false,
     bool clearPetWeightError = false,
     bool clearPetOtherTypeError = false,
+    bool clearPetPhotoPath = false,
   }) {
     return PetsState(
       havePets: havePets ?? this.havePets,
@@ -74,6 +78,7 @@ class PetsState {
       petBreed: petBreed ?? this.petBreed,
       petWeight: petWeight ?? this.petWeight,
       petOtherType: petOtherType ?? this.petOtherType,
+      petPhotoPath: clearPetPhotoPath ? null : (petPhotoPath ?? this.petPhotoPath),
       pets: pets ?? this.pets,
       havePetsError: clearHavePetsError ? null : (havePetsError ?? this.havePetsError),
       petNurturingError: clearPetNurturingError ? null : (petNurturingError ?? this.petNurturingError),
@@ -97,6 +102,7 @@ class Pet {
   final String? petBreed;
   final String? petWeight;
   final String? petOtherType;
+  final String? petPhotoPath;
 
   Pet({
     this.id,
@@ -106,6 +112,7 @@ class Pet {
     this.petBreed,
     this.petWeight,
     this.petOtherType,
+    this.petPhotoPath,
   });
 
   @override

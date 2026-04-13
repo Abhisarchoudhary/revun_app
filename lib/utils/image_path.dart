@@ -1116,8 +1116,36 @@ class ImagePath {
       '$_profileSvgIconPath/list_a_property.svg';
   static const String referralsAndRewards =
       '$_profileSvgIconPath/referrals& rewards.svg';
+  static const String marketTrends = '$_profileSvgIconPath/market_trends.svg';
+  static const String guarantorBanner =
+      '$_profileSvgIconPath/guarantor_banner.png';
+
+  // Privacy & Security page icons
+  static const String secureMessagingIcon =
+      '$_profileSvgIconPath/Revun Tenant Icon.svg';
+  static const String secureDocumentIcon =
+      '$_profileSvgIconPath/Huge Icons Google Doc.svg';
+  static const String secureIdentityIcon =
+      '$_profileSvgIconPath/Calendar Favorite Icon.svg';
+  static const String secureCalendarIcon =
+      '$_profileSvgIconPath/Revun Tenant Calendar Icon.svg';
+  static const String secureOffersIcon =
+      '$_profileSvgIconPath/Revun Tenant Multiple Icons.svg';
+  static const String securePaymentsIcon =
+      '$_profileSvgIconPath/Credit Card 02.svg';
+
+  // Everyone is verified badge images
+  static const String verifiedIdentityBadge =
+      '$_profileSvgIconPath/Revun Tenant Container.png';
+  static const String verifiedBackgroundBadge =
+      '$_profileSvgIconPath/Revun Tenant Container (1).png';
+  static const String verifiedCreditBadge =
+      '$_profileSvgIconPath/Revun Tenant Container (2).png';
 
   static const String ratingIcon = '$_profileSvgIconPath/rating_star.svg';
+  static const String tenantRatingIcon = '$_profileSvgIconPath/Revun Tenant Rating.png';
+  static const String tenantVideoThumbnail = '$_profileSvgIconPath/Revun Tenant Video.jpg';
+  static const String tenantFrame = '$_profileSvgIconPath/Revun Tenant Frame.png';
 
   static const String bankDetails = '$_profileSvgIconPath/bank_details.svg';
   static const String careers = '$_profileSvgIconPath/careers.svg';

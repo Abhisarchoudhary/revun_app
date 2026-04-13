@@ -13,6 +13,8 @@ class AccountDetailsState {
   double introVideoProgress;
   bool isLoading;
   AccountData? accountData; // Store API data for auto-fill
+  String? referenceTimeKnown;
+  String? emergencyTimeKnown;
 
   AccountDetailsState({
     this.personalInfoProgress = 0.0,
@@ -27,6 +29,8 @@ class AccountDetailsState {
     this.introVideoProgress = 0.0,
     this.isLoading = false,
     this.accountData,
+    this.referenceTimeKnown,
+    this.emergencyTimeKnown,
   });
 
   AccountDetailsState copyWith({
@@ -42,6 +46,8 @@ class AccountDetailsState {
     double? introVideoProgress,
     bool? isLoading,
     AccountData? accountData,
+    String? referenceTimeKnown,
+    String? emergencyTimeKnown,
   }) {
     return AccountDetailsState(
       personalInfoProgress: personalInfoProgress ?? this.personalInfoProgress,
@@ -59,6 +65,8 @@ class AccountDetailsState {
       introVideoProgress: introVideoProgress ?? this.introVideoProgress,
       isLoading: isLoading ?? this.isLoading,
       accountData: accountData ?? this.accountData,
+      referenceTimeKnown: referenceTimeKnown ?? this.referenceTimeKnown,
+      emergencyTimeKnown: emergencyTimeKnown ?? this.emergencyTimeKnown,
     );
   }
 }

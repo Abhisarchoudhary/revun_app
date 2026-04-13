@@ -156,6 +156,19 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
     return state.accountData?.emergencyContact;
   }
 
+  // --- Time Known (local state only) ---
+  void saveReferenceTimeKnown(String? value) {
+    emit(state.copyWith(referenceTimeKnown: value));
+  }
+
+  String? getReferenceTimeKnown() => state.referenceTimeKnown;
+
+  void saveEmergencyTimeKnown(String? value) {
+    emit(state.copyWith(emergencyTimeKnown: value));
+  }
+
+  String? getEmergencyTimeKnown() => state.emergencyTimeKnown;
+
   /// Get current residence data for auto-fill
   CurrentResidence? getCurrentResidence() {
     return state.accountData?.currentResidence;

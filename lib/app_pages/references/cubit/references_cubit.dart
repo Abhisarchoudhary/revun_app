@@ -97,6 +97,10 @@ class ReferencesCubit extends Cubit<ReferencesState> {
     emit(state.copyWith(relationship: trimmedValue));
   }
 
+  void onTimeKnownChanged(String? value) {
+    emit(state.copyWith(timeKnown: value?.trim()));
+  }
+
   void showEmailError() {
     emit(state.copyWith(showEmailError: true));
   }
@@ -159,6 +163,7 @@ class ReferencesCubit extends Cubit<ReferencesState> {
       if (response != null) {
         if (response.success == true) {
           context.read<AccountDetailsCubit>().fetchAccountInformation();
+          context.read<AccountDetailsCubit>().saveReferenceTimeKnown(state.timeKnown);
 
           log('Reference saved successfully: ${response.message}');
         } else {

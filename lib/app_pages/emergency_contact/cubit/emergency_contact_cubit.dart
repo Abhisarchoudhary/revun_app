@@ -83,6 +83,10 @@ class EmergencyContactCubit extends Cubit<EmergencyContactState> {
     emit(state.copyWith(relationship: value?.trim()));
   }
 
+  void onTimeKnownChanged(String? value) {
+    emit(state.copyWith(timeKnown: value?.trim()));
+  }
+
   Future<void> saveEmergencyContactData(BuildContext context) async {
     try {
       emit(state.copyWith(isLoading: true));
@@ -108,6 +112,7 @@ class EmergencyContactCubit extends Cubit<EmergencyContactState> {
 
       if (response != null && response.success == true) {
         context.read<AccountDetailsCubit>().fetchAccountInformation();
+        context.read<AccountDetailsCubit>().saveEmergencyTimeKnown(state.timeKnown);
 
         log("Emergency contact saved successfully: ${response.message}");
       } else {
@@ -134,6 +139,7 @@ class EmergencyContactCubit extends Cubit<EmergencyContactState> {
         state.isEmailValid == true &&
         state.phoneNumber?.isNotEmpty == true &&
         state.isPhoneValid == true &&
-        state.relationship?.isNotEmpty == true;
+        state.relationship?.isNotEmpty == true &&
+        state.timeKnown?.isNotEmpty == true;
   }
 }
