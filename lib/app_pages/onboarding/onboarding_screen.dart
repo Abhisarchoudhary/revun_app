@@ -19,44 +19,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static final List<_OnboardingData> _pages = [
     _OnboardingData(
-      image: ImagePath.onboarding1,
-      title: 'Discover Your Next',
-      subTitle: 'Home',
+      image: ImagePath.propertyTempImage1,
+      title: 'Discover Your Next\nHome',
       description:
           'Browse real-time listings, compare market prices, and find the perfect place to live or invest.',
     ),
     _OnboardingData(
       image: ImagePath.onboarding2,
-      title: 'Live Tracking, No',
-      subTitle: 'Waiting Around',
+      title: 'Live Tracking, No\nWaiting Around',
       description:
           'Track showings and maintenance visits live, get real-time updates, and use built-in directions or Uber when needed.',
     ),
     _OnboardingData(
       image: ImagePath.onboarding3,
-      title: 'Ontario-Compliant',
-      subTitle: 'Paperwork',
+      title: 'Ontario-Compliant\nPaperwork',
       description:
           'From OREA forms and leases to notices and signatures, Revun keeps everything aligned with RECO and the Residential Tenancies Act.',
     ),
     _OnboardingData(
       image: ImagePath.onboarding4,
-      title: 'Payments, Financing ',
-      subTitle: '& Rent Collection',
+      title: 'Payments, Financing\n& Rent Collection',
       description:
           'Send and receive money, pay in installments, access financing, and get rent deposited fast without waiting.',
     ),
     _OnboardingData(
       image: ImagePath.onboarding5,
-      title: 'Your Entire Portfolio,',
-      subTitle: 'Simplified',
+      title: 'Your Entire Portfolio,\nSimplified',
       description:
           'Oversee tours, leases, & tenants effortlessly. Connect with experts directly for tenant placement, property management, legal, etc.',
     ),
     _OnboardingData(
       image: ImagePath.onboarding6,
-      title: 'Careers Across',
-      subTitle: 'Multiple Brands',
+      title: 'Careers Across\nMultiple Brands',
       description:
           'Explore jobs in property management, real estate, maintenance, tech, and more across multiple companies in one place.',
     ),
@@ -179,12 +173,10 @@ class _OnboardingPage extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          flex: 55,
+          flex: 85,
           child: Stack(
             children: [
-              Positioned.fill(
-                child: Image.asset(data.image, fit: BoxFit.contain),
-              ),
+              Positioned.fill(child: Image.asset(data.image, fit: BoxFit.fill)),
               Positioned(
                 left: 0,
                 right: 0,
@@ -257,13 +249,11 @@ class _GradientTitle extends StatelessWidget {
 class _OnboardingData {
   final String image;
   final String title;
-  final String subTitle;
   final String description;
 
   const _OnboardingData({
     required this.image,
     required this.title,
-    required this.subTitle,
     required this.description,
   });
 }
