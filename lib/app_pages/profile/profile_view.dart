@@ -86,11 +86,11 @@ class _ProfileViewState extends State<ProfileView> {
               _buildPersonalInfoSection(context),
 
               24.verticalSpace,
-              Text(
-                "Services",
-                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-              ),
-              16.verticalSpace,
+              // Text(
+              //   "Services",
+              //   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+              // ),
+              // 16.verticalSpace,
               // Services section
               _buildHorizontalServiceList(context),
 
@@ -531,10 +531,10 @@ class _ProfileViewState extends State<ProfileView> {
         ),
         _buildPersonalInfoItem(
           context,
-          icon: ImagePath.referralsAndRewards,
-          title: "Referrals & Rewards",
+          icon: ImagePath.marketTrends,
+          title: "Market Trends",
           onTap: () {
-            // Handle Referrals & Rewards
+            // Handle Market Trends
           },
         ),
         _buildPersonalInfoItem(
@@ -566,6 +566,14 @@ class _ProfileViewState extends State<ProfileView> {
                 NavigationService.navigateTo(AppRoutes.findARoommateView);
               }
             }
+          },
+        ),
+        _buildPersonalInfoItem(
+          context,
+          icon: ImagePath.referralsAndRewards,
+          title: "Referrals & Rewards",
+          onTap: () {
+            // Handle Referrals & Rewards
           },
         ),
       ],

@@ -5,10 +5,11 @@ class EmergencyContactState {
   final String? phoneNumber;
   final String? phoneCountryCode;
   final String? relationship;
+  final String? timeKnown;
   final String? phoneError;
   final bool isPhoneValid;
   final bool isEmailValid;
-  final bool isLoading; // ✅ Added
+  final bool isLoading;
 
   EmergencyContactState({
     this.firstName,
@@ -17,10 +18,11 @@ class EmergencyContactState {
     this.phoneNumber,
     this.phoneCountryCode,
     this.relationship,
+    this.timeKnown,
     this.phoneError,
     this.isPhoneValid = false,
     this.isEmailValid = false,
-    this.isLoading = false, // ✅ Default false
+    this.isLoading = false,
   });
 
   factory EmergencyContactState.initial() {
@@ -34,10 +36,11 @@ class EmergencyContactState {
     String? phoneNumber,
     String? phoneCountryCode,
     String? relationship,
+    String? timeKnown,
     String? phoneError,
     bool? isPhoneValid,
     bool? isEmailValid,
-    bool? isLoading, // ✅ Added
+    bool? isLoading,
   }) {
     return EmergencyContactState(
       firstName: firstName ?? this.firstName,
@@ -46,10 +49,11 @@ class EmergencyContactState {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       phoneCountryCode: phoneCountryCode ?? this.phoneCountryCode,
       relationship: relationship ?? this.relationship,
+      timeKnown: timeKnown ?? this.timeKnown,
       phoneError: phoneError ?? this.phoneError,
       isPhoneValid: isPhoneValid ?? this.isPhoneValid,
       isEmailValid: isEmailValid ?? this.isEmailValid,
-      isLoading: isLoading ?? this.isLoading, // ✅ Keep existing
+      isLoading: isLoading ?? this.isLoading,
     );
   }
 

@@ -39,6 +39,21 @@ class _ReferencesViewState extends State<ReferencesView> {
   final FocusNode emailFocusNode = FocusNode();
   final FocusNode phoneFocusNode = FocusNode();
 
+  // Time known options for dropdown
+  final List<String> timeKnownOptions = [
+    'Less Than 1 Year',
+    '1–2 Years',
+    '2–3 Years',
+    '3–4 Years',
+    '4–5 Years',
+    '5–6 Years',
+    '6–7 Years',
+    '7–8 Years',
+    '8–9 Years',
+    '9–10 Years',
+    '10+ Years',
+  ];
+
   // Relationship options for dropdown
   final List<String> relationshipOptions = [
     'Spouse',
@@ -111,6 +126,12 @@ class _ReferencesViewState extends State<ReferencesView> {
         number: referenceData.mobileNumber!,
         isButtonEnabled: referenceData.mobileNumber!.length >= 10,
       );
+    }
+
+    // Load locally saved timeKnown from AccountDetailsCubit state
+    final savedTimeKnown = context.read<AccountDetailsCubit>().getReferenceTimeKnown();
+    if (savedTimeKnown != null && savedTimeKnown.isNotEmpty) {
+      context.read<ReferencesCubit>().onTimeKnownChanged(savedTimeKnown);
     }
 
     if (referenceData.relationship?.isNotEmpty == true) {
@@ -251,6 +272,7 @@ class _ReferencesViewState extends State<ReferencesView> {
           buildWhen: (previous, current) {
             // Rebuild when relationship or other fields change
             return previous.relationship != current.relationship ||
+                previous.timeKnown != current.timeKnown ||
                 previous.firstName != current.firstName ||
                 previous.surname != current.surname ||
                 previous.email != current.email ||
@@ -582,6 +604,112 @@ class _ReferencesViewState extends State<ReferencesView> {
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
+
+                      Text(
+                        "Time known",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.subTextColor2,
+                        ),
+                      ),
+                      4.verticalSpace,
+                      SizedBox(
+                        height: 60.h,
+                        child: Builder(
+                          builder: (context) {
+                            var border = OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide: BorderSide(
+                                color: AppColors.backButtonBorderColor,
+                                width: 1.5,
+                              ),
+                            );
+                            return DropdownButtonFormField2<String>(
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 13,
+                                ),
+                                border: border,
+                                enabledBorder: border,
+                                focusedBorder: border,
+                                errorBorder: border,
+                                focusedErrorBorder: border,
+                              ),
+                              value:
+                                  state.timeKnown != null &&
+                                          timeKnownOptions.contains(
+                                            state.timeKnown,
+                                          )
+                                      ? state.timeKnown
+                                      : null,
+                              hint: Text(
+                                'Select',
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.lightText,
+                                ),
+                              ),
+                              selectedItemBuilder: (context) {
+                                return timeKnownOptions.map((item) {
+                                  return Text(
+                                    item,
+                                    style: AppTextStyleSU.regular18(
+                                      AppColors.primaryText,
+                                      textHeight: 24 / 16,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  );
+                                }).toList();
+                              },
+                              items: timeKnownOptions
+                                  .map(
+                                    (item) => DropdownMenuItem<String>(
+                                      value: item,
+                                      child: SizedBox(
+                                        height: 60,
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            item,
+                                            style: AppTextStyleSU.regular16(
+                                              AppColors.primaryText,
+                                              textHeight: 20 / 16,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (value) {
+                                context
+                                    .read<ReferencesCubit>()
+                                    .onTimeKnownChanged(value);
+                              },
+                              buttonStyleData: const ButtonStyleData(
+                                padding: EdgeInsets.only(right: 8),
+                              ),
+                              iconStyleData: const IconStyleData(
+                                icon: Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: AppColors.primaryColor,
+                                ),
+                                iconSize: 24,
+                              ),
+                              dropdownStyleData: DropdownStyleData(
+                                maxHeight: 300.h,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15),
+                                ),
+                              ),
+                              menuItemStyleData: const MenuItemStyleData(
+                                padding: EdgeInsets.symmetric(horizontal: 16),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      24.verticalSpace,
                     ],
                   ),
                 ),
@@ -601,7 +729,8 @@ class _ReferencesViewState extends State<ReferencesView> {
                       !state.isEmailValid ||
                       (state.phoneNumber?.isEmpty ?? true) ||
                       !state.isPhoneValid ||
-                      (state.relationship?.isEmpty ?? true),
+                      (state.relationship?.isEmpty ?? true) ||
+                      (state.timeKnown?.isEmpty ?? true),
 
                   text: "",
                   borderRadius: BorderRadius.circular(16.r),
@@ -614,10 +743,10 @@ class _ReferencesViewState extends State<ReferencesView> {
                               state.isEmailValid &&
                               (state.phoneNumber?.isNotEmpty ?? false) &&
                               state.isPhoneValid &&
-                              (state.relationship?.isNotEmpty ?? false)
-                          ? AppColors
-                              .primaryColor // ALL VALID
-                          : AppColors.lightWhiteTextColor, // ANY INVALID
+                              (state.relationship?.isNotEmpty ?? false) &&
+                              (state.timeKnown?.isNotEmpty ?? false)
+                          ? AppColors.primaryColor
+                          : AppColors.lightWhiteTextColor,
 
                   child:
                       state.isLoading
@@ -629,14 +758,12 @@ class _ReferencesViewState extends State<ReferencesView> {
                                       (state.surname?.isNotEmpty ?? false) &&
                                       (state.email?.isNotEmpty ?? false) &&
                                       state.isEmailValid &&
-                                      (state.phoneNumber?.isNotEmpty ??
-                                          false) &&
+                                      (state.phoneNumber?.isNotEmpty ?? false) &&
                                       state.isPhoneValid &&
-                                      (state.relationship?.isNotEmpty ?? false)
-                                  ? AppColors
-                                      .textWhiteColor // ALL VALID
-                                  : AppColors
-                                      .buttonDisabledColor, // ANY INVALID
+                                      (state.relationship?.isNotEmpty ?? false) &&
+                                      (state.timeKnown?.isNotEmpty ?? false)
+                                  ? AppColors.textWhiteColor
+                                  : AppColors.buttonDisabledColor,
                             ),
                           ),
                 ),

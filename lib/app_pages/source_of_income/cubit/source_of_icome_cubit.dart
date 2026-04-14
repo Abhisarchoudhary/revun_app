@@ -2469,7 +2469,11 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
     );
   }
 
-  void showAdditionalIncomeDialog(BuildContext context, {int? navigate, bool isGotoInvite = false}) {
+  void showAdditionalIncomeDialog(
+    BuildContext context, {
+    int? navigate,
+    bool isGotoInvite = false,
+  }) {
     print("isGotoInvite ==> ${isGotoInvite}");
     showDialog(
       context: context,
@@ -2477,17 +2481,20 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
       builder:
           (_) => AppCommonBulletDialog(
             title: "Have you included all your tax and government benefits?",
+
             description:
-                "To ensure an accurate assessment, please check that you've added the following if applicable:",
+                "To ensure accurate review of your application, include any additional income you regularly receive.",
+
             bulletPoints: [
-              "Canada Child Benefit (CCB)",
-              "Canada Workers Benefit (CWB)",
-              "Climate Action Incentive Payment (CAIP)",
-              "Disability Tax Credit (DTC)",
-              "Employment Insurance (EI) benefits",
+              "Provincial or Territorial Benefits",
+              "Canada Child Benefit",
+              "Canada Workers Benefit",
+              "Climate Action Incentive Payment",
+              "Disability Tax Credit",
+              "Employment Insurance",
               "GST/HST Credit",
-              "Old Age Security (OAS) / Guaranteed Income Supplement (GIS)",
-              "Provincial or Territorial Benefits (e.g., Ontario Trillium Benefit)",
+              "Old Age Security",
+              "Guaranteed Income Supplement",
             ],
 
             addition: true,
@@ -2524,13 +2531,12 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
               Navigator.of(context).pop();
               Navigator.of(context).pop();
 
-              if(isGotoInvite) {
+              if (isGotoInvite) {
                 NavigationService.navigateTo(
                   // AppRoutes.offerMoveInSelectionView,
-                    AppRoutes.inviteTenantView,
-                    arguments: true
+                  AppRoutes.inviteTenantView,
+                  arguments: true,
                 );
-
               } else {
                 NavigationService.navigateTo(AppRoutes.referencesView);
               }

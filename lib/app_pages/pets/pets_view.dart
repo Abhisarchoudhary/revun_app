@@ -7,14 +7,12 @@ import 'package:rypm_app/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:rypm_app/app_pages/pets/cubit/pets_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
-import '../../common_widget/loading_indicator.dart';
 import '../../routes/app_pages.dart';
 
 part 'widgets/have_pet_widget.dart';
@@ -328,107 +326,34 @@ class _PetsViewState extends State<PetsView> {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(
                   children: [
-                    if (state.havePets == HavePets.yes)
-                      Center(
-                        child: InkWell(
-                          onTap: () async {
-                            if (context.read<PetsCubit>().isFormValid) {
-                              // Save current pet and prepare for next one
-                              await context
-                                  .read<PetsCubit>()
-                                  .addCurrentPetAndPrepareNext(context);
-
-                              // Show success message
-                              // ScaffoldMessenger.of(context).showSnackBar(
-                              //   SnackBar(
-                              //     content: Text("Pet added successfully! You can now add another pet."),
-                              //     backgroundColor: Colors.green,
-                              //   ),
-                              // );
-                            } else {
-                              // Trigger validation to show errors
-                              context.read<PetsCubit>().checkFormValidation();
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    "Please fill all required fields before adding another pet.",
-                                  ),
-                                  backgroundColor: Colors.red,
-                                ),
-                              );
-                            }
-                          },
-                          borderRadius: BorderRadius.circular(25.r),
-                          child: Container(
-                            height: 40.h,
-                            width: 160.w,
-                            // padding: EdgeInsets.symmetric(
-                            //   horizontal: 14.w,
-                            //   vertical: 10.h,
-                            // ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16.r),
-                              border: Border.all(
-                                color: AppColors.blackColor,
-                                width: 1.5.w,
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                SvgIcon(
-                                  assetPath: ImagePath.additionalIcon,
-                                  height: 14.h,
-                                  width: 14.w,
-                                ),
-                                10.horizontalSpace,
-                                Text(
-                                  "Additional Pet",
-                                  style: AppTextStyleSU.semiBold14(
-                                    AppColors.primaryText,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    30.verticalSpace,
                     AppCommonButtonContainer(
                       onPressed: () {
-                        if (context.read<PetsCubit>().isFormValid) {
+                        if (context.read<PetsCubit>().isPetDetailsValid) {
                           if (state.havePets == HavePets.yes) {
-                            context.read<PetsCubit>().onNextStep(context);
+                            NavigationService.navigateTo(
+                              AppRoutes.petsPhotoView,
+                            );
                           } else {
                             Navigator.of(context).pop();
-                            // NavigationService.navigateTo(
-                            //   AppRoutes.bankDetailsView,
-                            // );
                           }
                         } else {
                           context.read<PetsCubit>().checkFormValidation();
                         }
                       },
                       backgroundColor:
-                          context.read<PetsCubit>().isFormValid
+                          context.read<PetsCubit>().isPetDetailsValid
                               ? AppColors.primaryColor
                               : AppColors.lightWhiteTextColor,
                       text: "",
                       borderRadius: BorderRadius.circular(16.r),
-                      child:
-                          state.isLoading
-                              ? const LoadingIndicator()
-                              : Text(
-                                "Save",
-                                style: AppTextStyleSU.semiBold16(
-                                  context.read<PetsCubit>().isFormValid
-                                      ? AppColors.textWhiteColor
-                                      : AppColors.buttonDisabledColor,
-                                  // ? AppColors.textWhiteColor
-                                  // : AppColors.primaryColor,
-                                ),
-                              ),
+                      child: Text(
+                        "Save & Next",
+                        style: AppTextStyleSU.semiBold16(
+                          context.read<PetsCubit>().isPetDetailsValid
+                              ? AppColors.textWhiteColor
+                              : AppColors.buttonDisabledColor,
+                        ),
+                      ),
                     ),
                     16.verticalSpace,
                     // HalfStepIndicator(index: 7, totalSteps: 10),
