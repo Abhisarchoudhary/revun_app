@@ -14,17 +14,38 @@ import 'package:rypm_app/utils/image_path.dart';
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
+  final GlobalKey? homesTabKey;
+  final GlobalKey? toursTabKey;
 
   const CustomBottomNavBar({
     Key? key,
     required this.currentIndex,
     required this.onTap,
+    this.homesTabKey,
+    this.toursTabKey,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = WidgetsBinding.instance.platformDispatcher.views.first.physicalSize.width /
+        WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
+    final itemWidth = screenWidth / 5;
+
     return Stack(
       children: [
+        // Invisible anchor widgets for tutorial coach marks
+        if (homesTabKey != null)
+          Positioned(
+            left: itemWidth * 0,
+            bottom: 40.h,
+            child: SizedBox(key: homesTabKey, width: itemWidth, height: 50.h),
+          ),
+        if (toursTabKey != null)
+          Positioned(
+            left: itemWidth * 2,
+            bottom: 40.h,
+            child: SizedBox(key: toursTabKey, width: itemWidth, height: 50.h),
+          ),
         Positioned(
           left: 0,
           right: 0,

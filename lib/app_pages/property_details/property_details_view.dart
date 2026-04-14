@@ -10,6 +10,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:rypm_app/app_pages/agreement_dialog/agreement_dialog.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
 import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
@@ -28,6 +29,7 @@ import 'package:rypm_app/common_widget/app_cache_image.dart';
 import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
 import 'package:rypm_app/common_widget/compare_bottom_selection.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/config/static_function.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/properties_list_model.dart';
@@ -54,6 +56,7 @@ import 'know_the_place.dart';
 class PropertyDetailsView extends StatefulWidget {
   final Tour? isShowReserveDetails;
   final String propertyId;
+
   const PropertyDetailsView({
     super.key,
     this.isShowReserveDetails,
@@ -73,6 +76,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
 
   List<PropertiesListData> compareProperty = [];
+
   @override
   void initState() {
     context.read<PropertyDetailCubit>().loadProperty(widget.propertyId);
@@ -82,8 +86,22 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     context.read<PropertyDetailCubit>().addPropertyMarker();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       FocusScope.of(context).unfocus();
+      _showAgreementBanner();
     });
     super.initState();
+  }
+
+  void _showAgreementBanner() async {
+    if (PreferencesManager.getBool("agreement_accepted")) return;
+
+    bool result = await AgreementRequiredDialog.show(context) ?? false;
+    if (result) {
+      result = await AgreementDialog.show(context) ?? false;
+      await PreferencesManager.setBool("agreement_banner_shown", true);
+      if (result) {
+        await PreferencesManager.setBool("agreement_accepted", result);
+      }
+    }
   }
 
   @override
@@ -99,10 +117,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   bool isTimelineExpanded = false;
+
   // bool isPropertyLiked = false;
   final date = '10/02/24';
   final time = '9:55 AM';
   final ScrollController _scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     return Listener(
@@ -2237,7 +2257,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                               scale: 1.5,
                               child: Checkbox(
                                 value: compareProperty.contains(property),
-                                checkColor: Colors.white, // check mark color
+                                checkColor: Colors.white,
+                                // check mark color
                                 fillColor: WidgetStateProperty.resolveWith<
                                   Color
                                 >((Set<WidgetState> states) {
@@ -2251,7 +2272,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                 side: const BorderSide(
                                   color: Colors.black,
                                   width: 2,
-                                ), // border for white box
+                                ),
+                                // border for white box
                                 onChanged: (value) {
                                   setState(() {
                                     if (value!) {
@@ -2672,16 +2694,20 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Listing Start Date",
-            subTitle: data?.createdAt != null
-                ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
-                : '',
+            subTitle:
+                data?.createdAt != null
+                    ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
+                    : '',
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
             title: "Available Date",
-            subTitle: data?.availableDate != null
-                ? intl.DateFormat("MMM d, yyyy").format(data!.availableDate!)
-                : '',
+            subTitle:
+                data?.availableDate != null
+                    ? intl.DateFormat(
+                      "MMM d, yyyy",
+                    ).format(data!.availableDate!)
+                    : '',
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
@@ -2823,7 +2849,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Bathroom detail",
-            subTitle: "-",  // Not available in data (shower_bath_type not aggregated at property level)
+            subTitle: "-",
+            // Not available in data (shower_bath_type not aggregated at property level)
             iconPath: ImagePath.unitBathroomIcon,
           ),
           FeatureItem(
@@ -2833,7 +2860,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Kitchen",
-            subTitle: data?.kitchen != null ? removeTrailingZeros(data!.kitchen) : '-',
+            subTitle:
+                data?.kitchen != null
+                    ? removeTrailingZeros(data!.kitchen)
+                    : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2854,7 +2884,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Cooling",
-            subTitle: details2?.centralHvac != null ? (details2!.centralHvac == true ? 'Available' : 'Not Available') : '-',
+            subTitle:
+                details2?.centralHvac != null
+                    ? (details2!.centralHvac == true
+                        ? 'Available'
+                        : 'Not Available')
+                    : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2869,37 +2904,42 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Electricity",
-            subTitle: details2?.electricityNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+            subTitle:
+                details2?.electricityNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Gas",
-            subTitle: details2?.gasNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+            subTitle:
+                details2?.gasNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cable",
-            subTitle: details2?.cableTvNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+            subTitle:
+                details2?.cableTvNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Internet",
-            subTitle: details2?.internetNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+            subTitle:
+                details2?.internetNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Hot Water Tank",
-            subTitle: details2?.hotWaterTankNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+            subTitle:
+                details2?.hotWaterTankNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2976,32 +3016,34 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               keyFactsSections[index].title,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
-            ...keyFactsSections[index].features.map((e) => Padding(
-              padding: const EdgeInsets.only(top: 16.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      e.title,
-                      style: AppTextStyleSU.regular16(AppColors.subTextColor),
+            ...keyFactsSections[index].features.map(
+              (e) => Padding(
+                padding: const EdgeInsets.only(top: 16.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        e.title,
+                        style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                      ),
                     ),
-                  ),
-                  12.horizontalSpace,
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      e.subTitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.right,
-                      style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                    12.horizontalSpace,
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        e.subTitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.right,
+                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            )),
+            ),
           ],
         );
       },
