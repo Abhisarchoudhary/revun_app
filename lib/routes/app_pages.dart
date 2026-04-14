@@ -99,6 +99,7 @@ import 'package:rypm_app/app_pages/invite_tenant/pages/offer_to_lease_view.dart'
 import 'package:rypm_app/app_pages/invite_tenant/pages/source_of_income_selection_page.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/terms_and_condition_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/token_amount_view.dart';
+import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
 import 'package:rypm_app/app_pages/my_investments/my_investments_view.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_listing/my_properties_map_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_details_view.dart';
@@ -106,6 +107,8 @@ import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
+import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
+import 'package:rypm_app/app_pages/onboarding/onboarding_screen.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart'
     show PersonalInformationView, PersonalInformationView2;
 import 'package:rypm_app/app_pages/pets/pets_view.dart';
@@ -128,6 +131,8 @@ import 'package:rypm_app/app_pages/roomates/screens/roommate_profile_success_pag
 import 'package:rypm_app/app_pages/roomates/screens/roommate_source_of_income_page.dart';
 import 'package:rypm_app/app_pages/roomates/screens/roommates_edit_profile.dart';
 import 'package:rypm_app/app_pages/roomates/screens/upload_picture_page.dart';
+import 'package:rypm_app/app_pages/safety/report_safety_issue_view.dart';
+import 'package:rypm_app/app_pages/safety/safety_tools_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart'
     show
         ScheduleTourView,
@@ -162,9 +167,6 @@ import 'package:rypm_app/app_pages/settings/privacy_and_security/privacy_and_sec
 import 'package:rypm_app/app_pages/settings/settings_page.dart';
 import 'package:rypm_app/app_pages/splash/splash_view.dart';
 import 'package:rypm_app/app_pages/vehicles/vehicles_view.dart';
-import 'package:rypm_app/app_pages/safety/report_safety_issue_view.dart';
-import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
-import 'package:rypm_app/app_pages/safety/safety_tools_view.dart';
 import 'package:rypm_app/app_pages/wallet/wallet_page.dart';
 import 'package:rypm_app/app_pages/wishlist/property_comparison_page.dart';
 import 'package:rypm_app/app_pages/wishlist/wishlist_list_page.dart';
@@ -284,6 +286,16 @@ abstract class AppPages {
       case AppRoutes.consultationView:
         return MaterialPageRoute(
           builder: (_) => ConsultationView(),
+          settings: settings,
+        );
+      case AppRoutes.onboarding:
+        return MaterialPageRoute(
+          builder: (_) => OnboardingScreen(),
+          settings: settings,
+        );
+      case AppRoutes.chooseUserType:
+        return MaterialPageRoute(
+          builder: (_) => ChooseUserType(),
           settings: settings,
         );
       case AppRoutes.meetYourWayView:

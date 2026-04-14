@@ -246,6 +246,13 @@ class ImagePath {
   static const String servicePropertySale =
       '$_imagePath/add_property/property-sale.png';
 
+  static const String tenantRatingIcon =
+      '$_profileSvgIconPath/Revun Tenant Rating.png';
+  static const String tenantVideoThumbnail =
+      '$_profileSvgIconPath/Revun Tenant Video.jpg';
+  static const String tenantFrame =
+      '$_profileSvgIconPath/Revun Tenant Frame.png';
+
   // Schedule - Call Options
   static const String scheduleVoiceCall =
       '$_imagePath/add_property/voice-call.png';
@@ -420,6 +427,7 @@ class ImagePath {
   static const String gridCalenderIcon = '$_svgIconPath/grid_calender_icon.svg';
   static const String filterIcon = '$_svgIconPath/filter_icon.svg';
   static const String clockIcon = '$_svgIconPath/clock_icon.svg';
+
   // local info
   static const String allIcon = '$_svgIconPath/all_icon.svg';
   static const String educationIcon = '$_svgIconPath/education_icon.svg';
@@ -994,6 +1002,7 @@ class ImagePath {
 
   static const String propertyPreferenceStep3Image =
       '$_tempImagePath/RYPM App V2 (11).png';
+
   // /
 
   static const String rentalPreferencesImage =
@@ -1012,6 +1021,7 @@ class ImagePath {
   static const String rentalPreferencesImage6 =
       '$_imagePath/RYPM App V2 (7).png';
   static const String findRoommate = '$_imagePath/RYPM App V2 (8).png';
+
   // assets/svg_icons/RYPM App V2 Rectangle 5363.svg
   // assets/svg_icons/RYPM App V2 (1).svg
   static const String rentalPreferencesImage7 = '$_imagePath/RYPM App V2.png';
@@ -1019,6 +1029,7 @@ class ImagePath {
       '$_svgIconPath/roomates/any.png';
   static const String location1 = '$_svgIconPath/RYPM App V2 (1).svg';
   static const String location2 = '$_svgIconPath/RYPM App V2.svg';
+
   // static const String findRoommate =
   //     '$_svgIconPath/RYPM App V2 Rectangle 5363.svg';
   static const String minusIcon = '$_svgIconPath/minus.svg';
@@ -1046,6 +1057,7 @@ class ImagePath {
   // static const String outdoorPool = '$_rentalSvgIconPath/Outdoor Pool.svg';
 
   static const String outdoorGames = '$_rentalSvgIconPath/Outdoor Games.svg';
+
   // static const String patio = '$_rentalSvgIconPath/Patio.svg';
 
   // static const String childPlayArea =
@@ -1092,6 +1104,7 @@ class ImagePath {
   // static const String whirlpool = '$_rentalSvgIconPath/Whirlpool.svg';
   // static const String sauna = '$_rentalSvgIconPath/Sauna.svg';
   static const String outdoorPool2 = '$_rentalSvgIconPath/Outdoor pool2.svg';
+
   // static const String tennis = '$_rentalSvgIconPath/Tennis.svg';
   // static const String miniBar = '$_rentalSvgIconPath/Mini Bar.svg';
   // static const String bowlingAlley = '$_rentalSvgIconPath/Bowling alley.svg';
@@ -1162,10 +1175,12 @@ class ImagePath {
   static const String sourceOfIncome =
       '$_profileSvgIconPath/source_of_income.svg';
   static const String references = '$_profileSvgIconPath/references.svg';
+
   // assets/profile/Svg/expanded.svg
   static const String expanded1 = '$_profileSvgIconPath/expanded.svg';
   static const String uploadIcon3 = '$_profileSvgIconPath/upload3.svg';
   static const String newPdf = '$_profileSvgIconPath/newPdf.svg';
+
   // assets/profile/Svg/upload3.svg
   static const String delete = '$_profileSvgIconPath/delete.svg';
 
@@ -1181,6 +1196,7 @@ class ImagePath {
   static const String additionalIcon =
       '$_profileSvgIconPath/additional_pet.svg';
   static const String deleteIcon2 = '$_profileSvgIconPath/delete_icon.svg';
+
   // static const String uploadIcon = '$_profileSvgIconPath/upload.svg';
 
   static const String uploadIcon2 = '$_profileSvgIconPath/upload2.svg';
@@ -1191,6 +1207,7 @@ class ImagePath {
   static const String blueVerifyTickIcon =
       '$_profileSvgIconPath/blue_verify_tick.svg';
   static const String eyeIcon2 = '$_profileSvgIconPath/eyes.svg';
+
   // assets/profile/Svg/documents_valt2.svg
   // assets/profile/Svg/qr_code2.svg
   static const String myQRCode2 = '$_profileSvgIconPath/qr_code2.svg';
@@ -1212,6 +1229,7 @@ class ImagePath {
   static const String ownershipVehicle =
       '$_profileSvgIconPath/ownership_of_vehicle.svg';
   static const String payStubs = '$_profileSvgIconPath/pay_stubs.svg';
+
   // assets/profile/Svg/financial_statements.svg
   // assets/profile/Svg/HST_tax_number.svg
   static const String vehicleDocs =
@@ -1219,6 +1237,7 @@ class ImagePath {
   static const String financialStatements =
       '$_profileSvgIconPath/financial_statements.svg';
   static const String hSTTaxNumber = '$_profileSvgIconPath/HST_tax_number.svg';
+
   // assets/profile/Svg/flash_on.svg
   static const String flashON = '$_profileSvgIconPath/flash_on.svg';
   static const String flashOFF = '$_profileSvgIconPath/flash_off.svg';
@@ -1229,6 +1248,7 @@ class ImagePath {
   static const String newHome = '$_profileSvgIconPath/house4.svg';
   static const String newStudent = '$_profileSvgIconPath/new_student.svg';
   static const String newScratchCard = '$_profileSvgIconPath/scratch_card.svg';
+
   // assets/profile/Svg/scratch_card.svg
   // assets/profile/Svg/flashlight.svg
   // /           --------------Temp Images -----------------------------
@@ -1274,6 +1294,7 @@ class ImagePath {
       '$_profileTempPngImgPath/above_ground.png';
   static const String propertytype11Image =
       '$_profileTempPngImgPath/basement.png';
+
   // assets/profile/tempPngImg/basement .png
   static const String financing = '$_profileTempPngImgPath/financing .jpg';
   static const String profileFurniture =
@@ -1284,6 +1305,7 @@ class ImagePath {
   static const String movers = '$_profileTempPngImgPath/movers.jpg';
   static const String phoneInternetCable =
       '$_profileTempPngImgPath/phone_internet_cable.jpg';
+
   // assets/profile/tempPngImg/RYPM App V2.png
   static const String propertyManagement =
       '$_profileTempPngImgPath/property_management  .jpg';
@@ -1309,6 +1331,7 @@ class ImagePath {
       '$_svgIconPath/roomates/RYPM App V2 Frame (7).svg';
   static const String roommatesSearch =
       '$_svgIconPath/roomates/RYPM App V2 Frame (8).svg';
+
   // assets/svg_icons/roomates/RYPM App V2 Ellipse 204.svg
   static const String person1 =
       '$_svgIconPath/roomates/Ellipse 204 RYPM App V2.png';
@@ -1323,6 +1346,7 @@ class ImagePath {
       '$_svgIconPath/roomates/RYPM App V2 Ellipse 202.png';
   static const String person6 =
       '$_svgIconPath/roomates/RYPM App V2 Frame 7.png';
+
   // assets/svg_icons/roomates/RYPM App V2 (27).png
   // assets/svg_icons/roomates/RYPM App V2 Group (1).png
   static const String person7 = '$_svgIconPath/roomates/RYPM App V2 (27).png';
@@ -1334,15 +1358,18 @@ class ImagePath {
       '$_svgIconPath/roomates/RYPM App V2 Group (2).png';
   static const String person12 =
       '$_svgIconPath/roomates/RYPM App V2 Group (3).png';
+
   // assets/svg_icons/roomates/RYPM App V2 Frame (9).svg
   static const String person13 =
       '$_svgIconPath/roomates/RYPM App V2 Frame (9).svg';
 
   static const String bag = '$_svgIconPath/bag.svg';
   static const String home = '$_svgIconPath/home.svg';
+
   // assets/svg_icons/roomates/send_roommate_invite.svg
   static const String sendInvite =
       '$_svgIconPath/roomates/send_roommate_invite.svg';
+
   // assets/svg_icons/roomates/star.svg
   static const String star = '$_svgIconPath/roomates/star.svg';
   static const String starOutLineIcon =
@@ -1350,6 +1377,7 @@ class ImagePath {
   static const String starFilledIcon =
       '$_svgIconPath/roomates/star_filled_icon.svg';
   static const String clear = '$_svgIconPath/roomates/clear.svg';
+
   // assets/svg_icons/roomates/clear.svg
   // assets/svg_icons/roomates/percentage.svg
   static const String percentage = '$_svgIconPath/roomates/percentage.svg';
@@ -1431,9 +1459,11 @@ class ImagePath {
       '$_tempImagePath/RYPM App V2 (3).jpg';
   static const String roommatePreferencesImage21 =
       '$_tempImagePath/RYPM App V2 (2).jpg';
+
   // assets/temp_images/matched_found.png
   static const String roommatePreferencesImage22 =
       '$_tempImagePath/matched_found.png';
+
   //  assets/svg_icons/roomates/RYPM App V2 (2).jpg
 
   static const String overlappingProfileImages1 =
