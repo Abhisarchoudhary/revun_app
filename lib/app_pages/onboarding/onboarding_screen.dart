@@ -20,7 +20,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static final List<_OnboardingData> _pages = [
     _OnboardingData(
-      image: ImagePath.propertyTempImage1,
+      image: ImagePath.onboarding1,
       title: 'Discover Your Next\nHome',
       description:
           'Browse real-time listings, compare market prices, and find the perfect place to live or invest.',
@@ -163,27 +163,16 @@ class _OnboardingPage extends StatelessWidget {
       children: [
         Positioned(
           top: 0,
+          left: 0,
+          right: 0,
+          bottom: 150,
           child: Image.asset(
             data.image,
-            fit: BoxFit.fill,
+            fit: BoxFit.fitHeight,
             height: 0.60 * getScreenHeight(),
           ),
         ),
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: Container(
-            height: 0.65 * getScreenHeight(),
-            decoration: BoxDecoration(
-              gradient: RadialGradient(
-                center: Alignment.center,
-                radius: 0.99,
-                colors: [Colors.white.withValues(alpha: 0), Colors.white],
-              ),
-            ),
-          ),
-        ),
+
         Positioned(
           bottom: 0,
           child: Container(
