@@ -17,6 +17,7 @@ import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
 import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
 import 'package:rypm_app/common_widget/compare_bottom_selection.dart';
 import 'package:rypm_app/common_widget/custom_bottom_navbar_widget.dart';
+import 'package:rypm_app/common_widget/home_tutorial_coach.dart';
 import 'package:rypm_app/common_widget/tour_starting_soon_popup.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
@@ -48,9 +49,27 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
   final ValueNotifier<Tour?> _upcomingTour = ValueNotifier(null);
   final ValueNotifier<int> _minutesUntilStart = ValueNotifier(0);
 
+  // Tutorial coach mark keys
+  final GlobalKey _homesTabKey = GlobalKey();
+  final GlobalKey _toursTabKey = GlobalKey();
+  final GlobalKey _mapButtonKey = GlobalKey();
+  final GlobalKey _filterButtonKey = GlobalKey();
+  final GlobalKey _wishlistButtonKey = GlobalKey();
+  final GlobalKey _calendarButtonKey = GlobalKey();
+  late final HomeTutorialCoach _homeTutorialCoach;
+
   @override
   void initState() {
     _currentPageIndex = widget.initialIndex ?? 0;
+
+    _homeTutorialCoach = HomeTutorialCoach(
+      homesTabKey: _homesTabKey,
+      toursTabKey: _toursTabKey,
+      mapButtonKey: _mapButtonKey,
+      filterButtonKey: _filterButtonKey,
+      wishlistButtonKey: _wishlistButtonKey,
+      calendarButtonKey: _calendarButtonKey,
+    );
 
     pagesList.addAll(_getPages());
     context.read<AuthCubit>().getMeData();
@@ -65,7 +84,7 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
     // Check for upcoming tours after first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkUpcomingTours();
-      _showTorontoBanner();
+      _showAgreementBanner();
     });
   }
 
@@ -79,7 +98,12 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
     return [
       userRole == UserRole.owner
           ? MyInvestmentsView(fromHome: true)
-          : PropertiesView(),
+          : PropertiesView(
+            mapButtonKey: _mapButtonKey,
+            filterButtonKey: _filterButtonKey,
+            wishlistButtonKey: _wishlistButtonKey,
+            calendarButtonKey: _calendarButtonKey,
+          ),
       ServicesView(showAppBar: false),
       ToursView(showAppBar: false),
       ChatView(),
@@ -108,14 +132,21 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
     }
   }
 
-  void _showTorontoBanner() async {
-    //if (PreferencesManager.getBool("agreement_banner_shown")) return;
+  void _showAgreementBanner() async {
+    if (PreferencesManager.getBool("agreement_banner_shown")) return;
 
     ///don't show if already shown here once
     bool result = await AgreementDialog.show(context) ?? false;
     await PreferencesManager.setBool("agreement_banner_shown", true);
     if (result) {
       await PreferencesManager.setBool("agreement_accepted", result);
+    }
+
+    // Show home tutorial after agreement dialog
+    if (mounted) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) _homeTutorialCoach.show(context);
+      });
     }
   }
 
@@ -160,6 +191,8 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
                   } else {
                     return CustomBottomNavBar(
                       currentIndex: _currentPageIndex,
+                      homesTabKey: _homesTabKey,
+                      toursTabKey: _toursTabKey,
                       onTap: (index) {
                         FocusScope.of(context).unfocus();
                         setState(() {

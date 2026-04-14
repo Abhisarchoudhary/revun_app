@@ -16,6 +16,10 @@ class SearchWithActions extends StatelessWidget {
   final GestureTapCallback? onTextFieldTap;
   final ValueChanged<String>? onChanged;
   final TextEditingController searchController;
+  final GlobalKey? mapButtonKey;
+  final GlobalKey? filterButtonKey;
+  final GlobalKey? wishlistButtonKey;
+  final GlobalKey? calendarButtonKey;
   const SearchWithActions({
     super.key,
     required this.onTapToggle,
@@ -23,6 +27,10 @@ class SearchWithActions extends StatelessWidget {
     required this.searchController,
     this.onTextFieldTap,
     this.onChanged,
+    this.mapButtonKey,
+    this.filterButtonKey,
+    this.wishlistButtonKey,
+    this.calendarButtonKey,
   });
 
   // final TextEditingController _searchController = TextEditingController();
@@ -95,6 +103,7 @@ class SearchWithActions extends StatelessWidget {
                       // if (isVoiceSearchEnabled) VoiceSearchButton(),
                       4.horizontalSpace,
                       GestureDetector(
+                        key: mapButtonKey,
                         onTap: onTapToggle,
                         child: Container(
                           margin: EdgeInsets.all(3),
@@ -146,14 +155,16 @@ class SearchWithActions extends StatelessWidget {
           _iconButton(
             ImagePath.filterIcon,
             () => NavigationService.navigateTo(AppRoutes.rentalPreferencesView),
+            key: filterButtonKey,
           ),
           4.horizontalSpace,
           _iconButton(ImagePath.propertyHeartIcon, () async {
             await NavigationService.navigateTo(AppRoutes.wishlistView);
             context.read<MapCubit>().loadPropertiesList();
-          }),
+          }, key: wishlistButtonKey),
           4.horizontalSpace,
           InkWell(
+            key: calendarButtonKey,
             onTap: () {
               NavigationService.navigateTo(AppRoutes.yourTourView);
             },
@@ -182,8 +193,10 @@ class SearchWithActions extends StatelessWidget {
     String iconPath,
     final GestureTapCallback? onTap, {
     final GestureLongPressCallback? onLongPress,
+    final Key? key,
   }) {
     return GestureDetector(
+      key: key,
       onTap: onTap,
       onLongPress: onLongPress,
       child: Container(

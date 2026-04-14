@@ -22,6 +22,7 @@ class PreferencesKeys {
   static const String getVerifiedOnboardingSeen = 'getVerifiedOnboardingSeen';
   static const String settingsOnboardingSeen = 'settingsOnboardingSeen';
   static const String maintenanceOnboardingSeen = 'maintenanceOnboardingSeen';
+  static const String homeOnboardingSeen = 'homeOnboardingSeen';
 }
 
 class PreferencesManager {
