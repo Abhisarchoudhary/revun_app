@@ -17,6 +17,7 @@ abstract class AppRoutes {
   static const otpView = '/otp_view';
   static const checkYourEmail = '/check_your_email_view';
   static const signUpView = '/signup_view';
+  static const signUpWithResume = '/sign_up_with_resume';
   static const propertiesView = '/properties_view';
   static const propertiesMapView = '/properties_map_view';
   static const bottomNavigationBarView = '/bottom_navigation_bar_view';
