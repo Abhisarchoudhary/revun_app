@@ -55,6 +55,7 @@ import 'package:rypm_app/app_pages/auth/login_with_email_view.dart';
 import 'package:rypm_app/app_pages/auth/otp_view.dart';
 import 'package:rypm_app/app_pages/auth/sign_up_email_view.dart';
 import 'package:rypm_app/app_pages/auth/signup_view.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/signup_with_resume.dart';
 import 'package:rypm_app/app_pages/bank_details/bank_details_view.dart';
 import 'package:rypm_app/app_pages/bank_details/introductory_video_view.dart';
 import 'package:rypm_app/app_pages/bank_details/widgets/video_record_widget.dart';
@@ -260,6 +261,11 @@ abstract class AppPages {
               (_) => SignUpView(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
+          settings: settings,
+        );
+      case AppRoutes.signUpWithResume:
+        return MaterialPageRoute(
+          builder: (_) => SignupWithResume(),
           settings: settings,
         );
       case AppRoutes.propertiesView:

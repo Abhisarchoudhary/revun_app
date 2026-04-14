@@ -1527,4 +1527,9 @@ class ImagePath {
       '$_svgIconPath/onboarding_realtor.svg';
 
   static const String portfolioHouse = '$_imagePath/portfolio_house.png';
+
+  // Sign up with Resume
+  static const String documentUploadIcon =
+      '$_svgIconPath/document_upload.svg';
+  static const String aiStarIcon = '$_svgIconPath/ai_star.svg';
 }
