@@ -15,7 +15,6 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
-
 class VehiclesView extends StatefulWidget {
   const VehiclesView({super.key});
 
@@ -791,7 +790,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(16.r),
                                 border: Border.all(
-                                  color: AppColors.blackColor,
+                                  color: AppColors.newPrimaryColor,
                                   width: 1.5.w,
                                 ),
                               ),
@@ -802,12 +801,13 @@ class _VehiclesViewState extends State<VehiclesView> {
                                     assetPath: ImagePath.additionalIcon,
                                     height: 14.h,
                                     width: 14.w,
+                                    color: AppColors.newPrimaryColor,
                                   ),
                                   10.horizontalSpace,
                                   Text(
                                     "Additional vehicle",
                                     style: AppTextStyleSU.semiBold14(
-                                      AppColors.primaryText,
+                                      AppColors.newPrimaryColor,
                                     ),
                                   ),
                                 ],
@@ -853,7 +853,7 @@ class _VehiclesViewState extends State<VehiclesView> {
                           },
                           backgroundColor:
                               context.read<VehiclesCubit>().isFormValid
-                                  ? AppColors.primaryColor
+                                  ? AppColors.newPrimaryColor
                                   : AppColors.lightWhiteTextColor,
                           text: "",
                           borderRadius: BorderRadius.circular(16.r),

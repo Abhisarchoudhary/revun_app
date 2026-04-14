@@ -43,9 +43,17 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Property type",
-              style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
+            Row(
+              children: [
+                Text(
+                  "Property ",
+                  style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
+                ),
+                Text(
+                  'Type',
+                  style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+                ),
+              ],
             ),
 
             28.verticalSpace,
@@ -76,7 +84,7 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
                         border: Border.all(
                           color:
                               isSelected
-                                  ? AppColors.primaryColor
+                                  ? AppColors.newPrimaryColor
                                   : Colors.transparent,
                           width: isSelected ? 2 : 1,
                         ),
@@ -114,7 +122,7 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
                                     ), // #FFFFFF3D
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: AppColors.primaryColor,
+                                      color: AppColors.newPrimaryColor,
                                       width: 2,
                                     ),
                                   ),
@@ -125,7 +133,8 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
                                               height: 12.h,
                                               width: 12.w,
                                               decoration: const BoxDecoration(
-                                                color: AppColors.primaryColor,
+                                                color:
+                                                    AppColors.newPrimaryColor,
                                                 shape: BoxShape.circle,
                                               ),
                                             ),
@@ -212,7 +221,7 @@ class _PropertyStepOneState extends State<PropertyStepOne> {
 
               backgroundColor:
                   selectedIndex != -1
-                      ? AppColors.primaryColor
+                      ? AppColors.newPrimaryColor
                       : AppColors.lightWhiteTextColor,
               borderRadius: BorderRadius.circular(16.r),
             ),

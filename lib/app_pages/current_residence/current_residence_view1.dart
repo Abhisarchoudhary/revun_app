@@ -1178,7 +1178,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                       backgroundColor:
                           context.read<CurrentResidenceCubit>().isForm1Valid &&
                                   controller.text.isNotEmpty
-                              ? AppColors.primaryColor
+                              ? AppColors.newPrimaryColor
                               : AppColors.lightWhiteTextColor,
                       text: '', // Empty text since we're using child property
                       borderRadius: BorderRadius.circular(16.r),

@@ -19,8 +19,8 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 
-import '../../common_widget/loading_indicator.dart';
-import '../../common_widget/app_loader.dart';
+import '../../../common_widget/loading_indicator.dart';
+import '../../../common_widget/app_loader.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
@@ -295,7 +295,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                             height: 50.h,
                             width: 173.w,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryColor,
+                              color: AppColors.newPrimaryColor,
                               borderRadius: BorderRadius.circular(16.r),
                             ),
                             child: Center(

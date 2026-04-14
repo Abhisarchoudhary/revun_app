@@ -530,7 +530,7 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
               AppCommonButtonContainer(
                 backgroundColor:
                     context.read<SourceOfIncomeCubit>().validateStep3()
-                        ? AppColors.primaryColor
+                        ? AppColors.newPrimaryColor
                         : AppColors.lightWhiteTextColor,
                 onPressed: () {
                   if (context.read<SourceOfIncomeCubit>().validateStep3()) {
