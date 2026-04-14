@@ -135,7 +135,8 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
     }
 
     // Load locally saved timeKnown from AccountDetailsCubit state
-    final savedTimeKnown = context.read<AccountDetailsCubit>().getEmergencyTimeKnown();
+    final savedTimeKnown =
+        context.read<AccountDetailsCubit>().getEmergencyTimeKnown();
     if (savedTimeKnown != null && savedTimeKnown.isNotEmpty) {
       context.read<EmergencyContactCubit>().onTimeKnownChanged(savedTimeKnown);
     }
@@ -588,7 +589,8 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                 color:
                                     hasAttemptedSubmit &&
                                             (state.timeKnown == null ||
-                                                state.timeKnown?.isEmpty == true)
+                                                state.timeKnown?.isEmpty ==
+                                                    true)
                                         ? AppColors.errorColor
                                         : AppColors.backButtonBorderColor,
                                 width: 1.5,
@@ -632,26 +634,27 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                   );
                                 }).toList();
                               },
-                              items: timeKnownOptions
-                                  .map(
-                                    (item) => DropdownMenuItem<String>(
-                                      value: item,
-                                      child: SizedBox(
-                                        height: 60,
-                                        child: Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: Text(
-                                            item,
-                                            style: AppTextStyleSU.regular16(
-                                              AppColors.primaryText,
-                                              textHeight: 20 / 16,
+                              items:
+                                  timeKnownOptions
+                                      .map(
+                                        (item) => DropdownMenuItem<String>(
+                                          value: item,
+                                          child: SizedBox(
+                                            height: 60,
+                                            child: Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: Text(
+                                                item,
+                                                style: AppTextStyleSU.regular16(
+                                                  AppColors.primaryText,
+                                                  textHeight: 20 / 16,
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
+                                      )
+                                      .toList(),
                               onChanged: (value) {
                                 context
                                     .read<EmergencyContactCubit>()
@@ -699,7 +702,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                       },
                       backgroundColor:
                           context.read<EmergencyContactCubit>().isFormValid()
-                              ? AppColors.primaryColor
+                              ? AppColors.newPrimaryColor
                               : AppColors.lightWhiteTextColor,
 
                       text: "",

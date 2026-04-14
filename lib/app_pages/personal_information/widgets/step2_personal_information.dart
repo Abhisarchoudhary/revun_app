@@ -955,7 +955,7 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                   isDisabled: !isFormValid,
                   backgroundColor:
                       isFormValid
-                          ? AppColors.primaryColor
+                          ? AppColors.newPrimaryColor
                           : AppColors.lightWhiteTextColor,
                   text: '',
                   borderRadius: BorderRadius.circular(16.r),

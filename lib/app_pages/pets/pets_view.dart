@@ -342,12 +342,12 @@ class _PetsViewState extends State<PetsView> {
                       },
                       backgroundColor:
                           context.read<PetsCubit>().isPetDetailsValid
-                              ? AppColors.primaryColor
+                              ? AppColors.newPrimaryColor
                               : AppColors.lightWhiteTextColor,
                       text: "",
                       borderRadius: BorderRadius.circular(16.r),
                       child: Text(
-                        "Save & Next",
+                        "Next",
                         style: AppTextStyleSU.semiBold16(
                           context.read<PetsCubit>().isPetDetailsValid
                               ? AppColors.textWhiteColor

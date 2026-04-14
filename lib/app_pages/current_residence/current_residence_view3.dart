@@ -304,7 +304,7 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                           },
                           backgroundColor:
                               context.read<CurrentResidenceCubit>().isForm3Valid
-                                  ? AppColors.primaryColor
+                                  ? AppColors.newPrimaryColor
                                   : AppColors.lightWhiteTextColor,
                           text:
                               '', // Empty text since we're using child property

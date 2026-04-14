@@ -129,7 +129,8 @@ class _ReferencesViewState extends State<ReferencesView> {
     }
 
     // Load locally saved timeKnown from AccountDetailsCubit state
-    final savedTimeKnown = context.read<AccountDetailsCubit>().getReferenceTimeKnown();
+    final savedTimeKnown =
+        context.read<AccountDetailsCubit>().getReferenceTimeKnown();
     if (savedTimeKnown != null && savedTimeKnown.isNotEmpty) {
       context.read<ReferencesCubit>().onTimeKnownChanged(savedTimeKnown);
     }
@@ -661,26 +662,27 @@ class _ReferencesViewState extends State<ReferencesView> {
                                   );
                                 }).toList();
                               },
-                              items: timeKnownOptions
-                                  .map(
-                                    (item) => DropdownMenuItem<String>(
-                                      value: item,
-                                      child: SizedBox(
-                                        height: 60,
-                                        child: Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: Text(
-                                            item,
-                                            style: AppTextStyleSU.regular16(
-                                              AppColors.primaryText,
-                                              textHeight: 20 / 16,
+                              items:
+                                  timeKnownOptions
+                                      .map(
+                                        (item) => DropdownMenuItem<String>(
+                                          value: item,
+                                          child: SizedBox(
+                                            height: 60,
+                                            child: Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: Text(
+                                                item,
+                                                style: AppTextStyleSU.regular16(
+                                                  AppColors.primaryText,
+                                                  textHeight: 20 / 16,
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
+                                      )
+                                      .toList(),
                               onChanged: (value) {
                                 context
                                     .read<ReferencesCubit>()
@@ -745,7 +747,7 @@ class _ReferencesViewState extends State<ReferencesView> {
                               state.isPhoneValid &&
                               (state.relationship?.isNotEmpty ?? false) &&
                               (state.timeKnown?.isNotEmpty ?? false)
-                          ? AppColors.primaryColor
+                          ? AppColors.newPrimaryColor
                           : AppColors.lightWhiteTextColor,
 
                   child:
@@ -758,9 +760,11 @@ class _ReferencesViewState extends State<ReferencesView> {
                                       (state.surname?.isNotEmpty ?? false) &&
                                       (state.email?.isNotEmpty ?? false) &&
                                       state.isEmailValid &&
-                                      (state.phoneNumber?.isNotEmpty ?? false) &&
+                                      (state.phoneNumber?.isNotEmpty ??
+                                          false) &&
                                       state.isPhoneValid &&
-                                      (state.relationship?.isNotEmpty ?? false) &&
+                                      (state.relationship?.isNotEmpty ??
+                                          false) &&
                                       (state.timeKnown?.isNotEmpty ?? false)
                                   ? AppColors.textWhiteColor
                                   : AppColors.buttonDisabledColor,

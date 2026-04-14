@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:rypm_app/app_pages/bank_details/cubit/bank_details_cubit.dart';
 import 'package:rypm_app/app_pages/bank_details/cubit/bank_details_state.dart';
 import 'package:rypm_app/app_pages/bank_details/widgets/deposit_form_dailog.dart';
@@ -20,11 +21,10 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 
-import '../../common_widget/loading_indicator.dart';
+import '../../../common_widget/loading_indicator.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 
-import '../../models/account_details/account_information_model.dart';
-import '../account_details/cubit/account_details_cubit.dart';
+import '../../../models/account_details/account_information_model.dart';
 
 import 'package:http/http.dart' as http;
 
@@ -904,7 +904,7 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                         isDisabled: false,
                         backgroundColor:
                             isFormValid
-                                ? AppColors.primaryColor
+                                ? AppColors.newPrimaryColor
                                 : AppColors.disableButtonColor,
                         borderColor:
                             isFormValid

@@ -3,13 +3,13 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:rypm_app/app_pages/documents/pages/bank_statements/bank_statements_preview_page_view.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
-import '../../../common_widget/app_common_button_container.dart';
-import '../../documents/pages/bank_statements/bank_statements_image_editor_view.dart';
+import '../../../../common_widget/app_common_button_container.dart';
 
 class DirectDepositFormDialog extends StatefulWidget {
   final String? existingDocumentUrl;
@@ -22,7 +22,8 @@ class DirectDepositFormDialog extends StatefulWidget {
   });
 
   @override
-  State<DirectDepositFormDialog> createState() => _DirectDepositFormDialogState();
+  State<DirectDepositFormDialog> createState() =>
+      _DirectDepositFormDialogState();
 }
 
 class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
@@ -37,7 +38,8 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final hasDocument = _selectedFile != null || widget.existingDocumentUrl != null;
+    final hasDocument =
+        _selectedFile != null || widget.existingDocumentUrl != null;
 
     return SizedBox.expand(
       child: BackdropFilter(
@@ -75,7 +77,9 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
                             child: SvgIcon(assetPath: ImagePath.closeSVGIcon),
                             onTap: () {
                               // Return the current state (no changes)
-                              Navigator.of(context).pop(_selectedFile ?? widget.existingDocumentFile);
+                              Navigator.of(context).pop(
+                                _selectedFile ?? widget.existingDocumentFile,
+                              );
                             },
                           ),
                         ),
@@ -85,15 +89,15 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
                     _isLoading
                         ? _buildLoadingState()
                         : _DirectDepositDocCard(
-                      hasDocument: hasDocument,
-                      documentUrl: widget.existingDocumentUrl,
-                      documentFile: _selectedFile,
-                      onReplace: _pickAndUpdateDepositForm,
-                      onDownload: () {
-                        _showSnackBar('This feature is under development');
-                      },
-                      onDelete: _onDelete,
-                    ),
+                          hasDocument: hasDocument,
+                          documentUrl: widget.existingDocumentUrl,
+                          documentFile: _selectedFile,
+                          onReplace: _pickAndUpdateDepositForm,
+                          onDownload: () {
+                            _showSnackBar('This feature is under development');
+                          },
+                          onDelete: _onDelete,
+                        ),
                   ],
                 ),
               ),
@@ -173,7 +177,8 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
         return DeleteDialog(
           showCloseButton: true,
           title: "Are you sure you want\nto delete this item?",
-          subtitle: "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
+          subtitle:
+              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
           btn2Text: "Replace",
           btn2Click: () {
             Navigator.pop(dialogContext);
@@ -183,7 +188,9 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
           btn1Click: () {
             Navigator.pop(dialogContext);
             // In DirectDepositFormDialog when delete button is pressed
-            Navigator.of(context).pop('delete'); // or true if you want to keep true // Return true to indicate deletion
+            Navigator.of(context).pop(
+              'delete',
+            ); // or true if you want to keep true // Return true to indicate deletion
           },
         );
       },
@@ -256,12 +263,14 @@ class _DirectDepositDocCard extends StatelessWidget {
                     onPressed: onDownload,
                     text: "Download",
                     borderRadius: BorderRadius.circular(16.r),
-                    backgroundColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFF3F4F6),
-                    textColor: hasDocument
-                        ? AppColors.textWhiteColor
-                        : Color(0xFFB0B0B0),
+                    backgroundColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFF3F4F6),
+                    textColor:
+                        hasDocument
+                            ? AppColors.textWhiteColor
+                            : Color(0xFFB0B0B0),
                     fontStyle: AppTextStyleSU.semiBold14(
                       hasDocument
                           ? AppColors.textWhiteColor
@@ -325,11 +334,15 @@ class _DirectDepositDocCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Upload Direct Deposit Form",
-                        style: AppTextStyleSU.semiBold14(AppColors.primaryText)),
+                    Text(
+                      "Upload Direct Deposit Form",
+                      style: AppTextStyleSU.semiBold14(AppColors.primaryText),
+                    ),
                     8.verticalSpace,
-                    Text("PDF, JPEG or PNG only",
-                        style: AppTextStyleSU.regular14(AppColors.primaryText)),
+                    Text(
+                      "PDF, JPEG or PNG only",
+                      style: AppTextStyleSU.regular14(AppColors.primaryText),
+                    ),
                   ],
                 ),
               ],
@@ -367,9 +380,7 @@ class _DirectDepositDocCard extends StatelessWidget {
 
             // Bottom info bar
             ClipRRect(
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(8.r),
-              ),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.r)),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                 child: Container(

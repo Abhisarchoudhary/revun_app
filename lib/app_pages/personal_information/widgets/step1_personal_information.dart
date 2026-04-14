@@ -505,7 +505,7 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                 child: RichText(
                   text: TextSpan(
                     text:
-                        "For security reasons, email and phone number updates can only be done in your $_isKeyboardVisible",
+                        "For security reasons, email and phone number updates can only be done in your  ",
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.4, letterSpacing: -0.48),
@@ -514,7 +514,8 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                       TextSpan(
                         text: "Account Settings.",
                         style: AppTextStyleSU.regular16(
-                          AppColors.primaryColor,
+                          AppColors.newPrimaryColor,
+                          textHeight: 1.2,
                         ).copyWith(
                           decoration: TextDecoration.underline,
                           decorationStyle: TextDecorationStyle.solid,
@@ -536,7 +537,7 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                       },
                   backgroundColor:
                       context.read<PersonalInformationCubit>().isFirstFormValid
-                          ? AppColors.primaryColor
+                          ? AppColors.newPrimaryColor
                           : AppColors.lightWhiteTextColor,
                   text: '',
                   borderRadius: BorderRadius.circular(16.r),

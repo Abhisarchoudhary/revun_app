@@ -72,9 +72,17 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Property type",
-              style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
+            Row(
+              children: [
+                Text(
+                  "Property ",
+                  style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
+                ),
+                Text(
+                  'Type',
+                  style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+                ),
+              ],
             ),
 
             const SizedBox(height: 16),
@@ -104,7 +112,7 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
                           border: Border.all(
                             color:
                                 isSelected
-                                    ? AppColors.primaryColor
+                                    ? AppColors.newPrimaryColor
                                     : Colors.transparent,
                             width: isSelected ? 2 : 1,
                           ),
@@ -142,7 +150,7 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
                                       ), // #FFFFFF3D
                                       shape: BoxShape.circle,
                                       border: Border.all(
-                                        color: AppColors.primaryColor,
+                                        color: AppColors.newPrimaryColor,
                                         width: 2,
                                       ),
                                     ),
@@ -153,7 +161,8 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
                                                 height: 12.h,
                                                 width: 12.w,
                                                 decoration: const BoxDecoration(
-                                                  color: AppColors.primaryColor,
+                                                  color:
+                                                      AppColors.newPrimaryColor,
                                                   shape: BoxShape.circle,
                                                 ),
                                               ),
@@ -224,7 +233,7 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
                           border: Border.all(
                             color:
                                 isSelected
-                                    ? AppColors.primaryColor
+                                    ? AppColors.newPrimaryColor
                                     : Colors.transparent,
                             width: 2,
                           ),
@@ -252,7 +261,7 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
                                   color: Colors.white.withOpacity(0.25),
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: AppColors.primaryColor,
+                                    color: AppColors.newPrimaryColor,
                                     width: 2,
                                   ),
                                 ),
@@ -263,7 +272,7 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
                                             height: 12.h,
                                             width: 12.w,
                                             decoration: const BoxDecoration(
-                                              color: AppColors.primaryColor,
+                                              color: AppColors.newPrimaryColor,
                                               shape: BoxShape.circle,
                                             ),
                                           ),
@@ -341,7 +350,7 @@ class _PropertyStepTwoState extends State<PropertyStepTwo> {
 
               backgroundColor:
                   selectedIndex != -1
-                      ? AppColors.primaryColor
+                      ? AppColors.newPrimaryColor
                       : AppColors.lightWhiteTextColor,
             ),
 

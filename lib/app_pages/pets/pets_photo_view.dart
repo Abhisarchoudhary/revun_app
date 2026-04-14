@@ -503,7 +503,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                       },
                       backgroundColor:
                           context.read<PetsCubit>().isPhotoPageValid
-                              ? AppColors.primaryColor
+                              ? AppColors.newPrimaryColor
                               : AppColors.lightWhiteTextColor,
                       text: "",
                       borderRadius: BorderRadius.circular(16.r),

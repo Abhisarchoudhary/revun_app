@@ -453,9 +453,9 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                           },
                           backgroundColor:
                               state.isLoading
-                                  ? AppColors.primaryColor
+                                  ? AppColors.newPrimaryColor
                                   : _isFormValid(state)
-                                  ? AppColors.primaryColor
+                                  ? AppColors.newPrimaryColor
                                   : AppColors.lightWhiteTextColor,
                           text: '',
                           borderRadius: BorderRadius.circular(16.r),
