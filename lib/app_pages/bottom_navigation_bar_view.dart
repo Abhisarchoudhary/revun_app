@@ -144,7 +144,7 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
 
     // Show home tutorial after agreement dialog
     if (mounted) {
-      Future.delayed(const Duration(milliseconds: 500), () {
+      Future.delayed(const Duration(milliseconds: 300), () {
         if (mounted) _homeTutorialCoach.show(context);
       });
     }
