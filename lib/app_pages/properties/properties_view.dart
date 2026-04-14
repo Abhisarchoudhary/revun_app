@@ -28,7 +28,18 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class PropertiesView extends StatefulWidget {
-  const PropertiesView({super.key});
+  final GlobalKey? mapButtonKey;
+  final GlobalKey? filterButtonKey;
+  final GlobalKey? wishlistButtonKey;
+  final GlobalKey? calendarButtonKey;
+
+  const PropertiesView({
+    super.key,
+    this.mapButtonKey,
+    this.filterButtonKey,
+    this.wishlistButtonKey,
+    this.calendarButtonKey,
+  });
 
   @override
   State<PropertiesView> createState() => _PropertiesViewState();
@@ -168,6 +179,10 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                             //   context.read<MapCubit>().loadPropertiesList(search: value);
                             // });
                           },
+                          mapButtonKey: widget.mapButtonKey,
+                          filterButtonKey: widget.filterButtonKey,
+                          wishlistButtonKey: widget.wishlistButtonKey,
+                          calendarButtonKey: widget.calendarButtonKey,
                         ),
                     6.verticalSpace,
                     // ✅ Scrollable area
