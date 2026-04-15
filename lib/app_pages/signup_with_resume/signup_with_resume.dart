@@ -2,6 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -92,7 +94,10 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         );
         return;
       }
-      // TODO: Navigate to next screen with parsed resume data
+      Navigator.of(context).pushNamed(
+        AppRoutes.resumeEmailVerification,
+        arguments: {'email': 'johnd@gmail.com'},
+      );
     }
   }
 
@@ -100,10 +105,10 @@ class _SignupWithResumeState extends State<SignupWithResume> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: CommonAppbar(title: ""),
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(),
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
@@ -125,28 +130,6 @@ class _SignupWithResumeState extends State<SignupWithResume> {
             _buildBottomCTA(),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Row(
-        children: [
-          GestureDetector(
-            onTap: () => Navigator.of(context).pop(),
-            child: Padding(
-              padding: EdgeInsets.only(right: 8.w),
-              child: Icon(
-                Icons.arrow_back_ios,
-                size: 24.sp,
-                color: AppColors.primaryColor,
-              ),
-            ),
-          ),
-          const Spacer(),
-        ],
       ),
     );
   }
@@ -323,7 +306,12 @@ class _SignupWithResumeState extends State<SignupWithResume> {
                   16.verticalSpace,
                   // Sign up manually button
                   GestureDetector(
-                    onTap: () => Navigator.of(context).pop(),
+                    onTap: () {
+                      Navigator.pushNamed(
+                        context,
+                        AppRoutes.manualEmailSignup,
+                      );
+                    },
                     child: Container(
                       width: double.infinity,
                       height: 50.h,

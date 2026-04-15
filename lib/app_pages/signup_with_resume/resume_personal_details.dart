@@ -1,0 +1,367 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl_phone_field/country_picker_dialog.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class ResumePersonalDetails extends StatefulWidget {
+  final String firstName;
+  final String lastName;
+  final String email;
+  final String phone;
+
+  const ResumePersonalDetails({
+    super.key,
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.phone,
+  });
+
+  @override
+  State<ResumePersonalDetails> createState() => _ResumePersonalDetailsState();
+}
+
+class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
+  late final TextEditingController _firstNameController;
+  late final TextEditingController _lastNameController;
+  late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
+
+  final phoneMaskFormatter = MaskTextInputFormatter(
+    mask: '(###) ### - ####',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _firstNameController = TextEditingController(text: widget.firstName);
+    _lastNameController = TextEditingController(text: widget.lastName);
+    _emailController = TextEditingController(text: widget.email);
+    _phoneController = TextEditingController(text: widget.phone);
+  }
+
+  @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  void _onNext() {
+    Navigator.pushNamed(context, AppRoutes.resumePersonalInfo);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        iconHeight: 40,
+        titleText: 'Personal Information',
+        onSkip:
+            () => Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.resumeJobBoard,
+              (route) => false,
+            ),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    24.verticalSpace,
+                    _buildEditHeader(),
+                    36.verticalSpace,
+                    _buildNameFields(),
+                    4.verticalSpace,
+                    _buildNameHint(),
+                    24.verticalSpace,
+                    _buildEmailField(),
+                    24.verticalSpace,
+                    _buildPhoneField(),
+                    24.verticalSpace,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          _buildNextButton(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEditHeader() {
+    return Row(
+      children: [
+        SvgPicture.string(
+          '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_206_18577)">
+<path d="M12.0013 6.66817L9.33465 4.0015M1.66797 14.3348L3.92421 14.0841C4.19987 14.0535 4.3377 14.0382 4.46653 13.9965C4.58083 13.9595 4.6896 13.9072 4.78989 13.8411C4.90294 13.7665 5.001 13.6685 5.19712 13.4724L14.0013 4.66817C14.7377 3.93179 14.7377 2.73788 14.0013 2.0015C13.2649 1.26512 12.071 1.26512 11.3347 2.0015L2.53045 10.8057C2.33433 11.0018 2.23627 11.0999 2.16173 11.2129C2.09559 11.3132 2.04331 11.422 2.00631 11.5363C1.96461 11.6651 1.94929 11.8029 1.91866 12.0786L1.66797 14.3348Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_206_18577">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+''',
+        ),
+        8.horizontalSpace,
+        Text(
+          'Edit Personal Details',
+          style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNameFields() {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'First name (as per ID)',
+                style: AppTextStyleSU.regular16(AppColors.secondaryText),
+              ),
+              8.verticalSpace,
+              AppTextField(
+                readOnly: true,
+                controller: _firstNameController,
+                hintText: 'John',
+                borderColor: AppColors.fieldBorderColor,
+                focusedColor: AppColors.fieldBorderColor,
+                borderRadius: 8.r,
+              ),
+            ],
+          ),
+        ),
+        16.horizontalSpace,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Last name (as per ID)',
+                style: AppTextStyleSU.regular16(AppColors.secondaryText),
+              ),
+              8.verticalSpace,
+              AppTextField(
+                readOnly: true,
+                controller: _lastNameController,
+                hintText: 'Doe',
+                borderColor: AppColors.fieldBorderColor,
+                focusedColor: AppColors.fieldBorderColor,
+                borderRadius: 8.r,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNameHint() {
+    return Text(
+      'Make sure your name matches your government ID.',
+      style: AppTextStyleSU.regular14(AppColors.secondaryText),
+    );
+  }
+
+  Widget _buildEmailField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Email', style: AppTextStyleSU.regular16(AppColors.secondaryText)),
+        8.verticalSpace,
+        AppTextField(
+          controller: _emailController,
+          readOnly: true,
+          hintText: 'johnd@gmail.com',
+          borderColor: AppColors.fieldBorderColor,
+          focusedColor: AppColors.fieldBorderColor,
+          borderRadius: 8.r,
+          keyboardType: TextInputType.emailAddress,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPhoneField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Mobile number',
+          style: AppTextStyleSU.regular16(AppColors.secondaryText),
+        ),
+        8.verticalSpace,
+        IntlPhoneField(
+          readOnly: true,
+          pickerDialogStyle: PickerDialogStyle(
+            backgroundColor: AppColors.textWhiteColor,
+            countryCodeStyle: AppTextStyleSU.regular16(AppColors.primaryText),
+            countryNameStyle: AppTextStyleSU.regular16(AppColors.primaryText),
+            listTileDivider: Container(),
+            listTilePadding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            searchFieldCursorColor: AppColors.primaryColor,
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            searchFieldInputDecoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.fieldBorderColor),
+              ),
+              hintText: 'Search',
+              hintStyle: AppTextStyleSU.regular18(
+                AppColors.primaryText.withValues(alpha: 0.3),
+              ),
+              prefixIcon: Padding(
+                padding: const EdgeInsets.only(left: 16.0, bottom: 2),
+                child: SvgIcon(
+                  assetPath: ImagePath.searchGreyIcon,
+                  height: 16.h,
+                  width: 16.w,
+                ),
+              ),
+              prefixIconConstraints: BoxConstraints(maxWidth: 42, minWidth: 38),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.fieldBorderColor),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.fieldBorderColor),
+              ),
+            ),
+          ),
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          controller: _phoneController,
+          inputFormatters: [phoneMaskFormatter],
+          disableLengthCheck: true,
+          showDropdownIcon: false,
+          flagsButtonPadding: EdgeInsets.only(left: 8.w),
+          dropdownTextStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+          dropdownDecoration: BoxDecoration(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          onCountryChanged: (country) {},
+          initialCountryCode: 'CA',
+          onChanged: (phone) {},
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: AppColors.textWhiteColor,
+            errorText: "",
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+            hintText: '(416) 123 - 4567',
+            hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
+            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+          ),
+          style: AppTextStyleSU.regular18(AppColors.lightText),
+          validator: (value) {
+            return null;
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSecurityNote() {
+    return RichText(
+      text: TextSpan(
+        style: AppTextStyleSU.regular16(
+          AppColors.subTextColor,
+          textHeight: 1.4,
+        ),
+        children: [
+          const TextSpan(
+            text:
+                'For security reasons, email and phone number updates can only be done in ',
+          ),
+          TextSpan(
+            text: 'Account Settings',
+            style: AppTextStyleSU.regular16(AppColors.newPrimaryColor),
+          ),
+          const TextSpan(text: '.'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNextButton() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: _buildSecurityNote(),
+        ),
+        24.verticalSpace,
+        Container(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+          color: Colors.white,
+          child: GestureDetector(
+            onTap: _onNext,
+            child: Container(
+              width: double.infinity,
+              height: 50.h,
+              decoration: BoxDecoration(
+                color: AppColors.newPrimaryColor,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                'Next',
+                style: AppTextStyleSU.semiBold18(Colors.white),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

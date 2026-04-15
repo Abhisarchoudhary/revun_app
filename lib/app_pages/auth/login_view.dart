@@ -444,7 +444,6 @@ class _LoginViewState extends State<LoginView> {
                   ],
                 ),
                 32.verticalSpace,
-
                 SizedBox(
                   width: double.infinity,
                   height: 50.h,
@@ -452,9 +451,7 @@ class _LoginViewState extends State<LoginView> {
                     text: 'Sign Up With Resume',
                     elevation: 0,
                     onPressed: () async {
-                      NavigationService.navigateTo(
-                        AppRoutes.signUpWithResume,
-                      );
+                      NavigationService.navigateTo(AppRoutes.signUpWithResume);
                     },
                     backgroundColor: AppColors.newPrimaryColor,
                     disabledBackgroundColor: AppColors.disableButtonColor,

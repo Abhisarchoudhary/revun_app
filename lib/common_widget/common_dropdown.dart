@@ -79,7 +79,7 @@ class CommonDropdown extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(8),
                                   color:
                                       isSelected
-                                          ? AppColors.primaryColor
+                                          ? AppColors.newPrimaryColor
                                           : AppColors.textWhiteColor,
                                 ),
                                 child: InkWell(
@@ -100,7 +100,7 @@ class CommonDropdown extends StatelessWidget {
                                               style: AppTextStyleSU.regular14(
                                                 isSelected
                                                     ? AppColors.textWhiteColor
-                                                    : AppColors.primaryText,
+                                                    : AppColors.primaryColor,
                                               ),
                                             ),
                                           ),

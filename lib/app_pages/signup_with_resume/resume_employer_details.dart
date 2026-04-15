@@ -1,0 +1,371 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl_phone_field/country_picker_dialog.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class ResumeEmployerDetails extends StatefulWidget {
+  const ResumeEmployerDetails({super.key});
+
+  @override
+  State<ResumeEmployerDetails> createState() => _ResumeEmployerDetailsState();
+}
+
+class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
+  final ValueNotifier<String> _employer = ValueNotifier('');
+  final ValueNotifier<String> _managerName = ValueNotifier('');
+  final ValueNotifier<String> _managerPhone = ValueNotifier('');
+  final ValueNotifier<String> _managerEmail = ValueNotifier('');
+
+  final TextEditingController _employerController = TextEditingController();
+  final TextEditingController _managerNameController = TextEditingController();
+  final TextEditingController _managerPhoneController = TextEditingController();
+  final TextEditingController _managerEmailController = TextEditingController();
+
+  final phoneMaskFormatter = MaskTextInputFormatter(
+    mask: '(###) ### - ####',
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+
+  @override
+  void dispose() {
+    _employer.dispose();
+    _managerName.dispose();
+    _managerPhone.dispose();
+    _managerEmail.dispose();
+    _employerController.dispose();
+    _managerNameController.dispose();
+    _managerPhoneController.dispose();
+    _managerEmailController.dispose();
+    super.dispose();
+  }
+
+  bool _isFormValid() {
+    return _employer.value.isNotEmpty &&
+        _managerName.value.isNotEmpty &&
+        _managerEmail.value.isNotEmpty;
+  }
+
+  void _onNext() {
+    if (!_isFormValid()) return;
+    Navigator.pushNamed(context, AppRoutes.resumeEducationHistory);
+  }
+
+  void _onSkip() {
+    Navigator.pushNamed(context, AppRoutes.resumeEducationHistory);
+  }
+
+  void _onAddEmployment() {
+    // TODO: Add another employment entry
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        iconHeight: 40.h,
+        titleText: 'Personal Information',
+        onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  20.verticalSpace,
+                  _buildTextField(
+                    label: 'Employer (Who you work for?)',
+                    hint: 'Enter employer name',
+                    controller: _employerController,
+                    notifier: _employer,
+                  ),
+                  24.verticalSpace,
+                  _buildTextField(
+                    label: "Manager's name",
+                    hint: "Enter manager's name",
+                    controller: _managerNameController,
+                    notifier: _managerName,
+                  ),
+                  24.verticalSpace,
+                  _buildManagerPhoneField(),
+                  24.verticalSpace,
+                  _buildTextField(
+                    label: "Manager's email",
+                    hint: "Enter manager's email",
+                    controller: _managerEmailController,
+                    notifier: _managerEmail,
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+                  32.verticalSpace,
+                ],
+              ),
+            ),
+          ),
+          _buildBottomBar(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Padding(
+      padding: EdgeInsets.only(left: 4.w, bottom: 4.h),
+      child: Text(
+        text,
+        style: AppTextStyleSU.regular16(
+          AppColors.secondaryText,
+        ).copyWith(letterSpacing: 0.32),
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required String label,
+    required String hint,
+    required TextEditingController controller,
+    required ValueNotifier<String> notifier,
+    TextInputType? keyboardType,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildLabel(label),
+        Container(
+          height: 50.h,
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+            borderRadius: BorderRadius.circular(8.r),
+          ),
+          child: TextField(
+            controller: controller,
+            keyboardType: keyboardType,
+            onChanged: (val) => notifier.value = val,
+            style: AppTextStyleSU.regular18(AppColors.primaryText),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildManagerPhoneField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildLabel("Manager's phone number"),
+        IntlPhoneField(
+          controller: _managerPhoneController,
+          inputFormatters: [phoneMaskFormatter],
+          pickerDialogStyle: PickerDialogStyle(
+            backgroundColor: AppColors.textWhiteColor,
+            countryCodeStyle: AppTextStyleSU.regular16(AppColors.primaryText),
+            countryNameStyle: AppTextStyleSU.regular16(AppColors.primaryText),
+            listTileDivider: Container(),
+            listTilePadding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            searchFieldCursorColor: AppColors.primaryColor,
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            searchFieldInputDecoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.fieldBorderColor),
+              ),
+              hintText: 'Search',
+              hintStyle: AppTextStyleSU.regular18(
+                AppColors.primaryText.withValues(alpha: 0.3),
+              ),
+              prefixIcon: Padding(
+                padding: const EdgeInsets.only(left: 16.0, bottom: 2),
+                child: SvgIcon(
+                  assetPath: ImagePath.searchGreyIcon,
+                  height: 16.h,
+                  width: 16.w,
+                ),
+              ),
+              prefixIconConstraints: BoxConstraints(maxWidth: 42, minWidth: 38),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.fieldBorderColor),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: AppColors.fieldBorderColor),
+              ),
+            ),
+          ),
+          disableLengthCheck: true,
+          showDropdownIcon: false,
+          flagsButtonPadding: EdgeInsets.only(left: 8.w),
+          dropdownTextStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+          dropdownDecoration: BoxDecoration(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          initialCountryCode: 'CA',
+          onChanged: (phone) {
+            _managerPhone.value = phone.completeNumber;
+          },
+          decoration: InputDecoration(
+            hintText: '(XXX) XXX-XXXX',
+            hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
+            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(
+                color: AppColors.fieldBorderColor,
+                width: 1.5,
+              ),
+            ),
+          ),
+          style: AppTextStyleSU.regular18(AppColors.primaryText),
+          validator: (value) => null,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAddEmploymentButton() {
+    return Center(
+      child: GestureDetector(
+        onTap: _onAddEmployment,
+        child: Container(
+          height: 40.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: AppColors.newPrimaryColor, width: 1.5),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.string(
+                '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 5V19" stroke="#176FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 12H19" stroke="#176FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                width: 24.w,
+                height: 24.h,
+              ),
+              10.horizontalSpace,
+              Padding(
+                padding: const EdgeInsets.only(top: 2.0),
+                child: Text(
+                  'Add employment',
+                  style: AppTextStyleSU.semiBold14(AppColors.newPrimaryColor),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottomBar() {
+    return ValueListenableBuilder<String>(
+      valueListenable: _employer,
+      builder: (_, employer, __) {
+        return ValueListenableBuilder<String>(
+          valueListenable: _managerName,
+          builder: (_, managerName, __) {
+            return ValueListenableBuilder<String>(
+              valueListenable: _managerEmail,
+              builder: (_, managerEmail, __) {
+                final isEnabled =
+                    employer.isNotEmpty &&
+                    managerName.isNotEmpty &&
+                    managerEmail.isNotEmpty;
+                return Container(
+                  padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+                  color: Colors.white,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (isEnabled) ...[
+                        _buildAddEmploymentButton(),
+                        16.verticalSpace,
+                      ],
+                      Row(
+                        children: [
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: _onSkip,
+                              child: Container(
+                                height: 50.h,
+                                alignment: Alignment.center,
+                                child: Text(
+                                  'Skip',
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.newPrimaryColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          12.horizontalSpace,
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: isEnabled ? _onNext : null,
+                              child: Container(
+                                height: 50.h,
+                                decoration: BoxDecoration(
+                                  color:
+                                      isEnabled
+                                          ? AppColors.newPrimaryColor
+                                          : AppColors.disableButtonColor,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  'Next',
+                                  style: AppTextStyleSU.semiBold18(
+                                    isEnabled
+                                        ? Colors.white
+                                        : AppColors.disableButtonTextColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,270 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+
+class ResumeCreatePassword extends StatefulWidget {
+  final String flow;
+  final String email;
+
+  const ResumeCreatePassword({super.key, this.flow = 'resume', this.email = ''});
+
+  @override
+  State<ResumeCreatePassword> createState() => _ResumeCreatePasswordState();
+}
+
+class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
+  late final TextEditingController _passwordController;
+  late final TextEditingController _confirmPasswordController;
+  final ValueNotifier<String> _password = ValueNotifier('');
+  final ValueNotifier<String> _confirmPassword = ValueNotifier('');
+
+  @override
+  void initState() {
+    super.initState();
+    _passwordController = TextEditingController();
+    _confirmPasswordController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    _password.dispose();
+    _confirmPassword.dispose();
+    super.dispose();
+  }
+
+  bool _hasLength(String pw) => pw.length >= 8 && pw.length <= 25;
+
+  bool _hasNumber(String pw) => pw.contains(RegExp(r'[0-9]'));
+
+  bool _hasUppercase(String pw) => pw.contains(RegExp(r'[A-Z]'));
+
+  bool _hasSpecialChar(String pw) =>
+      pw.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/~`]'));
+
+  bool _hasNoSpace(String pw) => !pw.contains(' ');
+
+  bool _hasLowercase(String pw) => pw.contains(RegExp(r'[a-z]'));
+
+  bool _allRulesPass(String pw) {
+    return _hasLength(pw) &&
+        _hasNumber(pw) &&
+        _hasUppercase(pw) &&
+        _hasSpecialChar(pw) &&
+        _hasNoSpace(pw) &&
+        _hasLowercase(pw);
+  }
+
+  void _onNext() {
+    final pw = _password.value;
+    final cpw = _confirmPassword.value;
+    if (!_allRulesPass(pw) || pw != cpw) return;
+
+    if (widget.flow == 'manual') {
+      Navigator.pushNamed(context, AppRoutes.manualPersonalDetails, arguments: {'email': widget.email});
+    } else {
+      Navigator.pushNamed(context, AppRoutes.resumePersonalDetails);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        iconHeight: 40,
+        titleText: '',
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    20.verticalSpace,
+                    _buildTitle(),
+                    32.verticalSpace,
+                    _buildNewPasswordField(),
+                    16.verticalSpace,
+                    _buildValidationRules(),
+                    24.verticalSpace,
+                    _buildConfirmPasswordField(),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          _buildNextButton(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTitle() {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Create New ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+          TextSpan(
+            text: 'Password',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNewPasswordField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'New password',
+          style: AppTextStyleSU.regular16(AppColors.secondaryText),
+        ),
+        8.verticalSpace,
+        AppTextField(
+          controller: _passwordController,
+          isPassword: true,
+          hintText: 'Enter new password',
+          borderColor: AppColors.fieldBorderColor,
+          focusedColor: AppColors.fieldBorderColor,
+          borderRadius: 8.r,
+          onChanged: (value) => _password.value = value,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildValidationRules() {
+    return ValueListenableBuilder<String>(
+      valueListenable: _password,
+      builder: (_, pw, __) {
+        final rules = <_PasswordRule>[
+          _PasswordRule(label: '8-25 Characters only', passed: _hasLength(pw)),
+          _PasswordRule(label: '1 Number', passed: _hasNumber(pw)),
+          _PasswordRule(label: '1 Uppercase', passed: _hasUppercase(pw)),
+          _PasswordRule(
+            label: 'Special character',
+            passed: _hasSpecialChar(pw),
+          ),
+          _PasswordRule(
+            label: 'No space',
+            passed: _hasNoSpace(pw) && pw.isNotEmpty,
+          ),
+          _PasswordRule(label: '1 Lowercase', passed: _hasLowercase(pw)),
+        ];
+
+        return Wrap(
+          spacing: 8.w,
+          runSpacing: 12.h,
+          children: rules.map((rule) => _buildRuleChip(rule)).toList(),
+        );
+      },
+    );
+  }
+
+  Widget _buildRuleChip(_PasswordRule rule) {
+    const Color greenColor = Color(0xFF5EA500);
+    final color = rule.passed ? greenColor : AppColors.subTextColor;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(rule.label, style: AppTextStyleSU.regular14(color)),
+        if (rule.passed) ...[
+          4.horizontalSpace,
+          SvgPicture.string(
+            '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.3346 4L6.0013 11.3333L2.66797 8" stroke="#5EA500" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildConfirmPasswordField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Confirm password',
+          style: AppTextStyleSU.regular16(AppColors.secondaryText),
+        ),
+        8.verticalSpace,
+        AppTextField(
+          controller: _confirmPasswordController,
+          isPassword: true,
+          hintText: 'Confirm your password',
+          borderColor: AppColors.fieldBorderColor,
+          focusedColor: AppColors.fieldBorderColor,
+          borderRadius: 8.r,
+          onChanged: (value) => _confirmPassword.value = value,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNextButton() {
+    return ValueListenableBuilder<String>(
+      valueListenable: _password,
+      builder: (_, pw, __) {
+        return ValueListenableBuilder<String>(
+          valueListenable: _confirmPassword,
+          builder: (_, cpw, __) {
+            final enabled = _allRulesPass(pw) && pw == cpw && pw.isNotEmpty;
+
+            return Container(
+              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+              color: Colors.white,
+              child: GestureDetector(
+                onTap: enabled ? _onNext : null,
+                child: Container(
+                  width: double.infinity,
+                  height: 50.h,
+                  decoration: BoxDecoration(
+                    color:
+                        enabled
+                            ? AppColors.newPrimaryColor
+                            : AppColors.disableButtonColor,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    'Next',
+                    style: AppTextStyleSU.semiBold18(
+                      enabled ? Colors.white : AppColors.disableButtonTextColor,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _PasswordRule {
+  final String label;
+  final bool passed;
+
+  const _PasswordRule({required this.label, required this.passed});
+}

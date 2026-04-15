@@ -56,6 +56,22 @@ import 'package:rypm_app/app_pages/auth/otp_view.dart';
 import 'package:rypm_app/app_pages/auth/sign_up_email_view.dart';
 import 'package:rypm_app/app_pages/auth/signup_view.dart';
 import 'package:rypm_app/app_pages/signup_with_resume/signup_with_resume.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_email_verification.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_email_otp.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_phone_verification.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_phone_otp.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_create_password.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_personal_details.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_personal_info.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_current_residence.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_employment_history.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_employer_details.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_education_history.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_references.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_vehicles.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_job_board.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/manual_email_signup.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/manual_personal_details.dart';
 import 'package:rypm_app/app_pages/bank_details/bank_details_view.dart';
 import 'package:rypm_app/app_pages/bank_details/introductory_video_view.dart';
 import 'package:rypm_app/app_pages/bank_details/widgets/video_record_widget.dart';
@@ -266,6 +282,114 @@ abstract class AppPages {
       case AppRoutes.signUpWithResume:
         return MaterialPageRoute(
           builder: (_) => SignupWithResume(),
+          settings: settings,
+        );
+      case AppRoutes.resumeEmailVerification:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ResumeEmailVerification(
+            email: args['email'] as String? ?? '',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.resumeEmailOtp:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ResumeEmailOtp(
+            email: args['email'] as String? ?? '',
+            flow: args['flow'] as String? ?? 'resume',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.resumePhoneVerification:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ResumePhoneVerification(
+            phone: args['phone'] as String? ?? '',
+            countryCode: args['countryCode'] as String? ?? '+1',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.resumePhoneOtp:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ResumePhoneOtp(
+            phone: args['phone'] as String? ?? '',
+            countryCode: args['countryCode'] as String? ?? '+1',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.resumeCreatePassword:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ResumeCreatePassword(
+            flow: args['flow'] as String? ?? 'resume',
+            email: args['email'] as String? ?? '',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.resumePersonalDetails:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ResumePersonalDetails(
+            firstName: args['firstName'] as String? ?? '',
+            lastName: args['lastName'] as String? ?? '',
+            email: args['email'] as String? ?? '',
+            phone: args['phone'] as String? ?? '',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.resumePersonalInfo:
+        return MaterialPageRoute(
+          builder: (_) => const ResumePersonalInfo(),
+          settings: settings,
+        );
+      case AppRoutes.resumeCurrentResidence:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeCurrentResidence(),
+          settings: settings,
+        );
+      case AppRoutes.resumeEmploymentHistory:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeEmploymentHistory(),
+          settings: settings,
+        );
+      case AppRoutes.resumeEmployerDetails:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeEmployerDetails(),
+          settings: settings,
+        );
+      case AppRoutes.resumeEducationHistory:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeEducationHistory(),
+          settings: settings,
+        );
+      case AppRoutes.resumeReferences:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeReferences(),
+          settings: settings,
+        );
+      case AppRoutes.resumeVehicles:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeVehicles(),
+          settings: settings,
+        );
+      case AppRoutes.resumeJobBoard:
+        return MaterialPageRoute(
+          builder: (_) => const ResumeJobBoard(),
+          settings: settings,
+        );
+      case AppRoutes.manualEmailSignup:
+        return MaterialPageRoute(
+          builder: (_) => const ManualEmailSignup(),
+          settings: settings,
+        );
+      case AppRoutes.manualPersonalDetails:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ManualPersonalDetails(
+            email: args['email'] as String? ?? '',
+          ),
           settings: settings,
         );
       case AppRoutes.propertiesView:
