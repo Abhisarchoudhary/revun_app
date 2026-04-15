@@ -215,4 +215,22 @@ abstract class AppRoutes {
   static const reportSafetyIssueView = '/report_safety_issue_view';
 
   static const viewProfileAsUserView = '/view_profile_as_user_view';
+
+  // Sign up with Resume flow
+  static const resumeEmailVerification = '/resume_email_verification';
+  static const resumeEmailOtp = '/resume_email_otp';
+  static const resumePhoneVerification = '/resume_phone_verification';
+  static const resumePhoneOtp = '/resume_phone_otp';
+  static const resumeCreatePassword = '/resume_create_password';
+  static const resumePersonalDetails = '/resume_personal_details';
+  static const resumePersonalInfo = '/resume_personal_info';
+  static const resumeCurrentResidence = '/resume_current_residence';
+  static const resumeEmploymentHistory = '/resume_employment_history';
+  static const resumeEmployerDetails = '/resume_employer_details';
+  static const resumeEducationHistory = '/resume_education_history';
+  static const resumeReferences = '/resume_references';
+  static const resumeVehicles = '/resume_vehicles';
+  static const resumeJobBoard = '/resume_job_board';
+  static const manualEmailSignup = '/manual_email_signup';
+  static const manualPersonalDetails = '/manual_personal_details';
 }
