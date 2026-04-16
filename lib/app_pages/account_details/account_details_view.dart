@@ -140,8 +140,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             return ListView(
               padding: EdgeInsets.all(16.w) + EdgeInsets.only(bottom: 80.h),
               children: [
+                10.verticalSpace,
                 _buildProfileSection(context),
-                30.verticalSpace,
+                24.verticalSpace,
                 AccountDetailsRow(
                   iconPath: ImagePath.myDetails,
                   iconWidth: 32.w,
@@ -154,7 +155,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         .onPersonalInformationTap();
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -165,7 +166,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     context.read<AccountDetailsCubit>().onCurrentResidenceTap();
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -187,7 +188,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     }
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -198,7 +199,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     context.read<AccountDetailsCubit>().onReferencesTap();
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -209,7 +210,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     context.read<AccountDetailsCubit>().onEmergencyContactTap();
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -228,7 +229,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     //
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -247,7 +248,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     //
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
@@ -258,7 +259,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     context.read<AccountDetailsCubit>().onBankDetailsTap();
                   },
                 ),
-                16.verticalSpace,
+                18.verticalSpace,
 
                 // AccountDetailsRow(
                 //   title: "Documents",
@@ -381,16 +382,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       children: [
         // SizedBox = photo height(100) + edit button overlap(16)
         SizedBox(
-          width: 100.w,
-          height: 116.h,
+          width: 120.w,
+          height: 120.h,
           child: Stack(
             children: [
               Positioned(
                 top: 0,
                 left: 0,
                 child: Container(
-                  width: 100.w,
-                  height: 100.h,
+                  width: 120.w,
+                  height: 120.h,
                   clipBehavior: Clip.antiAlias,
                   decoration: const BoxDecoration(shape: BoxShape.circle),
                   child: Image.asset(ImagePath.profile, fit: BoxFit.cover),
@@ -462,7 +463,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                     _divider(),
                     _menuItem(
-                      "My QR code",
+                      "My QR Code",
                       ImagePath.myQRCode2,
                       15.01.w,
                       15.83.h,
