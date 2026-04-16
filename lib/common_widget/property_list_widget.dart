@@ -53,6 +53,7 @@ class PropertyListWidget extends StatefulWidget {
 
 class _PropertyListWidgetState extends State<PropertyListWidget> {
   late List<String> images;
+
   // late PageController _pageController;
   @override
   void initState() {
@@ -108,7 +109,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                   fit: BoxFit.cover,
                 );
               },
-            ) ,
+            ),
           ),
           Positioned(
             bottom: 0,
@@ -170,7 +171,8 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                     side: const BorderSide(
                       color: AppColors.newPrimaryColor,
                       width: 2,
-                    ), // border for white box
+                    ),
+                    // border for white box
                     onChanged: widget.onChangeCheckbox,
                   ),
                 ),
@@ -256,12 +258,12 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                 text: TextSpan(
                   text: "\$${NumberFormat('#,###').format(widget.price)}",
                   style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
-                    children: [
-                      TextSpan(
-                        text: "/month",
-                        style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
-                      )
-                    ],
+                  children: [
+                    TextSpan(
+                      text: "/month",
+                      style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -290,6 +292,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
           ),
         ],
       ),
+      10.verticalSpace,
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
@@ -303,7 +306,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
           4.horizontalSpace,
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(top: 1.0),
+              padding: const EdgeInsets.only(top: 3.0),
               child: Text(
                 widget.address,
                 style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
@@ -326,7 +329,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
         color: color ?? AppColors.backgroundColor,
         borderRadius: BorderRadius.circular(100),
       ),
-      child: SvgPicture.asset(iconPath, fit: BoxFit.contain,),
+      child: SvgPicture.asset(iconPath, fit: BoxFit.contain),
     );
   }
 }

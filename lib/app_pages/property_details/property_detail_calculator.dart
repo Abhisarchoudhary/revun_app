@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -57,6 +58,127 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
   final _maintenanceController = TextEditingController(text: '200');
   final _rentalIncomeController = TextEditingController(text: '2500');
 
+  final FocusNode _homePriceFocus = FocusNode();
+  final FocusNode _interestRateFocus = FocusNode();
+  final FocusNode _downPaymentFocus = FocusNode();
+
+  final FocusNode _propertyTaxFocus = FocusNode();
+  final FocusNode _maintenanceFocus = FocusNode();
+  final FocusNode _rentalIncomeFocus = FocusNode();
+
+  late final List<FocusNode> _mortgageFocusNodes = [
+    _homePriceFocus,
+    _interestRateFocus,
+    _downPaymentFocus,
+  ];
+
+  late final List<FocusNode> _cashFlowFocusNodes = [
+    _propertyTaxFocus,
+    _maintenanceFocus,
+    _rentalIncomeFocus,
+  ];
+
+  late final List<FocusNode> _focusNodes = [
+    ..._mortgageFocusNodes,
+    ..._cashFlowFocusNodes,
+  ];
+
+  OverlayEntry? _toolbarEntry;
+  bool _isKeyboardVisible = false;
+  List<FocusNode>? _activeSet;
+  FocusNode? _lastFocusedNode;
+
+  void _updateKeyboardVisibility() {
+    List<FocusNode>? active;
+    FocusNode? focused;
+    for (final n in _mortgageFocusNodes) {
+      if (n.hasFocus) {
+        active = _mortgageFocusNodes;
+        focused = n;
+        break;
+      }
+    }
+    if (focused == null) {
+      for (final n in _cashFlowFocusNodes) {
+        if (n.hasFocus) {
+          active = _cashFlowFocusNodes;
+          focused = n;
+          break;
+        }
+      }
+    }
+
+    final hasFocus = active != null;
+    final setChanged = !identical(active, _activeSet);
+
+    if (hasFocus) {
+      if (setChanged) {
+        _activeSet = active;
+        if (_toolbarEntry != null) {
+          _hideToolbarOverlay();
+        }
+        _showToolbarOverlay();
+      }
+      if (focused != _lastFocusedNode) {
+        _lastFocusedNode = focused;
+        _scrollFocusedIntoView(focused!);
+      }
+    } else {
+      _activeSet = null;
+      _lastFocusedNode = null;
+      _hideToolbarOverlay();
+    }
+
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  void _scrollFocusedIntoView(FocusNode node) {
+    // Wait for the keyboard to animate so layout reflects final viewInsets.
+    Future.delayed(const Duration(milliseconds: 300), () {
+      if (!mounted || !node.hasFocus) return;
+      final ctx = node.context;
+      if (ctx == null) return;
+      Scrollable.ensureVisible(
+        ctx,
+        alignment: 0.3,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  void _showToolbarOverlay() {
+    final overlay = Overlay.maybeOf(context, rootOverlay: true);
+    if (overlay == null || _activeSet == null) return;
+    final nodes = _activeSet!;
+    _toolbarEntry = OverlayEntry(
+      builder: (overlayContext) {
+        final bottomInset = MediaQuery.viewInsetsOf(overlayContext).bottom;
+        return Positioned(
+          left: 0,
+          right: 0,
+          bottom: bottomInset,
+          child: Material(
+            color: Colors.transparent,
+            child: KeyboardToolbar(
+              focusNodes: nodes,
+              onDone: _dismissKeyboard,
+              doneLabel: 'Done',
+            ),
+          ),
+        );
+      },
+    );
+    overlay.insert(_toolbarEntry!);
+  }
+
+  void _hideToolbarOverlay() {
+    _toolbarEntry?.remove();
+    _toolbarEntry = null;
+  }
+
   final _sliderValue = ValueNotifier<double>(20);
   final _termYears = ValueNotifier<int>(30);
   final _mortgage = ValueNotifier<double>(0);
@@ -79,11 +201,15 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
     _maintenanceController.addListener(_updateCalculations);
     _rentalIncomeController.addListener(_updateCalculations);
     _termYears.addListener(_updateCalculations);
+    for (final node in _focusNodes) {
+      node.addListener(_updateKeyboardVisibility);
+    }
     _updateCalculations();
   }
 
   @override
   void dispose() {
+    _hideToolbarOverlay();
     _homePriceController.removeListener(_onHomePriceChanged);
     _downPaymentController.removeListener(_onDownPaymentDollarChanged);
     _sliderValue.removeListener(_onSliderChanged);
@@ -99,6 +225,10 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
     _propertyTaxController.dispose();
     _maintenanceController.dispose();
     _rentalIncomeController.dispose();
+    for (final node in _focusNodes) {
+      node.removeListener(_updateKeyboardVisibility);
+      node.dispose();
+    }
     _sliderValue.dispose();
     _termYears.dispose();
     _mortgage.dispose();
@@ -145,9 +275,13 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
       requiredPrincipal = requiredPayment * n;
     } else {
       final factor = pow(1 + monthlyRate, n).toDouble();
-      requiredPrincipal = requiredPayment * (factor - 1) / (monthlyRate * factor);
+      requiredPrincipal =
+          requiredPayment * (factor - 1) / (monthlyRate * factor);
     }
-    return ((_homePrice - requiredPrincipal) / _homePrice * 100).clamp(0.0, 100.0);
+    return ((_homePrice - requiredPrincipal) / _homePrice * 100).clamp(
+      0.0,
+      100.0,
+    );
   }
 
   void _updateCalculations() {
@@ -161,7 +295,8 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
   void _onHomePriceChanged() {
     if (_updatingSync) return;
     _updatingSync = true;
-    final pct = double.tryParse(
+    final pct =
+        double.tryParse(
           _downPaymentPercentController.text.replaceAll(',', ''),
         ) ??
         0;
@@ -201,37 +336,45 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      builder: (ctx) => ValueListenableBuilder<int>(
-        valueListenable: _termYears,
-        builder: (ctx, term, _) => Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                'Select Mortgage Term',
-                style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-              ),
-            ),
-            ..._termOptions.map(
-              (years) => ListTile(
-                title: Text(
-                  '$years years',
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+      builder:
+          (ctx) => ValueListenableBuilder<int>(
+            valueListenable: _termYears,
+            builder:
+                (ctx, term, _) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        'Select Mortgage Term',
+                        style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                      ),
+                    ),
+                    ..._termOptions.map(
+                      (years) => ListTile(
+                        title: Text(
+                          '$years years',
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                        trailing:
+                            term == years
+                                ? Icon(
+                                  Icons.check,
+                                  color: AppColors.newPrimaryColor,
+                                )
+                                : null,
+                        onTap: () {
+                          _termYears.value = years;
+                          Navigator.pop(ctx);
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                 ),
-                trailing: term == years
-                    ? Icon(Icons.check, color: AppColors.newPrimaryColor)
-                    : null,
-                onTap: () {
-                  _termYears.value = years;
-                  Navigator.pop(ctx);
-                },
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-        ),
-      ),
+          ),
     );
   }
 
@@ -242,10 +385,22 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
     return value < 0 ? '-$formatted' : formatted;
   }
 
+  void _dismissKeyboard() {
+    FocusManager.instance.primaryFocus?.unfocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        16 +
+            (_isKeyboardVisible
+                ? MediaQuery.viewInsetsOf(context).bottom + 64.h
+                : 0),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -267,25 +422,32 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                   "Home Price",
                   _homePriceController,
                   prefix: '\$',
+                  focusNode: _homePriceFocus,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _interestRateFocus.requestFocus(),
                 ),
                 ValueListenableBuilder<int>(
                   valueListenable: _termYears,
-                  builder: (context, term, _) => _buildTapField(
-                    "Mortgage Term",
-                    "$term years",
-                    _showTermPicker,
-                    SvgPicture.string(
-                      '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  builder:
+                      (context, term, _) => _buildTapField(
+                        "Mortgage Term",
+                        "$term years",
+                        _showTermPicker,
+                        SvgPicture.string(
+                          '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M5 7.9165L10 12.9165L15 7.9165" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-                    ),
-                  ),
+                        ),
+                      ),
                 ),
                 _buildEditableField(
                   "Interest Rate",
                   _interestRateController,
                   suffix: '%',
                   allowDecimal: true,
+                  focusNode: _interestRateFocus,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _downPaymentFocus.requestFocus(),
                 ),
                 Row(
                   children: [
@@ -294,6 +456,9 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                         "Down Payment",
                         _downPaymentController,
                         prefix: '\$',
+                        focusNode: _downPaymentFocus,
+                        textInputAction: TextInputAction.done,
+                        onSubmitted: (_) => _dismissKeyboard(),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -333,9 +498,8 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                           final percent = sliderVal / 100;
                           final thumbCenter = percent * constraints.maxWidth;
                           const labelWidth = 15.0;
-                          final adjustedLeft =
-                              (thumbCenter - (labelWidth / 2))
-                                  .clamp(0.0, constraints.maxWidth - labelWidth);
+                          final adjustedLeft = (thumbCenter - (labelWidth / 2))
+                              .clamp(0.0, constraints.maxWidth - labelWidth);
 
                           return SizedBox(
                             height: 50,
@@ -399,29 +563,34 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                 const SizedBox(height: 16),
                 ValueListenableBuilder<double>(
                   valueListenable: _mortgage,
-                  builder: (context, mortgageVal, _) => Container(
-                    width: double.infinity,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: AppColors.blueSegment.withValues(alpha: 0.04),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          "Estimated Monthly Mortgage",
-                          style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                  builder:
+                      (context, mortgageVal, _) => Container(
+                        width: double.infinity,
+                        height: 80,
+                        decoration: BoxDecoration(
+                          color: AppColors.blueSegment.withValues(alpha: 0.04),
+                          borderRadius: BorderRadius.circular(16),
                         ),
-                        const SizedBox(height: 10),
-                        Text(
-                          "${_formatCurrency(mortgageVal)} / month",
-                          style: AppTextStyleSU.regular28(AppColors.blueSegment),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Estimated Monthly Mortgage",
+                              style: AppTextStyleSU.regular14(
+                                AppColors.subTextColor,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              "${_formatCurrency(mortgageVal)} / month",
+                              style: AppTextStyleSU.regular28(
+                                AppColors.blueSegment,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
+                      ),
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -451,71 +620,84 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                   "Property Tax (Monthly)",
                   _propertyTaxController,
                   prefix: '\$',
+                  focusNode: _propertyTaxFocus,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _maintenanceFocus.requestFocus(),
                 ),
                 _buildEditableField(
                   "Maintenance Cost",
                   _maintenanceController,
                   prefix: '\$',
+                  focusNode: _maintenanceFocus,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _rentalIncomeFocus.requestFocus(),
                 ),
                 _buildEditableField(
                   "Rental Income",
                   _rentalIncomeController,
                   prefix: '\$',
+                  focusNode: _rentalIncomeFocus,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => _dismissKeyboard(),
                 ),
                 6.verticalSpace,
                 ListenableBuilder(
-                  listenable:
-                      Listenable.merge([_mortgage, _cashFlow, _breakEven]),
-                  builder: (context, _) => Column(
-                    children: [
-                      _buildRow(
-                        "Mortgage Payment",
-                        _formatCurrency(_mortgage.value),
-                      ),
-                      _buildRow(
-                        "Break-Even Down Payment",
-                        "${_breakEven.value.toStringAsFixed(1)}%",
-                      ),
-                      const SizedBox(height: 4),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: (_cashFlow.value >= 0
-                                  ? AppColors.blueSegment
-                                  : const Color(0xFFFF7B43))
-                              .withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Column(
-                          children: [
-                            Text(
-                              "Monthly Cash Flow",
-                              style: AppTextStyleSU.regular14(
-                                AppColors.subTextColor,
-                              ),
+                  listenable: Listenable.merge([
+                    _mortgage,
+                    _cashFlow,
+                    _breakEven,
+                  ]),
+                  builder:
+                      (context, _) => Column(
+                        children: [
+                          _buildRow(
+                            "Mortgage Payment",
+                            _formatCurrency(_mortgage.value),
+                          ),
+                          _buildRow(
+                            "Break-Even Down Payment",
+                            "${_breakEven.value.toStringAsFixed(1)}%",
+                          ),
+                          const SizedBox(height: 4),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: (_cashFlow.value >= 0
+                                      ? AppColors.blueSegment
+                                      : const Color(0xFFFF7B43))
+                                  .withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(12),
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              _formatCurrency(_cashFlow.value),
-                              style: AppTextStyleSU.regular28(
-                                _cashFlow.value >= 0
-                                    ? AppColors.blueSegment
-                                    : AppColors.primaryText,
-                              ),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "Monthly Cash Flow",
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.subTextColor,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  _formatCurrency(_cashFlow.value),
+                                  style: AppTextStyleSU.regular28(
+                                    _cashFlow.value >= 0
+                                        ? AppColors.blueSegment
+                                        : AppColors.primaryText,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  "Based on current inputs",
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.subTextColor,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              "Based on current inputs",
-                              style: AppTextStyleSU.regular14(
-                                AppColors.subTextColor,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
                 ),
               ],
             ),
@@ -594,6 +776,9 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
     bool allowDecimal = false,
     bool readOnly = false,
     Widget? suffixIcon,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -607,21 +792,24 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
             height: 50,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: AppColors.fieldBorderColor,
-                width: 1.5,
-              ),
+              border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
             ),
             child: Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: controller,
+                    focusNode: focusNode,
+                    textInputAction: textInputAction,
+                    onSubmitted: onSubmitted,
                     readOnly: readOnly,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
-                    keyboardType: allowDecimal
-                        ? const TextInputType.numberWithOptions(decimal: true)
-                        : TextInputType.number,
+                    keyboardType:
+                        allowDecimal
+                            ? const TextInputType.numberWithOptions(
+                              decimal: true,
+                            )
+                            : TextInputType.number,
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(
                         allowDecimal ? RegExp(r'[\d.]') : RegExp(r'\d'),
@@ -629,14 +817,17 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                     ],
                     decoration: InputDecoration(
                       border: InputBorder.none,
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 12),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                      ),
                       prefixText: prefix,
-                      prefixStyle:
-                          AppTextStyleSU.regular16(AppColors.primaryText),
+                      prefixStyle: AppTextStyleSU.regular16(
+                        AppColors.primaryText,
+                      ),
                       suffixText: suffix,
-                      suffixStyle:
-                          AppTextStyleSU.regular16(AppColors.subTextColor),
+                      suffixStyle: AppTextStyleSU.regular16(
+                        AppColors.subTextColor,
+                      ),
                     ),
                   ),
                 ),
