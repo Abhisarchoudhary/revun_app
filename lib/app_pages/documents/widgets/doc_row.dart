@@ -50,10 +50,7 @@ class DocRow extends StatelessWidget {
                   color: color,
                 ),
                 16.horizontalSpace,
-                Text(
-                  title,
-                  style: AppTextStyleSU.regular18(AppColors.activeBorderColor),
-                ),
+                Text(title, style: AppTextStyleSU.regular18(color)),
               ],
             ),
 
