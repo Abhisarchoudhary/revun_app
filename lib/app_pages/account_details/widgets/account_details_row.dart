@@ -23,7 +23,7 @@ class AccountDetailsRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(24.r),
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 7.5.h),
         // height: 62.h,
         width: double.infinity,
         // decoration: BoxDecoration(

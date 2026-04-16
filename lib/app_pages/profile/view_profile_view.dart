@@ -29,7 +29,7 @@ class ViewProfileView extends StatelessWidget {
 
             24.verticalSpace,
             _buildIntroductionSection(context),
-            24.verticalSpace,
+            40.verticalSpace,
             _buildReviewsSection(),
             40.verticalSpace,
           ],
@@ -120,11 +120,10 @@ class ViewProfileView extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset(
-                    ImagePath.tenantRatingIcon,
+                  SvgIcon(
+                    assetPath: ImagePath.ratingIcon,
                     height: 16.h,
                     width: 16.w,
-                    fit: BoxFit.contain,
                   ),
                   4.horizontalSpace,
                   Padding(
@@ -260,7 +259,7 @@ class ViewProfileView extends StatelessWidget {
             _buildStarRating(4.5),
           ],
         ),
-        16.verticalSpace,
+        24.verticalSpace,
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -268,7 +267,7 @@ class ViewProfileView extends StatelessWidget {
             children: [
               SizedBox(
                 width: 320.w,
-                height: 180.h,
+                height: 190.h,
                 child: _buildReviewCard(
                   name: "James C",
                   role: "Landlord",
@@ -281,7 +280,7 @@ class ViewProfileView extends StatelessWidget {
               12.horizontalSpace,
               SizedBox(
                 width: 300.w,
-                height: 180.h,
+                height: 190.h,
                 child: _buildReviewCard(
                   name: "Sarah M",
                   role: "Landlord",
@@ -301,12 +300,17 @@ class ViewProfileView extends StatelessWidget {
   Widget _buildStarRating(double rating) {
     return Padding(
       padding: EdgeInsets.only(right: 2.w),
-      child: Image.asset(
-        ImagePath.tenantRatingIcon,
-        width: 140.w,
-        height: 20.h,
-        fit: BoxFit.contain,
+      child: SvgIcon(
+        assetPath: ImagePath.tenantRatingIcon,
+        height: 19.h,
+        width: 136.w,
       ),
+      // child: Image.asset(
+      //   ImagePath.tenantRatingIcon,
+      //   width: 140.w,
+      //   height: 20.h,
+      //   fit: BoxFit.contain,
+      // ),
     );
   }
 
@@ -331,10 +335,12 @@ class ViewProfileView extends StatelessWidget {
             '"$review"',
             style: AppTextStyleSU.regular18(
               AppColors.primaryText,
-              textHeight: 22 / 18,
+              textHeight: 22 / 14,
             ),
           ),
-          27.verticalSpace,
+
+          const Spacer(),
+
           Row(
             children: [
               SizedBox(
@@ -377,4 +383,72 @@ class ViewProfileView extends StatelessWidget {
       ),
     );
   }
+
+  // Widget _buildReviewCard({
+  //   required String name,
+  //   required String role,
+  //   required String timeAgo,
+  //   required String review,
+  //   required String imageAsset,
+  // }) {
+  //   return Container(
+  //     padding: EdgeInsets.all(10.w),
+  //     decoration: BoxDecoration(
+  //       color: Colors.white,
+  //       borderRadius: BorderRadius.circular(16.r),
+  //       border: Border.all(color: AppColors.lightGrayBorderColor, width: 1.w),
+  //     ),
+  //     child: Column(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         Text(
+  //           '"$review"',
+  //           style: AppTextStyleSU.regular18(
+  //             AppColors.primaryText,
+  //             textHeight: 22 / 14,
+  //           ),
+  //         ),
+  //         27.verticalSpace,
+  //         Row(
+  //           children: [
+  //             SizedBox(
+  //               width: 36.w,
+  //               height: 36.h,
+  //               child: Image.asset(imageAsset, fit: BoxFit.cover),
+  //             ),
+  //             12.horizontalSpace,
+  //             Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 RichText(
+  //                   text: TextSpan(
+  //                     children: [
+  //                       TextSpan(
+  //                         text: name,
+  //                         style: AppTextStyleSU.regular16(
+  //                           AppColors.primaryText,
+  //                         ),
+  //                       ),
+  //                       TextSpan(
+  //                         text: "  ($role)",
+  //                         style: AppTextStyleSU.regular12(
+  //                           AppColors.subTextColor,
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 4.verticalSpace,
+  //                 Text(
+  //                   timeAgo,
+  //                   style: AppTextStyleSU.regular12(AppColors.subTextColor),
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }

@@ -81,7 +81,7 @@ dependencies:
   #  google_mlkit_object_detection:
   permission_handler:
   country_picker: ^2.0.27
-  device_info_plus: ^12.3.0
+  device_info_plus: 12.3.0
   percent_indicator: ^4.2.5
   flutter_rating_bar: ^4.0.1
   dropdown_button2: ^2.3.9

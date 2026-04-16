@@ -447,9 +447,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               text: TextSpan(
                                 text: "Corporate",
                                 style: AppTextStyleSU.semiBold24(
-                                  _hasSelfEmployedIncome()
-                                      ? AppColors.primaryColor
-                                      : AppColors.activeBorderColor,
+                                  AppColors.activeBorderColor,
                                 ),
                                 children: [],
                               ),
@@ -574,9 +572,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 0,
                           totalSteps: 1,
                           color:
-                              _hasSelfEmployedIncome()
-                                  ? AppColors.primaryColor
-                                  : AppColors.activeBorderColor,
+                              // _hasSelfEmployedIncome()
+                              //     ? AppColors.primaryColor
+                              //     :
+                              AppColors.activeBorderColor,
                           status: DocumentStatus.required,
                           title: "Articles of Incorporation",
                           onIconTap: () {
@@ -617,9 +616,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                         16.verticalSpace,
                         DocRow(
                           color:
-                              _hasSelfEmployedIncome()
-                                  ? AppColors.primaryColor
-                                  : AppColors.activeBorderColor,
+                              // _hasSelfEmployedIncome()
+                              //     ? AppColors.primaryColor
+                              //     :
+                              AppColors.activeBorderColor,
                           iconHeight: 26.67.h,
                           iconWidth: 24.w,
                           assetPath: ImagePath.hSTTaxNumber,
@@ -665,9 +665,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                         16.verticalSpace,
                         DocRow(
                           color:
-                              _hasSelfEmployedIncome()
-                                  ? AppColors.primaryColor
-                                  : AppColors.activeBorderColor,
+                              // _hasSelfEmployedIncome()
+                              //     ? AppColors.primaryColor
+                              //     :
+                              AppColors.activeBorderColor,
                           iconHeight: 32.h,
                           iconWidth: 32.w,
                           assetPath: ImagePath.financialStatements,
@@ -713,9 +714,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                         16.verticalSpace,
                         DocRow(
                           color:
-                              _hasSelfEmployedIncome()
-                                  ? AppColors.primaryColor
-                                  : AppColors.activeBorderColor,
+                              // _hasSelfEmployedIncome()
+                              //     ? AppColors.primaryColor
+                              //     :
+                              AppColors.activeBorderColor,
                           iconHeight: 24.h,
                           iconWidth: 24.w,
                           assetPath: ImagePath.bankDetails,

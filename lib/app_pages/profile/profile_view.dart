@@ -687,7 +687,7 @@ class _ProfileViewState extends State<ProfileView> {
                       child: Center(
                         child: Text(
                           title,
-                          style: AppTextStyleSU.semiBold24(
+                          style: AppTextStyleSU.regular20(
                             AppColors.textWhiteColor,
                           ),
                           maxLines: 1,

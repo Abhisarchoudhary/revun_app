@@ -245,9 +245,9 @@ class ImagePath {
       '$_imagePath/add_property/property-manage.png';
   static const String servicePropertySale =
       '$_imagePath/add_property/property-sale.png';
-
+  // assets/svg_icons/Revun Tenant Rating.svg
   static const String tenantRatingIcon =
-      '$_profileSvgIconPath/Revun Tenant Rating.png';
+      '$_svgIconPath/Revun Tenant Rating.svg';
   static const String tenantVideoThumbnail =
       '$_profileSvgIconPath/Revun Tenant Video.jpg';
   static const String tenantFrame =
@@ -1529,7 +1529,6 @@ class ImagePath {
   static const String portfolioHouse = '$_imagePath/portfolio_house.png';
 
   // Sign up with Resume
-  static const String documentUploadIcon =
-      '$_svgIconPath/document_upload.svg';
+  static const String documentUploadIcon = '$_svgIconPath/document_upload.svg';
   static const String aiStarIcon = '$_svgIconPath/ai_star.svg';
 }
