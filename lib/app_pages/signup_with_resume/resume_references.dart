@@ -5,6 +5,7 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/common_dropdown.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -29,6 +30,32 @@ class _ResumeReferencesState extends State<ResumeReferences> {
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+
+  final FocusNode _firstNameFocusNode = FocusNode();
+  final FocusNode _lastNameFocusNode = FocusNode();
+  final FocusNode _emailFocusNode = FocusNode();
+  final FocusNode _phoneFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _firstNameFocusNode.hasFocus ||
+        _lastNameFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+  }
 
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
@@ -63,6 +90,14 @@ class _ResumeReferencesState extends State<ResumeReferences> {
     _lastNameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _firstNameFocusNode.dispose();
+    _lastNameFocusNode.dispose();
+    _emailFocusNode.dispose();
+    _phoneFocusNode.dispose();
     super.dispose();
   }
 
@@ -103,6 +138,12 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                     hint: 'Enter first name',
                     controller: _firstNameController,
                     notifier: _firstName,
+                    focusNode: _firstNameFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) {
+                      FocusScope.of(context)
+                          .requestFocus(_lastNameFocusNode);
+                    },
                   ),
                   16.verticalSpace,
                   _buildTextField(
@@ -110,6 +151,11 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                     hint: 'Enter last name',
                     controller: _lastNameController,
                     notifier: _lastName,
+                    focusNode: _lastNameFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) {
+                      FocusScope.of(context).requestFocus(_emailFocusNode);
+                    },
                   ),
                   24.verticalSpace,
                   _buildTextField(
@@ -118,6 +164,11 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                     controller: _emailController,
                     notifier: _email,
                     keyboardType: TextInputType.emailAddress,
+                    focusNode: _emailFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) {
+                      FocusScope.of(context).requestFocus(_phoneFocusNode);
+                    },
                   ),
                   24.verticalSpace,
                   _buildPhoneField(),
@@ -140,7 +191,21 @@ class _ResumeReferencesState extends State<ResumeReferences> {
               ),
             ),
           ),
-          _buildBottomBar(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _firstNameFocusNode,
+                _lastNameFocusNode,
+                _emailFocusNode,
+                _phoneFocusNode,
+              ],
+              onDone: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              doneLabel: 'Done',
+            )
+          else
+            _buildBottomBar(),
         ],
       ),
     );
@@ -164,6 +229,9 @@ class _ResumeReferencesState extends State<ResumeReferences> {
     required TextEditingController controller,
     required ValueNotifier<String> notifier,
     TextInputType? keyboardType,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +248,10 @@ class _ResumeReferencesState extends State<ResumeReferences> {
           ),
           child: TextField(
             controller: controller,
+            focusNode: focusNode,
             keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            onSubmitted: onSubmitted,
             onChanged: (val) => notifier.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(
@@ -203,6 +274,11 @@ class _ResumeReferencesState extends State<ResumeReferences> {
         _buildLabel('Phone number'),
         IntlPhoneField(
           controller: _phoneController,
+          focusNode: _phoneFocusNode,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            FocusManager.instance.primaryFocus?.unfocus();
+          },
           inputFormatters: [phoneMaskFormatter],
           pickerDialogStyle: PickerDialogStyle(
             backgroundColor: AppColors.textWhiteColor,

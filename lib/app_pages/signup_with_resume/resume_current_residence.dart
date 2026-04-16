@@ -6,6 +6,7 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -30,6 +31,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
   late LatLng _selectedLatLng;
   final Set<Marker> _markers = {};
   bool _hasSelectedLocation = false;
+  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
@@ -37,6 +39,14 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
     _selectedLatLng = _defaultLatLng;
     _initializeMarker();
     _locationController.addListener(_onLocationTextChanged);
+    _searchFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _searchFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   void _onLocationTextChanged() {
@@ -141,6 +151,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
   void dispose() {
     _locationController.removeListener(_onLocationTextChanged);
     _locationController.dispose();
+    _searchFocusNode.removeListener(_updateKeyboardVisibility);
     _searchFocusNode.dispose();
     _mapController?.dispose();
     super.dispose();
@@ -162,129 +173,162 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40.h,
         titleText: 'Current Residence',
-        onSkip: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.resumeJobBoard, (route) => false),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            20.verticalSpace,
-            Text(
-              'Your location',
-              style: AppTextStyleSU.regular16(AppColors.subTextColor),
+        onSkip:
+            () => Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.resumeJobBoard,
+              (route) => false,
             ),
-            8.verticalSpace,
-            GooglePlaceAutoCompleteTextField(
-              focusNode: _searchFocusNode,
-              showError: false,
-              // ignore: void_checks
-              clearData: () {
-                _resetLocationSelection();
-              },
-              textEditingController: _locationController,
-              googleAPIKey: googleApiKey,
-              textStyle: AppTextStyleSU.regular18(AppColors.primaryText),
-              inputDecoration: InputDecoration(
-                hintText: 'Search for your address',
-                hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
-                filled: true,
-                fillColor: Colors.white,
-                border: border,
-                disabledBorder: border,
-                focusedBorder: border,
-                enabledBorder: border,
-                errorBorder: border,
-                focusedErrorBorder: border,
-                suffixIcon:
-                    _locationController.text.isNotEmpty
-                        ? IconButton(
-                          onPressed: () {
-                            _locationController.clear();
-                            _resetLocationSelection();
-                          },
-                          icon: Icon(Icons.close, color: AppColors.lightText),
-                        )
-                        : SizedBox(
-                          height: 38.h,
-                          width: 38.w,
-                          child: Center(
-                            child: SvgIcon(
-                              assetPath: ImagePath.googleMapPinIcon,
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                20.verticalSpace,
+                Text(
+                  'Your location',
+                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                ),
+                8.verticalSpace,
+                GooglePlaceAutoCompleteTextField(
+                  focusNode: _searchFocusNode,
+                  textInputAction: TextInputAction.done,
+                  showError: false,
+                  // ignore: void_checks
+                  clearData: () {
+                    _resetLocationSelection();
+                  },
+                  textEditingController: _locationController,
+                  googleAPIKey: googleApiKey,
+                  textStyle: AppTextStyleSU.regular18(AppColors.primaryText),
+                  inputDecoration: InputDecoration(
+                    hintText: 'Search for your address',
+                    hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: border,
+                    disabledBorder: border,
+                    focusedBorder: border,
+                    enabledBorder: border,
+                    errorBorder: border,
+                    focusedErrorBorder: border,
+                    suffixIcon:
+                        _locationController.text.isNotEmpty
+                            ? IconButton(
+                              onPressed: () {
+                                _locationController.clear();
+                                _resetLocationSelection();
+                              },
+                              icon: Icon(
+                                Icons.close,
+                                color: AppColors.lightText,
+                              ),
+                            )
+                            : SizedBox(
                               height: 38.h,
                               width: 38.w,
+                              child: Center(
+                                child: SvgIcon(
+                                  assetPath: ImagePath.googleMapPinIcon,
+                                  height: 38.h,
+                                  width: 38.w,
+                                ),
+                              ),
+                            ),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 16.h,
+                    ),
+                  ),
+                  boxDecoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14.r),
+                    border: Border.all(
+                      color: AppColors.fieldBorderColor,
+                      width: 1,
+                    ),
+                  ),
+                  itemClick: (prediction) {
+                    _handlePredictionSelection(prediction);
+                  },
+                  getPlaceDetailWithLatLng: (prediction) {
+                    _handlePredictionSelection(prediction);
+                    _handlePlaceDetail(prediction);
+                  },
+                  itemBuilder: (context, index, prediction) {
+                    return Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 10.h,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.location_on,
+                            color: AppColors.primaryColor,
+                          ),
+                          SizedBox(width: 8.w),
+                          Expanded(
+                            child: Text(
+                              prediction.description ?? '',
+                              style: AppTextStyleSU.regular16(
+                                AppColors.primaryText,
+                              ),
                             ),
                           ),
-                        ),
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 16.w,
-                  vertical: 16.h,
-                ),
-              ),
-              boxDecoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(color: AppColors.fieldBorderColor, width: 1),
-              ),
-              itemClick: (prediction) {
-                _handlePredictionSelection(prediction);
-              },
-              getPlaceDetailWithLatLng: (prediction) {
-                _handlePredictionSelection(prediction);
-                _handlePlaceDetail(prediction);
-              },
-              itemBuilder: (context, index, prediction) {
-                return Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 10.h,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.location_on, color: AppColors.primaryColor),
-                      SizedBox(width: 8.w),
-                      Expanded(
-                        child: Text(
-                          prediction.description ?? '',
-                          style: AppTextStyleSU.regular16(
-                            AppColors.primaryText,
-                          ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
-                );
-              },
-              seperatedBuilder: const Divider(height: 0, thickness: 0.5),
-              placeType: PlaceType.geocode,
-              isLatLngRequired: true,
-              isCrossBtnShown: false,
-            ),
-            16.verticalSpace,
-            ClipRRect(
-              borderRadius: BorderRadius.circular(16.r),
-              child: SizedBox(
-                height: getScreenHeight() * 0.64,
-                child: GoogleMap(
-                  initialCameraPosition: CameraPosition(
-                    target: _selectedLatLng,
-                    zoom: 14.7,
-                  ),
-                  markers: _markers,
-                  onMapCreated: (controller) => _mapController = controller,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: false,
-                  compassEnabled: false,
-                  mapToolbarEnabled: false,
-                  tiltGesturesEnabled: false,
+                    );
+                  },
+                  seperatedBuilder: const Divider(height: 0, thickness: 0.5),
+                  placeType: PlaceType.geocode,
+                  isLatLngRequired: true,
+                  isCrossBtnShown: false,
                 ),
-              ),
+                16.verticalSpace,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16.r),
+                  child: SizedBox(
+                    height: getScreenHeight() * 0.60,
+                    child: GoogleMap(
+                      initialCameraPosition: CameraPosition(
+                        target: _selectedLatLng,
+                        zoom: 14.7,
+                      ),
+                      markers: _markers,
+                      onMapCreated: (controller) => _mapController = controller,
+                      myLocationButtonEnabled: false,
+                      zoomControlsEnabled: false,
+                      compassEnabled: false,
+                      mapToolbarEnabled: false,
+                      tiltGesturesEnabled: false,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const Spacer(),
-            _buildBottomBar(),
+          ),
+          const Spacer(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [_searchFocusNode],
+              onDone: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              doneLabel: 'Done',
+            )
+          else ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: _buildBottomBar(),
+            ),
             42.verticalSpace,
           ],
-        ),
+        ],
       ),
     );
   }

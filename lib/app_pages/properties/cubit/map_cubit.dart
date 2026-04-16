@@ -78,6 +78,9 @@ class MapCubit extends Cubit<MapState> {
     String? parking,
     List<String>? selectedPropertyTypes,
     String? moveInDate,
+    String? latitude,
+    String? longitude,
+    String? radius,
   }) async {
     emit(state.copyWith(propertiesModel: null));
     searchText = search;
@@ -94,6 +97,9 @@ class MapCubit extends Cubit<MapState> {
               : null,
       parking: parking,
       moveInDate: moveInDate,
+      latitude: latitude,
+      longitude: longitude,
+      radius: radius,
     );
     if (property != null) {
       emit(state.copyWith(propertiesModel: property));

@@ -4,14 +4,21 @@ class AuthDataResponseModel {
   String? message;
   AuthDataResponseData? data;
 
-  AuthDataResponseModel(
-      {this.statusCode, this.status, this.message, this.data});
+  AuthDataResponseModel({
+    this.statusCode,
+    this.status,
+    this.message,
+    this.data,
+  });
 
   AuthDataResponseModel.fromJson(Map<String, dynamic> json) {
     statusCode = json['statusCode'];
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? AuthDataResponseData.fromJson(json['data']) : null;
+    data =
+        json['data'] != null
+            ? AuthDataResponseData.fromJson(json['data'])
+            : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -31,12 +38,16 @@ class AuthDataResponseData {
   bool? isNewTenant;
   bool? isOnBoardingCompleted;
 
-  AuthDataResponseData({this.accessToken, this.isNewTenant, this.isOnBoardingCompleted});
+  AuthDataResponseData({
+    this.accessToken,
+    this.isNewTenant,
+    this.isOnBoardingCompleted,
+  });
 
   AuthDataResponseData.fromJson(Map<String, dynamic> json) {
     accessToken = json['access_token'];
     isNewTenant = json['is_new_tenant'];
-    isOnBoardingCompleted = json['is_new_tenant'];
+    isOnBoardingCompleted = json['is_onboarding_completed'];
   }
 
   Map<String, dynamic> toJson() {

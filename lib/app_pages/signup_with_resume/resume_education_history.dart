@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/common_dropdown.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -30,6 +31,22 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
   final TextEditingController _endDateController = TextEditingController();
   final TextEditingController _gradeController = TextEditingController();
 
+  final FocusNode _degreeNameFocusNode = FocusNode();
+  final FocusNode _universityFocusNode = FocusNode();
+  final FocusNode _gradeFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _degreeNameFocusNode.hasFocus ||
+        _universityFocusNode.hasFocus ||
+        _gradeFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   static const List<String> _degreeTypes = [
     "Bachelor's degree",
     "Master's degree",
@@ -38,6 +55,14 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     'Certificate',
     'Other',
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _degreeNameFocusNode.addListener(_updateKeyboardVisibility);
+    _universityFocusNode.addListener(_updateKeyboardVisibility);
+    _gradeFocusNode.addListener(_updateKeyboardVisibility);
+  }
 
   @override
   void dispose() {
@@ -52,6 +77,13 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     _startDateController.dispose();
     _endDateController.dispose();
     _gradeController.dispose();
+
+    _degreeNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _universityFocusNode.removeListener(_updateKeyboardVisibility);
+    _gradeFocusNode.removeListener(_updateKeyboardVisibility);
+    _degreeNameFocusNode.dispose();
+    _universityFocusNode.dispose();
+    _gradeFocusNode.dispose();
     super.dispose();
   }
 
@@ -129,6 +161,11 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                     hint: 'Enter degree name',
                     controller: _degreeNameController,
                     notifier: _degreeName,
+                    focusNode: _degreeNameFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => FocusScope.of(
+                      context,
+                    ).requestFocus(_universityFocusNode),
                   ),
                   24.verticalSpace,
                   _buildDegreeTypeDropdown(),
@@ -138,6 +175,11 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                     hint: 'Enter university name',
                     controller: _universityController,
                     notifier: _university,
+                    focusNode: _universityFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => FocusScope.of(
+                      context,
+                    ).requestFocus(_gradeFocusNode),
                   ),
                   24.verticalSpace,
                   _buildDateRow(),
@@ -148,7 +190,20 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
               ),
             ),
           ),
-          _buildBottomBar(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _degreeNameFocusNode,
+                _universityFocusNode,
+                _gradeFocusNode,
+              ],
+              onDone: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              doneLabel: 'Done',
+            )
+          else
+            _buildBottomBar(),
         ],
       ),
     );
@@ -172,6 +227,9 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     required TextEditingController controller,
     required ValueNotifier<String> notifier,
     TextInputType? keyboardType,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,7 +246,10 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
           ),
           child: TextField(
             controller: controller,
+            focusNode: focusNode,
             keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            onSubmitted: onSubmitted,
             onChanged: (val) => notifier.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(
@@ -322,7 +383,12 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
           ),
           child: TextField(
             controller: _gradeController,
+            focusNode: _gradeFocusNode,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            },
             onChanged: (val) => _grade.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(

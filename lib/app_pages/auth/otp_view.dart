@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/auth/model/auth_data_response_model.dart';
+import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 import '../../common_widget/app_common_button.dart';
@@ -13,7 +15,6 @@ import '../../theme/app_colors.dart';
 import '../../utils/app_textstyle_su.dart';
 import '../../utils/image_path.dart';
 import '../../utils/navigation.dart';
-import '../../utils/strings.dart';
 import 'cubit/auth_cubit.dart';
 import 'cubit/auth_state.dart';
 import 'model/request_models/signup_model.dart';
@@ -197,6 +198,12 @@ class _OTPViewState extends State<OTPView> {
                                           .read<AuthCubit>()
                                           .verifyOtpApiCall('phone');
                                   if (authDataResponseModel != null) {
+                                    UserRole userRole = UserRole.fromString(
+                                      PreferencesManager.getString(
+                                            "userRole",
+                                          ) ??
+                                          UserRole.tenant.name,
+                                    );
                                     if (authDataResponseModel
                                             .data
                                             ?.isOnBoardingCompleted ==
@@ -213,12 +220,17 @@ class _OTPViewState extends State<OTPView> {
                                       );
                                       debugPrint("Complete onboarding...");
                                       NavigationService.navigateToReplacement(
-                                        AppRoutes.signUpView,
+                                        userRole == UserRole.realtor
+                                            ? AppRoutes.signUpWithResume
+                                            : AppRoutes.signUpView,
                                       );
                                     } else {
                                       if (state.isFromScheduleTour != true) {
                                         NavigationService.navigateToAndRemoveAll(
-                                          AppRoutes.bottomNavigationBarView,
+                                          userRole == UserRole.realtor
+                                              ? AppRoutes.resumeJobBoard
+                                              : AppRoutes
+                                                  .bottomNavigationBarView,
                                         );
                                       } else {
                                         Navigator.of(context).popUntil(

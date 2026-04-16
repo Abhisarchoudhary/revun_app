@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -18,6 +19,17 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
   final ValueNotifier<String> _emailNotifier = ValueNotifier('');
   final ValueNotifier<bool> _showDialog = ValueNotifier(false);
 
+  final FocusNode _emailFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -25,6 +37,7 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
     _emailController.addListener(() {
       _emailNotifier.value = _emailController.text;
     });
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
   }
 
   @override
@@ -32,6 +45,8 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
     _emailController.dispose();
     _emailNotifier.dispose();
     _showDialog.dispose();
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.dispose();
     super.dispose();
   }
 
@@ -75,11 +90,11 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
             ),
           ),
           body: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                children: [
-                  Expanded(
+            child: Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: SingleChildScrollView(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,10 +113,26 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
                       ),
                     ),
                   ),
-                  _buildLanguageSelector(),
-                  16.verticalSpace,
-                ],
-              ),
+                ),
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [_emailFocusNode],
+                    onDone: () {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                    },
+                    doneLabel: 'Done',
+                  )
+                else
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      children: [
+                        _buildLanguageSelector(),
+                        16.verticalSpace,
+                      ],
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
@@ -149,7 +180,12 @@ class _ManualEmailSignupState extends State<ManualEmailSignup> {
           alignment: Alignment.center,
           child: TextField(
             controller: _emailController,
+            focusNode: _emailFocusNode,
             keyboardType: TextInputType.emailAddress,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            },
             style: AppTextStyleSU.regular16(AppColors.primaryText),
             decoration: InputDecoration(
               hintText: 'Enter your email',

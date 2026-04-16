@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/common_dropdown.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -26,6 +27,29 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
   final TextEditingController _mileageController = TextEditingController();
   final TextEditingController _vehicleModelController = TextEditingController();
   final TextEditingController _licensePlateController = TextEditingController();
+
+  final FocusNode _mileageFocusNode = FocusNode();
+  final FocusNode _vehicleModelFocusNode = FocusNode();
+  final FocusNode _licensePlateFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _mileageFocusNode.hasFocus ||
+        _vehicleModelFocusNode.hasFocus ||
+        _licensePlateFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _mileageFocusNode.addListener(_updateKeyboardVisibility);
+    _vehicleModelFocusNode.addListener(_updateKeyboardVisibility);
+    _licensePlateFocusNode.addListener(_updateKeyboardVisibility);
+  }
 
   static const List<String> _yesNoOptions = ['Yes', 'No'];
 
@@ -67,6 +91,12 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
     _mileageController.dispose();
     _vehicleModelController.dispose();
     _licensePlateController.dispose();
+    _mileageFocusNode.removeListener(_updateKeyboardVisibility);
+    _vehicleModelFocusNode.removeListener(_updateKeyboardVisibility);
+    _licensePlateFocusNode.removeListener(_updateKeyboardVisibility);
+    _mileageFocusNode.dispose();
+    _vehicleModelFocusNode.dispose();
+    _licensePlateFocusNode.dispose();
     super.dispose();
   }
 
@@ -137,7 +167,20 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
               ),
             ),
           ),
-          _buildBottomBar(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _mileageFocusNode,
+                _vehicleModelFocusNode,
+                _licensePlateFocusNode,
+              ],
+              onDone: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              doneLabel: 'Done',
+            )
+          else
+            _buildBottomBar(),
         ],
       ),
     );
@@ -224,6 +267,9 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
     required ValueNotifier<String> notifier,
     TextInputType? keyboardType,
     Widget? suffixWidget,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,7 +289,10 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
               Expanded(
                 child: TextField(
                   controller: controller,
+                  focusNode: focusNode,
                   keyboardType: keyboardType,
+                  textInputAction: textInputAction,
+                  onSubmitted: onSubmitted,
                   onChanged: (val) => notifier.value = val,
                   style: AppTextStyleSU.regular18(AppColors.primaryText),
                   decoration: InputDecoration(
@@ -273,6 +322,11 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
       controller: _mileageController,
       notifier: _mileage,
       keyboardType: TextInputType.number,
+      focusNode: _mileageFocusNode,
+      textInputAction: TextInputAction.next,
+      onSubmitted: (_) {
+        FocusScope.of(context).requestFocus(_vehicleModelFocusNode);
+      },
       suffixWidget: Text(
         'kilometres',
         style: AppTextStyleSU.regular16(
@@ -292,6 +346,11 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
             hint: '',
             controller: _vehicleModelController,
             notifier: _vehicleModel,
+            focusNode: _vehicleModelFocusNode,
+            textInputAction: TextInputAction.next,
+            onSubmitted: (_) {
+              FocusScope.of(context).requestFocus(_licensePlateFocusNode);
+            },
           ),
         ),
         16.horizontalSpace,
@@ -301,6 +360,11 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
             hint: '',
             controller: _licensePlateController,
             notifier: _licensePlate,
+            focusNode: _licensePlateFocusNode,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            },
           ),
         ),
       ],

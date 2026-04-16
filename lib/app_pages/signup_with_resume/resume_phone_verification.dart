@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -33,6 +34,17 @@ class ResumePhoneVerification extends StatefulWidget {
 class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
   late final TextEditingController _phoneController;
 
+  final FocusNode _phoneFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
@@ -42,6 +54,7 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
   void initState() {
     super.initState();
     _phoneController = TextEditingController(text: widget.phone);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
     context.read<AuthCubit>().onPhoneChanged(
       widget.phone,
       countryCode: widget.countryCode,
@@ -51,9 +64,28 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
     );
   }
 
+  void _submitPhone() {
+    final state = context.read<AuthCubit>().state;
+    if (state.isButtonEnabled && !state.isLoading) {
+      FocusScope.of(context).unfocus();
+      Navigator.pushNamed(
+        context,
+        AppRoutes.resumePhoneOtp,
+        arguments: {
+          'phone': state.phoneNumber,
+          'countryCode': state.countryCode,
+        },
+      );
+    } else {
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+  }
+
   @override
   void dispose() {
     _phoneController.dispose();
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.dispose();
     super.dispose();
   }
 
@@ -148,6 +180,9 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                             autovalidateMode:
                                 AutovalidateMode.onUserInteraction,
                             controller: _phoneController,
+                            focusNode: _phoneFocusNode,
+                            textInputAction: TextInputAction.done,
+                            onSubmitted: (_) => _submitPhone(),
                             inputFormatters: [phoneMaskFormatter],
                             disableLengthCheck: true,
                             showDropdownIcon: false,
@@ -276,44 +311,53 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                           );
                         },
                       ),
-                      32.verticalSpace,
-                      BlocBuilder<AuthCubit, AuthState>(
-                        builder: (context, state) {
-                          final isActive = state.isButtonEnabled;
-                          return AppCommonButton(
-                            width: double.infinity,
-                            height: 50.h,
-                            text: 'Verify',
-                            onPressed: () {
-                              if (isActive && !state.isLoading) {
-                                FocusScope.of(context).unfocus();
-                                Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.resumePhoneOtp,
-                                  arguments: {
-                                    'phone': state.phoneNumber,
-                                    'countryCode': state.countryCode,
-                                  },
-                                );
-                              }
-                            },
-                            backgroundColor:
-                                isActive
-                                    ? AppColors.newPrimaryColor
-                                    : AppColors.disableButtonColor,
-                            borderColor:
-                                isActive
-                                    ? AppColors.newPrimaryColor
-                                    : AppColors.disableButtonColor,
-                            borderRadius: BorderRadius.circular(16.r),
-                          );
-                        },
-                      ),
                     ],
                   ),
                 ),
               ),
             ),
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [_phoneFocusNode],
+                onDone: _submitPhone,
+                doneLabel: 'Done',
+              )
+            else
+              Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+                child: BlocBuilder<AuthCubit, AuthState>(
+                  builder: (context, state) {
+                    final isActive = state.isButtonEnabled;
+                    return AppCommonButton(
+                      width: double.infinity,
+                      height: 50.h,
+                      text: 'Verify',
+                      onPressed: () {
+                        if (isActive && !state.isLoading) {
+                          FocusScope.of(context).unfocus();
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.resumePhoneOtp,
+                            arguments: {
+                              'phone': state.phoneNumber,
+                              'countryCode': state.countryCode,
+                            },
+                          );
+                        }
+                      },
+                      backgroundColor:
+                          isActive
+                              ? AppColors.newPrimaryColor
+                              : AppColors.disableButtonColor,
+                      borderColor:
+                          isActive
+                              ? AppColors.newPrimaryColor
+                              : AppColors.disableButtonColor,
+                      borderRadius: BorderRadius.circular(16.r),
+                    );
+                  },
+                ),
+              ),
           ],
         ),
       ),

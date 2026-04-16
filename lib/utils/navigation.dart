@@ -87,6 +87,7 @@ class MyRouteObserver extends RouteObserver<ModalRoute<dynamic>> {
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPush(route, previousRoute);
     _routeStack.add(route);
     // Print the full stack for demonstration
     _logRouteStack('didPush');
@@ -94,6 +95,7 @@ class MyRouteObserver extends RouteObserver<ModalRoute<dynamic>> {
 
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPop(route, previousRoute);
     if (_routeStack.isNotEmpty) {
       _routeStack.removeLast();
     }
@@ -102,6 +104,7 @@ class MyRouteObserver extends RouteObserver<ModalRoute<dynamic>> {
 
   @override
   void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
     if (_routeStack.isNotEmpty) {
       final index = _routeStack.indexWhere((route) => route == oldRoute);
       if (index != -1 && newRoute != null) {
@@ -113,6 +116,7 @@ class MyRouteObserver extends RouteObserver<ModalRoute<dynamic>> {
 
   @override
   void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didRemove(route, previousRoute);
     if (_routeStack.isNotEmpty) {
       _routeStack.remove(route);
     }
