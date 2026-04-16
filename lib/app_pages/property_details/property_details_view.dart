@@ -131,6 +131,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
       },
       child: Scaffold(
         extendBodyBehindAppBar: true,
+        resizeToAvoidBottomInset: false,
         body: Stack(
           children: [
             BlocBuilder<PropertyDetailCubit, PropertyDetailState>(
