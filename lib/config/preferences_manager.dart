@@ -23,6 +23,10 @@ class PreferencesKeys {
   static const String settingsOnboardingSeen = 'settingsOnboardingSeen';
   static const String maintenanceOnboardingSeen = 'maintenanceOnboardingSeen';
   static const String homeOnboardingSeen = 'homeOnboardingSeen';
+
+  // Shown on properties screen the first time it opens after a successful
+  // tour scheduling, then cleared.
+  static const String showSimilarListingsBanner = 'showSimilarListingsBanner';
 }
 
 class PreferencesManager {

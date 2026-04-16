@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
 import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/models/tour_and_task/create_tour_model.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
@@ -286,6 +287,13 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
     }
     emit(state.copyWith(createTourResponse: response));
     //TODO: add response to your tour screen's tour and task list
+
+    // Flag the properties screen to show the "Schedule More Tours" banner
+    // exactly once the next time it is opened.
+    await PreferencesManager.setBool(
+      PreferencesKeys.showSimilarListingsBanner,
+      true,
+    );
 
     Navigator.of(context).pop();
 

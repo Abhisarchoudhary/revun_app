@@ -66,7 +66,15 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
       PreferencesKeys.recentSearchPlaceId,
     );
     final mapState = context.read<MapCubit>().state;
-    context.read<MapCubit>().loadInitialLocation(_mapController);
+    final tourLocation = _tourLatLng;
+    print("tourLocation ==> ${tourLocation?.toJson().toString()}");
+    if (widget.tour != null && tourLocation != null) {
+      // Tour is present — skip fetching the user's current location so the
+      // map opens directly on the tour marker without a detour via user loc.
+      context.read<MapCubit>().updateCurrentLocation(tourLocation);
+    } else {
+      context.read<MapCubit>().loadInitialLocation(_mapController);
+    }
     if (mapState.mapOptionSelection != "Draw") {
       context.read<MapCubit>().resetAll();
       context.read<MapCubit>().onMapOptionSelected('');
@@ -265,21 +273,28 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                   onMapCreated: (controller) {
                     _mapController = controller;
                     cubit.mapController = controller;
-                    cubit.onCurrentLocationSelected(controller);
                     cubit.setMarkersInsidePolygon(isFilter: false);
                     final currentState =
                         context.read<RentalPreferencesCubit>().state;
                     if (widget.tour != null) {
+                      // Tour present: focus on the tour marker only, skip the
+                      // GPS-based camera animation so we don't detour to the
+                      // user's current location.
                       _addTourMarker();
                       _moveCameraToTourLocation();
-                    } else if (currentState.data?.city != null &&
-                        currentState.data?.city.isNotEmpty) {
-                      context.read<MapCubit>().fetchCitySuggestions(
-                        currentState.data?.city,
-                        isNavigateOnFirst: true,
-                      );
                     } else {
-                      context.read<MapCubit>().loadInitialLocation(controller);
+                      cubit.onCurrentLocationSelected(controller);
+                      if (currentState.data?.city != null &&
+                          currentState.data?.city.isNotEmpty) {
+                        context.read<MapCubit>().fetchCitySuggestions(
+                          currentState.data?.city,
+                          isNavigateOnFirst: true,
+                        );
+                      } else {
+                        context.read<MapCubit>().loadInitialLocation(
+                          controller,
+                        );
+                      }
                     }
                     setState(() {});
                   },

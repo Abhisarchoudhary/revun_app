@@ -279,7 +279,7 @@ class JustCheckWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            data?.propertyDetails2?.owner?.name ?? '-',
+                            "Kevin V",
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -287,7 +287,7 @@ class JustCheckWidget extends StatelessWidget {
                           4.verticalSpace,
                           Text(
                             // data?.propertyDetails2?.owner?.type ??
-                            'Owner',
+                            'Agent',
                             style: AppTextStyleSU.regular14(
                               AppColors.subTextColor,
                             ),
