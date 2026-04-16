@@ -28,10 +28,19 @@ class _SplashViewState extends State<SplashView> {
     String? token = PreferencesManager.getAccessToken();
     if (!mounted) return;
     if (token != null && token.isNotEmpty) {
-      // NavigationService.navigateToAndRemoveAll(AppRoutes.inviteTenantView);
       NavigationService.navigateToAndRemoveAll(
         AppRoutes.bottomNavigationBarView,
       );
+
+      ///commented for now since no way to logout out of resume job board
+      //UserRole userRole = UserRole.fromString(
+      //         PreferencesManager.getString("userRole") ?? UserRole.tenant.name,
+      //       );
+      // NavigationService.navigateToAndRemoveAll(
+      //   userRole == UserRole.realtor
+      //       ? AppRoutes.resumeJobBoard
+      //       : AppRoutes.bottomNavigationBarView,
+      // );
     } else {
       loginOpeningPage == LoginOpeningPage.normal;
       NavigationService.navigateToReplacement(AppRoutes.onboarding);

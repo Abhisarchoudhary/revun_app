@@ -5,6 +5,7 @@ import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -29,10 +30,37 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
   final TextEditingController _managerPhoneController = TextEditingController();
   final TextEditingController _managerEmailController = TextEditingController();
 
+  final FocusNode _employerFocusNode = FocusNode();
+  final FocusNode _managerNameFocusNode = FocusNode();
+  final FocusNode _managerPhoneFocusNode = FocusNode();
+  final FocusNode _managerEmailFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _employerFocusNode.hasFocus ||
+        _managerNameFocusNode.hasFocus ||
+        _managerPhoneFocusNode.hasFocus ||
+        _managerEmailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
   );
+
+  @override
+  void initState() {
+    super.initState();
+    _employerFocusNode.addListener(_updateKeyboardVisibility);
+    _managerNameFocusNode.addListener(_updateKeyboardVisibility);
+    _managerPhoneFocusNode.addListener(_updateKeyboardVisibility);
+    _managerEmailFocusNode.addListener(_updateKeyboardVisibility);
+  }
 
   @override
   void dispose() {
@@ -44,6 +72,15 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     _managerNameController.dispose();
     _managerPhoneController.dispose();
     _managerEmailController.dispose();
+
+    _employerFocusNode.removeListener(_updateKeyboardVisibility);
+    _managerNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _managerPhoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _managerEmailFocusNode.removeListener(_updateKeyboardVisibility);
+    _employerFocusNode.dispose();
+    _managerNameFocusNode.dispose();
+    _managerPhoneFocusNode.dispose();
+    _managerEmailFocusNode.dispose();
     super.dispose();
   }
 
@@ -90,6 +127,11 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                     hint: 'Enter employer name',
                     controller: _employerController,
                     notifier: _employer,
+                    focusNode: _employerFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => FocusScope.of(
+                      context,
+                    ).requestFocus(_managerNameFocusNode),
                   ),
                   24.verticalSpace,
                   _buildTextField(
@@ -97,6 +139,11 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                     hint: "Enter manager's name",
                     controller: _managerNameController,
                     notifier: _managerName,
+                    focusNode: _managerNameFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => FocusScope.of(
+                      context,
+                    ).requestFocus(_managerPhoneFocusNode),
                   ),
                   24.verticalSpace,
                   _buildManagerPhoneField(),
@@ -107,13 +154,32 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                     controller: _managerEmailController,
                     notifier: _managerEmail,
                     keyboardType: TextInputType.emailAddress,
+                    focusNode: _managerEmailFocusNode,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                    },
                   ),
                   32.verticalSpace,
                 ],
               ),
             ),
           ),
-          _buildBottomBar(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _employerFocusNode,
+                _managerNameFocusNode,
+                _managerPhoneFocusNode,
+                _managerEmailFocusNode,
+              ],
+              onDone: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              doneLabel: 'Done',
+            )
+          else
+            _buildBottomBar(),
         ],
       ),
     );
@@ -137,6 +203,9 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     required TextEditingController controller,
     required ValueNotifier<String> notifier,
     TextInputType? keyboardType,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,7 +219,10 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
           ),
           child: TextField(
             controller: controller,
+            focusNode: focusNode,
             keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            onSubmitted: onSubmitted,
             onChanged: (val) => notifier.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(
@@ -173,6 +245,11 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
         _buildLabel("Manager's phone number"),
         IntlPhoneField(
           controller: _managerPhoneController,
+          focusNode: _managerPhoneFocusNode,
+          textInputAction: TextInputAction.next,
+          onSubmitted: (_) => FocusScope.of(
+            context,
+          ).requestFocus(_managerEmailFocusNode),
           inputFormatters: [phoneMaskFormatter],
           pickerDialogStyle: PickerDialogStyle(
             backgroundColor: AppColors.textWhiteColor,

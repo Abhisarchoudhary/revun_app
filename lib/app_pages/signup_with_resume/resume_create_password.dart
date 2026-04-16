@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -24,11 +25,26 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
   final ValueNotifier<String> _password = ValueNotifier('');
   final ValueNotifier<String> _confirmPassword = ValueNotifier('');
 
+  final FocusNode _passwordFocusNode = FocusNode();
+  final FocusNode _confirmPasswordFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _passwordFocusNode.hasFocus || _confirmPasswordFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     _passwordController = TextEditingController();
     _confirmPasswordController = TextEditingController();
+    _passwordFocusNode.addListener(_updateKeyboardVisibility);
+    _confirmPasswordFocusNode.addListener(_updateKeyboardVisibility);
   }
 
   @override
@@ -37,6 +53,10 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
     _confirmPasswordController.dispose();
     _password.dispose();
     _confirmPassword.dispose();
+    _passwordFocusNode.removeListener(_updateKeyboardVisibility);
+    _confirmPasswordFocusNode.removeListener(_updateKeyboardVisibility);
+    _passwordFocusNode.dispose();
+    _confirmPasswordFocusNode.dispose();
     super.dispose();
   }
 
@@ -74,6 +94,11 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
     }
   }
 
+  void _handleFormSubmit() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _onNext();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,7 +130,14 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
               ),
             ),
           ),
-          _buildNextButton(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [_passwordFocusNode, _confirmPasswordFocusNode],
+              onDone: _handleFormSubmit,
+              doneLabel: 'Done',
+            )
+          else
+            _buildNextButton(),
         ],
       ),
     );
@@ -139,6 +171,11 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
         8.verticalSpace,
         AppTextField(
           controller: _passwordController,
+          focusNode: _passwordFocusNode,
+          textInputAction: TextInputAction.next,
+          onSubmitted: (_) {
+            FocusScope.of(context).requestFocus(_confirmPasswordFocusNode);
+          },
           isPassword: true,
           hintText: 'Enter new password',
           borderColor: AppColors.fieldBorderColor,
@@ -210,6 +247,9 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
         8.verticalSpace,
         AppTextField(
           controller: _confirmPasswordController,
+          focusNode: _confirmPasswordFocusNode,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _handleFormSubmit(),
           isPassword: true,
           hintText: 'Confirm your password',
           borderColor: AppColors.fieldBorderColor,

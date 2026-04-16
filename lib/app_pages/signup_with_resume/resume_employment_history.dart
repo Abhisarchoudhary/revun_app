@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/common_dropdown.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -30,6 +31,26 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
   final TextEditingController _startDateController = TextEditingController();
   final TextEditingController _endDateController = TextEditingController();
   final TextEditingController _incomeController = TextEditingController();
+
+  final FocusNode _positionFocusNode = FocusNode();
+  final FocusNode _incomeFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _positionFocusNode.hasFocus || _incomeFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _positionFocusNode.addListener(_updateKeyboardVisibility);
+    _incomeFocusNode.addListener(_updateKeyboardVisibility);
+  }
 
   static const List<String> _statusOptions = [
     'Employed',
@@ -58,6 +79,10 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
     _startDateController.dispose();
     _endDateController.dispose();
     _incomeController.dispose();
+    _positionFocusNode.removeListener(_updateKeyboardVisibility);
+    _incomeFocusNode.removeListener(_updateKeyboardVisibility);
+    _positionFocusNode.dispose();
+    _incomeFocusNode.dispose();
     super.dispose();
   }
 
@@ -144,7 +169,16 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
               ),
             ),
           ),
-          _buildBottomBar(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [_positionFocusNode, _incomeFocusNode],
+              onDone: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              doneLabel: 'Done',
+            )
+          else
+            _buildBottomBar(),
         ],
       ),
     );
@@ -221,6 +255,11 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
           ),
           child: TextField(
             controller: _positionController,
+            focusNode: _positionFocusNode,
+            textInputAction: TextInputAction.next,
+            onSubmitted: (_) {
+              FocusScope.of(context).requestFocus(_incomeFocusNode);
+            },
             onChanged: (val) => _position.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
             decoration: InputDecoration(
@@ -336,7 +375,12 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
           ),
           child: TextField(
             controller: _incomeController,
+            focusNode: _incomeFocusNode,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            },
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             onChanged: (val) => _income.value = val,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
