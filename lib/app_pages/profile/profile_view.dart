@@ -608,7 +608,7 @@ class _ProfileViewState extends State<ProfileView> {
 
   Widget _buildHorizontalServiceList(BuildContext context) {
     final List<Map<String, String>> services = [
-      {"img": ImagePath.tenantPlacement, "title": "Tenant Placement"},
+      {"img": ImagePath.tenantPlacement, "title": "Tenant placement"},
       {"img": ImagePath.propertyManagement, "title": "Property Management"},
       {"img": ImagePath.maintenance, "title": "Maintenance"},
       {"img": ImagePath.rentalGuarantee, "title": "Rental Guarantee"},
