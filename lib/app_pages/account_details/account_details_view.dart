@@ -380,6 +380,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        // 8.horizontalSpace,
         // SizedBox = photo height(100) + edit button overlap(16)
         SizedBox(
           width: 120.w,
@@ -412,7 +413,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 "John D",
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
-              6.verticalSpace,
+              14.verticalSpace,
               Text(
                 "User ID: 78945612",
                 style: AppTextStyleSU.regular14(AppColors.subTextColor),
