@@ -186,9 +186,9 @@ class IdUploadView extends StatelessWidget {
                                   context: context,
                                   builder:
                                       (context) => CustomConfirmDialog(
-                                        title: "Replace this item?",
+                                        title: "Replace This Item?",
                                         description:
-                                            "Are you sure you want to replace this item?",
+                                            "Are you sure you want to Replace This Item?",
                                         confirmText: "Replace",
                                         confirmTextColor:
                                             AppColors.primaryColor,
@@ -382,9 +382,9 @@ class IdUploadView extends StatelessWidget {
                                 context: context,
                                 builder:
                                     (context) => CustomConfirmDialog(
-                                      title: "Replace this item?",
+                                      title: "Replace This Item?",
                                       description:
-                                          "Are you sure you want to replace this item?",
+                                          "Are you sure you want to Replace This Item?",
                                       confirmText: "Replace",
                                       onConfirm: () {
                                         identityCubit.removeBackSideImage();

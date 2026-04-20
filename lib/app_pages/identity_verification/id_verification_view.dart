@@ -668,7 +668,7 @@ class _IDVerificationViewState extends State<IDVerificationView>
                               children: [
                                 20.horizontalSpace,
                                 Text(
-                                  "Tips for clear photo",
+                                  "Tips For Clear Photo",
                                   textAlign: TextAlign.center,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
@@ -793,8 +793,8 @@ class _IDVerificationViewState extends State<IDVerificationView>
                                   SizedBox(width: 8),
                                   Text(
                                     widget.isFrontSide
-                                        ? "Front side"
-                                        : "Back side",
+                                        ? "Front Side"
+                                        : "Back Side",
                                     style: AppTextStyleSU.semiBold16(
                                       AppColors.textBlackColor,
                                     ),

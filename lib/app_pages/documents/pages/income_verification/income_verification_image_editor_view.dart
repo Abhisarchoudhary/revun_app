@@ -320,7 +320,7 @@ class _IncomeVerificationImageEditorViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Income verification letter",
+        title: "Income Verification Letter",
         leading: InkWell(
           onTap: () {
             NavigationService.goBack;
@@ -432,9 +432,9 @@ class _IncomeVerificationImageEditorViewState
                           context: context,
                           builder: (context) {
                             return DeleteDialog(
-                              title: "Delete this photo?",
+                              title: "Delete This Photo?",
                               subtitle:
-                                  "Are you sure you want to delete this photo?",
+                                  "Are you sure you want to Delete This Photo?",
                               btn2Text: "Delete",
                               btn1Text: "Cancel",
                               btn2Click: () {
@@ -468,7 +468,7 @@ class _IncomeVerificationImageEditorViewState
                   "Please adjust the corners to ensure the document fits perfectly within the lines for an accurate capture.",
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(
-                    AppColors.lightText,
+                    AppColors.textgroundGrey,
                     textHeight: 20 / 14,
                   ),
                 ),

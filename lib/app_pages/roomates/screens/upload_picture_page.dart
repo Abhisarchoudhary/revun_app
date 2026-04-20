@@ -65,14 +65,11 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
     });
   }
 
-
   void _showImagePicker() async {
     // Directly navigate to camera page
-    final imagePath = await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => ProfilePictureCameraView(),
-      ),
-    );
+    final imagePath = await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => ProfilePictureCameraView()));
 
     // Handle the returned image path
     if (imagePath != null && imagePath is String) {
@@ -775,8 +772,8 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
       context: context,
       builder:
           (context) => DeleteDialog(
-            title: "Delete this photo?",
-            subtitle: "Are you sure you want to delete this photo?",
+            title: "Delete This Photo?",
+            subtitle: "Are you sure you want to Delete This Photo?",
             btn2Text: "Delete",
             btn1Text: "Cancel",
             btn2Click: () {

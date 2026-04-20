@@ -90,6 +90,7 @@ import 'package:rypm_app/app_pages/documents/documents_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/bank_statements/bank_statements_preview_page_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/immigration/immigration_page.dart';
 import 'package:rypm_app/app_pages/documents/pages/income_verification/income_verification_preview_page_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/government/govt_id_intro_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/new_government/govt_id_verification.dart';
 import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_preview_page_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/vehicle/vehicle_preview_page_view.dart';
@@ -1306,6 +1307,11 @@ abstract class AppPages {
       case AppRoutes.pendingPaymentPage:
         return MaterialPageRoute(
           builder: (_) => PendingPaymentPage(),
+          settings: settings,
+        );
+      case AppRoutes.govtIdIntroView:
+        return MaterialPageRoute(
+          builder: (_) => GovtIdIntroView(),
           settings: settings,
         );
       case AppRoutes.govtIdSelectionView:

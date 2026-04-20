@@ -148,30 +148,10 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             isGovernmentIdTileTapped = true;
                             NavigationService.navigateTo(
-                              AppRoutes.idSelectionView,
+                              AppRoutes.govtIdIntroView,
                             );
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) {
-                            //       return DocumentsNewPageView();
-                            //     },
-                            //   ),
-                            // );
                           },
-                          onIconTap: () {
-                            // context.read<DocumentsCubit>().openGovernmentIDsDialog(
-                            //   context,
-                            // );
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) {
-                            //       return DocumentsNewPageView();
-                            //     },
-                            //   ),
-                            // );
-                          },
+                          onIconTap: () {},
                         ),
                         16.verticalSpace,
                         DocRow(

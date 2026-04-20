@@ -91,14 +91,15 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => PropertyCameraPage(
-          mode: CameraMode.photo,
-          initialPhotos: _photos, // Pass existing photos
-        ),
+        builder:
+            (context) => PropertyCameraPage(
+              mode: CameraMode.photo,
+              initialPhotos: _photos, // Pass existing photos
+            ),
       ),
     );
 
-    // If result is returned (even empty list), update the photos. 
+    // If result is returned (even empty list), update the photos.
     // If null (back button without saving/done), keep existing.
     if (result != null && result is List<String>) {
       setState(() {
@@ -119,7 +120,8 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
     if (_selectedIndices.isEmpty) return;
 
     // Filter out the current category to avoid empty spaces in the grid
-    final availableCategories = _allCategories.where((c) => c != widget.categoryName).toList();
+    final availableCategories =
+        _allCategories.where((c) => c != widget.categoryName).toList();
 
     // Show Category Selection Sheet
     showModalBottomSheet(
@@ -132,7 +134,8 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
       builder: (BuildContext context) {
         return Container(
           padding: EdgeInsets.all(16.w),
-          height: 700.h, // Increased height as requested (approx 30-40% more than 500)
+          height:
+              700.h, // Increased height as requested (approx 30-40% more than 500)
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -164,20 +167,22 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                   itemBuilder: (context, index) {
                     final category = availableCategories[index];
 
-                     // Simulate photos for the card preview (borrowed from AllPhotosPage logic)
+                    // Simulate photos for the card preview (borrowed from AllPhotosPage logic)
                     List<String> categoryPhotos = [];
                     if (_photos.isNotEmpty) {
-                        int start = (index * 3) % _photos.length;
-                        for (int i = 0; i < 3; i++) {
-                            categoryPhotos.add(_photos[(start + i) % _photos.length]);
-                        }
+                      int start = (index * 3) % _photos.length;
+                      for (int i = 0; i < 3; i++) {
+                        categoryPhotos.add(
+                          _photos[(start + i) % _photos.length],
+                        );
+                      }
                     }
 
                     return PhotoCategoryCard(
                       title: category,
                       photos: categoryPhotos,
                       onTap: () {
-                         Navigator.pop(context); // Close sheet
+                        Navigator.pop(context); // Close sheet
                         _confirmMove(category);
                       },
                     );
@@ -194,100 +199,103 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
   Future<void> _confirmMove(String targetCategory) async {
     final shouldMove = await showDialog<bool>(
       context: context,
-      builder: (context) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.r)),
-        insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Container(
-          width: 361.w,
-          padding: EdgeInsets.all(20.w),
-          decoration: BoxDecoration(
-             color: Colors.white,
-             borderRadius: BorderRadius.circular(24.r),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                "Move this photo?",
-                style: TextStyle(
-                  fontFamily: 'Helvetica',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 20.sp,
-                  height: 1.2,
-                  color: const Color(0xFF001D3D),
-                ),
-                textAlign: TextAlign.center,
+      builder:
+          (context) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24.r),
+            ),
+            insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Container(
+              width: 361.w,
+              padding: EdgeInsets.all(20.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24.r),
               ),
-              24.verticalSpace,
-              RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  style: TextStyle(
-                    fontFamily: 'Helvetica',
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16.sp,
-                    height: 1.25,
-                    color: const Color(0xFF001D3D),
-                  ),
-                  children: [
-                    const TextSpan(text: "Are you sure you want to move this photo to "),
-                    TextSpan(
-                      text: "$targetCategory?",
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                  ],
-                ),
-              ),
-              24.verticalSpace,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                   GestureDetector(
-                    onTap: () => Navigator.pop(context, false),
-                    child: Container(
-                      width: 153.w,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
+                  Text(
+                    "Move this photo?",
+                    style: TextStyle(
+                      fontFamily: 'Helvetica',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 20.sp,
+                      height: 1.2,
+                      color: const Color(0xFF001D3D),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  24.verticalSpace,
+                  RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontFamily: 'Helvetica',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16.sp,
+                        height: 1.25,
+                        color: const Color(0xFF001D3D),
                       ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        "Cancel",
-                        style: TextStyle(
-                          fontFamily: 'Helvetica',
-                          fontWeight: FontWeight.w400,
-                          fontSize: 18.sp,
-                          height: 1.0,
-                          color: const Color(0xFF001D3D),
+                      children: [
+                        const TextSpan(
+                          text: "Are you sure you want to move this photo to ",
+                        ),
+                        TextSpan(
+                          text: "$targetCategory?",
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ),
+                  24.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context, false),
+                        child: Container(
+                          width: 153.w,
+                          height: 50.h,
+                          decoration: BoxDecoration(color: Colors.transparent),
+                          alignment: Alignment.center,
+                          child: Text(
+                            "Cancel",
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontWeight: FontWeight.w400,
+                              fontSize: 18.sp,
+                              height: 1.0,
+                              color: const Color(0xFF001D3D),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                   ),
-                   10.horizontalSpace,
-                   GestureDetector(
-                    onTap: () => Navigator.pop(context, true),
-                    child: Container(
-                      width: 153.w,
-                      height: 50.h,
-                      alignment: Alignment.center,
-                      child: Text(
-                        "Move",
-                        style: TextStyle(
-                          fontFamily: 'Helvetica',
-                          fontWeight: FontWeight.w700,
-                          fontSize: 18.sp,
-                          height: 1.0,
-                          color: const Color(0xFF001D3D),
+                      10.horizontalSpace,
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context, true),
+                        child: Container(
+                          width: 153.w,
+                          height: 50.h,
+                          alignment: Alignment.center,
+                          child: Text(
+                            "Move",
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontWeight: FontWeight.w700,
+                              fontSize: 18.sp,
+                              height: 1.0,
+                              color: const Color(0xFF001D3D),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                   ),
+                    ],
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
     );
 
     if (shouldMove == true) {
@@ -299,24 +307,25 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
       // Effectively, we pass the FULL current list to the new page.
       // We also ensure the moved photos appear at the END or START? Usually appended.
       // But preserving order (just passing `_photos`) is easiest and safest for demo stability.
-      
+
       // However, to strictly mimic "Moved photos are new", we might want to put them last?
       // For now, I'll pass the full list `_photos` (which contains everything).
       // Note: `_photos` has NOT been modified yet (removed) because I didn't call remove yet.
       // Wait, let's check `_selectedIndices` logic.
-      
+
       List<String> allPhotos = List.from(_photos);
-      
+
       if (mounted) {
-         Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => RoomDetailPhotosPage(
-                categoryName: targetCategory,
-                photos: allPhotos, 
-              ),
-            ),
-          );
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder:
+                (context) => RoomDetailPhotosPage(
+                  categoryName: targetCategory,
+                  photos: allPhotos,
+                ),
+          ),
+        );
       }
     }
   }
@@ -326,54 +335,60 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
 
     final shouldDelete = await showDialog<bool>(
       context: context,
-      builder: (context) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-        child: Padding(
-          padding: EdgeInsets.all(24.w),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                "Delete this photo?",
-                style: AppTextStyleSU.medium18(AppColors.textBlackColor),
-                textAlign: TextAlign.center,
-              ),
-              16.verticalSpace,
-              Text(
-                "Are you sure you want to Delete this photo?",
-                style: AppTextStyleSU.regular14(AppColors.subTextColor),
-                textAlign: TextAlign.center,
-              ),
-              24.verticalSpace,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      builder:
+          (context) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(24.w),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: Text(
-                      "Cancel",
-                      style: AppTextStyleSU.medium16(AppColors.textBlackColor),
-                    ),
+                  Text(
+                    "Delete This Photo?",
+                    style: AppTextStyleSU.medium18(AppColors.textBlackColor),
+                    textAlign: TextAlign.center,
                   ),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: Text(
-                      "Delete",
-                      style: AppTextStyleSU.medium16(AppColors.errorColor),
-                    ),
+                  16.verticalSpace,
+                  Text(
+                    "Are you sure you want to Delete This Photo?",
+                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    textAlign: TextAlign.center,
+                  ),
+                  24.verticalSpace,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context, false),
+                        child: Text(
+                          "Cancel",
+                          style: AppTextStyleSU.medium16(
+                            AppColors.textBlackColor,
+                          ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context, true),
+                        child: Text(
+                          "Delete",
+                          style: AppTextStyleSU.medium16(AppColors.errorColor),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
     );
 
     if (shouldDelete == true) {
       setState(() {
         // Remove in reverse order to avoid index shifting issues
-        final indicesToRemove = _selectedIndices.toList()..sort((a, b) => b.compareTo(a));
+        final indicesToRemove =
+            _selectedIndices.toList()..sort((a, b) => b.compareTo(a));
         for (final index in indicesToRemove) {
           _photos.removeAt(index);
         }
@@ -386,115 +401,178 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: _isSelectionMode
-          ? AppBar(
-              backgroundColor: Colors.white,
-              elevation: 0,
-              leading: IconButton(
-                icon: Icon(Icons.close, color: AppColors.textBlackColor),
-                onPressed: _exitSelectionMode,
+      appBar:
+          _isSelectionMode
+              ? AppBar(
+                backgroundColor: Colors.white,
+                elevation: 0,
+                leading: IconButton(
+                  icon: Icon(Icons.close, color: AppColors.textBlackColor),
+                  onPressed: _exitSelectionMode,
+                ),
+                actions: [
+                  Center(
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 16.w),
+                      child: Text(
+                        "${_selectedIndices.length} Selected",
+                        style: AppTextStyleSU.semiBold16(
+                          AppColors.textBlackColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+                centerTitle: false,
+              )
+              : CommonAppbar(
+                title: widget.categoryName,
+                actions: [
+                  PopupMenuButton<String>(
+                    onSelected: _onMenuAction,
+                    icon: Icon(
+                      Icons.more_vert,
+                      color: AppColors.textBlackColor,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    itemBuilder:
+                        (BuildContext context) => <PopupMenuEntry<String>>[
+                          PopupMenuItem<String>(
+                            value: 'add',
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.addIcon,
+                                  height: 20.w,
+                                  width: 20.w,
+                                  color: AppColors.textBlackColor,
+                                ),
+                                8.horizontalSpace,
+                                Text(
+                                  'Add photos',
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.textBlackColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          PopupMenuItem<String>(
+                            value: 'move',
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.moveIcon,
+                                  height: 20.w,
+                                  width: 20.w,
+                                  color: AppColors.textBlackColor,
+                                ),
+                                8.horizontalSpace,
+                                Text(
+                                  'Move',
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.textBlackColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          PopupMenuItem<String>(
+                            value: 'delete',
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.trashNewPropertyIcon,
+                                  height: 20.w,
+                                  width: 20.w,
+                                  color: AppColors.textBlackColor,
+                                ),
+                                8.horizontalSpace,
+                                Text(
+                                  'Delete',
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.textBlackColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                  ),
+                  16.horizontalSpace,
+                ],
               ),
-              actions: [
-                Center(
-                  child: Padding(
-                    padding: EdgeInsets.only(right: 16.w),
-                    child: Text(
-                      "${_selectedIndices.length} Selected",
-                      style: AppTextStyleSU.semiBold16(AppColors.textBlackColor),
-                    ),
-                  ),
-                ),
-              ],
-              centerTitle: false,
-            )
-          : CommonAppbar(
-              title: widget.categoryName,
-              actions: [
-                PopupMenuButton<String>(
-                  onSelected: _onMenuAction,
-                  icon: Icon(Icons.more_vert, color: AppColors.textBlackColor),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                    PopupMenuItem<String>(
-                      value: 'add',
-                      child: Row(
-                        children: [
-                          SvgIcon(
-                            assetPath: ImagePath.addIcon,
-                            height: 20.w,
-                            width: 20.w,
-                            color: AppColors.textBlackColor,
-                          ),
-                          8.horizontalSpace,
-                          Text('Add photos',
-                              style: AppTextStyleSU.regular14(AppColors.textBlackColor)),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem<String>(
-                      value: 'move',
-                      child: Row(
-                        children: [
-                          SvgIcon(
-                            assetPath: ImagePath.moveIcon,
-                            height: 20.w,
-                            width: 20.w,
-                            color: AppColors.textBlackColor,
-                          ),
-                          8.horizontalSpace,
-                          Text('Move',
-                              style: AppTextStyleSU.regular14(AppColors.textBlackColor)),
-                        ],
-                      ),
-                    ),
-                    PopupMenuItem<String>(
-                      value: 'delete',
-                      child: Row(
-                        children: [
-                          SvgIcon(
-                            assetPath: ImagePath.trashNewPropertyIcon,
-                            height: 20.w,
-                            width: 20.w,
-                            color: AppColors.textBlackColor,
-                          ),
-                          8.horizontalSpace,
-                          Text('Delete',
-                              style: AppTextStyleSU.regular14(AppColors.textBlackColor)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                16.horizontalSpace,
-              ],
-            ),
       body: Stack(
         children: [
           _photos.isEmpty
               ? Center(child: Text("No photos"))
               : CustomScrollView(
-                  slivers: [
-                    SliverPadding(
-                      padding: EdgeInsets.all(16.w),
-                      sliver: SliverList(
-                        delegate: SliverChildListDelegate(
-                          [
-                            if (_photos.isNotEmpty)
-                              GestureDetector(
-                                onTap: _isSelectionMode
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.all(16.w),
+                    sliver: SliverList(
+                      delegate: SliverChildListDelegate([
+                        if (_photos.isNotEmpty)
+                          GestureDetector(
+                            onTap:
+                                _isSelectionMode
                                     ? () => _toggleSelection(0)
                                     : null,
+                            child: Stack(
+                              children: [
+                                Container(
+                                  height: 300.h,
+                                  margin: EdgeInsets.only(bottom: 16.h),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16.r),
+                                    image: DecorationImage(
+                                      image: FileImage(File(_photos[0])),
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+                                if (_isSelectionMode)
+                                  Positioned(
+                                    top: 16.h,
+                                    left: 16.w,
+                                    child: _buildCheckbox(0),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        if (_photos.length > 1)
+                          GridView.builder(
+                            padding: EdgeInsets.zero,
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: 16.w,
+                                  mainAxisSpacing: 16.h,
+                                  childAspectRatio: 1.0,
+                                ),
+                            itemCount: _photos.length - 1,
+                            itemBuilder: (BuildContext context, int index) {
+                              final photoIndex = index + 1;
+                              return GestureDetector(
+                                onTap:
+                                    _isSelectionMode
+                                        ? () => _toggleSelection(photoIndex)
+                                        : null,
                                 child: Stack(
                                   children: [
                                     Container(
-                                      height: 300.h,
-                                      margin: EdgeInsets.only(bottom: 16.h),
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(16.r),
+                                        borderRadius: BorderRadius.circular(
+                                          16.r,
+                                        ),
                                         image: DecorationImage(
-                                          image: FileImage(File(_photos[0])),
+                                          image: FileImage(
+                                            File(_photos[photoIndex]),
+                                          ),
                                           fit: BoxFit.cover,
                                         ),
                                       ),
@@ -503,59 +581,20 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                                       Positioned(
                                         top: 16.h,
                                         left: 16.w,
-                                        child: _buildCheckbox(0),
+                                        child: _buildCheckbox(photoIndex),
                                       ),
                                   ],
                                 ),
-                              ),
-                            if (_photos.length > 1)
-                              GridView.builder(
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 16.w,
-                                  mainAxisSpacing: 16.h,
-                                  childAspectRatio: 1.0,
-                                ),
-                                itemCount: _photos.length - 1,
-                                itemBuilder: (BuildContext context, int index) {
-                                  final photoIndex = index + 1;
-                                  return GestureDetector(
-                                    onTap: _isSelectionMode
-                                        ? () => _toggleSelection(photoIndex)
-                                        : null,
-                                    child: Stack(
-                                      children: [
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(16.r),
-                                            image: DecorationImage(
-                                              image: FileImage(File(_photos[photoIndex])),
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-                                        if (_isSelectionMode)
-                                          Positioned(
-                                            top: 16.h,
-                                            left: 16.w,
-                                            child: _buildCheckbox(photoIndex),
-                                          ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                          ],
-                        ),
-                      ),
+                              );
+                            },
+                          ),
+                      ]),
                     ),
-                    // Add padding at bottom for the button
-                    SliverPadding(padding: EdgeInsets.only(bottom: 80.h)),
-                  ],
-                ),
+                  ),
+                  // Add padding at bottom for the button
+                  SliverPadding(padding: EdgeInsets.only(bottom: 80.h)),
+                ],
+              ),
           if (_isSelectionMode && _selectedIndices.isNotEmpty)
             Positioned(
               bottom: 30.h,
@@ -581,16 +620,19 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgIcon(
-                              assetPath: _currentAction == SelectionAction.delete 
-                                ? ImagePath.trashNewPropertyIcon 
-                                : ImagePath.moveIcon,
+                              assetPath:
+                                  _currentAction == SelectionAction.delete
+                                      ? ImagePath.trashNewPropertyIcon
+                                      : ImagePath.moveIcon,
                               height: 24.w,
                               width: 24.w,
                               color: Colors.white,
                             ),
                             10.horizontalSpace,
                             Text(
-                              _currentAction == SelectionAction.delete ? "Delete" : "Move",
+                              _currentAction == SelectionAction.delete
+                                  ? "Delete"
+                                  : "Move",
                               style: AppTextStyleSU.semiBold16(Colors.white),
                             ),
                           ],
@@ -613,18 +655,17 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
       height: 24.w,
       decoration: BoxDecoration(
         color: isSelected ? const Color(0xFF001D3D) : Colors.white,
-        border: isSelected
-            ? null
-            : Border.all(
-                color: const Color(0xFF001D3D),
-                width: 1.5,
-              ),
+        border:
+            isSelected
+                ? null
+                : Border.all(color: const Color(0xFF001D3D), width: 1.5),
         borderRadius: BorderRadius.circular(4.r),
       ),
       alignment: Alignment.center,
-      child: isSelected
-          ? Icon(Icons.check, size: 16.w, color: Colors.white)
-          : null,
+      child:
+          isSelected
+              ? Icon(Icons.check, size: 16.w, color: Colors.white)
+              : null,
     );
   }
 }

@@ -46,9 +46,7 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
       context: context,
       barrierColor: Colors.black.withOpacity(0.5),
       builder: (context) {
-        return VehicleSingleDialog(
-          vehicleIndex: index,
-        );
+        return VehicleSingleDialog(vehicleIndex: index);
       },
     );
   }
@@ -57,7 +55,7 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Ownership of vehicle"),
+        appBar: CommonAppbar(title: "Ownership of "),
         body: Center(child: AppLoader()),
       );
     }
@@ -80,13 +78,15 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Ownership of vehicle",
+              "Ownership of ",
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
             SizedBox(width: 8),
             InkWell(
               onTap: () {
-                context.read<DocumentsCubit>().openInfoVehicleIDsDialog(context);
+                context.read<DocumentsCubit>().openInfoVehicleIDsDialog(
+                  context,
+                );
               },
               child: SvgIcon(
                 assetPath: ImagePath.infoIcon,
@@ -112,24 +112,23 @@ class _VehicleNewPageViewState extends State<VehicleNewPageView> {
           }
 
           return ListView.separated(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 16.h,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
             itemCount: vehicleDocsList.length,
             separatorBuilder: (context, index) => 16.verticalSpace,
             itemBuilder: (context, index) {
               final vehicle = vehicleDocsList[index];
-              bool hasDocument = vehicle.vehicleDoc != null &&
-                  vehicle.vehicleDoc!.isNotEmpty;
+              bool hasDocument =
+                  vehicle.vehicleDoc != null && vehicle.vehicleDoc!.isNotEmpty;
 
               return DocRow2(
                 totalSteps: 1,
                 currentStep: hasDocument ? 1 : 0,
-                status: hasDocument
-                    ? DocumentStatus.verified
-                    : DocumentStatus.required,
-                title: "${vehicle.make ?? 'Vehicle'} - ${vehicle.numberPlate ?? ''}",
+                status:
+                    hasDocument
+                        ? DocumentStatus.verified
+                        : DocumentStatus.required,
+                title:
+                    "${vehicle.make ?? 'Vehicle'} - ${vehicle.numberPlate ?? ''}",
                 onTileTap: () {
                   _openVehicleDialog(index);
                 },

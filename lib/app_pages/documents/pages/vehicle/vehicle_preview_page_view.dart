@@ -165,7 +165,7 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Ownership of vehicle"),
+      appBar: CommonAppbar(title: "Ownership of Vehicle"),
       body: BlocBuilder<DocumentsCubit, DocumentsState>(
         builder: (context, state) {
           List<VehicleDocs>? vehicleDocs = state.vehicleDocsList;
@@ -339,9 +339,9 @@ class _VehicleUploadCard extends StatelessWidget {
                   context: context,
                   builder:
                       (context) => CustomConfirmDialog(
-                        title: "Replace this item?",
+                        title: "Replace This Item?",
                         description:
-                            "Are you sure you want to replace this item?",
+                            "Are you sure you want to Replace This Item?",
                         confirmText: "Replace",
                         onConfirm: () {
                           Navigator.pop(context);
@@ -494,9 +494,9 @@ class _VehicleUploadCard extends StatelessWidget {
                         context: context,
                         builder:
                             (context) => CustomConfirmDialog(
-                              title: "Replace this item?",
+                              title: "Replace This Item?",
                               description:
-                                  "Are you sure you want to replace this item?",
+                                  "Are you sure you want to Replace This Item?",
                               confirmText: "Replace",
                               onConfirm: () {
                                 Navigator.pop(context);
@@ -539,7 +539,7 @@ class _VehicleUploadCard extends StatelessWidget {
                           height: 20.h,
                           width: 20.w,
                           colorFilter: ColorFilter.mode(
-                            AppColors.primaryColor,
+                            AppColors.newPrimaryColor,
                             BlendMode.srcIn,
                           ),
                         ),
@@ -547,7 +547,7 @@ class _VehicleUploadCard extends StatelessWidget {
                         Text(
                           "Upload",
                           style: AppTextStyleSU.semiBold18(
-                            AppColors.primaryColor,
+                            AppColors.newPrimaryColor,
                           ),
                         ),
                       ],

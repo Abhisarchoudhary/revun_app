@@ -42,7 +42,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
               children: [
                 12.verticalSpace,
                 Text(
-                  "Document issuing Country",
+                  "Document Issuing Country",
                   style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                 ),
                 24.verticalSpace,
@@ -133,7 +133,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                 40.verticalSpace,
                 if (state.immigrationSelectedCountry.isNotEmpty)
                   Text(
-                    "Select document Type",
+                    "Select Document Type",
                     style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                   ),
                 if (state.immigrationSelectedCountry.isNotEmpty)
@@ -167,7 +167,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                                 color:
                                     state.immigrationSelectedIdCardIndex ==
                                             index
-                                        ? AppColors.primaryColor
+                                        ? AppColors.newPrimaryColor
                                         : AppColors.fieldBorderColor,
                                 width:
                                     state.immigrationSelectedIdCardIndex ==
@@ -248,6 +248,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                   text: "Continue",
                   height: 50.h,
                   isDisabled: state.immigrationSelectedIdCardIndex == -1,
+                  backgroundColor: AppColors.newPrimaryColor,
                   fontStyle: AppTextStyleSU.semiBold18(
                     AppColors.textWhiteColor,
                   ),
