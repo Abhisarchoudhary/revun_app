@@ -817,7 +817,16 @@ class _YourTourViewState extends State<YourTourView> {
   List<OnboardingPageData> _eventsOnboardingPages() {
     return [
       OnboardingPageData(
-        title: 'Everything, Scheduled',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Everything, ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Update the event, reschedule if needed, or use directions and ride options to get there on time.',
         content: ClipRRect(
@@ -829,9 +838,19 @@ class _YourTourViewState extends State<YourTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'See Events on the Map',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'See ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Events', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' on the Map'),
+            ],
+          ),
+        ),
         description:
-            'View all your upcoming events by location, so you can plan where you’re going next.',
+            "View all your upcoming events by location, so you can plan where you're going next.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset(
@@ -841,7 +860,16 @@ class _YourTourViewState extends State<YourTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Get There, Together',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Navigate',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(text: ' the Best Route', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'See the route, share your location, and invite others so everyone arrives on time.',
         content: ClipRRect(
@@ -853,7 +881,16 @@ class _YourTourViewState extends State<YourTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Safety Tools, Built In',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Safety',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(text: ' Tools, Built In', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Quick access to help, recordings, and verification, so you feel confident during the tour.',
         content: ClipRRect(
@@ -865,7 +902,16 @@ class _YourTourViewState extends State<YourTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Start Your Tour Safely',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Start Your Tour ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Safely', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Live arrival updates, property details, and a secure PIN to start once your agent arrives.',
         content: ClipRRect(
@@ -877,7 +923,13 @@ class _YourTourViewState extends State<YourTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'How Did This Event Go?',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'How Did This Event Go?',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Your feedback helps keep schedules accurate and events running smoothly.',
         content: ClipRRect(

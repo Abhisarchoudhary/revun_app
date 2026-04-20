@@ -8,6 +8,8 @@ import 'package:rypm_app/app_pages/chat/widgets/chat/channel_list_page.dart';
 import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class ChatView extends StatelessWidget {
@@ -83,7 +85,16 @@ class ChatViewBody extends StatelessWidget {
   List<OnboardingPageData> _chatOnboardingPages() {
     return [
       OnboardingPageData(
-        title: 'Chats In One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Chats',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Message agents, owners, tenants, or groups, right where the conversation belongs.',
         content: ClipRRect(
@@ -92,7 +103,16 @@ class ChatViewBody extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Clear Conversations',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Clear ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Conversations', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'See messages, voice notes, and transcripts, all in one place.',
         content: ClipRRect(
@@ -101,7 +121,16 @@ class ChatViewBody extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Connect & Talk',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Connect',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(text: ' & Talk', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Start chats, create groups, or schedule calls with the right people.',
         content: ClipRRect(
@@ -110,7 +139,16 @@ class ChatViewBody extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Incoming Call',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Incoming',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(text: ' Call', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Answer to start the conversation now, or decline and send a message instead.',
         content: ClipRRect(
@@ -119,16 +157,34 @@ class ChatViewBody extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'On a Call',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'On a ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Call', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'You’re connected. Use the controls below to manage the call.',
+            "You're connected. Use the controls below to manage the call.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('assets/tutorial/chat/5.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Meet Together, All at Once',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Meet Together, All at ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Once', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Join group calls with owners, tenants, or roommates to connect before making decisions.',
         content: ClipRRect(
@@ -137,7 +193,17 @@ class ChatViewBody extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Everything, Saved for Later',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Everything, ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(text: 'Saved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' for Later'),
+            ],
+          ),
+        ),
         description:
             'Recordings and transcripts are always available, so you can review conversations anytime.',
         content: ClipRRect(

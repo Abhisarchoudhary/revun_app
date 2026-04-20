@@ -347,7 +347,7 @@ class _WishlistListPageState extends State<WishlistListPage> {
                                         children: [
                                           Text(
                                             "Start saving properties to see them in All saved.\n"
-                                            "Once you’ve saved some, you can create wishlists\n"
+                                            "Once you've saved some, you can create wishlists\n"
                                             "to keep them organized.",
                                             style: AppTextStyleSU.regular16(
                                               AppColors.subTextColor,

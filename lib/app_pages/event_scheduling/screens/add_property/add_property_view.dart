@@ -222,7 +222,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                       Text(
                         (hasDetails)
                             ? "Your detail address"
-                            : "Let’s pin your location",
+                            : "Let's pin your location",
                         style: AppTextStyleSU.semiBold24(
                           AppColors.primaryText,
                           textHeight: 32 / 24,

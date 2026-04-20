@@ -703,7 +703,7 @@ class _CreditGeneratingDialog extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                "We’re generating your credit report now. This may take a moment. You can continue using the app in the meantime.",
+                                "We're generating your credit report now. This may take a moment. You can continue using the app in the meantime.",
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 1.25,
@@ -1128,7 +1128,7 @@ class _CreditGeneratingDialog extends StatelessWidget {
                         children: [
                           TextSpan(
                             text:
-                                "Once it’s ready, you’ll be notified and can\nview it in ",
+                                "Once it's ready, you'll be notified and can\nview it in ",
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 1.25,

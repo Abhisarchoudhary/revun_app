@@ -256,7 +256,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                         ),
                         24.verticalSpace,
                         // Text(
-                        //   "Landlord’s phone number",
+                        //   "Landlord's phone number",
                         //   style: AppTextStyleSU.regular16(
                         //     AppColors.subTextColor2,
                         //   ),
@@ -266,7 +266,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Landlord’s phone number",
+                                text: "Landlord's phone number",
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor2,
                                 ),
@@ -372,7 +372,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: "Landlord’s email",
+                                  text: "Landlord's email",
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                   ),

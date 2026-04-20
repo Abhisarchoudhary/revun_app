@@ -113,7 +113,7 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
                       ),
                       16.verticalSpace,
                       Text(
-                        'It seems like you don’t have any issues on \n the app',
+                        "It seems like you don't have any issues on \n the app",
                         textAlign: TextAlign.center,
                         style: AppTextStyleSU.regular16(AppColors.subTextColor),
                       ),
@@ -258,9 +258,7 @@ class _SupportRequestsScreenState extends State<SupportRequestsScreen> {
             16.verticalSpace,
             Text(
               category,
-              style: AppTextStyleSU.semiBold16(
-                AppColors.blueSegment,
-              )
+              style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
             ),
           ],
         ),

@@ -30,7 +30,7 @@ class DonnotMissTourWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Don’t miss your Tour",
+                    "Don't miss your Tour",
                     style: AppTextStyleSU.semiBold20(
                       AppColors.primaryText,
                       textHeight: 24 / 20,
@@ -53,7 +53,7 @@ class DonnotMissTourWidget extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "You’ll need to confirm the event after",
+                      text: "You'll need to confirm the event after",
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 16,
@@ -70,7 +70,7 @@ class DonnotMissTourWidget extends StatelessWidget {
                     ),
                     TextSpan(
                       text:
-                          "or your booking will be automatically canceled.\n\nWe’ll send you reminders via push notification and text (based on your settings). Just tap the link or confirm in the app to confirm your tour!",
+                          "or your booking will be automatically canceled.\n\nWe'll send you reminders via push notification and text (based on your settings). Just tap the link or confirm in the app to confirm your tour!",
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 16,

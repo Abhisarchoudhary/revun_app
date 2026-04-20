@@ -108,7 +108,7 @@ class ConfirmationDialog extends StatelessWidget {
                         ),
                       ),
                       TextSpan(
-                        text: "you won’t be able to edit it later.",
+                        text: "you won't be able to edit it later.",
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 20 / 16,

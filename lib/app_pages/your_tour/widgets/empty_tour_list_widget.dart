@@ -31,7 +31,7 @@ class _EmptyTourListWidget extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 40.w),
                 child: Text(
-                  "Looks like you haven’t scheduled any tours or consultations yet.\nLet’s get started and plan your next visit!",
+                  "Looks like you haven't scheduled any tours or consultations yet.\nLet's get started and plan your next visit!",
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(
                     AppColors.lightText,

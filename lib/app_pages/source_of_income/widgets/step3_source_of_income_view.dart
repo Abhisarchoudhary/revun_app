@@ -422,7 +422,7 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                   },
                                   labelWidget: RichText(
                                     text: TextSpan(
-                                      text: "Manager’s email",
+                                      text: "Manager's email",
                                       style: AppTextStyleSU.regular16(
                                         AppColors.subTextColor2,
                                       ),

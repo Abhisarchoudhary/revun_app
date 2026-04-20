@@ -147,7 +147,7 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
                               Padding(
                                 padding: EdgeInsets.fromLTRB(24, 0, 24, 24),
                                 child: Text(
-                                  "Good homes deserve great intros. We’re matching you with the best.",
+                                  "Good homes deserve great intros. We're matching you with the best.",
                                   textAlign: TextAlign.center,
                                   style: AppTextStyleSU.semiBold14(
                                     AppColors.primaryText,
@@ -233,7 +233,21 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
     const assetPath = 'assets/tutorial/schedule_tour';
     return [
       OnboardingPageData(
-        title: 'How Would You Like to Tour?',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'How Would You Like to ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Tour?',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Choose between an in-person tour or a virtual tour, based on what works best for you.',
         content: ClipRRect(
@@ -242,7 +256,25 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'We\'ll Match You',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'We\'ll ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Match',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' You',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'We\'ll match you with the right agent to make your tour smooth and easy.',
         content: ClipRRect(
@@ -251,7 +283,21 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Pick a Date',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Pick a ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Date',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Select a date and time that works best for your schedule.',
         content: ClipRRect(
@@ -260,7 +306,21 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Your Tour',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Review',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Your Tour',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review the location, time, and tour details before confirming your booking.',
         content: ClipRRect(
@@ -269,7 +329,21 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Get There Together',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Get There ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Together',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View directions, share your location, and stay coordinated so everyone arrives on time.',
         content: ClipRRect(
@@ -278,7 +352,25 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Your Scheduled Tours',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Scheduled',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Tours',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View all your scheduled tours and easily reschedule or cancel if needed.',
         content: ClipRRect(

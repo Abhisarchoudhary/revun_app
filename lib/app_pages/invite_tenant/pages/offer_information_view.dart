@@ -724,7 +724,7 @@ class _OfferInformationViewState extends State<OfferInformationView> with Ticker
                       ),
                       42.verticalSpace,
                       Text(
-                        "Tenants’ Documents",
+                        "Tenants' Documents",
                         style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       ),
                       32.verticalSpace,

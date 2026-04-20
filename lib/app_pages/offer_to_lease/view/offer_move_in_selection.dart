@@ -142,7 +142,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
     const assetPath = 'assets/tutorial/reserve';
     return [
       OnboardingPageData(
-        title: 'Make Your Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Make Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Choose the monthly rent you\'d like to offer for this home.',
         content: ClipRRect(
@@ -151,7 +163,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Add Your Income',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Add Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Income',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Share your income details so the owner can review your offer confidently.',
         content: ClipRRect(
@@ -160,7 +184,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Manage Occupants',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Manage',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Occupants',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Add everyone who will be living in the home and manage their details.',
         content: ClipRRect(
@@ -169,7 +205,23 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Add Occupants You Like',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Add ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Occupants',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' You Like',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Include roommates or occupants you\'ve already matched with.',
         content: ClipRRect(
@@ -178,7 +230,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Offer Details In One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Offer Details',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review your offer details, occupants, and key information before submitting.',
         content: ClipRRect(
@@ -187,7 +251,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Sign Your Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Sign',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Your Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Sign digitally to confirm and submit your offer securely.',
         content: ClipRRect(
@@ -196,7 +272,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Lease Details in One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Lease Details',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View lease terms, deposits, and next steps once your offer is accepted.',
         content: ClipRRect(
@@ -205,7 +293,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'You\'re in Control',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'You\'re in ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Control',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Place an offer with confidence. You can cancel or change your offer before it\'s accepted.',
         content: ClipRRect(

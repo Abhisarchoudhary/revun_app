@@ -415,7 +415,7 @@ class _RoommateDetailedProfilePageState
                   children: [
                     20.verticalSpace,
                     _buildRoommatePreferenceSection(
-                      "What’s your cleanliness level?",
+                      "What's your cleanliness level?",
                       [
                         "Office worker",
                         "Freelancer",
@@ -551,7 +551,7 @@ class _RoommateDetailedProfilePageState
                         ["None"],
                       ),
                       _buildRoommatePreferenceSection(
-                        "What’s your stance on smoking & substances?",
+                        "What's your stance on smoking & substances?",
                         ["Chill at home", "Go out", "Mix of both"],
                         ["Smoke outside only", "Vaping outside only"],
                       ),

@@ -151,7 +151,7 @@ class _TenantInsuranceOnboardingState extends State<TenantInsuranceOnboarding> {
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(24),color: Colors.white),
           child: Column(
             children: [
-              Text("Tenant’s Insurance",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
+              Text("Tenant's Insurance",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
               24.verticalSpace,
               Text("Discover unbeatable insurance deals in Canada—secure your coverage in just two minutes! Seriously!",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 20/16),textAlign: TextAlign.center,),
               24.verticalSpace,
