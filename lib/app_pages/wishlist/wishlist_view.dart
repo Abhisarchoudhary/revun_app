@@ -468,7 +468,7 @@ class _WishlistViewState extends State<WishlistView> {
                                                 fullWishList.first.count == 0,
                                             child: Text(
                                               "You need to save properties before you can create\n"
-                                              "a wishlist. Once you’ve saved some, you can\n"
+                                              "a wishlist. Once you've saved some, you can\n"
                                               "organize them into wishlists.",
                                               style: AppTextStyleSU.regular16(
                                                 AppColors.subTextColor,

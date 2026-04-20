@@ -180,7 +180,7 @@
 //                       borderRadius: BorderRadius.circular(12),
 //                     ),
 //                     child: const Text(
-//                       "Your ID Isn’t Fully Visible",
+//                       "Your ID Isn't Fully Visible",
 //                       textAlign: TextAlign.center,
 //                       style: TextStyle(color: Colors.black),
 //                     ),
@@ -748,7 +748,7 @@ class _IDVerificationViewState extends State<IDVerificationView>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "Your ID Isn’t Fully Visible",
+                                    "Your ID Isn't Fully Visible",
                                     textAlign: TextAlign.center,
                                     style: AppTextStyleSU.semiBold16(
                                       AppColors.textBlackColor,

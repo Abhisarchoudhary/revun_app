@@ -429,7 +429,7 @@ class _Dialog extends StatelessWidget {
                         ),
                         TextSpan(
                           text:
-                              " you’ll receive a push notification and text reminder based on your app settings.",
+                              " you'll receive a push notification and text reminder based on your app settings.",
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                             textHeight: 20 / 16,

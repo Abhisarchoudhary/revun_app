@@ -32,7 +32,7 @@ class YouAreVerifiedView extends StatelessWidget {
             48.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "You’re ",
+                text: "You're ",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 children: [
                   TextSpan(
@@ -80,7 +80,7 @@ class YouAreVerifiedView extends StatelessWidget {
             ),
             32.verticalSpace,
             Text(
-              "Your identity has been successfully verified. You’re all set for your upcoming tour and next steps.",
+              "Your identity has been successfully verified. You're all set for your upcoming tour and next steps.",
               style: AppTextStyleSU.regular16(
                 AppColors.textBlackColor,
                 textHeight: 1.55,

@@ -130,7 +130,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
 
     return [
       OnboardingPageData(
-        title: 'Maintenance Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Maintenance ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Overview',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View all your maintenance requests and track their status from start to finish.',
         content: ClipRRect(
@@ -139,7 +153,25 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'Tell Us What\'s Wrong',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Easy ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Request',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Repair',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Describe the issue and add photos or video. AI reviews your request and routes it correctly.',
         content: ClipRRect(
@@ -148,7 +180,25 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'We Review Your Request',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'AI ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Analyzes',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' All Requests',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Your request is reviewed automatically to understand the issue and urgency.',
         content: ClipRRect(
@@ -157,7 +207,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'Scope of Work',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Scope',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' of Work',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'See what work is needed, estimated time, and any important details before scheduling.',
         content: ClipRRect(
@@ -166,7 +230,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'Schedule a Technician',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Schedule',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' a Technician',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Choose a time that works for you and book the technician easily.',
         content: ClipRRect(
@@ -175,7 +253,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'On the Way',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Serviceman ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'on the Way',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Track the technician\'s route and share your location so everyone arrives on time.',
         content: ClipRRect(
@@ -184,7 +276,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'After the Work Is Done',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'After the Work is ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Done',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review before-and-after photos and notes once the issue is resolved.',
         content: ClipRRect(
@@ -193,7 +299,21 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
         ),
       ),
       OnboardingPageData(
-        title: 'Rate the Service',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Rate',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' the Service',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review before-and-after photos and notes once the issue is resolved.',
         content: ClipRRect(

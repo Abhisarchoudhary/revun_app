@@ -777,7 +777,19 @@ class _DocumentsViewState extends State<DocumentsView> {
     const assetPath = 'assets/tutorial/documents_vault';
     return [
       OnboardingPageData(
-        title: 'Your Secure Digital Safe',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Your Secure ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Digital Safe',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'All your rental documents in one secure place. Everything is encrypted and easy to access.',
         content: ClipRRect(
@@ -786,7 +798,19 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Upload Docs',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Upload ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Documents',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Upload documents using your camera, photo library, or files. Clear steps to help guide you.',
         content: ClipRRect(
@@ -795,7 +819,19 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Choose How To Verify',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Choose How To ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Verify',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Select the document type you want to upload to get verified quickly and securely.',
         content: ClipRRect(
@@ -804,7 +840,19 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Simple Identity Verification',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Simple Identity ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Upload a government ID to confirm your identity and build trust with property owners.',
         content: ClipRRect(
@@ -813,7 +861,19 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'ID Verification',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'ID ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Your ID is checked for accuracy, validity, and matching details to ensure everything is correct.',
         content: ClipRRect(
@@ -822,7 +882,19 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Built-In Credit Report',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Built-In ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Credit Report',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View your credit report instantly. Your score and details are securely pulled.',
         content: ClipRRect(
@@ -831,7 +903,23 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Proof of Income Made Easy',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Proof of ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Income',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Made Easy',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Verify your income once and reuse it for future rental applications with one click.',
         content: ClipRRect(

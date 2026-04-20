@@ -298,12 +298,12 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                  const SizedBox(height: 16),
 
                  Text(
-                   "I’m 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I’m looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment.",
+                   "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment.",
                    style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.4),
                  ),
                  16.verticalSpace,
                  Text(
-                   "I’d describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I’m respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.",
+                   "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.",
                    style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.4),
                  ),
                  16.verticalSpace,

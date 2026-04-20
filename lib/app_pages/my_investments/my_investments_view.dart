@@ -304,7 +304,23 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
 
     return [
       OnboardingPageData(
-        title: 'Your Investment, At a Glance',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Investment',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ', At a Glance',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'See all your properties in one place. Track occupancy, activity, and performance.',
         content: ClipRRect(
@@ -313,7 +329,19 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Edit Your Unit, Anytime',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Edit',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Your Unit, Anytime',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Update your unit details, pricing, features, and information whenever you need.',
         content: ClipRRect(
@@ -322,7 +350,19 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Scheduled Tours',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Scheduled',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Tours',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View upcoming showings, who is attending, and when each tour is happening.',
         content: ClipRRect(
@@ -331,7 +371,13 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Offers & Approvals',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Offers & Approvals',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Review new offers, see their status, and respond before they expire.',
         content: ClipRRect(
@@ -340,7 +386,19 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Maintenance Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Maintenance',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Overview',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Track all maintenance requests by priority and status, from submission to completion.',
         content: ClipRRect(
@@ -349,7 +407,23 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Your Financial Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Financial',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Overview',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'See how much you earned, what was spent, and what remains. Tap a month for details.',
         content: ClipRRect(
@@ -358,7 +432,19 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Guarantee Your Rent',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Guarantee',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Your Rent',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Protect your rental income with coverage for missed rent and property damage.',
         content: ClipRRect(
@@ -367,7 +453,23 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         ),
       ),
       OnboardingPageData(
-        title: 'All Services in One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'All ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Services',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Access property management, tenant placement, maintenance, insurance, and more.',
         content: ClipRRect(

@@ -51,7 +51,7 @@ class _AllSetDialog extends StatelessWidget {
                   ),
                   20.verticalSpace,
                   Text(
-                    "We’ve Confirmed your Event of—",
+                    "We've Confirmed your Event of—",
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular14(AppColors.primaryText),
                   ),

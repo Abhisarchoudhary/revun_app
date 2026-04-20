@@ -1158,7 +1158,7 @@ class _LoginViewState extends State<LoginView> {
                   },
                   child: Text.rich(
                     TextSpan(
-                      text: "Don’t have an account? ",
+                      text: "Don't have an account? ",
                       style: AppTextStyleSU.regular16(
                         AppColors.secondaryText,
                         textHeight: 1.20,

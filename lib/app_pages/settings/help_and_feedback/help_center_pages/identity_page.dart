@@ -94,7 +94,7 @@ class IdentityPage extends StatelessWidget {
                 text: "government-issued ID ",
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: "(Driver’s License, Passport, or PR Card)."),
+              const TextSpan(text: "(Driver's License, Passport, or PR Card)."),
             ]),
 
             _buildNumberedStep(3, [

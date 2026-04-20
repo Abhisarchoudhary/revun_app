@@ -30,7 +30,7 @@ class TermsOfUseScreen extends StatelessWidget {
             _buildTocItem("3. Your account"),
             _buildTocItem("4. Payments & The \"No Surprises\" Rule"),
             _buildTocItem("5. Our Community Rules (User Conduct)"),
-            _buildTocItem("6. What We Aren’t Responsible For"),
+            _buildTocItem("6. What We Aren't Responsible For"),
 
             24.verticalSpace,
 
@@ -38,7 +38,7 @@ class TermsOfUseScreen extends StatelessWidget {
             _buildSectionTitle("1. The Agreement"),
             20.verticalSpace,
             Text(
-              "By using HomeSwipe, you’re joining the Royal York community. If you don’t agree to these rules, please don’t use the app.",
+              "By using HomeSwipe, you're joining the Royal York community. If you don't agree to these rules, please don't use the app.",
               style: AppTextStyleSU.regular16(
                 AppColors.primaryColor,
               ).copyWith(height: 1.4),
@@ -67,11 +67,11 @@ class TermsOfUseScreen extends StatelessWidget {
             _buildBoldBulletPoint("Be Honest", "Use your real name and info."),
             _buildBoldBulletPoint(
               "Be Secure",
-              "Don’t share your password. You are responsible for what happens on your account.",
+              "Don't share your password. You are responsible for what happens on your account.",
             ),
             _buildBoldBulletPoint(
               "Verification",
-              "We may pause your account if we can’t verify your ID. Safety first.",
+              "We may pause your account if we can't verify your ID. Safety first.",
             ),
             20.verticalSpace,
 
@@ -80,7 +80,7 @@ class TermsOfUseScreen extends StatelessWidget {
             20.verticalSpace,
             _buildBoldBulletPoint(
               "Tools",
-              "We use Stripe and Plaid. By linking your bank, you’re giving us the \"thumbs up\" to move money for rent or repairs.",
+              "We use Stripe and Plaid. By linking your bank, you're giving us the \"thumbs up\" to move money for rent or repairs.",
             ),
             _buildBoldBulletPoint(
               "Fees",
@@ -117,8 +117,8 @@ class TermsOfUseScreen extends StatelessWidget {
             ),
             20.verticalSpace,
 
-            // --- 6. What We Aren’t Responsible For ---
-            _buildSectionTitle("6. What We Aren’t Responsible For"),
+            // --- 6. What We Aren't Responsible For ---
+            _buildSectionTitle("6. What We Aren't Responsible For"),
             20.verticalSpace,
             Text(
               "Technology isn't perfect. We aren't liable for:",

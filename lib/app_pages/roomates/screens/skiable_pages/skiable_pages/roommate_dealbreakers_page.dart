@@ -70,7 +70,7 @@ class _RoommateDealbreakersPageState extends State<RoommateDealbreakersPage> {
             // Hero Image
             HeroImageOverlay(
               imagePath: ImagePath.roommatePreferencesImage11,
-              text: "Let’s check your roommate vibe",
+              text: "Let's check your roommate vibe",
               blurIntensity: 15,
               height: 220,
             ),

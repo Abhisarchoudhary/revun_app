@@ -133,7 +133,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                   child: RichText(
                     text: TextSpan(
                       text:
-                          "Review the tenant’s offer below and make your changes. You can counter the ",
+                          "Review the tenant's offer below and make your changes. You can counter the ",
                       style: AppTextStyleSU.regular16(
                         AppColors.secondaryText,
                       ).copyWith(height: 1.5),
@@ -330,7 +330,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                   border: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.only(left: 12.w, bottom: 11.h),
-                  hintText: "Enter the rent you’re offering",
+                  hintText: "Enter the rent you're offering",
                   hintStyle: AppTextStyleSU.regular18(
                     AppColors.activeBorderColor,
                   ),
@@ -370,7 +370,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                 controller: controller,
                 style: AppTextStyleSU.regular18(AppColors.primaryColor),
                 decoration: InputDecoration(
-                  hintText: "Select the date you’re offering",
+                  hintText: "Select the date you're offering",
                   hintStyle: AppTextStyleSU.regular18(
                     AppColors.activeBorderColor,
                   ),
@@ -528,7 +528,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
               border: border,
               focusedBorder: border,
               hintText:
-                  "Add anything you’d like changed, added,\nor removed from the tenant’s offer\n(optional).",
+                  "Add anything you'd like changed, added,\nor removed from the tenant's offer\n(optional).",
               hintStyle: AppTextStyleSU.regular16(
                 AppColors.activeBorderColor,
               ).copyWith(height: 1.2),

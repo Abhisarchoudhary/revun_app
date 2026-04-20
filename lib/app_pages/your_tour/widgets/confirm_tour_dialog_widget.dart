@@ -47,7 +47,7 @@ class ConfirmTourDialogWidget extends StatelessWidget {
                       children: [
                         TextSpan(
                           text:
-                              "For everyone’s safety, identity verification is required.",
+                              "For everyone's safety, identity verification is required.",
                           style: AppTextStyleSU.regular20(
                             AppColors.primaryText,
                             textHeight: 1.20,

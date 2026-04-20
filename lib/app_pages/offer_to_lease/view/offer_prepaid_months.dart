@@ -1,0 +1,188 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
+import 'package:rypm_app/utils/image_path.dart';
+
+import 'offer_additional_notes.dart';
+
+class OfferPrepaidMonths extends StatefulWidget {
+  const OfferPrepaidMonths({super.key});
+
+  @override
+  State<OfferPrepaidMonths> createState() => _OfferPrepaidMonthsState();
+}
+
+class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
+  TextEditingController amountController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    final hasValue = amountController.text.isNotEmpty;
+
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        titleText: "Offer to Lease",
+        iconHeight: 40,
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+          child: Row(
+            children: [
+              Expanded(
+                child: AppCommonButtonContainer(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const OfferAdditionalNotes(),
+                      ),
+                    );
+                  },
+                  text: "Skip & Continue",
+                  height: 50.h,
+                  backgroundColor: Colors.transparent,
+                  borderColor: Colors.transparent,
+                  textColor:
+                      hasValue
+                          ? AppColors.disableButtonColor
+                          : AppColors.newPrimaryColor,
+                  fontStyle: AppTextStyleSU.regular18(
+                    hasValue
+                        ? AppColors.disableButtonColor
+                        : AppColors.newPrimaryColor,
+                  ),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+              16.horizontalSpace,
+              SizedBox(
+                width: 173.w,
+                child: AppCommonButtonContainer(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const OfferAdditionalNotes(),
+                      ),
+                    );
+                  },
+                  text: "Confirm",
+                  height: 50.h,
+                  isDisabled: !hasValue,
+                  borderRadius: BorderRadius.circular(16.r),
+                  fontStyle: AppTextStyleSU.semiBold18(
+                    hasValue ? Colors.white : AppColors.disableButtonTextColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: RichText(
+                text: TextSpan(
+                  text: "Optional Prepaid ",
+                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: "Months",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Image.asset(
+              "assets/images/prepaid_months.png",
+              height: 280.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 32.h, 16.w, 0),
+              child: Text(
+                "Prepay Additional Months",
+                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+              child: Text(
+                "Prepaid months are applied at the end of your lease term. (Separate from first & last month's rent.)\n\nThis step is optional and based on your preference.",
+                style: AppTextStyleSU.regular16(
+                  AppColors.secondaryText,
+                  textHeight: 1.2,
+                ).copyWith(letterSpacing: -0.5),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.r),
+                  border: Border.all(
+                    color: AppColors.fieldBorderColor,
+                    width: 1.5,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      "CA  ",
+                      style: AppTextStyleSU.regular18(AppColors.subTextColor),
+                    ),
+                    4.horizontalSpace,
+                    Expanded(
+                      child: TextField(
+                        controller: amountController,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          DollarThousandFormatter(),
+                        ],
+                        style: AppTextStyleSU.regular20(AppColors.primaryText),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          hintText: "\$0",
+                          hintStyle: AppTextStyleSU.regular20(
+                            AppColors.activeBorderColor,
+                          ),
+                          isDense: true,
+                          contentPadding: EdgeInsets.symmetric(vertical: 8.h),
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                    ),
+                    Icon(
+                      Icons.keyboard_arrow_down,
+                      size: 20.w,
+                      color: AppColors.primaryText,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

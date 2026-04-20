@@ -71,7 +71,7 @@ class _MeetYourWayViewState extends State<MeetYourWayView> {
             16.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Let’s meet – ",
+                text: "Let's meet – ",
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(

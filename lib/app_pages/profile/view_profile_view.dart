@@ -224,7 +224,7 @@ class ViewProfileView extends StatelessWidget {
         16.verticalSpace,
         // Bio text
         Text(
-          "I’m 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appre....",
+          "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appre....",
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             textHeight: 24 / 16,

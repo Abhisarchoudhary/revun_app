@@ -115,7 +115,21 @@ class SettingsPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/settings';
     return [
       OnboardingPageData(
-        title: 'Get instant help',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Get Instant ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Help',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'You can get the answers to your questions instantly through FAQs.',
         content: ClipRRect(
@@ -124,7 +138,21 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'One step at a time',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'One Step ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'at a Time',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Our guided FAQs will help you solve any problems you have on app.',
         content: ClipRRect(
@@ -133,7 +161,21 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Your feedback is important',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Your Feedback is ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Important',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'We conduct occasional feedback surveys to understand your needs & problems.',
         content: ClipRRect(
@@ -142,7 +184,21 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Personalized help',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Personalized',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Help',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Get help from our customer care team on any questions you have.',
         content: ClipRRect(
@@ -151,7 +207,21 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Disputes are resolved',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Disputes are ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Resolved',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Resolving disputes is extremely important to us. Feel free to lodge one & we will back you!',
         content: ClipRRect(
@@ -160,7 +230,21 @@ class SettingsPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Track your case',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Track',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Your Case',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Everything you need to know about your dispute case, status, case ID, case manager, and more.',
         content: ClipRRect(

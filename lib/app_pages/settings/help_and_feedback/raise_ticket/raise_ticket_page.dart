@@ -40,7 +40,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
 
   static const List<String> _issueTypes = [
     "App technical glitches or login errors",
-    "I couldn’t find what I was looking for",
+    "I couldn't find what I was looking for",
     "ID verification or account access",
     "Payment, rent, or payout discrepancies",
     "Unresolved maintenance or vendor issues",

@@ -83,7 +83,7 @@ class _RoommateVibeStep2PageState extends State<RoommateSmokingHabitsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "What’s your stance on smoking & substances?",
+                    "What's your stance on smoking & substances?",
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryText,
                       textHeight: 24 / 18,

@@ -72,7 +72,7 @@ class PrivacyCookiesScreen extends StatelessWidget {
             ),
             _buildBulletPoint(
               "Geolocation",
-              "Your precise location, but only when you’re using features like \"Find Properties Near Me\" and with your permission.",
+              "Your precise location, but only when you're using features like \"Find Properties Near Me\" and with your permission.",
             ),
             _buildBulletPoint(
               "Inferences",

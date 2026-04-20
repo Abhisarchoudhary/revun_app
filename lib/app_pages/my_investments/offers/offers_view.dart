@@ -117,7 +117,19 @@ class _OffersViewState extends State<OffersView> {
     const assetPath = 'assets/tutorial/offers';
     return [
       OnboardingPageData(
-        title: 'Time-Sensitive Offers',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Time-Sensitive ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Offers',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review incoming offers, see key details, and respond before they expire.',
         content: ClipRRect(
@@ -126,7 +138,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Offers',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Review',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Offers',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Compare rent, move-in dates, and terms side by side to make an informed decision.',
         content: ClipRRect(
@@ -135,7 +159,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Lease Info Organized',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Lease Info',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Organized',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View tenant details, occupants, and documents in one clear place.',
         content: ClipRRect(
@@ -144,7 +180,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Decline or Counter',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Decline or ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Counter',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Decline an offer or send a counter with updated rent, terms, or dates.',
         content: ClipRRect(
@@ -153,7 +201,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Counter an Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Counter',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' an Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Adjust rent, move-in date, or conditions and send a counter offer instantly.',
         content: ClipRRect(
@@ -162,7 +222,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Flexible Signature',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Flexible ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Signature',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Sign electronically using a secure and legally valid digital signature.',
         content: ClipRRect(
@@ -171,7 +243,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Signing the Deal',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Signing the ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Deal',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Once accepted, all parties can review and sign digitally in one flow.',
         content: ClipRRect(
@@ -180,7 +264,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Government ID',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Review',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Government ID',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Confirm tenant identity with verified government-issued ID.',
         content: ClipRRect(
@@ -189,7 +285,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'ID Verification',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'ID ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'ID details are checked for accuracy and authenticity, matching extraction.',
         content: ClipRRect(
@@ -198,7 +306,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Credit Report',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Review ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Credit Report',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review the tenant\'s credit score to assess financial reliability.',
         content: ClipRRect(
@@ -207,7 +327,19 @@ class _OffersViewState extends State<OffersView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Rental Protection',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Rental ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Protection',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Protect your property, income, and peace of mind with rental protection.',
         content: ClipRRect(

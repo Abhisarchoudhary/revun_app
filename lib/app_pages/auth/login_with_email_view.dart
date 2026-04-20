@@ -98,7 +98,7 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                     children: [
                       24.verticalSpace,
                       // Text(
-                      //   'What’s your email address?',
+                      //   'What's your email address?',
                       //   textAlign: TextAlign.left,
                       //   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       // ),

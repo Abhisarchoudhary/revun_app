@@ -30,6 +30,7 @@ class SignUpEmailView extends StatefulWidget {
 class _SignUpEmailViewState extends State<SignUpEmailView> {
   String currentOtp = '';
   final TextEditingController emailController = TextEditingController();
+
   @override
   void initState() {
     context.read<AuthCubit>().onEmailChanged("");
@@ -112,7 +113,7 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                       ),
                       4.verticalSpace,
                       Text(
-                        ' You’ll need to confirm this email later',
+                        " You'll need to confirm this email later",
                         textAlign: TextAlign.left,
                         style: AppTextStyleSU.regular14(
                           AppColors.lightText,

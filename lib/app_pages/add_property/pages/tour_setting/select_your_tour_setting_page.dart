@@ -193,7 +193,7 @@ class _SelectYourTourSettingPageState extends State<SelectYourTourSettingPage> {
                                           ],
                                         ),
                                         Text(
-                                          "1 Month’s rent",
+                                          "1 Month's rent",
                                           style: AppTextStyleSU.semiBold16(
                                             AppColors.textWhiteColor,
                                             textHeight: 22 / 16,

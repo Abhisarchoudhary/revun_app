@@ -413,7 +413,19 @@ class _ToursViewState extends State<ToursView> {
 
     return [
       OnboardingPageData(
-        title: 'Like What You See',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Like',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' What You See',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description: 'Like tours to get more homes that match your style.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
@@ -421,7 +433,19 @@ class _ToursViewState extends State<ToursView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Book Tours Instantly',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Book',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Tours Instantly',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Schedule a tour or reserve a unit while browsing through tours.',
         content: ClipRRect(
@@ -430,7 +454,19 @@ class _ToursViewState extends State<ToursView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Swipe To Discover',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Swipe',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' to Discover',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Browse tours by swiping to explore available homes nearby.',
         content: ClipRRect(
@@ -439,7 +475,19 @@ class _ToursViewState extends State<ToursView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Share With Others',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Share',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' with Others',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Share tours with friends, family, or anyone helping you decide.',
         content: ClipRRect(
@@ -448,7 +496,19 @@ class _ToursViewState extends State<ToursView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Save Your Favorites',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Save',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Your Favorites',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description: 'Save tours and organize them so you can come back later.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
@@ -456,7 +516,19 @@ class _ToursViewState extends State<ToursView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Saved Tours & Homes',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Saved',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Tours & Homes',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description: 'Keep all your saved tours and properties in one place.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
