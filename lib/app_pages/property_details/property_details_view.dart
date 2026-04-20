@@ -2565,7 +2565,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                 );
                               } else {
                                 NavigationService.navigateTo(
-                                  AppRoutes.offerMoveInSelectionView,
+                                  AppRoutes.reserveRoleSelectionView,
                                 );
                                 // context.read<TenantInformationCubit>().init();
                                 // Navigator.push(

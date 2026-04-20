@@ -1,0 +1,204 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
+
+class AgentDetailsView extends StatefulWidget {
+  final String userRole;
+
+  const AgentDetailsView({super.key, required this.userRole});
+
+  @override
+  State<AgentDetailsView> createState() => _AgentDetailsViewState();
+}
+
+class _AgentDetailsViewState extends State<AgentDetailsView> {
+  String? selectedOption; // 'yes' or 'no'
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        titleText: "Agent Details",
+        iconHeight: 40,
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  24.verticalSpace,
+                  RichText(
+                    text: TextSpan(
+                      text: "Are You Working With An ",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.primaryText,
+                      ).copyWith(height: 1.3),
+                      children: [
+                        TextSpan(
+                          text: "Agent?",
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.newPrimaryColor,
+                          ).copyWith(height: 1.3),
+                        ),
+                      ],
+                    ),
+                  ),
+                  24.verticalSpace,
+                  Text(
+                    "Let us know if an agent is helping you with this reservation.",
+                    style: AppTextStyleSU.regular16(AppColors.textSecondary),
+                  ),
+                  32.verticalSpace,
+                  _OptionCard(
+                    title: "Yes, I'm working with an agent",
+                    description:
+                        "Search for your agent and add them to this reservation.",
+                    isSelected: selectedOption == 'yes',
+                    onTap: () => setState(() => selectedOption = 'yes'),
+                  ),
+                  16.verticalSpace,
+                  _OptionCard(
+                    title: "No, I'm not working with an agent",
+                    description:
+                        "No problem. We'll guide you through the reservation and application process step by step.",
+                    isSelected: selectedOption == 'no',
+                    onTap: () => setState(() => selectedOption = 'no'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+            child: AppCommonButtonContainer(
+              onPressed: () {
+                if (selectedOption == 'yes') {
+                  NavigationService.navigateTo(
+                    AppRoutes.findYourAgentView,
+                    arguments: {'userRole': widget.userRole},
+                  );
+                } else {
+                  NavigationService.navigateTo(
+                    AppRoutes.offerMoveInSelectionView,
+                    arguments: {'userRole': widget.userRole},
+                  );
+                }
+              },
+              text: "Continue",
+              isDisabled: selectedOption == null,
+              borderRadius: BorderRadius.circular(16.r),
+              height: 50.h,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OptionCard extends StatelessWidget {
+  final String title;
+  final String description;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _OptionCard({
+    required this.title,
+    required this.description,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color:
+              isSelected
+                  ? AppColors.newPrimaryColor.withOpacity(0.04)
+                  : Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color:
+                isSelected
+                    ? AppColors.newPrimaryColor
+                    : AppColors.fieldBorderColor,
+            width: isSelected ? 2 : 1.5,
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _RadioIndicator(isSelected: isSelected),
+            16.horizontalSpace,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                  8.verticalSpace,
+                  Text(
+                    description,
+                    style: AppTextStyleSU.regular14(
+                      AppColors.subTextColor,
+                    ).copyWith(height: 1.2),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RadioIndicator extends StatelessWidget {
+  final bool isSelected;
+
+  const _RadioIndicator({required this.isSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 24.w,
+      height: 24.h,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.newPrimaryColor, width: 2),
+        color: Colors.white,
+      ),
+      child:
+          isSelected
+              ? Center(
+                child: Container(
+                  width: 12.w,
+                  height: 12.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.newPrimaryColor,
+                  ),
+                ),
+              )
+              : null,
+    );
+  }
+}

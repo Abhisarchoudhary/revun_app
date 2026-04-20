@@ -25,6 +25,7 @@ class OfferRentSelection extends StatefulWidget {
 
 class _OfferRentSelectionState extends State<OfferRentSelection> {
   TextEditingController priceController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,9 +50,18 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                   AppDialogLoader.hide();
                 }
                 print("priceController ==> ${priceController.text}");
-                if(data != null) {
-                  if(data.data?.sourceOfIncome?.isNotEmpty == true) {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => SourceOfIncomeSelectionPage(sourceOfIncomeList: data?.data?.sourceOfIncome??[],),));
+                if (data != null) {
+                  if (data.data?.sourceOfIncome?.isNotEmpty == true) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => SourceOfIncomeSelectionPage(
+                              sourceOfIncomeList:
+                                  data?.data?.sourceOfIncome ?? [],
+                            ),
+                      ),
+                    );
                     // NavigationService.navigateTo(AppRoutes.sourceOfIncomeSelectionPage);
                   } else {
                     NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
@@ -76,10 +86,7 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
           10.verticalSpace,
           Padding(
             padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
-            child: StepIndicator(
-              index: 2,
-              totalSteps: 5,
-            ),
+            child: StepIndicator(index: 2, totalSteps: 5),
           ),
         ],
       ),
@@ -98,7 +105,9 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                   children: [
                     TextSpan(
                       text: " offer!",
-                      style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
                     ),
                   ],
                 ),
@@ -113,13 +122,25 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
             16.verticalSpace,
             Padding(
               padding: EdgeInsets.all(16),
-              child: Text("Enter the monthly rent you’d like to offer for this home.",style: AppTextStyleSU.semiBold18(AppColors.primaryText,textHeight: 22/18),),
+              child: Text(
+                "Enter the monthly rent you’d like to offer for this home.",
+                style: AppTextStyleSU.semiBold18(
+                  AppColors.primaryText,
+                  textHeight: 22 / 18,
+                ),
+              ),
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: MyAccountTextField(
                 labelTextSize: 16,
-                labelWidget: Text("Recent offer range for similar units: \nCA \$1,600–\$1,750.",style: AppTextStyleSU.regular16(AppColors.secondaryText,textHeight: 22/16),),
+                labelWidget: Text(
+                  "Recent offer range for similar units: \nCA \$1,600–\$1,750.",
+                  style: AppTextStyleSU.regular16(
+                    AppColors.secondaryText,
+                    textHeight: 22 / 16,
+                  ),
+                ),
                 // labelText: "Recent offer range for similar units: \nCA \$1,600–\$1,750.",
                 labelSpace: 16.verticalSpace,
                 hintText: "\$1,650",
@@ -133,14 +154,22 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                   height: 24.h,
                   width: 40.w,
                   child: Center(
-                    child: Text("CA",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
+                    child: Text(
+                      "CA",
+                      style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                    ),
                   ),
                 ),
                 suffixIcon: SizedBox(
                   height: 24.h,
                   width: 120.w,
                   child: Center(
-                    child: Text("Asking Price",style: AppTextStyleSU.regular16(AppColors.activeBorderColor),),
+                    child: Text(
+                      "Asking Price",
+                      style: AppTextStyleSU.regular16(
+                        AppColors.activeBorderColor,
+                      ),
+                    ),
                   ),
                 ),
                 onChanged: (value) => setState(() {}),

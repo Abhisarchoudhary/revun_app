@@ -58,7 +58,7 @@ class AppCommonButtonContainer extends StatelessWidget {
             color:
                 isDisabled
                     ? AppColors.disableButtonColor
-                    : backgroundColor ?? Theme.of(context).primaryColor,
+                    : backgroundColor ?? AppColors.newPrimaryColor,
             border: Border.all(
               color: borderColor ?? AppColors.textWhiteColor,
               width: borderWidth ?? 1.0,
