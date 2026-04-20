@@ -594,7 +594,7 @@ class _BankStatementsCameraViewState extends State<BankStatementsCameraView>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Your document isn’t fully visible",
+                                  "Your document isn't fully visible",
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
                                   ),

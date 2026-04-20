@@ -42,7 +42,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
             null) {
       return Scaffold(
         appBar: CommonAppbar(
-          title: "Government ID’s",
+          title: "Government ID's",
           leading: InkWell(
             onTap: () {
               Navigator.pop(context);

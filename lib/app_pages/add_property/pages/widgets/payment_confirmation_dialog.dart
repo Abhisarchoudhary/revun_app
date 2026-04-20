@@ -91,7 +91,7 @@ class PaymentConfirmationDialog extends StatelessWidget {
                             ),
                             TextSpan(
                               text:
-                                  " you'll receive a push notification and a text reminder—based on your app settings—to make sure you’re all set!",
+                                  " you'll receive a push notification and a text reminder—based on your app settings—to make sure you're all set!",
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 20 / 16,

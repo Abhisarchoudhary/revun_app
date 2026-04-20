@@ -626,7 +626,7 @@ class _PersonalInformationAdultsFormState
                     ),
                     16.verticalSpace,
                     Text(
-                      widget.isFromAddAdult ? "This occupant will receive a link to securely fill out their details. We’ll notify you once the occupant completes their information." :"Unlock your full report today and discover where you stand—your report is 100% yours to use anytime.",
+                      widget.isFromAddAdult ? "This occupant will receive a link to securely fill out their details. We'll notify you once the occupant completes their information." :"Unlock your full report today and discover where you stand—your report is 100% yours to use anytime.",
                       style: AppTextStyleSU.regular16(
                         AppColors.lightText,
                         textHeight: 1.4,

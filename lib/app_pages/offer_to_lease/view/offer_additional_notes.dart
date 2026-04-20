@@ -1,0 +1,165 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+
+import 'offer_deadline.dart';
+
+class OfferAdditionalNotes extends StatefulWidget {
+  const OfferAdditionalNotes({super.key});
+
+  @override
+  State<OfferAdditionalNotes> createState() => _OfferAdditionalNotesState();
+}
+
+class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
+  TextEditingController notesController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    final hasValue = notesController.text.isNotEmpty;
+
+    return Scaffold(
+      appBar: AppBarCommon(
+        assetPath: ImagePath.backThemeIcon,
+        titleText: "Offer to Lease",
+        iconHeight: 40,
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+          child: Row(
+            children: [
+              Expanded(
+                child: AppCommonButtonContainer(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const OfferDeadline(),
+                      ),
+                    );
+                  },
+                  text: "Skip & Continue",
+                  height: 50.h,
+                  backgroundColor: Colors.transparent,
+                  borderColor: Colors.transparent,
+                  textColor:
+                      hasValue
+                          ? AppColors.disableButtonColor
+                          : AppColors.newPrimaryColor,
+                  fontStyle: AppTextStyleSU.regular18(
+                    hasValue
+                        ? AppColors.disableButtonColor
+                        : AppColors.newPrimaryColor,
+                  ),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+              16.horizontalSpace,
+              SizedBox(
+                width: 173.w,
+                child: AppCommonButtonContainer(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const OfferDeadline(),
+                      ),
+                    );
+                  },
+                  text: "Confirm",
+                  height: 50.h,
+                  isDisabled: !hasValue,
+                  borderRadius: BorderRadius.circular(16.r),
+                  fontStyle: AppTextStyleSU.semiBold18(
+                    hasValue ? Colors.white : AppColors.disableButtonTextColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: RichText(
+                text: TextSpan(
+                  text: "Additional ",
+                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: "Notes",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Image.asset(
+              "assets/images/additional_notes.png",
+              height: 280.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 32.h, 16.w, 0),
+              child: Text(
+                "Requests",
+                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+              child: Container(
+                height: 126.h,
+                padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.r),
+                  border: Border.all(
+                    color: AppColors.fieldBorderColor,
+                    width: 1.5,
+                  ),
+                ),
+                child: TextField(
+                  controller: notesController,
+                  maxLines: null,
+                  expands: true,
+                  textAlignVertical: TextAlignVertical.top,
+                  style: AppTextStyleSU.regular16(
+                    AppColors.primaryText,
+                    textHeight: 20 / 16,
+                  ),
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    hintText:
+                        "Add any requests or details (optional).\n\nExample: paint the walls, clean the home, add new blinds, or fix small items.",
+                    hintStyle: AppTextStyleSU.regular16(
+                      AppColors.activeBorderColor,
+                      textHeight: 20 / 16,
+                    ),
+                    hintMaxLines: 5,
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

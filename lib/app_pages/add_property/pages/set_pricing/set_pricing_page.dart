@@ -42,7 +42,7 @@ class _SetPricingPageState extends State<SetPricingPage> {
             children: [
               8.verticalSpace,
               Text(
-                "Now, Let’s set your\nproperty price",
+                "Now, Let's set your\nproperty price",
                 style: AppTextStyleSU.semiBold24(
                   AppColors.primaryColor,
                   textHeight: 32 / 24,

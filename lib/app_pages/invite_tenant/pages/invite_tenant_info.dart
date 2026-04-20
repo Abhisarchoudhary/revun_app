@@ -97,7 +97,7 @@ class InviteTenantInfo extends StatelessWidget {
                           children: [
                             TextSpan(
                               text:
-                                  " live in the unit under a tenant’s responsibility but have no legal or financial obligations.",
+                                  " live in the unit under a tenant's responsibility but have no legal or financial obligations.",
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 1.25,
@@ -116,7 +116,7 @@ class InviteTenantInfo extends StatelessWidget {
                 ),
                 16.verticalSpace,
                 Text(
-                  "To add a tenant, do so now—they’ll be responsible for:",
+                  "To add a tenant, do so now—they'll be responsible for:",
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 1.25,

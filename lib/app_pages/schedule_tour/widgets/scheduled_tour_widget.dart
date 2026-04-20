@@ -380,7 +380,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                     textAlign: TextAlign.center,
                                     text: TextSpan(
                                       text:
-                                          "Don’t miss out - these similar listings ",
+                                          "Don't miss out - these similar listings ",
                                       style: AppTextStyleSU.semiBold17(
                                         AppColors.textWhiteColor,
                                         textHeight: 24 / 20,
@@ -388,7 +388,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
                                       children: [
                                         TextSpan(
                                           text:
-                                              "could be your perfect fit. Check them out before they’re gone!",
+                                              "could be your perfect fit. Check them out before they're gone!",
                                           style: AppTextStyleSU.regular18(
                                             AppColors.textWhiteColor,
                                             textHeight: 24 / 20,
@@ -876,7 +876,7 @@ class _ScheduledTourWidgetState extends State<ScheduledTourWidget> {
               16.verticalSpace,
               Center(
                 child: Text(
-                  " Don’t miss your chance to see them.",
+                  " Don't miss your chance to see them.",
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryText,
                     textHeight: 1.25,

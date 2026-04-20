@@ -255,7 +255,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                           child: Column(
                             children: [
                               Text(
-                                "For everyone’s safety, share your PIN only after your host asks.",
+                                "For everyone's safety, share your PIN only after your host asks.",
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                   textHeight: 25 / 16,

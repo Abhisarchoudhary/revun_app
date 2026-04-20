@@ -310,7 +310,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           children: [
             // Title
             Text(
-              "Don’t have a lockbox?",
+              "Don't have a lockbox?",
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryColor,
                 textHeight: 18 / 18,

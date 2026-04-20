@@ -234,4 +234,11 @@ abstract class AppRoutes {
   static const resumeJobBoard = '/resume_job_board';
   static const manualEmailSignup = '/manual_email_signup';
   static const manualPersonalDetails = '/manual_personal_details';
+
+  // Offer flow - Reserve
+  static const reserveRoleSelectionView = '/reserve_role_selection_view';
+  static const agentDetailsView = '/agent_details_view';
+  static const findYourAgentView = '/find_your_agent_view';
+  static const representationStatusView = '/representation_status_view';
+  static const propertyNotSupportedView = '/property_not_supported_view';
 }

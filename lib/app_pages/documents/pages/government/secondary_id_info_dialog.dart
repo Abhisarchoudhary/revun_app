@@ -86,7 +86,7 @@ class SecondaryIDInfoDialog extends StatelessWidget {
                     ...[
                       "Valid Passport",
                       "National Identity Card",
-                      "Government-issued Driver’s Licence",
+                      "Government-issued Driver's Licence",
                       "Residence Permit (if applicable in your country)",
                       "Voter ID (if it includes photo and full name)",
                     ].map((id) {

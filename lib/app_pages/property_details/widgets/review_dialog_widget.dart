@@ -73,7 +73,7 @@ class ReviewDialogWidget extends StatelessWidget {
                             ],
                           ),
                           24.verticalSpace,
-                          Text("“I’d describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I’m respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.”",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 1.25),textAlign: TextAlign.center,),
+                          Text("“I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.”",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 1.25),textAlign: TextAlign.center,),
                           24.verticalSpace,
                           Row(
                             spacing: 4,

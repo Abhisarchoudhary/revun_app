@@ -7,7 +7,6 @@ import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -16,7 +15,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
 class OfferMoveInSelection extends StatefulWidget {
-  const OfferMoveInSelection({super.key});
+  final String? userRole;
+
+  const OfferMoveInSelection({super.key, this.userRole});
 
   @override
   State<OfferMoveInSelection> createState() => _OfferMoveInSelectionState();
@@ -24,6 +25,7 @@ class OfferMoveInSelection extends StatefulWidget {
 
 class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
   DateTime? preferredMoveInDate;
+
   @override
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
@@ -35,110 +37,102 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
           titleText: "Offer to lease",
           iconHeight: 40,
         ),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.all(16),
-              child: RichText(
-                text: TextSpan(
-                  text: "Reserve your new",
-                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-                  children: [
-                    TextSpan(
-                      text: " Home!",
-                      style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Image.asset(
-              ImagePath.moveInDateImage,
-              height: 300.h,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-            32.verticalSpace,
-            Padding(
-              padding: EdgeInsets.all(16),
-              child: MyAccountTextField(
-                labelTextSize: 16,
-                labelWidget: Text(
-                  "Choose your move-in date.",
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                ),
-                labelText: "Choose your move-in date.",
-                labelSpace: 16.verticalSpace,
-                readOnly: true,
-                hintText: "Choose date",
-                // hasError: moveInDateError != null &&
-                //     state.moveInDateError!.isError == true,
-                suffixIcon: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                  child: SvgPicture.asset(
-                    // ImagePath.calenderIcon,
-                    "assets/svg_icons/rented_calender.svg",
-                    fit: BoxFit.contain,
-                    height: 24,
-                    width: 24,
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: RichText(
+                  text: TextSpan(
+                    text: "Reserve your new",
+                    style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                    children: [
+                      TextSpan(
+                        text: " Home!",
+                        style: AppTextStyleSU.semiBold24(
+                          AppColors.newPrimaryColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                // suffixIcon: SizedBox(
-                //   height: 16.h,
-                //   width: 16.w,
-                //   child: Icon(Icons.keyboard_arrow_down),
-                // ),
-                onTap: () {
-                  showCustomDatePicker(
-                    context: context,
-                    initialDate: DateTime(
-                      DateTime.now().year,
-                      DateTime.now().month + 1,
-                      1,
+              ),
+              8.verticalSpace,
+              Image.asset(
+                ImagePath.moveInDateImage,
+                height: 280.h,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: MyAccountTextField(
+                  labelTextSize: 16,
+                  labelWidget: Text(
+                    "Choose your move-in date.",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                  labelText: "Choose your move-in date.",
+                  labelSpace: 16.verticalSpace,
+                  readOnly: true,
+                  hintText: "Choose date",
+                  suffixIcon: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    child: SvgPicture.asset(
+                      "assets/svg_icons/rented_calender.svg",
+                      fit: BoxFit.contain,
+                      height: 24,
+                      width: 24,
                     ),
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime.now().add(Duration(days: 30)),
-                  ).then((value) {
-                    if (value != null) {
-                      setState(() {
-                        preferredMoveInDate = value;
-                      });
-                    }
-                  });
-                },
-                controller: TextEditingController(
-                  text:
-                      preferredMoveInDate != null
-                          ? DateFormat(
-                            'EEE, MMM, d yyyy',
-                          ).format(preferredMoveInDate!)
-                          : '',
+                  ),
+                  onTap: () {
+                    showCustomDatePicker(
+                      context: context,
+                      initialDate: DateTime(
+                        DateTime.now().year,
+                        DateTime.now().month + 1,
+                        1,
+                      ),
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime.now().add(Duration(days: 30)),
+                    ).then((value) {
+                      if (value != null) {
+                        setState(() {
+                          preferredMoveInDate = value;
+                        });
+                      }
+                    });
+                  },
+                  controller: TextEditingController(
+                    text:
+                        preferredMoveInDate != null
+                            ? DateFormat(
+                              'EEE, MMM, d yyyy',
+                            ).format(preferredMoveInDate!)
+                            : '',
+                  ),
                 ),
               ),
-            ),
-            Spacer(),
-            12.verticalSpace,
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: AppCommonButtonContainer(
-                onPressed: () async {
-                  NavigationService.navigateTo(
-                    AppRoutes.offerRentSelectionView,
-                  );
-                },
-                text: "Continue",
-                isDisabled: preferredMoveInDate == null,
-                borderRadius: BorderRadius.circular(16.r),
+              Spacer(),
+              12.verticalSpace,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: AppCommonButtonContainer(
+                  onPressed: () async {
+                    NavigationService.navigateTo(
+                      AppRoutes.offerRentSelectionView,
+                    );
+                  },
+                  text: "Continue",
+                  isDisabled: preferredMoveInDate == null,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
               ),
-            ),
-            10.verticalSpace,
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
-              child: StepIndicator(index: 1, totalSteps: 5),
-            ),
-          ],
+              10.verticalSpace,
+            ],
+          ),
         ),
       ),
     );
@@ -148,7 +142,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
     const assetPath = 'assets/tutorial/reserve';
     return [
       OnboardingPageData(
-        title: 'Make Your Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Make Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Choose the monthly rent you\'d like to offer for this home.',
         content: ClipRRect(
@@ -157,7 +163,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Add Your Income',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Add Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Income',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Share your income details so the owner can review your offer confidently.',
         content: ClipRRect(
@@ -166,7 +184,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Manage Occupants',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Manage',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Occupants',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Add everyone who will be living in the home and manage their details.',
         content: ClipRRect(
@@ -175,7 +205,23 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Add Occupants You Like',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Add ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Occupants',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' You Like',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Include roommates or occupants you\'ve already matched with.',
         content: ClipRRect(
@@ -184,7 +230,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Offer Details In One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Offer Details',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review your offer details, occupants, and key information before submitting.',
         content: ClipRRect(
@@ -193,7 +251,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Sign Your Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Sign',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Your Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Sign digitally to confirm and submit your offer securely.',
         content: ClipRRect(
@@ -202,7 +272,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'Lease Details in One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Lease Details',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View lease terms, deposits, and next steps once your offer is accepted.',
         content: ClipRRect(
@@ -211,7 +293,19 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
         ),
       ),
       OnboardingPageData(
-        title: 'You\'re in Control',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'You\'re in ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Control',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Place an offer with confidence. You can cancel or change your offer before it\'s accepted.',
         content: ClipRRect(

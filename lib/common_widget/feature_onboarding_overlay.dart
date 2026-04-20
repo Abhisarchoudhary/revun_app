@@ -6,7 +6,7 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 
 /// Data model for each onboarding page in the carousel.
 class OnboardingPageData {
-  final String title;
+  final Widget title;
   final String description;
   final Widget content;
 
@@ -57,176 +57,188 @@ class FeatureOnboardingOverlay extends StatefulWidget {
 }
 
 class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
-  late bool _showOnboarding;
+  final ValueNotifier<bool> _showOnboarding = ValueNotifier<bool>(false);
   final PageController _pageController = PageController();
-  int _currentPage = 0;
+  final ValueNotifier<int> _currentPage = ValueNotifier<int>(0);
 
   @override
   void initState() {
     super.initState();
-
-    _showOnboarding = !PreferencesManager.getBool(widget.preferencesKey);
+    _showOnboarding.value = !PreferencesManager.getBool(widget.preferencesKey);
   }
 
   @override
   void dispose() {
     _pageController.dispose();
+    _showOnboarding.dispose();
+    _currentPage.dispose();
     super.dispose();
   }
 
-  bool get _isLastPage => _currentPage == widget.pages.length - 1;
-
   void _dismiss() {
     PreferencesManager.setBool(widget.preferencesKey, true);
-    setState(() {
-      _showOnboarding = false;
-    });
+    _showOnboarding.value = false;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_showOnboarding) return widget.child;
+    return ValueListenableBuilder<bool>(
+      valueListenable: _showOnboarding,
+      builder: (context, show, _) {
+        if (!show) return widget.child;
 
-    return Stack(
-      children: [
-        // widget.child,
-        // Semi-transparent background
-        GestureDetector(child: Container(color: Colors.white)),
-        // Onboarding card
-        SafeArea(
-          child: Column(
-            children: [
-              // Top bar: back arrow + Skip
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        if (_currentPage > 0) {
-                          _pageController.previousPage(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeInOut,
-                          );
-                        } else {
-                          _dismiss();
-                        }
-                      },
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        color: Colors.black,
-                        size: 20.sp,
-                      ),
+        return Stack(
+          children: [
+            // Semi-transparent background
+            GestureDetector(child: Container(color: Colors.white)),
+            // Onboarding card
+            SafeArea(
+              child: Column(
+                children: [
+                  // Top bar: back arrow + Skip
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 8.h,
                     ),
-                    GestureDetector(
-                      onTap: _dismiss,
-                      child: Text(
-                        'Skip',
-                        style: AppTextStyleSU.regular16(Colors.grey),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 16.h),
-              // Carousel content
-              Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: widget.pages.length,
-                  onPageChanged: (index) {
-                    setState(() {
-                      _currentPage = index;
-                    });
-                  },
-                  itemBuilder: (context, index) {
-                    final page = widget.pages[index];
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: Column(
-                        children: [
-                          // Title
-                          Text(
-                            page.title,
-                            style: AppTextStyleSU.semiBold24(
-                              AppColors.primaryColor,
-                            ),
-                            textAlign: TextAlign.center,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            if (_currentPage.value > 0) {
+                              _pageController.previousPage(
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeInOut,
+                              );
+                            } else {
+                              _dismiss();
+                            }
+                          },
+                          child: Icon(
+                            Icons.arrow_back_ios_new,
+                            color: Colors.black,
+                            size: 20.sp,
                           ),
-                          SizedBox(height: 8.h),
-                          // Description
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: Text(
-                              page.description,
-                              style: AppTextStyleSU.regular16(
-                                AppColors.secondaryText,
-                                textHeight: 1.5,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
+                        ),
+                        GestureDetector(
+                          onTap: _dismiss,
+                          child: Text(
+                            'Skip',
+                            style: AppTextStyleSU.regular16(Colors.grey),
                           ),
-                          SizedBox(height: 16.h),
-                          // Page dot indicators
-                          _buildDotIndicators(),
-                          SizedBox(height: 24.h),
-                          // Content (e.g. preview image)
-                          Expanded(child: page.content),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-        // "Get Started" button on the last page
-        if (_isLastPage)
-          Positioned(
-            bottom: widget.bottomPadding,
-            left: 0,
-            right: 0,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 16.h),
-              child: SizedBox(
-                width: double.infinity,
-                height: 48.h,
-                child: ElevatedButton(
-                  onPressed: _dismiss,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.blueSegment,
-                    elevation: 0,
-                    shadowColor: Colors.transparent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.r),
+                        ),
+                      ],
                     ),
                   ),
-                  child: Text(
-                    'Get Started',
-                    style: AppTextStyleSU.semiBold18(Colors.white),
+                  SizedBox(height: 32.h),
+                  // Page dot indicators
+                  ValueListenableBuilder<int>(
+                    valueListenable: _currentPage,
+                    builder: (context, currentPage, _) {
+                      return _buildDotIndicators(currentPage);
+                    },
+                  ),
+                  SizedBox(height: 16.h),
+                  // Carousel content
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _pageController,
+                      itemCount: widget.pages.length,
+                      onPageChanged: (index) {
+                        _currentPage.value = index;
+                      },
+                      itemBuilder: (context, index) {
+                        final page = widget.pages[index];
+                        return Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Column(
+                            children: [
+                              // Title
+                              page.title,
+                              SizedBox(height: 16.h),
+                              // Description
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: Text(
+                                  page.description,
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.secondaryText,
+                                    textHeight: 1.5,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                              40.verticalSpace,
+                              // Content (e.g. preview image)
+                              Expanded(child: page.content),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // "Get Started" button on the last page
+            ValueListenableBuilder<int>(
+              valueListenable: _currentPage,
+              builder: (context, currentPage, child) {
+                if (currentPage != widget.pages.length - 1) {
+                  return const SizedBox.shrink();
+                }
+                return child!;
+              },
+              child: Positioned(
+                bottom: widget.bottomPadding,
+                left: 0,
+                right: 0,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 16.h),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 48.h,
+                    child: ElevatedButton(
+                      onPressed: _dismiss,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.blueSegment,
+                        elevation: 0,
+                        shadowColor: Colors.transparent,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                      ),
+                      child: Text(
+                        'Get Started',
+                        style: AppTextStyleSU.semiBold18(Colors.white),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 
-  Widget _buildDotIndicators() {
+  Widget _buildDotIndicators(int currentPage) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(widget.pages.length, (index) {
-        final isActive = index == _currentPage;
+        final isActive = index == currentPage;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           margin: EdgeInsets.symmetric(horizontal: 4.w),
           width: isActive ? 24.w : 8.w,
           height: 8.h,
           decoration: BoxDecoration(
-            color: isActive ? AppColors.primaryColor : AppColors.lightText,
+            color:
+                isActive
+                    ? AppColors.newPrimaryColor
+                    : AppColors.disableButtonColor,
             borderRadius: BorderRadius.circular(4.r),
           ),
         );
@@ -253,15 +265,14 @@ class OnboardingViewerPage extends StatefulWidget {
 
 class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
   final PageController _pageController = PageController();
-  int _currentPage = 0;
+  final ValueNotifier<int> _currentPage = ValueNotifier<int>(0);
 
   @override
   void dispose() {
     _pageController.dispose();
+    _currentPage.dispose();
     super.dispose();
   }
-
-  bool get _isLastPage => _currentPage == widget.pages.length - 1;
 
   @override
   Widget build(BuildContext context) {
@@ -282,7 +293,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                     children: [
                       GestureDetector(
                         onTap: () {
-                          if (_currentPage > 0) {
+                          if (_currentPage.value > 0) {
                             _pageController.previousPage(
                               duration: const Duration(milliseconds: 300),
                               curve: Curves.easeInOut,
@@ -313,9 +324,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                     controller: _pageController,
                     itemCount: widget.pages.length,
                     onPageChanged: (index) {
-                      setState(() {
-                        _currentPage = index;
-                      });
+                      _currentPage.value = index;
                     },
                     itemBuilder: (context, index) {
                       final page = widget.pages[index];
@@ -323,13 +332,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                         padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: Column(
                           children: [
-                            Text(
-                              page.title,
-                              style: AppTextStyleSU.semiBold24(
-                                AppColors.primaryColor,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
+                            page.title,
                             SizedBox(height: 8.h),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -342,7 +345,12 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                               ),
                             ),
                             SizedBox(height: 16.h),
-                            _buildDotIndicators(),
+                            ValueListenableBuilder<int>(
+                              valueListenable: _currentPage,
+                              builder: (context, currentPage, _) {
+                                return _buildDotIndicators(currentPage);
+                              },
+                            ),
                             SizedBox(height: 24.h),
                             Expanded(child: page.content),
                           ],
@@ -353,8 +361,15 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                 ),
               ],
             ),
-            if (_isLastPage)
-              Positioned(
+            ValueListenableBuilder<int>(
+              valueListenable: _currentPage,
+              builder: (context, currentPage, child) {
+                if (currentPage != widget.pages.length - 1) {
+                  return const SizedBox.shrink();
+                }
+                return child!;
+              },
+              child: Positioned(
                 bottom: 0,
                 left: 0,
                 right: 0,
@@ -381,17 +396,18 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                   ),
                 ),
               ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDotIndicators() {
+  Widget _buildDotIndicators(int currentPage) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(widget.pages.length, (index) {
-        final isActive = index == _currentPage;
+        final isActive = index == currentPage;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           margin: EdgeInsets.symmetric(horizontal: 4.w),

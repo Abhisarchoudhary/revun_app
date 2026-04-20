@@ -36,7 +36,7 @@ class SelfieOnboardView extends StatelessWidget {
             ),
             32.verticalSpace,
             Text(
-              "For your security, we’ll confirm your identity by matching your selfie with the government-issued ID you provided.",
+              "For your security, we'll confirm your identity by matching your selfie with the government-issued ID you submitted.",
               style: AppTextStyleSU.regular16(
                 AppColors.primaryColor,
                 textHeight: 1.6,

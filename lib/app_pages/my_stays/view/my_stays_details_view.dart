@@ -1004,7 +1004,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             children: [
                               const TextSpan(
                                 text:
-                                    "The owner will review your offer, and you’ll be notified once accepted.",
+                                    "The owner will review your offer, and you'll be notified once accepted.",
                               ),
                               // TextSpan(
                               //   text: '"My Stays."',

@@ -74,7 +74,7 @@ class _PendingPaymentPageState extends State<PendingPaymentPage> {
                           ),
                         ),
                         Text(
-                          "1 Month’s rent",
+                          "1 Month's rent",
                           style: AppTextStyleSU.semiBold16(
                             AppColors.textWhiteColor,
                             textHeight: 1.2,

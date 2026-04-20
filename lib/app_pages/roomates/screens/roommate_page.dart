@@ -113,7 +113,19 @@ class FindARoomate extends StatelessWidget {
     const assetPath = 'assets/tutorial/roommates';
     return [
       OnboardingPageData(
-        title: 'Find The Right Roommate',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Find',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' the Right Roommate',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Browse verified profiles to find someone who fits your lifestyle and living needs.',
         content: ClipRRect(
@@ -122,7 +134,13 @@ class FindARoomate extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Match, Manage & Connect',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Match, Manage & Connect',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Match with compatible roommates and manage invites, chats, and connections in one place.',
         content: ClipRRect(
@@ -131,7 +149,19 @@ class FindARoomate extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Set Your Preferences',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Set Your ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Preferences',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Choose what matters to you. Work schedule, lifestyle, and sleep habits.',
         content: ClipRRect(
@@ -140,7 +170,19 @@ class FindARoomate extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Swipe To Find Your Match',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Swipe',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' to Find Your Match',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Swipe through verified profiles to discover potential roommates.',
         content: ClipRRect(
@@ -149,7 +191,23 @@ class FindARoomate extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Get to Know Your Roommate',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Get to ',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+            children: [
+              TextSpan(
+                text: 'Know',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Your Roommate',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'View profiles, habits, and preferences before deciding to connect.',
         content: ClipRRect(
@@ -158,7 +216,19 @@ class FindARoomate extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Manage Roommate Invites',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Manage',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Roommate Invites',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Review invites and accept or decline matches with one tap.',
         content: ClipRRect(

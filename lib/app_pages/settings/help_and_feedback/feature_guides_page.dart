@@ -177,7 +177,15 @@ class FeatureGuidesPage extends StatelessWidget {
   List<OnboardingPageData> _eventsOnboardingPages() {
     return [
       OnboardingPageData(
-        title: 'Everything, Scheduled',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Everything, ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Update the event, reschedule if needed, or use directions and ride options to get there on time.',
         content: ClipRRect(
@@ -189,9 +197,18 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'See Events on the Map',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'See ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Events', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' on the Map', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
-            'View all your upcoming events by location, so you can plan where you’re going next.',
+            "View all your upcoming events by location, so you can plan where you're going next.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset(
@@ -201,7 +218,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Get There, Together',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Navigate', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' the Best Route', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'See the route, share your location, and invite others so everyone arrives on time.',
         content: ClipRRect(
@@ -213,7 +238,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Safety Tools, Built In',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Safety', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Tools, Built In', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Quick access to help, recordings, and verification, so you feel confident during the tour.',
         content: ClipRRect(
@@ -225,7 +258,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Start Your Tour Safely',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Start Your Tour ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Safely', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Live arrival updates, property details, and a secure PIN to start once your agent arrives.',
         content: ClipRRect(
@@ -237,7 +278,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'How Did This Event Go?',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'How Did This Event Go?',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Your feedback helps keep schedules accurate and events running smoothly.',
         content: ClipRRect(
@@ -254,9 +301,15 @@ class FeatureGuidesPage extends StatelessWidget {
   List<OnboardingPageData> _walletOnboardingPages() {
     return [
       OnboardingPageData(
-        title: 'Stay on Top of Your Payments',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Stay on Top of Your Payments',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
-            'See what you owe, what’s due, and stay on track without missing a payment.',
+            "See what you owe, what's due, and stay on track without missing a payment.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset(
@@ -266,7 +319,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Track Your Payments',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Track', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Payments', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'View your payment history, balances, and unpaid items at a glance.',
         content: ClipRRect(
@@ -278,7 +339,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Need a Little Flexibility?',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Need a Little ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Flexibility', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: '?', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'If eligible, manage payments with flexible options that fit your situation.',
         content: ClipRRect(
@@ -290,7 +360,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Send, Request, or Withdraw',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Send, Request, or Withdraw',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Use your wallet to send money, request payments, or withdraw funds securely.',
         content: ClipRRect(
@@ -302,7 +378,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Your Property Financial',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Your Property ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Financials', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'See how much you earned, what was spent, and what remains, updated in real time.',
         content: ClipRRect(
@@ -314,7 +398,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Pay Your Way',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Pay', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Way', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Choose the payment method that works best for you, every time.',
         content: ClipRRect(
@@ -326,7 +418,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Receipts, Always Available',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Receipts', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ', Always Available', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Every payment is recorded, with clear receipts you can access anytime.',
         content: ClipRRect(
@@ -344,7 +444,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/chat';
     return [
       OnboardingPageData(
-        title: 'Chats In One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Chats', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Message agents, owners, tenants, or groups, right where the conversation belongs.',
         content: ClipRRect(
@@ -353,7 +461,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Clear Conversations',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Clear ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Conversations', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'See messages, voice notes, and transcripts, all in one place.',
         content: ClipRRect(
@@ -362,7 +478,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Connect & Talk',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Connect', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' & Talk', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Start chats, create groups, or schedule calls with the right people.',
         content: ClipRRect(
@@ -371,7 +495,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Incoming Call',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Incoming', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Call', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Answer to start the conversation now, or decline and send a message instead.',
         content: ClipRRect(
@@ -380,16 +512,32 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'On a Call',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'On a ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Call', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'You\'re connected. Use the controls below to manage the call.',
+            "You're connected. Use the controls below to manage the call.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Meet Together, All at Once',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Meet Together, All at ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Once', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Join group calls with owners, tenants, or roommates to connect before making decisions.',
         content: ClipRRect(
@@ -398,7 +546,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Everything, Saved for Later',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Everything, ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Saved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' for Later', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Recordings and transcripts are always available, so you can review conversations anytime.',
         content: ClipRRect(
@@ -413,7 +570,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/tours';
     return [
       OnboardingPageData(
-        title: 'Like What You See',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Like', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' What You See', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description: 'Like tours to get more homes that match your style.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
@@ -421,7 +586,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Book Tours Instantly',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Book', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Tours Instantly', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Schedule a tour or reserve a unit while browsing through tours.',
         content: ClipRRect(
@@ -430,7 +603,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Swipe To Discover',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Swipe', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' to Discover', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Browse tours by swiping to explore available homes nearby.',
         content: ClipRRect(
@@ -439,7 +620,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Share With Others',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Share', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' with Others', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Share tours with friends, family, or anyone helping you decide.',
         content: ClipRRect(
@@ -448,7 +637,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Save Your Favorites',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Save', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Favorites', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description: 'Save tours and organize them so you can come back later.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
@@ -456,7 +653,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Saved Tours & Homes',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Saved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Tours & Homes', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description: 'Keep all your saved tours and properties in one place.',
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
@@ -470,7 +675,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/schedule_tour';
     return [
       OnboardingPageData(
-        title: 'How Would You Like to Tour?',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'How Would You Like to ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Tour?', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Choose between an in-person tour or a virtual tour, based on what works best for you.',
         content: ClipRRect(
@@ -479,16 +692,33 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'We\'ll Match You',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: "We'll ", style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Match', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' You', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
-            'We\'ll match you with the right agent to make your tour smooth and easy.',
+            "We'll match you with the right agent to make your tour smooth and easy.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Pick a Date',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Pick a ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Date', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Select a date and time that works best for your schedule.',
         content: ClipRRect(
@@ -497,7 +727,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Your Tour',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Review', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Tour', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Review the location, time, and tour details before confirming your booking.',
         content: ClipRRect(
@@ -506,7 +744,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Get There Together',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Get There ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Together', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'View directions, share your location, and stay coordinated so everyone arrives on time.',
         content: ClipRRect(
@@ -515,7 +761,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Your Scheduled Tours',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Tours', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'View all your scheduled tours and easily reschedule or cancel if needed.',
         content: ClipRRect(
@@ -531,7 +786,16 @@ class FeatureGuidesPage extends StatelessWidget {
 
     return [
       OnboardingPageData(
-        title: 'Your Investment, At a Glance',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Investment', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ', At a Glance', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'See all your properties in one place. Track occupancy, activity, and performance.',
         content: ClipRRect(
@@ -540,7 +804,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Edit Your Unit, Anytime',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Edit', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Unit, Anytime', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Update your unit details, pricing, features, and information whenever you need.',
         content: ClipRRect(
@@ -549,7 +821,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Scheduled Tours',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Tours', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'View upcoming showings, who is attending, and when each tour is happening.',
         content: ClipRRect(
@@ -558,7 +838,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Offers & Approvals',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Offers & Approvals',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Review new offers, see their status, and respond before they expire.',
         content: ClipRRect(
@@ -567,7 +853,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Maintenance Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Maintenance', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Overview', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Track all maintenance requests by priority and status, from submission to completion.',
         content: ClipRRect(
@@ -576,7 +870,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Your Financial Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Financial', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Overview', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'See how much you earned, what was spent, and what remains. Tap a month for details.',
         content: ClipRRect(
@@ -585,7 +888,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Guarantee Your Rent',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Guarantee', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Rent', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Protect your rental income with coverage for missed rent and property damage.',
         content: ClipRRect(
@@ -594,7 +905,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'All Services in One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'All ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Services', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Access property management, tenant placement, maintenance, insurance, and more.',
         content: ClipRRect(
@@ -609,7 +929,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/offers';
     return [
       OnboardingPageData(
-        title: 'Time-Sensitive Offers',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Time-Sensitive ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Offers', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Review incoming offers, see key details, and respond before they expire.',
         content: ClipRRect(
@@ -618,7 +946,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Offers',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Review', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Offers', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Compare rent, move-in dates, and terms side by side to make an informed decision.',
         content: ClipRRect(
@@ -627,7 +963,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Lease Info Organized',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Lease Info', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Organized', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'View tenant details, occupants, and documents in one clear place.',
         content: ClipRRect(
@@ -636,7 +980,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Decline or Counter',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Decline or ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Counter', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Decline an offer or send a counter with updated rent, terms, or dates.',
         content: ClipRRect(
@@ -645,7 +997,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Counter an Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Counter', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' an Offer', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Adjust rent, move-in date, or conditions and send a counter offer instantly.',
         content: ClipRRect(
@@ -654,7 +1014,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Flexible Signature',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Flexible ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Signature', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Sign electronically using a secure and legally valid digital signature.',
         content: ClipRRect(
@@ -663,7 +1031,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Signing the Deal',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Signing the ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Deal', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Once accepted, all parties can review and sign digitally in one flow.',
         content: ClipRRect(
@@ -672,7 +1048,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Government ID',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Review', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Government ID', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Confirm tenant identity with verified government-issued ID.',
         content: ClipRRect(
@@ -681,7 +1065,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'ID Verification',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'ID ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'ID details are checked for accuracy and authenticity, matching extraction.',
         content: ClipRRect(
@@ -690,16 +1082,32 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Review Credit Report',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Review ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Credit Report', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Review the tenant\'s credit score to assess financial reliability.',
+            "Review the tenant's credit score to assess financial reliability.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/10.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Rental Protection',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Rental ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Protection', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Protect your property, income, and peace of mind with rental protection.',
         content: ClipRRect(
@@ -714,16 +1122,32 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/reserve';
     return [
       OnboardingPageData(
-        title: 'Make Your Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Make Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Offer', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Choose the monthly rent you\'d like to offer for this home.',
+            "Choose the monthly rent you'd like to offer for this home.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Add Your Income',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Add Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Income', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Share your income details so the owner can review your offer confidently.',
         content: ClipRRect(
@@ -732,7 +1156,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Manage Occupants',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Manage', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Occupants', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Add everyone who will be living in the home and manage their details.',
         content: ClipRRect(
@@ -741,16 +1173,33 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Add Occupants You Like',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Add ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Occupants', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' You Like', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Include roommates or occupants you\'ve already matched with.',
+            "Include roommates or occupants you've already matched with.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Offer Details In One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Offer Details', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Review your offer details, occupants, and key information before submitting.',
         content: ClipRRect(
@@ -759,7 +1208,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Sign Your Offer',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Sign', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Offer', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Sign digitally to confirm and submit your offer securely.',
         content: ClipRRect(
@@ -768,7 +1225,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Lease Details in One Place',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Lease Details', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'View lease terms, deposits, and next steps once your offer is accepted.',
         content: ClipRRect(
@@ -777,9 +1242,17 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'You\'re in Control',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: "You're in ", style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Control', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Place an offer with confidence. You can cancel or change your offer before it\'s accepted.',
+            "Place an offer with confidence. You can cancel or change your offer before it's accepted.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/8.png', fit: BoxFit.contain),
@@ -792,7 +1265,13 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/stays';
     return [
       OnboardingPageData(
-        title: 'Track Your Stay',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Track Your Stay',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'See your current stay, offers, and move-out status all in one place.',
         content: ClipRRect(
@@ -801,7 +1280,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Your Home, Managed Digitally',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Your Home, Managed Digitally',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Access your lease details, tenants, and home information from one screen.',
         content: ClipRRect(
@@ -810,7 +1295,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Easy Documentation',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Easy Documentation',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'View and download your lease documents, utilities, and important files anytime.',
         content: ClipRRect(
@@ -819,7 +1310,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Financial Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Financial Overview',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'See your payments, deposits, charges, and transaction history clearly.',
         content: ClipRRect(
@@ -828,7 +1325,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Maintenance Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Maintenance Overview',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'View all your maintenance requests and track their status from start to finish.',
         content: ClipRRect(
@@ -837,7 +1340,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Move-Out Notice',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Move-Out Notice',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Give notice and follow simple steps for a smooth move-out process.',
         content: ClipRRect(
@@ -846,7 +1355,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'All Services at Your Fingertips',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'All Services at Your Fingertips',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Access maintenance, insurance, and other helpful services in one place.',
         content: ClipRRect(
@@ -861,7 +1376,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/documents_vault';
     return [
       OnboardingPageData(
-        title: 'Your Secure Digital Safe',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Your Secure ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Digital Safe', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'All your rental documents in one secure place. Everything is encrypted and easy to access.',
         content: ClipRRect(
@@ -870,7 +1393,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Upload Docs',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Upload ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Documents', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Upload documents using your camera, photo library, or files. Clear steps to help guide you.',
         content: ClipRRect(
@@ -879,7 +1410,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Choose How To Verify',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Choose How To ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Verify', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Select the document type you want to upload to get verified quickly and securely.',
         content: ClipRRect(
@@ -888,7 +1427,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Simple Identity Verification',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Simple Identity ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Upload a government ID to confirm your identity and build trust with property owners.',
         content: ClipRRect(
@@ -897,7 +1444,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'ID Verification',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'ID ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Your ID is checked for accuracy, validity, and matching details to ensure everything is correct.',
         content: ClipRRect(
@@ -906,7 +1461,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Built-In Credit Report',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Built-In ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Credit Report', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'View your credit report instantly. Your score and details are securely pulled.',
         content: ClipRRect(
@@ -915,7 +1478,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Proof of Income Made Easy',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Proof of ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Income', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Made Easy', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Verify your income once and reuse it for future rental applications with one click.',
         content: ClipRRect(
@@ -930,7 +1502,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/get_verified';
     return [
       OnboardingPageData(
-        title: 'Verify Your Identity',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Verify', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Identity', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Verification helps keep our community safe and allows you to access all features in the app.',
         content: ClipRRect(
@@ -939,16 +1519,32 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Upload Your ID',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Upload', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your ID', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Choose your ID type and take a clear photo. We\'ll guide you step by step.',
+            "Choose your ID type and take a clear photo. We'll guide you step by step.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'Take a Selfie',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Take a ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Selfie', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Take a quick selfie so we can confirm it matches your ID.',
         content: ClipRRect(
@@ -957,7 +1553,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Verification Check',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Check', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Your ID and selfie are securely checked for accuracy and authenticity.',
         content: ClipRRect(
@@ -966,9 +1570,17 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'You\'re Verified',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: "You're ", style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Verified', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Your identity is confirmed. You\'re now ready to use the app and move forward with confidence.',
+            "Your identity is confirmed. You're now ready to use the app and move forward with confidence.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
@@ -981,7 +1593,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/roommates';
     return [
       OnboardingPageData(
-        title: 'Find The Right Roommate',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Find', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' the Right Roommate', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Browse verified profiles to find someone who fits your lifestyle and living needs.',
         content: ClipRRect(
@@ -990,7 +1610,13 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Match, Manage & Connect',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Match, Manage & Connect',
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+          ),
+        ),
         description:
             'Match with compatible roommates and manage invites, chats, and connections in one place.',
         content: ClipRRect(
@@ -999,7 +1625,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Set Your Preferences',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Set Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Preferences', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Choose what matters to you. Work schedule, lifestyle, and sleep habits.',
         content: ClipRRect(
@@ -1008,7 +1642,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Swipe To Find Your Match',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Swipe', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' to Find Your Match', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Swipe through verified profiles to discover potential roommates.',
         content: ClipRRect(
@@ -1017,7 +1659,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Get to Know Your Roommate',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Get to ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Know', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Roommate', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'View profiles, habits, and preferences before deciding to connect.',
         content: ClipRRect(
@@ -1026,7 +1677,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Manage Roommate Invites',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Manage', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Roommate Invites', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Review invites and accept or decline matches with one tap.',
         content: ClipRRect(
@@ -1041,7 +1700,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/tenant_maintenance';
     return [
       OnboardingPageData(
-        title: 'Maintenance Overview',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Maintenance ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Overview', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'View all your maintenance requests and track their status from start to finish.',
         content: ClipRRect(
@@ -1050,7 +1717,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Tell Us What\'s Wrong',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Easy ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Request', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Repair', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Describe the issue and add photos or video. AI reviews your request and routes it correctly.',
         content: ClipRRect(
@@ -1059,7 +1735,16 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'We Review Your Request',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'AI ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Analyzes', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' All Requests', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Your request is reviewed automatically to understand the issue and urgency.',
         content: ClipRRect(
@@ -1068,7 +1753,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Scope of Work',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Scope', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' of Work', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'See what work is needed, estimated time, and any important details before scheduling.',
         content: ClipRRect(
@@ -1077,7 +1770,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Schedule a Technician',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Schedule', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' a Technician', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Choose a time that works for you and book the technician easily.',
         content: ClipRRect(
@@ -1086,16 +1787,32 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'On the Way',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Serviceman ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'on the Way', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
-            'Track the technician\'s route and share your location so everyone arrives on time.',
+            "Track the technician's route and share your location so everyone arrives on time.",
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),
         ),
       ),
       OnboardingPageData(
-        title: 'After the Work Is Done',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'After the Work is ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Done', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Review before-and-after photos and notes once the issue is resolved.',
         content: ClipRRect(
@@ -1104,7 +1821,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Rate the Service',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Rate', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' the Service', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Review before-and-after photos and notes once the issue is resolved.',
         content: ClipRRect(
@@ -1119,7 +1844,15 @@ class FeatureGuidesPage extends StatelessWidget {
     const assetPath = 'assets/tutorial/settings';
     return [
       OnboardingPageData(
-        title: 'Get instant help',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Get Instant ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Help', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'You can get the answers to your questions instantly through FAQs.',
         content: ClipRRect(
@@ -1128,7 +1861,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'One step at a time',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'One Step ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'at a Time', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Our guided FAQs will help you solve any problems you have on app.',
         content: ClipRRect(
@@ -1137,7 +1878,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Your feedback is important',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Your Feedback is ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Important', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'We conduct occasional feedback surveys to understand your needs & problems.',
         content: ClipRRect(
@@ -1146,7 +1895,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Personalized help',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Personalized', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Help', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Get help from our customer care team on any questions you have.',
         content: ClipRRect(
@@ -1155,7 +1912,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Disputes are resolved',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Disputes are ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(text: 'Resolved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+            ],
+          ),
+        ),
         description:
             'Resolving disputes is extremely important to us. Feel free to lodge one & we will back you!',
         content: ClipRRect(
@@ -1164,7 +1929,15 @@ class FeatureGuidesPage extends StatelessWidget {
         ),
       ),
       OnboardingPageData(
-        title: 'Track your case',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(text: 'Track', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(text: ' Your Case', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+            ],
+          ),
+        ),
         description:
             'Everything you need to know about your dispute case, status, case ID, case manager, and more.',
         content: ClipRRect(

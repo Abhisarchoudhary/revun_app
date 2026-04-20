@@ -282,9 +282,9 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                       //     children: [
                       //       TextSpan(text: "You can join the meeting from the Event section on ",style: AppTextStyleSU.regular15(AppColors.primaryText,textHeight: 1.25),),
                       //       TextSpan(text: "Tuesday, July 5th, 2025, at 10:30 a.m. \n \n",style: AppTextStyleSU.semiBold16(AppColors.primaryText,textHeight: 1.25),),
-                      //       TextSpan(text: "Just click ‘",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.25),),
+                      //       TextSpan(text: "Just click '",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.25),),
                       //       TextSpan(text: "Join Meeting Now",style: AppTextStyleSU.semiBold16(AppColors.primaryText,textHeight: 1.25),),
-                      //       TextSpan(text: "’ at that time, and you’ll be connected with your representative.",style: AppTextStyleSU.regular15(AppColors.primaryText,textHeight: 1.25),),
+                      //       TextSpan(text: "' at that time, and you'll be connected with your representative.",style: AppTextStyleSU.regular15(AppColors.primaryText,textHeight: 1.25),),
                       //
                       //     ]
                       //   ),),
@@ -432,7 +432,7 @@ class _Dialog extends StatelessWidget {
                             ),
                             TextSpan(
                               text:
-                                  " you'll receive a push notification and a text reminder—based on your app settings—to make sure you’re all set!",
+                                  " you'll receive a push notification and a text reminder—based on your app settings—to make sure you're all set!",
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                                 textHeight: 20 / 16,

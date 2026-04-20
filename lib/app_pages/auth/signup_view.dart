@@ -31,6 +31,7 @@ import 'cubit/auth_state.dart';
 
 class SignUpView extends StatefulWidget {
   const SignUpView({super.key, this.arguments});
+
   final Map<String, dynamic>? arguments;
 
   @override
@@ -254,7 +255,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 ),
                               ),
                               TextSpan(
-                                text: ', I agree to RYPM’s ',
+                                text: ", I agree to RYPM's ",
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                   textHeight: 1.6,

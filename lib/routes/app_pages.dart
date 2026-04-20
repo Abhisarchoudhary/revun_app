@@ -125,6 +125,11 @@ import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/reserve_role_selection_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/agent_details_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/find_your_agent_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/representation_status_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/property_not_supported_view.dart';
 import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
 import 'package:rypm_app/app_pages/onboarding/onboarding_screen.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart'
@@ -829,9 +834,50 @@ abstract class AppPages {
           builder: (_) => OfferToLeaseView(),
           settings: settings,
         );
-      case AppRoutes.offerMoveInSelectionView:
+      case AppRoutes.reserveRoleSelectionView:
         return MaterialPageRoute(
-          builder: (_) => OfferMoveInSelection(),
+          builder: (_) => const ReserveRoleSelectionView(),
+          settings: settings,
+        );
+      case AppRoutes.agentDetailsView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => AgentDetailsView(
+            userRole: args['userRole'] as String? ?? 'tenant',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.findYourAgentView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => FindYourAgentView(
+            userRole: args['userRole'] as String? ?? 'tenant',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.representationStatusView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => RepresentationStatusView(
+            userRole: args['userRole'] as String? ?? 'tenant',
+            agentName: args['agentName'] as String? ?? '',
+            agentCompany: args['agentCompany'] as String? ?? '',
+            agentPhone: args['agentPhone'] as String?,
+            agentImage: args['agentImage'] as String?,
+          ),
+          settings: settings,
+        );
+      case AppRoutes.propertyNotSupportedView:
+        return MaterialPageRoute(
+          builder: (_) => const PropertyNotSupportedView(),
+          settings: settings,
+        );
+      case AppRoutes.offerMoveInSelectionView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => OfferMoveInSelection(
+            userRole: args?['userRole'] as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.offerRentSelectionView:

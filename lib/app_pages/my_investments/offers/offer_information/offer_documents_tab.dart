@@ -27,9 +27,9 @@ class _OfferDocumentsTabState extends State<OfferDocumentsTab> {
               ),
               16.verticalSpace,
               Text(
-                """Feel free to request any documents you’d like to review the offer. Once requested, the tenant will upload them for you to review before you accept.
+                """Feel free to request any documents you'd like to review the offer. Once requested, the tenant will upload them for you to review before you accept.
 
-You’re in control of what you ask for and when to move forward, and you can contact the tenant or their agent anytime to chat through the offer.""",
+You're in control of what you ask for and when to move forward, and you can contact the tenant or their agent anytime to chat through the offer.""",
                 style: AppTextStyleSU.regular16(
                   AppColors.subTextColor,
                 ).copyWith(letterSpacing: 0.52, height: 1.3),

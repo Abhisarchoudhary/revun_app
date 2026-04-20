@@ -246,7 +246,7 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
   //
   //   Uint8List iconBytes;
   //   if (isCluster) {
-  //     // Use different icon if it’s a cluster
+  //     // Use different icon if it's a cluster
   //     // iconBytes = await getResizedMarkerIcon(ImagePath.propertyMapImage, 150);
   //     iconBytes = await getMarkerWithTextOverlay(
   //       assetPath: ImagePath.localInfoForNumberImage,

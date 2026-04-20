@@ -492,7 +492,7 @@ class MapCubit extends Cubit<MapState> {
 
     Uint8List? iconBytes;
     if (isCluster) {
-      // Use different icon if it’s a cluster
+      // Use different icon if it's a cluster
       // iconBytes = await getResizedMarkerIcon(ImagePath.propertyMapImage, 150);
       if (state.mapOptionSelection == 'Local Info') {
         iconBytes = await getMarkerWithTextOverlay(

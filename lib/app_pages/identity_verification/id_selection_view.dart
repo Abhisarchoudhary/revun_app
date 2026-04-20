@@ -382,7 +382,21 @@ class _IdSelectionViewState extends State<IdSelectionView> {
     const assetPath = 'assets/tutorial/get_verified';
     return [
       OnboardingPageData(
-        title: 'Verify Your Identity',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Verify',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Your Identity',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Verification helps keep our community safe and allows you to access all features in the app.',
         content: ClipRRect(
@@ -391,7 +405,21 @@ class _IdSelectionViewState extends State<IdSelectionView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Upload Your ID',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Upload',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Your ID',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Choose your ID type and take a clear photo. We\'ll guide you step by step.',
         content: ClipRRect(
@@ -400,7 +428,21 @@ class _IdSelectionViewState extends State<IdSelectionView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Take a Selfie',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Take a ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Selfie',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Take a quick selfie so we can confirm it matches your ID.',
         content: ClipRRect(
@@ -409,7 +451,21 @@ class _IdSelectionViewState extends State<IdSelectionView> {
         ),
       ),
       OnboardingPageData(
-        title: 'Verification Check',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+              TextSpan(
+                text: ' Check',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Your ID and selfie are securely checked for accuracy and authenticity.',
         content: ClipRRect(
@@ -418,7 +474,21 @@ class _IdSelectionViewState extends State<IdSelectionView> {
         ),
       ),
       OnboardingPageData(
-        title: 'You\'re Verified',
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'You\'re ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Verified',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
+        ),
         description:
             'Your identity is confirmed. You\'re now ready to use the app and move forward with confidence.',
         content: ClipRRect(
