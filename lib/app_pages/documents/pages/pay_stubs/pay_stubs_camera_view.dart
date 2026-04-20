@@ -590,7 +590,7 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                                     children: [
                                       16.horizontalSpace,
                                       Text(
-                                        "Tips for clear photo",
+                                        "Tips For Clear Photo",
                                         textAlign: TextAlign.center,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,
@@ -615,7 +615,7 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                                   ),
                                   20.verticalSpace,
                                   ...[
-                                    "Start with good lighting. Avoid glare by using a well-lit space and no flash..",
+                                    "Start with good lighting. Avoid glare by using a well-lit space and no flash.",
                                     "Set your document on a flat surface- a solid color that contrasts with your document",
                                   ].map(
                                     (tip) => Padding(

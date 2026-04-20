@@ -39,8 +39,8 @@ class IncomeVerificationDetailPageView extends StatelessWidget {
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace this item?",
-            description: "Are you sure you want to replace this item?",
+            title: "Replace This Item?",
+            description: "Are you sure you want to Replace This Item?",
             confirmText: "Replace",
             onConfirm: () {
               Navigator.pop(context);
@@ -74,7 +74,7 @@ class IncomeVerificationDetailPageView extends StatelessWidget {
         ),
         centerTitle: true,
         title: Text(
-          "Income verification letter",
+          "Income Verification Letter",
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -315,14 +315,16 @@ class _IncomeVerificationSection extends StatelessWidget {
                         height: 24.h,
                         width: 24.w,
                         colorFilter: ColorFilter.mode(
-                          AppColors.primaryText,
+                          AppColors.newPrimaryColor,
                           BlendMode.srcIn,
                         ),
                       ),
                       12.horizontalSpace,
                       Text(
                         "Upload",
-                        style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                        style: AppTextStyleSU.semiBold18(
+                          AppColors.newPrimaryColor,
+                        ),
                       ),
                     ],
                   ),

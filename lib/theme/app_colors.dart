@@ -43,7 +43,7 @@ class AppColors {
   static const Color errorColor = Color(0xFFE7000B);
   static const Color warningColor = Color(0xFFFBBC04);
   static const Color backgroundGrey = Color(0xFFB8B8B8); // #B8B8B8
-
+  static const Color textgroundGrey = Color(0xFFA7BBCE);
   static const Color fieldBorderColor = Color(0xFFF3F4F6);
   static const Color activeBorderColor = Color(0xFF99A1AF);
 

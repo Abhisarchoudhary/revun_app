@@ -577,7 +577,7 @@ class _ImmigrationCameraViewState extends State<ImmigrationCameraView>
                                     children: [
                                       16.horizontalSpace,
                                       Text(
-                                        "Tips for clear photo",
+                                        "Tips For Clear Photo",
                                         textAlign: TextAlign.center,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,

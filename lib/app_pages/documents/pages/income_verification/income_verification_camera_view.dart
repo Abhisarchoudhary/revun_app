@@ -493,7 +493,7 @@ class _IncomeVerificationCameraViewState
                     ),
                     const Spacer(),
                     Text(
-                      'Income verification letter',
+                      'Income Verification Letter',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -594,7 +594,7 @@ class _IncomeVerificationCameraViewState
                                     children: [
                                       16.horizontalSpace,
                                       Text(
-                                        "Tips for clear photo",
+                                        "Tips For Clear Photo",
                                         textAlign: TextAlign.center,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,

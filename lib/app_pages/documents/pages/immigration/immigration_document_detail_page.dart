@@ -93,8 +93,8 @@ class _ImmigrationDocumentDetailPageViewState
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace this item?",
-            description: "Are you sure you want to replace this item?",
+            title: "Replace This Item?",
+            description: "Are you sure you want to Replace This Item?",
             confirmText: "Replace",
             onConfirm: () {
               Navigator.pop(context);
@@ -489,9 +489,9 @@ class _ImmigrationDocumentSection extends StatelessWidget {
                             context: context,
                             builder:
                                 (context) => CustomConfirmDialog(
-                                  title: "Replace this item?",
+                                  title: "Replace This Item?",
                                   description:
-                                      "Are you sure you want to replace this item?",
+                                      "Are you sure you want to Replace This Item?",
                                   confirmText: "Replace",
                                   onConfirm: () {
                                     Navigator.pop(context);
@@ -532,7 +532,7 @@ class _ImmigrationDocumentSection extends StatelessWidget {
                         height: 20.h,
                         width: 20.w,
                         colorFilter: ColorFilter.mode(
-                          AppColors.primaryColor,
+                          AppColors.newPrimaryColor,
                           BlendMode.srcIn,
                         ),
                       ),
@@ -540,7 +540,7 @@ class _ImmigrationDocumentSection extends StatelessWidget {
                       Text(
                         "Upload",
                         style: AppTextStyleSU.semiBold18(
-                          AppColors.primaryColor,
+                          AppColors.newPrimaryColor,
                         ),
                       ),
                     ],

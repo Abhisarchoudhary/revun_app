@@ -87,7 +87,7 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Income verification letter",
+              "Income Verification Letter",
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
             // SizedBox(width: 8),

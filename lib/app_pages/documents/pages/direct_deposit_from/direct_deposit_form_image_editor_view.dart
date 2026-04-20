@@ -56,9 +56,10 @@ class _DirectDepositFormImageEditorViewState
     }
     controller = CropController(
       aspectRatio: null,
-      defaultCrop: widget.image == null
-          ? Rect.fromLTRB(0.1, 0.1, 0.9, 0.9)
-          : Rect.fromLTWH(0, 0, 1, 1),
+      defaultCrop:
+          widget.image == null
+              ? Rect.fromLTRB(0.1, 0.1, 0.9, 0.9)
+              : Rect.fromLTWH(0, 0, 1, 1),
     );
     super.initState();
   }
@@ -90,13 +91,15 @@ class _DirectDepositFormImageEditorViewState
       String subType = 'direct_deposit_form';
 
       // Upload the image immediately without showing dialog
-      bool uploadSuccess = await context.read<DocumentsCubit>().uploadSingleDocument(
-        context: context,
-        filePath: file.path,
-        type: 'Direct_Deposit_Form',
-        subType: subType,
-        showDialog: false, // Don't show dialog
-      );
+      bool uploadSuccess = await context
+          .read<DocumentsCubit>()
+          .uploadSingleDocument(
+            context: context,
+            filePath: file.path,
+            type: 'Direct_Deposit_Form',
+            subType: subType,
+            showDialog: false, // Don't show dialog
+          );
 
       if (uploadSuccess) {
         // Show success message
@@ -114,18 +117,19 @@ class _DirectDepositFormImageEditorViewState
       // Show error dialog
       showDialog(
         context: context,
-        builder: (context) => AlertDialog(
-          title: Text('Error'),
-          content: Text(
-            'An error occurred while processing the image. Please try again.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text('OK'),
+        builder:
+            (context) => AlertDialog(
+              title: Text('Error'),
+              content: Text(
+                'An error occurred while processing the image. Please try again.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text('OK'),
+                ),
+              ],
             ),
-          ],
-        ),
       );
     } finally {
       // Reset loading state
@@ -174,9 +178,10 @@ class _DirectDepositFormImageEditorViewState
                   child: Builder(
                     builder: (context) {
                       return AspectRatio(
-                        aspectRatio: widget.width != null && widget.height != null
-                            ? widget.width! / widget.height!
-                            : 4 / 3,
+                        aspectRatio:
+                            widget.width != null && widget.height != null
+                                ? widget.width! / widget.height!
+                                : 4 / 3,
                         child: Container(
                           clipBehavior: Clip.hardEdge,
                           decoration: BoxDecoration(
@@ -211,9 +216,10 @@ class _DirectDepositFormImageEditorViewState
                         height: 28.h,
                         width: 28.w,
                         decoration: BoxDecoration(
-                          color: selectedAction == ImageEditAction.crop
-                              ? AppColors.disableButtonColor
-                              : null,
+                          color:
+                              selectedAction == ImageEditAction.crop
+                                  ? AppColors.disableButtonColor
+                                  : null,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: SvgIcon(assetPath: ImagePath.cropImage),
@@ -232,9 +238,10 @@ class _DirectDepositFormImageEditorViewState
                         height: 28.h,
                         width: 28.w,
                         decoration: BoxDecoration(
-                          color: selectedAction == ImageEditAction.rotate
-                              ? AppColors.disableButtonColor
-                              : null,
+                          color:
+                              selectedAction == ImageEditAction.rotate
+                                  ? AppColors.disableButtonColor
+                                  : null,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: SvgIcon(assetPath: ImagePath.rotateImage),
@@ -250,8 +257,9 @@ class _DirectDepositFormImageEditorViewState
                           context: context,
                           builder: (context) {
                             return DeleteDialog(
-                              title: "Delete this photo?",
-                              subtitle: "Are you sure you want to delete this photo?",
+                              title: "Delete This Photo?",
+                              subtitle:
+                                  "Are you sure you want to Delete This Photo?",
                               btn2Text: "Delete",
                               btn1Text: "Cancel",
                               btn2Click: () {
@@ -269,9 +277,10 @@ class _DirectDepositFormImageEditorViewState
                         height: 28.h,
                         width: 28.w,
                         decoration: BoxDecoration(
-                          color: selectedAction == ImageEditAction.delete
-                              ? AppColors.disableButtonColor
-                              : null,
+                          color:
+                              selectedAction == ImageEditAction.delete
+                                  ? AppColors.disableButtonColor
+                                  : null,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: SvgIcon(assetPath: ImagePath.deleteIcon2),
@@ -284,7 +293,7 @@ class _DirectDepositFormImageEditorViewState
                   "Please adjust the corners to ensure the document fits perfectly within the lines for an accurate capture.",
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(
-                    AppColors.lightText,
+                    AppColors.textgroundGrey,
                     textHeight: 20 / 14,
                   ),
                 ),
@@ -298,12 +307,13 @@ class _DirectDepositFormImageEditorViewState
                     onButtonClicked(context);
                   },
                   borderRadius: BorderRadius.circular(16.r),
-                  child: _isLoading
-                      ? const LoadingIndicator()
-                      : Text(
-                          "Upload",
-                          style: AppTextStyleSU.semiBold16(Colors.white),
-                        ),
+                  child:
+                      _isLoading
+                          ? const LoadingIndicator()
+                          : Text(
+                            "Upload",
+                            style: AppTextStyleSU.semiBold16(Colors.white),
+                          ),
                 ),
               ],
             ),
@@ -463,4 +473,3 @@ class DeleteDialog extends StatelessWidget {
     );
   }
 }
-

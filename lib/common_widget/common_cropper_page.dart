@@ -150,7 +150,7 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
               "perfectly within the lines for an accurate capture.",
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
-                AppColors.subTextColor,
+                AppColors.textgroundGrey,
                 textHeight: 1.25,
               ),
             ),

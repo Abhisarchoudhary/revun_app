@@ -40,8 +40,8 @@ class PayStubsDetailPageView extends StatelessWidget {
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace this item?",
-            description: "Are you sure you want to replace this item?",
+            title: "Replace This Item?",
+            description: "Are you sure you want to Replace This Item?",
             confirmText: "Replace",
             onConfirm: () {
               Navigator.pop(context);
@@ -405,14 +405,16 @@ class _PayStubSection extends StatelessWidget {
                         height: 20.h,
                         width: 20.w,
                         colorFilter: ColorFilter.mode(
-                          AppColors.primaryText,
+                          AppColors.newPrimaryColor,
                           BlendMode.srcIn,
                         ),
                       ),
                       8.horizontalSpace,
                       Text(
                         "Upload",
-                        style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                        style: AppTextStyleSU.semiBold18(
+                          AppColors.newPrimaryColor,
+                        ),
                       ),
                     ],
                   ),

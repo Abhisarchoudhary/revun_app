@@ -454,7 +454,7 @@ List verificationOptionList = [
   //   "isBackside": true,
   // },
   {
-    "title": "Citizenship / Status Card",
+    "title": "National ID Card",
     "image": ImagePath.citizenshipIcon,
     "isBackside": true,
   },

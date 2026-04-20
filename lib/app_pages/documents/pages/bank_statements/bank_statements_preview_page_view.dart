@@ -217,7 +217,7 @@ class _BankStatementsPreviewPageViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Bank statements",
+        title: "Bank Statements",
         // leading: InkWell(
         //   onTap: () {
         //     context.read<DocumentsCubit>().onOkayClickOfBankStatementsPreview(
@@ -587,9 +587,9 @@ class _BankStatementUploadCard extends StatelessWidget {
                   context: context,
                   builder:
                       (context) => CustomConfirmDialog(
-                        title: "Replace this item?",
+                        title: "Replace This Item?",
                         description:
-                            "Are you sure you want to replace this item?",
+                            "Are you sure you want to Replace This Item?",
                         confirmText: "Replace",
                         onConfirm: () {
                           Navigator.pop(context);
@@ -724,9 +724,9 @@ class _BankStatementUploadCard extends StatelessWidget {
                       context: context,
                       builder:
                           (context) => CustomConfirmDialog(
-                            title: "Replace this item?",
+                            title: "Replace This Item?",
                             description:
-                                "Are you sure you want to replace this item?",
+                                "Are you sure you want to Replace This Item?",
                             confirmText: "Replace",
                             onConfirm: () {
                               Navigator.pop(context);
@@ -768,7 +768,7 @@ class _BankStatementUploadCard extends StatelessWidget {
                           height: 20.h,
                           width: 20.w,
                           colorFilter: ColorFilter.mode(
-                            AppColors.primaryColor,
+                            AppColors.newPrimaryColor,
                             BlendMode.srcIn,
                           ),
                         ),
@@ -776,7 +776,7 @@ class _BankStatementUploadCard extends StatelessWidget {
                         Text(
                           "Upload",
                           style: AppTextStyleSU.semiBold18(
-                            AppColors.primaryColor,
+                            AppColors.newPrimaryColor,
                           ),
                         ),
                       ],

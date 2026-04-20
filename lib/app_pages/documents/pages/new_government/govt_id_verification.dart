@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
 import 'package:rypm_app/app_pages/documents/pages/government/government_camera_view.dart';
+import 'package:rypm_app/app_pages/identity_verification/id_verification_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
@@ -290,7 +291,7 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                               border: Border.all(
                                 color:
                                     state.selectedIdCardIndex == index
-                                        ? AppColors.primaryColor
+                                        ? AppColors.newPrimaryColor
                                         : AppColors.fieldBorderColor,
                                 width:
                                     state.selectedIdCardIndex == index
@@ -369,6 +370,10 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                   text: "Continue",
                   height: 50.h,
                   isDisabled: state.selectedIdCardIndex == -1,
+                  backgroundColor:
+                      state.selectedIdCardIndex == -1
+                          ? AppColors.buttonDisabledColor
+                          : AppColors.newPrimaryColor,
                   fontStyle: AppTextStyleSU.semiBold18(
                     state.selectedIdCardIndex == -1
                         ? AppColors.buttonDisabledColor
@@ -386,10 +391,7 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                         context,
                         MaterialPageRoute(
                           builder: (context) {
-                            return GovernmentIdCameraView(
-                              documentSide: DocumentSide.front,
-                              documentType: GovernmentDocumentType.canadianId,
-                            );
+                            return IDVerificationView(isFrontSide: true);
                           },
                         ),
                       );

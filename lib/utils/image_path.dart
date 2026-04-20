@@ -252,6 +252,10 @@ class ImagePath {
       '$_profileSvgIconPath/Revun Tenant Video.jpg';
   static const String tenantFrame =
       '$_profileSvgIconPath/Revun Tenant Frame.png';
+  static const String tenantPoweredBy =
+      '$_profileTempPngImgPath/Revun Tenant Powered By.jpg';
+  static const String poweredByRevunTenant =
+      '$_profileSvgIconPath/Powered By Revun Tenant.svg';
 
   // Schedule - Call Options
   static const String scheduleVoiceCall =

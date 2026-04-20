@@ -436,7 +436,7 @@ class _PropertyCameraPageState extends State<PropertyCameraPage>
                       children: [
                         const Spacer(),
                         Text(
-                          "Tips for clear photo",
+                          "Tips For Clear Photo",
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
