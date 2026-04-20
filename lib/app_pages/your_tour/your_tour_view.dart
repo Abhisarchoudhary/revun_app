@@ -52,6 +52,11 @@ class _YourTourViewState extends State<YourTourView> {
   DateTime? _visibleDate;
   List<DateSectionOffset> _dateOffsets = [];
 
+  // 0 = hidden, 1 = loading, 2 = shown
+  final ValueNotifier<int> _pastEventsState = ValueNotifier<int>(0);
+  bool _hasPastEvents = false;
+  bool _needsInitialScroll = true;
+
   @override
   void initState() {
     context.read<YourTourCubit>().resetFilterAndDate();
@@ -79,6 +84,38 @@ class _YourTourViewState extends State<YourTourView> {
     }
   }
 
+  void _loadPastEvents() {
+    if (_pastEventsState.value != 0 || !_hasPastEvents) return;
+    _pastEventsState.value = 1; // loading — banner shows
+    Future.delayed(const Duration(milliseconds: 800), () {
+      if (!mounted) return;
+      _pastEventsState.value = 2; // shown — items append above, offset stays
+    });
+  }
+
+  bool _handleScrollNotification(ScrollNotification notification) {
+    if (_pastEventsState.value != 0 || !_hasPastEvents) return false;
+    // Reversed list: visual top is at maxScrollExtent end
+    // iOS: bounce past maxScrollExtent
+    if (notification is ScrollUpdateNotification) {
+      final max = notification.metrics.maxScrollExtent;
+      if (notification.metrics.pixels > max + 50) {
+        _loadPastEvents();
+      }
+    }
+    // Android: overscroll past end (visual top in reversed list)
+    if (notification is OverscrollNotification && notification.overscroll > 0) {
+      _loadPastEvents();
+    }
+    return false;
+  }
+
+  @override
+  void dispose() {
+    _pastEventsState.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final isFilterEnable =
@@ -97,7 +134,6 @@ class _YourTourViewState extends State<YourTourView> {
               isShowFilter
                   ? [
                     InkResponse(
-                      // onTap: () => setState(() => isShowFilter = false),
                       onTap: () {
                         setState(() => isShowFilter = false);
                         fromDateController.clear();
@@ -176,13 +212,6 @@ class _YourTourViewState extends State<YourTourView> {
                       ),
                     ),
                     GestureDetector(
-                      // onTap: () => showDialog(
-                      //   context: context,
-                      //   builder: (context) {
-                      //     return FilterWidget();
-                      //   },
-                      //   useSafeArea: false,
-                      // ),
                       onTap: () => setState(() => isShowFilter = true),
                       child: SvgIcon(
                         assetPath: ImagePath.mapFilter,
@@ -202,6 +231,29 @@ class _YourTourViewState extends State<YourTourView> {
               (a, b) =>
                   (a['date'] as DateTime).compareTo(b['date'] as DateTime),
             );
+
+            // Split into past and today/future
+            final now = DateTime.now();
+            final today = DateTime(now.year, now.month, now.day);
+            _hasPastEvents = combinedList.any((item) {
+              final date = item['date'] as DateTime;
+              return DateTime(date.year, date.month, date.day).isBefore(today);
+            });
+
+            // Reversed list: scroll to top (maxScrollExtent) on first data load
+            if (_needsInitialScroll &&
+                !state.isLoading &&
+                combinedList.isNotEmpty) {
+              _needsInitialScroll = false;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (_sheetScrollController.hasClients) {
+                  _sheetScrollController.jumpTo(
+                    _sheetScrollController.position.maxScrollExtent,
+                  );
+                }
+              });
+            }
+
             return Stack(
               alignment: AlignmentGeometry.bottomCenter,
               children: [
@@ -242,12 +294,6 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                   );
                                   if (picked != null) {
-                                    // context.read<RentalPreferencesCubit>().updateMoveInDate(
-                                    //   picked,
-                                    // );
-                                    // fromDateController.text = intl.DateFormat(
-                                    //   'dd/MM/yyyy',
-                                    // ).format(picked);
                                     fromDateController.text = picked.toString();
                                     setState(() {});
                                   }
@@ -286,12 +332,6 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                   );
                                   if (picked != null) {
-                                    // context.read<RentalPreferencesCubit>().updateMoveInDate(
-                                    //   picked,
-                                    // );
-                                    // toDateController.text = intl.DateFormat(
-                                    //   'dd/MM/yyyy',
-                                    // ).format(picked);
                                     toDateController.text = picked.toString();
                                     setState(() {});
                                   }
@@ -369,111 +409,178 @@ class _YourTourViewState extends State<YourTourView> {
 
                     // CalendarMapWidget(),
                     Expanded(
-                      child: ListView(
-                        shrinkWrap: true,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        padding: EdgeInsets.only(bottom: 24, top: 12),
-                        // controller: scrollController,
-                        controller: _sheetScrollController,
-                        children: [
-                          Builder(
-                            builder: (context) {
-                              if (state.isLoading) {
-                                return Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.vertical(
-                                      top: Radius.circular(16.r),
+                      child: NotificationListener<ScrollNotification>(
+                        onNotification: _handleScrollNotification,
+                        child: ValueListenableBuilder<int>(
+                          valueListenable: _pastEventsState,
+                          builder: (context, pastState, _) {
+                            final showPast = pastState == 2;
+                            final isLoadingPast = pastState == 1;
+                            final displayList =
+                                combinedList.where((item) {
+                                  final date = item['date'] as DateTime;
+                                  return showPast ||
+                                      !DateTime(
+                                        date.year,
+                                        date.month,
+                                        date.day,
+                                      ).isBefore(today);
+                                }).toList();
+
+                            final bool showStatusWidget =
+                                state.isLoading ||
+                                (token == null || token!.isEmpty) ||
+                                displayList.isEmpty;
+                            final int tourCount =
+                                showStatusWidget ? 0 : displayList.length;
+                            // +3 = explore header, horizontal list, bottom spacer
+                            final int totalCount =
+                                (showStatusWidget ? 1 : tourCount) + 3;
+
+                            return Column(
+                              children: [
+                                // Loading Previous Events banner
+                                if (isLoadingPast)
+                                  Container(
+                                    height: 56.h,
+                                    width: double.infinity,
+                                    color: AppColors.newPrimaryColor.withValues(
+                                      alpha: 0.16,
                                     ),
-                                  ),
-                                  child: const Center(
-                                    child: CircularProgressIndicator(
-                                      color: AppColors.primaryColor,
-                                    ),
-                                  ),
-                                );
-                              }
-                              if (token == null || token!.isEmpty) {
-                                return Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.vertical(
-                                      top: Radius.circular(16.r),
-                                    ),
-                                  ),
-                                  child: NeedToLoginWidget(),
-                                );
-                              }
-                              if (combinedList.isEmpty == true) {
-                                return Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.vertical(
-                                      top: Radius.circular(16.r),
-                                    ),
-                                  ),
-                                  child: _EmptyTourListWidget(),
-                                );
-                              }
-                              return Builder(
-                                builder: (context) {
-                                  return Container(
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(16.r),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      'Loading Previous Events...',
+                                      style: AppTextStyleSU.regular14(
+                                        const Color(0xFF1259BC),
                                       ),
                                     ),
-                                    child: _toursList(combinedList),
-                                  );
-                                },
-                              );
-                            },
-                          ),
-                          SizedBox(
-                            height: 50.h,
-                            child: Row(
-                              children: [
-                                16.horizontalSpace,
-                                Text(
-                                  "Explore More Units",
-                                  style: AppTextStyleSU.semiBold20(
-                                    AppColors.primaryColor,
+                                  ),
+                                Expanded(
+                                  child: ListView.builder(
+                                    reverse: true,
+                                    key: const PageStorageKey<String>(
+                                      'my_unique_list_id',
+                                    ),
+                                    physics:
+                                        const AlwaysScrollableScrollPhysics(),
+                                    padding: EdgeInsets.only(
+                                      bottom: 24,
+                                      top: 12,
+                                    ),
+                                    controller: _sheetScrollController,
+                                    itemCount: totalCount,
+                                    itemBuilder: (context, index) {
+                                      // Reversed list layout (bottom → top visually):
+                                      // index 0 = spacer (bottom)
+                                      // index 1 = horizontal property list
+                                      // index 2 = "Explore More Units" header
+                                      // index 3+ = tour items (reversed mapping to displayList)
+
+                                      // Trailing items (at bottom of reversed list)
+                                      if (index == 0) {
+                                        return 42.verticalSpace;
+                                      }
+                                      if (index == 1) {
+                                        return SizedBox(
+                                          height: 338.h,
+                                          child: ListView.separated(
+                                            scrollDirection: Axis.horizontal,
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 16.w,
+                                            ),
+                                            itemBuilder: (context, i) {
+                                              var property =
+                                                  context
+                                                      .read<MapCubit>()
+                                                      .state
+                                                      .propertiesModel
+                                                      ?.data?[i];
+                                              return ExploreMoreUnitWidget(
+                                                property: property,
+                                              );
+                                            },
+                                            separatorBuilder:
+                                                (context, i) =>
+                                                    10.horizontalSpace,
+                                            itemCount:
+                                                context
+                                                    .read<MapCubit>()
+                                                    .state
+                                                    .propertiesModel
+                                                    ?.data
+                                                    ?.length ??
+                                                0,
+                                          ),
+                                        );
+                                      }
+                                      if (index == 2) {
+                                        return SizedBox(
+                                          height: 50.h,
+                                          child: Row(
+                                            children: [
+                                              16.horizontalSpace,
+                                              Text(
+                                                "Explore More Units",
+                                                style:
+                                                    AppTextStyleSU.semiBold20(
+                                                      AppColors.primaryColor,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      }
+
+                                      // Status widget (loading / login / empty)
+                                      final contentIndex = index - 3;
+                                      if (showStatusWidget &&
+                                          contentIndex == 0) {
+                                        final decoration = BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.vertical(
+                                            top: Radius.circular(16.r),
+                                          ),
+                                        );
+                                        if (state.isLoading) {
+                                          return Container(
+                                            decoration: decoration,
+                                            child: const Center(
+                                              child: CircularProgressIndicator(
+                                                color: AppColors.primaryColor,
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                        if (token == null || token!.isEmpty) {
+                                          return Container(
+                                            decoration: decoration,
+                                            child: NeedToLoginWidget(),
+                                          );
+                                        }
+                                        return Container(
+                                          decoration: decoration,
+                                          child: _EmptyTourListWidget(),
+                                        );
+                                      }
+
+                                      // Tour / task items (reversed mapping)
+                                      final tourIndex =
+                                          showStatusWidget
+                                              ? contentIndex - 1
+                                              : contentIndex;
+                                      final dataIndex =
+                                          tourCount - 1 - tourIndex;
+                                      return _buildTourItem(
+                                        displayList,
+                                        dataIndex,
+                                      );
+                                    },
                                   ),
                                 ),
                               ],
-                            ),
-                          ),
-                          SizedBox(
-                            height: 338.h,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              itemBuilder: (context, index) {
-                                var property =
-                                    context
-                                        .read<MapCubit>()
-                                        .state
-                                        .propertiesModel
-                                        ?.data?[index];
-                                return ExploreMoreUnitWidget(
-                                  property: property,
-                                );
-                              },
-                              separatorBuilder:
-                                  (context, index) => 10.horizontalSpace,
-                              itemCount:
-                                  context
-                                      .read<MapCubit>()
-                                      .state
-                                      .propertiesModel
-                                      ?.data
-                                      ?.length ??
-                                  0,
-                            ),
-                          ),
-                          42.verticalSpace,
-                        ],
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -606,113 +713,104 @@ class _YourTourViewState extends State<YourTourView> {
     return combinedList;
   }
 
-  Widget _toursList(combinedList) {
-    return ListView.builder(
-      physics: NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
-      padding: EdgeInsets.zero,
-      itemCount: combinedList.length,
-      itemBuilder: (context, index) {
-        final item = combinedList[index];
-        final date = item['date'] as DateTime;
-        final isTask = item['isTask'] as bool;
-        final data = item['data'];
-        final formattedDate = DateFormat('EEEE, d MMM').format(date);
+  Widget _buildTourItem(List<Map<String, dynamic>> displayList, int index) {
+    final item = displayList[index];
+    final date = item['date'] as DateTime;
+    final isTask = item['isTask'] as bool;
+    final data = item['data'];
+    final formattedDate = DateFormat('EEEE, d MMM').format(date);
 
-        // 📅 Show date header when new day starts
-        final showDateHeader =
-            index == 0 ||
-            DateFormat(
-                  'EEEE, d MMM',
-                ).format(combinedList[index - 1]['date'] as DateTime) !=
-                formattedDate;
+    // 📅 Show date header when new day starts
+    final showDateHeader =
+        index == 0 ||
+        DateFormat(
+              'EEEE, d MMM',
+            ).format(displayList[index - 1]['date'] as DateTime) !=
+            formattedDate;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (showDateHeader) ...[
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    final box = context.findRenderObject() as RenderBox?;
-                    if (box != null) {
-                      final position = box.localToGlobal(Offset.zero);
-                      final offset =
-                          _sheetScrollController.offset + position.dy;
+    return Container(
+      color: Colors.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (showDateHeader) ...[
+            LayoutBuilder(
+              builder: (context, constraints) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  final box = context.findRenderObject() as RenderBox?;
+                  if (box != null) {
+                    final position = box.localToGlobal(Offset.zero);
+                    final offset = _sheetScrollController.offset + position.dy;
 
-                      if (!_dateOffsets.any((e) => e.date == date)) {
-                        _dateOffsets.add(DateSectionOffset(date, offset));
-                        _dateOffsets.sort(
-                          (a, b) => a.offset.compareTo(b.offset),
-                        );
-                      }
+                    if (!_dateOffsets.any((e) => e.date == date)) {
+                      _dateOffsets.add(DateSectionOffset(date, offset));
+                      _dateOffsets.sort((a, b) => a.offset.compareTo(b.offset));
                     }
-                  });
-                  return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Text(
-                      formattedDate,
-                      style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-                    ),
-                  );
-                },
-              ),
-              16.verticalSpace,
-            ],
-            GestureDetector(
-              onTap: () {
-                if (isTask) {
-                  final taskData = data as TaskData;
+                  }
+                });
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    formattedDate,
+                    style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                  ),
+                );
+              },
+            ),
+            16.verticalSpace,
+          ],
+          GestureDetector(
+            onTap: () {
+              if (isTask) {
+                final taskData = data as TaskData;
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => TaskDetailsView(taskId: taskData.id!),
+                  ),
+                );
+              } else {
+                final tourData = data as Tour;
+                print("tour icon ==> ${tourData.id}");
+                if (tourData.propertyScheduleStatus ==
+                    PropertyScheduleStatus.completed) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder:
-                          (context) => TaskDetailsView(taskId: taskData.id!),
+                          (context) => EvenPinView(
+                            tourData: tourData,
+                            isRatingEnable: true,
+                          ),
                     ),
                   );
                 } else {
-                  final tourData = data as Tour;
-                  print("tour icon ==> ${tourData.id}");
-                  if (tourData.propertyScheduleStatus ==
-                      PropertyScheduleStatus.completed) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder:
-                            (context) => EvenPinView(
-                              tourData: tourData,
-                              isRatingEnable: true,
-                            ),
-                      ),
-                    );
-                  } else {
-                    print(
-                      "tour status ==> ${tourData.propertyScheduleStatus.name}",
-                    );
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder:
-                            (context) => TourDetailsView(
-                              tourId: tourData.id!,
-                              tourStatus: tourData.propertyScheduleStatus.name,
-                              propertyId: tourData.propertyId,
-                            ),
-                      ),
-                    );
-                  }
+                  print(
+                    "tour status ==> ${tourData.propertyScheduleStatus.name}",
+                  );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => TourDetailsView(
+                            tourId: tourData.id!,
+                            tourStatus: tourData.propertyScheduleStatus.name,
+                            propertyId: tourData.propertyId,
+                          ),
+                    ),
+                  );
                 }
-              },
-              child:
-                  isTask
-                      ? TaskListWidget(tour: data as TaskData)
-                      : NewTourListWidget(tour: data as Tour),
-            ),
-            if (index != combinedList.length - 1) 24.verticalSpace,
-            if (index == combinedList.length - 1) 8.verticalSpace,
-          ],
-        );
-      },
+              }
+            },
+            child:
+                isTask
+                    ? TaskListWidget(tour: data as TaskData)
+                    : NewTourListWidget(tour: data as Tour),
+          ),
+          if (index != displayList.length - 1) 24.verticalSpace,
+          if (index == displayList.length - 1) 8.verticalSpace,
+        ],
+      ),
     );
   }
 
