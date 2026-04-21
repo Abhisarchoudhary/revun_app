@@ -352,7 +352,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                   ),
                   16.verticalSpace,
                   Text(
-                    "Are you sure you want to Delete This Photo?",
+                    "Are you sure you want to delete this photo?",
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     textAlign: TextAlign.center,
                   ),

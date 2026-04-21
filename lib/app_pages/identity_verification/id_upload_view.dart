@@ -67,6 +67,43 @@ class IdUploadView extends StatelessWidget {
                                         width: double.infinity,
                                       ),
                                     ),
+                                    Positioned(
+                                      top: 8.h,
+                                      right: 8.w,
+                                      child: InkWell(
+                                        onTap: () {
+                                          showDialog(
+                                            context: context,
+                                            builder:
+                                                (_) => Dialog(
+                                                  backgroundColor:
+                                                      Colors.transparent,
+                                                  insetPadding: EdgeInsets.all(
+                                                    16.w,
+                                                  ),
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          16.r,
+                                                        ),
+                                                    child: Image.file(
+                                                      state.frontSideImage!,
+                                                      fit: BoxFit.contain,
+                                                    ),
+                                                  ),
+                                                ),
+                                          );
+                                        },
+                                        child: Container(
+                                          padding: EdgeInsets.all(8.w),
+                                          child: SvgIcon(
+                                            assetPath: ImagePath.expanded1,
+                                            height: 20.h,
+                                            width: 20.w,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                     ClipRRect(
                                       child: BackdropFilter(
                                         filter: ImageFilter.blur(
@@ -181,26 +218,21 @@ class IdUploadView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap:
-                                () => showDialog(
+                            onTap: () => showDialog(
                                   context: context,
-                                  builder:
-                                      (context) => CustomConfirmDialog(
-                                        title: "Replace This Item?",
-                                        description:
-                                            "Are you sure you want to Replace This Item?",
-                                        confirmText: "Replace",
-                                        confirmTextColor:
-                                            AppColors.primaryColor,
-                                        onConfirm: () {
-                                          identityCubit.removeFrontSideImage();
-                                          NavigationService.goBack;
-                                          identityCubit.idVerification();
-                                        },
-                                        cancelText: "Cancel",
-                                        onCancel:
-                                            () => NavigationService.goBack,
-                                      ),
+                                  builder: (context) => CustomConfirmDialog(
+                                    title: "Replace This Item?",
+                                    description: "Are you sure you want to Replace This Item?",
+                                    confirmText: "Replace",
+                                    confirmTextColor: AppColors.primaryColor,
+                                    onConfirm: () {
+                                      identityCubit.removeFrontSideImage();
+                                      NavigationService.goBack;
+                                      identityCubit.idVerification();
+                                    },
+                                    cancelText: "Cancel",
+                                    onCancel: () => NavigationService.goBack,
+                                  ),
                                 ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -327,6 +359,42 @@ class IdUploadView extends StatelessWidget {
                                           width: double.infinity,
                                         ),
                                       ),
+                                      Positioned(
+                                        top: 8.h,
+                                        right: 8.w,
+                                        child: InkWell(
+                                          onTap: () {
+                                            showDialog(
+                                              context: context,
+                                              builder:
+                                                  (_) => Dialog(
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    insetPadding:
+                                                        EdgeInsets.all(16.w),
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            16.r,
+                                                          ),
+                                                      child: Image.file(
+                                                        state.backSideImage!,
+                                                        fit: BoxFit.contain,
+                                                      ),
+                                                    ),
+                                                  ),
+                                            );
+                                          },
+                                          child: Container(
+                                            padding: EdgeInsets.all(8.w),
+                                            child: SvgIcon(
+                                              assetPath: ImagePath.expanded1,
+                                              height: 20.h,
+                                              width: 20.w,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                       ClipRRect(
                                         child: BackdropFilter(
                                           filter: ImageFilter.blur(
@@ -380,20 +448,18 @@ class IdUploadView extends StatelessWidget {
                               }
                               showDialog(
                                 context: context,
-                                builder:
-                                    (context) => CustomConfirmDialog(
-                                      title: "Replace This Item?",
-                                      description:
-                                          "Are you sure you want to Replace This Item?",
-                                      confirmText: "Replace",
-                                      onConfirm: () {
-                                        identityCubit.removeBackSideImage();
-                                        NavigationService.goBack;
-                                        identityCubit.idVerification();
-                                      },
-                                      cancelText: "Cancel",
-                                      onCancel: () => NavigationService.goBack,
-                                    ),
+                                builder: (context) => CustomConfirmDialog(
+                                  title: "Replace This Item?",
+                                  description: "Are you sure you want to Replace This Item?",
+                                  confirmText: "Replace",
+                                  onConfirm: () {
+                                    identityCubit.removeBackSideImage();
+                                    NavigationService.goBack;
+                                    identityCubit.idVerification();
+                                  },
+                                  cancelText: "Cancel",
+                                  onCancel: () => NavigationService.goBack,
+                                ),
                               );
                             },
                             child: Row(
@@ -424,7 +490,11 @@ class IdUploadView extends StatelessWidget {
                         15.horizontalSpace,
                         Expanded(
                           child: GestureDetector(
-                            onTap: () => identityCubit.idVerification(),
+                            onTap: () {
+                              if (state.backSideImage == null) {
+                                identityCubit.idVerification();
+                              }
+                            },
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -435,7 +505,10 @@ class IdUploadView extends StatelessWidget {
                                           : ImagePath.uploadIcon,
                                   height: 24.h,
                                   width: 24.h,
-                                  color: AppColors.newPrimaryColor,
+                                  color:
+                                      state.backSideImage != null
+                                          ? AppColors.primaryText
+                                          : AppColors.newPrimaryColor,
                                 ),
                                 4.horizontalSpace,
                                 Text(
@@ -443,7 +516,9 @@ class IdUploadView extends StatelessWidget {
                                       ? "Download"
                                       : "Upload",
                                   style: AppTextStyleSU.semiBold18(
-                                    AppColors.newPrimaryColor,
+                                    state.backSideImage != null
+                                        ? AppColors.primaryText
+                                        : AppColors.newPrimaryColor,
                                   ),
                                 ),
                               ],

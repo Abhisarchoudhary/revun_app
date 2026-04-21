@@ -38,7 +38,7 @@ class DocumentsCubit extends Cubit<DocumentsState> {
       DocumentsState(
         governmentIds: GovernmentIds(),
         payStubsDocsList: [
-          PayStubsDocs(title: "Royal York property Man...", id: 1),
+          PayStubsDocs(title: "Revun", id: 1),
           PayStubsDocs(title: "TD Bank", id: 2),
         ],
         vehicleDocsList: [
@@ -46,7 +46,7 @@ class DocumentsCubit extends Cubit<DocumentsState> {
           VehicleDocs(make: "BMW X5", numberPlate: "123 M8H", id: 2),
         ],
         incomeVerificationList: [
-          IncomeVerification(id: 1, title: "Royal York Property Management"),
+          IncomeVerification(id: 1, title: "Revun"),
           IncomeVerification(id: 2, title: "TD Bank"),
         ],
         bankStatementsList: [

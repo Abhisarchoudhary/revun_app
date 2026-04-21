@@ -17,6 +17,7 @@ import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_newPage.d
 import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
@@ -199,7 +200,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Credit report",
+                          title: "Credit Report",
                           onTileTap: () {},
                           onIconTap: () {
                             // context.read<DocumentsCubit>().openGovernmentIDsDialog(
@@ -228,7 +229,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               incomeVerificationCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Income verification letter",
+                          title: "Income Verification Letter",
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -268,7 +269,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               payStubsCount == 6
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Pay stubs",
+                          title: "Pay Stubs",
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -309,7 +310,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               vehicleCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Ownership of vehicle",
+                          title: "Ownership of Vehicle",
                           onIconTap: () {
                             // Navigator.push(
                             //   context,
@@ -350,7 +351,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Bank statements",
+                          title: "Bank Statements",
                           onTileTap: () {
                             // Navigator.push(
                             //   context,
@@ -390,7 +391,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Direct deposit form",
+                          title: "Direct Deposit Form",
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -557,7 +558,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               //     :
                               AppColors.activeBorderColor,
                           status: DocumentStatus.required,
-                          title: "Articles of Incorporation",
+                          title: " Articles of Incorporation",
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -606,7 +607,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 0,
                           totalSteps: 1,
                           status: DocumentStatus.required,
-                          title: "HST/tax number",
+                          title: " HST/Tax Number",
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -649,13 +650,13 @@ class _DocumentsViewState extends State<DocumentsView> {
                               //     ? AppColors.primaryColor
                               //     :
                               AppColors.activeBorderColor,
-                          iconHeight: 32.h,
-                          iconWidth: 32.w,
+                          iconHeight: 30.h,
+                          iconWidth: 30.w,
                           assetPath: ImagePath.financialStatements,
                           currentStep: 1,
                           totalSteps: 2,
                           status: DocumentStatus.required,
-                          title: "Financial statements",
+                          title: "Financial Statements",
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
@@ -704,7 +705,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 1,
                           totalSteps: 3,
                           status: DocumentStatus.required,
-                          title: "Bank statements",
+                          title: " Bank Statements",
                           onIconTap: () {},
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(

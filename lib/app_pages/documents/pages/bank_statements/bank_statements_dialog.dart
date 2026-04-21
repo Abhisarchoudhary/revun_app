@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart' show DeleteDialog;
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -49,12 +50,14 @@ class BankStatementSingleDialog extends StatelessWidget {
               padding: EdgeInsets.all(16.h),
               child: BlocBuilder<DocumentsCubit, DocumentsState>(
                 builder: (context, state) {
-                  final bankStatement = state.bankStatementsList?[bankStatementIndex];
+                  final bankStatement =
+                      state.bankStatementsList?[bankStatementIndex];
                   if (bankStatement == null) {
                     return Center(child: Text('No document found'));
                   }
                   final String? documentUrl = bankStatement.bankStatementDoc;
-                  final bool hasDocument = documentUrl != null && documentUrl.isNotEmpty;
+                  final bool hasDocument =
+                      documentUrl != null && documentUrl.isNotEmpty;
                   final String title = bankStatement.title ?? 'Bank Statement';
 
                   return Material(
@@ -68,7 +71,9 @@ class BankStatementSingleDialog extends StatelessWidget {
                               width: 24.w,
                               height: 24.h,
                               child: InkWell(
-                                child: SvgIcon(assetPath: ImagePath.closeSVGIcon),
+                                child: SvgIcon(
+                                  assetPath: ImagePath.closeSVGIcon,
+                                ),
                                 onTap: () {
                                   Navigator.of(context).pop();
                                 },
@@ -84,16 +89,20 @@ class BankStatementSingleDialog extends StatelessWidget {
                           bankStatement: bankStatement,
                           onReplace: () {
                             Navigator.pop(context);
-                            context.read<DocumentsCubit>().onClickBankStatementDocUploadIcon(
-                              context,
-                              bankStatement,
-                            );
+                            context
+                                .read<DocumentsCubit>()
+                                .onClickBankStatementDocUploadIcon(
+                                  context,
+                                  bankStatement,
+                                );
                           },
                           onDownload: () {
                             if (documentUrl != null && documentUrl.isNotEmpty) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('This feature is under development.'),
+                                  content: Text(
+                                    'This feature is under development.',
+                                  ),
                                   backgroundColor: AppColors.primaryColor,
                                   duration: Duration(seconds: 2),
                                 ),
@@ -154,12 +163,14 @@ class _BankStatementDocCard extends StatelessWidget {
                     text: "Replace",
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor: Colors.transparent,
-                    textColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFB0B0B0),
-                    borderColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFE8E9EB),
+                    textColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFB0B0B0),
+                    borderColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFE8E9EB),
                     borderWidth: 1.5,
                     fontStyle: AppTextStyleSU.semiBold14(
                       hasDocument ? AppColors.primaryColor : Color(0xFFB0B0B0),
@@ -179,12 +190,14 @@ class _BankStatementDocCard extends StatelessWidget {
                     onPressed: onDownload,
                     text: "Download",
                     borderRadius: BorderRadius.circular(16.r),
-                    backgroundColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFF3F4F6),
-                    textColor: hasDocument
-                        ? AppColors.textWhiteColor
-                        : Color(0xFFB0B0B0),
+                    backgroundColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFF3F4F6),
+                    textColor:
+                        hasDocument
+                            ? AppColors.textWhiteColor
+                            : Color(0xFFB0B0B0),
                     fontStyle: AppTextStyleSU.semiBold14(
                       hasDocument
                           ? AppColors.textWhiteColor
@@ -250,11 +263,15 @@ class _BankStatementDocCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Upload Bank Statement",
-                        style: AppTextStyleSU.semiBold14(AppColors.primaryText)),
+                    Text(
+                      "Upload Bank Statement",
+                      style: AppTextStyleSU.semiBold14(AppColors.primaryText),
+                    ),
                     8.verticalSpace,
-                    Text("PDF, JPEG or PNG only",
-                        style: AppTextStyleSU.regular14(AppColors.primaryText)),
+                    Text(
+                      "PDF, JPEG or PNG only",
+                      style: AppTextStyleSU.regular14(AppColors.primaryText),
+                    ),
                   ],
                 ),
               ],
@@ -279,9 +296,7 @@ class _BankStatementDocCard extends StatelessWidget {
               width: context.width - 32.w,
             ),
             ClipRRect(
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(8.r),
-              ),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.r)),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                 child: Container(
@@ -338,7 +353,7 @@ class _BankStatementDocCard extends StatelessWidget {
           showCloseButton: true,
           title: "Are you sure you want\nto delete this item?",
           subtitle:
-          "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
+              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
           btn2Text: "Replace",
           btn2Click: () {
             Navigator.pop(dialogContext); // Close delete dialog

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -20,7 +21,11 @@ class IncomeVerificationDialog extends StatelessWidget {
   final int incomeSourceIndex;
   final String sourceTitle; // Add this parameter
 
-  const IncomeVerificationDialog({super.key, required this.incomeSourceIndex,required this.sourceTitle});
+  const IncomeVerificationDialog({
+    super.key,
+    required this.incomeSourceIndex,
+    required this.sourceTitle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +54,7 @@ class IncomeVerificationDialog extends StatelessWidget {
               child: BlocBuilder<DocumentsCubit, DocumentsState>(
                 builder: (context, state) {
                   final incomeVerification =
-                  state.incomeVerificationList?[incomeSourceIndex];
+                      state.incomeVerificationList?[incomeSourceIndex];
                   if (incomeVerification == null) {
                     return Center(child: Text('No document found'));
                   }
@@ -64,14 +69,14 @@ class IncomeVerificationDialog extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-
                             Spacer(),
                             SizedBox(
                               width: 24.w,
                               height: 24.h,
                               child: InkWell(
-                                child:
-                                SvgIcon(assetPath: ImagePath.closeSVGIcon),
+                                child: SvgIcon(
+                                  assetPath: ImagePath.closeSVGIcon,
+                                ),
                                 onTap: () {
                                   Navigator.of(context).pop();
                                 },
@@ -81,8 +86,7 @@ class IncomeVerificationDialog extends StatelessWidget {
                         ),
                         20.verticalSpace,
                         _IncomeVerificationDocCard(
-                          title: sourceTitle ??
-                              'Income Verification',
+                          title: sourceTitle ?? 'Income Verification',
                           hasDocument: hasDocument,
                           documentUrl: documentUrl,
                           incomeVerification: incomeVerification,
@@ -91,15 +95,18 @@ class IncomeVerificationDialog extends StatelessWidget {
                             context
                                 .read<DocumentsCubit>()
                                 .onClickIncomeVerificationDocUploadIcon(
-                              context,
-                              incomeVerification,
-                            );
+                                  context,
+                                  incomeVerification,
+                                );
                           },
                           onDownload: () {
                             if (documentUrl != null && documentUrl.isNotEmpty) {
-                               showAppSnackBar(context, 'This feature is under development');
+                              showAppSnackBar(
+                                context,
+                                'This feature is under development',
+                              );
 
-                            // TODO: Implement download
+                              // TODO: Implement download
                             }
                           },
                         ),
@@ -115,6 +122,7 @@ class IncomeVerificationDialog extends StatelessWidget {
     );
   }
 }
+
 void showAppSnackBar(BuildContext context, String message) {
   ScaffoldMessenger.of(
     Navigator.of(context, rootNavigator: true).context,
@@ -128,6 +136,7 @@ void showAppSnackBar(BuildContext context, String message) {
     ),
   );
 }
+
 class _IncomeVerificationDocCard extends StatelessWidget {
   final String title;
   final bool hasDocument;
@@ -150,7 +159,7 @@ class _IncomeVerificationDocCard extends StatelessWidget {
     return Column(
       children: [
         hasDocument
-            ? _buildDocumentPreview(context,title)
+            ? _buildDocumentPreview(context, title)
             : _buildUploadPlaceholder(context),
         16.verticalSpace,
 
@@ -168,12 +177,14 @@ class _IncomeVerificationDocCard extends StatelessWidget {
                     text: "Replace",
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor: Colors.transparent,
-                    textColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFB0B0B0),
-                    borderColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFE8E9EB),
+                    textColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFB0B0B0),
+                    borderColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFE8E9EB),
                     borderWidth: 1.5,
                     fontStyle: AppTextStyleSU.semiBold14(
                       hasDocument ? AppColors.primaryColor : Color(0xFFB0B0B0),
@@ -190,16 +201,22 @@ class _IncomeVerificationDocCard extends StatelessWidget {
                   opacity: hasDocument ? 1.0 : 0.5,
                   child: AppCommonButtonContainer(
                     height: 50.h,
-                    onPressed:  () => showAppSnackBar(context, 'This feature is under development'),
+                    onPressed:
+                        () => showAppSnackBar(
+                          context,
+                          'This feature is under development',
+                        ),
 
                     text: "Download",
                     borderRadius: BorderRadius.circular(16.r),
-                    backgroundColor: hasDocument
-                        ? AppColors.primaryColor
-                        : Color(0xFFF3F4F6),
-                    textColor: hasDocument
-                        ? AppColors.textWhiteColor
-                        : Color(0xFFB0B0B0),
+                    backgroundColor:
+                        hasDocument
+                            ? AppColors.primaryColor
+                            : Color(0xFFF3F4F6),
+                    textColor:
+                        hasDocument
+                            ? AppColors.textWhiteColor
+                            : Color(0xFFB0B0B0),
                     fontStyle: AppTextStyleSU.semiBold14(
                       hasDocument
                           ? AppColors.textWhiteColor
@@ -265,13 +282,15 @@ class _IncomeVerificationDocCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Upload Income Verification",
-                        style:
-                        AppTextStyleSU.semiBold14(AppColors.primaryText)),
+                    Text(
+                      "Upload Income Verification",
+                      style: AppTextStyleSU.semiBold14(AppColors.primaryText),
+                    ),
                     8.verticalSpace,
-                    Text("PDF, JPEG or PNG only",
-                        style:
-                        AppTextStyleSU.regular14(AppColors.primaryText)),
+                    Text(
+                      "PDF, JPEG or PNG only",
+                      style: AppTextStyleSU.regular14(AppColors.primaryText),
+                    ),
                   ],
                 ),
               ],
@@ -296,9 +315,7 @@ class _IncomeVerificationDocCard extends StatelessWidget {
               width: context.width - 32.w,
             ),
             ClipRRect(
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(8.r),
-              ),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(8.r)),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                 child: Container(
@@ -357,7 +374,7 @@ class _IncomeVerificationDocCard extends StatelessWidget {
           showCloseButton: true,
           title: "Are you sure you want\nto delete this item?",
           subtitle:
-          "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
+              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
           btn2Text: "Replace",
           btn2Click: () {
             Navigator.pop(dialogContext); // Close delete dialog

@@ -20,6 +20,7 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/storage.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 import '../flexible_image_widget.dart';
@@ -132,7 +133,7 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
                             (context) => CustomConfirmDialog(
                               title: "Replace This Item?",
                               description:
-                                  "Are you sure you want to Replace This Item?",
+                                  "Are you sure you want to replace this item?",
                               confirmText: "Replace",
                               onConfirm: () {
                                 Navigator.pop(context);
@@ -278,172 +279,6 @@ class _DirectDepositFormPageState extends State<DirectDepositFormPage> {
               //   ),
               // ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class DeleteDialog extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String btn2Text;
-  final String btn1Text;
-  final VoidCallback? btn2Click;
-  final VoidCallback? btn1Click;
-  final bool? showCloseButton;
-
-  const DeleteDialog({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.btn2Text,
-    required this.btn1Text,
-    this.btn2Click,
-    this.btn1Click,
-    this.showCloseButton = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox.expand(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-          decoration: BoxDecoration(),
-          child: Center(
-            child: Container(
-              clipBehavior: Clip.hardEdge,
-              decoration: BoxDecoration(
-                color: AppColors.textWhiteColor,
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x4D20364D),
-                    blurRadius: 20.r,
-                    offset: Offset.zero,
-                  ),
-                ],
-              ),
-              margin: EdgeInsets.all(16.w),
-              padding: EdgeInsets.all(16.h),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (showCloseButton == true) ...[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Material(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.of(context).pop();
-                            },
-                            borderRadius: BorderRadius.circular(50),
-                            child: SvgIcon(
-                              assetPath: ImagePath.closeSVGIcon,
-                              height: 24.h,
-                              width: 24.w,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyleSU.semiBold20(
-                      AppColors.primaryText,
-                      textHeight: 24 / 20,
-                    ),
-                  ),
-                  20.verticalSpace,
-                  Text(
-                    subtitle,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyleSU.regular16(
-                      AppColors.primaryText,
-                      textHeight: 20 / 16,
-                    ),
-                  ),
-                  24.verticalSpace,
-                  Material(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            if (btn1Click != null) {
-                              btn1Click!();
-                            } else {
-                              Navigator.of(context).pop();
-                            }
-                          },
-                          child: Container(
-                            height: 50,
-                            width: 153,
-                            padding: EdgeInsets.symmetric(horizontal: 14.w),
-                            decoration: BoxDecoration(
-                              color: AppColors.textWhiteColor,
-                              borderRadius: BorderRadius.circular(16.r),
-                              border: Border.all(
-                                color: AppColors.primaryText,
-                                width: 1.5,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                btn1Text,
-                                style: AppTextStyleSU.semiBold16(
-                                  AppColors.primaryText,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        16.horizontalSpace,
-                        InkWell(
-                          onTap: () {
-                            if (btn2Click != null) {
-                              btn2Click!();
-                            } else {
-                              Navigator.of(context).pop();
-                            }
-                          },
-                          child: Container(
-                            height: 50,
-                            width: 153,
-                            padding: EdgeInsets.symmetric(horizontal: 14.w),
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryText,
-                              borderRadius: BorderRadius.circular(16.r),
-                              border: Border.all(
-                                color: AppColors.primaryText,
-                                width: 1.5,
-                              ),
-                            ),
-                            child: Center(
-                              child: FittedBox(
-                                child: Text(
-                                  btn2Text,
-                                  style: AppTextStyleSU.semiBold16(
-                                    AppColors.textWhiteColor,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
         ),
       ),
@@ -602,7 +437,7 @@ class _DirectDepositFormSection extends StatelessWidget {
                                 (context) => CustomConfirmDialog(
                                   title: "Replace This Item?",
                                   description:
-                                      "Are you sure you want to Replace This Item?",
+                                      "Are you sure you want to replace this item?",
                                   confirmText: "Replace",
                                   onConfirm: () {
                                     Navigator.pop(context);

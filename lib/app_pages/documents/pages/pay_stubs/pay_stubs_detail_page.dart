@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:path_provider/path_provider.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart';
 import 'package:rypm_app/utils/storage.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
@@ -41,7 +42,7 @@ class PayStubsDetailPageView extends StatelessWidget {
       builder:
           (context) => CustomConfirmDialog(
             title: "Replace This Item?",
-            description: "Are you sure you want to Replace This Item?",
+            description: "Are you sure you want to replace this item?",
             confirmText: "Replace",
             onConfirm: () {
               Navigator.pop(context);

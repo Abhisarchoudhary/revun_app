@@ -48,7 +48,7 @@ class AboutScreen extends StatelessWidget {
               ),
               20.verticalSpace,
               Text(
-                "Royal York Property Management Corporation",
+                "Revun Corporation",
                 style: AppTextStyleSU.regular14(AppColors.subTextColor2),
               ),
               8.verticalSpace,

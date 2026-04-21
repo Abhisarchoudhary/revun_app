@@ -73,11 +73,11 @@ class GovtIdIntroView extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  top: 52.h,
-                  left: 52.w,
+                  top: 60.h,
+                  left: 60.w,
                   child: SvgPicture.asset(
                     ImagePath.poweredByRevunTenant,
-                    height: 40.h,
+                    height: 45.h,
                     fit: BoxFit.fitHeight,
                   ),
                 ),
