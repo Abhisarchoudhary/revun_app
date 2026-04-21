@@ -97,6 +97,10 @@ abstract class AppRoutes {
   static const addOccupantsView = '/add_occupants_view';
   static const inviteOptionPage = '/invite_option_page';
   static const addExistingView = '/add_existing_view';
+  static const inviteOccupantInfoView = '/invite_occupant_info_view';
+  static const userInformationView = '/user_information_view';
+  static const contactsListView = '/contacts_list_view';
+  static const occupantScanQrView = '/occupant_scan_qr_view';
   static const sourceOfIncomeSelectionPage = '/source_of_income_selection_page';
   static const findARoommateView = '/find_a_roommate_view';
   static const roommateProfileView = '/roommate_profile_view';

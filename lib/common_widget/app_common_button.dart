@@ -35,7 +35,7 @@ class AppCommonButton extends StatelessWidget {
     this.backgroundColor,
     this.disabledBackgroundColor = AppColors.disableButtonColor,
     this.textColor,
-    this.borderColor = AppColors.primaryColor,
+    this.borderColor = AppColors.newPrimaryColor,
     this.fontStyle,
     this.isLoading = false,
     this.isDisabled = false,
@@ -46,7 +46,9 @@ class AppCommonButton extends StatelessWidget {
   });
 
   Color get textColorFinal =>
-      isDisabled ? AppColors.disableButtonTextColor : (textColor ?? Colors.white);
+      isDisabled
+          ? AppColors.disableButtonTextColor
+          : (textColor ?? Colors.white);
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +71,10 @@ class AppCommonButton extends StatelessWidget {
           foregroundColor: textColor,
           // elevation: elevation,
           padding: padding,
-          elevation: 0, // 🔥 remove shadow
-          shadowColor: Colors.transparent, // 🔥 make sure no shadow color
+          elevation: 0,
+          // 🔥 remove shadow
+          shadowColor: Colors.transparent,
+          // 🔥 make sure no shadow color
           shape: RoundedRectangleBorder(
             borderRadius: borderRadius ?? BorderRadius.circular(16.r),
           ),

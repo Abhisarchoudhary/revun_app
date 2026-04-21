@@ -110,7 +110,11 @@ import 'package:rypm_app/app_pages/identity_verification/you_are_verified_view.d
 import 'package:rypm_app/app_pages/invite_tenant/pages/add_occupants_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/add_existing_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/addtetants_sourceIncome.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/contacts_list_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/invite_occupant_info_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_option_page.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/user_information_view.dart';
+import 'package:rypm_app/app_pages/invite_to_tour/scan_qr_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_to_lease_view.dart';
@@ -914,6 +918,30 @@ abstract class AppPages {
       case AppRoutes.addExistingView:
         return MaterialPageRoute(
           builder: (_) => AddExistingView(),
+          settings: settings,
+        );
+      case AppRoutes.inviteOccupantInfoView:
+        return MaterialPageRoute(
+          builder: (_) => InviteOccupantInfoView(),
+          settings: settings,
+        );
+      case AppRoutes.userInformationView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => UserInformationView(
+            userName: args?['userName'] ?? 'User',
+            userImage: args?['userImage'],
+          ),
+          settings: settings,
+        );
+      case AppRoutes.contactsListView:
+        return MaterialPageRoute(
+          builder: (_) => ContactsListView(),
+          settings: settings,
+        );
+      case AppRoutes.occupantScanQrView:
+        return MaterialPageRoute(
+          builder: (_) => ScanQrView(),
           settings: settings,
         );
       case AppRoutes.sourceOfIncomeSelectionPage:

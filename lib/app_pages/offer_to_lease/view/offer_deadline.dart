@@ -4,10 +4,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/navigation.dart';
 
 class OfferDeadline extends StatefulWidget {
   const OfferDeadline({super.key});
@@ -51,8 +53,30 @@ class _OfferDeadlineState extends State<OfferDeadline> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButtonContainer(
-            onPressed: () {
-              //todo: navigate to next screen
+            onPressed: () async {
+              // AccountInfoResponse? data;
+              // try {
+              //   AppDialogLoader.show();
+              //   data = await AccountDetailsService.getAccountInformation();
+              // } finally {
+              //   AppDialogLoader.hide();
+              // }
+              // if (data != null &&
+              //     data.data?.sourceOfIncome?.isNotEmpty == true) {
+              //   Navigator.push(
+              //     context,
+              //     MaterialPageRoute(
+              //       builder:
+              //           (context) => SourceOfIncomeSelectionPage(
+              //             sourceOfIncomeList: data?.data?.sourceOfIncome ?? [],
+              //           ),
+              //     ),
+              //   );
+              // } else {
+              //   NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
+              // }
+
+              NavigationService.navigateTo(AppRoutes.inviteTenantView);
             },
             text: "Continue",
             height: 50.h,
