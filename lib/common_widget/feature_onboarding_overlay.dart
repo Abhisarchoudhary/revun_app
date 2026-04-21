@@ -93,6 +93,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
             GestureDetector(child: Container(color: Colors.white)),
             // Onboarding card
             SafeArea(
+              bottom: false,
               child: Column(
                 children: [
                   // Top bar: back arrow + Skip
@@ -121,12 +122,20 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                             size: 20.sp,
                           ),
                         ),
-                        GestureDetector(
-                          onTap: _dismiss,
-                          child: Text(
-                            'Skip',
-                            style: AppTextStyleSU.regular16(Colors.grey),
-                          ),
+                        ValueListenableBuilder(
+                          valueListenable: _currentPage,
+                          builder: (context, value, child) {
+                            if (value == widget.pages.length - 1) {
+                              return SizedBox.shrink();
+                            }
+                            return GestureDetector(
+                              onTap: _dismiss,
+                              child: Text(
+                                'Skip',
+                                style: AppTextStyleSU.regular16(Colors.grey),
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -163,13 +172,13 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                                 child: Text(
                                   page.description,
                                   style: AppTextStyleSU.regular16(
-                                    AppColors.secondaryText,
-                                    textHeight: 1.5,
+                                    AppColors.subTextColor,
+                                    textHeight: 1.3,
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
-                              40.verticalSpace,
+                              38.verticalSpace,
                               // Content (e.g. preview image)
                               Expanded(child: page.content),
                             ],
@@ -194,17 +203,24 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                 bottom: widget.bottomPadding,
                 left: 0,
                 right: 0,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 16.h),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(16.r),
+                      topRight: Radius.circular(16.r),
+                    ),
+                  ),
+                  padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                   child: SizedBox(
                     width: double.infinity,
-                    height: 48.h,
+                    height: 50.h,
                     child: ElevatedButton(
                       onPressed: _dismiss,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.blueSegment,
                         elevation: 0,
-                        shadowColor: Colors.transparent,
+                        shadowColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16.r),
                         ),
@@ -373,11 +389,18 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                 bottom: 0,
                 left: 0,
                 right: 0,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 16.h),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(16.r),
+                      topRight: Radius.circular(16.r),
+                    ),
+                  ),
+                  padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                   child: SizedBox(
                     width: double.infinity,
-                    height: 48.h,
+                    height: 50.h,
                     child: ElevatedButton(
                       onPressed: () => Navigator.pop(context),
                       style: ElevatedButton.styleFrom(

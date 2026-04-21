@@ -2,17 +2,14 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_tenants.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_adults.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../common_widget/app_common_button_container.dart';
-import '../../../common_widget/loading_indicator.dart';
 import '../../../theme/app_colors.dart';
 import '../../../utils/app_textstyle_su.dart';
 import '../../personal_information/cubit/personal_information_cubit.dart';
@@ -44,6 +41,7 @@ class AddOccupantsView extends StatelessWidget {
 class TenantsOccupants extends StatefulWidget {
   final bool showStepIndicator;
   final VoidCallback? onPressed;
+
   const TenantsOccupants({
     super.key,
     this.showStepIndicator = true,
@@ -197,7 +195,7 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                     "Make sure it matches with your government ID name",
                     style: AppTextStyleSU.regular14(
                       AppColors.lightText,
-                      textHeight: 16 / 14
+                      textHeight: 16 / 14,
                     ),
                   ),
                   24.verticalSpace,
@@ -421,18 +419,19 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                           final age = _calculateAgeStatic(state.dateOfBirth!);
 
                           // if (age >= 18 && state.incomeSource == "Yes") {
-                            // 18+ and income = Yes → Adults page
-                            context
-                                .read<OccupantsInformationCubit>()
-                                .onNextButton1Pressed(widget.showStepIndicator);
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder:
-                                    (context) =>
-                                        PersonalInformationAdultsView(isFromAddAdult: true),
-                              ),
-                            );
+                          // 18+ and income = Yes → Adults page
+                          context
+                              .read<OccupantsInformationCubit>()
+                              .onNextButton1Pressed(widget.showStepIndicator);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => PersonalInformationAdultsView(
+                                    isFromAddAdult: true,
+                                  ),
+                            ),
+                          );
                           // } else {
                           //   print("isAddedDetails");
                           //   final prefs = await SharedPreferences.getInstance();
@@ -485,8 +484,10 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
         final DateTime? picked = await showDatePicker(
           context: context,
           initialDate: initialDate,
-          firstDate: DateTime(1924), // 100 years ago
-          lastDate: DateTime.now(), // 18 years ago
+          firstDate: DateTime(1924),
+          // 100 years ago
+          lastDate: DateTime.now(),
+          // 18 years ago
           builder: (context, child) {
             return Theme(
               data: Theme.of(context).copyWith(
@@ -523,10 +524,10 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
-            color:AppColors.backButtonBorderColor,
-                // hasValue
-                //     ? AppColors.lightText
-                //     : AppColors.backButtonBorderColor,
+            color: AppColors.backButtonBorderColor,
+            // hasValue
+            //     ? AppColors.lightText
+            //     : AppColors.backButtonBorderColor,
             width: 1.5,
           ),
           borderRadius: BorderRadius.circular(8.r),
@@ -548,11 +549,11 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                 ),
               ),
               if (!hasValue)
-              SvgIcon(
-                assetPath: ImagePath.calenderIcon,
-                color: AppColors.primaryColor,
-                height: 20.h,
-              ),
+                SvgIcon(
+                  assetPath: ImagePath.calenderIcon,
+                  color: AppColors.primaryColor,
+                  height: 20.h,
+                ),
               if (hasValue)
                 Container(
                   padding: EdgeInsets.symmetric(

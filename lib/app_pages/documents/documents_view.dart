@@ -1,5 +1,5 @@
-import 'dart:ui';
 import 'dart:ui' as ui;
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,8 +18,8 @@ import 'package:rypm_app/app_pages/personal_information/cubit/personal_informati
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
+import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -565,8 +565,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -582,8 +582,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -614,8 +614,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -631,8 +631,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -663,8 +663,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -680,8 +680,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -713,8 +713,8 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   "This feature is under development",
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                backgroundColor:
-                                    Colors.black, // you can change color
+                                backgroundColor: Colors.black,
+                                // you can change color
                                 behavior: SnackBarBehavior.floating,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r),
@@ -806,7 +806,7 @@ class _DocumentsViewState extends State<DocumentsView> {
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
               TextSpan(
-                text: 'Verify',
+                text: 'Get Verify',
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
@@ -886,7 +886,7 @@ class _DocumentsViewState extends State<DocumentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Proof of ',
+            text: 'Proof Of ',
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
               TextSpan(
@@ -902,10 +902,7 @@ class _DocumentsViewState extends State<DocumentsView> {
         ),
         description:
             'Verify your income once and reuse it for future rental applications with one click.',
-        content: ClipRRect(
-          borderRadius: BorderRadius.circular(20.r),
-          child: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
-        ),
+        content: Image.asset('$assetPath/7.png', fit: BoxFit.contain),
       ),
     ];
   }
