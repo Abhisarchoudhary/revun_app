@@ -418,26 +418,36 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                         if (state.dateOfBirth != null) {
                           final age = _calculateAgeStatic(state.dateOfBirth!);
 
-                          // if (age >= 18 && state.incomeSource == "Yes") {
-                          // 18+ and income = Yes → Adults page
                           context
                               .read<OccupantsInformationCubit>()
                               .onNextButton1Pressed(widget.showStepIndicator);
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => PersonalInformationAdultsView(
-                                    isFromAddAdult: true,
-                                  ),
-                            ),
-                          );
-                          // } else {
-                          //   print("isAddedDetails");
-                          //   final prefs = await SharedPreferences.getInstance();
-                          //   await prefs.setBool("isAddedDetails", true);
-                          //   Navigator.pop(context);
-                          // }
+
+                          if (age < 18) {
+                            // Under 18: save and go back
+                            Navigator.pop(context);
+                          } else if (state.incomeSource == "Yes") {
+                            // 18+ with income → Adults page with income fields
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (context) => PersonalInformationAdultsView(
+                                      isFromAddAdult: true,
+                                    ),
+                              ),
+                            );
+                          } else {
+                            // 18+ with no income → Adults page without income/credit
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (context) => PersonalInformationAdultsView(
+                                      hasNoIncome: true,
+                                    ),
+                              ),
+                            );
+                          }
                         }
                       }
                       : () {},

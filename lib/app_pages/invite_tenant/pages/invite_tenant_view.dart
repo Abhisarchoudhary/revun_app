@@ -1,17 +1,14 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_info.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,6 +26,7 @@ class InviteTenantView extends StatefulWidget {
 
 class _InviteTenantViewState extends State<InviteTenantView> {
   bool isAddedDetails = false;
+
   @override
   void initState() {
     super.initState();
@@ -74,8 +72,9 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   final List<Map<String, String>> userData = [
     {"image": "assets/my_stays/profile1.png", "name": "John D"},
   ];
-  int numberOfOccupants = 1;
+
   List<Map<String, dynamic>> occupants = [
+    {"name": "Add details"},
     {
       "name": "John D",
       "imagePath": "assets/my_stays/profile1.png",
@@ -87,7 +86,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Occupants details",
+        title: "Occupants Details",
         leading: Padding(
           padding: const EdgeInsets.only(left: 16.0),
           child: InkWell(
@@ -127,7 +126,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                   // Number of occupants section
                   _buildNumberOfOccupantsSection(),
 
-                  32.verticalSpace,
+                  24.verticalSpace,
 
                   // Occupants section
                   _buildOccupantsSection(),
@@ -152,22 +151,22 @@ class _InviteTenantViewState extends State<InviteTenantView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         RichText(
-            text: TextSpan(
-              text: "Number of ",
-              style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-              children: [
-                TextSpan(
-                  text: "occupants",
-                  style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
-                )
-              ]
-            ),
+          text: TextSpan(
+            text: "Number of ",
+            style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+            children: [
+              TextSpan(
+                text: "Occupants",
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
+            ],
+          ),
         ),
         8.verticalSpace,
         Text(
           "Please enter how many people, including yourself, will be living in this unit full-time.",
           style: AppTextStyleSU.regular16(
-            AppColors.primaryText,
+            AppColors.subTextColor,
             textHeight: 20 / 16,
           ),
         ),
@@ -175,107 +174,13 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     );
   }
 
-  Widget _buildOccupantCounter() {
-    return Container(
-      height: 48.h,
-      width: 172.w,
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.outlineBorderColor),
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Row(
-          children: [
-            // Minus button
-            GestureDetector(
-              onTap: () async {
-                if (numberOfOccupants > 1) {
-                  final prefs = await SharedPreferences.getInstance();
-                  await prefs.setBool("isAddedDetails", false);
-                  setState(() {
-                    numberOfOccupants--;
-                    _updateOccupantsList();
-                    isAddedDetails = false;
-                  });
-                }
-              },
-              child: SvgIcon(
-                assetPath: numberOfOccupants <= 1 ? ImagePath.disabledMinusIcon : ImagePath.minusIcon,
-                height: 32.h,
-                width: 32.w,
-              ),
-              // child: Container(
-              //   height: 32.h,
-              //   width: 32.w,
-              //   decoration: BoxDecoration(
-              //     color: Colors.white,
-              //     shape: BoxShape.circle,
-              //     boxShadow: [
-              //       BoxShadow(
-              //         color: Colors.black.withOpacity(0.1),
-              //         blurRadius: 4,
-              //         offset: const Offset(0, 2),
-              //       ),
-              //     ],
-              //   ),
-              //   child: Icon(
-              //     Icons.remove,
-              //     color:
-              //         numberOfOccupants > 1
-              //             ? AppColors.primaryText
-              //             : AppColors.lightText,
-              //     size: 16,
-              //   ),
-              // ),
-            ),
-
-            // Number display
-            Expanded(
-              child: Center(
-                child: Text(
-                  numberOfOccupants.toString().padLeft(2, '0'),
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-              ),
-            ),
-
-            // Plus button
-            GestureDetector(
-              onTap: () async {
-                final prefs = await SharedPreferences.getInstance();
-                await prefs.setBool("isAddedDetails", false);
-                setState(() {
-                  numberOfOccupants++;
-                  _updateOccupantsList();
-                  isAddedDetails = false;
-                });
-              },
-              child: SvgIcon(
-                assetPath: ImagePath.plusIcon,
-                height: 32.h,
-                width: 32.w,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildOccupantsSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Occupants",
-              style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-            ),
-            _buildOccupantCounter(),
-          ],
+        Text(
+          "Add Occupants",
+          style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
 
         16.verticalSpace,
@@ -291,6 +196,22 @@ class _InviteTenantViewState extends State<InviteTenantView> {
           ),
           itemCount: occupants.length,
           itemBuilder: (context, index) {
+            if (index == 0) {
+              ///build add new occupant
+              return GestureDetector(
+                onTap: () async {
+                  final result = await NavigationService.navigateTo(
+                    AppRoutes.inviteOptionPage,
+                  );
+                  if (result is Map<String, dynamic>) {
+                    setState(() {
+                      occupants.add(result);
+                    });
+                  }
+                },
+                child: _buildAddNewOccupantCard(),
+              );
+            }
             final occupant = occupants[index];
             return _buildOccupantCard(occupant, index);
           },
@@ -300,30 +221,22 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   }
 
   Widget _buildOccupantCard(Map<String, dynamic> occupant, int index) {
-    final bool isAddDetails = occupant["name"] == "Add details";
-
     return GestureDetector(
       onTap: () {
-        if (isAddDetails) {
-          // NavigationService.navigateTo(AppRoutes.addOccupantsView).then((
-          //   value,
-          // ) async {
-          //   final prefs = await SharedPreferences.getInstance();
-          //   await prefs.setBool("isAddedDetails", true);
-          //   setState(() {
-          //     isAddedDetails = true;
-          //   });
-          // });
-          NavigationService.navigateTo(AppRoutes.inviteOptionPage).then((
-            value,
-          ) async {
-            final prefs = await SharedPreferences.getInstance();
-            await prefs.setBool("isAddedDetails", true);
-            setState(() {
-              isAddedDetails = true;
-            });
-          });
+        if (occupant["isCompleted"] == true) {
+          // Already completed — no action for now
+          return;
         }
+        // Incomplete occupant — go to invite option
+        NavigationService.navigateTo(AppRoutes.inviteOptionPage).then((
+          value,
+        ) async {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setBool("isAddedDetails", true);
+          setState(() {
+            isAddedDetails = true;
+          });
+        });
       },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -377,6 +290,29 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                     ),
                   ),
                 ),
+              Positioned(
+                top: 0,
+                right: 0,
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      occupants.removeAt(index);
+                    });
+                  },
+                  child: SvgPicture.string(
+                    '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-12" y="-12" width="56" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_27754_108541_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="12">
+<rect width="32" height="32" rx="16" fill="#3D6195" fill-opacity="0.5"/>
+<path d="M13 7H19M7 10H25M23 10L22.2987 20.5193C22.1935 22.0975 22.1409 22.8867 21.8 23.485C21.4999 24.0118 21.0472 24.4353 20.5017 24.6997C19.882 25 19.0911 25 17.5093 25H14.4907C12.9089 25 12.118 25 11.4983 24.6997C10.9528 24.4353 10.5001 24.0118 10.2 23.485C9.85911 22.8867 9.8065 22.0975 9.70129 20.5193L9 10M14 14.5V19.5M18 14.5V19.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_27754_108541_clip_path" transform="translate(12 12)"><rect width="32" height="32" rx="16"/>
+</clipPath></defs>
+</svg>
+''',
+                  ),
+                ),
+              ),
             ],
           ),
 
@@ -392,6 +328,45 @@ class _InviteTenantViewState extends State<InviteTenantView> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildAddNewOccupantCard() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Stack(
+          children: [
+            SvgPicture.string(
+              '''<svg width="108" height="108" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="54" cy="54" r="52.65" fill="#F6F7F8" stroke="#F3F4F6" stroke-width="2.7"/>
+<path d="M69.75 47.25C69.75 45.1817 69.3426 43.1336 68.5511 41.2227C67.7596 39.3119 66.5995 37.5756 65.1369 36.1131C63.6744 34.6505 61.9381 33.4904 60.0273 32.6989C58.1164 31.9074 56.0683 31.5 54 31.5C51.9317 31.5 49.8836 31.9074 47.9727 32.6989C46.0619 33.4904 44.3256 34.6505 42.8631 36.1131C41.4005 37.5756 40.2404 39.3119 39.4489 41.2227C38.6574 43.1336 38.25 45.1817 38.25 47.25C38.25 51.4272 39.9094 55.4332 42.8631 58.3869C45.8168 61.3406 49.8228 63 54 63C58.1772 63 62.1832 61.3406 65.1369 58.3869C68.0906 55.4332 69.75 51.4272 69.75 47.25Z" stroke="#99A1AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 54C99 29.1465 78.8535 9 54 9C29.1465 9 9 29.1465 9 54C9 78.8535 29.1465 99 54 99C78.8535 99 99 78.8535 99 54Z" stroke="#99A1AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 90C81 82.8392 78.1554 75.9716 73.0919 70.9081C68.0284 65.8446 61.1608 63 54 63C46.8392 63 39.9716 65.8446 34.9081 70.9081C29.8446 75.9716 27 82.8392 27 90" stroke="#99A1AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+            ),
+            Positioned(
+              bottom: 0,
+              right: 0,
+              child: SvgPicture.string(
+                '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-12" y="-12" width="56" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_27754_107962_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="12">
+<rect width="32" height="32" rx="16" fill="#3D6195" fill-opacity="0.5"/>
+<path d="M16 9V23M9 16H23" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_27754_107962_clip_path" transform="translate(12 12)"><rect width="32" height="32" rx="16"/>
+</clipPath></defs>
+</svg>
+''',
+              ),
+            ),
+          ],
+        ),
+        8.verticalSpace,
+        Text('Add', style: AppTextStyleSU.regular16(AppColors.subTextColor)),
+      ],
     );
   }
 
@@ -416,7 +391,12 @@ class _InviteTenantViewState extends State<InviteTenantView> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             // 8.horizontalSpace,
-            Image.asset(ImagePath.findRoommate, height: 70.h, width: 114.w,fit: BoxFit.cover,),
+            Image.asset(
+              ImagePath.findRoommate,
+              height: 70.h,
+              width: 114.w,
+              fit: BoxFit.cover,
+            ),
             Expanded(
               child: Center(
                 child: Text(
@@ -453,8 +433,6 @@ class _InviteTenantViewState extends State<InviteTenantView> {
       padding: EdgeInsets.all(16.w),
       child: Column(
         children: [
-          _buildAddMatchedRoommatesSection(),
-
           24.verticalSpace,
           // Confirm & Next button
           AppCommonButton(
@@ -462,6 +440,8 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             width: double.infinity,
             // isDisabled: numberOfOccupants <= 1 || !isAddedDetails,
             text: "Continue",
+            backgroundColor: AppColors.newPrimaryColor,
+            borderColor: AppColors.newPrimaryColor,
             onPressed: () async {
               // if(!isUserFaceVerified) {
               //   // context.read<YourTourCubit>().updateTourDetail(tour);
@@ -471,54 +451,16 @@ class _InviteTenantViewState extends State<InviteTenantView> {
               //   );
               //   return;
               // }
-              NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+              //NavigationService.navigateTo(AppRoutes.termsAndConditionView);
               // NavigationService.navigateTo(AppRoutes.offerToLeaseView);
+
+              // TODO: do new navigation from here
             },
           ),
 
           16.verticalSpace,
-
-          // Progress indicator
-          Row(
-            children: List.generate(5, (index) {
-              return Expanded(
-                child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4.w),
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color:
-                        index < 3
-                            ? AppColors.primaryColor
-                            : AppColors.lightText.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(2.r),
-                  ),
-                ),
-              );
-            }),
-          ),
-          8.verticalSpace,
         ],
       ),
     );
-  }
-
-  void _updateOccupantsList() {
-    occupants.clear();
-
-    // Always add John D. as the first occupant
-    occupants.add({
-      "name": "John D",
-      "imagePath": "assets/my_stays/profile1.png",
-      "isCompleted": true,
-    });
-
-    // Add remaining occupants as "Add details"
-    for (int i = 1; i < numberOfOccupants; i++) {
-      occupants.add({
-        "name": "Add details",
-        "imagePath": null,
-        "isCompleted": false,
-      });
-    }
   }
 }
