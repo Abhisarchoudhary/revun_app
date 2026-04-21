@@ -325,20 +325,27 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                                   strokeWidth: 4,
                                   backgroundColor: AppColors.fieldBorderColor,
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                    progress == 100
-                                        ? AppColors.verifyColor
-                                        : AppColors.primaryColor,
+                                    AppColors.primaryColor,
                                   ),
                                 ),
                               ),
-                              Text(
-                                "$progress%",
-                                style: AppTextStyleSU.semiBold12(
-                                  progress == 100
-                                      ? AppColors.verifyColor
-                                      : AppColors.primaryColor,
+                              if (progress == 100)
+                                SizedBox(
+                                  width: 38.w,
+                                  height: 38.h,
+                                  child: Icon(
+                                    Icons.check,
+                                    color: AppColors.primaryColor,
+                                    size: 25.sp,
+                                  ),
+                                )
+                              else
+                                Text(
+                                  "$progress%",
+                                  style: AppTextStyleSU.semiBold12(
+                                    AppColors.primaryColor,
+                                  ),
                                 ),
-                              ),
                             ],
                           ),
                         ),

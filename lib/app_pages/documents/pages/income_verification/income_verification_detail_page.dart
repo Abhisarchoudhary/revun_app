@@ -40,8 +40,9 @@ class IncomeVerificationDetailPageView extends StatelessWidget {
       builder:
           (context) => CustomConfirmDialog(
             title: "Replace This Item?",
-            description: "Are you sure you want to Replace This Item?",
+            description: "Are you sure you want to replace this item?",
             confirmText: "Replace",
+            confirmTextColor: AppColors.primaryColor,
             onConfirm: () {
               Navigator.pop(context);
               context

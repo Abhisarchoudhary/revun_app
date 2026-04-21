@@ -635,7 +635,7 @@ class _IDVerificationViewState extends State<IDVerificationView>
                         ),
                         const Spacer(),
                         Text(
-                          widget.isFrontSide ? 'Front side' : 'Back side',
+                          widget.isFrontSide ? 'Front of ID' : 'Back of ID',
                           style: AppTextStyleSU.semiBold16(
                             AppColors.textWhiteColor,
                           ),

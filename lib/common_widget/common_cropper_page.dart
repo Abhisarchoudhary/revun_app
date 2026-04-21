@@ -10,6 +10,7 @@ import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class CommonCropperPage extends StatefulWidget {
@@ -136,7 +137,20 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
               }),
               const SizedBox(width: 30),
               _iconButton(ImagePath.deleteIcon2, () {
-                Navigator.pop(context, null);
+                showDialog(
+                  context: context,
+                  builder: (context) => DeleteDialog(
+                    title: "Delete This Photo?",
+                    subtitle: "Are you sure you want to Delete This Photo?",
+                    btn1Text: "Cancel",
+                    btn2Text: "Delete",
+                    btn1Click: () => Navigator.of(context).pop(),
+                    btn2Click: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).pop(null);
+                    },
+                  ),
+                );
               }),
             ],
           ),

@@ -81,7 +81,7 @@ class CustomConfirmDialog extends StatelessWidget {
                         child: AppCommonTextButton(
                           text: confirmText,
                           onPressed: onConfirm,
-                          textColor: confirmTextColor,
+                          textColor: confirmTextColor ?? AppColors.primaryColor,
                         ),
                       ),
                     ],

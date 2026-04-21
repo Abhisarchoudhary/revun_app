@@ -11,6 +11,7 @@ import 'package:rypm_app/app_pages/documents/pages/government/government_id_view
 import 'package:rypm_app/app_pages/documents/pages/government/government_image_editor_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/delete_dialog.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';

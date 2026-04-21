@@ -332,7 +332,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                             (ctx) => CustomConfirmDialog(
                                               title: "Replace This Item?",
                                               description:
-                                                  "Are you sure you want to Replace This Item?",
+                                                  "Are you sure you want to replace this item?",
                                               confirmText: "Replace",
                                               onConfirm: () {
                                                 Navigator.pop(ctx);

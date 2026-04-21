@@ -28,16 +28,7 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
   @override
   void initState() {
     super.initState();
-    // Reset state first, then set Canada as default
     context.read<DocumentsCubit>().resetState();
-    // Auto-select Canada on page load
-    final canada = Country.parse("CA");
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<DocumentsCubit>().updateCountrySelection(
-        canada.name,
-        canada.flagEmoji,
-      );
-    });
   }
 
   @override

@@ -274,7 +274,7 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  "Please select the company below for which you want to upload your income verification letter.",
+                  "Please select the company below for which you want to upload your proof of income.",
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 24 / 16,
@@ -350,12 +350,12 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
                                     ),
                                   ),
                                   SizedBox(
-                                    width: 48.w,
-                                    height: 48.h,
+                                    width: 38.w,
+                                    height: 38.h,
                                     child: Icon(
                                       Icons.check,
                                       color: AppColors.primaryColor,
-                                      size: 30.sp,
+                                      size: 25.sp,
                                     ),
                                   ),
                                 ],
