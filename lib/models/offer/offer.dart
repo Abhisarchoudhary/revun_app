@@ -1,5 +1,24 @@
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 
+enum OfferStatus {
+  pending,
+  approved,
+  declined;
+
+  static getDummyStatusByIndex(int index) {
+    switch (index) {
+      case 0:
+        return OfferStatus.pending;
+      case 1:
+        return OfferStatus.approved;
+      default:
+        return OfferStatus.declined;
+    }
+  }
+
+  String getFormattedStatus() => name[0].toUpperCase() + name.substring(1);
+}
+
 class Offer {
   String? id;
   String? propertyId;
