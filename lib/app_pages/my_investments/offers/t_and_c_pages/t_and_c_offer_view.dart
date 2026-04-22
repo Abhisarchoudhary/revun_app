@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_signature_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/app_pages/add_property/pages/signature/add_property_signature_page.dart';
 
 class TAndCOfferView extends StatefulWidget {
   final String title;
   final MaterialPageRoute? then;
   final String submitText;
+
   const TAndCOfferView(this.title, this.submitText, {this.then, super.key});
 
-  static MaterialPageRoute route(String title, {MaterialPageRoute? then, required String submitText}) => MaterialPageRoute(
-    builder: (ctx) => TAndCOfferView(title, submitText, then: then,),
+  static MaterialPageRoute route(
+    String title, {
+    MaterialPageRoute? then,
+    required String submitText,
+  }) => MaterialPageRoute(
+    builder: (ctx) => TAndCOfferView(title, submitText, then: then),
     settings: RouteSettings(name: "/t_and_c_view"),
   );
 
@@ -126,7 +129,7 @@ class _TAndCOfferViewState extends State<TAndCOfferView> {
                   width: double.infinity,
                   height: 50.h,
                   onPressed: () {
-                    if(widget.then != null){
+                    if (widget.then != null) {
                       Navigator.of(context).push(widget.then!);
                     }
                   },

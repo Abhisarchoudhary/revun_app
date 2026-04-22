@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/signature_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -38,7 +38,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
                 margin: EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all()
+                  border: Border.all(),
                 ),
                 child: SfSignaturePad(
                   key: _signatureKey,
@@ -54,14 +54,15 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
                   ),
                   ElevatedButton(
                     onPressed: () async {
-                      final image = await _signatureKey.currentState!
-                          .toImage(pixelRatio: 3.0);
+                      final image = await _signatureKey.currentState!.toImage(
+                        pixelRatio: 3.0,
+                      );
                       Navigator.pop(context, image);
                     },
                     child: Text("Done"),
                   ),
                 ],
-              )
+              ),
             ],
           ),
         );
@@ -98,29 +99,21 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   //   await file.writeAsBytes(signedBytes);
   // }
 
-
   Future<List<int>> loadPdfFromAssets() async {
     final data = await rootBundle.load('assets/legal/offer_sign_agreement.pdf');
     return data.buffer.asUint8List();
   }
 
   Future<void> _addSignatureToPdf(ui.Image signature) async {
-    final document = PdfDocument(
-      inputBytes: await loadPdfFromAssets(),
-    );
+    final document = PdfDocument(inputBytes: await loadPdfFromAssets());
 
     final page = document.pages[0];
 
-    final bytes = await signature.toByteData(
-      format: ui.ImageByteFormat.png,
-    );
+    final bytes = await signature.toByteData(format: ui.ImageByteFormat.png);
 
     final PdfBitmap bitmap = PdfBitmap(bytes!.buffer.asUint8List());
 
-    page.graphics.drawImage(
-      bitmap,
-      Rect.fromLTWH(100, 400, 150, 60),
-    );
+    page.graphics.drawImage(bitmap, Rect.fromLTWH(100, 400, 150, 60));
 
     final signedBytes = await document.save();
     document.dispose();
@@ -144,37 +137,48 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: AppCommonButton(
               width: double.infinity,
-              text: "Click to sign", onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const SignaturePage()));
-              // _openSignaturePad(context);
-            },),
+              text: "Click to sign",
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:
+                        (context) => SignatureScreen(
+                          submitText: "Submit",
+                          onSubmit: (String signature) {},
+                        ),
+                  ),
+                );
+                // _openSignaturePad(context);
+              },
+            ),
           ),
-          42.verticalSpace
+          42.verticalSpace,
         ],
       ),
-      appBar: CommonAppbar(title: "Lease Agreement",
-      actions: [
-        // IconButton(
-        //   icon: const Icon(
-        //     Icons.bookmark,
-        //     color: Colors.black,
-        //     semanticLabel: 'Bookmark',
-        //   ),
-        //   onPressed: () {
-        //     _pdfViewerKey.currentState?.openBookmarkView();
-        //   },
-        // ),
-      ],),
-      body: signedPdfPath == null
-          ? SfPdfViewer.asset(
-        'assets/legal/offer_sign_agreement.pdf',
-        key: _pdfViewerKey,
-        canShowPageLoadingIndicator: true,
-      )
-          : SfPdfViewer.file(
-        File(signedPdfPath!),
-        key: _pdfViewerKey,
+      appBar: CommonAppbar(
+        title: "Lease Agreement",
+        actions: [
+          // IconButton(
+          //   icon: const Icon(
+          //     Icons.bookmark,
+          //     color: Colors.black,
+          //     semanticLabel: 'Bookmark',
+          //   ),
+          //   onPressed: () {
+          //     _pdfViewerKey.currentState?.openBookmarkView();
+          //   },
+          // ),
+        ],
       ),
+      body:
+          signedPdfPath == null
+              ? SfPdfViewer.asset(
+                'assets/legal/offer_sign_agreement.pdf',
+                key: _pdfViewerKey,
+                canShowPageLoadingIndicator: true,
+              )
+              : SfPdfViewer.file(File(signedPdfPath!), key: _pdfViewerKey),
     );
   }
 }

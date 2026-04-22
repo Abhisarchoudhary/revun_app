@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/api/api_service/property_services.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
+import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/app_pages/add_property/pages/signature/add_property_signature_page.dart';
+import 'package:rypm_app/utils/constants.dart';
 
 class TermsAndConditionsPage extends StatefulWidget {
   const TermsAndConditionsPage({super.key});
@@ -121,7 +126,40 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const AddPropertySignaturePage(),
+                        builder:
+                            (context) => SignatureScreen(
+                              submitText: "Next",
+                              onSubmit: (String signature) async {
+                                final cubit = context.read<AddPropertyCubit>();
+                                final propertyId = cubit.state.propertyId;
+
+                                if (isApiIntegrationDone) {
+                                  if (propertyId != null) {
+                                    cubit.showLoadingDialog();
+                                    final result =
+                                        await PropertyServices.signDocument(
+                                          propertyId: propertyId,
+                                          signatureData: signature,
+                                        );
+                                    if (context.mounted)
+                                      Navigator.pop(context); // dismiss loading
+
+                                    if (result == null) return;
+                                  }
+                                }
+
+                                if (context.mounted) {
+                                  cubit.initKeyAccess();
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) => const KeyAccessPage(),
+                                    ),
+                                  );
+                                }
+                              },
+                            ),
                       ),
                     );
                   },

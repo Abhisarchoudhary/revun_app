@@ -17,6 +17,7 @@ import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_state.dart'
 import 'package:rypm_app/app_pages/schedule_tour/join_meeting_chat.dart';
 import 'package:rypm_app/app_pages/schedule_tour/meeting_preparation_screen.dart';
 import 'package:rypm_app/app_pages/schedule_tour/rate_the_tour.dart';
+import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/expanded_map_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/schedule_source_of_income.dart';
 import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';

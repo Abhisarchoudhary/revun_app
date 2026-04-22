@@ -13,7 +13,10 @@ class LeaseAgreementDetails extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text("Lease Agreement", style: AppTextStyleSU.semiBold16(AppColors.primaryText)),
+        title: Text(
+          "Offer to Lease",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -22,17 +25,43 @@ class LeaseAgreementDetails extends StatelessWidget {
             24.verticalSpace,
             Image.asset(ImagePath.leaseAgreementImage),
             24.verticalSpace,
-            Text("Thank you for completing and signing your Offer to Lease Agreement.",style: AppTextStyleSU.semiBold18(AppColors.primaryText,textHeight: 24/18),textAlign: TextAlign.center,),
+            Text(
+              "Thank you for completing and signing your offer to lease documents.",
+              style: AppTextStyleSU.semiBold18(
+                AppColors.primaryText,
+                textHeight: 24 / 18,
+              ),
+              textAlign: TextAlign.center,
+            ),
             24.verticalSpace,
-            Text("Your Offer to Lease Agreement has been forwarded\nto the next party for signing.",style: AppTextStyleSU.regular15(AppColors.primaryText,textHeight: 20/16), textAlign: TextAlign.center,),
             Spacer(),
+            RichText(
+              textAlign: TextAlign.start,
+              text: TextSpan(
+                text:
+                    "Your offer to lease documents have been sent to the next party for signing. You can view this offer anytime in ",
+                style: AppTextStyleSU.regular16(
+                  AppColors.primaryText,
+                  textHeight: 20 / 16,
+                ),
+                children: [
+                  TextSpan(
+                    text: 'My Stays',
+                    style: AppTextStyleSU.semiBold16(
+                      AppColors.primaryText,
+                      textHeight: 20 / 16,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            36.verticalSpace,
             AppCommonButton(
               width: double.infinity,
-              text: "Done", onPressed: () {
-              Navigator.pop(context,true);
-              Navigator.pop(context, true);
-              Navigator.pop(context, true);
-            },),
+              text: "Done",
+              backgroundColor: AppColors.newPrimaryColor,
+              onPressed: () {},
+            ),
             42.verticalSpace,
           ],
         ),
