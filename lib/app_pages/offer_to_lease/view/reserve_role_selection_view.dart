@@ -66,6 +66,7 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                 children: [
                   _RoleCard(
                     title: "I'm a Tenant",
+                    image: "assets/images/im_tenant.png",
                     description: "I'm reserving this property for myself.",
                     isSelected: selectedRole == 'tenant',
                     onTap: () => setState(() => selectedRole = 'tenant'),
@@ -73,6 +74,7 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                   16.verticalSpace,
                   _RoleCard(
                     title: "I'm an Agent",
+                    image: "assets/images/im_agent.png",
                     description:
                         "I'm reserving this property on behalf of a tenant.",
                     isSelected: selectedRole == 'agent',
@@ -107,12 +109,14 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
 
 class _RoleCard extends StatelessWidget {
   final String title;
+  final String image;
   final String description;
   final bool isSelected;
   final VoidCallback onTap;
 
   const _RoleCard({
     required this.title,
+    required this.image,
     required this.description,
     required this.isSelected,
     required this.onTap,
@@ -131,10 +135,7 @@ class _RoleCard extends StatelessWidget {
               isSelected
                   ? Border.all(color: AppColors.newPrimaryColor, width: 3)
                   : null,
-          image: DecorationImage(
-            image: AssetImage(ImagePath.moveInDateImage),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -146,8 +147,8 @@ class _RoleCard extends StatelessWidget {
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                     colors: [
-                      Colors.black.withOpacity(0.7),
-                      Colors.black.withOpacity(0.3),
+                      Colors.black.withValues(alpha: 0.7),
+                      Colors.black.withValues(alpha: 0.3),
                       Colors.transparent,
                     ],
                   ),

@@ -16,10 +16,26 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
+enum CreditReportFor {
+  tours,
+  stays;
+
+  static CreditReportFor fromString(String value) {
+    switch (value) {
+      case "stays":
+        return stays;
+      case "tours":
+        return tours;
+      default:
+        return tours;
+    }
+  }
+}
+
 class CreditReportWidget extends StatefulWidget {
   final Map<String, dynamic>? arguments;
 
-  CreditReportWidget({super.key, this.arguments});
+  const CreditReportWidget({super.key, this.arguments});
 
   @override
   State<CreditReportWidget> createState() => _CreditReportWidgetState();
@@ -57,6 +73,16 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
       "subTitle": "A guarantor can help support your application",
     },
   ];
+
+  CreditReportFor reportFor = CreditReportFor.tours;
+
+  @override
+  void initState() {
+    reportFor = CreditReportFor.fromString(
+      widget.arguments?['creditReportFor'] ?? CreditReportFor.tours,
+    );
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -238,11 +264,14 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
             ),
           ),
           16.verticalSpace,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: StepIndicator(index: 3, totalSteps: 4),
-          ),
-          32.verticalSpace,
+          if (reportFor != CreditReportFor.stays)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: StepIndicator(index: 3, totalSteps: 4),
+            ),
+          reportFor == CreditReportFor.stays
+              ? 16.verticalSpace
+              : 32.verticalSpace,
         ],
       ),
     );

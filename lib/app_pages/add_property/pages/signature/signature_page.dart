@@ -1,26 +1,33 @@
+import 'dart:convert';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
 
-class OfferSignatureView extends StatefulWidget {
+class SignatureScreen extends StatefulWidget {
   final String submitText;
-  const OfferSignatureView(this.submitText, {super.key});
+  final Function(String) onSubmit;
+  final bool showSteps;
+
+  const SignatureScreen({
+    required this.submitText,
+    required this.onSubmit,
+    this.showSteps = true,
+    super.key,
+  });
 
   @override
-  State<OfferSignatureView> createState() => _OfferSignatureViewState();
-
-  static MaterialPageRoute route({required String submitText}) => MaterialPageRoute(
-    builder: (ctx) => OfferSignatureView(submitText),
-    settings: RouteSettings(name: "/offer_signature_view"),
-  );
+  State<SignatureScreen> createState() => _SignatureScreenState();
 }
 
-class _OfferSignatureViewState extends State<OfferSignatureView> {
+class _SignatureScreenState extends State<SignatureScreen> {
   final GlobalKey<SfSignaturePadState> _signatureKey = GlobalKey();
   final GlobalKey<SfSignaturePadState> _initialsKey = GlobalKey();
   final GlobalKey<SfSignaturePadState> _signatureOptionKey = GlobalKey();
@@ -43,12 +50,11 @@ class _OfferSignatureViewState extends State<OfferSignatureView> {
                 children: [
                   32.verticalSpace,
 
-                  // "Choose how you want to sign"
                   RichText(
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Choose how you want to ",
+                          text: "Choose How You Want to ",
                           style: AppTextStyleSU.semiBold20(
                             AppColors.primaryColor,
                             textHeight: 24 / 20,
@@ -139,8 +145,7 @@ class _OfferSignatureViewState extends State<OfferSignatureView> {
                           ),
                         ),
                         TextSpan(
-                          text:
-                              "my electronic signature/initials are legally valid.",
+                          text: "my e-signature or initials are legally valid.",
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryColor,
                             textHeight: 18 / 14,
@@ -249,21 +254,107 @@ class _OfferSignatureViewState extends State<OfferSignatureView> {
           AppCommonButtonContainer(
             text: widget.submitText,
             height: 50.h,
-            onPressed: () {
-              // context.read<AddPropertyCubit>().initKeyAccess();
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (context) => const KeyAccessPage()),
-              // );
+            onPressed: () async {
+              ui.Image? image;
+
+              // 1. Bottom drawing pad (primary)
+              final bottomPaths = _signatureKey.currentState?.toPathList();
+              if (bottomPaths != null && bottomPaths.isNotEmpty) {
+                image = await _signatureKey.currentState?.toImage(
+                  pixelRatio: 3.0,
+                );
+              }
+
+              // 2. Signature option in top card
+              if (image == null) {
+                final sigPaths = _signatureOptionKey.currentState?.toPathList();
+                if (sigPaths != null && sigPaths.isNotEmpty) {
+                  image = await _signatureOptionKey.currentState?.toImage(
+                    pixelRatio: 3.0,
+                  );
+                }
+              }
+
+              // 3. Initials option in top card
+              if (image == null) {
+                final initPaths = _initialsKey.currentState?.toPathList();
+                if (initPaths != null && initPaths.isNotEmpty) {
+                  image = await _initialsKey.currentState?.toImage(
+                    pixelRatio: 3.0,
+                  );
+                }
+              }
+
+              if (image == null) {
+                ShowAppMessage.showToast(
+                  "Please draw your signature before proceeding.",
+                  type: ToastType.error,
+                );
+                return;
+              }
+
+              // Composite the signature onto a white background
+              final recorder = ui.PictureRecorder();
+              final canvas = Canvas(recorder);
+              final paint = Paint()..color = Colors.white;
+              canvas.drawRect(
+                Rect.fromLTWH(
+                  0,
+                  0,
+                  image.width.toDouble(),
+                  image.height.toDouble(),
+                ),
+                paint,
+              );
+              canvas.drawImage(image, Offset.zero, Paint());
+              final picture = recorder.endRecording();
+              final composited = await picture.toImage(
+                image.width,
+                image.height,
+              );
+
+              final byteData = await composited.toByteData(
+                format: ui.ImageByteFormat.png,
+              );
+              if (byteData == null) return;
+
+              final bytes = byteData.buffer.asUint8List();
+              final base64String =
+                  "data:image/png;base64,${base64Encode(bytes)}";
+
+              Navigator.of(context).pop();
+              widget.onSubmit(base64String);
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: AppColors.primaryColor,
+            backgroundColor: AppColors.newPrimaryColor,
             textColor: Colors.white,
           ),
-          12.verticalSpace,
+
+          if (widget.showSteps) _buildProgressBar(),
+          if (widget.showSteps) 16.verticalSpace,
         ],
       ),
+    );
+  }
+
+  Widget _buildProgressBar() {
+    // 5 segments, first 4 active
+    return Row(
+      children: List.generate(5, (index) {
+        final isActive = index <= 3;
+        return Expanded(
+          child: Container(
+            height: 4.h,
+            margin: EdgeInsets.only(right: index < 4 ? 5.w : 0),
+            decoration: BoxDecoration(
+              color:
+                  isActive ? AppColors.primaryColor : const Color(0xFFE5E7EB),
+              borderRadius: BorderRadius.circular(4.75.r),
+            ),
+          ),
+        );
+      }),
     );
   }
 }

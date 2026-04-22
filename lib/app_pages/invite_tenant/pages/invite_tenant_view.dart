@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_info.dart';
+import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
+import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
@@ -452,9 +454,22 @@ class _InviteTenantViewState extends State<InviteTenantView> {
               //   return;
               // }
               //NavigationService.navigateTo(AppRoutes.termsAndConditionView);
-              // NavigationService.navigateTo(AppRoutes.offerToLeaseView);
 
-              // TODO: do new navigation from here
+              bool? isShowSuccess = await NavigationService.navigateTo(
+                AppRoutes.creditReportWidget,
+                arguments: {
+                  "isRoommate": false,
+                  "creditReportFor": CreditReportFor.stays.name,
+                },
+              );
+              if (isShowSuccess == true) {
+                CreditGeneratingDialog.show(
+                  context,
+                  onDonePressed: () {
+                    NavigationService.navigateTo(AppRoutes.offerToLeaseView);
+                  },
+                );
+              }
             },
           ),
 
