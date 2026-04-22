@@ -12,6 +12,9 @@ import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/config/static_function.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
+import 'package:rypm_app/models/offer/offer.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -41,6 +44,69 @@ class _MyStaysViewState extends State<MyStaysView>
   final List<Map<String, String>> userData = [
     {"image": "assets/my_stays/profile1.png", "name": "John D"},
     {"image": "assets/my_stays/name.png", "name": "Emily C"},
+  ];
+
+  final List<Offer> offers = [
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "19h 59m",
+      status: OfferStatus.pending.getFormattedStatus(),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1650,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683abf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "",
+      status: OfferStatus.approved.getFormattedStatus(),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1959,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "",
+      status: OfferStatus.declined.getFormattedStatus(),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1719,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
   ];
 
   @override
@@ -941,10 +1007,9 @@ class _MyStaysViewState extends State<MyStaysView>
                   ),
                 ),
                 ListView.separated(
-                  itemCount: 3,
+                  itemCount: offers.length,
                   shrinkWrap: true,
                   primary: true,
-                  // padding: EdgeInsets.symmetric(horizontal: 16.w),
                   separatorBuilder: (context, index) => 24.verticalSpace,
                   itemBuilder: (context, index) {
                     return InkResponse(
@@ -952,16 +1017,15 @@ class _MyStaysViewState extends State<MyStaysView>
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => OfferReservationView(),
+                            builder:
+                                (context) =>
+                                    OfferReservationView(offers[index]),
                           ),
                         );
                       },
                       child: Container(
-                        // height: 306.h,
-                        // width: double.infinity,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(16.r),
-                          // image: DecorationImage(image: AssetImage(ImagePath.propertyTempImage2),fit: BoxFit.fill),
                         ),
                         child: Stack(
                           children: [
@@ -984,7 +1048,7 @@ class _MyStaysViewState extends State<MyStaysView>
                                       horizontal: 16,
                                       vertical: 10,
                                     ),
-                                    width: MediaQuery.of(context).size.width,
+                                    width: getScreenWidth(),
                                     decoration: BoxDecoration(
                                       color: AppColors.iconOverlayColor,
                                     ),
@@ -1001,7 +1065,7 @@ class _MyStaysViewState extends State<MyStaysView>
                                                   top: 3.6.h,
                                                 ),
                                                 child: Text(
-                                                  "\$${NumberFormat('#,###').format(1650)}",
+                                                  "\$${NumberFormat('#,###').format(offers[index].offerAmount)}",
                                                   style:
                                                       AppTextStyleSU.semiBold18(
                                                         AppColors
@@ -1061,7 +1125,10 @@ class _MyStaysViewState extends State<MyStaysView>
                                                   top: 1.0,
                                                 ),
                                                 child: Text(
-                                                  "Portland St. Mississauga, ON",
+                                                  offers[index]
+                                                          .property
+                                                          ?.name ??
+                                                      "",
                                                   style:
                                                       AppTextStyleSU.regular16(
                                                         AppColors
@@ -1085,28 +1152,43 @@ class _MyStaysViewState extends State<MyStaysView>
                               top: 16.h,
                               left: 16.w,
                               child: ClipRRect(
+                                borderRadius: BorderRadius.circular(16.r),
                                 child: BackdropFilter(
                                   filter: ImageFilter.blur(
-                                    sigmaX: 10,
-                                    sigmaY: 10,
+                                    sigmaX: 8,
+                                    sigmaY: 8,
                                   ),
                                   child: Container(
+                                    height: 32,
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 10.w,
                                       vertical: 5.h,
                                     ),
+                                    alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: labelBGColor(index),
-                                      // color: AppColors.verifyColor.withOpacity(.5),
-                                      borderRadius: BorderRadius.circular(16.r),
-                                      border: Border.all(
-                                        color: labelBGColor(index),
+                                      color: labelBGColor(
+                                        offers[index].status ?? "",
                                       ),
+                                      borderRadius: BorderRadius.circular(16.r),
                                     ),
-                                    child: Text(
-                                      labelBasedOnStatus(index),
-                                      style: AppTextStyleSU.semiBold14(
-                                        AppColors.textWhiteColor,
+                                    child: RichText(
+                                      text: TextSpan(
+                                        text: offers[index].status ?? "",
+                                        style: AppTextStyleSU.semiBold16(
+                                          AppColors.textWhiteColor,
+                                        ),
+                                        children: [
+                                          if (offers[index]
+                                              .expiresIn
+                                              .isNotEmpty)
+                                            TextSpan(
+                                              text:
+                                                  " · Expires in ${offers[index].expiresIn}",
+                                              style: AppTextStyleSU.regular16(
+                                                AppColors.textWhiteColor,
+                                              ),
+                                            ),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -1131,7 +1213,9 @@ class _MyStaysViewState extends State<MyStaysView>
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => OfferReservationView(),
+                            builder:
+                                (context) =>
+                                    OfferReservationView(offers[index]),
                           ),
                         );
                       },
@@ -1204,13 +1288,26 @@ class _MyStaysViewState extends State<MyStaysView>
                                                 padding: EdgeInsets.only(
                                                   top: 3.6.h,
                                                 ),
-                                                child: Text(
-                                                  "\$${NumberFormat('#,###').format(1650)}",
-                                                  style:
-                                                      AppTextStyleSU.semiBold18(
-                                                        AppColors
-                                                            .textWhiteColor,
+                                                child: RichText(
+                                                  text: TextSpan(
+                                                    text:
+                                                        "\$${NumberFormat('#,###').format(offers[index].offerAmount)}",
+                                                    style:
+                                                        AppTextStyleSU.semiBold18(
+                                                          AppColors
+                                                              .textWhiteColor,
+                                                        ),
+                                                    children: [
+                                                      TextSpan(
+                                                        text: "/month",
+                                                        style:
+                                                            AppTextStyleSU.regular12(
+                                                              AppColors
+                                                                  .textWhiteColor,
+                                                            ),
                                                       ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -1299,27 +1396,14 @@ class _MyStaysViewState extends State<MyStaysView>
     );
   }
 
-  Color labelBGColor(int index) {
-    if (index == 0) {
-      return AppColors.verifyColor;
-    } else if (index == 1) {
-      return AppColors.primaryColor;
-    } else if (index == 2) {
-      return AppColors.verifyColor;
-    } else {
-      return AppColors.popUpBGColor;
-    }
-  }
-
-  String labelBasedOnStatus(int index) {
-    if (index == 0) {
-      return "Approved";
-    } else if (index == 1) {
-      return "Pending";
-    } else if (index == 2) {
-      return "Rejected";
-    } else {
-      return "Pending";
+  Color labelBGColor(String status) {
+    switch (status) {
+      case "Pending":
+        return AppColors.newSurfaceColor.withValues(alpha: 0.3);
+      case "Approved":
+        return AppColors.verifyColor.withValues(alpha: 0.5);
+      default:
+        return AppColors.errorTextColor.withValues(alpha: 0.64);
     }
   }
 }
