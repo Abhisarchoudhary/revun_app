@@ -167,6 +167,7 @@ import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart'
         ScheduledTourArguments,
         ScheduledTourWidget,
         TourDetailsView;
+import 'package:rypm_app/app_pages/documents/pages/credit_report/credit_report_detail_page.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_success_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_widget.dart';
@@ -1240,6 +1241,11 @@ abstract class AppPages {
             false;
         return MaterialPageRoute(
           builder: (_) => SetPricingPage(isEditMode: isEditMode),
+          settings: settings,
+        );
+      case AppRoutes.creditReportDetailPage:
+        return MaterialPageRoute(
+          builder: (_) => const CreditReportDetailPage(),
           settings: settings,
         );
       case AppRoutes.creditReportWidget:

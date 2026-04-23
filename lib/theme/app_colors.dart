@@ -26,6 +26,7 @@ class AppColors {
   static const Color selectedBGColor = Color(0xFFF6F7F8);
   static const Color yellowColor = Color(0xFFFFCC00);
   static const Color textSecondary = Color(0xFF6E7787);
+  static const Color backgroundGreenColor = Color(0xFFECF5E1);
 
   static const Color backButtonBGColor = Color(0xFFF6F7F8);
   static const Color backgroundColor = Color(0x4D001D3D);
@@ -42,6 +43,9 @@ class AppColors {
   static const Color verifyColor = Color(0xFF5EA500);
   static const Color errorColor = Color(0xFFE7000B);
   static const Color warningColor = Color(0xFFFBBC04);
+  static const Color warningBgColor = Color(0xFFFCF5E0);
+  static const Color warningBgColor2 = Color(0xFFF19430);
+
   static const Color backgroundGrey = Color(0xFFB8B8B8); // #B8B8B8
   static const Color textgroundGrey = Color(0xFFA7BBCE);
   static const Color fieldBorderColor = Color(0xFFF3F4F6);
