@@ -51,6 +51,26 @@ class _MyStaysViewState extends State<MyStaysView>
       id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
       createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
       moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "",
+      status: OfferStatus.counterOffer.getFormattedStatus(),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1650,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
       expiresIn: "19h 59m",
       status: OfferStatus.pending.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
@@ -198,41 +218,9 @@ class _MyStaysViewState extends State<MyStaysView>
                                 fit: BoxFit.fill,
                               ),
                             ),
-                            // Positioned(
-                            //   top: 16.h,
-                            //   left: 16.w,
-                            //   child: ClipRRect(
-                            //     borderRadius: BorderRadius.circular(16.r),
-                            //     child: BackdropFilter(
-                            //       filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                            //       child: Container(
-                            //         padding: EdgeInsets.symmetric(
-                            //           horizontal: 10.w,
-                            //           vertical: 5.h,
-                            //         ),
-                            //         decoration: BoxDecoration(
-                            //           color:
-                            //           isCancelled
-                            //               ? Colors.red
-                            //               : AppColors.primaryColor,
-                            //           borderRadius: BorderRadius.circular(16.r),
-                            //         ),
-                            //         child: Text(
-                            //           isCancelled ? "Offer Rejected" : "Offer pending",
-                            //           style: AppTextStyleSU.semiBold14(
-                            //             AppColors.textWhiteColor,
-                            //           ),
-                            //         ),
-                            //       ),
-                            //     ),
-                            //   ),
-                            // ),
                             Positioned(
                               bottom: 0,
                               child: ClipRRect(
-                                // borderRadius: BorderRadius.vertical(
-                                //   bottom: Radius.circular(16.r),
-                                // ),
                                 child: BackdropFilter(
                                   filter: ImageFilter.blur(
                                     sigmaX: 7.1,
@@ -1064,13 +1052,26 @@ class _MyStaysViewState extends State<MyStaysView>
                                                 padding: EdgeInsets.only(
                                                   top: 3.6.h,
                                                 ),
-                                                child: Text(
-                                                  "\$${NumberFormat('#,###').format(offers[index].offerAmount)}",
-                                                  style:
-                                                      AppTextStyleSU.semiBold18(
-                                                        AppColors
-                                                            .textWhiteColor,
+                                                child: RichText(
+                                                  text: TextSpan(
+                                                    text:
+                                                        "\$${NumberFormat('#,###').format(offers[index].offerAmount)}",
+                                                    style:
+                                                        AppTextStyleSU.semiBold18(
+                                                          AppColors
+                                                              .textWhiteColor,
+                                                        ),
+                                                    children: [
+                                                      TextSpan(
+                                                        text: "/month",
+                                                        style:
+                                                            AppTextStyleSU.regular16(
+                                                              AppColors
+                                                                  .textWhiteColor,
+                                                            ),
                                                       ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -1102,6 +1103,7 @@ class _MyStaysViewState extends State<MyStaysView>
                                             ),
                                           ],
                                         ),
+                                        10.verticalSpace,
                                         Row(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.center,
@@ -1399,6 +1401,7 @@ class _MyStaysViewState extends State<MyStaysView>
   Color labelBGColor(String status) {
     switch (status) {
       case "Pending":
+      case "Counter-Offer Received":
         return AppColors.newSurfaceColor.withValues(alpha: 0.3);
       case "Approved":
         return AppColors.verifyColor.withValues(alpha: 0.5);

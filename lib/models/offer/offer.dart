@@ -1,22 +1,16 @@
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 
 enum OfferStatus {
-  pending,
-  approved,
-  declined;
+  pending("Pending"),
+  approved("Approved"),
+  counterOffer("Counter-Offer Received"),
+  declined("Declined");
 
-  static getDummyStatusByIndex(int index) {
-    switch (index) {
-      case 0:
-        return OfferStatus.pending;
-      case 1:
-        return OfferStatus.approved;
-      default:
-        return OfferStatus.declined;
-    }
-  }
+  final String name;
 
-  String getFormattedStatus() => name[0].toUpperCase() + name.substring(1);
+  const OfferStatus(this.name);
+
+  String getFormattedStatus() => name;
 }
 
 class Offer {
