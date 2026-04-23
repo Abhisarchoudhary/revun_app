@@ -1,0 +1,324 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+
+class LeaseAgreementsDetailView extends StatefulWidget {
+  const LeaseAgreementsDetailView({super.key});
+
+  @override
+  State<LeaseAgreementsDetailView> createState() =>
+      _LeaseAgreementsDetailViewState();
+}
+
+class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
+  final List<Map<String, dynamic>> _signers = [
+    {
+      "name": "John D",
+      "image": "assets/my_stays/profile1.png",
+      "status": "Signed",
+      "details": {
+        "Name": "John D",
+        "Lease No.": "14851652",
+        "Device used": "Mobile - Web",
+        "Device/IP Address": "18.7.70.93",
+        "Received": "Mar 3, 2025 10:29 EST",
+        "Viewed": "Mar 3, 2025 10:29 EST",
+        "Signed": "Mar 3, 2025 10:29 EST",
+      },
+    },
+    {
+      "name": "Emily C",
+      "image": "assets/my_stays/profile2.png",
+      "status": "Received",
+      "details": {
+        "Name": "Emily C",
+        "Lease No.": "14851652",
+        "Device used": "Desktop",
+        "Device/IP Address": "18.7.70.93",
+        "Received": "Mar 3, 2025 10:29 EST",
+      },
+    },
+    {
+      "name": "Ami T",
+      "image": "assets/my_stays/profile3.png",
+      "status": "Viewed",
+      "details": {
+        "Name": "Emily C",
+        "Lease No.": "14851652",
+        "Device used": "Mobile - Web",
+        "Device/IP Address": "18.7.70.93",
+        "Received": "Mar 3, 2025 10:29 EST",
+        "Viewed": "Mar 3, 2025 10:29 EST",
+      },
+    },
+    {
+      "name": "Mark A",
+      "image": "assets/my_stays/profile1.png",
+      "status": "Received",
+      "details": {
+        "Name": "Mark A",
+        "Lease No.": "14851652",
+        "Device used": "Mobile - Web",
+        "Device/IP Address": "18.7.70.93",
+        "Received": "Mar 3, 2025 10:29 EST",
+      },
+    },
+  ];
+
+  final Map<int, bool> _expandedSigners = {};
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppbar(title: "Lease Agreements"),
+      bottomNavigationBar: Container(
+        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RichText(
+                text: TextSpan(
+                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  children: [
+                    TextSpan(text: "Click "),
+                    TextSpan(
+                      text: "Send Reminder",
+                      style: AppTextStyleSU.semiBold14(AppColors.primaryText),
+                    ),
+                    TextSpan(text: " to remind all parties to sign."),
+                  ],
+                ),
+              ),
+              16.verticalSpace,
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  height: 50.h,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: AppColors.newPrimaryColor,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.string(
+                        '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.79389 17.4974C8.3815 18.016 9.15337 18.3307 9.99874 18.3307C10.8441 18.3307 11.616 18.016 12.2036 17.4974M1.91032 4.84731C1.89836 3.63785 2.55043 2.50843 3.60383 1.91406M18.0839 4.84731C18.0958 3.63785 17.4437 2.50844 16.3903 1.91407M14.9987 6.66406C14.9987 5.33798 14.472 4.06621 13.5343 3.12853C12.5966 2.19085 11.3248 1.66406 9.99874 1.66406C8.67266 1.66406 7.40089 2.19085 6.46321 3.12853C5.52553 4.06621 4.99874 5.33798 4.99874 6.66406C4.99874 9.23922 4.34913 11.0024 3.62346 12.1686C3.01135 13.1523 2.70529 13.6442 2.71651 13.7814C2.72894 13.9333 2.76113 13.9912 2.88356 14.082C2.99413 14.1641 3.49257 14.1641 4.48945 14.1641H15.508C16.5049 14.1641 17.0034 14.1641 17.1139 14.082C17.2364 13.9912 17.2685 13.9333 17.281 13.7814C17.2922 13.6442 16.9861 13.1523 16.374 12.1686C15.6484 11.0024 14.9987 9.23922 14.9987 6.66406Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+                        height: 20.h,
+                        width: 20.w,
+                      ),
+                      12.horizontalSpace,
+                      Text(
+                        "Send reminder",
+                        style: AppTextStyleSU.semiBold18(
+                          AppColors.newPrimaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Preview Document
+            Text(
+              "Preview Document",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+            ),
+            16.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 8.h),
+              child: GestureDetector(
+                onTap: () async {
+                  bool? isDone = await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => OfferSignAgreementPage(),
+                    ),
+                  );
+                },
+                child: Row(
+                  children: [
+                    SvgPicture.string(
+                      '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.5469 28.181C14.5469 28.181 15.458 23.6344 16.3655 23.6344C17.273 23.6344 18.3115 28.181 19.0935 28.181C19.8755 28.181 20.0665 26.3624 20.9122 26.3624C21.7578 26.3624 21.9379 28.181 22.7308 28.181C23.5238 28.181 25.4588 26.3624 25.4588 26.3624M14.5469 10.9766H25.4588M14.5469 14.9958H25.4588M14.5469 19.0878H25.4588" stroke="#001D3D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.2733 6.35938H12.7241C11.2175 6.35938 9.99609 7.58073 9.99609 9.08736V30.9112C9.99609 32.4178 11.2175 33.6392 12.7241 33.6392H27.2733C28.7799 33.6392 30.0013 32.4178 30.0013 30.9112V9.08736C30.0013 7.58073 28.7799 6.35938 27.2733 6.35938Z" stroke="#001D3D" stroke-width="1.75"/>
+</svg>
+''',
+                      height: 40.h,
+                      width: 40.w,
+                    ),
+                    12.horizontalSpace,
+                    Expanded(
+                      child: Text(
+                        "Lease Agreements",
+                        style: AppTextStyleSU.regular18(AppColors.primaryText),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () {},
+                      child: Padding(
+                        padding: EdgeInsets.all(8),
+                        child: SvgPicture.string(
+                          '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.42012 12.7132C2.28394 12.4975 2.21584 12.3897 2.17772 12.2234C2.14909 12.0985 2.14909 11.9015 2.17772 11.7766C2.21584 11.6103 2.28394 11.5025 2.42012 11.2868C3.54553 9.50484 6.8954 5 12.0004 5C17.1054 5 20.4553 9.50484 21.5807 11.2868C21.7169 11.5025 21.785 11.6103 21.8231 11.7766C21.8517 11.9015 21.8517 12.0985 21.8231 12.2234C21.785 12.3897 21.7169 12.4975 21.5807 12.7132C20.4553 14.4952 17.1054 19 12.0004 19C6.8954 19 3.54553 14.4952 2.42012 12.7132Z" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.0004 15C13.6573 15 15.0004 13.6569 15.0004 12C15.0004 10.3431 13.6573 9 12.0004 9C10.3435 9 9.00041 10.3431 9.00041 12C9.00041 13.6569 10.3435 15 12.0004 15Z" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+                          height: 24.h,
+                          width: 24.w,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Document Overview
+            32.verticalSpace,
+            Text(
+              "Document Overview",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+            ),
+            26.verticalSpace,
+            _buildInfoRow("Document name", "Lease Agreements"),
+            26.verticalSpace,
+            _buildInfoRow("Document ID", "2906D29B-ACD82-ER_JM"),
+            26.verticalSpace,
+            _buildInfoRow("No. of signers", "4"),
+            26.verticalSpace,
+            _buildInfoRow("Created", "Mar 3, 2025 10:29 EST"),
+
+            // Signers
+            42.verticalSpace,
+            Text(
+              "Signers",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+            ),
+            24.verticalSpace,
+            ...List.generate(_signers.length, (index) {
+              final signer = _signers[index];
+              final isExpanded = _expandedSigners[index] ?? false;
+              final isSigned = signer["status"] == "Signed";
+              return Padding(
+                padding: EdgeInsets.only(bottom: 24.h),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Stack(
+                          alignment: AlignmentGeometry.xy(.8, .9),
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(44.r),
+                              child: Image.asset(
+                                signer["image"],
+                                height: 88.h,
+                                width: 88.w,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            SvgIcon(assetPath: ImagePath.blueVerifyTickIcon),
+                          ],
+                        ),
+                        10.horizontalSpace,
+                        Text(
+                          signer["name"],
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          signer["status"],
+                          style: AppTextStyleSU.regular16(
+                            isSigned
+                                ? AppColors.newPrimaryColor
+                                : AppColors.subTextColor,
+                          ),
+                        ),
+                        8.horizontalSpace,
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _expandedSigners[index] = !isExpanded;
+                            });
+                          },
+                          child: Container(
+                            height: 40.h,
+                            width: 40.w,
+                            decoration: BoxDecoration(
+                              color:
+                                  isExpanded
+                                      ? AppColors.dividerColor
+                                      : Colors.white,
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                isExpanded
+                                    ? Icons.keyboard_arrow_up
+                                    : Icons.keyboard_arrow_down,
+                                color: AppColors.primaryText,
+                                size: 24,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (isExpanded) ...[
+                      26.verticalSpace,
+                      ...(signer["details"] as Map<String, String>).entries.map(
+                        (entry) => Padding(
+                          padding: EdgeInsets.only(bottom: 26.h),
+                          child: _buildInfoRow(entry.key, entry.value),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(String label, String value) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label, style: AppTextStyleSU.regular18(AppColors.subTextColor)),
+        Text(
+          value,
+          style: AppTextStyleSU.regular16(
+            AppColors.primaryText,
+          ).copyWith(letterSpacing: 0.32),
+          textAlign: TextAlign.right,
+        ),
+      ],
+    );
+  }
+}

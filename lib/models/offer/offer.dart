@@ -1,5 +1,18 @@
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 
+enum OfferStatus {
+  pending("Pending"),
+  approved("Approved"),
+  counterOffer("Counter-Offer Received"),
+  declined("Declined");
+
+  final String name;
+
+  const OfferStatus(this.name);
+
+  String getFormattedStatus() => name;
+}
+
 class Offer {
   String? id;
   String? propertyId;
