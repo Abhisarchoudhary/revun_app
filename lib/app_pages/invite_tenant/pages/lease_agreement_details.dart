@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/models/offer/offer.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -64,7 +65,8 @@ class LeaseAgreementDetails extends StatelessWidget {
               text: "Done",
               backgroundColor: AppColors.newPrimaryColor,
               onPressed: () {
-                Navigator.push(
+                int removed = 0;
+                Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(
                     builder:
@@ -95,7 +97,41 @@ class LeaseAgreementDetails extends StatelessWidget {
                           ),
                         ),
                   ),
+                  (route) =>
+                      route.settings.name == AppRoutes.bottomNavigationBarView,
                 );
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder:
+                //         (context) => OfferReservationView(
+                //           Offer(
+                //             id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                //             createdAt: DateTime.parse(
+                //               "2026-01-16T13:06:41.298Z",
+                //             ),
+                //             moveInDate: DateTime.parse(
+                //               "2026-01-16T13:06:41.298Z",
+                //             ),
+                //             expiresIn: "19h 59m",
+                //             status: OfferStatus.pending.getFormattedStatus(),
+                //             agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                //             propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                //             offerAmount: 1650,
+                //             property: Property(
+                //               id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                //               name: "Remembrance Road, Brampton, ON L7A 0G1",
+                //               address: "Remembrance Road",
+                //               latitude: "43.6969828",
+                //               longitude: "-79.8499702",
+                //               thumbnailImage: null,
+                //               city: "Brampton",
+                //               isTaskScheduled: false,
+                //             ),
+                //           ),
+                //         ),
+                //   ),
+                // );
               },
             ),
             42.verticalSpace,
