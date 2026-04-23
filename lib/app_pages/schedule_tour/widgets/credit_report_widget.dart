@@ -18,7 +18,8 @@ import 'package:rypm_app/utils/navigation.dart';
 
 enum CreditReportFor {
   tours,
-  stays;
+  stays,
+  documentVault;
 
   static CreditReportFor fromString(String value) {
     switch (value) {
@@ -26,6 +27,8 @@ enum CreditReportFor {
         return stays;
       case "tours":
         return tours;
+      case "documentVault":
+        return documentVault;
       default:
         return tours;
     }
@@ -92,7 +95,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
         titleText:
             widget.arguments?['isRoommate'] == true
                 ? "Roommate Profile"
-                : "Credit report",
+                : "Credit Report",
         iconHeight: 40,
       ),
       body: Column(
@@ -118,7 +121,9 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
           Stack(
             children: [
               Image.asset(
-                ImagePath.creditReportImage,
+                reportFor == CreditReportFor.documentVault
+                    ? "assets/temp_images/Revun Tenant 8 (1).jpg"
+                    : ImagePath.creditReportImage,
                 height: 288.h,
                 width: double.infinity,
                 fit: BoxFit.cover,
@@ -204,7 +209,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                         );
                       }).toList(),
                 ),
-                18.verticalSpace,
+                4.verticalSpace,
                 Text(
                   "This report helps landlords review your application more efficiently. Approval is not guaranteed.",
                   style: AppTextStyleSU.regular16(
@@ -220,31 +225,33 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Row(
               children: [
-                AppCommonOutlineButton(
-                  borderRadius: BorderRadius.circular(16.r),
-                  borderColor: Colors.transparent,
-                  textColor: AppColors.newPrimaryColor,
-                  text: "Skip",
-                  onPressed: () {
-                    if (widget.arguments?['isRoommate'] == true) {
-                      NavigationService.goBack;
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder:
-                              (context) => RoommateSourceOfIncomePage(
-                                isEdit: false,
-                                showPopUp: true,
-                              ),
-                        ),
-                      );
-                    } else {
-                      context.read<ScheduleTourCubit>().continueToStep4();
-                      Navigator.pop(context);
-                    }
-                  },
-                ),
-                16.horizontalSpace,
+                if (reportFor != CreditReportFor.documentVault) ...[
+                  AppCommonOutlineButton(
+                    borderRadius: BorderRadius.circular(16.r),
+                    borderColor: Colors.transparent,
+                    textColor: AppColors.newPrimaryColor,
+                    text: "Skip",
+                    onPressed: () {
+                      if (widget.arguments?['isRoommate'] == true) {
+                        NavigationService.goBack;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => RoommateSourceOfIncomePage(
+                                  isEdit: false,
+                                  showPopUp: true,
+                                ),
+                          ),
+                        );
+                      } else {
+                        context.read<ScheduleTourCubit>().continueToStep4();
+                        Navigator.pop(context);
+                      }
+                    },
+                  ),
+                  16.horizontalSpace,
+                ],
                 Expanded(
                   child: AppCommonButton(
                     text: "Get Credit Report",
@@ -264,12 +271,14 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
             ),
           ),
           16.verticalSpace,
-          if (reportFor != CreditReportFor.stays)
+          if (reportFor != CreditReportFor.stays &&
+              reportFor != CreditReportFor.documentVault)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: StepIndicator(index: 3, totalSteps: 4),
             ),
-          reportFor == CreditReportFor.stays
+          (reportFor == CreditReportFor.stays ||
+                  reportFor == CreditReportFor.documentVault)
               ? 16.verticalSpace
               : 32.verticalSpace,
         ],

@@ -15,6 +15,7 @@ import 'package:rypm_app/app_pages/documents/pages/government/government_camera_
 import 'package:rypm_app/app_pages/documents/pages/income_verification/income_newPage.dart';
 import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_newPage.dart';
 import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
+import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/delete_dialog.dart';
@@ -201,20 +202,19 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
                           title: "Credit Report",
-                          onTileTap: () {},
-                          onIconTap: () {
-                            // context.read<DocumentsCubit>().openGovernmentIDsDialog(
-                            //   context,
-                            // );
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) {
-                            //       return DocumentsNewPageView();
-                            //     },
-                            //   ),
-                            // );
+                          onTileTap: () async {
+                            final result = await NavigationService.navigateTo(
+                              AppRoutes.creditReportWidget,
+                              arguments: {
+                                "creditReportFor":
+                                    CreditReportFor.documentVault.name,
+                              },
+                            );
+                            if (result == true && mounted) {
+                              _showCreditReportGeneratingDialog();
+                            }
                           },
+                          onIconTap: () {},
                         ),
                         16.verticalSpace,
 
@@ -751,6 +751,98 @@ class _DocumentsViewState extends State<DocumentsView> {
           },
         ),
       ),
+    );
+  }
+
+  void _showCreditReportGeneratingDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder:
+          (context) => Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24.r),
+            ),
+            insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: 20.h,
+                    left: 29.5.w,
+                    right: 29.5.w,
+                    bottom: 24.h,
+                  ),
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: "Generating ",
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                      children: [
+                        TextSpan(
+                          text: "Credit Report",
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.newPrimaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // 16.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Text(
+                    "We're generating your credit report now. This may take a moment. You can continue using the app in the meantime.",
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryColor,
+                      textHeight: 22 / 16,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                24.verticalSpace,
+                Image.asset(
+                  "assets/temp_images/Credit Assessment Amico (1).png",
+                  height: 220.h,
+                  fit: BoxFit.contain,
+                ),
+                24.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 28.h),
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text:
+                          "Once it's ready, you'll be notified and can view it in ",
+                      style: AppTextStyleSU.regular16(
+                        AppColors.primaryColor,
+                        textHeight: 22 / 16,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: "Documents Vault.",
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                16.verticalSpace,
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(
+                    "Done",
+                    style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+                  ),
+                ),
+                8.verticalSpace,
+              ],
+            ),
+          ),
     );
   }
 
