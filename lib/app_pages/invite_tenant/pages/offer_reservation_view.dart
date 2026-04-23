@@ -5,8 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/models/offer/offer.dart';
@@ -35,8 +35,45 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 
   @override
   Widget build(BuildContext context) {
+    print("offer status ===> ${widget.offer.status}");
     return Scaffold(
       appBar: CommonAppbar(title: "Offer to Lease"),
+      extendBody: true,
+      bottomNavigationBar:
+          widget.offer.status == "Declined" ||
+                  widget.offer.status == "Counter-Offer Received"
+              ? ClipRRect(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                  child: Container(
+                    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0.h),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF3D6195).withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(8.r),
+                      ),
+                    ),
+                    child: SafeArea(
+                      top: false,
+                      child: AppCommonButton(
+                        text:
+                            widget.offer.status ==
+                                    OfferStatus.counterOffer
+                                        .getFormattedStatus()
+                                ? "View Offer"
+                                : "Reserve",
+                        height: 50.h,
+                        width: double.infinity,
+                        backgroundColor: AppColors.newPrimaryColor,
+                        borderColor: AppColors.newPrimaryColor,
+                        onPressed: () {},
+                      ),
+                    ),
+                  ),
+                ),
+              )
+              : null,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -330,10 +367,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             children: [
                               SvgPicture.string(
                                 '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M20.4425 40.0021C22.0114 40.0021 23.2834 38.7302 23.2834 37.1612C23.2834 35.5922 22.0114 34.3203 20.4425 34.3203C18.8735 34.3203 17.6016 35.5922 17.6016 37.1612C17.6016 38.7302 18.8735 40.0021 20.4425 40.0021Z" stroke="#001D3D" stroke-width="2"/>
-<path d="M33.7003 40.0021C35.2693 40.0021 36.5412 38.7302 36.5412 37.1612C36.5412 35.5922 35.2693 34.3203 33.7003 34.3203C32.1313 34.3203 30.8594 35.5922 30.8594 37.1612C30.8594 38.7302 32.1313 40.0021 33.7003 40.0021Z" stroke="#001D3D" stroke-width="2"/>
-<path d="M8.13281 8.75H11.9207L18.557 29.5833H33.7009" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.0814 24.848L13.4375 13.4844H37.1249C37.2751 13.4842 37.4231 13.5197 37.5568 13.588C37.6905 13.6563 37.806 13.7553 37.8939 13.8771C37.9818 13.9988 38.0395 14.1397 38.0622 14.2881C38.0849 14.4365 38.072 14.5881 38.0245 14.7306L34.8674 24.2003C34.8046 24.3887 34.6841 24.5527 34.523 24.669C34.3619 24.7852 34.1683 24.8478 33.9696 24.848H17.0814Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.8889 32.8889L40 40M36.4444 22.2222C36.4444 18.4503 34.946 14.8328 32.2789 12.1656C29.6117 9.49841 25.9942 8 22.2222 8C18.4503 8 14.8328 9.49841 12.1656 12.1656C9.49841 14.8328 8 18.4503 8 22.2222C8 25.9942 9.49841 29.6117 12.1656 32.2789C14.8328 34.946 18.4503 36.4444 22.2222 36.4444C25.9942 36.4444 29.6117 34.946 32.2789 32.2789C34.946 29.6117 36.4444 25.9942 36.4444 22.2222Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.889 21.1105C22.889 20.1674 22.5144 19.263 21.8475 18.5962C21.1807 17.9293 20.2762 17.5547 19.3332 17.5547C18.3901 17.5547 17.4857 17.9293 16.8188 18.5962C16.152 19.263 15.7773 20.1674 15.7773 21.1105C15.7773 22.0536 16.152 22.958 16.8188 23.6249C17.4857 24.2917 18.3901 24.6663 19.3332 24.6663C20.2762 24.6663 21.1807 24.2917 21.8475 23.6249C22.5144 22.958 22.889 22.0536 22.889 21.1105Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.1463 18.0508C21.0341 17.253 21.1963 16.4407 21.6061 15.747C22.016 15.0533 22.6493 14.5194 23.4023 14.2327C24.1552 13.946 24.9833 13.9236 25.7507 14.169C26.5181 14.4144 27.1794 14.9132 27.6263 15.5836C28.0732 16.2541 28.2791 17.0564 28.2104 17.8592C28.1416 18.6619 27.8023 19.4176 27.248 20.0023C26.6936 20.587 25.9571 20.9661 25.1592 21.0775C24.3612 21.1889 23.5491 21.026 22.8558 20.6155M24.6675 30.0002C24.6675 28.5856 24.1055 27.2289 23.1052 26.2287C22.105 25.2284 20.7483 24.6664 19.3337 24.6664C17.9191 24.6664 16.5625 25.2284 15.5622 26.2287C14.5619 27.2289 14 28.5856 14 30.0002" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.0017 26.4431C30.0017 25.0285 29.4398 23.6719 28.4395 22.6716C27.4392 21.6713 26.0826 21.1094 24.668 21.1094" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
                               ),
@@ -351,91 +388,181 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     ],
                   ),
                   32.verticalSpace,
-                  Container(
-                    padding: EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadiusGeometry.circular(24),
-                      color: AppColors.dividerColor,
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Document signing progress",
-                                    style: AppTextStyleSU.semiBold18(
-                                      AppColors.primaryText,
-                                    ),
-                                  ),
-                                  12.verticalSpace,
-                                  RichText(
-                                    text: TextSpan(
-                                      text: "50%",
-                                      style: AppTextStyleSU.semiBold16(
-                                        AppColors.primaryText,
+                  if (widget.offer.status ==
+                      OfferStatus.counterOffer.getFormattedStatus())
+                    Container(
+                      padding: EdgeInsets.fromLTRB(16, 24, 16, 16),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadiusGeometry.circular(24),
+                        color: AppColors.dividerColor,
+                      ),
+                      child: Stack(
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Counter-Offered Received",
+                                style: AppTextStyleSU.semiBold18(
+                                  AppColors.primaryText,
+                                ),
+                              ),
+                              12.verticalSpace,
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    RichText(
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
+                                            style:
+                                                AppTextStyleSU.semiBold16(
+                                                  AppColors.primaryText,
+                                                ),
+                                          ),
+                                          TextSpan(
+                                            text: "/month",
+                                            style:
+                                                AppTextStyleSU.regular12(
+                                                  AppColors.primaryText,
+                                                ),
+                                          ),
+                                        ],
                                       ),
+                                    ),
+                                    4.verticalSpace,
+                                    Text(
+                                      "Offer amount",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.newPrimaryColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          Positioned(
+                            right: 0,
+                            top: 0,
+                            bottom: 0,
+                            child: Center(
+                              child: SvgPicture.string(
+                                '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M56.668 30.0026V23.3359H50.0013" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.332 50V56.6667H29.9987" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56.6654 23.3359L46.6654 33.3359" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.332 56.6667L33.332 46.6667" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.332 40.0026C43.332 41.7705 42.6296 43.466 41.3794 44.7162C40.1292 45.9664 38.4335 46.6693 36.6654 46.6693C34.8972 46.6693 33.2015 45.9664 31.9513 44.7162C30.7011 43.466 29.998 41.7705 29.998 40.0026C29.998 38.2345 30.7011 36.539 31.9513 35.2888C33.2015 34.0386 34.8972 33.3359 36.6654 33.3359C38.4335 33.3359 40.1292 34.0386 41.3794 35.2888C42.6296 36.539 43.332 38.2345 43.332 40.0026Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49.9987 40.0026C49.9987 41.7705 49.2963 43.466 48.0461 44.7162C46.7959 45.9664 45.1002 46.6693 43.332 46.6693C41.5639 46.6693 39.8682 45.9664 38.618 44.7162C37.3678 43.466 36.6654 41.7705 36.6654 40.0026C36.6654 38.2345 37.3678 36.539 38.618 35.2888C39.8682 34.0386 41.5639 33.3359 43.332 33.3359C45.1002 33.3359 46.7959 34.0386 48.0461 35.2888C49.2963 36.539 49.9987 38.2345 49.9987 40.0026Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+                                height: 80.h,
+                                width: 80.w,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    Container(
+                      padding: EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadiusGeometry.circular(24),
+                        color: AppColors.dividerColor,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Lease Signing Progress",
+                                  style: AppTextStyleSU.semiBold18(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                                12.verticalSpace,
+                                Row(
+                                  children: [
+                                    SizedBox(
+                                      height: 40.h,
+                                      width: 40.w,
+                                      child: Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          SizedBox(
+                                            height: 40.h,
+                                            width: 40.w,
+                                            child:
+                                                CircularProgressIndicator(
+                                                  value: 0.33,
+                                                  strokeWidth: 3.5,
+                                                  backgroundColor:
+                                                      AppColors
+                                                          .fieldBorderColor,
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation<
+                                                        Color
+                                                      >(
+                                                        AppColors
+                                                            .primaryText,
+                                                      ),
+                                                  strokeCap:
+                                                      StrokeCap.round,
+                                                ),
+                                          ),
+                                          Text(
+                                            "33%",
+                                            style:
+                                                AppTextStyleSU.semiBold10(
+                                                  AppColors.primaryText,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    18.horizontalSpace,
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        TextSpan(
-                                          text: " Completed",
+                                        Text(
+                                          "Signatures Pending",
                                           style: AppTextStyleSU.regular16(
                                             AppColors.subTextColor,
                                           ),
                                         ),
+                                        8.verticalSpace,
+                                        Text(
+                                          "Lease Documents",
+                                          style: AppTextStyleSU.regular14(
+                                            AppColors.blueSegment,
+                                          ),
+                                        ),
                                       ],
                                     ),
-                                  ),
-                                  6.verticalSpace,
-                                  Text(
-                                    "Lease Agreement",
-                                    style: AppTextStyleSU.regular14(
-                                      AppColors.blueSegment,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                  ],
+                                ),
+                              ],
                             ),
-                            SvgPicture.string(
-                              '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          ),
+                          SvgPicture.string(
+                            '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M26.3672 60.4487C26.3672 60.4487 28.6451 49.0821 30.9138 49.0821C33.1826 49.0821 35.7787 60.4487 37.7338 60.4487C39.6888 60.4487 40.1662 55.9021 42.2804 55.9021C44.3946 55.9021 44.8447 60.4487 46.8271 60.4487C48.8094 60.4487 53.647 55.9021 53.647 55.9021M26.3672 17.4375H53.647M26.3672 27.4856H53.647M26.3672 37.7155H53.647" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M58.1852 5.89844H21.8121C18.0456 5.89844 14.9922 8.95184 14.9922 12.7184V67.278C14.9922 71.0446 18.0456 74.098 21.8121 74.098H58.1852C61.9518 74.098 65.0052 71.0446 65.0052 67.278V12.7184C65.0052 8.95184 61.9518 5.89844 58.1852 5.89844Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4"/>
 </svg>
 ''',
-                            ),
-                          ],
-                        ),
-                        24.verticalSpace,
-                        AppCommonOutlineButton(
-                          width: double.infinity,
-                          borderRadius: BorderRadius.circular(12),
-                          borderWidth: 1.5,
-                          text: "Sign Now",
-                          onPressed: () async {
-                            bool? isDone = await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => OfferSignAgreementPage(),
-                              ),
-                            );
-                            if (isDone != null) {
-                              setState(() {
-                                isSigned = true;
-                              });
-                            }
-                            // ScaffoldMessenger.of(context).showSnackBar(
-                            //   SnackBar(
-                            //     content: Text(
-                            //       "This will be working after Api Integration",
-                            //     ),
-                            //   ),
-                            // );
-                            // NavigationService.navigateTo(AppRoutes.signDocument);
-                          },
-                        ),
-                      ],
+                          ),
+                        ],
                     ),
                   ),
                   24.verticalSpace,
@@ -648,10 +775,11 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   textBaseline: TextBaseline.ideographic,
                                   children: [
-                                    SvgPicture.asset(
-                                      ImagePath.starOutLineIcon,
-                                      height: 14.h,
-                                      width: 14.w,
+                                    SvgPicture.string(
+                                      '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.35742 0.987305C7.61541 0.404412 8.38459 0.404412 8.64258 0.987305L10.0498 4.16797C10.3085 4.75291 10.8466 5.1684 11.4824 5.24707L14.8174 5.65918C15.3937 5.73044 15.6939 6.52581 15.2119 6.99121L12.7461 9.36914C12.287 9.81193 12.0868 10.4642 12.2061 11.0908L12.8613 14.5264C12.9939 15.2225 12.3061 15.6348 11.8242 15.3535L8.89355 13.6436C8.33923 13.3199 7.66077 13.3199 7.10645 13.6436L4.17578 15.3535C3.69395 15.6348 3.00606 15.2225 3.13867 14.5264L3.79395 11.0908C3.91315 10.4642 3.71298 9.81193 3.25391 9.36914L0.788086 6.99121C0.306062 6.5258 0.606334 5.73044 1.18262 5.65918L4.51758 5.24707C5.15338 5.1684 5.6915 4.75291 5.9502 4.16797L7.35742 0.987305Z" stroke="#6A7282" stroke-width="1.1"/>
+</svg>
+''',
                                     ),
                                     4.horizontalSpace,
                                     Padding(
@@ -688,8 +816,13 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  SvgPicture.asset(
-                                    ImagePath.pointIcon,
+                                  SvgPicture.string(
+                                    '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.75 16.5V6C3.75 3.879 3.75 2.81775 4.40925 2.15925C5.06775 1.5 6.129 1.5 8.25 1.5H9.75C11.871 1.5 12.9323 1.5 13.5908 2.15925C14.25 2.81775 14.25 3.879 14.25 6V16.5H3.75Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.25 16.5H15.75M9 3.75V9.75M12 6.75H6M6 8.25V5.25C6 4.00875 6.25875 3.75 7.5 3.75H10.5C11.7412 3.75 12 4.00875 12 5.25V8.25C12 9.49125 11.7412 9.75 10.5 9.75H7.5C6.25875 9.75 6 9.49125 6 8.25Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.006 12.75H6" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
                                     height: 16,
                                     width: 16,
                                   ),
@@ -697,7 +830,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 3.0),
                                     child: Text(
-                                      "Points",
+                                      "Tours",
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -725,20 +858,26 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               8.verticalSpace,
                               Row(
                                 children: [
-                                  SvgPicture.asset(
-                                    ImagePath.homeBottomIcon,
-                                    height: 16,
-                                    width: 16,
-                                    colorFilter: const ColorFilter.mode(
-                                      Color(0xFF99A1AF),
-                                      BlendMode.srcIn,
-                                    ),
+                                  12.horizontalSpace,
+                                  SvgPicture.string(
+                                    '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_31953_48113)">
+<path d="M8.62432 1.56821L14.6407 6.3171C14.7947 6.43842 14.907 6.60473 14.9621 6.79287C15.0171 6.98101 15.0121 7.18163 14.9479 7.36682C14.8836 7.552 14.7631 7.71254 14.6033 7.82609C14.4436 7.93965 14.2523 8.00057 14.0563 8.00038H13.5993V10.4501C13.5993 12.4294 13.5993 13.4198 12.9841 14.0343C12.3695 14.6495 11.3792 14.6495 9.39982 14.6495H6.60019C4.62084 14.6495 3.63047 14.6495 3.01595 14.0343C2.40073 13.4198 2.40073 12.4294 2.40073 10.4501V8.00038H1.94369C1.74766 8.00057 1.55645 7.93965 1.39666 7.82609C1.23687 7.71254 1.11645 7.552 1.05215 7.36682C0.987858 7.18163 0.982886 6.98101 1.03793 6.79287C1.09298 6.60473 1.2053 6.43842 1.35927 6.3171L7.37568 1.56821C7.55353 1.42788 7.77346 1.35156 8 1.35156C8.22654 1.35156 8.44648 1.42788 8.62432 1.56821Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.74954 14.6494V11.4998C9.74954 10.8454 9.74954 10.5185 9.60886 10.2749C9.51672 10.1153 9.3842 9.98282 9.22461 9.89068C8.98104 9.75 8.65419 9.75 7.99977 9.75C7.34536 9.75 7.0185 9.75 6.77493 9.89068C6.61535 9.98282 6.48282 10.1153 6.39068 10.2749C6.25 10.5185 6.25 10.8454 6.25 11.4998V14.6494" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_31953_48113">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+''',
                                   ),
                                   4.horizontalSpace,
                                   Padding(
                                     padding: const EdgeInsets.only(top: 3.0),
                                     child: Text(
-                                      "Properties",
+                                      "Listings",
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -752,9 +891,59 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       ],
                     ),
                   ),
-                  24.verticalSpace,
+                  36.verticalSpace,
 
-                  // Bottom Section with Owner Info and Buttons
+                  if (widget.offer.status == "Pending") ...[
+                    RichText(
+                      text: TextSpan(
+                        style: AppTextStyleSU.regular14(AppColors.primaryText),
+                        children: [
+                          TextSpan(text: "Click "),
+                          TextSpan(
+                            text: "Send Reminder",
+                            style: AppTextStyleSU.semiBold14(
+                              AppColors.primaryText,
+                            ),
+                          ),
+                          TextSpan(text: " to remind all parties to sign."),
+                        ],
+                      ),
+                    ),
+                    16.verticalSpace,
+                    AppCommonOutlineButton(
+                      text: "Send reminder",
+                      width: double.infinity,
+                      height: 50.h,
+                      borderRadius: BorderRadius.circular(16.r),
+                      borderWidth: 1.5,
+                      borderColor: AppColors.newPrimaryColor,
+                      textColor: AppColors.newPrimaryColor,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.string(
+                            '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.79389 17.4974C8.3815 18.016 9.15337 18.3307 9.99874 18.3307C10.8441 18.3307 11.616 18.016 12.2036 17.4974M1.91032 4.84731C1.89836 3.63785 2.55043 2.50843 3.60383 1.91406M18.0839 4.84731C18.0958 3.63785 17.4437 2.50844 16.3903 1.91407M14.9987 6.66406C14.9987 5.33798 14.472 4.06621 13.5343 3.12853C12.5966 2.19085 11.3248 1.66406 9.99874 1.66406C8.67266 1.66406 7.40089 2.19085 6.46321 3.12853C5.52553 4.06621 4.99874 5.33798 4.99874 6.66406C4.99874 9.23922 4.34913 11.0024 3.62346 12.1686C3.01135 13.1523 2.70529 13.6442 2.71651 13.7814C2.72894 13.9333 2.76113 13.9912 2.88356 14.082C2.99413 14.1641 3.49257 14.1641 4.48945 14.1641H15.508C16.5049 14.1641 17.0034 14.1641 17.1139 14.082C17.2364 13.9912 17.2685 13.9333 17.281 13.7814C17.2922 13.6442 16.9861 13.1523 16.374 12.1686C15.6484 11.0024 14.9987 9.23922 14.9987 6.66406Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                            height: 20.h,
+                            width: 20.w,
+                          ),
+                          12.horizontalSpace,
+                          Text(
+                            "Send reminder",
+                            style: AppTextStyleSU.semiBold18(
+                              AppColors.newPrimaryColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      onPressed: () {},
+                    ),
+                    32.verticalSpace,
+                  ],
+                  if (widget.offer.status == "Declined")
+                    SizedBox(height: 100.h),
                 ],
               ),
             ),
@@ -767,6 +956,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   Color labelBGColor(String status) {
     switch (status) {
       case "Pending":
+      case "Counter-Offer Received":
         return AppColors.newSurfaceColor.withValues(alpha: 0.3);
       case "Approved":
         return AppColors.verifyColor.withValues(alpha: 0.5);
