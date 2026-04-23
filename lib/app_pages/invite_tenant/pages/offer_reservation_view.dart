@@ -396,7 +396,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         borderRadius: BorderRadiusGeometry.circular(24),
                         color: AppColors.dividerColor,
                       ),
-                      child: Stack(
+                      child: Row(
                         children: [
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,12 +409,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               ),
                               12.verticalSpace,
                               Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 8.w,
-                                ),
+                                padding: EdgeInsets.symmetric(horizontal: 8.w),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     RichText(
                                       text: TextSpan(
@@ -422,22 +419,20 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                           TextSpan(
                                             text:
                                                 "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
-                                            style:
-                                                AppTextStyleSU.semiBold16(
-                                                  AppColors.primaryText,
-                                                ),
+                                            style: AppTextStyleSU.semiBold16(
+                                              AppColors.primaryText,
+                                            ),
                                           ),
                                           TextSpan(
                                             text: "/month",
-                                            style:
-                                                AppTextStyleSU.regular12(
-                                                  AppColors.primaryText,
-                                                ),
+                                            style: AppTextStyleSU.regular12(
+                                              AppColors.primaryText,
+                                            ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    4.verticalSpace,
+                                    8.verticalSpace,
                                     Text(
                                       "Offer amount",
                                       style: AppTextStyleSU.regular14(
@@ -449,6 +444,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               ),
                             ],
                           ),
+                          const Spacer(),
                           Positioned(
                             right: 0,
                             top: 0,
@@ -456,13 +452,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             child: Center(
                               child: SvgPicture.string(
                                 '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M56.668 30.0026V23.3359H50.0013" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M23.332 50V56.6667H29.9987" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M56.6654 23.3359L46.6654 33.3359" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M23.332 56.6667L33.332 46.6667" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M43.332 40.0026C43.332 41.7705 42.6296 43.466 41.3794 44.7162C40.1292 45.9664 38.4335 46.6693 36.6654 46.6693C34.8972 46.6693 33.2015 45.9664 31.9513 44.7162C30.7011 43.466 29.998 41.7705 29.998 40.0026C29.998 38.2345 30.7011 36.539 31.9513 35.2888C33.2015 34.0386 34.8972 33.3359 36.6654 33.3359C38.4335 33.3359 40.1292 34.0386 41.3794 35.2888C42.6296 36.539 43.332 38.2345 43.332 40.0026Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M49.9987 40.0026C49.9987 41.7705 49.2963 43.466 48.0461 44.7162C46.7959 45.9664 45.1002 46.6693 43.332 46.6693C41.5639 46.6693 39.8682 45.9664 38.618 44.7162C37.3678 43.466 36.6654 41.7705 36.6654 40.0026C36.6654 38.2345 37.3678 36.539 38.618 35.2888C39.8682 34.0386 41.5639 33.3359 43.332 33.3359C45.1002 33.3359 46.7959 34.0386 48.0461 35.2888C49.2963 36.539 49.9987 38.2345 49.9987 40.0026Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>''',
+<path d="M10 40C10 28.9433 18.9433 20 30 20L26.6667 26.6667M70 40C70 51.0567 61.0567 60 50 60L53.3333 53.3333M60 30H50C45.2867 30 42.93 30 41.4667 28.5333C40 27.0733 40 24.7167 40 20C40 15.2833 40 12.93 41.4667 11.4667C42.9267 10 45.2833 10 50 10H60C64.7133 10 67.07 10 68.5333 11.4667C70 12.9267 70 15.2833 70 20C70 24.7167 70 27.07 68.5333 28.5333C67.0733 30 64.7167 30 60 30ZM30 70H20C15.2867 70 12.93 70 11.4667 68.5333C10 67.0733 10 64.7167 10 60C10 55.2833 10 52.93 11.4667 51.4667C12.9267 50 15.2833 50 20 50H30C34.7133 50 37.07 50 38.5333 51.4667C40 52.93 40 55.2867 40 60C40 64.7133 40 67.07 38.5333 68.5333C37.0733 70 34.7167 70 30 70Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 20H55.03M25 60H25.03" stroke="#001D3D" stroke-opacity="0.3" stroke-width="6.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
                                 height: 80.h,
                                 width: 80.w,
                               ),
@@ -502,30 +495,23 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                           SizedBox(
                                             height: 40.h,
                                             width: 40.w,
-                                            child:
-                                                CircularProgressIndicator(
-                                                  value: 0.33,
-                                                  strokeWidth: 3.5,
-                                                  backgroundColor:
-                                                      AppColors
-                                                          .fieldBorderColor,
-                                                  valueColor:
-                                                      AlwaysStoppedAnimation<
-                                                        Color
-                                                      >(
-                                                        AppColors
-                                                            .primaryText,
-                                                      ),
-                                                  strokeCap:
-                                                      StrokeCap.round,
-                                                ),
+                                            child: CircularProgressIndicator(
+                                              value: 0.33,
+                                              strokeWidth: 3.5,
+                                              backgroundColor:
+                                                  AppColors.fieldBorderColor,
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                    AppColors.primaryText,
+                                                  ),
+                                              strokeCap: StrokeCap.round,
+                                            ),
                                           ),
                                           Text(
                                             "33%",
-                                            style:
-                                                AppTextStyleSU.semiBold10(
-                                                  AppColors.primaryText,
-                                                ),
+                                            style: AppTextStyleSU.semiBold10(
+                                              AppColors.primaryText,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -563,8 +549,8 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 ''',
                           ),
                         ],
+                      ),
                     ),
-                  ),
                   24.verticalSpace,
                   Row(
                     children: [
