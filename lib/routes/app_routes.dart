@@ -163,6 +163,7 @@ abstract class AppRoutes {
   static const setPricingPage = '/set_pricing_page';
   static const taskView = '/task_view';
   static const creditReportWidget = '/credit_report_widget';
+  static const creditReportDetailPage = '/credit_report_detail_page';
   static const paymentWidget = '/payment_widget';
   static const paymentSuccessWidget = '/payment_success_widget';
   static const progressPreviewPage = '/progress_preview_page';

@@ -11,14 +11,26 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 
 class CreditGeneratingDialog extends StatelessWidget {
   final VoidCallback onDonePressed;
+  final bool showunderline;
 
-  const CreditGeneratingDialog({required this.onDonePressed, super.key});
+  const CreditGeneratingDialog({
+    required this.onDonePressed,
+    super.key,
+    this.showunderline = true,
+  });
 
-  static show(BuildContext context, {required VoidCallback onDonePressed}) {
+  static show(
+    BuildContext context, {
+    required VoidCallback onDonePressed,
+    bool showunderline = true,
+  }) {
     showDialog(
       context: context,
       builder:
-          (context) => CreditGeneratingDialog(onDonePressed: onDonePressed),
+          (context) => CreditGeneratingDialog(
+            onDonePressed: onDonePressed,
+            showunderline: showunderline,
+          ),
     );
   }
 
@@ -509,7 +521,7 @@ class CreditGeneratingDialog extends StatelessWidget {
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 1.25,
-                              isUnderline: true,
+                              isUnderline: showunderline,
                             ),
                           ),
                           TextSpan(
