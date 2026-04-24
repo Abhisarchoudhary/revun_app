@@ -1,7 +1,7 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:rypm_app/common_widget/step_arc_widget.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -188,13 +188,15 @@ class _CreditOverviewTab extends StatelessWidget {
                   SizedBox(width: 4.w),
                   Icon(
                     Icons.info_outline,
-                    size: 14,
+                    size: 20,
                     color: AppColors.textSecondary,
                   ),
                 ],
               ),
               Row(
                 mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Icon(
                     Icons.warning_amber_rounded,
@@ -292,12 +294,42 @@ class _CreditOverviewTab extends StatelessWidget {
                           alignment: Alignment.bottomCenter,
                           children: [
                             Positioned.fill(
-                              child: CustomPaint(
-                                painter: _ScoreGaugePainter(
-                                  score: 493,
-                                  colors: AppColors.errorColor,
-                                  disbleColors: const Color(0x14FB2C36),
-                                ),
+                              child: StepArcWidget(
+                                width: 220.w,
+                                height: 110.h,
+                                gapAngle: 0.08,
+                                steps: [
+                                  // Low 360–559 = 199pts (active, red)
+                                  ArcStep(
+                                    color: AppColors.errorColor,
+                                    strokeWidth: 10,
+                                    value: 249 / 540,
+                                  ),
+                                  // Fair 560–639 = 80pts
+                                  ArcStep(
+                                    color: const Color(0x14FB2C36),
+                                    strokeWidth: 7,
+                                    value: 80 / 540,
+                                  ),
+                                  // Good 640–699 = 60pts (smallest)
+                                  ArcStep(
+                                    color: const Color(0x14FB2C36),
+                                    strokeWidth: 7,
+                                    value: 30 / 540,
+                                  ),
+                                  // Great 700–759 = 60pts (smallest)
+                                  ArcStep(
+                                    color: const Color(0x14FB2C36),
+                                    strokeWidth: 7,
+                                    value: 60 / 540,
+                                  ),
+                                  // Excellent 760–900 = 140pts (biggest inactive)
+                                  ArcStep(
+                                    color: const Color(0x14FB2C36),
+                                    strokeWidth: 7,
+                                    value: 120 / 540,
+                                  ),
+                                ],
                               ),
                             ),
                             Padding(
@@ -344,6 +376,7 @@ class _CreditOverviewTab extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    // Debt to income — 14% filled (yellow)
                     Center(
                       child: Column(
                         children: [
@@ -354,19 +387,31 @@ class _CreditOverviewTab extends StatelessWidget {
                               alignment: Alignment.bottomCenter,
                               children: [
                                 Positioned.fill(
-                                  child: CustomPaint(
-                                    painter: _ScoreGaugePainter(
-                                      score: 493,
-                                      colors: AppColors.darkYellowColor,
-                                      disbleColors: const Color(0x1FE8B931),
-                                    ),
+                                  child: StepArcWidget(
+                                    width: 168.w,
+                                    height: 110.h,
+                                    gapAngle: 0.08,
+                                    steps: [
+                                      ArcStep(
+                                        color: AppColors.darkYellowColor,
+                                        strokeWidth: 10,
+                                        value: 0.28,
+                                      ),
+                                      ArcStep(
+                                        color: AppColors.darkYellowColor,
+                                        strokeWidth: 10,
+                                        value: 0.36,
+                                      ),
+                                      ArcStep(
+                                        color: const Color(0x1FE8B931),
+                                        strokeWidth: 7,
+                                        value: 0.36,
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.only(
-                                    // bottom: 10.h,
-                                    top: 50.h,
-                                  ),
+                                  padding: EdgeInsets.only(top: 50.h),
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -393,6 +438,7 @@ class _CreditOverviewTab extends StatelessWidget {
                         ],
                       ),
                     ),
+                    // Rent to income — 19% filled (green)
                     Center(
                       child: Column(
                         children: [
@@ -403,12 +449,27 @@ class _CreditOverviewTab extends StatelessWidget {
                               alignment: Alignment.bottomCenter,
                               children: [
                                 Positioned.fill(
-                                  child: CustomPaint(
-                                    painter: _ScoreGaugePainter(
-                                      score: 493,
-                                      colors: AppColors.greenText,
-                                      disbleColors: const Color(0x1A3A9A76),
-                                    ),
+                                  child: StepArcWidget(
+                                    width: 168.w,
+                                    height: 110.h,
+                                    gapAngle: 0.03,
+                                    steps: [
+                                      ArcStep(
+                                        color: AppColors.greenText,
+                                        strokeWidth: 10,
+                                        value: 0.35,
+                                      ),
+                                      ArcStep(
+                                        color: const Color(0x1A3A9A76),
+                                        strokeWidth: 7,
+                                        value: 0.325,
+                                      ),
+                                      ArcStep(
+                                        color: const Color(0x1A3A9A76),
+                                        strokeWidth: 7,
+                                        value: 0.325,
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 Padding(
@@ -1041,7 +1102,7 @@ class _PublicRecordTab extends StatelessWidget {
         if (count != null)
           Text(
             count.toString(),
-            style: AppTextStyleSU.regular14(AppColors.textSecondary),
+            style: AppTextStyleSU.regular16(AppColors.textSecondary),
           ),
       ],
     );
@@ -1079,6 +1140,8 @@ class _PublicRecordTab extends StatelessWidget {
               if (isWarning)
                 Row(
                   mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Icon(
                       Icons.warning_amber_rounded,
@@ -1403,62 +1466,4 @@ class _PlaceholderTab extends StatelessWidget {
       ),
     );
   }
-}
-
-// ---------------------------------------------------------------------------
-// Score Gauge Painter
-// ---------------------------------------------------------------------------
-
-class _ScoreGaugePainter extends CustomPainter {
-  final Color colors;
-  final Color disbleColors;
-  final double score;
-  const _ScoreGaugePainter({
-    required this.score,
-    required this.colors,
-    required this.disbleColors,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height);
-    final radius = size.width / 2 - 10;
-    const strokeWidth = 10.0;
-    const gap = 0.04;
-
-    final rect = Rect.fromCircle(center: center, radius: radius);
-
-    const minScore = 360.0;
-    const maxScore = 900.0;
-    const totalRange = maxScore - minScore;
-
-    // Each segment: (score-range-width, color)
-    final segments = [
-      (249.0, colors), // Low   360-559
-      (70.0, disbleColors), // Fair  560-639
-      (50.0, disbleColors), // Good  640-699
-      (50.0, disbleColors), // Great 700-759
-      (135.0, disbleColors), // Excellent 760-900
-    ];
-
-    final paint =
-        Paint()
-          ..strokeWidth = strokeWidth
-          ..strokeCap = StrokeCap.round
-          ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round;
-    // ..strokeCap = StrokeCap.butt;
-
-    double currentAngle = pi;
-
-    for (final seg in segments) {
-      paint.color = seg.$2;
-      final sweep = (seg.$1 / totalRange) * pi - gap;
-      canvas.drawArc(rect, currentAngle, sweep, false, paint);
-      currentAngle += sweep + gap;
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
