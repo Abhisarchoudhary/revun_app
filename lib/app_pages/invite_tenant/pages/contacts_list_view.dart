@@ -106,7 +106,7 @@ class _ContactsListViewState extends State<ContactsListView> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   _selectedName!,
-                  style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+                  style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
                 ),
               ),
             ),
@@ -127,23 +127,25 @@ class _ContactsListViewState extends State<ContactsListView> {
           ),
         ],
       ),
-      bottomNavigationBar: _selectedName != null
-          ? Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
-              child: AppCommonButton(
-                text: "Continue",
-                onPressed: () async {
-                  final result = await NavigationService.navigateTo(
-                    AppRoutes.userInformationView,
-                    arguments: {"userName": _selectedName},
-                  );
-                  if (result is Map<String, dynamic> && mounted) {
-                    Navigator.pop(context, result);
-                  }
-                },
-              ),
-            )
-          : null,
+      bottomNavigationBar:
+          _selectedName != null
+              ? Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+                child: AppCommonButton(
+                  text: "Continue",
+                  backgroundColor: AppColors.newPrimaryColor,
+                  onPressed: () async {
+                    final result = await NavigationService.navigateTo(
+                      AppRoutes.userInformationView,
+                      arguments: {"userName": _selectedName},
+                    );
+                    if (result is Map<String, dynamic> && mounted) {
+                      Navigator.pop(context, result);
+                    }
+                  },
+                ),
+              )
+              : null,
     );
   }
 
@@ -196,15 +198,19 @@ class _ContactsListViewState extends State<ContactsListView> {
             CircleAvatar(
               radius: 20.r,
               backgroundColor: AppColors.fieldBorderColor,
-              backgroundImage: contact.imagePath != null
-                  ? AssetImage(contact.imagePath!)
-                  : null,
-              child: contact.imagePath == null
-                  ? Text(
-                      contact.name[0],
-                      style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
-                    )
-                  : null,
+              backgroundImage:
+                  contact.imagePath != null
+                      ? AssetImage(contact.imagePath!)
+                      : null,
+              child:
+                  contact.imagePath == null
+                      ? Text(
+                        contact.name[0],
+                        style: AppTextStyleSU.semiBold16(
+                          AppColors.subTextColor,
+                        ),
+                      )
+                      : null,
             ),
             12.horizontalSpace,
             Expanded(
@@ -216,7 +222,7 @@ class _ContactsListViewState extends State<ContactsListView> {
             if (isSelected)
               Icon(
                 Icons.check_circle,
-                color: AppColors.primaryColor,
+                color: AppColors.newPrimaryColor,
                 size: 24.sp,
               ),
           ],

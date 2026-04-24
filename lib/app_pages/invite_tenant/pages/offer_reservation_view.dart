@@ -267,8 +267,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               context,
                               MaterialPageRoute(
                                 builder:
-                                    (context) =>
-                                        OfferInformationView(buttonshow: true),
+                                    (context) => OfferInformationView(
+                                      buttonshow:
+                                          widget.offer.status ==
+                                          OfferStatus.counterOffer
+                                              .getFormattedStatus(),
+                                    ),
                               ),
                             );
                           },

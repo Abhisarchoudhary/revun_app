@@ -299,7 +299,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Account no.",
+                                "Lease no.",
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
