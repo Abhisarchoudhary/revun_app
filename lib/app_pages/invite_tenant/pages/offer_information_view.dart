@@ -312,20 +312,6 @@ class _OfferInformationViewState extends State<OfferInformationView>
                               ),
                             ],
                           ),
-                          // 28.verticalSpace,
-                          // Row(
-                          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          //   children: [
-                          //     Text(
-                          //       "Months of prepaid rent",
-                          //       style: AppTextStyleSU.regular16(AppColors.subTextColor),
-                          //     ),
-                          //     Text(
-                          //       "CA \$6,000",
-                          //       style: AppTextStyleSU.regular16(AppColors.primaryText),
-                          //     ),
-                          //   ],
-                          // ),
                           28.verticalSpace,
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -533,11 +519,6 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       ),
                       24.verticalSpace,
                       Container(
-                        // padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                        // decoration: BoxDecoration(
-                        //   borderRadius: BorderRadius.circular(16.r),
-                        //   border: Border.all(color: AppColors.fieldBorderColor),
-                        // ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
@@ -1599,9 +1580,19 @@ class _OfferInformationViewState extends State<OfferInformationView>
                   strokeWidth: 3,
                 ),
                 Center(
-                  child: Text(
-                    percentage == 0 ? "00%" : '$percentage%',
-                    style: AppTextStyleSU.semiBold10(const Color(0xFF001D3D)),
+                  child: RichText(
+                    text: TextSpan(
+                      text: percentage == 0 ? "00" : '$percentage',
+                      style: AppTextStyleSU.semiBold12(const Color(0xFF001D3D)),
+                      children: [
+                        TextSpan(
+                          text: '%',
+                          style: AppTextStyleSU.semiBold10(
+                            const Color(0xFF001D3D),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
