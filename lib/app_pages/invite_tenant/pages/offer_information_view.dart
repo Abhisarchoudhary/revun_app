@@ -1,14 +1,22 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/lease_agreements_detail_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/occupant_info_detail_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/pet_info_detail_view.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
 import 'package:rypm_app/app_pages/my_stays/view/lease_agreement_status.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
+import 'package:rypm_app/models/offer/offer.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -41,7 +49,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(title: "Lease Information"),
-
+      extendBody: widget.buttonshow == true,
+      bottomNavigationBar: widget.buttonshow == true ? _buildActionBar() : null,
       body: Column(
         children: [
           SizedBox(
@@ -613,8 +622,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  LeaseAgreementsDetailView(),
+                              builder: (context) => LeaseAgreementsDetailView(),
                             ),
                           );
                         },
@@ -1277,6 +1285,154 @@ class _OfferInformationViewState extends State<OfferInformationView>
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildActionBar() {
+    return ClipRRect(
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(8.r),
+        topRight: Radius.circular(8.r),
+      ),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        OfferActionBottomSheet.showSheet(
+                          context,
+                          onDecline: () async {
+                            var result =
+                                await OfferDeclineConfirmationDialog.show(
+                                  context,
+                                  declineOfferFrom: DeclineOfferFrom.owner,
+                                );
+                            if (result) {
+                              Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (context) => OfferReservationView(
+                                        Offer(
+                                          id:
+                                              "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                          createdAt: DateTime.parse(
+                                            "2026-01-16T13:06:41.298Z",
+                                          ),
+                                          moveInDate: DateTime.parse(
+                                            "2026-01-16T13:06:41.298Z",
+                                          ),
+                                          expiresIn: "19h 59m",
+                                          status:
+                                              OfferStatus.declined
+                                                  .getFormattedStatus(),
+                                          agentId:
+                                              "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                          propertyId:
+                                              "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                          offerAmount: 1650,
+                                          property: Property(
+                                            id:
+                                                "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                            name:
+                                                "Remembrance Road, Brampton, ON L7A 0G1",
+                                            address: "Remembrance Road",
+                                            latitude: "43.6969828",
+                                            longitude: "-79.8499702",
+                                            thumbnailImage: null,
+                                            city: "Brampton",
+                                            isTaskScheduled: false,
+                                          ),
+                                        ),
+                                      ),
+                                ),
+                                (route) =>
+                                    route.settings.name ==
+                                    AppRoutes.bottomNavigationBarView,
+                              );
+                            }
+                          },
+                          onCounter: () {
+                            Navigator.of(context).push(
+                              CounterOfferView.route(
+                                onNextPressed: () {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.offerToLeaseView,
+                                    arguments: {
+                                      'directlyOpenOfferDetail': true,
+                                      'offerStatus':
+                                          OfferStatus.pending
+                                              .getFormattedStatus(),
+                                    },
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        );
+                      },
+                      child: Container(
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: AppColors.textWhiteColor,
+                            width: 1.5,
+                          ),
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          "Decline",
+                          style: AppTextStyleSU.semiBold18(
+                            AppColors.textWhiteColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 15.w),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        NavigationService.navigateTo(
+                          AppRoutes.offerToLeaseView,
+                          arguments: {
+                            'directlyOpenOfferDetail': true,
+                            'offerStatus':
+                                OfferStatus.approved.getFormattedStatus(),
+                          },
+                        );
+                      },
+                      child: Container(
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          color: AppColors.newPrimaryColor,
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          "Accept",
+                          style: AppTextStyleSU.semiBold18(
+                            AppColors.textWhiteColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

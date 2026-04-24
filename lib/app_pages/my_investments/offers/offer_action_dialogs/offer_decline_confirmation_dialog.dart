@@ -5,9 +5,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
+enum DeclineOfferFrom { owner, tenant }
+
 class OfferDeclineConfirmationDialog extends StatelessWidget {
-  static show(BuildContext context) {
-    showDialog(
+  final DeclineOfferFrom declineOfferFrom;
+
+  const OfferDeclineConfirmationDialog(this.declineOfferFrom, {super.key});
+
+  static Future<bool> show(
+    BuildContext context, {
+    DeclineOfferFrom declineOfferFrom = DeclineOfferFrom.tenant,
+  }) async {
+    final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
       barrierColor: AppColors.primaryColor.withValues(alpha: 0.3),
@@ -16,14 +25,13 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-            child: OfferDeclineConfirmationDialog(),
+            child: OfferDeclineConfirmationDialog(declineOfferFrom),
           ),
         );
       },
     );
+    return result ?? false;
   }
-
-  const OfferDeclineConfirmationDialog({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,11 +55,11 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'The tenant will be notified that their\noffer was declined.',
+              'The ${declineOfferFrom.name} will be notified that their\noffer was declined.',
               textAlign: TextAlign.center,
-              style: AppTextStyleSU.regular16(const Color(0xFF0B2545)).copyWith(
-                height: 1.3
-              ),
+              style: AppTextStyleSU.regular16(
+                const Color(0xFF0B2545),
+              ).copyWith(height: 1.3),
             ),
             24.verticalSpace,
             Padding(
@@ -60,7 +68,7 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GestureDetector(
-                    onTap: () => Navigator.pop(context),
+                    onTap: () => Navigator.of(context).pop(false),
                     child: Text(
                       'Back',
                       style: AppTextStyleSU.semiBold16(const Color(0xFF0B2545)),
@@ -68,7 +76,7 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      Navigator.pop(context, true);
+                      Navigator.of(context).pop(true);
                     },
                     child: Text(
                       'Decline Offer',

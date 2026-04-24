@@ -103,9 +103,29 @@ class _OfferInformationState extends State<OfferInformation> {
                                       );
                                     },
                                     onCounter: () {
-                                      Navigator.of(
-                                        context,
-                                      ).push(CounterOfferView.route());
+                                      Navigator.of(context).push(
+                                        CounterOfferView.route(
+                                          onNextPressed: () {
+                                            Navigator.of(context).push(
+                                              TAndCOfferView.route(
+                                                "Offer to Lease",
+                                                submitText: "Next",
+                                                then: MaterialPageRoute(
+                                                  builder:
+                                                      (ctx) => SignatureScreen(
+                                                        submitText:
+                                                            "Send counter offer",
+                                                        onSubmit:
+                                                            (
+                                                              String signature,
+                                                            ) {},
+                                                      ),
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      );
                                     },
                                   );
                                 },
