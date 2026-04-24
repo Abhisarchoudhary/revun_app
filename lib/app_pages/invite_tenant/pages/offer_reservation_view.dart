@@ -47,15 +47,14 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
                   child: Container(
-                    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0.h),
+                    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF3D6195).withValues(alpha: 0.5),
+                      color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(8.r),
                       ),
                     ),
                     child: SafeArea(
-                      top: false,
                       child: AppCommonButton(
                         text:
                             widget.offer.status ==
@@ -67,7 +66,21 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         width: double.infinity,
                         backgroundColor: AppColors.newPrimaryColor,
                         borderColor: AppColors.newPrimaryColor,
-                        onPressed: () {},
+                        onPressed: () {
+                          if (widget.offer.status ==
+                              OfferStatus.counterOffer.getFormattedStatus()) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (context) =>
+                                        OfferInformationView(buttonshow: true),
+                              ),
+                            );
+                          } else {
+                            // start reservation flow again
+                          }
+                        },
                       ),
                     ),
                   ),

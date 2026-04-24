@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -29,11 +27,13 @@ class _CounterSectionConfig {
 }
 
 class CounterOfferView extends StatefulWidget {
-  const CounterOfferView({super.key});
+  final VoidCallback onNextPressed;
 
-  static Route route() {
+  const CounterOfferView(this.onNextPressed, {super.key});
+
+  static Route route({required VoidCallback onNextPressed}) {
     return MaterialPageRoute(
-      builder: (_) => CounterOfferView(),
+      builder: (_) => CounterOfferView(onNextPressed),
       settings: RouteSettings(name: "/counter_offer_screen"),
     );
   }
@@ -211,19 +211,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                   top: false,
                   child: GestureDetector(
                     onTap: () {
-                      Navigator.of(context).push(
-                        TAndCOfferView.route(
-                          "Offer to Lease",
-                          submitText: "Next",
-                          then: MaterialPageRoute(
-                            builder:
-                                (ctx) => SignatureScreen(
-                                  submitText: "Send counter offer",
-                                  onSubmit: (String signature) {},
-                                ),
-                          ),
-                        ),
-                      );
+                      widget.onNextPressed();
                     },
                     child: ValueListenableBuilder(
                       valueListenable: _isSubmitEnabled,
@@ -238,7 +226,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                           decoration: BoxDecoration(
                             color:
                                 _isSubmitEnabled.value
-                                    ? AppColors.primaryColor
+                                    ? AppColors.newPrimaryColor
                                     : AppColors.disableButtonColor,
                             borderRadius: BorderRadius.circular(16.r),
                           ),

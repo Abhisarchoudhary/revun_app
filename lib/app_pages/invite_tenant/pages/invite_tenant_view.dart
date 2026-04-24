@@ -466,7 +466,10 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                 CreditGeneratingDialog.show(
                   context,
                   onDonePressed: () {
-                    NavigationService.navigateTo(AppRoutes.offerToLeaseView);
+                    NavigationService.navigateTo(
+                      AppRoutes.offerToLeaseView,
+                      arguments: {'directlyOpenOfferDetail': false},
+                    );
                   },
                 );
               }

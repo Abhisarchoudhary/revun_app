@@ -4,8 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/lease_agreement_details.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/models/offer/offer.dart';
+import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -14,7 +18,14 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import '../../../utils/svg_icon.dart';
 
 class OfferToLeaseView extends StatefulWidget {
-  const OfferToLeaseView({super.key});
+  final bool directlyOpenOfferDetail;
+  final String offerStatus;
+
+  const OfferToLeaseView({
+    this.directlyOpenOfferDetail = false,
+    this.offerStatus = "Pending",
+    super.key,
+  });
 
   @override
   State<OfferToLeaseView> createState() => _OfferToLeaseViewState();
@@ -118,12 +129,54 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
                     (_) => SignatureScreen(
                       submitText: "Submit",
                       onSubmit: (String signature) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (ctx) => LeaseAgreementDetails(),
-                          ),
-                        );
+                        if (widget.directlyOpenOfferDetail) {
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => OfferReservationView(
+                                    Offer(
+                                      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      createdAt: DateTime.parse(
+                                        "2026-01-16T13:06:41.298Z",
+                                      ),
+                                      moveInDate: DateTime.parse(
+                                        "2026-01-16T13:06:41.298Z",
+                                      ),
+                                      expiresIn: "19h 59m",
+                                      status: widget.offerStatus,
+                                      agentId:
+                                          "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      propertyId:
+                                          "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      offerAmount: 1650,
+                                      property: Property(
+                                        id:
+                                            "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                        name:
+                                            "Remembrance Road, Brampton, ON L7A 0G1",
+                                        address: "Remembrance Road",
+                                        latitude: "43.6969828",
+                                        longitude: "-79.8499702",
+                                        thumbnailImage: null,
+                                        city: "Brampton",
+                                        isTaskScheduled: false,
+                                      ),
+                                    ),
+                                  ),
+                            ),
+                            (route) =>
+                                route.settings.name ==
+                                AppRoutes.bottomNavigationBarView,
+                          );
+                        } else {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (ctx) => LeaseAgreementDetails(),
+                            ),
+                          );
+                        }
                       },
                       showSteps: false,
                     ),

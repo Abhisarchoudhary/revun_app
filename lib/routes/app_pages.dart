@@ -55,23 +55,6 @@ import 'package:rypm_app/app_pages/auth/login_with_email_view.dart';
 import 'package:rypm_app/app_pages/auth/otp_view.dart';
 import 'package:rypm_app/app_pages/auth/sign_up_email_view.dart';
 import 'package:rypm_app/app_pages/auth/signup_view.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/signup_with_resume.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_email_verification.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_email_otp.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_phone_verification.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_phone_otp.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_create_password.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_personal_details.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_personal_info.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_current_residence.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_employment_history.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_employer_details.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_education_history.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_references.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_vehicles.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/resume_job_board.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/manual_email_signup.dart';
-import 'package:rypm_app/app_pages/signup_with_resume/manual_personal_details.dart';
 import 'package:rypm_app/app_pages/bank_details/bank_details_view.dart';
 import 'package:rypm_app/app_pages/bank_details/introductory_video_view.dart';
 import 'package:rypm_app/app_pages/bank_details/widgets/video_record_widget.dart';
@@ -88,9 +71,10 @@ import 'package:rypm_app/app_pages/current_residence/property-type1.dart';
 import 'package:rypm_app/app_pages/current_residence/property-type2.dart';
 import 'package:rypm_app/app_pages/documents/documents_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/bank_statements/bank_statements_preview_page_view.dart';
+import 'package:rypm_app/app_pages/documents/pages/credit_report/credit_report_detail_page.dart';
+import 'package:rypm_app/app_pages/documents/pages/government/govt_id_intro_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/immigration/immigration_page.dart';
 import 'package:rypm_app/app_pages/documents/pages/income_verification/income_verification_preview_page_view.dart';
-import 'package:rypm_app/app_pages/documents/pages/government/govt_id_intro_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/new_government/govt_id_verification.dart';
 import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_preview_page_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/vehicle/vehicle_preview_page_view.dart';
@@ -113,27 +97,27 @@ import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/addtetants_so
 import 'package:rypm_app/app_pages/invite_tenant/pages/contacts_list_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_occupant_info_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_option_page.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/user_information_view.dart';
-import 'package:rypm_app/app_pages/invite_to_tour/scan_qr_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_to_lease_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/source_of_income_selection_page.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/terms_and_condition_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/token_amount_view.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/user_information_view.dart';
 import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
+import 'package:rypm_app/app_pages/invite_to_tour/scan_qr_view.dart';
 import 'package:rypm_app/app_pages/my_investments/my_investments_view.dart';
 import 'package:rypm_app/app_pages/my_investments/properties_listing/my_properties_map_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_details_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/my_stays_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenants_details_view.dart';
-import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
-import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
-import 'package:rypm_app/app_pages/offer_to_lease/view/reserve_role_selection_view.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/agent_details_view.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/find_your_agent_view.dart';
-import 'package:rypm_app/app_pages/offer_to_lease/view/representation_status_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/offer_move_in_selection.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/offer_rent_selection.dart';
 import 'package:rypm_app/app_pages/offer_to_lease/view/property_not_supported_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/representation_status_view.dart';
+import 'package:rypm_app/app_pages/offer_to_lease/view/reserve_role_selection_view.dart';
 import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
 import 'package:rypm_app/app_pages/onboarding/onboarding_screen.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart'
@@ -162,12 +146,11 @@ import 'package:rypm_app/app_pages/safety/report_safety_issue_view.dart';
 import 'package:rypm_app/app_pages/safety/safety_tools_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart'
     show
-        ScheduleTourView,
-        ScheduleTourArguments,
-        ScheduledTourArguments,
-        ScheduledTourWidget,
-        TourDetailsView;
-import 'package:rypm_app/app_pages/documents/pages/credit_report/credit_report_detail_page.dart';
+    ScheduleTourView,
+    ScheduleTourArguments,
+    ScheduledTourArguments,
+    ScheduledTourWidget,
+    TourDetailsView;
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_success_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_widget.dart';
@@ -193,6 +176,23 @@ import 'package:rypm_app/app_pages/settings/privacy_and_security/export_data_pag
 import 'package:rypm_app/app_pages/settings/privacy_and_security/login_activity.dart';
 import 'package:rypm_app/app_pages/settings/privacy_and_security/privacy_and_security_page.dart';
 import 'package:rypm_app/app_pages/settings/settings_page.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/manual_email_signup.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/manual_personal_details.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_create_password.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_current_residence.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_education_history.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_email_otp.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_email_verification.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_employer_details.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_employment_history.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_job_board.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_personal_details.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_personal_info.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_phone_otp.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_phone_verification.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_references.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/resume_vehicles.dart';
+import 'package:rypm_app/app_pages/signup_with_resume/signup_with_resume.dart';
 import 'package:rypm_app/app_pages/splash/splash_view.dart';
 import 'package:rypm_app/app_pages/vehicles/vehicles_view.dart';
 import 'package:rypm_app/app_pages/wallet/wallet_page.dart';
@@ -203,6 +203,7 @@ import 'package:rypm_app/app_pages/your_tour/explore_map_view.dart';
 import 'package:rypm_app/app_pages/your_tour/running_late_view.dart';
 import 'package:rypm_app/app_pages/your_tour/task_view.dart';
 import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
+import 'package:rypm_app/models/offer/offer.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/utils/constants.dart';
 
@@ -231,7 +232,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-                  LoginView(args: settings.arguments as Map<String, dynamic>?),
+              LoginView(args: settings.arguments as Map<String, dynamic>?),
           settings: settings,
         );
       case AppRoutes.chooseLanguageView:
@@ -259,7 +260,8 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) => OTPView(
+              (_) =>
+              OTPView(
                 phoneNumber: args['phoneNumber'],
                 email: args['email'],
                 countryCode: args['countryCode'],
@@ -285,7 +287,8 @@ abstract class AppPages {
       case AppRoutes.signUpView:
         return MaterialPageRoute(
           builder:
-              (_) => SignUpView(
+              (_) =>
+              SignUpView(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -298,56 +301,68 @@ abstract class AppPages {
       case AppRoutes.resumeEmailVerification:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ResumeEmailVerification(
-            email: args['email'] as String? ?? '',
-          ),
+          builder:
+              (_) =>
+              ResumeEmailVerification(
+                email: args['email'] as String? ?? '',
+              ),
           settings: settings,
         );
       case AppRoutes.resumeEmailOtp:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ResumeEmailOtp(
-            email: args['email'] as String? ?? '',
-            flow: args['flow'] as String? ?? 'resume',
-          ),
+          builder:
+              (_) =>
+              ResumeEmailOtp(
+                email: args['email'] as String? ?? '',
+                flow: args['flow'] as String? ?? 'resume',
+              ),
           settings: settings,
         );
       case AppRoutes.resumePhoneVerification:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ResumePhoneVerification(
-            phone: args['phone'] as String? ?? '',
-            countryCode: args['countryCode'] as String? ?? '+1',
-          ),
+          builder:
+              (_) =>
+              ResumePhoneVerification(
+                phone: args['phone'] as String? ?? '',
+                countryCode: args['countryCode'] as String? ?? '+1',
+              ),
           settings: settings,
         );
       case AppRoutes.resumePhoneOtp:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ResumePhoneOtp(
-            phone: args['phone'] as String? ?? '',
-            countryCode: args['countryCode'] as String? ?? '+1',
-          ),
+          builder:
+              (_) =>
+              ResumePhoneOtp(
+                phone: args['phone'] as String? ?? '',
+                countryCode: args['countryCode'] as String? ?? '+1',
+              ),
           settings: settings,
         );
       case AppRoutes.resumeCreatePassword:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ResumeCreatePassword(
-            flow: args['flow'] as String? ?? 'resume',
-            email: args['email'] as String? ?? '',
-          ),
+          builder:
+              (_) =>
+              ResumeCreatePassword(
+                flow: args['flow'] as String? ?? 'resume',
+                email: args['email'] as String? ?? '',
+              ),
           settings: settings,
         );
       case AppRoutes.resumePersonalDetails:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ResumePersonalDetails(
-            firstName: args['firstName'] as String? ?? '',
-            lastName: args['lastName'] as String? ?? '',
-            email: args['email'] as String? ?? '',
-            phone: args['phone'] as String? ?? '',
-          ),
+          builder:
+              (_) =>
+              ResumePersonalDetails(
+                firstName: args['firstName'] as String? ?? '',
+                lastName: args['lastName'] as String? ?? '',
+                email: args['email'] as String? ?? '',
+                phone: args['phone'] as String? ?? '',
+              ),
           settings: settings,
         );
       case AppRoutes.resumePersonalInfo:
@@ -398,9 +413,9 @@ abstract class AppPages {
       case AppRoutes.manualPersonalDetails:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => ManualPersonalDetails(
-            email: args['email'] as String? ?? '',
-          ),
+          builder:
+              (_) =>
+              ManualPersonalDetails(email: args['email'] as String? ?? ''),
           settings: settings,
         );
       case AppRoutes.propertiesView:
@@ -418,7 +433,8 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder:
-              (_) => BottomNavigationBarView(
+              (_) =>
+              BottomNavigationBarView(
                 initialIndex: args?['initialIndex'],
                 pages: args?['pages'],
               ),
@@ -481,7 +497,8 @@ abstract class AppPages {
         // }
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
+              (_) =>
+              BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertyDetailsView(
                   isShowReserveDetails: scheduled as Tour?,
@@ -504,7 +521,8 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) => PhotoDetailsView(
+              (_) =>
+              PhotoDetailsView(
                 photoUrl: args['photo'],
                 title: args['title'],
               ),
@@ -519,7 +537,8 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) => WishlistListPage(
+              (_) =>
+              WishlistListPage(
                 id: args['id'],
                 title: args['title'],
                 wishListIndex: args['wishListIndex'],
@@ -529,7 +548,8 @@ abstract class AppPages {
       case AppRoutes.propertyGoogleMapView:
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
+              (_) =>
+              BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertiesGoogleMapWidget(),
               ),
@@ -538,7 +558,8 @@ abstract class AppPages {
       case AppRoutes.myPropertyMapView:
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
+              (_) =>
+              BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: MyPropertiesMapView(),
               ),
@@ -624,7 +645,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-                  AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
+              AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
           settings: settings,
         );
       case AppRoutes.documentsView:
@@ -674,19 +695,19 @@ abstract class AppPages {
           builder: (_) => RunningLateView(tour: args),
           settings: settings,
         );
-      // case AppRoutes.yourTourDetailsView:
-      //   final args = settings.arguments as Appointment;
-      //   return MaterialPageRoute(
-      //     builder: (_) => YourTourDetailsView(appointment: args),
-      //     settings: settings,
-      //   );
+    // case AppRoutes.yourTourDetailsView:
+    //   final args = settings.arguments as Appointment;
+    //   return MaterialPageRoute(
+    //     builder: (_) => YourTourDetailsView(appointment: args),
+    //     settings: settings,
+    //   );
       case AppRoutes.verificationOnboardView:
         return MaterialPageRoute(
           builder: (_) => VerificationOnboardView(),
           settings: settings,
         );
       case AppRoutes.idSelectionView:
-        // return MaterialPageRoute(builder: (_) => BlocProvider(create: (context) => IdentityCubit(),child: IdSelectionView(),));
+      // return MaterialPageRoute(builder: (_) => BlocProvider(create: (context) => IdentityCubit(),child: IdSelectionView(),));
         return MaterialPageRoute(
           builder: (_) => IdSelectionView(),
           settings: settings,
@@ -695,7 +716,8 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) => IdUploadView(
+              (_) =>
+              IdUploadView(
                 isMultipleUpload: args['isMultiple'],
                 idName: args['idName'],
               ),
@@ -706,11 +728,11 @@ abstract class AppPages {
           builder: (_) => SelfieOnboardView(),
           settings: settings,
         );
-      // case AppRoutes.iDVerificationView:
-      //   return MaterialPageRoute(
-      //     builder: (_) => IDVerificationView(),
-      //     settings: settings,
-      //   );
+    // case AppRoutes.iDVerificationView:
+    //   return MaterialPageRoute(
+    //     builder: (_) => IDVerificationView(),
+    //     settings: settings,
+    //   );
       case AppRoutes.faceVerificationView:
         return MaterialPageRoute(
           builder: (_) => FaceVerificationView(),
@@ -736,7 +758,8 @@ abstract class AppPages {
         final args = settings.arguments;
         return MaterialPageRoute(
           builder:
-              (_) => AddTetantSourceOfIncomeView(
+              (_) =>
+              AddTetantSourceOfIncomeView(
                 showStepIndicator: args is bool ? args : true,
                 passedArgument: args is String ? args : null,
               ),
@@ -753,7 +776,8 @@ abstract class AppPages {
 
         return MaterialPageRoute(
           builder:
-              (_) => AddTetantSourceOfIncomeView3(
+              (_) =>
+              AddTetantSourceOfIncomeView3(
                 passedArgument: args is String ? args : null,
                 showStepIndicator: args is bool ? args : true,
               ),
@@ -835,8 +859,18 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.offerToLeaseView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+
         return MaterialPageRoute(
-          builder: (_) => OfferToLeaseView(),
+          builder:
+              (_) =>
+              OfferToLeaseView(
+                directlyOpenOfferDetail:
+                args['directlyOpenOfferDetail'] as bool? ?? false,
+                offerStatus:
+                args['offerStatus'] as String? ??
+                    OfferStatus.counterOffer.getFormattedStatus(),
+              ),
           settings: settings,
         );
       case AppRoutes.reserveRoleSelectionView:
@@ -847,29 +881,35 @@ abstract class AppPages {
       case AppRoutes.agentDetailsView:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => AgentDetailsView(
-            userRole: args['userRole'] as String? ?? 'tenant',
-          ),
+          builder:
+              (_) =>
+              AgentDetailsView(
+                userRole: args['userRole'] as String? ?? 'tenant',
+              ),
           settings: settings,
         );
       case AppRoutes.findYourAgentView:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => FindYourAgentView(
-            userRole: args['userRole'] as String? ?? 'tenant',
-          ),
+          builder:
+              (_) =>
+              FindYourAgentView(
+                userRole: args['userRole'] as String? ?? 'tenant',
+              ),
           settings: settings,
         );
       case AppRoutes.representationStatusView:
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
-          builder: (_) => RepresentationStatusView(
-            userRole: args['userRole'] as String? ?? 'tenant',
-            agentName: args['agentName'] as String? ?? '',
-            agentCompany: args['agentCompany'] as String? ?? '',
-            agentPhone: args['agentPhone'] as String?,
-            agentImage: args['agentImage'] as String?,
-          ),
+          builder:
+              (_) =>
+              RepresentationStatusView(
+                userRole: args['userRole'] as String? ?? 'tenant',
+                agentName: args['agentName'] as String? ?? '',
+                agentCompany: args['agentCompany'] as String? ?? '',
+                agentPhone: args['agentPhone'] as String?,
+                agentImage: args['agentImage'] as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.propertyNotSupportedView:
@@ -880,9 +920,9 @@ abstract class AppPages {
       case AppRoutes.offerMoveInSelectionView:
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => OfferMoveInSelection(
-            userRole: args?['userRole'] as String?,
-          ),
+          builder:
+              (_) =>
+              OfferMoveInSelection(userRole: args?['userRole'] as String?),
           settings: settings,
         );
       case AppRoutes.offerRentSelectionView:
@@ -929,10 +969,12 @@ abstract class AppPages {
       case AppRoutes.userInformationView:
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => UserInformationView(
-            userName: args?['userName'] ?? 'User',
-            userImage: args?['userImage'],
-          ),
+          builder:
+              (_) =>
+              UserInformationView(
+                userName: args?['userName'] ?? 'User',
+                userImage: args?['userImage'],
+              ),
           settings: settings,
         );
       case AppRoutes.contactsListView:
@@ -974,7 +1016,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-                  RoommateSourceOfIncomePage(isEdit: false, showPopUp: false),
+              RoommateSourceOfIncomePage(isEdit: false, showPopUp: false),
           settings: settings,
         );
       case AppRoutes.occupantsInformationView:
@@ -1125,7 +1167,8 @@ abstract class AppPages {
         final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
           builder:
-              (_) => BathroomPage(
+              (_) =>
+              BathroomPage(
                 isFromDenPage: isFromDenPage,
                 isEditMode: isEditMode,
               ),
@@ -1146,7 +1189,7 @@ abstract class AppPages {
       case AppRoutes.denPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => DenPage(isEditMode: isEditMode),
           settings: settings,
@@ -1159,7 +1202,7 @@ abstract class AppPages {
       case AppRoutes.laundryPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => LaundryPage(isEditMode: isEditMode),
           settings: settings,
@@ -1172,7 +1215,7 @@ abstract class AppPages {
       case AppRoutes.parkingPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => ParkingPage(isEditMode: isEditMode),
           settings: settings,
@@ -1180,7 +1223,7 @@ abstract class AppPages {
       case AppRoutes.outdoorAmenitiesPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => OutdoorAmenitiesPage(isEditMode: isEditMode),
           settings: settings,
@@ -1188,7 +1231,7 @@ abstract class AppPages {
       case AppRoutes.recreationalAmenitiesPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => RecreationalAmenitiesPage(isEditMode: isEditMode),
           settings: settings,
@@ -1206,7 +1249,7 @@ abstract class AppPages {
       case AppRoutes.keyAccessPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => KeyAccessPage(isEditMode: isEditMode),
           settings: settings,
@@ -1214,7 +1257,7 @@ abstract class AppPages {
       case AppRoutes.keysProvidedPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => KeysProvidedPage(isEditMode: isEditMode),
           settings: settings,
@@ -1222,7 +1265,7 @@ abstract class AppPages {
       case AppRoutes.uploadImageForKeysPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => UploadImageForKeysPage(isEditMode: isEditMode),
           settings: settings,
@@ -1230,7 +1273,7 @@ abstract class AppPages {
       case AppRoutes.lockboxPhotoPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => LockboxPhotoPage(isEditMode: isEditMode),
           settings: settings,
@@ -1238,7 +1281,7 @@ abstract class AppPages {
       case AppRoutes.setPricingPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-            false;
+                false;
         return MaterialPageRoute(
           builder: (_) => SetPricingPage(isEditMode: isEditMode),
           settings: settings,
@@ -1251,7 +1294,8 @@ abstract class AppPages {
       case AppRoutes.creditReportWidget:
         return MaterialPageRoute(
           builder:
-              (_) => CreditReportWidget(
+              (_) =>
+              CreditReportWidget(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -1259,7 +1303,8 @@ abstract class AppPages {
       case AppRoutes.paymentWidget:
         return MaterialPageRoute(
           builder:
-              (_) => PaymentWidget(
+              (_) =>
+              PaymentWidget(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -1267,7 +1312,8 @@ abstract class AppPages {
       case AppRoutes.paymentSuccessWidget:
         return MaterialPageRoute(
           builder:
-              (_) => PaymentSuccessWidget(
+              (_) =>
+              PaymentSuccessWidget(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -1304,7 +1350,8 @@ abstract class AppPages {
       case AppRoutes.propertyStepTwo:
         return MaterialPageRoute(
           builder:
-              (_) => PropertyStepTwo(
+              (_) =>
+              PropertyStepTwo(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
         );
@@ -1318,7 +1365,8 @@ abstract class AppPages {
         // Navigator.push(context, MaterialPageRoute(builder: (context) => TourDetailsView(tourId: tourData.id!,tourStatus: tourData.status,propertyId: tourData.propertyId,),));
         return MaterialPageRoute(
           builder:
-              (_) => TourDetailsView(
+              (_) =>
+              TourDetailsView(
                 // latitude: args['latitude'] as double,
                 // longitude: args['longitude'] as double,
                 imagePath: args['imagePath'] as String?,
@@ -1433,11 +1481,11 @@ abstract class AppPages {
           builder: (_) => PhoneNumberScreen(),
           settings: settings,
         );
-      // case AppRoutes.aboutRYPMPage:
-      //   return MaterialPageRoute(
-      //     builder: (_) => AboutRYPMPage(),
-      //     settings: settings,
-      //   );
+    // case AppRoutes.aboutRYPMPage:
+    //   return MaterialPageRoute(
+    //     builder: (_) => AboutRYPMPage(),
+    //     settings: settings,
+    //   );
       case AppRoutes.assessibilityPage:
         return MaterialPageRoute(
           builder: (_) => AccessibilityScreen(),
@@ -1496,8 +1544,11 @@ abstract class AppPages {
       case AppRoutes.dialerScreen:
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
-                create: (context) => TwilioVoiceCubit()..initialize(),
+              (_) =>
+              BlocProvider(
+                create: (context) =>
+                TwilioVoiceCubit()
+                  ..initialize(),
                 child: const DialerScreen(),
               ),
           settings: settings,
@@ -1525,7 +1576,8 @@ abstract class AppPages {
       default:
         return MaterialPageRoute(
           builder:
-              (_) => Scaffold(
+              (_) =>
+              Scaffold(
                 body: Center(
                   child: Text(
                     'This screen is under development: ${settings.name}',
