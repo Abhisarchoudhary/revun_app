@@ -6,11 +6,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_info.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -445,14 +447,18 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             backgroundColor: AppColors.newPrimaryColor,
             borderColor: AppColors.newPrimaryColor,
             onPressed: () async {
-              // if(!isUserFaceVerified) {
-              //   // context.read<YourTourCubit>().updateTourDetail(tour);
-              //   await showDialog(
-              //   context: NavigationService.context,
-              //   builder: (context) => ConfirmTourDialogWidget(),
-              //   );
-              //   return;
-              // }
+              if (isUserFaceVerified) {
+                isFromInviteTenantFlow = true;
+                await showDialog(
+                  context: NavigationService.context,
+                  builder: (context) => VerifyIndentityDialogWidget(),
+                );
+                // After verification pops back here, navigate to account detail flow
+                if (isUserFaceVerified) {
+                  NavigationService.navigateTo(AppRoutes.accountDetailFlow);
+                }
+                return;
+              }
               //NavigationService.navigateTo(AppRoutes.termsAndConditionView);
 
               bool? isShowSuccess = await NavigationService.navigateTo(

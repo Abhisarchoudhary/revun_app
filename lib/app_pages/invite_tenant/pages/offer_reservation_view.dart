@@ -419,7 +419,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Counter-Offered Received",
+                                "Counter-Offer Received",
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryText,
                                 ),

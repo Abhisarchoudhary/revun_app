@@ -221,6 +221,7 @@ abstract class AppRoutes {
   static const reportSafetyIssueView = '/report_safety_issue_view';
 
   static const viewProfileAsUserView = '/view_profile_as_user_view';
+  static const accountDetailFlow = '/account_detail_flow';
 
   // Sign up with Resume flow
   static const resumeEmailVerification = '/resume_email_verification';

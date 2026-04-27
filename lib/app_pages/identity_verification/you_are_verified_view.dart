@@ -94,13 +94,22 @@ class YouAreVerifiedView extends StatelessWidget {
               backgroundColor: AppColors.newPrimaryColor,
               borderColor: Colors.transparent,
               onPressed: () async {
-                if (isGovernmentIdTileTapped) {
+                if (isFromInviteTenantFlow) {
+                  isFromInviteTenantFlow = false;
+                  PreferencesManager.setBool(
+                    PreferencesKeys.isUserFaceVerified,
+                    true,
+                  );
+                  isUserFaceVerified = true;
+                  NavigationService.navigatePopUntil(
+                    AppRoutes.inviteTenantView,
+                  );
+                } else if (isGovernmentIdTileTapped) {
                   isGovernmentIdTileTapped = false;
                   NavigationService.navigateToReplacementAndRemove(
                     AppRoutes.documentsView,
                     untilRouteName: AppRoutes.documentsView,
                   );
-                  // NavigationService.goBack;
                 } else if (isGetPreApprovedTileTapped) {
                   isGetPreApprovedTileTapped = false;
                   NavigationService.navigateToReplacementAndRemove(

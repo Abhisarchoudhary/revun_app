@@ -9,8 +9,8 @@ import 'package:rypm_app/app_pages/identity_verification/widgets/tour_confirm_di
 import 'package:rypm_app/app_pages/properties/widgets/location_permission_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/time_adjusted_dialog_widget.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
@@ -168,7 +168,7 @@ class YourTourCubit extends Cubit<YourTourState> {
     } else {
       await showDialog(
         context: NavigationService.context,
-        builder: (context) => ConfirmTourDialogWidget(),
+        builder: (context) => VerifyIndentityDialogWidget(),
       );
     }
     fetchTour();

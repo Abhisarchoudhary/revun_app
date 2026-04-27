@@ -8,7 +8,7 @@
 // import 'package:intl/intl.dart';
 // import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 // import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-// import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
+// import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 // import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
 // import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
 // import 'package:rypm_app/common_widget/app_common_button.dart';

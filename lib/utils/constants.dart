@@ -20,6 +20,7 @@ bool isGovernmentIdTileTapped = false;
 bool isGetPreApprovedTileTapped = false;
 
 bool isUserFaceVerified = false;
+bool isFromInviteTenantFlow = false;
 
 // Flag to toggle API calls during the Add Property flow
 bool isApiIntegrationDone = false;

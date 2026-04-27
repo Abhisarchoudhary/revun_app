@@ -4,6 +4,7 @@ class Step3SourceOfIncomeView extends StatefulWidget {
   final bool showStepIndicator;
   final VoidCallback? onPrevious;
   final VoidCallback? onComplete;
+
   const Step3SourceOfIncomeView({
     super.key,
     this.showStepIndicator = true,
@@ -498,7 +499,6 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                       ),
                     );
                   }
-                  ;
                 },
                 borderRadius: BorderRadius.circular(16.r),
                 text: 'Additional Income',

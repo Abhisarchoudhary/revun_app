@@ -10,10 +10,10 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ConfirmTourDialogWidget extends StatelessWidget {
+class VerifyIndentityDialogWidget extends StatelessWidget {
   final bool isFromPropertyDetails;
 
-  const ConfirmTourDialogWidget({
+  const VerifyIndentityDialogWidget({
     super.key,
     this.isFromPropertyDetails = false,
   });

@@ -1876,7 +1876,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                   if (!isUserFaceVerified) {
                     await showDialog(
                       context: NavigationService.context,
-                      builder: (context) => ConfirmTourDialogWidget(),
+                      builder: (context) => VerifyIndentityDialogWidget(),
                     );
                     return;
                   }
@@ -1949,7 +1949,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                 if (isUserFaceVerified == false) {
                   await showDialog(
                     context: NavigationService.context,
-                    builder: (context) => ConfirmTourDialogWidget(),
+                    builder: (context) => VerifyIndentityDialogWidget(),
                   );
                   return;
                 }
@@ -2050,7 +2050,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
       if (!isUserFaceVerified) {
         await showDialog(
           context: NavigationService.context,
-          builder: (context) => ConfirmTourDialogWidget(),
+          builder: (context) => VerifyIndentityDialogWidget(),
         );
         return;
       }

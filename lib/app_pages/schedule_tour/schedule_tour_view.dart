@@ -23,8 +23,8 @@ import 'package:rypm_app/app_pages/schedule_tour/widgets/schedule_source_of_inco
 import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
 import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_cache_image.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
