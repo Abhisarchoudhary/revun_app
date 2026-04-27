@@ -447,7 +447,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             backgroundColor: AppColors.newPrimaryColor,
             borderColor: AppColors.newPrimaryColor,
             onPressed: () async {
-              if (isUserFaceVerified) {
+              if (!isUserFaceVerified) {
                 isFromInviteTenantFlow = true;
                 await showDialog(
                   context: NavigationService.context,

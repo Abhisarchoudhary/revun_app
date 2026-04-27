@@ -119,7 +119,9 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   // }
 
   Future<List<int>> loadPdfFromAssets() async {
-    final data = await rootBundle.load('assets/legal/offer_sign_agreement.pdf');
+    final data = await rootBundle.load(
+      'assets/legal/ontario_agreement_to_lease_res.pdf',
+    );
     return data.buffer.asUint8List();
   }
 
@@ -181,16 +183,16 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
           signedPdfPath != null
               ? SfPdfViewer.file(File(signedPdfPath!), key: _pdfViewerKey)
               : _isLoading || _pdfBytes == null
-                  ? Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.newPrimaryColor,
-                    ),
-                  )
-                  : SfPdfViewer.memory(
-                    _pdfBytes!,
-                    key: _pdfViewerKey,
-                    canShowPageLoadingIndicator: true,
-                  ),
+              ? Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.newPrimaryColor,
+                ),
+              )
+              : SfPdfViewer.memory(
+                _pdfBytes!,
+                key: _pdfViewerKey,
+                canShowPageLoadingIndicator: true,
+              ),
     );
   }
 }

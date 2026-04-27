@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_state.dart';
+import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_icome_cubit.dart';
+import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_income_state.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -26,6 +28,14 @@ class AccountDetailFlowView extends StatefulWidget {
 
 class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
   bool _hasInitialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<SourceOfIncomeCubit>()
+      ..init()
+      ..loadAllIncomeData();
+  }
 
   @override
   void didChangeDependencies() {
@@ -76,21 +86,21 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                             .onCurrentResidenceTap();
                       },
                     ),
-                    _buildRow(
-                      iconPath: ImagePath.sourceOfIncome,
-                      title: "Source of income",
-                      value: state.sourceOfIncomeProgress,
-                      requirement: _RowRequirement.required,
-                      onTap: () {
-                        if (state.sourceOfIncomeProgress > 0) {
-                          NavigationService.navigateTo(
-                            AppRoutes.sourceOfIncomeListView,
-                          );
-                        } else {
-                          NavigationService.navigateTo(
-                            AppRoutes.sourceOfIncomeView,
-                          );
-                        }
+                    BlocBuilder<SourceOfIncomeCubit, SourceOfIncomeState>(
+                      builder: (context, state) {
+                        return _buildRow(
+                          iconPath: ImagePath.sourceOfIncome,
+                          title: "Source of income",
+                          value:
+                              (state.sourceOfIncomeList?.length ?? 0)
+                                  .toDouble(),
+                          requirement: _RowRequirement.required,
+                          onTap: () {
+                            NavigationService.navigateTo(
+                              AppRoutes.sourceOfIncomeView,
+                            );
+                          },
+                        );
                       },
                     ),
                     _buildRow(
@@ -165,7 +175,11 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                   ],
                 ),
               ),
-              _buildBottomButton(state),
+              BlocBuilder<SourceOfIncomeCubit, SourceOfIncomeState>(
+                builder: (context, sourceState) {
+                  return _buildBottomButton(state, sourceState);
+                },
+              ),
             ],
           );
         },
@@ -306,15 +320,15 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
     }
   }
 
-  bool _areAllRequiredFilled(AccountDetailsState state) {
-    return state.personalInfoProgress > 0 &&
+  Widget _buildBottomButton(
+    AccountDetailsState state,
+    SourceOfIncomeState sourceState,
+  ) {
+    final allRequiredFilled =
+        state.personalInfoProgress > 0 &&
         state.currentResidenceProgress > 0 &&
-        state.sourceOfIncomeProgress > 0 &&
+        (sourceState.sourceOfIncomeList?.length ?? 0) > 0 &&
         state.referencesProgress > 0;
-  }
-
-  Widget _buildBottomButton(AccountDetailsState state) {
-    final allRequiredFilled = _areAllRequiredFilled(state);
     return Container(
       padding: EdgeInsets.only(
         left: 16.w,
