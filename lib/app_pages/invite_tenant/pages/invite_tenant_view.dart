@@ -478,6 +478,11 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                     );
                   },
                 );
+              } else {
+                NavigationService.navigateTo(
+                  AppRoutes.offerToLeaseView,
+                  arguments: {'directlyOpenOfferDetail': false},
+                );
               }
             },
           ),

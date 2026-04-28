@@ -38,8 +38,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       DraggableScrollableController();
   final ValueNotifier<double> _sheetSizeNotifier = ValueNotifier(0.34);
 
-  int _tourRating = 0;
-
   bool isCompareActive = false;
 
   List<PropertiesListData> compareProperty = [];
@@ -167,8 +165,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     );
 
     // Agent marker
-    final agentPhoto = tourDetailsData?.agent?.profilePhoto;
-    final agentName = tourDetailsData?.agent?.name ?? '';
     var agentIcon = await Container(
       clipBehavior: Clip.hardEdge,
       height: 32.h,
@@ -221,9 +217,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     /// User/Tenant marker to be shown in in_person only
     if (tourDetailsData?.typeOfTour == "in_person") {
       final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
-      final tenantName =
-          '${tourDetailsData?.tenant?.firstName ?? ''} ${tourDetailsData?.tenant?.lastName ?? ''}'
-              .trim();
       var userIcon = await Container(
         clipBehavior: Clip.hardEdge,
         height: 32.h,
@@ -287,7 +280,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    print("tourStatus ==> ${widget.tourStatus}");
     return tourDetailsData == null
         ? Scaffold(body: AppLoader())
         : Scaffold(
@@ -589,6 +581,31 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                       ),
                                       child: Column(
                                         children: [
+                                          10.verticalSpace,
+                                          Center(
+                                            child: Container(
+                                              height: 3.h,
+                                              width: 70.w,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    AppColors
+                                                        .textClayColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                      8.r,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                          24.verticalSpace,
+                                          Padding(
+                                            padding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 16.0,
+                                                ),
+                                            child: _actionItems(),
+                                          ),
+                                          24.verticalSpace,
                                           Expanded(
                                             child: SingleChildScrollView(
                                               controller: scrollController,
@@ -596,31 +613,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                                 crossAxisAlignment:
                                                     CrossAxisAlignment.start,
                                                 children: [
-                                                  10.verticalSpace,
-                                                  Center(
-                                                    child: Container(
-                                                      height: 3.h,
-                                                      width: 70.w,
-                                                      decoration: BoxDecoration(
-                                                        color:
-                                                            AppColors
-                                                                .textClayColor,
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              8.r,
-                                                            ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  24.verticalSpace,
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 16.0,
-                                                        ),
-                                                    child: _actionItems(),
-                                                  ),
-                                                  24.verticalSpace,
                                                   _commonDetailView(),
                                                 ],
                                               ),
@@ -979,7 +971,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => OwnerProfileScreen()),
+                  MaterialPageRoute(builder: (context) => AgentProfileScreen()),
                 );
               },
               child: Stack(
@@ -1196,7 +1188,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       itemBuilder: (context, index) {
         final property =
             state.similarPropertiesResponse?.data?.similarProperties?[index];
-        bool isLiked = false;
         return GestureDetector(
           onTap: () {
             if (isCompareActive) {
@@ -1340,7 +1331,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                       child: CommonOverlayIcon(
                         padding: EdgeInsets.all(9),
                         iconPath: ImagePath.propertyShareIcon,
-                        backgroundColor: AppColors.primaryText.withOpacity(.3),
+                        backgroundColor: AppColors.primaryText.withValues(
+                          alpha: .3,
+                        ),
                         size: 40,
                         onTap: () {
                           setState(() {
