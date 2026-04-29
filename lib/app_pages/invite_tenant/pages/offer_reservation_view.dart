@@ -73,8 +73,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               context,
                               MaterialPageRoute(
                                 builder:
-                                    (context) =>
-                                        OfferInformationView(buttonshow: true),
+                                    (context) => OfferInformationView(
+                                      buttonshow: true,
+                                      status: widget.offer.status,
+                                    ),
                               ),
                             );
                           } else {
@@ -272,6 +274,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                           widget.offer.status ==
                                           OfferStatus.counterOffer
                                               .getFormattedStatus(),
+                                      status: widget.offer.status,
                                     ),
                               ),
                             );
@@ -405,164 +408,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     ],
                   ),
                   32.verticalSpace,
-                  if (widget.offer.status ==
-                      OfferStatus.counterOffer.getFormattedStatus())
-                    Container(
-                      padding: EdgeInsets.fromLTRB(16, 24, 16, 16),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadiusGeometry.circular(24),
-                        color: AppColors.dividerColor,
-                      ),
-                      child: Row(
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Counter-Offer Received",
-                                style: AppTextStyleSU.semiBold18(
-                                  AppColors.primaryText,
-                                ),
-                              ),
-                              12.verticalSpace,
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8.w),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    RichText(
-                                      text: TextSpan(
-                                        children: [
-                                          TextSpan(
-                                            text:
-                                                "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
-                                            style: AppTextStyleSU.semiBold16(
-                                              AppColors.primaryText,
-                                            ),
-                                          ),
-                                          TextSpan(
-                                            text: "/month",
-                                            style: AppTextStyleSU.regular12(
-                                              AppColors.primaryText,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    8.verticalSpace,
-                                    Text(
-                                      "Offer amount",
-                                      style: AppTextStyleSU.regular14(
-                                        AppColors.newPrimaryColor,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Spacer(),
-                          Center(
-                            child: SvgPicture.string(
-                              '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M10 40C10 28.9433 18.9433 20 30 20L26.6667 26.6667M70 40C70 51.0567 61.0567 60 50 60L53.3333 53.3333M60 30H50C45.2867 30 42.93 30 41.4667 28.5333C40 27.0733 40 24.7167 40 20C40 15.2833 40 12.93 41.4667 11.4667C42.9267 10 45.2833 10 50 10H60C64.7133 10 67.07 10 68.5333 11.4667C70 12.9267 70 15.2833 70 20C70 24.7167 70 27.07 68.5333 28.5333C67.0733 30 64.7167 30 60 30ZM30 70H20C15.2867 70 12.93 70 11.4667 68.5333C10 67.0733 10 64.7167 10 60C10 55.2833 10 52.93 11.4667 51.4667C12.9267 50 15.2833 50 20 50H30C34.7133 50 37.07 50 38.5333 51.4667C40 52.93 40 55.2867 40 60C40 64.7133 40 67.07 38.5333 68.5333C37.0733 70 34.7167 70 30 70Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M55 20H55.03M25 60H25.03" stroke="#001D3D" stroke-opacity="0.3" stroke-width="6.66667" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-                              height: 80.h,
-                              width: 80.w,
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  else
-                    Container(
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadiusGeometry.circular(24),
-                        color: AppColors.dividerColor,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Lease Signing Progress",
-                                  style: AppTextStyleSU.semiBold18(
-                                    AppColors.primaryText,
-                                  ),
-                                ),
-                                12.verticalSpace,
-                                Row(
-                                  children: [
-                                    SizedBox(
-                                      height: 40.h,
-                                      width: 40.w,
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        children: [
-                                          SizedBox(
-                                            height: 40.h,
-                                            width: 40.w,
-                                            child: CircularProgressIndicator(
-                                              value: 0.33,
-                                              strokeWidth: 3.5,
-                                              backgroundColor:
-                                                  AppColors.fieldBorderColor,
-                                              valueColor:
-                                                  AlwaysStoppedAnimation<Color>(
-                                                    AppColors.primaryText,
-                                                  ),
-                                              strokeCap: StrokeCap.round,
-                                            ),
-                                          ),
-                                          Text(
-                                            "33%",
-                                            style: AppTextStyleSU.semiBold10(
-                                              AppColors.primaryText,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    18.horizontalSpace,
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Signatures Pending",
-                                          style: AppTextStyleSU.regular16(
-                                            AppColors.subTextColor,
-                                          ),
-                                        ),
-                                        8.verticalSpace,
-                                        Text(
-                                          "Lease Documents",
-                                          style: AppTextStyleSU.regular14(
-                                            AppColors.blueSegment,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                          SvgPicture.string(
-                            '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M26.3672 60.4487C26.3672 60.4487 28.6451 49.0821 30.9138 49.0821C33.1826 49.0821 35.7787 60.4487 37.7338 60.4487C39.6888 60.4487 40.1662 55.9021 42.2804 55.9021C44.3946 55.9021 44.8447 60.4487 46.8271 60.4487C48.8094 60.4487 53.647 55.9021 53.647 55.9021M26.3672 17.4375H53.647M26.3672 27.4856H53.647M26.3672 37.7155H53.647" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M58.1852 5.89844H21.8121C18.0456 5.89844 14.9922 8.95184 14.9922 12.7184V67.278C14.9922 71.0446 18.0456 74.098 21.8121 74.098H58.1852C61.9518 74.098 65.0052 71.0446 65.0052 67.278V12.7184C65.0052 8.95184 61.9518 5.89844 58.1852 5.89844Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4"/>
-</svg>
-''',
-                          ),
-                        ],
-                      ),
-                    ),
+                  _buildStatusSection(),
                   24.verticalSpace,
                   Row(
                     children: [
@@ -945,8 +791,319 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                 ],
               ),
             ),
+            widget.offer.status == "Declined" ||
+                    widget.offer.status == "Counter-Offer Received"
+                ? 100.verticalSpace
+                : 0.verticalSpace,
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildStatusSection() {
+    final status = widget.offer.status;
+    if (status == OfferStatus.counterOffer.getFormattedStatus()) {
+      return Container(
+        padding: EdgeInsets.fromLTRB(16, 24, 16, 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadiusGeometry.circular(24),
+          color: AppColors.dividerColor,
+        ),
+        child: Row(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Counter-Offer Received",
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+                12.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text:
+                                  "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.primaryText,
+                              ),
+                            ),
+                            TextSpan(
+                              text: "/month",
+                              style: AppTextStyleSU.regular12(
+                                AppColors.primaryText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      8.verticalSpace,
+                      Text(
+                        "Offer amount",
+                        style: AppTextStyleSU.regular14(
+                          AppColors.newPrimaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(),
+            Center(
+              child: SvgPicture.string(
+                '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 40C10 28.9433 18.9433 20 30 20L26.6667 26.6667M70 40C70 51.0567 61.0567 60 50 60L53.3333 53.3333M60 30H50C45.2867 30 42.93 30 41.4667 28.5333C40 27.0733 40 24.7167 40 20C40 15.2833 40 12.93 41.4667 11.4667C42.9267 10 45.2833 10 50 10H60C64.7133 10 67.07 10 68.5333 11.4667C70 12.9267 70 15.2833 70 20C70 24.7167 70 27.07 68.5333 28.5333C67.0733 30 64.7167 30 60 30ZM30 70H20C15.2867 70 12.93 70 11.4667 68.5333C10 67.0733 10 64.7167 10 60C10 55.2833 10 52.93 11.4667 51.4667C12.9267 50 15.2833 50 20 50H30C34.7133 50 37.07 50 38.5333 51.4667C40 52.93 40 55.2867 40 60C40 64.7133 40 67.07 38.5333 68.5333C37.0733 70 34.7167 70 30 70Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 20H55.03M25 60H25.03" stroke="#001D3D" stroke-opacity="0.3" stroke-width="6.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                height: 80.h,
+                width: 80.w,
+              ),
+            ),
+          ],
+        ),
+      );
+    } else if (status == OfferStatus.declined.getFormattedStatus()) {
+      return const SizedBox.shrink();
+    } else if (status == OfferStatus.approved.getFormattedStatus()) {
+      return _buildApprovedSection();
+    } else {
+      return Container(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadiusGeometry.circular(24),
+          color: AppColors.dividerColor,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Lease Signing Progress",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                  12.verticalSpace,
+                  Row(
+                    children: [
+                      SizedBox(
+                        height: 40.h,
+                        width: 40.w,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            SizedBox(
+                              height: 40.h,
+                              width: 40.w,
+                              child: CircularProgressIndicator(
+                                value: 0.33,
+                                strokeWidth: 3.5,
+                                backgroundColor: AppColors.fieldBorderColor,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primaryText,
+                                ),
+                                strokeCap: StrokeCap.round,
+                              ),
+                            ),
+                            Text(
+                              "33%",
+                              style: AppTextStyleSU.semiBold10(
+                                AppColors.primaryText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      18.horizontalSpace,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Signatures Pending",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor,
+                            ),
+                          ),
+                          8.verticalSpace,
+                          Text(
+                            "Lease Documents",
+                            style: AppTextStyleSU.regular14(
+                              AppColors.blueSegment,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SvgPicture.string(
+              '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M26.3672 60.4487C26.3672 60.4487 28.6451 49.0821 30.9138 49.0821C33.1826 49.0821 35.7787 60.4487 37.7338 60.4487C39.6888 60.4487 40.1662 55.9021 42.2804 55.9021C44.3946 55.9021 44.8447 60.4487 46.8271 60.4487C48.8094 60.4487 53.647 55.9021 53.647 55.9021M26.3672 17.4375H53.647M26.3672 27.4856H53.647M26.3672 37.7155H53.647" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.1852 5.89844H21.8121C18.0456 5.89844 14.9922 8.95184 14.9922 12.7184V67.278C14.9922 71.0446 18.0456 74.098 21.8121 74.098H58.1852C61.9518 74.098 65.0052 71.0446 65.0052 67.278V12.7184C65.0052 8.95184 61.9518 5.89844 58.1852 5.89844Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4"/>
+</svg>
+''',
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
+  Widget _buildApprovedSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildActionItemRow(
+          icon:
+              '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.33341 4H4.00008C3.64646 4 3.30732 4.14048 3.05727 4.39052C2.80722 4.64057 2.66675 4.97971 2.66675 5.33333V24L4.66675 28L6.66675 24V5.33333C6.66675 4.97971 6.52627 4.64057 6.27622 4.39052C6.02618 4.14048 5.68704 4 5.33341 4Z" stroke="#001D3D" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M28.0001 16.0013V10.668C28.0001 7.524 28.0001 5.95333 27.0241 4.976C26.0467 4 24.4761 4 21.3334 4H17.3334C14.1907 4 12.6187 4 11.6427 4.976C10.6667 5.95333 10.6667 7.524 10.6667 10.668V21.3347C10.6667 24.4787 10.6667 26.0507 11.6427 27.028C12.4694 27.8547 13.7241 27.98 16.0001 28M16.0001 9.33333H22.6667M16.0001 14.6667H22.6667" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.6667 25.3333C18.6667 25.3333 20.6667 25.9999 22.0001 27.9999C22.0001 27.9999 24.0001 22.6666 29.3334 19.9999M2.66675 9.33325H6.66675" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+          title: "Inspection Report",
+        ),
+        8.verticalSpace,
+        _buildActionItemRow(
+          icon:
+              '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.33324 2.66675C7.8653 2.6663 6.43826 3.15037 5.27355 4.04383C4.10883 4.93728 3.27157 6.19018 2.89167 7.60811C2.51178 9.02603 2.61049 10.5297 3.1725 11.8858C3.73451 13.2419 4.72838 14.3746 5.9999 15.1081V23.7907C5.9999 24.8814 5.9999 25.4254 6.20257 25.9161C6.40524 26.4054 6.7919 26.7907 7.56257 27.5627L9.33324 29.3334L12.1439 26.5227C12.2732 26.3934 12.3386 26.3281 12.3919 26.2574C12.5332 26.0728 12.6237 25.8545 12.6546 25.6241C12.6666 25.5361 12.6666 25.4441 12.6666 25.2614C12.6666 25.1134 12.6666 25.0387 12.6586 24.9667C12.6378 24.7778 12.5769 24.5955 12.4799 24.4321C12.4275 24.349 12.3705 24.2689 12.3092 24.1921L10.6666 22.0001L11.5999 20.7561C12.1279 20.0507 12.3932 19.6987 12.5292 19.2881C12.6666 18.8774 12.6666 18.4374 12.6666 17.5547V15.1081C13.9381 14.3746 14.932 13.2419 15.494 11.8858C16.056 10.5297 16.1547 9.02603 15.7748 7.60811C15.3949 6.19018 14.5576 4.93728 13.3929 4.04383C12.2282 3.15037 10.8012 2.6663 9.33324 2.66675Z" stroke="#001D3D" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M9.33325 9.3335H9.34525" stroke="#001D3D" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.3333 18.6667H25.3333C26.5759 18.6667 27.1973 18.6667 27.6866 18.8694C28.0103 19.0034 28.3045 19.1999 28.5523 19.4477C28.8001 19.6955 28.9966 19.9897 29.1306 20.3134C29.3333 20.8027 29.3333 21.4241 29.3333 22.6667C29.3333 23.9094 29.3333 24.5307 29.1306 25.0201C28.9966 25.3438 28.8001 25.638 28.5523 25.8858C28.3045 26.1336 28.0103 26.3301 27.6866 26.4641C27.1973 26.6667 26.5759 26.6667 25.3333 26.6667H17.3333M19.9999 6.66675H25.3333C26.5759 6.66675 27.1973 6.66675 27.6866 6.86941C28.0103 7.00343 28.3045 7.19994 28.5523 7.44771C28.8001 7.69548 28.9966 7.98966 29.1306 8.31341C29.3333 8.80275 29.3333 9.42408 29.3333 10.6667C29.3333 11.9094 29.3333 12.5307 29.1306 13.0201C28.9966 13.3438 28.8001 13.638 28.5523 13.8858C28.3045 14.1336 28.0103 14.3301 27.6866 14.4641C27.1973 14.6667 26.5759 14.6667 25.3333 14.6667H19.9999" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round"/>
+</svg>''',
+          title: "Keys Access",
+        ),
+        8.verticalSpace,
+        _buildActionItemRow(
+          icon:
+              '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M26 23.3333C26 24.2174 25.6488 25.0652 25.0237 25.6904C24.3986 26.3155 23.5507 26.6667 22.6667 26.6667C21.7826 26.6667 20.9348 26.3155 20.3096 25.6904C19.6845 25.0652 19.3333 24.2174 19.3333 23.3333C19.3333 22.4493 19.6845 21.6014 20.3096 20.9763C20.9348 20.3512 21.7826 20 22.6667 20C23.5507 20 24.3986 20.3512 25.0237 20.9763C25.6488 21.6014 26 22.4493 26 23.3333ZM12.6667 23.3333C12.6667 24.2174 12.3155 25.0652 11.6904 25.6904C11.0652 26.3155 10.2174 26.6667 9.33333 26.6667C8.44928 26.6667 7.60143 26.3155 6.97631 25.6904C6.35119 25.0652 6 24.2174 6 23.3333C6 22.4493 6.35119 21.6014 6.97631 20.9763C7.60143 20.3512 8.44928 20 9.33333 20C10.2174 20 11.0652 20.3512 11.6904 20.9763C12.3155 21.6014 12.6667 22.4493 12.6667 23.3333Z" stroke="#001D3D" stroke-width="1.5"/>
+<path d="M19.3334 23.3333H12.6667M20.0001 20.6666V9.33325C20.0001 7.44792 20.0001 6.50525 19.4134 5.91992C18.8294 5.33325 17.8867 5.33325 16.0001 5.33325H6.66675C4.78141 5.33325 3.83875 5.33325 3.25341 5.91992C2.66675 6.50392 2.66675 7.44659 2.66675 9.33325V19.9999C2.66675 21.2466 2.66675 21.8693 2.93475 22.3333C3.11028 22.6373 3.36273 22.8897 3.66675 23.0653C4.13075 23.3333 4.75341 23.3333 6.00008 23.3333M20.6667 8.66659H23.0681C24.1747 8.66659 24.7281 8.66659 25.1867 8.92659C25.6454 9.18525 25.9294 9.65992 26.4987 10.6093L28.7641 14.3826C29.0467 14.8546 29.1881 15.0919 29.2614 15.3533C29.3334 15.6159 29.3334 15.8906 29.3334 16.4413V19.9999C29.3334 21.2466 29.3334 21.8693 29.0654 22.3333C28.8899 22.6373 28.6374 22.8897 28.3334 23.0653C27.8694 23.3333 27.2467 23.3333 26.0001 23.3333M8.66675 9.33325V14.6666M14.0001 9.33325V14.6666" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+          title: "Move-In Help & Services",
+        ),
+        16.verticalSpace,
+        _buildDocumentUploadProgress(),
+      ],
+    );
+  }
+
+  Widget _buildActionItemRow({required String icon, required String title}) {
+    return InkResponse(
+      onTap: () {},
+      child: Row(
+        children: [
+          SizedBox(
+            width: 50.w,
+            height: 50.h,
+            child: Center(
+              child: SvgPicture.string(icon, width: 32.w, height: 32.h),
+            ),
+          ),
+          12.horizontalSpace,
+          Expanded(
+            child: Text(
+              title,
+              style: AppTextStyleSU.regular18(AppColors.primaryText),
+            ),
+          ),
+          SvgIcon(assetPath: ImagePath.arrowRightIcon, height: 10, width: 5),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDocumentUploadProgress() {
+    return Container(
+      padding: EdgeInsets.all(16.w),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF9FAFB),
+        borderRadius: BorderRadius.circular(24.r),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Document Upload progress",
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+                12.verticalSpace,
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 40.w,
+                      height: 40.h,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox(
+                            width: 40.w,
+                            height: 40.h,
+                            child: CircularProgressIndicator(
+                              value: 0.10,
+                              strokeWidth: 4,
+                              backgroundColor: const Color(0xFFE5E7EB),
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                AppColors.primaryText,
+                              ),
+                              strokeCap: StrokeCap.round,
+                            ),
+                          ),
+                          Text(
+                            "10%",
+                            style: AppTextStyleSU.semiBold10(
+                              AppColors.primaryText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    18.horizontalSpace,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Pending",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.subTextColor,
+                          ),
+                        ),
+                        8.verticalSpace,
+                        Text(
+                          "Utilities Documents",
+                          style: AppTextStyleSU.regular14(
+                            AppColors.newPrimaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          SvgPicture.string(
+            '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M70.0019 50.0546C69.8486 46.748 67.5919 46.668 64.5253 46.668C59.8053 46.668 59.0219 47.7946 59.0219 52.2246V57.778C59.0219 62.208 59.8053 63.3346 64.5253 63.3346C67.5919 63.3346 69.8486 63.2546 70.0019 59.948M34.3186 55.0013C34.3186 59.6013 30.6319 63.3346 26.0853 63.3346C25.0553 63.3346 24.5419 63.3346 24.1619 63.1113C23.2453 62.578 23.3386 61.4946 23.3386 60.558V49.4446C23.3386 48.508 23.2453 47.4246 24.1619 46.8913C24.5419 46.668 25.0553 46.668 26.0819 46.668C30.6319 46.668 34.3153 50.4013 34.3153 55.0013H34.3186ZM46.6686 63.3346C44.0819 63.3346 42.7853 63.3346 41.9819 62.5213C41.1786 61.708 41.1786 60.398 41.1786 57.778V52.2246C41.1786 49.6046 41.1786 48.2946 41.9819 47.4813C42.7853 46.668 44.0819 46.668 46.6686 46.668C49.2553 46.668 50.5519 46.668 51.3553 47.4813C52.1586 48.2946 52.1586 49.6046 52.1586 52.2246V57.778C52.1586 60.398 52.1586 61.708 51.3553 62.5213C50.5519 63.3346 49.2553 63.3346 46.6686 63.3346Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+<path d="M63.3333 36.668C63.3333 33.3346 63.3333 31.4346 62.8267 30.2113C62.32 28.988 61.3567 28.0213 59.4267 26.0946L43.64 10.308C41.9767 8.64464 41.1467 7.81464 40.1133 7.3213C39.8995 7.21857 39.6803 7.12733 39.4567 7.04797C38.38 6.66797 37.2033 6.66797 34.8533 6.66797C24.0367 6.66797 18.6267 6.66797 14.9633 9.6213C14.2236 10.2178 13.5498 10.8916 12.9533 11.6313C10 15.3013 10 20.7046 10 31.5213V46.668C10 59.238 10 65.5246 13.9067 69.428C17.8133 73.3313 24.0967 73.3346 36.6667 73.3346H63.3333M40 8.33464V10.0013C40 19.428 40 24.1446 42.93 27.0713C45.8567 30.0013 50.5733 30.0013 60 30.0013H61.6667" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+            width: 80.w,
+            height: 80.h,
+          ),
+        ],
       ),
     );
   }
