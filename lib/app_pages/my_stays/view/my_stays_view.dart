@@ -39,7 +39,7 @@ class _MyStaysViewState extends State<MyStaysView>
     super.initState();
   }
 
-  List<String> tabList = ["Current Stays", "Offer/reservation", "Moved out"];
+  List<String> tabList = ["Current Stay", "Offers", "Moved-Out"];
 
   final List<Map<String, String>> userData = [
     {"image": "assets/my_stays/profile1.png", "name": "John D"},
@@ -148,51 +148,22 @@ class _MyStaysViewState extends State<MyStaysView>
                 ),
               ),
               dividerHeight: 0,
-              indicatorSize: TabBarIndicatorSize.label,
+              indicatorSize: TabBarIndicatorSize.tab,
               labelPadding: EdgeInsets.zero,
               labelColor: AppColors.primaryText,
-              unselectedLabelColor: AppColors.lightText,
+              unselectedLabelColor: AppColors.secondaryText,
               tabs: List.generate(
                 tabList.length,
                 (index) => Text(
                   tabList[index],
                   style:
                       _tabController.index == index
-                          ? AppTextStyleSU.semiBold15(AppColors.primaryText)
-                          : AppTextStyleSU.regular15(AppColors.primaryText),
+                          ? AppTextStyleSU.semiBold16(AppColors.primaryText)
+                          : AppTextStyleSU.regular16(AppColors.secondaryText),
                 ),
               ),
             ),
           ),
-          // FlutterFlowButtonTabBar(
-          //   controller: _tabController,
-          //   useToggleButtonStyle: true,
-          //   borderWidth: 1,
-          //   onTap: (value) {
-          //     setState(() {
-          //       _tabController.index = value;
-          //     });
-          //   },
-          //   borderColor: Colors.black,
-          //   decoration: BoxDecoration(
-          //     color: AppColors.primaryColor,
-          //     borderRadius: BorderRadius.circular(10),
-          //       border: Border.all(color: AppColors.primaryText,width: 1)
-          //   ),
-          //   labelColor: Colors.white,
-          //   unselectedLabelColor: AppColors.primaryText,
-          //   padding: EdgeInsets.symmetric(vertical: 5),
-          //   labelPadding: EdgeInsets.symmetric(horizontal: 10,vertical: 5),
-          //   // labelStyle: TextStyle(
-          //   //   fontSize: 12,
-          //   // ),
-          //   buttonMargin: EdgeInsets.symmetric(horizontal: 10,vertical: 16),
-          //   tabs: [
-          //     Text("Current stays", style: TextStyle(fontSize: 12),),
-          //     Text("Offers", style: TextStyle(fontSize: 12),),
-          //     Text("Moved out", style: TextStyle(fontSize: 12),),
-          //   ],
-          // ),
           16.verticalSpace,
           Expanded(
             child: TabBarView(
@@ -200,6 +171,7 @@ class _MyStaysViewState extends State<MyStaysView>
               controller: _tabController,
               children: [
                 SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -996,8 +968,9 @@ class _MyStaysViewState extends State<MyStaysView>
                 ),
                 ListView.separated(
                   itemCount: offers.length,
-                  shrinkWrap: true,
-                  primary: true,
+                  shrinkWrap: false,
+                  primary: false,
+                  physics: const AlwaysScrollableScrollPhysics(),
                   separatorBuilder: (context, index) => 24.verticalSpace,
                   itemBuilder: (context, index) {
                     return InkResponse(
@@ -1205,8 +1178,9 @@ class _MyStaysViewState extends State<MyStaysView>
                 ),
                 ListView.separated(
                   itemCount: 3,
-                  shrinkWrap: true,
-                  primary: true,
+                  shrinkWrap: false,
+                  primary: false,
+                  physics: const AlwaysScrollableScrollPhysics(),
                   // padding: EdgeInsets.symmetric(horizontal: 16.w),
                   separatorBuilder: (context, index) => 24.verticalSpace,
                   itemBuilder: (context, index) {

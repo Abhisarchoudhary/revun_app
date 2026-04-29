@@ -4,11 +4,13 @@ class Step2SourceOfIncomeView extends StatefulWidget {
   final bool showStepIndicator;
   final VoidCallback? onNext;
   final VoidCallback? onPrevious;
+  final VoidCallback? onComplete;
   const Step2SourceOfIncomeView({
     super.key,
     this.showStepIndicator = true,
     this.onNext,
     this.onPrevious,
+    this.onComplete,
   });
 
   @override
@@ -116,6 +118,13 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
     );
 
     if (success) {
+      // If onComplete provided (inline summary flow), go to summary list
+      if (widget.onComplete != null) {
+        await context.read<SourceOfIncomeCubit>().loadAllIncomeData();
+        widget.onComplete!();
+        return;
+      }
+
       // Handle navigation based on income type
       if (state.sourceOfIncomeType == SourceOfIncomeType.selfEmployed) {
         context.read<SourceOfIncomeCubit>().showAdditionalIncomeDialog(
@@ -130,7 +139,6 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
           state.sourceOfIncomeType == SourceOfIncomeType.studentSupported) {
         Navigator.of(context).pop();
         Navigator.of(context).pop();
-        // NavigationService.navigateTo(AppRoutes.referencesView);
         return;
       }
     } else {

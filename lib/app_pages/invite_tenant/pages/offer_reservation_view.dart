@@ -267,8 +267,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               context,
                               MaterialPageRoute(
                                 builder:
-                                    (context) =>
-                                        OfferInformationView(buttonshow: true),
+                                    (context) => OfferInformationView(
+                                      buttonshow:
+                                          widget.offer.status ==
+                                          OfferStatus.counterOffer
+                                              .getFormattedStatus(),
+                                    ),
                               ),
                             );
                           },
@@ -415,7 +419,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Counter-Offered Received",
+                                "Counter-Offer Received",
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryText,
                                 ),
@@ -458,20 +462,15 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             ],
                           ),
                           const Spacer(),
-                          Positioned(
-                            right: 0,
-                            top: 0,
-                            bottom: 0,
-                            child: Center(
-                              child: SvgPicture.string(
-                                '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          Center(
+                            child: SvgPicture.string(
+                              '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M10 40C10 28.9433 18.9433 20 30 20L26.6667 26.6667M70 40C70 51.0567 61.0567 60 50 60L53.3333 53.3333M60 30H50C45.2867 30 42.93 30 41.4667 28.5333C40 27.0733 40 24.7167 40 20C40 15.2833 40 12.93 41.4667 11.4667C42.9267 10 45.2833 10 50 10H60C64.7133 10 67.07 10 68.5333 11.4667C70 12.9267 70 15.2833 70 20C70 24.7167 70 27.07 68.5333 28.5333C67.0733 30 64.7167 30 60 30ZM30 70H20C15.2867 70 12.93 70 11.4667 68.5333C10 67.0733 10 64.7167 10 60C10 55.2833 10 52.93 11.4667 51.4667C12.9267 50 15.2833 50 20 50H30C34.7133 50 37.07 50 38.5333 51.4667C40 52.93 40 55.2867 40 60C40 64.7133 40 67.07 38.5333 68.5333C37.0733 70 34.7167 70 30 70Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M55 20H55.03M25 60H25.03" stroke="#001D3D" stroke-opacity="0.3" stroke-width="6.66667" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                                height: 80.h,
-                                width: 80.w,
-                              ),
+                              height: 80.h,
+                              width: 80.w,
                             ),
                           ),
                         ],

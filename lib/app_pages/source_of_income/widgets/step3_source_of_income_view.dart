@@ -4,6 +4,7 @@ class Step3SourceOfIncomeView extends StatefulWidget {
   final bool showStepIndicator;
   final VoidCallback? onPrevious;
   final VoidCallback? onComplete;
+
   const Step3SourceOfIncomeView({
     super.key,
     this.showStepIndicator = true,
@@ -119,7 +120,7 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
       context.read<SourceOfIncomeCubit>().clearFormData();
 
       if (widget.onComplete != null) {
-        // Use the provided onComplete callback
+        await context.read<SourceOfIncomeCubit>().loadAllIncomeData();
         widget.onComplete!();
       } else if (widget.showStepIndicator) {
         // Show additional income dialog
@@ -498,7 +499,6 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                       ),
                     );
                   }
-                  ;
                 },
                 borderRadius: BorderRadius.circular(16.r),
                 text: 'Additional Income',

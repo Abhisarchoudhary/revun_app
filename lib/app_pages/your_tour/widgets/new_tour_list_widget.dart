@@ -8,9 +8,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
@@ -323,7 +323,7 @@ class NewTourListWidget extends StatelessWidget {
                     context.read<YourTourCubit>().updateTourDetail(tour);
                     await showDialog(
                       context: NavigationService.context,
-                      builder: (context) => ConfirmTourDialogWidget(),
+                      builder: (context) => VerifyIndentityDialogWidget(),
                     );
                     return;
                   }
@@ -408,7 +408,7 @@ class NewTourListWidget extends StatelessWidget {
     if (!isUserFaceVerified) {
       await showDialog(
         context: NavigationService.context,
-        builder: (context) => ConfirmTourDialogWidget(),
+        builder: (context) => VerifyIndentityDialogWidget(),
       );
       return;
     }

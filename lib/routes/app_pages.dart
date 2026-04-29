@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
+import 'package:rypm_app/app_pages/account_details/account_detail_flow.dart';
 import 'package:rypm_app/app_pages/add_event/add_event_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
@@ -646,6 +647,11 @@ abstract class AppPages {
           builder:
               (_) =>
               AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
+          settings: settings,
+        );
+      case AppRoutes.accountDetailFlow:
+        return MaterialPageRoute(
+          builder: (_) => const AccountDetailFlowView(),
           settings: settings,
         );
       case AppRoutes.documentsView:

@@ -189,50 +189,52 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
   }
 
   Widget _buildPdfContainer(bool isExpanded) {
-    return Stack(
-      children: [
-        Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16.r),
-            child: SfPdfViewer.asset(
-              'assets/legal/offer_sign_agreement.pdf',
-              canShowPageLoadingIndicator: true,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16.r),
+              child: SfPdfViewer.asset(
+                'assets/legal/ontario_agreement_to_lease_res.pdf',
+                canShowPageLoadingIndicator: true,
+              ),
             ),
           ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: GestureDetector(
-            onTap: () => _isExpanded.value = !_isExpanded.value,
-            child: ClipRRect(
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(16.r),
-                bottomRight: Radius.circular(16.r),
-              ),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                child: Container(
-                  height: 48.h,
-                  color: Colors.white,
-                  alignment: Alignment.center,
-                  child: Text(
-                    isExpanded ? "Show Less" : "Show more",
-                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: GestureDetector(
+              onTap: () => _isExpanded.value = !_isExpanded.value,
+              child: ClipRRect(
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(16.r),
+                  bottomRight: Radius.circular(16.r),
+                ),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                  child: Container(
+                    height: 48.h,
+                    color: Colors.white,
+                    alignment: Alignment.center,
+                    child: Text(
+                      isExpanded ? "Show Less" : "Show more",
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

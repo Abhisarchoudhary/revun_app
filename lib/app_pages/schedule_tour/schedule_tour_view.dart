@@ -8,6 +8,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/api/api_service/account_details.dart';
 import 'package:rypm_app/api/api_service/tour_and_task_services.dart';
+import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
@@ -23,8 +24,8 @@ import 'package:rypm_app/app_pages/schedule_tour/widgets/schedule_source_of_inco
 import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
 import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_cache_image.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
@@ -57,13 +58,21 @@ import 'package:widget_to_marker/widget_to_marker.dart';
 import '../../common_widget/common_overlay_icon.dart';
 
 part 'task_details_view.dart';
+
 part 'tour_details_view.dart';
+
 part 'widgets/calendar_widget.dart';
+
 part 'widgets/just_check_widget.dart';
+
 part 'widgets/radio_image_tile.dart';
+
 part 'widgets/schedule_tour_title_widgets.dart';
+
 part 'widgets/scheduled_tour_widget.dart';
+
 part 'widgets/select_tour_type_widget.dart';
+
 part 'widgets/your_details_widget.dart';
 
 class ScheduleTourArguments {

@@ -5,9 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
 import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
@@ -23,6 +23,7 @@ import 'package:rypm_app/utils/navigation.dart';
 class TaskListWidget extends StatelessWidget {
   final TaskData tour;
   final Duration timeDifference;
+
   TaskListWidget({super.key, required this.tour})
     : timeDifference = tour.date?.difference(DateTime.now()) ?? Duration.zero;
 
@@ -327,10 +328,10 @@ class TaskListWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.r),
               text: "Confirm",
               onPressed: () async {
-                if(!isUserFaceVerified) {
+                if (!isUserFaceVerified) {
                   await showDialog(
-                  context: NavigationService.context,
-                  builder: (context) => ConfirmTourDialogWidget(),
+                    context: NavigationService.context,
+                    builder: (context) => VerifyIndentityDialogWidget(),
                   );
                   return;
                 }

@@ -220,6 +220,32 @@ class _FaceVerificationViewState extends State<FaceVerificationView>
                     ),
                   ),
                 ),
+                if (kDebugMode)
+                  Positioned(
+                    right: 35.h,
+                    child: GestureDetector(
+                      onTap: () {
+                        faceDetectionCompleted();
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 15.h,
+                          horizontal: 15.w,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: Text(
+                          "Force complete",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+
                 // Back button and title
                 Positioned(
                   top: MediaQuery.of(context).padding.top,

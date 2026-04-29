@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,15 +14,15 @@ import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_icome_cubit.
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_income_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
+import '../../common_widget/app_common_bullet_dialog.dart';
+import '../../common_widget/app_common_button.dart';
 import '../../common_widget/app_common_button_container.dart';
-import '../../common_widget/currency_Input_formatter.dart';
 import '../../routes/app_pages.dart';
 import '../../utils/constants.dart' as constants;
 
@@ -29,6 +31,7 @@ part 'widgets/step3_source_of_income_view.dart';
 
 class SourceOfIncomeView extends StatefulWidget {
   final bool? showStepIndicator;
+
   const SourceOfIncomeView({super.key, this.showStepIndicator});
 
   @override
@@ -36,15 +39,23 @@ class SourceOfIncomeView extends StatefulWidget {
 }
 
 class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
-  int _currentStep = 2; // Start from step 2 instead of step 1
+  int _currentStep = 2;
+
+  /// When true, forces the form to show even when sourceOfIncomeList is not empty
+  bool _showForm = false;
+
+  /// Delete mode state
+  bool _isDeleteMode = false;
+  final Set<int> _selectedForDeletion = {};
 
   @override
   void initState() {
-    context.read<SourceOfIncomeCubit>().init();
     super.initState();
+    final cubit = context.read<SourceOfIncomeCubit>();
+    cubit.init();
+    cubit.loadAllIncomeData();
   }
 
-  // Method to set the current step (useful when navigating from separate views)
   void setCurrentStep(int step) {
     setState(() {
       _currentStep = step;
@@ -59,69 +70,500 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
     }
   }
 
+  void _resetFormAndShowList() {
+    context.read<SourceOfIncomeCubit>().clearSelectedSource();
+    setState(() {
+      _showForm = false;
+      _currentStep = 2;
+    });
+  }
+
+  void _showContinueDialog() {
+    showDialog(
+      context: context,
+      builder:
+          (_) => AppCommonBulletDialog(
+            title: "Have you included all your tax and government benefits?",
+            description:
+                "To ensure accurate review of your application, include any additional income you regularly receive.",
+            bulletPoints: [
+              "Provincial or Territorial Benefits",
+              "Canada Child Benefit",
+              "Canada Workers Benefit",
+              "Climate Action Incentive Payment",
+              "Disability Tax Credit",
+              "Employment Insurance",
+              "GST/HST Credit",
+              "Old Age Security",
+              "Guaranteed Income Supplement",
+            ],
+            addition: true,
+            primaryButtonText: "Additional income",
+            secondaryButtonText: "Skip",
+            onPrimaryPressed: () {
+              Navigator.of(context).pop();
+              _startAddingNewIncome();
+            },
+            onSecondaryPressed: () {
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
+              if (widget.showStepIndicator == true) {
+                NavigationService.navigateTo(
+                  AppRoutes.inviteTenantView,
+                  arguments: true,
+                );
+              }
+            },
+          ),
+    );
+  }
+
+  void _startAddingNewIncome() {
+    context.read<SourceOfIncomeCubit>().clearSelectedSource();
+    setState(() {
+      _showForm = true;
+      _currentStep = 2;
+    });
+  }
+
+  void _showDeleteConfirmation() {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierLabel: '',
+      barrierColor: Colors.black.withOpacity(0.2),
+      transitionDuration: const Duration(milliseconds: 200),
+      pageBuilder: (dialogContext, anim1, anim2) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+          child: Center(
+            child: Dialog(
+              insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24.r),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(16.w),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    8.verticalSpace,
+                    Text(
+                      "Delete selected income?",
+                      style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                      textAlign: TextAlign.center,
+                    ),
+                    20.verticalSpace,
+                    Text(
+                      "Are you sure you want to Delete selected\nIncome?",
+                      style: AppTextStyleSU.regular16(
+                        AppColors.primaryText,
+                        textHeight: 1.25,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    24.verticalSpace,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AppCommonButton(
+                            height: 50,
+                            text: "Cancel",
+                            onPressed: () {
+                              Navigator.of(dialogContext).pop();
+                            },
+                            fontStyle: AppTextStyleSU.semiBold16(
+                              AppColors.primaryText,
+                            ),
+                            backgroundColor: AppColors.textWhiteColor,
+                            borderColor: AppColors.textWhiteColor,
+                            borderWidth: 1.5,
+                          ),
+                        ),
+                        12.horizontalSpace,
+                        Expanded(
+                          child: AppCommonButton(
+                            height: 50,
+                            text: "Delete",
+                            backgroundColor: AppColors.textWhiteColor,
+                            borderColor: AppColors.textWhiteColor,
+                            onPressed: () {
+                              Navigator.of(dialogContext).pop();
+                              context
+                                  .read<SourceOfIncomeCubit>()
+                                  .deleteSelectedIncomes(
+                                    context,
+                                    _selectedForDeletion.toList(),
+                                  );
+                              setState(() {
+                                _selectedForDeletion.clear();
+                                _isDeleteMode = false;
+                              });
+                            },
+                            fontStyle: AppTextStyleSU.semiBold18(
+                              AppColors.errorColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    8.verticalSpace,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _getIncomeTypeLabel(SourceOfIncomeType type) {
+    switch (type) {
+      case SourceOfIncomeType.employed:
+        return 'Employed';
+      case SourceOfIncomeType.selfEmployed:
+        return 'Self employed';
+      case SourceOfIncomeType.governmentAssistance:
+        return 'Government Assistance';
+      case SourceOfIncomeType.studentNoIncome:
+        return 'Student - No Income';
+      case SourceOfIncomeType.studentSupported:
+        return 'Student - Supported';
+    }
+  }
+
+  String _getIncomeDisplayName(SourceOfIncomeData income) {
+    switch (income.sourceOfIncomeType) {
+      case SourceOfIncomeType.employed:
+        return income.occupation ?? 'Unknown Employer';
+      case SourceOfIncomeType.selfEmployed:
+        return income.serviceProvider ?? 'Self Employed Business';
+      case SourceOfIncomeType.governmentAssistance:
+        return income.governmentProgram ?? 'Government Program';
+      case SourceOfIncomeType.studentNoIncome:
+      case SourceOfIncomeType.studentSupported:
+        return income.schoolName ?? 'Educational Institution';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppbar(
-        title: "Source of Income",
-        leading: InkWell(
-          onTap: () {
-            Navigator.of(context).pop();
+    return BlocBuilder<SourceOfIncomeCubit, SourceOfIncomeState>(
+      builder: (context, state) {
+        final incomeList = state.sourceOfIncomeList ?? [];
+        final bool hasIncomes = incomeList.isNotEmpty;
+        final bool isShowingSummary =
+            hasIncomes && state.sourceOfIncomeType == null && !_showForm;
+
+        return Scaffold(
+          appBar: _buildAppBar(isShowingSummary),
+          body: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14.0),
+            child:
+                (isShowingSummary || _isDeleteMode)
+                    ? _buildSummaryView(state, incomeList)
+                    : _buildFormView(state, hasIncomes),
+          ),
+        );
+      },
+    );
+  }
+
+  PreferredSizeWidget _buildAppBar(bool isShowingSummary) {
+    if (_isDeleteMode) {
+      return AppBar(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: Colors.transparent,
+        leading: IconButton(
+          icon: Icon(Icons.close, color: AppColors.primaryText),
+          onPressed: () {
+            setState(() {
+              _isDeleteMode = false;
+              _selectedForDeletion.clear();
+            });
           },
-          borderRadius: BorderRadius.circular(50),
-          child: SizedBox(
+        ),
+        centerTitle: false,
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 16.w),
+            child: Center(
+              child: Text(
+                '${_selectedForDeletion.length} selected',
+                style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    if (isShowingSummary) {
+      return AppBar(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: Colors.transparent,
+        leading: IconButton(
+          icon: SvgIcon(
+            assetPath: ImagePath.backThemeIcon,
             height: 40.h,
             width: 40.w,
-            child: Center(
-              child: SvgIcon(
-                assetPath: ImagePath.backThemeIcon,
-                height: 40.h,
-                width: 40.w,
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(
+          "Source of Income",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        centerTitle: true,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 24.0),
+            child: GestureDetector(
+              onTap: () {
+                setState(() {
+                  _isDeleteMode = true;
+                  _selectedForDeletion.clear();
+                });
+              },
+              child: SizedBox(
+                height: 24.h,
+                width: 24.w,
+                child: SvgIcon(assetPath: ImagePath.deleteIcon2),
               ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return CommonAppbar(
+      title: "Source of Income",
+      leading: InkWell(
+        onTap: () {
+          final incomeList =
+              context.read<SourceOfIncomeCubit>().state.sourceOfIncomeList ??
+              [];
+          if (_showForm && incomeList.isNotEmpty) {
+            _resetFormAndShowList();
+          } else {
+            Navigator.of(context).pop();
+          }
+        },
+        borderRadius: BorderRadius.circular(50),
+        child: SizedBox(
+          height: 40.h,
+          width: 40.w,
+          child: Center(
+            child: SvgIcon(
+              assetPath: ImagePath.backThemeIcon,
+              height: 40.h,
+              width: 40.w,
             ),
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14.0),
-        child: BlocBuilder<SourceOfIncomeCubit, SourceOfIncomeState>(
-          builder: (context, state) {
-            switch (_currentStep) {
-              case 2:
-                return Step2SourceOfIncomeView(
-                  showStepIndicator: widget.showStepIndicator ?? true,
-                  onNext: _goToNextStep,
-                );
-              case 3:
-                return Step3SourceOfIncomeView(
-                  showStepIndicator: widget.showStepIndicator ?? true,
-
-                  onComplete: () {
-                    // Navigate to income list view
-                    // Navigator.of(context).pushReplacement(
-                    //   MaterialPageRoute(
-                    //     builder:
-                    //         (context) =>
-                    //             IncomeListAndAddView(showStepIndicator: false),
-                    //   ),
-                    // );
-                  },
-                );
-              default:
-                return Step2SourceOfIncomeView(
-                  showStepIndicator: widget.showStepIndicator ?? true,
-                  onNext: _goToNextStep,
-                );
-            }
-          },
-        ),
-      ),
     );
+  }
+
+  Widget _buildSummaryView(
+    SourceOfIncomeState state,
+    List<SourceOfIncomeData> incomeList,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        20.verticalSpace,
+        Expanded(
+          child: ListView.builder(
+            itemCount: incomeList.length,
+            itemBuilder: (context, index) {
+              final income = incomeList[index];
+              final isSelected = _selectedForDeletion.contains(index);
+              return InkWell(
+                onTap: () {
+                  if (_isDeleteMode) {
+                    setState(() {
+                      if (isSelected) {
+                        _selectedForDeletion.remove(index);
+                      } else {
+                        _selectedForDeletion.add(index);
+                      }
+                    });
+                  } else {
+                    // Edit this income
+                    context.read<SourceOfIncomeCubit>().editIncomeSource(
+                      income,
+                      index,
+                    );
+                    setState(() {
+                      _showForm = true;
+                      _currentStep = 2;
+                    });
+                  }
+                },
+                onLongPress: () {
+                  if (!_isDeleteMode) {
+                    setState(() {
+                      _isDeleteMode = true;
+                      _selectedForDeletion.add(index);
+                    });
+                  }
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  child: Row(
+                    children: [
+                      if (_isDeleteMode) ...[
+                        Container(
+                          height: 24,
+                          width: 24,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(4),
+                            color:
+                                isSelected
+                                    ? AppColors.newPrimaryColor
+                                    : Colors.transparent,
+                            border: Border.all(
+                              color: AppColors.newPrimaryColor,
+                              width: 2,
+                            ),
+                          ),
+                          child:
+                              isSelected
+                                  ? const Icon(
+                                    Icons.check,
+                                    size: 16,
+                                    color: Colors.white,
+                                  )
+                                  : null,
+                        ),
+                        16.horizontalSpace,
+                      ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _getIncomeDisplayName(income),
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.primaryText,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            4.verticalSpace,
+                            Text(
+                              _getIncomeTypeLabel(income.sourceOfIncomeType),
+                              style: AppTextStyleSU.regular14(
+                                AppColors.secondaryText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (!_isDeleteMode)
+                        Icon(
+                          Icons.chevron_right,
+                          color: AppColors.primaryText,
+                          size: 24,
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        if (_isDeleteMode) ...[
+          if (_selectedForDeletion.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 22.h),
+              child: Center(
+                child: AppCommonButtonContainer(
+                  onPressed: _showDeleteConfirmation,
+                  borderRadius: BorderRadius.circular(16.r),
+                  text: 'Delete Income',
+                  width: 152.w,
+                  height: 48.h,
+                  borderWidth: 1.5,
+                  fontStyle: AppTextStyleSU.semiBold14(AppColors.errorColor),
+                  borderColor: AppColors.errorColor,
+                  textColor: AppColors.errorColor,
+                  backgroundColor: AppColors.textWhiteColor,
+                  prefixIcon: SvgIcon(
+                    assetPath: ImagePath.deleteIcon2,
+                    height: 18.h,
+                    width: 18.w,
+                    color: AppColors.errorColor,
+                  ),
+                ),
+              ),
+            ),
+        ] else ...[
+          Center(
+            child: AppCommonButtonContainer(
+              onPressed: _startAddingNewIncome,
+              borderRadius: BorderRadius.circular(16.r),
+              text: 'Additional Income',
+              height: 40.h,
+              width: 188.w,
+              borderWidth: 1.5,
+              fontStyle: AppTextStyleSU.semiBold14(AppColors.newPrimaryColor),
+              borderColor: AppColors.newPrimaryColor,
+              textColor: AppColors.newPrimaryColor,
+              backgroundColor: AppColors.textWhiteColor,
+              prefixIcon: SvgPicture.asset(
+                ImagePath.additionalIcon,
+                height: 16.h,
+                width: 16.h,
+                color: AppColors.newPrimaryColor,
+              ),
+            ),
+          ),
+          27.verticalSpace,
+          AppCommonButton(
+            height: 50.h,
+            width: double.infinity,
+            text: "Continue",
+            borderColor: Colors.transparent,
+            backgroundColor: AppColors.newPrimaryColor,
+            onPressed: () => _showContinueDialog(),
+          ),
+        ],
+        24.verticalSpace,
+      ],
+    );
+  }
+
+  Widget _buildFormView(SourceOfIncomeState state, bool hasIncomes) {
+    switch (_currentStep) {
+      case 2:
+        return Step2SourceOfIncomeView(
+          showStepIndicator: widget.showStepIndicator ?? true,
+          onNext: _goToNextStep,
+          onComplete: _resetFormAndShowList,
+        );
+      case 3:
+        return Step3SourceOfIncomeView(
+          showStepIndicator: widget.showStepIndicator ?? true,
+          onComplete: _resetFormAndShowList,
+        );
+      default:
+        return Step2SourceOfIncomeView(
+          showStepIndicator: widget.showStepIndicator ?? true,
+          onNext: _goToNextStep,
+          onComplete: _resetFormAndShowList,
+        );
+    }
   }
 }
 
 class SourceOfIncomeView2 extends StatefulWidget {
   final bool? showStepIndicator;
+
   const SourceOfIncomeView2({super.key, this.showStepIndicator});
 
   @override
@@ -180,6 +622,7 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
 
 class SourceOfIncomeView3 extends StatefulWidget {
   final bool? showStepIndicator;
+
   const SourceOfIncomeView3({super.key, this.showStepIndicator});
 
   @override

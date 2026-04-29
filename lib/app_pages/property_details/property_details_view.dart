@@ -24,7 +24,7 @@ import 'package:rypm_app/app_pages/property_details/widgets/unit_feature_widget.
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/confirm_tour_dialog_widget.dart';
+import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
 import 'package:rypm_app/common_widget/app_cache_image.dart';
 import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
 import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
@@ -2612,7 +2612,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                             showDialog(
                               context: NavigationService.context,
                               builder:
-                                  (context) => ConfirmTourDialogWidget(
+                                  (context) => VerifyIndentityDialogWidget(
                                     isFromPropertyDetails: true,
                                   ),
                             );

@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
@@ -24,6 +25,24 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
 
   final GlobalKey<SfSignaturePadState> _signatureKey = GlobalKey();
   String? signedPdfPath;
+  Uint8List? _pdfBytes;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPdf();
+  }
+
+  Future<void> _loadPdf() async {
+    final data = await rootBundle.load(
+      'assets/legal/ontario_agreement_to_lease_res.pdf',
+    );
+    setState(() {
+      _pdfBytes = data.buffer.asUint8List();
+      _isLoading = false;
+    });
+  }
 
   void _openSignaturePad(BuildContext context) {
     showModalBottomSheet(
@@ -100,7 +119,9 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
   // }
 
   Future<List<int>> loadPdfFromAssets() async {
-    final data = await rootBundle.load('assets/legal/offer_sign_agreement.pdf');
+    final data = await rootBundle.load(
+      'assets/legal/ontario_agreement_to_lease_res.pdf',
+    );
     return data.buffer.asUint8List();
   }
 
@@ -138,6 +159,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
             child: AppCommonButton(
               width: double.infinity,
               text: "Click to sign",
+              backgroundColor: AppColors.newPrimaryColor,
               onPressed: () {
                 Navigator.push(
                   context,
@@ -156,29 +178,21 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
           42.verticalSpace,
         ],
       ),
-      appBar: CommonAppbar(
-        title: "Lease Agreement",
-        actions: [
-          // IconButton(
-          //   icon: const Icon(
-          //     Icons.bookmark,
-          //     color: Colors.black,
-          //     semanticLabel: 'Bookmark',
-          //   ),
-          //   onPressed: () {
-          //     _pdfViewerKey.currentState?.openBookmarkView();
-          //   },
-          // ),
-        ],
-      ),
+      appBar: CommonAppbar(title: "Lease Agreement", actions: []),
       body:
-          signedPdfPath == null
-              ? SfPdfViewer.asset(
-                'assets/legal/offer_sign_agreement.pdf',
+          signedPdfPath != null
+              ? SfPdfViewer.file(File(signedPdfPath!), key: _pdfViewerKey)
+              : _isLoading || _pdfBytes == null
+              ? Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.newPrimaryColor,
+                ),
+              )
+              : SfPdfViewer.memory(
+                _pdfBytes!,
                 key: _pdfViewerKey,
                 canShowPageLoadingIndicator: true,
-              )
-              : SfPdfViewer.file(File(signedPdfPath!), key: _pdfViewerKey),
+              ),
     );
   }
 }
