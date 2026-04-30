@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -156,7 +157,7 @@ class MaintenanceCurrentStayScreen extends StatelessWidget {
         ),
         8.verticalSpace,
         Text(
-          "You haven't submitted any maintenance\nrequests. Tap below to create one.",
+          "Maintenance made easy. Track your repairs and service history all in one place.\nStart your first request.",
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
             textHeight: 24 / 16,
@@ -169,7 +170,12 @@ class MaintenanceCurrentStayScreen extends StatelessWidget {
           height: 42.h,
           child: ElevatedButton(
             onPressed: () {
-              // TODO: Navigate to MaintenanceIssueDetailsScreen (Task 2)
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const MaintenanceIssueDetailsScreen(),
+                ),
+              );
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF176FEB),
