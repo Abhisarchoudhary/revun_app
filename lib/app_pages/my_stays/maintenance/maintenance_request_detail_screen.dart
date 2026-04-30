@@ -647,8 +647,8 @@ class _MaintenanceRequestDetailScreenState
                     ),
                     Icon(
                       isExpanded
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
+                          ? Icons.keyboard_arrow_down
+                          : Icons.keyboard_arrow_up,
                       color: AppColors.primaryText,
                       size: 24.w,
                     ),
