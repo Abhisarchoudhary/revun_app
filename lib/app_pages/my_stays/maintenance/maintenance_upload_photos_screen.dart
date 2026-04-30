@@ -4,22 +4,19 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 
+import 'image_picker_screen.dart';
 import 'maintenance_request_detail_screen.dart';
 
 class MaintenanceUploadPhotosScreen extends StatefulWidget {
   final String description;
 
-  const MaintenanceUploadPhotosScreen({
-    super.key,
-    required this.description,
-  });
+  const MaintenanceUploadPhotosScreen({super.key, required this.description});
 
   @override
   State<MaintenanceUploadPhotosScreen> createState() =>
@@ -28,8 +25,9 @@ class MaintenanceUploadPhotosScreen extends StatefulWidget {
 
 class _MaintenanceUploadPhotosScreenState
     extends State<MaintenanceUploadPhotosScreen> {
-  final ImagePicker _picker = ImagePicker();
-  final ValueNotifier<List<File>> _selectedImages = ValueNotifier<List<File>>([]);
+  final ValueNotifier<List<File>> _selectedImages = ValueNotifier<List<File>>(
+    [],
+  );
 
   @override
   void dispose() {
@@ -37,60 +35,17 @@ class _MaintenanceUploadPhotosScreenState
     super.dispose();
   }
 
-  Future<void> _pickFromCamera() async {
-    final XFile? photo = await _picker.pickImage(source: ImageSource.camera);
-    if (photo != null && mounted) {
-      _selectedImages.value = [..._selectedImages.value, File(photo.path)];
-    }
-  }
-
-  Future<void> _pickFromGallery() async {
-    final List<XFile> images = await _picker.pickMultiImage();
-    if (images.isNotEmpty && mounted) {
-      _selectedImages.value = [
-        ..._selectedImages.value,
-        ...images.map((x) => File(x.path)),
-      ];
-    }
-  }
-
-  void _showPickerBottomSheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-      ),
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 24.h),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.camera_alt),
-                title: Text(
-                  'Take Photo',
-                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickFromCamera();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.photo_library),
-                title: Text(
-                  'Choose from Gallery',
-                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickFromGallery();
-                },
-              ),
-            ],
-          ),
-        ),
+  void _showPickerScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => ImagePickerScreen(
+              isFrontSide: false,
+              onImagePicked: (List<File> files) {
+                _selectedImages.value += files;
+              },
+            ),
       ),
     );
   }
@@ -105,10 +60,11 @@ class _MaintenanceUploadPhotosScreenState
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => MaintenanceRequestDetailScreen(
-          description: widget.description,
-          images: _selectedImages.value,
-        ),
+        builder:
+            (_) => MaintenanceRequestDetailScreen(
+              description: widget.description,
+              images: _selectedImages.value,
+            ),
       ),
     );
   }
@@ -122,18 +78,19 @@ class _MaintenanceUploadPhotosScreenState
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
             title: "Add Photos",
-            actions: images.isNotEmpty
-                ? [
-                    IconButton(
-                      onPressed: _showPickerBottomSheet,
-                      icon: Icon(
-                        Icons.add,
-                        color: AppColors.primaryText,
-                        size: 24.w,
+            actions:
+                images.isNotEmpty
+                    ? [
+                      IconButton(
+                        onPressed: _showPickerScreen,
+                        icon: Icon(
+                          Icons.add,
+                          color: AppColors.primaryText,
+                          size: 24.w,
+                        ),
                       ),
-                    ),
-                  ]
-                : null,
+                    ]
+                    : null,
           ),
           bottomNavigationBar: Padding(
             padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
@@ -190,37 +147,33 @@ class _MaintenanceUploadPhotosScreenState
 
   Widget _buildUploadArea() {
     return GestureDetector(
-      onTap: _showPickerBottomSheet,
+      onTap: _showPickerScreen,
       child: Container(
+        height: 444,
         width: double.infinity,
         padding: EdgeInsets.symmetric(vertical: 48.h),
         decoration: BoxDecoration(
-          color: AppColors.backButtonBGColor,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(color: AppColors.fieldBorderColor),
+          image: DecorationImage(
+            image: AssetImage(ImagePath.maintenance),
+            fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              AppColors.activeBorderColor.withValues(alpha: 0.65),
+              BlendMode.srcATop,
+            ),
+          ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 64.w,
-              height: 64.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF3D6195).withValues(alpha: 0.5),
-                border: Border.all(color: Colors.white, width: 1.5),
-              ),
-              child: Center(
-                child: SvgPicture.asset(
-                  ImagePath.cloudUploadIcon,
-                  width: 32.w,
-                  height: 32.w,
-                  colorFilter: const ColorFilter.mode(
-                    Colors.white,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
+            SvgPicture.string(
+              '''<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 0.75C49.2589 0.75 63.25 14.7411 63.25 32C63.25 49.2589 49.2589 63.25 32 63.25C14.7411 63.25 0.75 49.2589 0.75 32C0.75 14.7411 14.7411 0.75 32 0.75Z" fill="#3D6195" fill-opacity="0.5"/>
+<path d="M32 0.75C49.2589 0.75 63.25 14.7411 63.25 32C63.25 49.2589 49.2589 63.25 32 63.25C14.7411 63.25 0.75 49.2589 0.75 32C0.75 14.7411 14.7411 0.75 32 0.75Z" stroke="white" stroke-width="1.5"/>
+<path d="M21.3334 37.6563C19.7254 36.58 18.6667 34.7469 18.6667 32.6667C18.6667 29.5419 21.0554 26.9751 24.1064 26.6925C24.7305 22.8962 28.0271 20 32.0001 20C35.9731 20 39.2697 22.8962 39.8938 26.6925C42.9447 26.9751 45.3334 29.5419 45.3334 32.6667C45.3334 34.7469 44.2747 36.58 42.6667 37.6563M26.6667 37.3333L32.0001 32M32.0001 32L37.3334 37.3333M32.0001 32V44" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
             ),
             16.verticalSpace,
             Text(
@@ -266,7 +219,10 @@ class _MaintenanceUploadPhotosScreenState
               return Container(
                 color: AppColors.backButtonBGColor,
                 child: const Center(
-                  child: Icon(Icons.broken_image, color: AppColors.subTextColor),
+                  child: Icon(
+                    Icons.broken_image,
+                    color: AppColors.subTextColor,
+                  ),
                 ),
               );
             },
@@ -280,11 +236,7 @@ class _MaintenanceUploadPhotosScreenState
                   shape: BoxShape.circle,
                   color: const Color(0xFF001D3D).withValues(alpha: 0.3),
                 ),
-                child: Icon(
-                  Icons.play_arrow,
-                  color: Colors.white,
-                  size: 32.w,
-                ),
+                child: Icon(Icons.play_arrow, color: Colors.white, size: 32.w),
               ),
             ),
           Positioned(
@@ -298,14 +250,17 @@ class _MaintenanceUploadPhotosScreenState
                   filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
                   child: Container(
                     padding: EdgeInsets.all(6.w),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF001D3D).withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                    child: Icon(
-                      Icons.delete_outline,
-                      color: Colors.white,
-                      size: 20.w,
+                    child: SvgPicture.string(
+                      '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-4" y="-4" width="40" height="40"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_30760_215662_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="4">
+<rect width="32" height="32" rx="16" fill="#001D3D" fill-opacity="0.3"/>
+<path d="M13.5 8.5H18.5M8.5 11H23.5M21.8333 11L21.2489 19.7661C21.1612 21.0813 21.1174 21.7389 20.8333 22.2375C20.5833 22.6765 20.206 23.0294 19.7514 23.2497C19.235 23.5 18.5759 23.5 17.2578 23.5H14.7422C13.4241 23.5 12.765 23.5 12.2486 23.2497C11.794 23.0294 11.4167 22.6765 11.1667 22.2375C10.8826 21.7389 10.8388 21.0813 10.7511 19.7661L10.1667 11M14.3333 14.75V18.9167M17.6667 14.75V18.9167" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_30760_215662_clip_path" transform="translate(4 4)"><rect width="32" height="32" rx="16"/>
+</clipPath></defs>
+</svg>
+''',
                     ),
                   ),
                 ),

@@ -71,12 +71,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                               OfferStatus.counterOffer.getFormattedStatus()) {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
-                                builder:
-                                    (context) => OfferInformationView(
-                                      buttonshow: true,
-                                      status: widget.offer.status,
-                                    ),
+                              OfferInformationView.route(
+                                buttonShow: true,
+                                status: widget.offer.status,
                               ),
                             );
                           } else {
@@ -267,15 +264,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           onTap: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
-                                builder:
-                                    (context) => OfferInformationView(
-                                      buttonshow:
-                                          widget.offer.status ==
-                                          OfferStatus.counterOffer
-                                              .getFormattedStatus(),
-                                      status: widget.offer.status,
-                                    ),
+                              OfferInformationView.route(
+                                buttonShow:
+                                    widget.offer.status ==
+                                    OfferStatus.counterOffer
+                                        .getFormattedStatus(),
+                                status: widget.offer.status,
                               ),
                             );
                           },

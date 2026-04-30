@@ -329,12 +329,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder:
-                                      (context) => OfferInformationView(
-                                        buttonshow: true,
-                                      ),
-                                ),
+                                OfferInformationView.route(buttonShow: true),
                               );
                             },
                             child: Stack(

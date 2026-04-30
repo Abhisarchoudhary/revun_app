@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
 
 import 'maintenance_upload_photos_screen.dart';
 
@@ -53,9 +53,10 @@ class _MaintenanceIssueDetailsScreenState
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => MaintenanceUploadPhotosScreen(
-                      description: _descriptionController.text,
-                    ),
+                    builder:
+                        (_) => MaintenanceUploadPhotosScreen(
+                          description: _descriptionController.text,
+                        ),
                   ),
                 );
               },
@@ -64,15 +65,17 @@ class _MaintenanceIssueDetailsScreenState
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             24.verticalSpace,
-            _buildTitle(),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: _buildTitle(),
+            ),
             24.verticalSpace,
             _buildHeroImage(),
-            24.verticalSpace,
+            16.verticalSpace,
             _buildDescriptionSection(),
             24.verticalSpace,
           ],
@@ -97,17 +100,14 @@ class _MaintenanceIssueDetailsScreenState
   }
 
   Widget _buildHeroImage() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8.r),
-      child: Image.asset(
-        ImagePath.insuranceImage,
-        height: 200.h,
-        width: double.infinity,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return SizedBox(height: 200.h, width: double.infinity);
-        },
-      ),
+    return Image.asset(
+      "assets/images/maintenance2.png",
+      height: 200.h,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return SizedBox(height: 200.h, width: double.infinity);
+      },
     );
   }
 
@@ -118,14 +118,6 @@ class _MaintenanceIssueDetailsScreenState
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(12.r),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF001D3D).withValues(alpha: 0.08),
-            blurRadius: 8,
-            spreadRadius: 0,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,35 +140,56 @@ class _MaintenanceIssueDetailsScreenState
             style: AppTextStyleSU.regular14(const Color(0xFF6E7787)),
           ),
           4.verticalSpace,
-          TextField(
-            controller: _descriptionController,
-            maxLines: 5,
-            maxLength: 500,
-            buildCounter:
-                (context, {required currentLength, required isFocused, maxLength}) =>
-                    const SizedBox.shrink(),
-            decoration: InputDecoration(
-              hintText:
-                  " \u2022 Heat or AC not working\n \u2022 Electrical or appliance issue\n \u2022 Repair, damage, or cleaning needed",
-              hintStyle: AppTextStyleSU.regular16(const Color(0xFF9AA2B0)),
-              contentPadding: EdgeInsets.all(16.w),
-              constraints: BoxConstraints(minHeight: 120.h),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.r),
-                borderSide: BorderSide(
-                  color: AppColors.fieldBorderColor,
-                  width: 1.5,
+          Stack(
+            children: [
+              TextField(
+                controller: _descriptionController,
+                maxLines: 5,
+                maxLength: 500,
+                buildCounter:
+                    (
+                      context, {
+                      required currentLength,
+                      required isFocused,
+                      maxLength,
+                    }) => const SizedBox.shrink(),
+                decoration: InputDecoration(
+                  hintText:
+                      " \u2022 Heat or AC not working\n \u2022 Electrical or appliance issue\n \u2022 Repair, damage, or cleaning needed",
+                  hintStyle: AppTextStyleSU.regular16(
+                    const Color(0xFF9AA2B0),
+                  ).copyWith(height: 1.3),
+                  contentPadding: EdgeInsets.all(16.w),
+                  constraints: BoxConstraints(minHeight: 120.h),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                    borderSide: BorderSide(
+                      color: AppColors.fieldBorderColor,
+                      width: 1.5,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.r),
+                    borderSide: BorderSide(
+                      color: AppColors.blueSegment,
+                      width: 1.5,
+                    ),
+                  ),
+                ),
+                style: AppTextStyleSU.regular16(AppColors.primaryText),
+              ),
+              Positioned(
+                right: 4.w,
+                bottom: 10.h,
+                child: SvgPicture.string(
+                  '''<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.75 9.23535L9.23528 0.75007M4.99264 9.23535L9.23528 4.99271M8.17462 10.296L10.2959 8.17469" stroke="#6E7787" stroke-width="1.5" stroke-linecap="round"/>
+</svg>''',
+                  height: 12.h,
+                  width: 12.w,
                 ),
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.r),
-                borderSide: BorderSide(
-                  color: AppColors.blueSegment,
-                  width: 1.5,
-                ),
-              ),
-            ),
-            style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ],
           ),
           4.verticalSpace,
           ValueListenableBuilder<int>(
@@ -184,7 +197,7 @@ class _MaintenanceIssueDetailsScreenState
             builder: (context, count, _) {
               return Text(
                 "$count/500 characters",
-                style: AppTextStyleSU.regular14(const Color(0xFF6E7787)),
+                style: AppTextStyleSU.regular14(AppColors.secondaryText),
               );
             },
           ),

@@ -13,6 +13,7 @@ import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/of
 import 'package:rypm_app/app_pages/my_stays/give_notice/legal_notices_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/lease_agreement_status.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
+import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_overview_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
@@ -31,6 +32,15 @@ class OfferInformationView extends StatefulWidget {
   final String? status;
 
   const OfferInformationView({super.key, this.buttonshow, this.status});
+
+  static MaterialPageRoute route({bool? buttonShow, String? status}) {
+    return MaterialPageRoute(
+      builder:
+          (context) =>
+              OfferInformationView(buttonshow: buttonShow, status: status),
+      settings: RouteSettings(name: AppRoutes.offerInformationView),
+    );
+  }
 
   @override
   State<OfferInformationView> createState() => _OfferInformationViewState();
@@ -937,9 +947,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const LegalNoticesView(),
-              ),
+              MaterialPageRoute(builder: (context) => const LegalNoticesView()),
             );
           },
         ),
@@ -951,11 +959,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
 </svg>
 '''),
           title: "Tenant Insurance",
+          showRequired: false,
           onTap: () {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => TenantInsuranceOnboarding(),
+                builder: (_) => const TenantInsuranceOverviewScreen(),
               ),
             );
           },
