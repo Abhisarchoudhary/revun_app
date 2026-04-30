@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
-import 'package:rypm_app/app_pages/my_investments/maintenance/maintenance_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/give_notice/move_outnote_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
@@ -165,12 +165,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder:
-                                      (context) => OfferInformationView(
-                                        buttonshow: false,
-                                        status: widget.offer.status,
-                                      ),
+                                OfferInformationView.route(
+                                  buttonShow: false,
+                                  status: widget.offer.status,
                                 ),
                               );
                             },
@@ -250,7 +247,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => MaintenanceScreen(),
+                                  builder:
+                                      (context) =>
+                                          const MaintenanceCurrentStayScreen(),
                                 ),
                               );
                             },
