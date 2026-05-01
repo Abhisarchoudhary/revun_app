@@ -31,6 +31,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
   final GlobalKey<SfSignaturePadState> _signatureKey = GlobalKey();
   final GlobalKey<SfSignaturePadState> _initialsKey = GlobalKey();
   final GlobalKey<SfSignaturePadState> _signatureOptionKey = GlobalKey();
+  final ValueNotifier _showSignatureHand = ValueNotifier(true);
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +82,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   // "Or draw your signature below"
                   Center(
                     child: Text(
-                      "Or draw your signature below",
+                      "Or Draw Your Signature Below",
                       style: AppTextStyleSU.semiBold18(
                         AppColors.primaryColor,
                         textHeight: 20 / 18,
@@ -109,6 +110,9 @@ class _SignatureScreenState extends State<SignatureScreen> {
                           children: [
                             // Signature pad
                             SfSignaturePad(
+                              onDraw: (_, __) {
+                                _showSignatureHand.value = false;
+                              },
                               key: _signatureKey,
                               backgroundColor: Colors.white,
                               strokeColor: AppColors.primaryColor,
@@ -116,14 +120,22 @@ class _SignatureScreenState extends State<SignatureScreen> {
                               maximumStrokeWidth: 4,
                             ),
                             // Placeholder illustration
-                            IgnorePointer(
-                              child: Center(
-                                child: Image.asset(
-                                  ImagePath.signatureSignImage,
-                                  height: 200.h,
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
+                            ValueListenableBuilder(
+                              valueListenable: _showSignatureHand,
+                              builder: (context, value, child) {
+                                if (!_showSignatureHand.value) {
+                                  return SizedBox.shrink();
+                                }
+                                return IgnorePointer(
+                                  child: Center(
+                                    child: Image.asset(
+                                      ImagePath.signatureSignImage,
+                                      height: 200.h,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),

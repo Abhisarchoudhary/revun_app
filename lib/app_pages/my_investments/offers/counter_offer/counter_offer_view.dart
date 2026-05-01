@@ -8,6 +8,8 @@ import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 
+enum CounterOfferType { tenants, owners }
+
 class _CounterSectionConfig {
   final String title;
   final ValueNotifier<bool> isEditing;
@@ -27,13 +29,21 @@ class _CounterSectionConfig {
 }
 
 class CounterOfferView extends StatefulWidget {
+  final CounterOfferType counterOfferType;
   final VoidCallback onNextPressed;
 
-  const CounterOfferView(this.onNextPressed, {super.key});
+  const CounterOfferView(
+    this.onNextPressed,
+    this.counterOfferType, {
+    super.key,
+  });
 
-  static Route route({required VoidCallback onNextPressed}) {
+  static Route route({
+    required VoidCallback onNextPressed,
+    required CounterOfferType counterOfferType,
+  }) {
     return MaterialPageRoute(
-      builder: (_) => CounterOfferView(onNextPressed),
+      builder: (_) => CounterOfferView(onNextPressed, counterOfferType),
       settings: RouteSettings(name: "/counter_offer_screen"),
     );
   }
@@ -51,7 +61,8 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       title: "Monthly Rent",
       isEditing: ValueNotifier(false),
       buildField: (controller) => _buildRentField(controller),
-      infoTextKey: "Tenants current offer:",
+      infoTextKey:
+          "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current offer:",
       infoText: "  \$2,400 / month",
       controller: TextEditingController(),
     ),
@@ -59,7 +70,8 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       title: "Move-in Date",
       isEditing: ValueNotifier(false),
       buildField: (controller) => _buildMoveInField(controller),
-      infoTextKey: "Tenants current move-in date:",
+      infoTextKey:
+          "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current move-in date:",
       infoText: "  March 1, 2026",
       controller: TextEditingController(),
     ),
@@ -67,7 +79,8 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       title: "Lease Term",
       isEditing: ValueNotifier(false),
       buildField: (controller) => _buildLeaseField(controller),
-      infoTextKey: "Tenants current term:",
+      infoTextKey:
+          "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current term:",
       infoText: "  12 Months",
       controller: TextEditingController(),
     ),
@@ -75,7 +88,8 @@ class _CounterOfferViewState extends State<CounterOfferView> {
       title: "Requests",
       isEditing: ValueNotifier(false),
       buildField: (controller) => _buildRequestField(controller),
-      infoTextKey: "Tenants current request:",
+      infoTextKey:
+          "${widget.counterOfferType == CounterOfferType.tenants ? "Tenants" : "Owners"} current request:",
       infoText:
           "\n\nBlinds must be installed in all rooms, and the property should be professionally cleaned.",
       controller: TextEditingController(),
@@ -132,7 +146,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                   child: RichText(
                     text: TextSpan(
                       text:
-                          "Review the tenant's offer below and make your changes. You can counter the ",
+                          "Review the ${widget.counterOfferType == CounterOfferType.tenants ? "tenant" : "owner"}'s offer below and make your changes. You can counter the ",
                       style: AppTextStyleSU.regular16(
                         AppColors.secondaryText,
                       ).copyWith(height: 1.5),
@@ -283,11 +297,23 @@ class _CounterOfferViewState extends State<CounterOfferView> {
           onTap: onTap,
           child: Row(
             children: [
-              Icon(
-                isEditing ? Icons.remove_circle_outline : Icons.sync,
-                color:
-                    isEditing ? AppColors.primaryColor : AppColors.blueSegment,
-                size: 20.sp,
+              SvgPicture.string(
+                isEditing
+                    ? '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_29058_203733)">
+<path d="M5.33203 8.0026H10.6654M14.6654 8.0026C14.6654 11.6845 11.6806 14.6693 7.9987 14.6693C4.3168 14.6693 1.33203 11.6845 1.33203 8.0026C1.33203 4.32071 4.3168 1.33594 7.9987 1.33594C11.6806 1.33594 14.6654 4.32071 14.6654 8.0026Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_29058_203733">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+'''
+                    : '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.33203 9.33333C1.33203 9.33333 1.41291 9.8995 3.75606 12.2426C6.0992 14.5858 9.89819 14.5858 12.2413 12.2426C13.0715 11.4125 13.6076 10.3995 13.8495 9.33333M1.33203 9.33333V13.3333M1.33203 9.33333H5.33203M14.6654 6.66667C14.6654 6.66667 14.5845 6.10051 12.2413 3.75736C9.89819 1.41421 6.0992 1.41421 3.75606 3.75736C2.92587 4.58754 2.38983 5.60048 2.14792 6.66667M14.6654 6.66667V2.66667M14.6654 6.66667H10.6654" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
               ),
               8.horizontalSpace,
               Text(
@@ -519,7 +545,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
               border: border,
               focusedBorder: border,
               hintText:
-                  "Add anything you'd like changed, added,\nor removed from the tenant's offer\n(optional).",
+                  "Add anything you'd like changed, added,\nor removed from the ${widget.counterOfferType == CounterOfferType.tenants ? "tenant" : "owner"}'s offer\n(optional).",
               hintStyle: AppTextStyleSU.regular16(
                 AppColors.activeBorderColor,
               ).copyWith(height: 1.2),
@@ -589,7 +615,9 @@ class _CounterOfferViewState extends State<CounterOfferView> {
         children: [
           TextSpan(
             text: text,
-            style: AppTextStyleSU.semiBold14(AppColors.subTextColor),
+            style: AppTextStyleSU.semiBold14(
+              AppColors.subTextColor,
+            ).copyWith(height: 1.1),
           ),
         ],
       ),

@@ -1393,6 +1393,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     },
                                   );
                                 },
+                                counterOfferType: CounterOfferType.owners,
                               ),
                             );
                           },

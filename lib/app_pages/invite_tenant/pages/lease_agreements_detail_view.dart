@@ -175,7 +175,8 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
             _buildInfoRow("No. of signers", "4"),
             26.verticalSpace,
             _buildInfoRow("Created", "Mar 3, 2025 10:29 EST"),
-
+            26.verticalSpace,
+            _buildInfoRow("Completed", "Mar 3, 2025 10:29 EST"),
             // Signers
             42.verticalSpace,
             Text(

@@ -297,7 +297,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 ),
                               ),
                               TextSpan(
-                                text: "2 Tenant",
+                                text: "2 Tenants",
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ).copyWith(fontStyle: FontStyle.italic),
@@ -698,10 +698,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
 ''',
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.push(
-                          context,
-                          TenantServicesScreen.route(),
-                        );
+                        Navigator.push(context, TenantServicesScreen.route());
                       },
                     ),
                     _menuItem(
