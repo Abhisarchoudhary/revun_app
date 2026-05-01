@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:rypm_app/app_pages/my_stays/give_notice/move_outnote_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
@@ -246,11 +247,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder:
-                                      (context) =>
-                                          const MaintenanceCurrentStayScreen(),
-                                ),
+                                MaintenanceCurrentStayScreen.route(),
                               );
                             },
                             child: Container(
@@ -535,8 +532,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
         widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus();
     final borderColor =
         isNoticeGiven ? const Color(0xFFF59E0B) : const Color(0xFF176FEB);
-    final textColor =
-        isNoticeGiven ? const Color(0xFFA38904) : const Color(0xFF176FEB);
+    final textColor = Colors.white;
     final label = isNoticeGiven ? "Notice Given" : "Active";
 
     return ConstrainedBox(
@@ -702,6 +698,10 @@ class _CurrentStayViewState extends State<CurrentStayView> {
 ''',
                       onTap: () {
                         Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          TenantServicesScreen.route(),
+                        );
                       },
                     ),
                     _menuItem(

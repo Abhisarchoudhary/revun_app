@@ -4,11 +4,92 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/models/maintenance_request_model.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
 
-class MaintenanceCurrentStayScreen extends StatelessWidget {
+import 'maintenance_request_status_screen.dart';
+
+class MaintenanceCurrentStayScreen extends StatefulWidget {
   const MaintenanceCurrentStayScreen({super.key});
+
+  static String name = "maintenance_current_stay_screen";
+
+  static Route route() {
+    return MaterialPageRoute(
+      builder: (context) => const MaintenanceCurrentStayScreen(),
+      settings: RouteSettings(name: MaintenanceCurrentStayScreen.name),
+    );
+  }
+
+  @override
+  State<MaintenanceCurrentStayScreen> createState() =>
+      _MaintenanceCurrentStayScreenState();
+}
+
+class _MaintenanceCurrentStayScreenState
+    extends State<MaintenanceCurrentStayScreen> {
+  final List<MaintenanceRequest> _dummyRequests = [
+    MaintenanceRequest(
+      id: '1',
+      title: 'Plumbing',
+      timelineStatus: MaintenanceTimelineStatus.submitted,
+      priority: MaintenancePriority.high,
+      timeAgo: '1 hr. ago',
+      imageUrls: [
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+      ],
+    ),
+    MaintenanceRequest(
+      id: '2',
+      title: 'Electrical',
+      timelineStatus: MaintenanceTimelineStatus.authorized,
+      priority: MaintenancePriority.medium,
+      timeAgo: '2 hrs. ago',
+      imageUrls: [
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+      ],
+    ),
+    MaintenanceRequest(
+      id: '3',
+      title: 'HVAC',
+      timelineStatus: MaintenanceTimelineStatus.declined,
+      priority: MaintenancePriority.low,
+      timeAgo: '1 day ago',
+      imageUrls: [
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+      ],
+    ),
+    MaintenanceRequest(
+      id: '4',
+      title: 'PLUMBING',
+      timelineStatus: MaintenanceTimelineStatus.inProgress,
+      priority: MaintenancePriority.high,
+      timeAgo: '1 day ago',
+      imageUrls: [
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+      ],
+    ),
+    MaintenanceRequest(
+      id: '5',
+      title: 'PLUMBING',
+      timelineStatus: MaintenanceTimelineStatus.completed,
+      priority: MaintenancePriority.high,
+      timeAgo: '1 day ago',
+      imageUrls: [
+        'assets/images/maintenance2.png',
+        'assets/images/maintenance2.png',
+      ],
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +103,18 @@ class MaintenanceCurrentStayScreen extends StatelessWidget {
             24.verticalSpace,
             _buildRequestStatsSection(),
             32.verticalSpace,
-            _buildEmptyState(context),
+            if (_dummyRequests.isNotEmpty) ...[
+              _buildCreateRequestButton(context),
+              _buildFilterBar(),
+              16.verticalSpace,
+              ..._dummyRequests.map(
+                (r) => Padding(
+                  padding: EdgeInsets.only(bottom: 16.h),
+                  child: _buildRequestCard(context, r),
+                ),
+              ),
+            ] else
+              _buildEmptyState(context),
             32.verticalSpace,
           ],
         ),
@@ -121,6 +213,391 @@ class MaintenanceCurrentStayScreen extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFilterBar() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                child: Row(
+                  children: [
+                    Text(
+                      "Priority level",
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    ),
+                    4.horizontalSpace,
+                    Icon(
+                      Icons.keyboard_arrow_down,
+                      size: 16.w,
+                      color: AppColors.primaryText,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: EdgeInsets.all(8.w),
+            child: SvgPicture.asset(
+              ImagePath.filterIcon,
+              width: 24.w,
+              height: 24.h,
+              colorFilter: const ColorFilter.mode(
+                AppColors.primaryText,
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCreateRequestButton(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 42.h,
+      child: OutlinedButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const MaintenanceIssueDetailsScreen(),
+            ),
+          );
+        },
+        style: OutlinedButton.styleFrom(
+          side: const BorderSide(color: Color(0xFF176FEB), width: 1.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+        ),
+        child: Text(
+          "Create Request",
+          style: AppTextStyleSU.semiBold16(const Color(0xFF176FEB)),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRequestCard(BuildContext context, MaintenanceRequest request) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(context, MaintenanceRequestStatusScreen.route(request));
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            4.verticalSpace,
+            _buildTimeline(
+              request.timelineStatus ?? MaintenanceTimelineStatus.submitted,
+            ),
+            _buildImageGallery(request.imageUrls ?? []),
+            _buildCardFooter(request),
+            16.verticalSpace,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTimeline(MaintenanceTimelineStatus currentStatus) {
+    final steps = MaintenanceTimelineStatus.displaySteps(currentStatus);
+    final currentIndex = currentStatus.stepIndex;
+    final isDeclined = currentStatus == MaintenanceTimelineStatus.declined;
+    final activeColor =
+        isDeclined ? const Color(0xFFE7000B) : const Color(0xFF176FEB);
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(
+            left: 46.w,
+            right: 46.w,
+            child: Container(
+              height: 4.h,
+              margin: const EdgeInsets.only(bottom: 10),
+              color: const Color(0xFFF6F7F8),
+              child: currentIndex > 0
+                  ? FractionallySizedBox(
+                      alignment: Alignment.centerLeft,
+                      widthFactor: currentIndex / 3,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              activeColor.withValues(alpha: 0.3),
+                              activeColor,
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children:
+                steps.map((step) {
+                  final stepIdx = step.stepIndex;
+                  final isCurrent = stepIdx == currentIndex;
+                  final isPast = stepIdx < currentIndex;
+                  return _buildTimelineStep(
+                    step: step,
+                    isCurrent: isCurrent,
+                    isPast: isPast,
+                    activeColor: activeColor,
+                  );
+                }).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTimelineStep({
+    required MaintenanceTimelineStatus step,
+    required bool isCurrent,
+    required bool isPast,
+    required Color activeColor,
+  }) {
+    Color bgColor;
+    Color textColor;
+
+    if (isCurrent) {
+      bgColor = activeColor;
+      textColor = activeColor;
+    } else if (isPast) {
+      bgColor = const Color(0xFFF6F7F8);
+      textColor = AppColors.primaryText;
+    } else {
+      bgColor = const Color(0xFFF6F7F8);
+      textColor = AppColors.activeBorderColor;
+    }
+
+    return SizedBox(
+      width: 67.w,
+      child: Column(
+        children: [
+          Container(
+            width: 36.w,
+            height: 36.h,
+            decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
+            child: Center(child: _getTimelineIcon(step, isCurrent)),
+          ),
+          6.verticalSpace,
+          Text(
+            step.label,
+            style: AppTextStyleSU.regular12(textColor),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _getTimelineIcon(MaintenanceTimelineStatus step, bool isCurrent) {
+    final iconColor = isCurrent ? Colors.white : AppColors.activeBorderColor;
+    final iconSize = 20.w;
+
+    switch (step) {
+      case MaintenanceTimelineStatus.submitted:
+        return Icon(Icons.info_outline, size: iconSize, color: iconColor);
+      case MaintenanceTimelineStatus.authorized:
+        return Icon(Icons.thumb_up_outlined, size: iconSize, color: iconColor);
+      case MaintenanceTimelineStatus.declined:
+        return Transform.flip(
+          flipX: true,
+          child: Icon(
+            Icons.thumb_down_outlined,
+            size: iconSize,
+            color: iconColor,
+          ),
+        );
+      case MaintenanceTimelineStatus.inProgress:
+        return SvgPicture.asset(
+          ImagePath.maintenanceToolIcon,
+          width: iconSize,
+          height: iconSize,
+          colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+        );
+      case MaintenanceTimelineStatus.completed:
+        return Icon(
+          Icons.check_circle_outline,
+          size: iconSize,
+          color: iconColor,
+        );
+    }
+  }
+
+  Widget _buildImageGallery(List<String> imageUrls) {
+    if (imageUrls.isEmpty) return const SizedBox.shrink();
+
+    final mainImage = imageUrls.first;
+    final sideImages = imageUrls.length > 1 ? imageUrls.sublist(1) : <String>[];
+    final extraCount = imageUrls.length > 3 ? imageUrls.length - 3 : 0;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 3,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4.r),
+              child: Image.asset(mainImage, height: 112.h, fit: BoxFit.cover),
+            ),
+          ),
+          if (sideImages.isNotEmpty) ...[
+            4.horizontalSpace,
+            SizedBox(
+              width: 80.w,
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4.r),
+                    child: Image.asset(
+                      sideImages.first,
+                      height: 54.h,
+                      width: 80.w,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  4.verticalSpace,
+                  if (sideImages.length > 1)
+                    Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4.r),
+                          child: Image.asset(
+                            sideImages[1],
+                            height: 54.h,
+                            width: 80.w,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        if (extraCount > 0)
+                          Container(
+                            height: 54.h,
+                            width: 80.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryText.withValues(
+                                alpha: 0.3,
+                              ),
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '+$extraCount',
+                                style: AppTextStyleSU.regular18(
+                                  AppColors.textWhiteColor,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCardFooter(MaintenanceRequest request) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 12.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                request.title ?? '',
+                style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+              ),
+              8.verticalSpace,
+              Row(
+                children: [
+                  SvgPicture.asset(
+                    ImagePath.clockIcon,
+                    width: 16.w,
+                    height: 16.h,
+                    colorFilter: const ColorFilter.mode(
+                      AppColors.subTextColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  4.horizontalSpace,
+                  Text(
+                    request.timeAgo ?? '',
+                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          if (request.priority != null) _buildPriorityPill(request.priority!),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPriorityPill(MaintenancePriority priority) {
+    Color pillColor;
+    Color bgColor;
+    IconData iconData;
+
+    switch (priority) {
+      case MaintenancePriority.high:
+        pillColor = const Color(0xFFE7000B);
+        bgColor = const Color(0xFFE7000B).withValues(alpha: 0.08);
+        iconData = Icons.error_outline;
+      case MaintenancePriority.medium:
+        pillColor = const Color(0xFFF59E0B);
+        bgColor = const Color(0xFFF59E0B).withValues(alpha: 0.08);
+        iconData = Icons.warning_amber_outlined;
+      case MaintenancePriority.low:
+        pillColor = const Color(0xFF22C55E);
+        bgColor = const Color(0xFF22C55E).withValues(alpha: 0.08);
+        iconData = Icons.info_outline;
+    }
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(100.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(iconData, size: 16.w, color: pillColor),
+          4.horizontalSpace,
+          Text(priority.label, style: AppTextStyleSU.semiBold14(pillColor)),
         ],
       ),
     );
@@ -253,4 +730,3 @@ class MaintenanceCurrentStayScreen extends StatelessWidget {
     );
   }
 }
-
