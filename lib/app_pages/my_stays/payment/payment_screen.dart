@@ -1,0 +1,825 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_method_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+
+class PaymentScreen extends StatefulWidget {
+  final List<PayableItem> items;
+  final String dueDate;
+  final double walletBalance;
+  final String referenceId;
+  final String leaseNo;
+  final DateTime postedAt;
+  final PaymentSuccessCallback onComplete;
+
+  const PaymentScreen({
+    super.key,
+    required this.items,
+    required this.onComplete,
+    this.dueDate = "Dec 31, 2025",
+    this.walletBalance = 2400,
+    this.referenceId = "#71d99721f54a",
+    this.leaseNo = "87654321",
+    required this.postedAt,
+  });
+
+  bool get isSingle => items.length == 1;
+
+  @override
+  State<PaymentScreen> createState() => _PaymentScreenState();
+}
+
+class _PaymentScreenState extends State<PaymentScreen> {
+  late final List<PayableItem> _items;
+  final Map<String, FocusNode> _focusNodes = {};
+  final Map<String, TextEditingController> _controllers = {};
+  String? _editingId;
+  bool _includeWallet = false;
+  bool _showAmountUpdatedToast = false;
+
+  static const Color _bgPaymentDue = Color(0xFFF7F9FC);
+
+  @override
+  void initState() {
+    super.initState();
+    _items = widget.items;
+    for (final item in _items) {
+      final node = FocusNode();
+      node.addListener(() {
+        if (!node.hasFocus && _editingId == item.id) {
+          setState(() => _editingId = null);
+        }
+      });
+      _focusNodes[item.id] = node;
+      _controllers[item.id] = TextEditingController(
+        text: _formatRaw(item.amount),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final n in _focusNodes.values) {
+      n.dispose();
+    }
+    for (final c in _controllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  String _formatRaw(double v) =>
+      v == v.roundToDouble() ? v.toStringAsFixed(2) : v.toStringAsFixed(2);
+
+  String _money(double v) {
+    final fixed = v.toStringAsFixed(2);
+    final parts = fixed.split('.');
+    final whole = parts[0].replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+      (m) => '${m[1]},',
+    );
+    return "\$$whole.${parts[1]}";
+  }
+
+  double get _selectedTotal =>
+      _items.where((i) => i.selected).fold(0.0, (sum, i) => sum + i.amount);
+
+  double get _walletApplied =>
+      _includeWallet
+          ? (_selectedTotal < widget.walletBalance
+              ? _selectedTotal
+              : widget.walletBalance)
+          : 0;
+
+  double get _payable {
+    final v = _selectedTotal - _walletApplied;
+    return v < 0 ? 0 : v;
+  }
+
+  void _startEdit(PayableItem item) {
+    setState(() {
+      _editingId = item.id;
+      _controllers[item.id]!.text = _formatRaw(item.amount);
+    });
+    Future.delayed(const Duration(milliseconds: 50), () {
+      _focusNodes[item.id]?.requestFocus();
+    });
+  }
+
+  void _confirmEdit(PayableItem item) {
+    final raw = _controllers[item.id]!.text.replaceAll(',', '').trim();
+    final parsed = double.tryParse(raw);
+    if (parsed != null && parsed >= 0) {
+      setState(() {
+        item.amount = parsed;
+        _editingId = null;
+        _showAmountUpdatedToast = true;
+      });
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _showAmountUpdatedToast = false);
+      });
+    } else {
+      setState(() => _editingId = null);
+    }
+    FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  void _resetAmounts() {
+    setState(() {
+      for (final item in _items) {
+        item.amount = item.originalAmount;
+        _controllers[item.id]!.text = _formatRaw(item.amount);
+      }
+      _editingId = null;
+    });
+  }
+
+  void _onPay() {
+    final breakdown = _items
+        .where((i) => i.selected)
+        .map((i) => BreakdownItem(label: i.label, amount: i.amount))
+        .toList();
+    if (_payable <= 0 && _includeWallet) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'payment_flow'),
+          builder: (_) => PaymentSuccessScreen(
+            paidAmount: _selectedTotal,
+            breakdown: breakdown,
+            paymentMethod: "Wallet",
+            onDone: widget.onComplete,
+          ),
+        ),
+      );
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'payment_flow'),
+        builder: (_) => PaymentMethodScreen(
+          payableAmount: _payable,
+          breakdown: breakdown,
+          onComplete: widget.onComplete,
+        ),
+      ),
+    );
+  }
+
+  bool get _anyAmountEdited => _items.any((i) => i.amount != i.originalAmount);
+
+  @override
+  Widget build(BuildContext context) {
+    final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
+    return Scaffold(
+      backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: true,
+      appBar: CommonAppbar(
+        titleWidget: Text(
+          "Payment",
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+      ),
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _topBlock(),
+                      if (widget.isSingle) _singleSummary() else _multiList(),
+                    ],
+                  ),
+                ),
+              ),
+              if (!keyboardOpen) _bottomCta(),
+              if (keyboardOpen) _keyboardNextBar(),
+            ],
+          ),
+          if (_showAmountUpdatedToast)
+            Positioned(
+              left: 16.w,
+              right: 16.w,
+              bottom:
+                  keyboardOpen
+                      ? MediaQuery.of(context).viewInsets.bottom + 60.h
+                      : 108.h,
+              child: _toast("Amount updated"),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _topBlock() {
+    return Container(
+      width: double.infinity,
+      color: _bgPaymentDue,
+      padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 16.h),
+      child: Column(
+        children: [if (widget.isSingle) ..._singleHero() else ..._multiHero()],
+      ),
+    );
+  }
+
+  List<Widget> _singleHero() {
+    final item = _items.first;
+    final isEditing = _editingId == item.id;
+    final modified = item.amount != item.originalAmount;
+    return [
+      Text(
+        item.label,
+        style: AppTextStyleSU.semiBold18(AppColors.subTextColor),
+      ),
+      12.verticalSpace,
+      if (isEditing)
+        _heroAmountField(item)
+      else
+        Text(
+          _money(item.amount),
+          style: TextStyle(
+            fontFamily: 'Helvetica',
+            fontWeight: FontWeight.w400,
+            fontSize: 38.sp,
+            color: AppColors.primaryText,
+            letterSpacing: -0.32,
+            height: 1.2,
+          ),
+        ),
+      16.verticalSpace,
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (modified && !isEditing) ...[_refreshButton(), 8.horizontalSpace],
+          GestureDetector(
+            onTap: () {
+              if (isEditing) {
+                _confirmEdit(item);
+              } else {
+                _startEdit(item);
+              }
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              child: Text(
+                isEditing ? "Confirm" : "Edit Amount",
+                style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+              ),
+            ),
+          ),
+        ],
+      ),
+      8.verticalSpace,
+      Text(
+        "Due by ${widget.dueDate}",
+        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+      ),
+    ];
+  }
+
+  Widget _heroAmountField(PayableItem item) {
+    return Center(
+      child: Container(
+        height: 56.h,
+        width: 220.w,
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: const Color(0xFF9AA2B0), width: 1.5),
+          borderRadius: BorderRadius.circular(8.r),
+        ),
+        child: Row(
+          children: [
+            Text(
+              "\$",
+              style: TextStyle(
+                fontSize: 38.sp,
+                color: AppColors.primaryText,
+                height: 1.2,
+              ),
+            ),
+            4.horizontalSpace,
+            Expanded(
+              child: TextField(
+                controller: _controllers[item.id],
+                focusNode: _focusNodes[item.id],
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                textAlign: TextAlign.left,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                ],
+                style: TextStyle(
+                  fontFamily: 'Helvetica',
+                  fontSize: 38.sp,
+                  color: AppColors.primaryText,
+                  height: 1.2,
+                ),
+                cursorColor: AppColors.primaryText,
+                cursorWidth: 1,
+                decoration: const InputDecoration(
+                  isCollapsed: true,
+                  border: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                ),
+                onSubmitted: (_) => _confirmEdit(item),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _refreshButton() {
+    return GestureDetector(
+      onTap: _resetAmounts,
+      behavior: HitTestBehavior.opaque,
+      child: SvgPicture.string('''
+<svg width="40" height="36" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="40" height="36" rx="8" fill="white"/>
+<path d="M11.667 16.3333C11.667 16.3333 13.3378 14.0568 14.6952 12.6985C16.0526 11.3402 17.9283 10.5 20.0003 10.5C24.1425 10.5 27.5003 13.8579 27.5003 18C27.5003 22.1421 24.1425 25.5 20.0003 25.5C16.5811 25.5 13.6963 23.2119 12.7935 20.0833M11.667 16.3333V11.3333M11.667 16.3333H16.667" stroke="#6E7787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''),
+    );
+  }
+
+  List<Widget> _multiHero() {
+    return [
+      Text(
+        "Total Due",
+        style: AppTextStyleSU.semiBold18(AppColors.subTextColor),
+      ),
+      16.verticalSpace,
+      Text(
+        _money(_items.fold<double>(0, (s, i) => s + i.originalAmount)),
+        style: TextStyle(
+          fontFamily: 'Helvetica',
+          fontWeight: FontWeight.w400,
+          fontSize: 38.sp,
+          color: AppColors.primaryText,
+          letterSpacing: -0.32,
+          height: 1.2,
+        ),
+      ),
+      16.verticalSpace,
+      Text(
+        "Due by ${widget.dueDate}",
+        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+      ),
+    ];
+  }
+
+  Widget _singleSummary() {
+    final item = _items.first;
+    return Padding(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          24.verticalSpace,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Text(
+              "Summary",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+            ),
+          ),
+          _summaryRow(
+            label: "Type",
+            valueWidget: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  item.label,
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+                8.horizontalSpace,
+                Icon(
+                  Icons.info_outline,
+                  size: 20.w,
+                  color: AppColors.subTextColor,
+                ),
+              ],
+            ),
+          ),
+          _summaryRow(label: "Lease no.", value: widget.leaseNo),
+          _summaryRow(
+            label: "Reference ID",
+            valueWidget: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  widget.referenceId,
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+                8.horizontalSpace,
+                Icon(
+                  Icons.copy_outlined,
+                  size: 18.w,
+                  color: AppColors.primaryText,
+                ),
+              ],
+            ),
+          ),
+          _summaryRow(
+            label: "Posted",
+            value: _formatPostedDate(widget.postedAt),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _formatPostedDate(DateTime d) {
+    const months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    final hour = d.hour == 0 ? 12 : (d.hour > 12 ? d.hour - 12 : d.hour);
+    final ap = d.hour >= 12 ? "PM" : "AM";
+    final mm = d.minute.toString().padLeft(2, '0');
+    return "${months[d.month - 1]} ${d.day}, ${d.year} | "
+        "${hour.toString().padLeft(2, '0')}:$mm $ap";
+  }
+
+  Widget _summaryRow({
+    required String label,
+    String? value,
+    Widget? valueWidget,
+  }) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: AppTextStyleSU.regular18(AppColors.subTextColor),
+            ),
+          ),
+          if (valueWidget != null)
+            valueWidget
+          else
+            Text(
+              value ?? "",
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _multiList() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      child: Column(
+        children: [
+          ..._items.map(_multiItemRow),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+            child: Container(height: 1, color: AppColors.fieldBorderColor),
+          ),
+          _walletInlineRow(
+            "Total",
+            _money(_selectedTotal),
+            valueColor: AppColors.primaryText,
+          ),
+          if (_includeWallet)
+            _walletInlineRow(
+              "Wallet balance",
+              "- ${_money(_walletApplied)}",
+              valueColor: const Color(0xFF5EA500),
+            ),
+          _multiActionButtons(),
+        ],
+      ),
+    );
+  }
+
+  Widget _walletInlineRow(
+    String label,
+    String value, {
+    required Color valueColor,
+  }) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(52.w, 10.h, 16.w, 10.h),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: AppTextStyleSU.regular16(AppColors.subTextColor),
+            ),
+          ),
+          Text(value, style: AppTextStyleSU.regular16(valueColor)),
+        ],
+      ),
+    );
+  }
+
+  Widget _multiActionButtons() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (_anyAmountEdited) ...[
+            GestureDetector(
+              onTap: _resetAmounts,
+              behavior: HitTestBehavior.opaque,
+              child: SvgPicture.string('''
+<svg width="40" height="36" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="40" height="36" rx="8" fill="#F6F7F8"/>
+<path d="M11.6665 16.3333C11.6665 16.3333 13.3373 14.0568 14.6947 12.6985C16.0521 11.3402 17.9278 10.5 19.9998 10.5C24.142 10.5 27.4998 13.8579 27.4998 18C27.4998 22.1421 24.142 25.5 19.9998 25.5C16.5806 25.5 13.6958 23.2119 12.793 20.0833M11.6665 16.3333V11.3333M11.6665 16.3333H16.6665" stroke="#6E7787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''),
+            ),
+            8.horizontalSpace,
+          ],
+          GestureDetector(
+            onTap: () {
+              final first = _items.firstWhere(
+                (i) => i.selected,
+                orElse: () => _items.first,
+              );
+              _startEdit(first);
+            },
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              child: Text(
+                "Edit Amount",
+                style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _multiItemRow(PayableItem item) {
+    final isEditing = _editingId == item.id;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          GestureDetector(
+            onTap: () => setState(() => item.selected = !item.selected),
+            child: _checkbox(item.selected),
+          ),
+          16.horizontalSpace,
+          Expanded(
+            child: Text(
+              item.label,
+              style: AppTextStyleSU.regular16(AppColors.subTextColor),
+            ),
+          ),
+          if (isEditing)
+            _inlineAmountField(item)
+          else
+            GestureDetector(
+              onTap: () => _startEdit(item),
+              behavior: HitTestBehavior.opaque,
+              child: Text(
+                _money(item.amount),
+                style: AppTextStyleSU.regular16(AppColors.primaryText),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _inlineAmountField(PayableItem item) {
+    return Container(
+      width: 96.w,
+      padding: EdgeInsets.only(left: 4.w, right: 4.w, bottom: 2.h),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0xFF9AA2B0), width: 1)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("\$", style: AppTextStyleSU.regular16(AppColors.primaryText)),
+          2.horizontalSpace,
+          Expanded(
+            child: TextField(
+              controller: _controllers[item.id],
+              focusNode: _focusNodes[item.id],
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              textAlign: TextAlign.right,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+              ],
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+              cursorColor: AppColors.primaryText,
+              cursorWidth: 1,
+              decoration: const InputDecoration(
+                isCollapsed: true,
+                border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
+              ),
+              onSubmitted: (_) => _confirmEdit(item),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _checkbox(bool selected) {
+    return Container(
+      width: 20.w,
+      height: 20.w,
+      decoration: BoxDecoration(
+        color: selected ? AppColors.primaryText : Colors.white,
+        borderRadius: BorderRadius.circular(4.r),
+        border: Border.all(
+          color: selected ? AppColors.primaryText : AppColors.subTextColor,
+          width: 1.5,
+        ),
+      ),
+      child:
+          selected ? Icon(Icons.check, size: 14.w, color: Colors.white) : null,
+    );
+  }
+
+  Widget _bottomCta() {
+    return Container(
+      color: Colors.white,
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                GestureDetector(
+                  onTap: () => setState(() => _includeWallet = !_includeWallet),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 8.h,
+                    ),
+                    child: _checkbox(_includeWallet),
+                  ),
+                ),
+                12.horizontalSpace,
+                Expanded(
+                  child: Text(
+                    "Include Wallet balance",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ),
+                Text(
+                  _money(widget.walletBalance),
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+              ],
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 4.w),
+              child: Text(
+                "Your Wallet covers the whole amount",
+                style: AppTextStyleSU.regular14(
+                  AppColors.subTextColor,
+                ).copyWith(height: 19.6 / 14),
+              ),
+            ),
+            16.verticalSpace,
+            GestureDetector(
+              onTap: _onPay,
+              child: Container(
+                height: 50.h,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.newPrimaryColor,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Text(
+                  "Pay ${_money(_payable)}",
+                  style: AppTextStyleSU.semiBold18(Colors.white),
+                ),
+              ),
+            ),
+            12.verticalSpace,
+          ],
+        ),
+      ),
+    );
+  }
+
+  PayableItem? _nextEditableItem(PayableItem current) {
+    final idx = _items.indexOf(current);
+    for (int i = idx + 1; i < _items.length; i++) {
+      if (_items[i].selected) return _items[i];
+    }
+    return null;
+  }
+
+  void _saveEdit(PayableItem item) {
+    final raw = _controllers[item.id]!.text.replaceAll(',', '').trim();
+    final parsed = double.tryParse(raw);
+    if (parsed != null && parsed >= 0) {
+      item.amount = parsed;
+      _showAmountUpdatedToast = true;
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _showAmountUpdatedToast = false);
+      });
+    }
+  }
+
+  void _onKeyboardNext() {
+    final id = _editingId;
+    if (id == null) return;
+    final current = _items.firstWhere((i) => i.id == id);
+    _saveEdit(current);
+    final next = _nextEditableItem(current);
+    if (next != null) {
+      setState(() {
+        _editingId = next.id;
+        _controllers[next.id]!.text = _formatRaw(next.amount);
+      });
+      _focusNodes[next.id]?.requestFocus();
+    } else {
+      setState(() => _editingId = null);
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+  }
+
+  Widget _keyboardNextBar() {
+    final id = _editingId;
+    final hasNext =
+        id != null &&
+        _nextEditableItem(_items.firstWhere((i) => i.id == id)) != null;
+    return Container(
+      color: Colors.white,
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          GestureDetector(
+            onTap: _onKeyboardNext,
+            child: Container(
+              height: 36.h,
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.newPrimaryColor,
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Text(
+                hasNext ? "Next" : "Done",
+                style: AppTextStyleSU.semiBold16(Colors.white),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _toast(String text) {
+    return Center(
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: AppColors.primaryColor.withValues(alpha: 0.5),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Text(text, style: AppTextStyleSU.regular14(Colors.white)),
+      ),
+    );
+  }
+}

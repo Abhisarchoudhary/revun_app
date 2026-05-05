@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
@@ -21,6 +22,13 @@ class OfferReservationView extends StatefulWidget {
   final Offer offer;
 
   const OfferReservationView(this.offer, {super.key});
+
+  static final String name = "OfferReservationView";
+
+  static route(Offer offer) => MaterialPageRoute(
+    builder: (context) => OfferReservationView(offer),
+    settings: RouteSettings(name: OfferReservationView.name),
+  );
 
   @override
   State<OfferReservationView> createState() => _OfferReservationViewState();
@@ -968,14 +976,19 @@ class _OfferReservationViewState extends State<OfferReservationView> {
           title: "Inspection Report",
         ),
         8.verticalSpace,
-        _buildActionItemRow(
-          icon:
-              '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        GestureDetector(
+          onTap: () {
+            Navigator.push(context, KeysAccessView.route());
+          },
+          child: _buildActionItemRow(
+            icon:
+                '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M9.33324 2.66675C7.8653 2.6663 6.43826 3.15037 5.27355 4.04383C4.10883 4.93728 3.27157 6.19018 2.89167 7.60811C2.51178 9.02603 2.61049 10.5297 3.1725 11.8858C3.73451 13.2419 4.72838 14.3746 5.9999 15.1081V23.7907C5.9999 24.8814 5.9999 25.4254 6.20257 25.9161C6.40524 26.4054 6.7919 26.7907 7.56257 27.5627L9.33324 29.3334L12.1439 26.5227C12.2732 26.3934 12.3386 26.3281 12.3919 26.2574C12.5332 26.0728 12.6237 25.8545 12.6546 25.6241C12.6666 25.5361 12.6666 25.4441 12.6666 25.2614C12.6666 25.1134 12.6666 25.0387 12.6586 24.9667C12.6378 24.7778 12.5769 24.5955 12.4799 24.4321C12.4275 24.349 12.3705 24.2689 12.3092 24.1921L10.6666 22.0001L11.5999 20.7561C12.1279 20.0507 12.3932 19.6987 12.5292 19.2881C12.6666 18.8774 12.6666 18.4374 12.6666 17.5547V15.1081C13.9381 14.3746 14.932 13.2419 15.494 11.8858C16.056 10.5297 16.1547 9.02603 15.7748 7.60811C15.3949 6.19018 14.5576 4.93728 13.3929 4.04383C12.2282 3.15037 10.8012 2.6663 9.33324 2.66675Z" stroke="#001D3D" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M9.33325 9.3335H9.34525" stroke="#001D3D" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M17.3333 18.6667H25.3333C26.5759 18.6667 27.1973 18.6667 27.6866 18.8694C28.0103 19.0034 28.3045 19.1999 28.5523 19.4477C28.8001 19.6955 28.9966 19.9897 29.1306 20.3134C29.3333 20.8027 29.3333 21.4241 29.3333 22.6667C29.3333 23.9094 29.3333 24.5307 29.1306 25.0201C28.9966 25.3438 28.8001 25.638 28.5523 25.8858C28.3045 26.1336 28.0103 26.3301 27.6866 26.4641C27.1973 26.6667 26.5759 26.6667 25.3333 26.6667H17.3333M19.9999 6.66675H25.3333C26.5759 6.66675 27.1973 6.66675 27.6866 6.86941C28.0103 7.00343 28.3045 7.19994 28.5523 7.44771C28.8001 7.69548 28.9966 7.98966 29.1306 8.31341C29.3333 8.80275 29.3333 9.42408 29.3333 10.6667C29.3333 11.9094 29.3333 12.5307 29.1306 13.0201C28.9966 13.3438 28.8001 13.638 28.5523 13.8858C28.3045 14.1336 28.0103 14.3301 27.6866 14.4641C27.1973 14.6667 26.5759 14.6667 25.3333 14.6667H19.9999" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round"/>
 </svg>''',
-          title: "Keys Access",
+            title: "Keys Access",
+          ),
         ),
         8.verticalSpace,
         _buildActionItemRow(
@@ -993,27 +1006,24 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   }
 
   Widget _buildActionItemRow({required String icon, required String title}) {
-    return InkResponse(
-      onTap: () {},
-      child: Row(
-        children: [
-          SizedBox(
-            width: 50.w,
-            height: 50.h,
-            child: Center(
-              child: SvgPicture.string(icon, width: 32.w, height: 32.h),
-            ),
+    return Row(
+      children: [
+        SizedBox(
+          width: 50.w,
+          height: 50.h,
+          child: Center(
+            child: SvgPicture.string(icon, width: 32.w, height: 32.h),
           ),
-          12.horizontalSpace,
-          Expanded(
-            child: Text(
-              title,
-              style: AppTextStyleSU.regular18(AppColors.primaryText),
-            ),
+        ),
+        12.horizontalSpace,
+        Expanded(
+          child: Text(
+            title,
+            style: AppTextStyleSU.regular18(AppColors.primaryText),
           ),
-          SvgIcon(assetPath: ImagePath.arrowRightIcon, height: 10, width: 5),
-        ],
-      ),
+        ),
+        SvgIcon(assetPath: ImagePath.arrowRightIcon, height: 10, width: 5),
+      ],
     );
   }
 

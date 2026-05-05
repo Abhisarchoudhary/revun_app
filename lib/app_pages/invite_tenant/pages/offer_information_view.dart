@@ -11,6 +11,7 @@ import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_o
 import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
 import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
 import 'package:rypm_app/app_pages/my_stays/give_notice/legal_notices_view.dart';
+import 'package:rypm_app/app_pages/my_stays/services/utility_document_upload_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/lease_agreement_status.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_overview_screen.dart';
@@ -884,25 +885,37 @@ class _OfferInformationViewState extends State<OfferInformationView>
           icon: SvgPicture.asset(ImagePath.electricityIcon),
           title: "Electricity",
           showRequired: true,
-          onTap: () {},
+          onTap: () => Navigator.push(
+            context,
+            UtilityDocumentUploadScreen.route(UtilityType.electricity),
+          ),
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitWaterIcon),
           title: "Water",
           showRequired: true,
-          onTap: () {},
+          onTap: () => Navigator.push(
+            context,
+            UtilityDocumentUploadScreen.route(UtilityType.water),
+          ),
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitGasIcon),
           title: "Gas",
           showRequired: true,
-          onTap: () {},
+          onTap: () => Navigator.push(
+            context,
+            UtilityDocumentUploadScreen.route(UtilityType.gas),
+          ),
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
           title: "Hot Water Tank",
           showRequired: true,
-          onTap: () {},
+          onTap: () => Navigator.push(
+            context,
+            UtilityDocumentUploadScreen.route(UtilityType.hotWaterTank),
+          ),
         ),
       ],
     ),
@@ -1337,41 +1350,38 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             if (result) {
                               Navigator.pushAndRemoveUntil(
                                 context,
-                                MaterialPageRoute(
-                                  builder:
-                                      (context) => OfferReservationView(
-                                        Offer(
-                                          id:
-                                              "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                          createdAt: DateTime.parse(
-                                            "2026-01-16T13:06:41.298Z",
-                                          ),
-                                          moveInDate: DateTime.parse(
-                                            "2026-01-16T13:06:41.298Z",
-                                          ),
-                                          expiresIn: "",
-                                          status:
-                                              OfferStatus.declined
-                                                  .getFormattedStatus(),
-                                          agentId:
-                                              "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                          propertyId:
-                                              "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                          offerAmount: 1650,
-                                          property: Property(
-                                            id:
-                                                "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                            name:
-                                                "Remembrance Road, Brampton, ON L7A 0G1",
-                                            address: "Remembrance Road",
-                                            latitude: "43.6969828",
-                                            longitude: "-79.8499702",
-                                            thumbnailImage: null,
-                                            city: "Brampton",
-                                            isTaskScheduled: false,
-                                          ),
-                                        ),
-                                      ),
+                                OfferReservationView.route(
+                                  Offer(
+                                    id:
+                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                    createdAt: DateTime.parse(
+                                      "2026-01-16T13:06:41.298Z",
+                                    ),
+                                    moveInDate: DateTime.parse(
+                                      "2026-01-16T13:06:41.298Z",
+                                    ),
+                                    expiresIn: "",
+                                    status:
+                                        OfferStatus.declined
+                                            .getFormattedStatus(),
+                                    agentId:
+                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                    propertyId:
+                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                    offerAmount: 1650,
+                                    property: Property(
+                                      id:
+                                          "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      name:
+                                          "Remembrance Road, Brampton, ON L7A 0G1",
+                                      address: "Remembrance Road",
+                                      latitude: "43.6969828",
+                                      longitude: "-79.8499702",
+                                      thumbnailImage: null,
+                                      city: "Brampton",
+                                      isTaskScheduled: false,
+                                    ),
+                                  ),
                                 ),
                                 (route) =>
                                     route.settings.name ==

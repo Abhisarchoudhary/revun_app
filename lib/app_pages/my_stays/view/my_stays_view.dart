@@ -163,6 +163,26 @@ class _MyStaysViewState extends State<MyStaysView>
         isTaskScheduled: false,
       ),
     ),
+    Offer(
+      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      expiresIn: "August 15, 2026",
+      status: OfferStatus.counterNoticeGiven.getFormattedStatus(),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      offerAmount: 1650,
+      property: Property(
+        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+        name: "Remembrance Road, Brampton, ON L7A 0G1",
+        address: "Remembrance Road",
+        latitude: "43.6969828",
+        longitude: "-79.8499702",
+        thumbnailImage: null,
+        city: "Brampton",
+        isTaskScheduled: false,
+      ),
+    ),
   ];
 
   @override
@@ -240,9 +260,7 @@ class _MyStaysViewState extends State<MyStaysView>
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => OfferReservationView(offers[index]),
-            ),
+            OfferReservationView.route(offers[index]),
           );
         },
         child: _offerView(offers[index]),
@@ -262,9 +280,7 @@ class _MyStaysViewState extends State<MyStaysView>
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => OfferReservationView(offers[index]),
-            ),
+            OfferReservationView.route(offers[index]),
           );
         },
         child: Container(

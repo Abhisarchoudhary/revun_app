@@ -15,11 +15,13 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 class NoticeTermsView extends StatefulWidget {
   final NoticeType noticeType;
   final DateTime terminationDate;
+  final void Function(BuildContext)? onSign;
 
   const NoticeTermsView({
     super.key,
     required this.noticeType,
     required this.terminationDate,
+    this.onSign,
   });
 
   @override
@@ -84,6 +86,10 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                         showSteps: false,
                         onSubmit: (String signature) {
                           if (!mounted) return;
+                          if (widget.onSign != null) {
+                            widget.onSign!(context);
+                            return;
+                          }
                           Navigator.push(
                             context,
                             MaterialPageRoute(

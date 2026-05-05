@@ -1,0 +1,664 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/my_stays/services/utility_camera_view.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
+import 'package:rypm_app/utils/storage.dart';
+import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+
+enum UtilityType { electricity, water, gas, hotWaterTank }
+
+class UtilityDocumentUploadScreen extends StatefulWidget {
+  final UtilityType utilityType;
+
+  const UtilityDocumentUploadScreen({super.key, required this.utilityType});
+
+  static Route route(UtilityType utilityType) => MaterialPageRoute(
+    builder: (_) => UtilityDocumentUploadScreen(utilityType: utilityType),
+    settings: const RouteSettings(name: '/utility_document_upload_screen'),
+  );
+
+  @override
+  State<UtilityDocumentUploadScreen> createState() =>
+      _UtilityDocumentUploadScreenState();
+}
+
+class _UtilityDocumentUploadScreenState
+    extends State<UtilityDocumentUploadScreen> {
+  bool _isExpanded = false;
+  String? _documentPath;
+
+  String get _title {
+    switch (widget.utilityType) {
+      case UtilityType.electricity:
+        return 'Electricity';
+      case UtilityType.water:
+        return 'Water';
+      case UtilityType.gas:
+        return 'Gas';
+      case UtilityType.hotWaterTank:
+        return 'Hot water tank';
+    }
+  }
+
+  String get _docNoun {
+    switch (widget.utilityType) {
+      case UtilityType.electricity:
+        return 'Electricity document';
+      case UtilityType.water:
+        return 'Water document';
+      case UtilityType.gas:
+        return 'Gas document';
+      case UtilityType.hotWaterTank:
+        return 'Hot water tank document';
+    }
+  }
+
+  String get _sampleImage {
+    switch (widget.utilityType) {
+      case UtilityType.electricity:
+        return "assets/images/electricity_bill.png";
+      case UtilityType.water:
+        return "assets/images/water_bill.png";
+      case UtilityType.gas:
+        return "assets/images/gas_bill.png";
+      case UtilityType.hotWaterTank:
+        return "assets/images/hot_water_tank_bill.png";
+    }
+  }
+
+  String get _mustIncludeText {
+    switch (widget.utilityType) {
+      case UtilityType.electricity:
+        return 'Account holder name, service address, billing period, '
+            'meter readings, and total amount due. Document must be issued '
+            'by your electricity provider and dated within the last 60 days.';
+      case UtilityType.water:
+        return 'Account holder name, service address, billing period, '
+            'water consumption, and total amount due. Document must be '
+            'issued by your municipal water authority and dated within '
+            'the last 60 days.';
+      case UtilityType.gas:
+        return 'Account holder name, service address, billing period, gas '
+            'consumption, and total amount due. Document must be issued '
+            'by your gas provider and dated within the last 60 days.';
+      case UtilityType.hotWaterTank:
+        return 'Account holder name, service address, rental or service '
+            'period, equipment details, and total amount due. Document '
+            'must be issued by your hot water tank provider and dated '
+            'within the last 60 days.';
+    }
+  }
+
+  Future<void> _pickDocument() async {
+    final path = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (_) => UtilityCameraView(title: _title)),
+    );
+    if (!mounted) return;
+    if (path == null || path.isEmpty) return;
+    setState(() => _documentPath = path);
+  }
+
+  void _handleReplace() {
+    const replaceConfirmSvg =
+        '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.75 6.75H7.75C6.68913 6.75 5.67172 7.17143 4.92157 7.92157C4.17143 8.67172 3.75 9.68913 3.75 10.75V12.75M19.75 11.75V13.75C19.75 14.8109 19.3286 15.8283 18.5784 16.5784C17.8283 17.3286 16.8109 17.75 15.75 17.75H3.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.75 9.75L19.75 6.75L16.75 3.75M6.75 14.75L3.75 17.75L6.75 20.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+    showDialog(
+      context: context,
+      builder: (dialogContext) => BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+        child: Dialog(
+          insetPadding: EdgeInsets.symmetric(horizontal: 16.h),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24.r),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(20.w),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Replace This Item?',
+                  style: AppTextStyleSU.semiBold20(AppColors.textBlackColor),
+                  textAlign: TextAlign.center,
+                ),
+                24.verticalSpace,
+                Text(
+                  'Are you sure you want to replace this item?',
+                  style: AppTextStyleSU.regular16(AppColors.textBlackColor),
+                  textAlign: TextAlign.center,
+                ),
+                21.verticalSpace,
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Navigator.pop(dialogContext),
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 20.w,
+                            vertical: 16.h,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                        ),
+                        child: Text(
+                          'Cancel',
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                      ),
+                    ),
+                    12.horizontalSpace,
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.pop(dialogContext);
+                          _pickDocument();
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 20.w,
+                            vertical: 16.h,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          foregroundColor: AppColors.primaryColor,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SvgPicture.string(
+                              replaceConfirmSvg,
+                              height: 24.h,
+                              width: 24.w,
+                              colorFilter: const ColorFilter.mode(
+                                AppColors.primaryColor,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            8.horizontalSpace,
+                            Text(
+                              'Replace',
+                              style: AppTextStyleSU.semiBold18(
+                                AppColors.primaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showSamplePreview() {
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.6),
+      builder:
+          (_) => Dialog(
+            backgroundColor: Colors.transparent,
+            insetPadding: EdgeInsets.all(16.w),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16.r),
+              child: Image.asset(_sampleImage, fit: BoxFit.contain),
+            ),
+          ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasDocument = _documentPath != null && _documentPath!.isNotEmpty;
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(title: _title),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            12.verticalSpace,
+            _buildSamplePreview(),
+            16.verticalSpace,
+            _buildInstructions(),
+            8.verticalSpace,
+            _buildReadMoreToggle(),
+            32.verticalSpace,
+            _buildUploadCard(hasDocument),
+            16.verticalSpace,
+            _buildActionButtons(hasDocument),
+            24.verticalSpace,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSamplePreview() {
+    return GestureDetector(
+      onTap: _showSamplePreview,
+      child: Container(
+        height: 200.h,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: AppColors.activeBorderColor, width: 1),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16.r),
+          child: Stack(
+            children: [
+              Center(
+                child: Image.asset(
+                  _sampleImage,
+                  height: 200.h,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              Positioned(
+                top: 11.h,
+                right: 11.w,
+                child: Container(
+                  height: 40.h,
+                  width: 40.w,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.4),
+                    borderRadius: BorderRadius.circular(24.r),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24.r),
+                    child: BackdropFilter(
+                      filter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                      child: Center(
+                        child: SvgIcon(
+                          assetPath: ImagePath.expanded1,
+                          height: 20.h,
+                          width: 20.w,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInstructions() {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: RichText(
+        text: TextSpan(
+          style: AppTextStyleSU.regular16(
+            AppColors.primaryText,
+            textHeight: 24 / 16,
+          ),
+          children: [
+            const TextSpan(text: 'Please upload your '),
+            TextSpan(
+              text: _docNoun,
+              style: AppTextStyleSU.semiBold16(
+                AppColors.primaryText,
+                textHeight: 24 / 16,
+              ),
+            ),
+            const TextSpan(text: '.\nThis document must include: '),
+            TextSpan(text: _isExpanded ? _mustIncludeText : '...'),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildReadMoreToggle() {
+    return InkWell(
+      onTap: () => setState(() => _isExpanded = !_isExpanded),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 8.h),
+        child: Text(
+          _isExpanded ? 'Read less' : 'Read more',
+          style: AppTextStyleSU.regular16(
+            AppColors.primaryText,
+            isUnderline: true,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUploadCard(bool hasDocument) {
+    if (hasDocument) return _buildUploadedCard();
+    return GestureDetector(
+      onTap: _pickDocument,
+      child: Container(
+        width: 321.w,
+        height: 204.h,
+        decoration: BoxDecoration(
+          color: AppColors.fieldBorderColor.withValues(alpha: 0.4),
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+        ),
+        padding: EdgeInsets.all(16.w),
+        child: Stack(
+          children: [
+            Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                'Utility Statement',
+                style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+              ),
+            ),
+            Center(child: _buildPlaceholderContent()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUploadedCard() {
+    return SizedBox(
+      width: 321.w,
+      height: 204.h,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(14.227.r),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: AppColors.activeBorderColor, width: 1.5),
+            borderRadius: BorderRadius.circular(14.227.r),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned.fill(child: _buildUploadedContent()),
+              Positioned(
+                top: 10.5.h,
+                right: 10.5.w,
+                child: GestureDetector(
+                  onTap: _showUploadedPreview,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24.r),
+                    child: BackdropFilter(
+                      filter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                      child: Container(
+                        height: 40.h,
+                        width: 40.w,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.4),
+                          borderRadius: BorderRadius.circular(24.r),
+                        ),
+                        child: Center(
+                          child: SvgIcon(
+                            assetPath: ImagePath.expanded1,
+                            height: 20.h,
+                            width: 20.w,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 46.h,
+                child: ClipRect(
+                  child: BackdropFilter(
+                    filter: ui.ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                    child: Container(
+                      color: AppColors.primaryColor.withValues(alpha: 0.3),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        _title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyleSU.semiBold16(Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUploadedContent() {
+    final path = _documentPath!;
+    final ext = path.toLowerCase().split('.').last;
+    final isImage = ext == 'jpg' || ext == 'jpeg' || ext == 'png';
+    if (isImage) {
+      return Image.file(File(path), fit: BoxFit.cover);
+    }
+    return AbsorbPointer(
+      child: SfPdfViewer.file(
+        File(path),
+        canShowScrollHead: false,
+        canShowScrollStatus: false,
+        canShowPaginationDialog: false,
+        enableDoubleTapZooming: false,
+        interactionMode: PdfInteractionMode.pan,
+      ),
+    );
+  }
+
+  void _showUploadedPreview() {
+    final path = _documentPath;
+    if (path == null) return;
+    final ext = path.toLowerCase().split('.').last;
+    final isImage = ext == 'jpg' || ext == 'jpeg' || ext == 'png';
+    if (!isImage) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => Scaffold(
+            appBar: CommonAppbar(title: _title),
+            body: SfPdfViewer.file(File(path)),
+          ),
+        ),
+      );
+      return;
+    }
+    showDialog(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.6),
+      builder: (_) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.all(16.w),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16.r),
+          child: Image.file(File(path), fit: BoxFit.contain),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _handleDownload() async {
+    final path = _documentPath;
+    if (path == null) return;
+    final ext = path.toLowerCase().split('.').last;
+    final isImage = ext == 'jpg' || ext == 'jpeg' || ext == 'png';
+    try {
+      if (isImage) {
+        final saved = await DeviceStorage.saveDocumentToGallery(path);
+        if (!mounted) return;
+        ShowAppMessage.showToast(
+          saved ? 'Image saved to Photos' : 'Failed to save image',
+          type: saved ? ToastType.success : ToastType.error,
+        );
+      } else {
+        await Share.shareXFiles([XFile(path)], text: '$_title document');
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ShowAppMessage.showToast(
+        'Failed to download document',
+        type: ToastType.error,
+      );
+    }
+  }
+
+  Widget _buildPlaceholderContent() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SvgPicture.string(
+          '''<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.8091 31.9993H35.0472M19.8091 38.0946H41.1424M19.8091 44.1898H28.952M50.2853 47.2374V25.9041L35.0472 10.666H19.8091C18.1925 10.666 16.6422 11.3082 15.4991 12.4513C14.356 13.5943 13.7139 15.1447 13.7139 16.7613V47.2374C13.7139 48.854 14.356 50.4043 15.4991 51.5474C16.6422 52.6905 18.1925 53.3327 19.8091 53.3327H44.1901C45.8066 53.3327 47.357 52.6905 48.5 51.5474C49.6431 50.4043 50.2853 48.854 50.2853 47.2374Z" stroke="#001D3D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.0469 10.666V19.8089C35.0469 21.4254 35.6891 22.9758 36.8321 24.1189C37.9752 25.2619 39.5256 25.9041 41.1421 25.9041H50.285" stroke="#001D3D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+          height: 64.h,
+          width: 64.w,
+        ),
+        17.verticalSpace,
+        Text(
+          'Upload or scan Document',
+          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+        ),
+        8.verticalSpace,
+        Text(
+          'PDF, JPEG or PNG only',
+          style: AppTextStyleSU.regular16(AppColors.primaryText),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActionButtons(bool hasDocument) {
+    const replaceSvg =
+        '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.4583 5.625H6.45833C5.57428 5.625 4.72643 5.97619 4.10131 6.60131C3.47619 7.22643 3.125 8.07428 3.125 8.95833V10.625M16.4583 9.79167V11.4583C16.4583 12.3424 16.1071 13.1902 15.482 13.8154C14.8569 14.4405 14.0091 14.7917 13.125 14.7917H3.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.9583 8.125L16.4583 5.625L13.9583 3.125M5.625 12.2917L3.125 14.7917L5.625 17.2917" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+    const uploadSvg =
+        '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 16.2422C2.79401 15.435 2 14.0602 2 12.5C2 10.1564 3.79151 8.23129 6.07974 8.01937C6.54781 5.17213 9.02024 3 12 3C14.9798 3 17.4522 5.17213 17.9203 8.01937C20.2085 8.23129 22 10.1564 22 12.5C22 14.0602 21.206 15.435 20 16.2422M8 16L12 12M12 12L16 16M12 12V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+    const downloadSvg =
+        '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 16.2422C2.79401 15.435 2 14.0602 2 12.5C2 10.1564 3.79151 8.23129 6.07974 8.01937C6.54781 5.17213 9.02024 3 12 3C14.9798 3 17.4522 5.17213 17.9203 8.01937C20.2085 8.23129 22 10.1564 22 12.5C22 14.0602 21.206 15.435 20 16.2422M8 12L12 16M12 16L16 12M12 16V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+
+    return SizedBox(
+      width: 321.w,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _ActionButton(
+            label: 'Replace',
+            iconPath: replaceSvg,
+            color: hasDocument ? AppColors.primaryText : AppColors.lightText,
+            onTap: hasDocument ? _handleReplace : null,
+            isBold: false,
+          ),
+          if (hasDocument)
+            _ActionButton(
+              label: 'Download',
+              iconPath: downloadSvg,
+              color: AppColors.primaryText,
+              onTap: _handleDownload,
+              isBold: true,
+            )
+          else
+            _ActionButton(
+              label: 'Upload',
+              iconPath: uploadSvg,
+              color: AppColors.newPrimaryColor,
+              onTap: _pickDocument,
+              isBold: true,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  final String label;
+  final String iconPath;
+  final Color color;
+  final VoidCallback? onTap;
+  final bool isBold;
+
+  const _ActionButton({
+    required this.label,
+    required this.iconPath,
+    required this.color,
+    required this.onTap,
+    required this.isBold,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final effectiveColor = color;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        height: 50.h,
+        width: 153.w,
+        padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 13.h),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.string(
+              iconPath,
+              height: isBold ? 24.h : 20.h,
+              width: isBold ? 24.w : 20.w,
+              colorFilter: ColorFilter.mode(effectiveColor, BlendMode.srcIn),
+            ),
+            8.horizontalSpace,
+            Text(
+              label,
+              style:
+                  isBold
+                      ? AppTextStyleSU.semiBold18(effectiveColor)
+                      : AppTextStyleSU.regular18(effectiveColor),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

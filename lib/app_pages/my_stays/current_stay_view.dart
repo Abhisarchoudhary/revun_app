@@ -3,8 +3,11 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
+import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/offer_action_bottom_bar.dart';
 import 'package:rypm_app/app_pages/my_stays/give_notice/move_outnote_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/give_notice/n11_form_view.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
@@ -46,422 +49,458 @@ class _CurrentStayViewState extends State<CurrentStayView> {
 
   @override
   Widget build(BuildContext context) {
-    final isNoticeGiven =
-        widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus();
-
+    final bottomBar = _bottomNavigationBar();
     return Scaffold(
-      bottomNavigationBar: isNoticeGiven ? _buildSendReminderBar() : null,
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(0.r),
-                      child: Image.asset(
-                        ImagePath.propertyTempImage2,
-                        height: 320.h,
-                        width: double.infinity,
-                        fit: BoxFit.fill,
-                      ),
+      extendBody: true,
+      body: Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.only(bottom: bottomBar == null ? 0 : 120.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16.r),
                     ),
-                    Positioned(
-                      bottom: 0,
-                      child: ClipRRect(
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 10.h,
-                            ),
-                            width: getScreenWidth(),
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryColor.withValues(
-                                alpha: 0.3,
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(0.r),
+                          child: Image.asset(
+                            ImagePath.propertyTempImage2,
+                            height: 320.h,
+                            width: double.infinity,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 0,
+                          child: ClipRRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(
+                                sigmaX: 7.1,
+                                sigmaY: 7.1,
                               ),
-                            ),
-                            child: Row(
-                              children: [
-                                SvgPicture.string(
-                                  '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16.w,
+                                  vertical: 10.h,
+                                ),
+                                width: getScreenWidth(),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryColor.withValues(
+                                    alpha: 0.3,
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    SvgPicture.string(
+                                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3 11.99V14.5C3 17.8 3 19.45 4.025 20.475C5.05 21.5 6.7 21.5 10 21.5H14C17.3 21.5 18.95 21.5 19.975 20.475C21 19.45 21 17.8 21 14.5V11.99C21 10.308 21 9.468 20.644 8.74C20.288 8.012 19.624 7.496 18.298 6.464L16.298 4.909C14.233 3.303 13.2 2.5 12 2.5C10.8 2.5 9.767 3.303 7.702 4.909L5.702 6.464C4.375 7.496 3.712 8.012 3.356 8.74C3 9.468 3 10.308 3 11.99Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M14 15C14 14.4696 13.7893 13.9609 13.4142 13.5858C13.0391 13.2107 12.5304 13 12 13C11.4696 13 10.9609 13.2107 10.5858 13.5858C10.2107 13.9609 10 14.4696 10 15C10 15.5304 10.2107 16.0391 10.5858 16.4142C10.9609 16.7893 11.4696 17 12 17C12.5304 17 13.0391 16.7893 13.4142 16.4142C13.7893 16.0391 14 15.5304 14 15Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
 </svg>
 ''',
-                                ),
-                                4.horizontalSpace,
-                                Expanded(
-                                  child: Text(
-                                    widget.offer.property?.name ?? "",
-                                    style: AppTextStyleSU.regular18(
-                                      AppColors.textWhiteColor,
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
+                                    4.horizontalSpace,
+                                    Expanded(
+                                      child: Text(
+                                        widget.offer.property?.name ?? "",
+                                        style: AppTextStyleSU.regular18(
+                                          AppColors.textWhiteColor,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    8.verticalSpace,
+                                    _statusBadge(),
+                                  ],
                                 ),
-                                8.verticalSpace,
-                                _statusBadge(),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      left: 16,
-                      child: SafeArea(
-                        child: GestureDetector(
-                          onTap: () {
-                            NavigationService.goBack;
-                          },
-                          child: SvgPicture.string(
-                            '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        Positioned(
+                          top: 0,
+                          left: 16,
+                          child: SafeArea(
+                            child: GestureDetector(
+                              onTap: () {
+                                NavigationService.goBack;
+                              },
+                              child: SvgPicture.string(
+                                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M24.6667 17.3333L18 23.9999L24.6667 30.6666" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      right: 16,
-                      child: SafeArea(
-                        child: GestureDetector(
-                          onTap: () => _showMenu(context),
-                          child: SvgPicture.string(
-                            '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        Positioned(
+                          top: 0,
+                          right: 16,
+                          child: SafeArea(
+                            child: GestureDetector(
+                              onTap: () => _showMenu(context),
+                              child: SvgPicture.string(
+                                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M24 25C24.5523 25 25 24.5523 25 24C25 23.4477 24.5523 23 24 23C23.4477 23 23 23.4477 23 24C23 24.5523 23.4477 25 24 25Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M24 18C24.5523 18 25 17.5523 25 17C25 16.4477 24.5523 16 24 16C23.4477 16 23 16.4477 23 17C23 17.5523 23.4477 18 24 18Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M24 32C24.5523 32 25 31.5523 25 31C25 30.4477 24.5523 30 24 30C23.4477 30 23 30.4477 23 31C23 31.5523 23.4477 32 24 32Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-              32.verticalSpace,
-              Padding(
-                padding: EdgeInsets.only(left: 16.w, right: 16.w),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+                  ),
+                  32.verticalSpace,
+                  Padding(
+                    padding: EdgeInsets.only(left: 16.w, right: 16.w),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: InkResponse(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                OfferInformationView.route(
-                                  buttonShow: false,
-                                  status: widget.offer.status,
-                                ),
-                              );
-                            },
-                            child: Container(
-                              height: 112.h,
-                              padding: EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadiusGeometry.circular(16),
-                                border: Border.all(
-                                  width: 1.5,
-                                  color: AppColors.fieldBorderColor,
-                                ),
-                              ),
-                              child: Column(
-                                children: [
-                                  SvgPicture.string(
-                                    '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        Row(
+                          children: [
+                            Expanded(
+                              child: InkResponse(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    OfferInformationView.route(
+                                      buttonShow: false,
+                                      status: widget.offer.status,
+                                    ),
+                                  );
+                                },
+                                child: Container(
+                                  height: 112.h,
+                                  padding: EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadiusGeometry.circular(
+                                      16,
+                                    ),
+                                    border: Border.all(
+                                      width: 1.5,
+                                      color: AppColors.fieldBorderColor,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      SvgPicture.string(
+                                        '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M34.5 24.0008V18.0008C34.5 13.7588 34.5 11.6363 33.1815 10.3193C31.8645 8.99927 29.742 8.99927 25.5 8.99927H19.5C15.258 8.99927 13.1355 8.99927 11.8185 10.3193C10.5 11.6363 10.5 13.7588 10.5 17.9993V29.9993C10.5 34.2443 10.5 36.3653 11.8185 37.6823C13.1355 39.0008 15.258 39.0008 19.5 39.0008H22.5" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M16.5029 28.5015H22.5029M16.5029 22.5015H28.5029M27.7529 9.00146H17.2529C17.2529 11.1225 17.2529 12.183 17.9129 12.8415C18.5699 13.5015 19.6304 13.5015 21.7529 13.5015H23.2529C25.3739 13.5015 26.4344 13.5015 27.0929 12.8415C27.7529 12.183 27.7529 11.1225 27.7529 9.00146ZM29.6084 38.481L27.0029 39.0015L27.5234 36.396C27.6284 35.8665 27.8894 35.382 28.2719 35.001L34.3694 28.902C34.4962 28.775 34.6468 28.6742 34.8125 28.6055C34.9783 28.5367 35.156 28.5014 35.3354 28.5014C35.5149 28.5014 35.6926 28.5367 35.8583 28.6055C36.0241 28.6742 36.1746 28.775 36.3014 28.902L37.1024 29.703C37.2294 29.8297 37.3302 29.9803 37.3989 30.1461C37.4676 30.3118 37.503 30.4895 37.503 30.669C37.503 30.8484 37.4676 31.0261 37.3989 31.1919C37.3302 31.3576 37.2294 31.5082 37.1024 31.635L31.0049 37.7325C30.6248 38.116 30.1383 38.3767 29.6084 38.481Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
+                                      ),
+                                      8.verticalSpace,
+                                      Text(
+                                        "Lease Info",
+                                        style: AppTextStyleSU.regular14(
+                                          AppColors.primaryText,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  8.verticalSpace,
-                                  Text(
-                                    "Lease Info",
-                                    style: AppTextStyleSU.regular14(
-                                      AppColors.primaryText,
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        12.horizontalSpace,
-                        Expanded(
-                          child: InkResponse(
-                            onTap:
-                                () => NavigationService.navigateTo(
-                                  AppRoutes.transactionView,
-                                ),
-                            child: Container(
-                              height: 112.h,
-                              padding: EdgeInsets.symmetric(vertical: 16),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadiusGeometry.circular(16),
-                                border: Border.all(
-                                  width: 1.5,
-                                  color: AppColors.fieldBorderColor,
-                                ),
-                              ),
-                              child: Column(
-                                children: [
-                                  SvgPicture.string(
-                                    '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            12.horizontalSpace,
+                            Expanded(
+                              child: InkResponse(
+                                onTap:
+                                    () => NavigationService.navigateTo(
+                                      AppRoutes.transactionView,
+                                    ),
+                                child: Container(
+                                  height: 112.h,
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadiusGeometry.circular(
+                                      16,
+                                    ),
+                                    border: Border.all(
+                                      width: 1.5,
+                                      color: AppColors.fieldBorderColor,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      SvgPicture.string(
+                                        '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M32.25 37.7565C31.8018 37.9592 31.3193 38.0752 30.828 38.0985C29.2215 38.1795 26.9715 38.25 24 38.25C21.0285 38.25 18.7785 38.1788 17.172 38.0978C16.6807 38.0747 16.1982 37.9589 15.75 37.7565M35.625 33.6593C35.0511 34.0277 34.3907 34.2392 33.7095 34.2727C31.6185 34.3867 28.4332 34.4993 24 34.4993C19.5668 34.4993 16.3815 34.3867 14.2905 34.2727C13.6093 34.2392 12.9489 34.0277 12.375 33.6593M8.5485 27.1575C8.733 29.0287 10.242 30.3735 12.1208 30.4762C14.5365 30.609 18.4215 30.75 24 30.75C29.5785 30.75 33.4635 30.609 35.88 30.4762C37.758 30.3735 39.267 29.0287 39.4515 27.1575C39.6105 25.5457 39.75 23.2702 39.75 20.25C39.75 17.2298 39.6105 14.9542 39.4515 13.3425C39.267 11.4705 37.758 10.1265 35.8793 10.0237C33.4635 9.891 29.5785 9.75 24 9.75C18.4215 9.75 14.5365 9.891 12.12 10.0237C10.242 10.1265 8.733 11.4713 8.5485 13.3425C8.3895 14.955 8.25 17.2298 8.25 20.25C8.25 23.2702 8.3895 25.5457 8.5485 27.1575Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M27 16.8825C27 16.8825 25.8 15.9637 24 15.9637C22.5 15.9637 21 16.8825 21 18.1065C21 21.168 27 19.3313 27 22.3928C27 23.6168 25.5 24.5355 24 24.5355M24 24.5355C22.2 24.5355 21 23.6168 21 23.6168M24 24.5355V26.25M24 15.9645V14.25M33.75 20.25H33M15 20.25H14.25" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
+                                      ),
+                                      8.verticalSpace,
+                                      Text(
+                                        "Transactions",
+                                        style: AppTextStyleSU.regular14(
+                                          AppColors.primaryText,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  8.verticalSpace,
-                                  Text(
-                                    "Transactions",
-                                    style: AppTextStyleSU.regular14(
-                                      AppColors.primaryText,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        12.horizontalSpace,
-                        Expanded(
-                          child: InkResponse(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaintenanceCurrentStayScreen.route(),
-                              );
-                            },
-                            child: Container(
-                              height: 112.h,
-                              padding: EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadiusGeometry.circular(16),
-                                border: Border.all(
-                                  width: 1.5,
-                                  color: AppColors.fieldBorderColor,
                                 ),
                               ),
-                              child: Column(
-                                children: [
-                                  SvgPicture.string(
-                                    '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            ),
+                            12.horizontalSpace,
+                            Expanded(
+                              child: InkResponse(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaintenanceCurrentStayScreen.route(),
+                                  );
+                                },
+                                child: Container(
+                                  height: 112.h,
+                                  padding: EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadiusGeometry.circular(
+                                      16,
+                                    ),
+                                    border: Border.all(
+                                      width: 1.5,
+                                      color: AppColors.fieldBorderColor,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      SvgPicture.string(
+                                        '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M15 15L21.75 21.75M15 15H10.5L9 10.5L10.5 9L15 10.5V15ZM34.8885 10.1115L30.9471 14.0529C30.353 14.647 30.056 14.944 29.9447 15.2865C29.8468 15.5877 29.8468 15.9123 29.9447 16.2135C30.056 16.556 30.353 16.853 30.9471 17.4471L31.3029 17.8029C31.897 18.397 32.194 18.694 32.5365 18.8053C32.8377 18.9032 33.1623 18.9032 33.4635 18.8053C33.806 18.694 34.103 18.397 34.6971 17.8029L38.3839 14.1161C38.781 15.0823 39 16.1406 39 17.25C39 21.8063 35.3063 25.5 30.75 25.5C30.2007 25.5 29.6639 25.4463 29.1446 25.3439C28.4154 25.2001 28.0508 25.1282 27.8298 25.1502C27.5948 25.1736 27.479 25.2089 27.2708 25.3203C27.0749 25.4251 26.8785 25.6215 26.4855 26.0145L15.75 36.75C14.5074 37.9926 12.4926 37.9926 11.25 36.75C10.0074 35.5073 10.0074 33.4926 11.25 32.25L21.9855 21.5145C22.3785 21.1215 22.5749 20.9251 22.6797 20.7292C22.7911 20.521 22.8264 20.4052 22.8498 20.1702C22.8718 19.9492 22.7999 19.5846 22.6561 18.8554C22.5537 18.3361 22.5 17.7993 22.5 17.25C22.5 12.6937 26.1937 9 30.75 9C32.2583 9 33.672 9.40473 34.8885 10.1115ZM24.0001 28.4999L32.25 36.7498C33.4926 37.9925 35.5073 37.9925 36.75 36.7498C37.9926 35.5072 37.9926 33.4925 36.75 32.2498L29.963 25.4629C29.4825 25.4175 29.0141 25.3308 28.5612 25.2065C27.9776 25.0463 27.3374 25.1626 26.9095 25.5905L24.0001 28.4999Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
+                                      ),
+                                      8.verticalSpace,
+                                      Text(
+                                        "Maintenance",
+                                        style: AppTextStyleSU.regular13(
+                                          AppColors.primaryText,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  8.verticalSpace,
-                                  Text(
-                                    "Maintenance",
-                                    style: AppTextStyleSU.regular13(
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        32.verticalSpace,
+                        _noticeCard(),
+                        34.verticalSpace,
+                        Row(
+                          children: [
+                            RichText(
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: "Tenants ",
+                                    style: AppTextStyleSU.semiBold18(
                                       AppColors.primaryText,
                                     ),
+                                  ),
+                                  TextSpan(
+                                    text: "2 Tenants",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor,
+                                    ).copyWith(fontStyle: FontStyle.italic),
                                   ),
                                 ],
                               ),
                             ),
+                            Spacer(),
+                            GestureDetector(
+                              onTap: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      "This will be working after Api Integration",
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: SvgPicture.asset(
+                                ImagePath.arrowRightIcon,
+                                height: 12.h,
+                                width: 12.w,
+                              ),
+                            ),
+                          ],
+                        ),
+                        16.verticalSpace,
+                        SizedBox(
+                          height: 136.h,
+                          child: ListView.separated(
+                            shrinkWrap: true,
+                            scrollDirection: Axis.horizontal,
+                            itemCount: userData.length,
+                            separatorBuilder:
+                                (context, index) => 8.horizontalSpace,
+                            itemBuilder: (context, index) {
+                              final user = userData[index];
+                              return InkWell(
+                                onTap: () {
+                                  if (index == 0) {
+                                    NavigationService.navigateTo(
+                                      AppRoutes.accountDetailsView,
+                                      arguments: {"initialIndex": 0},
+                                    );
+                                  } else {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder:
+                                            (context) => TenantProfileScreen(
+                                              profileName: user["name"]!,
+                                            ),
+                                      ),
+                                    );
+                                  }
+                                },
+                                child: Column(
+                                  children: [
+                                    Stack(
+                                      alignment: AlignmentGeometry.xy(.8, .9),
+                                      children: [
+                                        Container(
+                                          height: 108.h,
+                                          width: 108.w,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              100.r,
+                                            ),
+                                          ),
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              100.r,
+                                            ),
+                                            child: Image.asset(
+                                              user["image"]!,
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                        ),
+                                        SvgIcon(
+                                          assetPath:
+                                              ImagePath.blueVerifyTickIcon,
+                                        ),
+                                      ],
+                                    ),
+                                    8.verticalSpace,
+                                    Text(
+                                      user["name"]!,
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.primaryText,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
                           ),
                         ),
-                      ],
-                    ),
-                    32.verticalSpace,
-                    _noticeCard(),
-                    34.verticalSpace,
-                    Row(
-                      children: [
+                        32.verticalSpace,
                         RichText(
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Tenants ",
+                                text: "Property Manager",
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryText,
                                 ),
                               ),
-                              TextSpan(
-                                text: "2 Tenants",
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.subTextColor,
-                                ).copyWith(fontStyle: FontStyle.italic),
-                              ),
                             ],
                           ),
                         ),
-                        Spacer(),
-                        GestureDetector(
-                          onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "This will be working after Api Integration",
-                                ),
-                              ),
-                            );
-                          },
-                          child: SvgPicture.asset(
-                            ImagePath.arrowRightIcon,
-                            height: 12.h,
-                            width: 12.w,
-                          ),
-                        ),
-                      ],
-                    ),
-                    16.verticalSpace,
-                    SizedBox(
-                      height: 136.h,
-                      child: ListView.separated(
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        itemCount: userData.length,
-                        separatorBuilder: (context, index) => 8.horizontalSpace,
-                        itemBuilder: (context, index) {
-                          final user = userData[index];
-                          return InkWell(
-                            onTap: () {
-                              if (index == 0) {
-                                NavigationService.navigateTo(
-                                  AppRoutes.accountDetailsView,
-                                  arguments: {"initialIndex": 0},
-                                );
-                              } else {
+                        24.verticalSpace,
+                        Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder:
-                                        (context) => TenantProfileScreen(
-                                          profileName: user["name"]!,
-                                        ),
+                                    builder: (context) => OwnerProfileScreen(),
                                   ),
                                 );
-                              }
-                            },
-                            child: Column(
-                              children: [
-                                Stack(
-                                  alignment: AlignmentGeometry.xy(.8, .9),
-                                  children: [
-                                    Container(
-                                      height: 108.h,
-                                      width: 108.w,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(
-                                          100.r,
+                              },
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    height: 120.h,
+                                    width: 120.w,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          ImagePath.profileImage1,
                                         ),
-                                      ),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(
-                                          100.r,
-                                        ),
-                                        child: Image.asset(
-                                          user["image"]!,
-                                          fit: BoxFit.cover,
-                                        ),
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
-                                    SvgIcon(
-                                      assetPath: ImagePath.blueVerifyTickIcon,
+                                  ),
+                                  Positioned(
+                                    bottom: 10,
+                                    right: 4,
+                                    child: SvgIcon(
+                                      assetPath: ImagePath.verifiedBlueIcon,
+                                      height: 24.h,
+                                      width: 24.w,
                                     ),
-                                  ],
-                                ),
-                                8.verticalSpace,
-                                Text(
-                                  user["name"]!,
-                                  style: AppTextStyleSU.regular16(
-                                    AppColors.primaryText,
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          );
-                        },
-                      ),
-                    ),
-                    32.verticalSpace,
-                    RichText(
-                      text: TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "Property Manager",
-                            style: AppTextStyleSU.semiBold18(
-                              AppColors.primaryText,
+                            16.horizontalSpace,
+                            Text(
+                              "Tony S",
+                              style: AppTextStyleSU.semiBold20(
+                                AppColors.primaryColor,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    24.verticalSpace,
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => OwnerProfileScreen(),
-                              ),
-                            );
-                          },
-                          child: Stack(
-                            children: [
-                              Container(
-                                height: 120.h,
-                                width: 120.w,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  image: DecorationImage(
-                                    image: AssetImage(ImagePath.profileImage1),
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                bottom: 10,
-                                right: 4,
-                                child: SvgIcon(
-                                  assetPath: ImagePath.verifiedBlueIcon,
-                                  height: 24.h,
-                                  width: 24.w,
-                                ),
-                              ),
-                            ],
-                          ),
+                          ],
                         ),
-                        16.horizontalSpace,
-                        Text(
-                          "Tony S",
-                          style: AppTextStyleSU.semiBold20(
-                            AppColors.primaryColor,
-                          ),
-                        ),
+                        32.verticalSpace,
                       ],
                     ),
-                    32.verticalSpace,
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+          if (bottomBar != null)
+            Positioned(left: 0, right: 0, bottom: 0, child: bottomBar),
+        ],
       ),
     );
+  }
+
+  Widget? _bottomNavigationBar() {
+    if (widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus()) {
+      return _buildSendReminderBar();
+    } else if (widget.offer.status ==
+        OfferStatus.counterNoticeGiven.getFormattedStatus()) {
+      return OfferActionBottomBar(
+        onDecline: () {
+          Navigator.of(context).push(N11FormView.route());
+        },
+        onAccept: () {
+          Navigator.of(context).push(N11FormView.route());
+        },
+      );
+    } else {
+      return null;
+    }
   }
 
   Widget _buildSendReminderBar() {
@@ -564,95 +603,153 @@ class _CurrentStayViewState extends State<CurrentStayView> {
   }
 
   Widget _noticeCard() {
-    if (widget.offer.status != OfferStatus.noticeGiven.getFormattedStatus()) {
-      return const SizedBox.shrink();
-    }
-
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
-        borderRadius: BorderRadius.circular(24.r),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Notice Signing Progress",
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                ),
-                12.verticalSpace,
-                Row(
-                  children: [
-                    SizedBox(
-                      width: 40.w,
-                      height: 40.h,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          SizedBox(
-                            width: 40.w,
-                            height: 40.h,
-                            child: CircularProgressIndicator(
-                              value: 0.33,
-                              strokeWidth: 3.5,
-                              backgroundColor: AppColors.fieldBorderColor,
-                              valueColor: AlwaysStoppedAnimation<Color>(
+    if (widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus()) {
+      return Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF9FAFB),
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Notice Signing Progress",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                  12.verticalSpace,
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 40.w,
+                        height: 40.h,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            SizedBox(
+                              width: 40.w,
+                              height: 40.h,
+                              child: CircularProgressIndicator(
+                                value: 0.33,
+                                strokeWidth: 3.5,
+                                backgroundColor: AppColors.fieldBorderColor,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primaryText,
+                                ),
+                                strokeCap: StrokeCap.round,
+                              ),
+                            ),
+                            Text(
+                              "33%",
+                              style: AppTextStyleSU.semiBold10(
                                 AppColors.primaryText,
                               ),
-                              strokeCap: StrokeCap.round,
                             ),
-                          ),
-                          Text(
-                            "33%",
-                            style: AppTextStyleSU.semiBold10(
-                              AppColors.primaryText,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    10.horizontalSpace,
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Signatures Pending",
-                            style: AppTextStyleSU.regular16(
-                              AppColors.subTextColor,
+                      10.horizontalSpace,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Signatures Pending",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor,
+                              ),
                             ),
-                          ),
-                          10.verticalSpace,
-                          Text(
-                            "N9 Form",
-                            style: AppTextStyleSU.regular14(
-                              AppColors.newPrimaryColor,
+                            10.verticalSpace,
+                            Text(
+                              "N9 Form",
+                              style: AppTextStyleSU.regular14(
+                                AppColors.newPrimaryColor,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-          SvgPicture.string(
-            '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            SvgPicture.string(
+              '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M26.3672 60.4487C26.3672 60.4487 28.6451 49.0821 30.9138 49.0821C33.1826 49.0821 35.7787 60.4487 37.7338 60.4487C39.6888 60.4487 40.1662 55.9021 42.2804 55.9021C44.3946 55.9021 44.8447 60.4487 46.8271 60.4487C48.8094 60.4487 53.647 55.9021 53.647 55.9021M26.3672 17.4375H53.647M26.3672 27.4856H53.647M26.3672 37.7155H53.647" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M58.1852 5.89844H21.8121C18.0456 5.89844 14.9922 8.95184 14.9922 12.7184V67.278C14.9922 71.0446 18.0456 74.098 21.8121 74.098H58.1852C61.9518 74.098 65.0052 71.0446 65.0052 67.278V12.7184C65.0052 8.95184 61.9518 5.89844 58.1852 5.89844Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="4"/>
 </svg>''',
-            width: 80.w,
-            height: 80.h,
-          ),
-        ],
-      ),
-    );
+              width: 80.w,
+              height: 80.h,
+            ),
+          ],
+        ),
+      );
+    } else if (widget.offer.status ==
+        OfferStatus.counterNoticeGiven.getFormattedStatus()) {
+      return Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF9FAFB),
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Counter-Notice Received",
+                    style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                  ),
+                  12.verticalSpace,
+                  Row(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "New Termination date by owner:",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor,
+                              ),
+                            ),
+                            10.verticalSpace,
+                            Text(
+                              "September 31, 2026",
+                              style: AppTextStyleSU.regular14(
+                                AppColors.newPrimaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SvgPicture.string(
+              '''<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 40C10 28.9433 18.9433 20 30 20L26.6667 26.6667M70 40C70 51.0567 61.0567 60 50 60L53.3333 53.3333M60 30H50C45.2867 30 42.93 30 41.4667 28.5333C40 27.0733 40 24.7167 40 20C40 15.2833 40 12.93 41.4667 11.4667C42.9267 10 45.2833 10 50 10H60C64.7133 10 67.07 10 68.5333 11.4667C70 12.9267 70 15.2833 70 20C70 24.7167 70 27.07 68.5333 28.5333C67.0733 30 64.7167 30 60 30ZM30 70H20C15.2867 70 12.93 70 11.4667 68.5333C10 67.0733 10 64.7167 10 60C10 55.2833 10 52.93 11.4667 51.4667C12.9267 50 15.2833 50 20 50H30C34.7133 50 37.07 50 38.5333 51.4667C40 52.93 40 55.2867 40 60C40 64.7133 40 67.07 38.5333 68.5333C37.0733 70 34.7167 70 30 70Z" stroke="#001D3D" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 20H55.03M25 60H25.03" stroke="#001D3D" stroke-opacity="0.3" stroke-width="6.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+              width: 80.w,
+              height: 80.h,
+            ),
+          ],
+        ),
+      );
+    } else {
+      return const SizedBox.shrink();
+    }
   }
 
   void _showMenu(BuildContext context) {
@@ -712,6 +809,12 @@ class _CurrentStayViewState extends State<CurrentStayView> {
 ''',
                       onTap: () {
                         Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          KeysAccessView.route(
+                            initialState: KeysAccessState.retrieved,
+                          ),
+                        );
                       },
                     ),
                     _menuItem(

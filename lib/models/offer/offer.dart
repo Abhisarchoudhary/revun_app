@@ -6,6 +6,7 @@ enum OfferStatus {
   counterOffer("Counter-Offer Received"),
   active("Active"),
   noticeGiven("Notice Given"),
+  counterNoticeGiven("Counter Notice Given"),
   declined("Declined");
 
   final String name;

@@ -132,38 +132,34 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
                         if (widget.directlyOpenOfferDetail) {
                           Navigator.pushAndRemoveUntil(
                             context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => OfferReservationView(
-                                    Offer(
-                                      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                      createdAt: DateTime.parse(
-                                        "2026-01-16T13:06:41.298Z",
-                                      ),
-                                      moveInDate: DateTime.parse(
-                                        "2026-01-16T13:06:41.298Z",
-                                      ),
-                                      expiresIn: "19h 59m",
-                                      status: widget.offerStatus,
-                                      agentId:
-                                          "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                      propertyId:
-                                          "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                      offerAmount: 1650,
-                                      property: Property(
-                                        id:
-                                            "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                                        name:
-                                            "Remembrance Road, Brampton, ON L7A 0G1",
-                                        address: "Remembrance Road",
-                                        latitude: "43.6969828",
-                                        longitude: "-79.8499702",
-                                        thumbnailImage: null,
-                                        city: "Brampton",
-                                        isTaskScheduled: false,
-                                      ),
-                                    ),
-                                  ),
+                            OfferReservationView.route(
+                              Offer(
+                                id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                createdAt: DateTime.parse(
+                                  "2026-01-16T13:06:41.298Z",
+                                ),
+                                moveInDate: DateTime.parse(
+                                  "2026-01-16T13:06:41.298Z",
+                                ),
+                                expiresIn: "19h 59m",
+                                status: widget.offerStatus,
+                                agentId:
+                                    "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                propertyId:
+                                    "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                offerAmount: 1650,
+                                property: Property(
+                                  id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                  name:
+                                      "Remembrance Road, Brampton, ON L7A 0G1",
+                                  address: "Remembrance Road",
+                                  latitude: "43.6969828",
+                                  longitude: "-79.8499702",
+                                  thumbnailImage: null,
+                                  city: "Brampton",
+                                  isTaskScheduled: false,
+                                ),
+                              ),
                             ),
                             (route) =>
                                 route.settings.name ==
