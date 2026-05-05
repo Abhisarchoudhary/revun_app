@@ -480,35 +480,42 @@ class EventSchedulingCubit extends Cubit<EventSchedulingState> {
     }
   }
 
-  Future<bool> createEvent() async {
+  void initializeMaintenanceFlow() {
+    emit(
+      state.copyWith(
+        selectedConsultationType: ConsultationType.management,
+        selectedMeetType: NullableValue(MeetType.inPerson),
+        selectedInPersonEventLocationType: NullableValue(
+          InPersonEventLocationType.yourLocation,
+        ),
+        selectedDateTime: NullableValue(null),
+        selectedTimeSlot: NullableValue(null),
+      ),
+    );
+  }
+
+  Future<String?> createEvent() async {
     try {
       StackDialogLoader.show();
-      Map<String,dynamic> passData = {
+      Map<String, dynamic> passData = {
         "consultation": state.selectedConsultationType?.title,
         "meeting_type": state.selectedMeetType?.title,
-        // "meeting_place": state.selectedInPersonEventLocationType?.title??'',
-        // "location": state.addPropertyData?.fullAddress??'',
-        // "street_address": state.addPropertyData?.streetAddress??'',
-        // "unit_number": state.addPropertyData?.unitNumber??'',
-        // "city": state.addPropertyData?.city??'',
-        // "postal_code": state.addPropertyData?.postalCode??'',
-        // "province": state.addPropertyData?.province??'',
-        // "country": state.addPropertyData?.country??'',
-        "date": state.selectedTimeSlot?.toUtc().toIso8601String(),
-        "time": state.selectedTimeSlot?.toUtc().toIso8601String()
+        "date": state.selectedDateTime?.toUtc().toIso8601String(),
+        "time": state.selectedTimeSlot?.toUtc().toIso8601String(),
       };
 
-      if(state.selectedMeetType == MeetType.inPerson) {
-        passData['meeting_place'] = state.selectedInPersonEventLocationType?.title;
-        passData['location'] = state.selectedRYPMOfficeLocation?.address??'';
-        passData['street_address'] = state.addPropertyData?.streetAddress??'';
-        passData['unit_number'] = state.addPropertyData?.unitNumber??'';
-        passData['city'] = state.addPropertyData?.city??'';
-        passData['postal_code'] = state.addPropertyData?.postalCode??'';
-        passData['province'] = state.addPropertyData?.province??'';
-        passData['country'] = state.addPropertyData?.country??'';
+      if (state.selectedMeetType == MeetType.inPerson) {
+        passData['meeting_place'] =
+            state.selectedInPersonEventLocationType?.title;
+        passData['location'] = state.selectedRYPMOfficeLocation?.address ?? '';
+        passData['street_address'] = state.addPropertyData?.streetAddress ?? '';
+        passData['unit_number'] = state.addPropertyData?.unitNumber ?? '';
+        passData['city'] = state.addPropertyData?.city ?? '';
+        passData['postal_code'] = state.addPropertyData?.postalCode ?? '';
+        passData['province'] = state.addPropertyData?.province ?? '';
+        passData['country'] = state.addPropertyData?.country ?? '';
       }
-       return await TourAndTaskServices.createTask(postData: passData);
+      return await TourAndTaskServices.createTask(postData: passData);
     } finally {
       StackDialogLoader.hide();
     }

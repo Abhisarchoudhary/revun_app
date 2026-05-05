@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/my_stays/current_stay_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -57,7 +58,7 @@ class _MaintenanceUploadPhotosScreenState
   }
 
   void _onSubmit() {
-    Navigator.push(
+    Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
         builder:
@@ -66,6 +67,7 @@ class _MaintenanceUploadPhotosScreenState
               images: _selectedImages.value,
             ),
       ),
+      (route) => route.settings.name == CurrentStayView.name,
     );
   }
 

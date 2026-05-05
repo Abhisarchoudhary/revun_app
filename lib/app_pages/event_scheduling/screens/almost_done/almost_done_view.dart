@@ -298,7 +298,7 @@ class _AlmostDoneViewState extends State<AlmostDoneView> {
                       text: "Schedule",
                       onPressed: () {
                         context.read<EventSchedulingCubit>().createEvent().then((value) {
-                          if(value){
+                          if(value != null){
                             showDialog(
                               context: context,
                               builder: (context) {

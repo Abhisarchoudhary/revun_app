@@ -142,13 +142,16 @@ class TourAndTaskServices {
     return null;
   }
 
-  static Future<bool> createTask({postData}) async {
-    // return await BaseService().post(ApiUrl.taskScheduling);
+  static Future<String?> createTask({postData}) async {
     var data = await BaseService().post(ApiUrl.taskScheduling, data: postData);
     log("create event data ==> ${data}");
     if (data != null) {
-      return true;
+      final inner = data['data'];
+      if (inner is Map && inner['id'] != null) {
+        return inner['id'].toString();
+      }
+      return '';
     }
-    return false;
+    return null;
   }
 }

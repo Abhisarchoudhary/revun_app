@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -51,6 +53,11 @@ class _MaintenanceStartDateScreenState
     );
     if (picked != null) {
       _selectedDate.value = picked;
+      if (mounted) {
+        final cubit = context.read<EventSchedulingCubit>();
+        cubit.selectDate(picked);
+        cubit.selectTimeSlot(picked);
+      }
     }
   }
 

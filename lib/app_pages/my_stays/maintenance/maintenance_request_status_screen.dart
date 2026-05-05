@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_rating_view.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
@@ -37,6 +39,16 @@ class _MaintenanceRequestStatusScreenState
       widget.request.timelineStatus ?? MaintenanceTimelineStatus.submitted;
 
   final ValueNotifier<int> _rating = ValueNotifier<int>(0);
+  final ValueNotifier<bool> _isReportedIssueExpanded = ValueNotifier<bool>(
+    false,
+  );
+
+  final images = [
+    ImagePath.bathroomImage,
+    ImagePath.bathroomImage2,
+    ImagePath.bathroomImage3,
+    ImagePath.tempBathroomImage1,
+  ];
 
   final beforePhotos = [
     ImagePath.bathroomImage,
@@ -878,106 +890,260 @@ class _MaintenanceRequestStatusScreenState
 
   // ---------------------------------------------------------------------------
   Widget _buildReportedIssueCard() {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Reported Issue',
-                style: AppTextStyleSU.semiBold20(AppColors.primaryText),
-              ),
-              Icon(
-                Icons.keyboard_arrow_down,
-                color: AppColors.primaryText,
-                size: 24.w,
-              ),
-            ],
+    return ValueListenableBuilder<bool>(
+      valueListenable: _isReportedIssueExpanded,
+      builder: (context, isExpanded, _) {
+        return Container(
+          padding: EdgeInsets.all(16.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
           ),
-          16.verticalSpace,
-          Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                radius: 32.w,
-                backgroundColor: AppColors.backButtonBGColor,
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 120.h,
-                      width: 120.w,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: AssetImage(ImagePath.profileImage2),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 4,
-                      right: 2,
-                      child: SvgIcon(
-                        assetPath: ImagePath.verifiedBlueIcon,
-                        height: 16.h,
-                        width: 16.w,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              16.horizontalSpace,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  _isReportedIssueExpanded.value = !isExpanded;
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'John D',
+                      'Reported Issue',
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                     ),
-                    2.verticalSpace,
-                    Text(
-                      'Tenant',
-                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    Icon(
+                      isExpanded
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      color: AppColors.primaryText,
+                      size: 24.w,
                     ),
                   ],
                 ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    'Created',
-                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
+              if (isExpanded) ...[
+                16.verticalSpace,
+                if (images.isNotEmpty) ...[
+                  _buildIssuePhotosGrid(),
+                  24.verticalSpace,
+                ],
+                _buildIssueAddressRow(),
+                24.verticalSpace,
+                Text(
+                  "The toilet in the bathroom is severely clogged and overflowing, creating a messy situation that requires immediate attention. Additionally, the screen door leading to the patio is damaged and needs to be replaced to ensure proper functionality and security. Both issues need to be addressed promptly to maintain a safe and comfortable living environment.",
+                  style: AppTextStyleSU.regular16(
+                    AppColors.subTextColor,
+                    textHeight: 20 / 16,
                   ),
-                  2.verticalSpace,
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SvgPicture.string(
-                        '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M7.99992 4.00065V8.00065L10.6666 9.33398M14.6666 8.00065C14.6666 11.6825 11.6818 14.6673 7.99992 14.6673C4.31802 14.6673 1.33325 11.6825 1.33325 8.00065C1.33325 4.31875 4.31802 1.33398 7.99992 1.33398C11.6818 1.33398 14.6666 4.31875 14.6666 8.00065Z" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-                      ),
-                      4.horizontalSpace,
-                      Text(
-                        widget.request.timeAgo ?? '1 hr. ago',
-                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
-                      ),
-                    ],
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                8.verticalSpace,
+                Center(
+                  child: Text(
+                    "Read more",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ),
+                16.verticalSpace,
+                Text(
+                  "Requested by",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                ),
+              ],
+              16.verticalSpace,
+              _buildRequesterInfo(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildIssuePhotosGrid() {
+    return Row(
+      children: [
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4.r),
+            child: SizedBox(
+              height: 140.h,
+              child: Image.asset(images.first, fit: BoxFit.cover),
+            ),
+          ),
+        ),
+        if (images.length > 1) ...[
+          4.horizontalSpace,
+          SizedBox(
+            width: 80.w,
+            height: 140.h,
+            child: Column(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4.r),
+                    child: SizedBox(
+                      width: 80.w,
+                      child: Image.asset(images[1], fit: BoxFit.cover),
+                    ),
+                  ),
+                ),
+                if (images.length > 2) ...[
+                  4.verticalSpace,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4.r),
+                    child: Stack(
+                      children: [
+                        SizedBox(
+                          height: 54.h,
+                          width: 80.w,
+                          child: Image.asset(images[2], fit: BoxFit.cover),
+                        ),
+                        if (images.length > 3)
+                          Container(
+                            height: 54.h,
+                            width: 80.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryText.withValues(
+                                alpha: 0.3,
+                              ),
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              "+${images.length - 3}",
+                              style: AppTextStyleSU.regular18(Colors.white),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildIssueAddressRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            "704-90 King St E,\nKitchener, ON N2H 2V5, Canada",
+            style: AppTextStyleSU.regular16(
+              AppColors.primaryText,
+              textHeight: 22 / 16,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.only(left: 8.w),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(100.r),
+            border: Border.all(color: AppColors.primaryText),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.location_on_outlined,
+                size: 16.w,
+                color: AppColors.primaryText,
+              ),
+              4.horizontalSpace,
+              Text(
+                "Location",
+                style: AppTextStyleSU.regular14(AppColors.primaryText),
               ),
             ],
           ),
-        ],
-      ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRequesterInfo() {
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 32.w,
+          backgroundColor: AppColors.backButtonBGColor,
+          child: Stack(
+            children: [
+              Container(
+                height: 120.h,
+                width: 120.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: AssetImage(ImagePath.profileImage2),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: 4,
+                right: 2,
+                child: SvgIcon(
+                  assetPath: ImagePath.verifiedBlueIcon,
+                  height: 16.h,
+                  width: 16.w,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'John D',
+                style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+              ),
+              SizedBox(height: 2.h),
+              Text(
+                'Tenant',
+                style: AppTextStyleSU.regular14(AppColors.subTextColor),
+              ),
+            ],
+          ),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              'Created',
+              style: AppTextStyleSU.regular14(AppColors.subTextColor),
+            ),
+            SizedBox(height: 2.h),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.access_time,
+                  color: AppColors.subTextColor,
+                  size: 14.w,
+                ),
+                SizedBox(width: 4.w),
+                Text(
+                  '1 hr. ago',
+                  style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -1129,6 +1295,7 @@ class _MaintenanceRequestStatusScreenState
   }
 
   void _onSchedule(BuildContext context) async {
+    context.read<EventSchedulingCubit>().initializeMaintenanceFlow();
     final result = await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => const MaintenanceStartDateScreen()),
@@ -1136,25 +1303,22 @@ class _MaintenanceRequestStatusScreenState
     if (result == true && context.mounted) {
       if (_status == MaintenanceTimelineStatus.submitted ||
           _status == MaintenanceTimelineStatus.declined) {
-        final response = await Navigator.push(
+        final response = await Navigator.push<bool>(
           context,
           MaterialPageRoute(builder: (_) => const MaintenancePaymentScreen()),
         );
-        _makeEventAndShowDialog(response);
+        if (context.mounted) _makeEventAndShowDialog(context, response ?? false);
       } else {
-        _makeEventAndShowDialog(result ?? false);
+        if (context.mounted) _makeEventAndShowDialog(context, true);
       }
     }
   }
 
-  void _makeEventAndShowDialog(bool show) async {
+  void _makeEventAndShowDialog(BuildContext context, bool show) async {
     if (show == false) return;
-    // final success =
-    //     await context.read<EventSchedulingCubit>().createEvent();
-    // if (success && mounted) {
-    //
-    // }
-    await showMaintenanceScheduleSuccessSheet(context);
+    final taskId = await context.read<EventSchedulingCubit>().createEvent();
+    if (taskId == null || !context.mounted) return;
+    await showMaintenanceScheduleSuccessSheet(context, taskId: taskId);
   }
 
   Widget _buildCTAContent(BuildContext context) {

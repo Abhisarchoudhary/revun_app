@@ -565,11 +565,9 @@ class _KeysAccessViewState extends State<KeysAccessView> {
               .toList(),
     );
     if (!blurred) return row;
-    return ClipRect(
-      child: ImageFiltered(
-        imageFilter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-        child: row,
-      ),
+    return ImageFiltered(
+      imageFilter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+      child: row,
     );
   }
 

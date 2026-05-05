@@ -631,8 +631,10 @@ class _MaintenanceRequestDetailScreenState
             border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () {
                   _isReportedIssueExpanded.value = !isExpanded;
                 },
@@ -645,8 +647,8 @@ class _MaintenanceRequestDetailScreenState
                     ),
                     Icon(
                       isExpanded
-                          ? Icons.keyboard_arrow_down
-                          : Icons.keyboard_arrow_up,
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
                       color: AppColors.primaryText,
                       size: 24.w,
                     ),
@@ -654,13 +656,151 @@ class _MaintenanceRequestDetailScreenState
                 ),
               ),
               if (isExpanded) ...[
-                SizedBox(height: 16.h),
-                _buildRequesterInfo(),
+                16.verticalSpace,
+                if (widget.images.isNotEmpty) ...[
+                  _buildIssuePhotosGrid(),
+                  24.verticalSpace,
+                ],
+                _buildIssueAddressRow(),
+                24.verticalSpace,
+                Text(
+                  widget.description,
+                  style: AppTextStyleSU.regular16(
+                    AppColors.subTextColor,
+                    textHeight: 20 / 16,
+                  ),
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                8.verticalSpace,
+                Center(
+                  child: Text(
+                    "Read more",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ),
+                16.verticalSpace,
+                Text(
+                  "Requested by",
+                  style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                ),
               ],
+              16.verticalSpace,
+              _buildRequesterInfo(),
             ],
           ),
         );
       },
+    );
+  }
+
+  Widget _buildIssuePhotosGrid() {
+    return Row(
+      children: [
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4.r),
+            child: SizedBox(
+              height: 140.h,
+              child: Image.file(widget.images.first, fit: BoxFit.cover),
+            ),
+          ),
+        ),
+        if (widget.images.length > 1) ...[
+          4.horizontalSpace,
+          SizedBox(
+            width: 80.w,
+            height: 140.h,
+            child: Column(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4.r),
+                    child: SizedBox(
+                      width: 80.w,
+                      child: Image.file(widget.images[1], fit: BoxFit.cover),
+                    ),
+                  ),
+                ),
+                if (widget.images.length > 2) ...[
+                  4.verticalSpace,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4.r),
+                    child: Stack(
+                      children: [
+                        SizedBox(
+                          height: 54.h,
+                          width: 80.w,
+                          child: Image.file(
+                            widget.images[2],
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        if (widget.images.length > 3)
+                          Container(
+                            height: 54.h,
+                            width: 80.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryText.withValues(
+                                alpha: 0.3,
+                              ),
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              "+${widget.images.length - 3}",
+                              style: AppTextStyleSU.regular18(Colors.white),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildIssueAddressRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            "704-90 King St E,\nKitchener, ON N2H 2V5, Canada",
+            style: AppTextStyleSU.regular16(
+              AppColors.primaryText,
+              textHeight: 22 / 16,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.only(left: 8.w),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(100.r),
+            border: Border.all(color: AppColors.primaryText),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.location_on_outlined,
+                size: 16.w,
+                color: AppColors.primaryText,
+              ),
+              4.horizontalSpace,
+              Text(
+                "Location",
+                style: AppTextStyleSU.regular14(AppColors.primaryText),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

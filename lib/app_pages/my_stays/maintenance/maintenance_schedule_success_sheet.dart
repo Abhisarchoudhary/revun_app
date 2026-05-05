@@ -2,13 +2,16 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
-Future<void> showMaintenanceScheduleSuccessSheet(BuildContext context) {
+Future<void> showMaintenanceScheduleSuccessSheet(
+  BuildContext context, {
+  required String taskId,
+}) {
   return showDialog(
     context: context,
+    barrierDismissible: false,
     barrierColor: AppColors.primaryColor.withValues(alpha: 0.2),
     builder:
         (_) => BackdropFilter(
@@ -19,14 +22,16 @@ Future<void> showMaintenanceScheduleSuccessSheet(BuildContext context) {
               borderRadius: BorderRadius.circular(24.r),
             ),
             backgroundColor: Colors.white,
-            child: const _MaintenanceScheduleSuccessSheet(),
+            child: _MaintenanceScheduleSuccessSheet(taskId: taskId),
           ),
         ),
   );
 }
 
 class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
-  const _MaintenanceScheduleSuccessSheet();
+  final String taskId;
+
+  const _MaintenanceScheduleSuccessSheet({required this.taskId});
 
   @override
   Widget build(BuildContext context) {
@@ -94,12 +99,12 @@ class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => TaskDetailsView(taskId: ""),
-                ),
-              );
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder: (context) => TaskDetailsView(taskId: taskId),
+              //   ),
+              // );
             },
             child: Text(
               "Done",
