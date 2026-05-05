@@ -45,10 +45,10 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
       );
 
       // cubit.onInfoSelected(cubit.state.selectedItem,context,localInfoList[cubit.state.selectedItem]['searchText'],mapPinPath: localInfoList[cubit.state.selectedItem]['mapPinIcon'],googleMapController: _mapController!);
-
     });
     super.initState();
   }
+
   // void _scrollToCenter(int index) {
   //   double itemWidth =  (12.h * 2) +  // horizontal padding inside the item
   //       17.h +        // icon width
@@ -114,7 +114,8 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                       state.selectedIndex,
                       context,
                       localInfoList[state.selectedIndex]['searchText'],
-                      mapPinPath: localInfoList[state.selectedIndex]['mapPinIcon'],
+                      mapPinPath:
+                          localInfoList[state.selectedIndex]['mapPinIcon'],
                       googleMapController: _mapController!,
                     );
                     setState(() {});
@@ -125,7 +126,13 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                   },
                   onCameraIdle: () {
                     cubit.clusterManager?.updateMap();
-                    cubit.getCenterLatLng(mapType: localInfoList[state.selectedIndex]['searchText'], mapPinPath: localInfoList[state.selectedIndex]['mapPinIcon'], googleMapController: _mapController!,showNearBySheet: state.showNearBySheet);
+                    cubit.getCenterLatLng(
+                      mapType: localInfoList[state.selectedIndex]['searchText'],
+                      mapPinPath:
+                          localInfoList[state.selectedIndex]['mapPinIcon'],
+                      googleMapController: _mapController!,
+                      showNearBySheet: state.showNearBySheet,
+                    );
                   },
                   markers: state.markers,
                   myLocationButtonEnabled: false,
@@ -141,7 +148,7 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                   children: [
                     SizedBox(
                       height: 40.h,
-                      width: MediaQuery.of(context).size.width-60.w,
+                      width: MediaQuery.of(context).size.width - 60.w,
                       child: ScrollablePositionedList.separated(
                         itemScrollController: _scrollController,
                         shrinkWrap: true,
@@ -151,14 +158,17 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                           return ClipRRect(
                             borderRadius: BorderRadius.circular(8.r),
                             child: BackdropFilter(
-                              filter: ImageFilter.blur(
-                                sigmaX: 4,
-                                sigmaY: 4,
-                              ),
+                              filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
                               child: InkWell(
                                 onTap: () {
-                                  cubit.onInfoSelected(index,context,localInfoList[index]['searchText'],
-                                      mapPinPath: localInfoList[index]['mapPinIcon'],googleMapController: _mapController!);
+                                  cubit.onInfoSelected(
+                                    index,
+                                    context,
+                                    localInfoList[index]['searchText'],
+                                    mapPinPath:
+                                        localInfoList[index]['mapPinIcon'],
+                                    googleMapController: _mapController!,
+                                  );
                                   _scrollToAndCenterItem(index);
                                 },
                                 child: Container(
@@ -168,12 +178,12 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                                   ),
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: state.selectedIndex == index
-                                        ? AppColors.primaryColor
-                                        : AppColors.primaryColor.withOpacity(.5),
-                                    borderRadius: BorderRadius.circular(
-                                      8.r,
-                                    ),
+                                    color:
+                                        state.selectedIndex == index
+                                            ? AppColors.newPrimaryColor
+                                            : AppColors.newSurfaceColor
+                                                .withOpacity(.5),
+                                    borderRadius: BorderRadius.circular(8.r),
                                   ),
                                   child: Row(
                                     children: [
@@ -185,7 +195,9 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                                       ),
                                       8.horizontalSpace,
                                       Padding(
-                                        padding: const EdgeInsets.only(top: 1.0),
+                                        padding: const EdgeInsets.only(
+                                          top: 1.0,
+                                        ),
                                         child: Text(
                                           localInfoList[index]['title'],
                                           textAlign: TextAlign.center,
@@ -213,13 +225,15 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
                         width: 40.h,
                         padding: EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(50)
+                          color: AppColors.newSurfaceColor.withOpacity(0.5),
+                          borderRadius: BorderRadius.circular(50),
                         ),
-                        child: SvgIcon(assetPath: ImagePath.closeIcon,color: Colors.white,),
+                        child: SvgIcon(
+                          assetPath: ImagePath.closeIcon,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -227,42 +241,47 @@ class _PropertiesGoogleMapWidgetState extends State<PropertiesGoogleMapWidget>
               // Align(alignment: Alignment.center,child: CustomPropertyMarker(text: '\$${Random().nextInt(1001) + 1000}',),),
               // Top-right map view toggle
               Positioned(
-                  bottom: 140,
-                  right: 30,
-                  child: GestureDetector(
-                    onTap: () => context.read<PropertyDetailCubit>().onCurrentLocationSelected(_mapController!),
-                    child: Container(
-                      height: 40.h,
-                      width: 40.w,
-                      decoration: BoxDecoration(
-                        color: state.locationEnable ? AppColors.primaryColor.withOpacity(0.3)  : Colors.white,
-                        shape: BoxShape.circle,
-                      ),
-                      padding: const EdgeInsets.all(4),
-                      child: Center(
-                        child: SvgIcon(assetPath: ImagePath.currentLocationIcon,height: 20,
-                            width: 20, color: cubit.state.locationEnable ? AppColors.textWhiteColor : AppColors.errorColor),
+                bottom: 140,
+                right: 30,
+                child: GestureDetector(
+                  onTap:
+                      () => context
+                          .read<PropertyDetailCubit>()
+                          .onCurrentLocationSelected(_mapController!),
+                  child: Container(
+                    height: 40.h,
+                    width: 40.w,
+                    decoration: BoxDecoration(
+                      color:
+                          state.locationEnable
+                              ? AppColors.newSurfaceColor.withValues(alpha: 0.5)
+                              : Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    padding: const EdgeInsets.all(4),
+                    child: Center(
+                      child: SvgIcon(
+                        assetPath: ImagePath.currentLocationIcon,
+                        height: 20,
+                        width: 20,
+                        color:
+                            cubit.state.locationEnable
+                                ? AppColors.textWhiteColor
+                                : AppColors.errorColor,
                       ),
                     ),
-                  )
+                  ),
+                ),
               ),
               //
-              state.showNearBySheet ?NearbyListWidget(
-                  googlePlaceDetailsList: state.places,
-                  title: localInfoList[state.selectedIndex]['title'],
-                  fromPropertyDetails: true,
-                  scrollController: _nearbyScrollController,
-              ) : SizedBox.shrink(),
-
-
-              // Visibility(
-              //   visible: state.showNearBySheet,
-              //   child: NearbyListWidget(
-              //     googlePlaceDetailsList: state.places,
-              //     title: localInfoList[state.selectedIndex]['title'],
-              //   ),
-              // )
-
+              state.showNearBySheet
+                  ? NearbyListWidget(
+                    googlePlaceDetailsList: state.places,
+                    title: localInfoList[state.selectedIndex]['title'],
+                    fromPropertyDetails: true,
+                    scrollController: _nearbyScrollController,
+                  )
+                  : SizedBox.shrink(),
             ],
           );
         },

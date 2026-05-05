@@ -8,12 +8,25 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 enum DeclineOfferFrom { owner, tenant }
 
 class OfferDeclineConfirmationDialog extends StatelessWidget {
+  final String? title;
+  final String? description;
+  final String? positiveBtn;
+
   final DeclineOfferFrom declineOfferFrom;
 
-  const OfferDeclineConfirmationDialog(this.declineOfferFrom, {super.key});
+  const OfferDeclineConfirmationDialog(
+    this.declineOfferFrom, {
+    this.title,
+    this.description,
+    this.positiveBtn,
+    super.key,
+  });
 
   static Future<bool> show(
     BuildContext context, {
+    String? title,
+    String? description,
+    String? positiveBtn,
     DeclineOfferFrom declineOfferFrom = DeclineOfferFrom.tenant,
   }) async {
     final result = await showDialog<bool>(
@@ -25,7 +38,12 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-            child: OfferDeclineConfirmationDialog(declineOfferFrom),
+            child: OfferDeclineConfirmationDialog(
+              declineOfferFrom,
+              title: title,
+              description: description,
+              positiveBtn: positiveBtn,
+            ),
           ),
         );
       },
@@ -49,13 +67,14 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Decline Offer?',
+              title ?? 'Decline Offer?',
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold24(const Color(0xFF0B2545)),
             ),
             const SizedBox(height: 24),
             Text(
-              'The ${declineOfferFrom.name} will be notified that their\noffer was declined.',
+              description ??
+                  'The ${declineOfferFrom.name} will be notified that their\noffer was declined.',
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(
                 const Color(0xFF0B2545),
@@ -79,7 +98,7 @@ class OfferDeclineConfirmationDialog extends StatelessWidget {
                       Navigator.of(context).pop(true);
                     },
                     child: Text(
-                      'Decline Offer',
+                      positiveBtn ?? 'Decline Offer',
                       style: AppTextStyleSU.semiBold16(const Color(0xFFD80000)),
                     ),
                   ),

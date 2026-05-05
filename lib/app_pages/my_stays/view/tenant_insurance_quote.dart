@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/my_stays/view/optional_add-ons_screen.dart';
-import 'package:rypm_app/app_pages/properties/widgets/counter_section_widget.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/my_stays/view/insurance_information_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_details.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
 
 class TenantInsuranceQuote extends StatefulWidget {
   const TenantInsuranceQuote({super.key});
@@ -20,380 +17,343 @@ class TenantInsuranceQuote extends StatefulWidget {
 }
 
 class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
+  final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(2);
 
-  List<String> coverageAmounts = [
-    "10000","15000","20000","25000","30000","35000", "40000"
+  final List<String> _coverageLabels = ["Basic \$0", "\$5k", "\$10k", "\$15k"];
+  final List<String> _coveragePrices = [
+    "\$22.00",
+    "\$25.00",
+    "\$27.00",
+    "\$29.00",
   ];
-  final ValueNotifier<int> counterValue = ValueNotifier<int>(0);
 
-  PageController _pageController = PageController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Tenant's Insurance",),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          24.verticalSpace,
-          Image.asset(ImagePath.insuranceImage,height: 200.h,),
-          24.verticalSpace,
+      appBar: CommonAppbar(
+        title: "Tenant's Insurance",
+        actions: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: RichText(text: TextSpan(
-              text: "Your Insurance ",
-                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-              children: [
-                TextSpan(
-                  text: "Quote",
-                  style: AppTextStyleSU.semiBold24(AppColors.blueSegment)
-                )
-              ]
-            ),
+            padding: EdgeInsets.only(right: 12.w),
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const InsuranceInformationScreen(),
+                  ),
+                );
+              },
+              child: SvgPicture.string(
+                '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 16V12M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                height: 24.h,
+                width: 24.w,
+              ),
             ),
           ),
-          24.verticalSpace,
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: PageView(
-                physics: NeverScrollableScrollPhysics(),
-                controller: _pageController,
-                children: [
-                  Column(
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: SvgIcon(assetPath: ImagePath.leaseInfoIcon,height: 32,width: 32,),
+        ],
+      ),
+      bottomNavigationBar: ValueListenableBuilder<int>(
+        valueListenable: _selectedIndex,
+        builder: (context, selected, _) {
+          return Padding(
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 42),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _deductibleInfoBox(),
+                22.verticalSpace,
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: RichText(
+                        text: TextSpan(
+                          text: _coveragePrices[selected],
+                          style: AppTextStyleSU.semiBold40(
+                            AppColors.primaryText,
+                            textHeight: 50 / 40,
                           ),
-                          8.horizontalSpace,
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text("Coverage Amounts",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
-                                8.verticalSpace,
-                                Text("Covers furniture, electronics, clothing, and other personal items.",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 20/16),)
-                              ],
+                          children: [
+                            TextSpan(
+                              text: " / month",
+                              style: AppTextStyleSU.regular14(
+                                AppColors.primaryText,
+                              ),
                             ),
-                          )
-                        ],
+                          ],
+                        ),
                       ),
-                      20.verticalSpace,
-                      ValueListenableBuilder<int>(
-                        valueListenable: counterValue,
-                        builder: (context, currentValue, _) {
-                          return Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              // Minus Button
-                              _buildCounterButton(
-                                iconPath: currentValue <= 0
-                                    ? ImagePath.disabledMinusIcon
-                                    : ImagePath.minusIcon,
-                                onTap: currentValue <= 0
-                                    ? null
-                                    : () {
-                                  if (currentValue > 1) {
-                                    counterValue.value = currentValue - 1;
-                                  } else {
-                                    counterValue.value = 0; // Back to "All"
-                                  }
-                                },
-                              ),
-
-                              // Display Value
-                              Expanded(
-                                child: Container(
-                                  height: 40.h,
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    // "\$${currentValue.toString().padLeft(
-                                    //     2, '0')}",
-                                    "\$${NumberFormat("#,###").format(counterValue.value)}",
-                                    style: AppTextStyleSU.regular16(
-                                        AppColors.primaryText),
-                                  ),
-                                ),
-                              ),
-
-                              // Plus Button
-                              _buildCounterButton(
-                                iconPath: ImagePath.plusIcon,
-                                onTap: () {
-                                  if (currentValue == 0) {
-                                    counterValue.value = 1; // All → 01
-                                  } else {
-                                    counterValue.value = currentValue + 1;
-                                  }
-                                },
-                              ),
-                            ],
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: AppCommonButton(
+                        text: "Next",
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => TenantInsuranceDetails(),
+                            ),
                           );
                         },
                       ),
-                      12.verticalSpace,
-                      SizedBox(
-                        height: 56.h,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: coverageAmounts.length,
-                          shrinkWrap: true,
-                          separatorBuilder: (context, index) => 15.horizontalSpace,
-                          itemBuilder: (context, index) {
-                            return ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse(coverageAmounts[index]);
-                              },
-                              child: Container(
-                                width: 90.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == coverageAmounts[index] ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice(coverageAmounts[index]),style: value.toString() == coverageAmounts[index] ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),);
-                        },),
-                      )
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: SvgIcon(assetPath: ImagePath.leaseInfoIcon,height: 32,width: 32,),
-                          ),
-                          8.horizontalSpace,
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text("Personal Liability",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
-                                8.verticalSpace,
-                                Text("Protects you if someone is injured in your rental or if you damage someone else's property.",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 20/16),)
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                      26.verticalSpace,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse("1000000");
-                              },
-                              child: Container(
-                                height: 56.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == "1000000" ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice("1000000"),style: value.toString() == "1000000" ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),),
-                          ),
-                          15.horizontalSpace,
-                          Expanded(
-                            child: ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse("2000000");
-                              },
-                              child: Container(
-                                height: 56.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == "2000000" ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice("2000000"),style: value.toString() == "2000000" ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: SvgIcon(assetPath: ImagePath.leaseInfoIcon,height: 32,width: 32,),
-                          ),
-                          8.horizontalSpace,
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text("Deductible",style: AppTextStyleSU.semiBold18(AppColors.primaryText),),
-                                8.verticalSpace,
-                                Text("Amount you pay out-of-pocket before coverage kicks in. Higher deductible = lower monthly cost.",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 20/16),)
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                      26.verticalSpace,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse("250");
-                              },
-                              child: Container(
-                                height: 56.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == "250" ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice("250"),style: value.toString() == "250" ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),),
-                          ),
-                          15.horizontalSpace,
-                          Expanded(
-                            child: ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse("500");
-                              },
-                              child: Container(
-                                height: 56.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == "500" ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice("500"),style: value.toString() == "500" ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),),
-                          ),
-                        ],
-                      ),
-                      12.verticalSpace,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse("1000");
-                              },
-                              child: Container(
-                                height: 56.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == "1000" ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice("1000"),style: value.toString() == "1000" ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),),
-                          ),
-                          15.horizontalSpace,
-                          Expanded(
-                            child: ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) => InkWell(
-                              onTap: () {
-                                counterValue.value = int.parse("2500");
-                              },
-                              child: Container(
-                                height: 56.w,
-                                alignment: AlignmentGeometry.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14.r),
-                                    border: value.toString() == "2500" ? Border.all(color: AppColors.primaryColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5)
-                                ),
-                                child: Text(formatPrice("2500"),style: value.toString() == "2500" ? AppTextStyleSU.semiBold18(AppColors.primaryText) : AppTextStyleSU.regular18(AppColors.subTextColor),),
-                              ),
-                            ),),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            12.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: RichText(
+                text: TextSpan(
+                  text: "Your Insurance ",
+                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: "Quote",
+                      style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          ValueListenableBuilder(valueListenable: counterValue, builder: (context, value, child) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: RichText(text: TextSpan(
-                        text: "\$28.48",
-                        style: AppTextStyleSU.semiBold40(AppColors.primaryText,textHeight: 50/40),
+            24.verticalSpace,
+            Image.asset(
+              ImagePath.insuranceImage,
+              height: 200.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 0),
+              child: Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    RichText(
+                      text: TextSpan(
+                        text: "Select your ",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.subTextColor,
+                          textHeight: 20 / 16,
+                        ),
                         children: [
-                          TextSpan(text: "/ month",style: AppTextStyleSU.regular14(AppColors.primaryText)),
-                        ]
-                    )),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: AppCommonButton(
-                      isDisabled: counterValue.value == 0,
-                      text: "Next", onPressed: () {
-                      final int currentIndex = _pageController.page?.round() ?? 0;
-                      final int lastIndex = 2;
-                      if (currentIndex == lastIndex) {
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(builder: (_) => OptionalAddonsScreen()),
-                        // );
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(builder: (_) => OptionalAddonsScreen()),
+                          TextSpan(
+                            text: "Personal Property Coverage",
+                            style: AppTextStyleSU.semiBold16(
+                              AppColors.subTextColor,
+                              textHeight: 20 / 16,
+                            ),
+                          ),
+                          TextSpan(
+                            text: " limit.",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor,
+                              textHeight: 20 / 16,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    20.verticalSpace,
+                    ValueListenableBuilder<int>(
+                      valueListenable: _selectedIndex,
+                      builder: (context, selected, _) {
+                        return Column(
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _coverageOption(
+                                    index: 0,
+                                    label: _coverageLabels[0],
+                                    isSelected: selected == 0,
+                                  ),
+                                ),
+                                15.horizontalSpace,
+                                Expanded(
+                                  child: _coverageOption(
+                                    index: 1,
+                                    label: _coverageLabels[1],
+                                    isSelected: selected == 1,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            12.verticalSpace,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _coverageOption(
+                                    index: 2,
+                                    label: _coverageLabels[2],
+                                    isSelected: selected == 2,
+                                    showBestValueIcon: true,
+                                  ),
+                                ),
+                                15.horizontalSpace,
+                                Expanded(
+                                  child: _coverageOption(
+                                    index: 3,
+                                    label: _coverageLabels[3],
+                                    isSelected: selected == 3,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         );
-                      } else {
-                        _pageController.nextPage(duration: Duration(milliseconds: 10), curve: Curves.bounceIn);
-                        counterValue.value = 0;
-                      }
-                    },),
-                  )
-                ],
+                      },
+                    ),
+                    24.verticalSpace,
+                  ],
+                ),
               ),
-            );
-          },),
-          12.verticalSpace,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: StepIndicator(index: 2, totalSteps: 5),
-          ),
-          42.verticalSpace,
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildCounterButton({
-    required String iconPath,
-    VoidCallback? onTap,
+  Widget _coverageOption({
+    required int index,
+    required String label,
+    required bool isSelected,
+    bool showBestValueIcon = false,
   }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8.r),
-      child: Opacity(
-        opacity: onTap == null ? 0.4 : 1,
-        child: SvgIcon(
-          assetPath: iconPath,
-          width: 40.w,
-          height: 40.h,
+    return GestureDetector(
+      onTap: () => _selectedIndex.value = index,
+      child: Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color:
+              isSelected
+                  ? AppColors.blueSegment.withValues(alpha: 0.04)
+                  : Colors.white,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(
+            color:
+                isSelected ? AppColors.blueSegment : AppColors.fieldBorderColor,
+            width: isSelected ? 2 : 1.5,
+          ),
         ),
+        child: Row(
+          children: [
+            _radioIndicator(isSelected),
+            10.horizontalSpace,
+            Expanded(
+              child: Text(
+                label,
+                style:
+                    isSelected
+                        ? AppTextStyleSU.semiBold16(
+                          AppColors.primaryText,
+                          textHeight: 24 / 16,
+                        )
+                        : AppTextStyleSU.regular16(
+                          AppColors.subTextColor,
+                          textHeight: 24 / 16,
+                        ),
+              ),
+            ),
+            if (showBestValueIcon && isSelected)
+              SvgPicture.string(
+                '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.7451 13C20.4473 11.9905 20.8712 10.8139 20.9742 9.58853C21.0772 8.36316 20.8555 7.13229 20.3315 6.01982C19.8076 4.90734 18.9998 3.95252 17.9895 3.25146C16.9793 2.55041 15.8021 2.12785 14.5767 2.02634C13.3512 1.92482 12.1206 2.14793 11.0087 2.67319C9.89684 3.19846 8.94297 4.00736 8.2431 5.01845C7.54324 6.02955 7.12207 7.20718 7.022 8.43279C6.92193 9.6584 7.14648 10.8887 7.67306 12" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 6C12.895 6 12 6.672 12 7.5C12 8.328 12.895 9 14 9C15.105 9 16 9.672 16 10.5C16 11.328 15.105 12 14 12M14 6C14.87 6 15.612 6.417 15.886 7M14 6V5M14 12C13.13 12 12.388 11.583 12.114 11M14 12V13" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M3 14H5.395C5.689 14 5.979 14.066 6.242 14.194L8.284 15.182C8.547 15.309 8.837 15.375 9.132 15.375H10.174C11.182 15.375 12 16.166 12 17.142C12 17.182 11.973 17.216 11.934 17.227L9.393 17.93C8.93705 18.056 8.45087 18.0119 8.025 17.806L5.842 16.75M12 16.5L16.593 15.089C16.9929 14.9663 17.4213 14.9731 17.817 15.1083C18.2128 15.2435 18.5558 15.5003 18.797 15.842C19.166 16.352 19.016 17.084 18.478 17.394L10.963 21.731C10.728 21.867 10.4678 21.9537 10.1982 21.9858C9.92866 22.018 9.65537 21.9949 9.395 21.918L3 20.02" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+                height: 24.h,
+                width: 24.w,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _radioIndicator(bool isSelected) {
+    return Container(
+      height: 20.h,
+      width: 20.w,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: isSelected ? AppColors.blueSegment : AppColors.blueSegment,
+          width: isSelected ? 6 : 1.5,
+        ),
+        color: Colors.white,
+      ),
+    );
+  }
+
+  Widget _deductibleInfoBox() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
+      decoration: BoxDecoration(
+        color: AppColors.backButtonBGColor,
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SvgPicture.string(
+            '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_30613_110341)">
+<path d="M8.0016 14.6673C11.6829 14.6673 14.6673 11.6829 14.6673 8.0016C14.6673 4.32025 11.6829 1.33594 8.0016 1.33594C4.32025 1.33594 1.33594 4.32025 1.33594 8.0016C1.33594 11.6829 4.32025 14.6673 8.0016 14.6673Z" stroke="#6A7282" stroke-width="1.33313" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 5.33594V8.0026" stroke="#6A7282" stroke-width="1.33313" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 10.6641H8.00667" stroke="#6A7282" stroke-width="1.33313" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_30613_110341">
+<rect width="15.9976" height="15.9976" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+''',
+            height: 16.h,
+            width: 16.w,
+          ),
+          8.horizontalSpace,
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                style: AppTextStyleSU.regular14(
+                  AppColors.subTextColor,
+                  textHeight: 20 / 14,
+                ),
+                children: [
+                  const TextSpan(text: "A standard "),
+                  TextSpan(
+                    text: "\$500 deductible",
+                    style: AppTextStyleSU.semiBold14(
+                      AppColors.subTextColor,
+                      textHeight: 20 / 14,
+                    ),
+                  ),
+                  const TextSpan(
+                    text:
+                        " applies only to personal property claims.\nNo deductible for liability or medical claims.",
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

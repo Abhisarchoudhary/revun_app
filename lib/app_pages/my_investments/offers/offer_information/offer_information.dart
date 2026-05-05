@@ -124,6 +124,8 @@ class _OfferInformationState extends State<OfferInformation> {
                                               ),
                                             );
                                           },
+                                          counterOfferType:
+                                              CounterOfferType.tenants,
                                         ),
                                       );
                                     },

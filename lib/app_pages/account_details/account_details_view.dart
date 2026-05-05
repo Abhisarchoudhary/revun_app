@@ -39,6 +39,7 @@ class _AccountDetailsViewWithBottomBarState
   late int _currentPageIndex;
 
   final pagesList = [];
+
   @override
   void initState() {
     _currentPageIndex = widget.initialIndex ?? 0;
@@ -456,7 +457,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       16.67.h,
                     ),
                     _menuItem(
-                      "View profile as user",
+                      "View profile as User",
                       ImagePath.eyeIcon2,
                       16.41.w,
                       11.67.h,
@@ -499,7 +500,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         if (title == "Documents Vault") {
           Navigator.pop(context);
           NavigationService.navigateTo(AppRoutes.documentsView);
-        } else if (title == "View profile as user") {
+        } else if (title == "View profile as User") {
           Navigator.pop(context);
           NavigationService.navigateTo(AppRoutes.viewProfileAsUserView);
         }

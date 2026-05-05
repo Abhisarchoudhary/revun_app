@@ -1,33 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import '../../../utils/svg_icon.dart';
 
-/// ---------------- ENUM ----------------
-enum TransactionFilter { all, deposits, payments, charges }
+import '../../utils/svg_icon.dart';
 
-/// ---------------- MODEL ----------------
+enum TransactionType { deposit, payment, posted }
+
 class TransactionItem {
   final String title;
+  final String subtitle;
   final DateTime time;
   final double amount;
-  final TransactionFilter type;
+  final TransactionType type;
+  final String avatar;
 
   TransactionItem({
     required this.title,
+    required this.subtitle,
     required this.time,
     required this.amount,
     required this.type,
+    required this.avatar,
   });
 }
 
-/// ---------------- VIEW ----------------
 class TransactionView extends StatefulWidget {
   const TransactionView({super.key});
 
@@ -35,96 +39,244 @@ class TransactionView extends StatefulWidget {
   State<TransactionView> createState() => _TransactionViewState();
 }
 
-class _TransactionViewState extends State<TransactionView> {
-  TransactionFilter _selectedFilter = TransactionFilter.all;
+class _FinancialOverviewInfoDialog extends StatelessWidget {
+  const _FinancialOverviewInfoDialog();
 
-  final List<TransactionItem> _transactions = [
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 24.h),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "This section gives you a quick summary of your account for your stay:",
+                    style: AppTextStyleSU.semiBold16(
+                      AppColors.primaryText,
+                    ).copyWith(height: 22.4 / 16),
+                  ),
+                  16.verticalSpace,
+                  _bullet(
+                    bold: "Deposits",
+                    rest:
+                        " — Money held on your lease, such as last month's rent, advance rent, or a refundable key deposit. These amounts may be applied later based on your lease terms.",
+                  ),
+                  16.verticalSpace,
+                  _bullet(
+                    bold: "Payments",
+                    rest:
+                        " — Money you have already paid toward rent, utilities, or other fees.",
+                  ),
+                  16.verticalSpace,
+                  _bullet(
+                    bold: "Posted Items",
+                    rest:
+                        " — Charges added to your lease, such as rent, utilities, or other fees. This includes both paid and unpaid items.",
+                  ),
+                  16.verticalSpace,
+                  Text(
+                    "Any unpaid items are shown below and can be paid at any time.",
+                    style: AppTextStyleSU.semiBold16(
+                      AppColors.primaryText,
+                    ).copyWith(height: 22.4 / 16),
+                  ),
+                ],
+              ),
+            ),
+            20.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: TextButton(
+                onPressed: () => Navigator.pop(context),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                ),
+                child: Text(
+                  "Close",
+                  style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _bullet({required String bold, required String rest}) {
+    return Padding(
+      padding: EdgeInsets.only(left: 4.w),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: 8.h, right: 8.w),
+            child: Container(
+              width: 4.w,
+              height: 4.w,
+              decoration: BoxDecoration(
+                color: AppColors.primaryText,
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: bold,
+                    style: AppTextStyleSU.semiBold16(
+                      AppColors.primaryText,
+                    ).copyWith(height: 22.4 / 16),
+                  ),
+                  TextSpan(
+                    text: rest,
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                    ).copyWith(height: 22.4 / 16),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TransactionViewState extends State<TransactionView> {
+  TransactionType? _selectedFilter;
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  static const Color _muted = Color(0xFF99A1AF);
+  static const Color _layer1 = Color(0xFFF9FAFB);
+
+  late final List<TransactionItem> _allTransactions = [
     TransactionItem(
-      title: "Pre-Payment",
-      time: DateTime.now(),
-      amount: 1750,
-      type: TransactionFilter.payments,
-    ),
-    TransactionItem(
-      title: "Credit",
-      time: DateTime.now(),
-      amount: 1750,
-      type: TransactionFilter.deposits,
-    ),
-    TransactionItem(
-      title: "Rent",
-      time: DateTime.now().subtract(const Duration(days: 1)),
-      amount: 1750,
-      type: TransactionFilter.charges,
-    ),
-    TransactionItem(
-      title: "Rent",
-      time: DateTime.now().subtract(const Duration(days: 1)),
-      amount: 632.88,
-      type: TransactionFilter.charges,
-    ),
-    TransactionItem(
-      title: "Last month rent",
-      time: DateTime.now().subtract(const Duration(days: 3)),
-      amount: 1750,
-      type: TransactionFilter.charges,
-    ),
-    TransactionItem(
-      title: "Key deposit",
-      time: DateTime.now().subtract(const Duration(days: 3)),
+      title: "Ami T",
+      subtitle: "Key deposit",
+      time: DateTime.now().copyWith(hour: 11, minute: 12),
       amount: 250,
-      type: TransactionFilter.charges,
+      type: TransactionType.payment,
+      avatar: "assets/my_stays/profile1.png",
     ),
     TransactionItem(
-      title: "Water bill",
-      time: DateTime.now().subtract(const Duration(days: 3)),
-      amount: 345.22,
-      type: TransactionFilter.charges,
+      title: "John D",
+      subtitle: "Rent - Dec 2025",
+      time: DateTime.now()
+          .subtract(const Duration(days: 1))
+          .copyWith(hour: 19, minute: 20),
+      amount: 1650,
+      type: TransactionType.payment,
+      avatar: "assets/my_stays/profile1.png",
     ),
     TransactionItem(
-      title: "Gas bill",
-      time: DateTime.now().subtract(const Duration(days: 3)),
-      amount: 1750,
-      type: TransactionFilter.charges,
+      title: "Emily C",
+      subtitle: "Last month's rent",
+      time: DateTime.now()
+          .subtract(const Duration(days: 1))
+          .copyWith(hour: 19, minute: 20),
+      amount: 1650,
+      type: TransactionType.payment,
+      avatar: "assets/my_stays/profile2.png",
     ),
     TransactionItem(
-      title: "Electricity bill",
-      time: DateTime.now().subtract(const Duration(days: 3)),
-      amount: 1750,
-      type: TransactionFilter.charges,
+      title: "Tony S",
+      subtitle: "Security deposit",
+      time: DateTime.now()
+          .subtract(const Duration(days: 2))
+          .copyWith(hour: 9, minute: 30),
+      amount: 1900,
+      type: TransactionType.deposit,
+      avatar: "assets/my_stays/profile2.png",
     ),
     TransactionItem(
-      title: "Security Alarm",
-      time: DateTime.now().subtract(const Duration(days: 3)),
-      amount: 1750,
-      type: TransactionFilter.charges,
+      title: "704 - 75 Portland St.",
+      subtitle: "Last month's rent",
+      time: DateTime(2025, 12, 15, 19, 20),
+      amount: 1650,
+      type: TransactionType.posted,
+      avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "Internet",
-      time: DateTime.now().subtract(const Duration(days: 3)),
-      amount: 22.60,
-      type: TransactionFilter.charges,
+      title: "704 - 75 Portland St.",
+      subtitle: "First month's rent",
+      time: DateTime(2025, 12, 15, 19, 20),
+      amount: 2650,
+      type: TransactionType.posted,
+      avatar: ImagePath.propertyTempImage2,
+    ),
+    TransactionItem(
+      title: "704 - 75 Portland St.",
+      subtitle: "Rent - Dec 2025",
+      time: DateTime(2025, 12, 15, 19, 20),
+      amount: 1650,
+      type: TransactionType.posted,
+      avatar: ImagePath.propertyTempImage2,
+    ),
+    TransactionItem(
+      title: "704 - 75 Portland St.",
+      subtitle: "Key deposit",
+      time: DateTime(2025, 12, 15, 19, 20),
+      amount: 250,
+      type: TransactionType.posted,
+      avatar: ImagePath.propertyTempImage2,
     ),
   ];
 
-  /// ---------------- FILTER ----------------
-  List<TransactionItem> get _filteredTransactions {
-    if (_selectedFilter == TransactionFilter.all) {
-      return _transactions;
-    }
-    return _transactions.where((e) => e.type == _selectedFilter).toList();
+  double _totalFor(TransactionType type) => _allTransactions
+      .where((tx) => tx.type == type)
+      .fold(0.0, (sum, tx) => sum + tx.amount);
+
+  double get _depositsTotal => _totalFor(TransactionType.deposit);
+
+  double get _paymentsTotal => _totalFor(TransactionType.payment);
+
+  double get _postedTotal => _totalFor(TransactionType.posted);
+
+  double get _unpaid {
+    final diff = _postedTotal - _paymentsTotal;
+    return diff > 0 ? diff : 0;
   }
 
-  /// ---------------- GROUP BY DATE ----------------
-  Map<String, List<TransactionItem>> get _groupedTransactions {
-    final Map<String, List<TransactionItem>> map = {};
+  String _money(double amount) =>
+      NumberFormat.currency(locale: 'en_US', symbol: r'$').format(amount);
 
-    for (final tx in _filteredTransactions) {
-      final key = _dateLabel(tx.time);
-      map.putIfAbsent(key, () => []);
-      map[key]!.add(tx);
+  List<TransactionItem> get _filtered {
+    Iterable<TransactionItem> list = _allTransactions;
+    if (_selectedFilter != null) {
+      list = list.where((tx) => tx.type == _selectedFilter);
     }
+    if (_query.isNotEmpty) {
+      final q = _query.toLowerCase();
+      list = list.where(
+        (tx) =>
+            tx.title.toLowerCase().contains(q) ||
+            tx.subtitle.toLowerCase().contains(q),
+      );
+    }
+    return list.toList();
+  }
 
+  Map<String, List<TransactionItem>> get _grouped {
+    final map = <String, List<TransactionItem>>{};
+    for (final tx in _filtered) {
+      final key = _dateLabel(tx.time);
+      map.putIfAbsent(key, () => []).add(tx);
+    }
     return map;
   }
 
@@ -133,18 +285,20 @@ class _TransactionViewState extends State<TransactionView> {
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
     final txDate = DateTime(date.year, date.month, date.day);
-
     if (txDate == today) return "Today";
     if (txDate == yesterday) return "Yesterday";
-
-    return "${date.day.toString().padLeft(2, '0')}/"
-        "${date.month.toString().padLeft(2, '0')}/"
-        "${date.year}";
+    return DateFormat('d MMM y').format(date);
   }
 
-  /// ---------------- UI ----------------
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final showPayBar = _unpaid > 0;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
@@ -152,178 +306,171 @@ class _TransactionViewState extends State<TransactionView> {
           "Transactions",
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 12.w),
+            child: IconButton(
+              onPressed: () {},
+              icon: Icon(
+                Icons.more_vert,
+                color: AppColors.primaryText,
+                size: 24.w,
+              ),
+            ),
+          ),
+        ],
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            Text(
-              "Financial overview",
-              style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-            ),
-            24.verticalSpace,
-
-            /// -------- FILTER TILES --------
-            Row(
-              children: [
-                _overviewTile(
-                  label: "Deposits",
-                  amount: "\$1,750.00",
-                  filter: TransactionFilter.deposits,
-                ),
-                _overviewTile(
-                  label: "Payments",
-                  amount: "\$1,750.00",
-                  filter: TransactionFilter.payments,
-                ),
-                _overviewTile(
-                  label: "Charges",
-                  amount: "\$00.00",
-                  filter: TransactionFilter.charges,
-                  amountColor: AppColors.errorTextColor,
-                ),
-              ],
-            ),
-            32.verticalSpace,
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
-              child: Row(
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.only(bottom: showPayBar ? 24.h : 24.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Due charges",
-                    style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  ),
-                  Spacer(),
-                  Text(
-                    "\$1,250.00",
-                    style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
-                  ),
-                  8.horizontalSpace,
-                  Icon(Icons.arrow_forward_ios_outlined, size: 18),
+                  24.verticalSpace,
+                  _financialOverview(),
+                  16.verticalSpace,
+                  _unpaidItemsRow(),
+                  16.verticalSpace,
+                  _searchAndFilter(),
+                  4.verticalSpace,
+                  ..._grouped.entries.map(_buildGroup),
                 ],
               ),
             ),
-            24.verticalSpace,
-            Row(
-              children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(32),
-                    child: TextField(
-                      decoration: InputDecoration(
-                        filled: true,
-                        hintText: "Search",
-                        hintStyle: AppTextStyleSU.regular16(
-                          AppColors.secondaryText,
-                        ),
-                        fillColor: AppColors.dividerColor,
-                        enabledBorder: InputBorder.none,
-                        border: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        prefixIconConstraints: BoxConstraints(maxWidth: 120),
-                        prefixIcon: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 4, 16),
-                          child: SvgIcon(
-                            assetPath: ImagePath.searchGreyIcon,
-                            height: 16,
-                            width: 16,
-                          ),
-                        ),
-                      ),
-                    ),
+          ),
+          if (showPayBar) _payNowBar(),
+        ],
+      ),
+    );
+  }
+
+  Widget _financialOverview() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                "Financial Overview",
+                style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+              ),
+              8.horizontalSpace,
+              GestureDetector(
+                onTap: _showInfoDialog,
+                behavior: HitTestBehavior.opaque,
+                child: Padding(
+                  padding: EdgeInsets.all(4.w),
+                  child: Icon(
+                    Icons.info_outline,
+                    size: 20.w,
+                    color: AppColors.primaryText,
                   ),
                 ),
-                8.horizontalSpace,
-                Container(
-                  height: 50.h,
-                  width: 48.w,
-                  padding: EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.dividerColor,
-                  ),
-                  child: SvgIcon(assetPath: ImagePath.filterIcon),
-                ),
-              ],
-            ),
-            32.verticalSpace,
+              ),
+            ],
+          ),
+          16.verticalSpace,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _overviewTile(
+                label: "Deposits",
+                amount: _money(_depositsTotal),
+                type: TransactionType.deposit,
+                activeColor: AppColors.primaryText,
+              ),
+              16.horizontalSpace,
+              _overviewTile(
+                label: "Payments",
+                amount: _money(_paymentsTotal),
+                type: TransactionType.payment,
+                activeColor: AppColors.newPrimaryColor,
+              ),
+              16.horizontalSpace,
+              _overviewTile(
+                label: "Posted Items",
+                amount: _money(_postedTotal),
+                type: TransactionType.posted,
+                activeColor: AppColors.errorTextColor,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
-            /// -------- GROUPED LIST --------
-            ..._groupedTransactions.entries.map((entry) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    entry.key,
-                    style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
-                  ),
-                  16.verticalSpace,
-                  ...entry.value.map((tx) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 24),
-                      child: _paymentHistory(
-                        title: tx.title,
-                        isCredit: tx.type == TransactionFilter.deposits,
-                        amount: tx.amount,
-                      ),
-                    );
-                  }).toList(),
-                  16.verticalSpace,
-                ],
-              );
-            }).toList(),
+  Widget _overviewTile({
+    required String label,
+    required String amount,
+    required TransactionType type,
+    required Color activeColor,
+  }) {
+    final hasSelection = _selectedFilter != null;
+    final isSelected = _selectedFilter == type;
+    final isDimmed = hasSelection && !isSelected;
+    final color = isDimmed ? _muted : activeColor;
+    final labelColor = isDimmed ? _muted : AppColors.subTextColor;
 
-            32.verticalSpace,
+    final TextStyle labelStyle =
+        isSelected
+            ? AppTextStyleSU.semiBold14(labelColor)
+            : AppTextStyleSU.regular14(labelColor);
+
+    final TextStyle amountStyle =
+        isSelected
+            ? AppTextStyleSU.semiBold18(color)
+            : AppTextStyleSU.regular18(color);
+
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          setState(() {
+            _selectedFilter = isSelected ? null : type;
+          });
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: labelStyle),
+            8.verticalSpace,
+            Text(amount, style: amountStyle),
           ],
         ),
       ),
     );
   }
 
-  /// ---------------- FILTER TILE ----------------
-  Widget _overviewTile({
-    required String label,
-    required String amount,
-    required TransactionFilter filter,
-    Color? amountColor,
-  }) {
-    final isSelected = _selectedFilter == filter;
-
-    return Expanded(
+  Widget _unpaidItemsRow() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: InkWell(
-        onTap: () {
-          setState(() {
-            _selectedFilter = isSelected ? TransactionFilter.all : filter;
-          });
-        },
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          // decoration: BoxDecoration(
-          //   color:
-          //   isSelected ? AppColors.dividerColor : Colors.transparent,
-          //   borderRadius: BorderRadius.circular(8),
-          // ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        onTap: () {},
+        borderRadius: BorderRadius.circular(8.r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 12.h),
+          child: Row(
             children: [
-              Text(
-                label,
-                style: AppTextStyleSU.regular14(AppColors.secondaryText),
+              Expanded(
+                child: Text(
+                  "Unpaid Items",
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                ),
               ),
-              8.verticalSpace,
               Text(
-                amount,
-                style:
-                    isSelected
-                        ? AppTextStyleSU.semiBold18(
-                          amountColor ?? AppColors.primaryText,
-                        )
-                        : AppTextStyleSU.regular18(
-                          amountColor ?? AppColors.primaryText,
-                        ),
+                _money(_unpaid),
+                style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
+              ),
+              4.horizontalSpace,
+              Icon(
+                Icons.chevron_right,
+                size: 24.w,
+                color: AppColors.primaryText,
               ),
             ],
           ),
@@ -332,46 +479,574 @@ class _TransactionViewState extends State<TransactionView> {
     );
   }
 
-  /// ---------------- TRANSACTION ROW ----------------
-  Widget _paymentHistory({
-    required String title,
-    required bool isCredit,
-    required double amount,
-  }) {
-    final color = isCredit ? AppColors.greenText : AppColors.errorTextColor;
-
-    return InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const TransactionDetails()),
-        );
-      },
+  Widget _searchAndFilter() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppTextStyleSU.regular18(AppColors.primaryText),
+            child: Container(
+              height: 48.h,
+              decoration: BoxDecoration(
+                color: _layer1,
+                borderRadius: BorderRadius.circular(100.r),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  SvgIcon(
+                    assetPath: ImagePath.searchGreyIcon,
+                    height: 16.w,
+                    width: 16.w,
+                  ),
+                  8.horizontalSpace,
+                  Expanded(
+                    child: TextField(
+                      controller: _searchController,
+                      onChanged: (value) => setState(() => _query = value),
+                      style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      decoration: InputDecoration(
+                        hintText: "Search",
+                        hintStyle: AppTextStyleSU.regular16(
+                          AppColors.subTextColor,
+                        ),
+                        border: InputBorder.none,
+                        isCollapsed: true,
+                        contentPadding: EdgeInsets.symmetric(vertical: 14.h),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          8.horizontalSpace,
+          GestureDetector(
+            onTap: _showFilterSheet,
+            child: Container(
+              height: 48.w,
+              width: 48.w,
+              decoration: BoxDecoration(color: _layer1, shape: BoxShape.circle),
+              child: Center(
+                child: SvgIcon(
+                  assetPath: ImagePath.filterIcon,
+                  height: 24.w,
+                  width: 24.w,
                 ),
-                4.verticalSpace,
-                Text(
-                  "11:12 AM",
-                  style: AppTextStyleSU.regular14(AppColors.secondaryText),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGroup(MapEntry<String, List<TransactionItem>> entry) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 4.h),
+          child: Text(
+            entry.key,
+            style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
+          ),
+        ),
+        ...entry.value.map(_transactionRow),
+      ],
+    );
+  }
+
+  Widget _transactionRow(TransactionItem tx) {
+    final amountColor = switch (tx.type) {
+      TransactionType.deposit => AppColors.primaryText,
+      TransactionType.payment => AppColors.newPrimaryColor,
+      TransactionType.posted => AppColors.errorTextColor,
+    };
+
+    return InkWell(
+      onTap: () => _onRowTap(tx),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 44.w,
+              height: 44.w,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF6F7F8),
+                shape: BoxShape.circle,
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Image.asset(tx.avatar, fit: BoxFit.cover),
+            ),
+            8.horizontalSpace,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tx.title,
+                    style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  4.verticalSpace,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          tx.subtitle,
+                          style: AppTextStyleSU.regular14(
+                            AppColors.subTextColor,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      9.horizontalSpace,
+                      Container(
+                        width: 6.w,
+                        height: 6.w,
+                        decoration: BoxDecoration(
+                          color: AppColors.subTextColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      9.horizontalSpace,
+                      Text(
+                        DateFormat('hh:mm a').format(tx.time),
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            8.horizontalSpace,
+            Text(
+              _money(tx.amount),
+              style: AppTextStyleSU.regular18(amountColor),
+            ),
+            4.horizontalSpace,
+            Icon(Icons.chevron_right, size: 24.w, color: AppColors.primaryText),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _payNowBar() {
+    return Container(
+      color: Colors.white,
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Amount Due",
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    ),
+                    6.verticalSpace,
+                    Text(
+                      _money(_unpaid),
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            GestureDetector(
+              onTap: _onPayAll,
+              child: Container(
+                height: 50.h,
+                width: 200.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.newPrimaryColor,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Text(
+                  "Pay Now",
+                  style: AppTextStyleSU.semiBold18(Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static const _paymentFlowRoute = 'payment_flow';
+
+  PaymentSuccessCallback get _exitPaymentFlow => ({
+    required double paidAmount,
+    required List<BreakdownItem> breakdown,
+    required String paymentMethod,
+  }) {
+    Navigator.of(
+      context,
+    ).popUntil((route) => route.settings.name != _paymentFlowRoute);
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => TransactionDetails(
+              status: TxnDetailStatus.paid,
+              amount: paidAmount,
+              breakdown: breakdown,
+              paymentMethod: paymentMethod,
+            ),
+      ),
+    );
+  };
+
+  void _onRowTap(TransactionItem tx) {
+    if (tx.type == TransactionType.posted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          settings: const RouteSettings(name: _paymentFlowRoute),
+          builder:
+              (_) => PaymentScreen(
+                items: [
+                  PayableItem(
+                    id:
+                        "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
+                    label: tx.subtitle,
+                    originalAmount: tx.amount,
+                  ),
+                ],
+                postedAt: tx.time,
+                onComplete: _exitPaymentFlow,
+              ),
+        ),
+      );
+      return;
+    }
+    final status =
+        tx.type == TransactionType.payment
+            ? TxnDetailStatus.paid
+            : TxnDetailStatus.pending;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => TransactionDetails(
+              status: status,
+              amount: tx.amount,
+              paidBy: tx.title,
+              paidByAvatar: tx.avatar,
+              breakdown: [BreakdownItem(label: tx.subtitle, amount: tx.amount)],
+              paymentMethod:
+                  tx.type == TransactionType.deposit ? "Wallet" : "Apple Pay",
+            ),
+      ),
+    );
+  }
+
+  void _onPayAll() {
+    final unpaidPosted =
+        _allTransactions
+            .where((tx) => tx.type == TransactionType.posted)
+            .toList();
+    if (unpaidPosted.isEmpty) return;
+    final items =
+        unpaidPosted
+            .map(
+              (tx) => PayableItem(
+                id:
+                    "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
+                label: tx.subtitle,
+                originalAmount: tx.amount,
+              ),
+            )
+            .toList();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: _paymentFlowRoute),
+        builder:
+            (_) => PaymentScreen(
+              items: [items.first],
+              postedAt: unpaidPosted.first.time,
+              onComplete: _exitPaymentFlow,
+            ),
+      ),
+    );
+  }
+
+  void _showInfoDialog() {
+    showDialog<void>(
+      context: context,
+      builder: (_) => const _FinancialOverviewInfoDialog(),
+    );
+  }
+
+  Future<void> _showFilterSheet() async {
+    final result = await showDialog<TransactionType?>(
+      context: context,
+      builder: (_) => _FilterDialog(initial: _selectedFilter),
+    );
+    if (!mounted) return;
+    setState(() => _selectedFilter = result);
+  }
+}
+
+class _FilterDialog extends StatefulWidget {
+  final TransactionType? initial;
+
+  const _FilterDialog({required this.initial});
+
+  @override
+  State<_FilterDialog> createState() => _FilterDialogState();
+}
+
+class _FilterDialogState extends State<_FilterDialog> {
+  TransactionType? _type;
+  DateTime? _from;
+  DateTime? _till;
+
+  @override
+  void initState() {
+    super.initState();
+    _type = widget.initial;
+  }
+
+  String _formatDate(DateTime? date) =>
+      date == null ? "--/--/----" : DateFormat('dd/MM/yyyy').format(date);
+
+  Future<void> _pick({required bool isFrom}) async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: (isFrom ? _from : _till) ?? now,
+      firstDate: DateTime(now.year - 5),
+      lastDate: DateTime(now.year + 5),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: AppColors.newPrimaryColor,
+              onPrimary: Colors.white,
+              onSurface: AppColors.primaryText,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+    if (picked == null) return;
+    setState(() {
+      if (isFrom) {
+        _from = picked;
+      } else {
+        _till = picked;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 24.h),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Text(
+                "Filter",
+                style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+              ),
+            ),
+            32.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _dateField(
+                      label: "Select from date",
+                      value: _formatDate(_from),
+                      isEmpty: _from == null,
+                      onTap: () => _pick(isFrom: true),
+                    ),
+                  ),
+                  15.horizontalSpace,
+                  Expanded(
+                    child: _dateField(
+                      label: "Select till date",
+                      value: _formatDate(_till),
+                      isEmpty: _till == null,
+                      onTap: () => _pick(isFrom: false),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            20.verticalSpace,
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 4.h),
+                child: Text(
+                  "Today",
+                  style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
+                ),
+              ),
+            ),
+            12.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Wrap(
+                spacing: 16.w,
+                runSpacing: 16.h,
+                children: [
+                  _typeChip("All type", null),
+                  _typeChip("Credits", null, decoy: true),
+                  _typeChip("Deposits", TransactionType.deposit),
+                  _typeChip("Payments", TransactionType.payment),
+                  _typeChip("Posted Items", TransactionType.posted),
+                ],
+              ),
+            ),
+            16.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _type = null;
+                          _from = null;
+                          _till = null;
+                        });
+                      },
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.symmetric(vertical: 14.h),
+                      ),
+                      child: Text(
+                        "Reset",
+                        style: AppTextStyleSU.regular16(
+                          const Color(0xFF9AA2B0),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Navigator.pop(context, _type),
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.symmetric(vertical: 14.h),
+                      ),
+                      child: Text(
+                        "Show results",
+                        style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dateField({
+    required String label,
+    required String value,
+    required bool isEmpty,
+    required VoidCallback onTap,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(4.w, 0, 4.w, 4.h),
+          child: Text(
+            label,
+            style: AppTextStyleSU.regular16(AppColors.subTextColor),
+          ),
+        ),
+        GestureDetector(
+          onTap: onTap,
+          child: Container(
+            height: 50.h,
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8.r),
+              border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    value,
+                    style: AppTextStyleSU.regular18(
+                      isEmpty ? const Color(0xFF9AA2B0) : AppColors.primaryText,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Icon(
+                  Icons.calendar_today_outlined,
+                  size: 20.w,
+                  color: AppColors.primaryText,
                 ),
               ],
             ),
           ),
-          Text(
-            "${isCredit ? "+" : "-"} \$${amount.toStringAsFixed(2)}",
-            style: AppTextStyleSU.regular18(color),
+        ),
+      ],
+    );
+  }
+
+  Widget _typeChip(String label, TransactionType? type, {bool decoy = false}) {
+    final isSelected = !decoy && _type == type;
+    return GestureDetector(
+      onTap: () {
+        if (decoy) return;
+        setState(() => _type = type);
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFFF9FAFB) : Colors.white,
+          borderRadius: BorderRadius.circular(100.r),
+          border: Border.all(
+            color:
+                isSelected
+                    ? AppColors.primaryColor
+                    : AppColors.fieldBorderColor,
+            width: isSelected ? 2 : 1.5,
           ),
-          16.horizontalSpace,
-          SvgIcon(assetPath: ImagePath.arrowRightIcon, height: 10, width: 5),
-        ],
+        ),
+        child: Text(
+          label,
+          style:
+              isSelected
+                  ? AppTextStyleSU.semiBold16(AppColors.primaryText)
+                  : AppTextStyleSU.regular16(AppColors.primaryText),
+        ),
       ),
     );
   }

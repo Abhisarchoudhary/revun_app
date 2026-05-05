@@ -8,16 +8,48 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 class OfferActionBottomSheet extends StatefulWidget {
   final VoidCallback onDecline;
   final VoidCallback onCounter;
-  const OfferActionBottomSheet(this.onDecline, this.onCounter, {super.key});
+  final String title;
+  final String subtitle;
+  final String declineTitle;
+  final String declineSubtitle;
+  final String counterTitle;
+  final String counterSubtitle;
+  final Color? declineTitleColor;
+
+  const OfferActionBottomSheet(
+    this.onDecline,
+    this.onCounter, {
+    super.key,
+    this.title = 'Decline or Counter offer?',
+    this.subtitle =
+        'You can decline this offer or send a counter offer with updated terms.',
+    this.declineTitle = 'Decline Offer',
+    this.declineSubtitle =
+        'Politely reject this offer. The tenant will be notified.',
+    this.counterTitle = 'Counter Offer',
+    this.counterSubtitle =
+        'Suggest a different rental amount, lease term, or move-in date.',
+    this.declineTitleColor,
+  });
 
   @override
   State<OfferActionBottomSheet> createState() => _OfferActionBottomSheetState();
 
   static showSheet(
     BuildContext context, {
-        required VoidCallback onDecline,
-        required VoidCallback onCounter,
-      }) {
+    required VoidCallback onDecline,
+    required VoidCallback onCounter,
+    String title = 'Decline or Counter offer?',
+    String subtitle =
+        'You can decline this offer or send a counter offer with updated terms.',
+    String declineTitle = 'Decline Offer',
+    String declineSubtitle =
+        'Politely reject this offer. The tenant will be notified.',
+    String counterTitle = 'Counter Offer',
+    String counterSubtitle =
+        'Suggest a different rental amount, lease term, or move-in date.',
+    Color? declineTitleColor,
+  }) {
     showModalBottomSheet(
       context: context,
       useSafeArea: true,
@@ -32,7 +64,17 @@ class OfferActionBottomSheet extends StatefulWidget {
             behavior: HitTestBehavior.opaque,
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: OfferActionBottomSheet(onDecline, onCounter),
+              child: OfferActionBottomSheet(
+                onDecline,
+                onCounter,
+                title: title,
+                subtitle: subtitle,
+                declineTitle: declineTitle,
+                declineSubtitle: declineSubtitle,
+                counterTitle: counterTitle,
+                counterSubtitle: counterSubtitle,
+                declineTitleColor: declineTitleColor,
+              ),
             ),
           ),
     );
@@ -65,12 +107,12 @@ class _OfferActionBottomSheetState extends State<OfferActionBottomSheet> {
               ),
             ),
             Text(
-              'Decline or Counter offer?',
+              widget.title,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             12.verticalSpace,
             Text(
-              'You can decline this offer or send a counter offer with updated terms.',
+              widget.subtitle,
               style: AppTextStyleSU.regular16(AppColors.subTextColor).copyWith(
                 height: 1.2
               ),
@@ -108,14 +150,15 @@ class _OfferActionBottomSheetState extends State<OfferActionBottomSheet> {
                         children: [
                           5.verticalSpace,
                           Text(
-                            'Decline Offer',
+                            widget.declineTitle,
                             style: AppTextStyleSU.semiBold18(
-                              AppColors.primaryColor,
+                              widget.declineTitleColor ??
+                                  AppColors.primaryColor,
                             ),
                           ),
                           15.verticalSpace,
                           Text(
-                            'Politely reject this offer. The tenant will be notified.',
+                            widget.declineSubtitle,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ).copyWith(height: 1.2),
@@ -162,14 +205,14 @@ class _OfferActionBottomSheetState extends State<OfferActionBottomSheet> {
                         children: [
                           5.verticalSpace,
                           Text(
-                            'Counter Offer',
+                            widget.counterTitle,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
                           ),
                           15.verticalSpace,
                           Text(
-                            'Suggest a different rental amount, lease term, or move-in date.',
+                            widget.counterSubtitle,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ).copyWith(height: 1.2),

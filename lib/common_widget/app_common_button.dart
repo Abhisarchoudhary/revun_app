@@ -32,7 +32,7 @@ class AppCommonButton extends StatelessWidget {
     this.width,
     this.borderWidth = 1.0,
     this.height = 48.0,
-    this.backgroundColor,
+    this.backgroundColor = AppColors.newPrimaryColor,
     this.disabledBackgroundColor = AppColors.disableButtonColor,
     this.textColor,
     this.borderColor = AppColors.newPrimaryColor,

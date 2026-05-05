@@ -1,0 +1,332 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:rypm_app/app_pages/my_stays/give_notice/move_out_reason_view.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+
+class NoticeDateView extends StatefulWidget {
+  final NoticeType noticeType;
+
+  const NoticeDateView({super.key, required this.noticeType});
+
+  @override
+  State<NoticeDateView> createState() => _NoticeDateViewState();
+}
+
+class _NoticeDateViewState extends State<NoticeDateView> {
+  DateTime? _selectedDate;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.noticeType == NoticeType.n9) {
+      _selectedDate = _n9Dates.first;
+    } else {
+      _selectedDate = DateTime.now().add(const Duration(days: 60));
+    }
+  }
+
+  List<DateTime> get _n9Dates {
+    final now = DateTime.now();
+    return List.generate(3, (i) {
+      final month = DateTime(now.year, now.month + i + 2, 1);
+      return DateTime(month.year, month.month, 0);
+    });
+  }
+
+  String _formatShort(DateTime date) {
+    return DateFormat('EEE, MMM dd, yyyy').format(date);
+  }
+
+  String _formatLong(DateTime date) {
+    return DateFormat('EEE, MMMM dd, yyyy').format(date);
+  }
+
+  void _showN9BottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Select Termination Date",
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+                16.verticalSpace,
+                ..._n9Dates.map(
+                  (date) => InkWell(
+                    onTap: () {
+                      setState(() {
+                        _selectedDate = date;
+                      });
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: AppColors.fieldBorderColor,
+                            width: 1.w,
+                          ),
+                        ),
+                      ),
+                      child: Text(
+                        _formatLong(date),
+                        style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      ),
+                    ),
+                  ),
+                ),
+                16.verticalSpace,
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showN11DatePicker() async {
+    final now = DateTime.now();
+    final firstDate = now.add(const Duration(days: 60));
+    final lastDate = now.add(const Duration(days: 365));
+
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate ?? firstDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: AppColors.newPrimaryColor,
+              onPrimary: AppColors.textWhiteColor,
+              onSurface: AppColors.primaryText,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primaryColor,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      setState(() {
+        _selectedDate = picked;
+      });
+    }
+  }
+
+  void _onDateTap() {
+    if (widget.noticeType == NoticeType.n9) {
+      _showN9BottomSheet();
+    } else {
+      _showN11DatePicker();
+    }
+  }
+
+  static const String _calendarSvg = '''
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 2V4.03519M8 2V4.03498M3 10H21M13 4H11C7.229 4 5.343 4 4.172 5.172C3.001 6.344 3 8.229 3 12V14C3 17.771 3 19.657 4.172 20.828C5.344 21.999 7.229 22 11 22H13C16.771 22 18.657 22 19.828 20.828C20.999 19.656 21 17.771 21 14V12C21 8.229 21 6.343 19.828 5.172C18.656 4.001 16.771 4 13 4Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.996 14H12.004M11.996 18H12.004M15.991 14H16M8 14H8.009M8 18H8.009" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isN9 = widget.noticeType == NoticeType.n9;
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(title: "Give Notice"),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+          child: AppCommonButton(
+            text: "Continue",
+            backgroundColor: AppColors.newPrimaryColor,
+            isDisabled: _selectedDate == null,
+            onPressed: () {
+              if (_selectedDate != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:
+                        (context) => MoveOutReasonView(
+                          noticeType: widget.noticeType,
+                          terminationDate: _selectedDate!,
+                        ),
+                  ),
+                );
+              }
+            },
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Padding(
+                padding: EdgeInsets.only(top: 24.h),
+                child: RichText(
+                  text: TextSpan(
+                    text: isN9 ? "Standard Notice " : "Mutual Agreement ",
+                    style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                    children: [
+                      TextSpan(
+                        text: isN9 ? "(Form N9)" : "(Form N11)",
+                        style: AppTextStyleSU.semiBold24(
+                          AppColors.newPrimaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            24.verticalSpace,
+            Image.asset(
+              "assets/images/give_notice_date.png",
+              height: 280.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.all(16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  8.verticalSpace,
+                  Text(
+                    "Your termination date",
+                    style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                  ),
+                  8.verticalSpace,
+                  GestureDetector(
+                    onTap: _onDateTap,
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 14.h,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: AppColors.fieldBorderColor,
+                          width: 1.5.w,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            _selectedDate != null
+                                ? _formatShort(_selectedDate!)
+                                : "Select date",
+                            style:
+                                _selectedDate != null
+                                    ? AppTextStyleSU.regular16(
+                                      AppColors.primaryText,
+                                    )
+                                    : AppTextStyleSU.regular16(
+                                      AppColors.subTextColor,
+                                    ),
+                          ),
+                          isN9
+                              ? Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                color: AppColors.subTextColor,
+                                size: 24.w,
+                              )
+                              : Icon(
+                                Icons.calendar_today_outlined,
+                                color: AppColors.subTextColor,
+                                size: 20.w,
+                              ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (isN9 && _selectedDate != null) ...[
+                    24.verticalSpace,
+                    _buildLegalDateInfoCard(),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLegalDateInfoCard() {
+    final bool isN9 = widget.noticeType == NoticeType.n9;
+    final descriptionText =
+        isN9
+            ? "Based on the minimum required notice, your earliest legal termination date is"
+            : "Based on the extended notice, your legal earliest termination date is";
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.w),
+      decoration: BoxDecoration(
+        color: AppColors.errorTextColor.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SvgPicture.string(_calendarSvg, width: 24.w, height: 24.w),
+          16.horizontalSpace,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Legal Termination Date:",
+                  style: AppTextStyleSU.regular18(AppColors.primaryText),
+                ),
+                10.verticalSpace,
+                Text(
+                  descriptionText,
+                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                ),
+                10.verticalSpace,
+                Text(
+                  _formatLong(_selectedDate!),
+                  style: AppTextStyleSU.regular18(AppColors.errorTextColor),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

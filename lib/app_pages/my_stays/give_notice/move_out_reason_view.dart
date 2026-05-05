@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:rypm_app/app_pages/my_stays/give_notice/notice_terms_view.dart';
+import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/common_dropdown.dart';
+import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/utils/app_textstyle_su.dart';
+
+class MoveOutReasonView extends StatefulWidget {
+  final NoticeType noticeType;
+  final DateTime terminationDate;
+
+  const MoveOutReasonView({
+    super.key,
+    required this.noticeType,
+    required this.terminationDate,
+  });
+
+  @override
+  State<MoveOutReasonView> createState() => _MoveOutReasonViewState();
+}
+
+class _MoveOutReasonViewState extends State<MoveOutReasonView> {
+  String? _selectedReason;
+  final TextEditingController _otherController = TextEditingController();
+
+  static const List<String> _reasons = [
+    "Job relocation",
+    "Buying a home",
+    "Rent too high",
+    "Personal reasons",
+    "Other",
+  ];
+
+  bool get _isNextDisabled {
+    if (_selectedReason == null) return true;
+    if (_selectedReason == "Other" && _otherController.text.trim().isEmpty) {
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _otherController.addListener(() {
+      setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _otherController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: CommonAppbar(title: "Give Notice"),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+          child: AppCommonButton(
+            text: "Next",
+            isDisabled: _isNextDisabled,
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder:
+                      (context) => NoticeTermsView(
+                        noticeType: widget.noticeType,
+                        terminationDate: widget.terminationDate,
+                      ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              8.verticalSpace,
+              RichText(
+                text: TextSpan(
+                  text: "Reason For ",
+                  style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                  children: [
+                    TextSpan(
+                      text: "Moving-Out",
+                      style: AppTextStyleSU.semiBold24(
+                        AppColors.newPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              24.verticalSpace,
+              Text(
+                "Help us improve tenant experience",
+                style: AppTextStyleSU.regular16(
+                  AppColors.subTextColor,
+                ).copyWith(letterSpacing: 0.32),
+              ),
+              8.verticalSpace,
+              CommonDropdown(
+                options: _reasons,
+                selectedValue: _selectedReason,
+                hintText: "Select",
+                height: 50.h,
+                spacer: true,
+                mainAxisAlignment: MainAxisAlignment.start,
+                onChanged: (value) {
+                  setState(() {
+                    _selectedReason = value;
+                    if (value != "Other") {
+                      _otherController.clear();
+                    }
+                  });
+                },
+              ),
+              if (_selectedReason == "Other") ...[
+                24.verticalSpace,
+                Text(
+                  "Write your reason to move out",
+                  style: AppTextStyleSU.regular16(
+                    AppColors.subTextColor,
+                  ).copyWith(letterSpacing: 0.32),
+                ),
+                8.verticalSpace,
+                TextField(
+                  controller: _otherController,
+                  maxLines: 1,
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  decoration: InputDecoration(
+                    hintText: "Write here",
+                    hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8.r),
+                      borderSide: BorderSide(
+                        color: AppColors.fieldBorderColor,
+                        width: 1.5,
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8.r),
+                      borderSide: BorderSide(
+                        color: AppColors.newPrimaryColor,
+                        width: 1.5,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

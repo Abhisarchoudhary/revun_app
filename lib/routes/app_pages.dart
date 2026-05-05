@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
 import 'package:rypm_app/app_pages/account_details/account_detail_flow.dart';
+import 'package:rypm_app/app_pages/account_details/account_details_view.dart';
 import 'package:rypm_app/app_pages/add_event/add_event_view.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_more_details/add_more_details_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
@@ -147,11 +147,11 @@ import 'package:rypm_app/app_pages/safety/report_safety_issue_view.dart';
 import 'package:rypm_app/app_pages/safety/safety_tools_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart'
     show
-    ScheduleTourView,
-    ScheduleTourArguments,
-    ScheduledTourArguments,
-    ScheduledTourWidget,
-    TourDetailsView;
+        ScheduleTourView,
+        ScheduleTourArguments,
+        ScheduledTourArguments,
+        ScheduledTourWidget,
+        TourDetailsView;
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_success_widget.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/payment_widget.dart';
@@ -233,7 +233,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-              LoginView(args: settings.arguments as Map<String, dynamic>?),
+                  LoginView(args: settings.arguments as Map<String, dynamic>?),
           settings: settings,
         );
       case AppRoutes.chooseLanguageView:
@@ -261,8 +261,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              OTPView(
+              (_) => OTPView(
                 phoneNumber: args['phoneNumber'],
                 email: args['email'],
                 countryCode: args['countryCode'],
@@ -288,8 +287,7 @@ abstract class AppPages {
       case AppRoutes.signUpView:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              SignUpView(
+              (_) => SignUpView(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -303,8 +301,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              ResumeEmailVerification(
+              (_) => ResumeEmailVerification(
                 email: args['email'] as String? ?? '',
               ),
           settings: settings,
@@ -313,8 +310,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              ResumeEmailOtp(
+              (_) => ResumeEmailOtp(
                 email: args['email'] as String? ?? '',
                 flow: args['flow'] as String? ?? 'resume',
               ),
@@ -324,8 +320,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              ResumePhoneVerification(
+              (_) => ResumePhoneVerification(
                 phone: args['phone'] as String? ?? '',
                 countryCode: args['countryCode'] as String? ?? '+1',
               ),
@@ -335,8 +330,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              ResumePhoneOtp(
+              (_) => ResumePhoneOtp(
                 phone: args['phone'] as String? ?? '',
                 countryCode: args['countryCode'] as String? ?? '+1',
               ),
@@ -346,8 +340,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              ResumeCreatePassword(
+              (_) => ResumeCreatePassword(
                 flow: args['flow'] as String? ?? 'resume',
                 email: args['email'] as String? ?? '',
               ),
@@ -357,8 +350,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              ResumePersonalDetails(
+              (_) => ResumePersonalDetails(
                 firstName: args['firstName'] as String? ?? '',
                 lastName: args['lastName'] as String? ?? '',
                 email: args['email'] as String? ?? '',
@@ -416,7 +408,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-              ManualPersonalDetails(email: args['email'] as String? ?? ''),
+                  ManualPersonalDetails(email: args['email'] as String? ?? ''),
           settings: settings,
         );
       case AppRoutes.propertiesView:
@@ -434,8 +426,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BottomNavigationBarView(
+              (_) => BottomNavigationBarView(
                 initialIndex: args?['initialIndex'],
                 pages: args?['pages'],
               ),
@@ -498,8 +489,7 @@ abstract class AppPages {
         // }
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BlocProvider(
+              (_) => BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertyDetailsView(
                   isShowReserveDetails: scheduled as Tour?,
@@ -522,8 +512,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              PhotoDetailsView(
+              (_) => PhotoDetailsView(
                 photoUrl: args['photo'],
                 title: args['title'],
               ),
@@ -538,8 +527,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              WishlistListPage(
+              (_) => WishlistListPage(
                 id: args['id'],
                 title: args['title'],
                 wishListIndex: args['wishListIndex'],
@@ -549,8 +537,7 @@ abstract class AppPages {
       case AppRoutes.propertyGoogleMapView:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BlocProvider(
+              (_) => BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: PropertiesGoogleMapWidget(),
               ),
@@ -559,8 +546,7 @@ abstract class AppPages {
       case AppRoutes.myPropertyMapView:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BlocProvider(
+              (_) => BlocProvider(
                 create: (context) => PropertyDetailCubit(),
                 child: MyPropertiesMapView(),
               ),
@@ -646,7 +632,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-              AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
+                  AccountDetailsViewWithBottomBar(initialIndex: initialIndex),
           settings: settings,
         );
       case AppRoutes.accountDetailFlow:
@@ -701,19 +687,19 @@ abstract class AppPages {
           builder: (_) => RunningLateView(tour: args),
           settings: settings,
         );
-    // case AppRoutes.yourTourDetailsView:
-    //   final args = settings.arguments as Appointment;
-    //   return MaterialPageRoute(
-    //     builder: (_) => YourTourDetailsView(appointment: args),
-    //     settings: settings,
-    //   );
+      // case AppRoutes.yourTourDetailsView:
+      //   final args = settings.arguments as Appointment;
+      //   return MaterialPageRoute(
+      //     builder: (_) => YourTourDetailsView(appointment: args),
+      //     settings: settings,
+      //   );
       case AppRoutes.verificationOnboardView:
         return MaterialPageRoute(
           builder: (_) => VerificationOnboardView(),
           settings: settings,
         );
       case AppRoutes.idSelectionView:
-      // return MaterialPageRoute(builder: (_) => BlocProvider(create: (context) => IdentityCubit(),child: IdSelectionView(),));
+        // return MaterialPageRoute(builder: (_) => BlocProvider(create: (context) => IdentityCubit(),child: IdSelectionView(),));
         return MaterialPageRoute(
           builder: (_) => IdSelectionView(),
           settings: settings,
@@ -722,8 +708,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              IdUploadView(
+              (_) => IdUploadView(
                 isMultipleUpload: args['isMultiple'],
                 idName: args['idName'],
               ),
@@ -734,11 +719,11 @@ abstract class AppPages {
           builder: (_) => SelfieOnboardView(),
           settings: settings,
         );
-    // case AppRoutes.iDVerificationView:
-    //   return MaterialPageRoute(
-    //     builder: (_) => IDVerificationView(),
-    //     settings: settings,
-    //   );
+      // case AppRoutes.iDVerificationView:
+      //   return MaterialPageRoute(
+      //     builder: (_) => IDVerificationView(),
+      //     settings: settings,
+      //   );
       case AppRoutes.faceVerificationView:
         return MaterialPageRoute(
           builder: (_) => FaceVerificationView(),
@@ -764,8 +749,7 @@ abstract class AppPages {
         final args = settings.arguments;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              AddTetantSourceOfIncomeView(
+              (_) => AddTetantSourceOfIncomeView(
                 showStepIndicator: args is bool ? args : true,
                 passedArgument: args is String ? args : null,
               ),
@@ -782,8 +766,7 @@ abstract class AppPages {
 
         return MaterialPageRoute(
           builder:
-              (_) =>
-              AddTetantSourceOfIncomeView3(
+              (_) => AddTetantSourceOfIncomeView3(
                 passedArgument: args is String ? args : null,
                 showStepIndicator: args is bool ? args : true,
               ),
@@ -869,12 +852,11 @@ abstract class AppPages {
 
         return MaterialPageRoute(
           builder:
-              (_) =>
-              OfferToLeaseView(
+              (_) => OfferToLeaseView(
                 directlyOpenOfferDetail:
-                args['directlyOpenOfferDetail'] as bool? ?? false,
+                    args['directlyOpenOfferDetail'] as bool? ?? false,
                 offerStatus:
-                args['offerStatus'] as String? ??
+                    args['offerStatus'] as String? ??
                     OfferStatus.counterOffer.getFormattedStatus(),
               ),
           settings: settings,
@@ -888,8 +870,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              AgentDetailsView(
+              (_) => AgentDetailsView(
                 userRole: args['userRole'] as String? ?? 'tenant',
               ),
           settings: settings,
@@ -898,8 +879,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              FindYourAgentView(
+              (_) => FindYourAgentView(
                 userRole: args['userRole'] as String? ?? 'tenant',
               ),
           settings: settings,
@@ -908,8 +888,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>? ?? {};
         return MaterialPageRoute(
           builder:
-              (_) =>
-              RepresentationStatusView(
+              (_) => RepresentationStatusView(
                 userRole: args['userRole'] as String? ?? 'tenant',
                 agentName: args['agentName'] as String? ?? '',
                 agentCompany: args['agentCompany'] as String? ?? '',
@@ -928,7 +907,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-              OfferMoveInSelection(userRole: args?['userRole'] as String?),
+                  OfferMoveInSelection(userRole: args?['userRole'] as String?),
           settings: settings,
         );
       case AppRoutes.offerRentSelectionView:
@@ -937,10 +916,7 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.offerInformationView:
-        return MaterialPageRoute(
-          builder: (_) => OfferInformationView(buttonshow: false),
-          settings: settings,
-        );
+        return OfferInformationView.route(buttonShow: false);
       case AppRoutes.termsAndConditionView:
         final args = settings.arguments as TermAndConditionArgs?;
         return MaterialPageRoute(
@@ -976,8 +952,7 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              UserInformationView(
+              (_) => UserInformationView(
                 userName: args?['userName'] ?? 'User',
                 userImage: args?['userImage'],
               ),
@@ -1022,7 +997,7 @@ abstract class AppPages {
         return MaterialPageRoute(
           builder:
               (_) =>
-              RoommateSourceOfIncomePage(isEdit: false, showPopUp: false),
+                  RoommateSourceOfIncomePage(isEdit: false, showPopUp: false),
           settings: settings,
         );
       case AppRoutes.occupantsInformationView:
@@ -1173,8 +1148,7 @@ abstract class AppPages {
         final isEditMode = args?['isEditMode'] as bool? ?? false;
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BathroomPage(
+              (_) => BathroomPage(
                 isFromDenPage: isFromDenPage,
                 isEditMode: isEditMode,
               ),
@@ -1195,7 +1169,7 @@ abstract class AppPages {
       case AppRoutes.denPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => DenPage(isEditMode: isEditMode),
           settings: settings,
@@ -1208,7 +1182,7 @@ abstract class AppPages {
       case AppRoutes.laundryPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => LaundryPage(isEditMode: isEditMode),
           settings: settings,
@@ -1221,7 +1195,7 @@ abstract class AppPages {
       case AppRoutes.parkingPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => ParkingPage(isEditMode: isEditMode),
           settings: settings,
@@ -1229,7 +1203,7 @@ abstract class AppPages {
       case AppRoutes.outdoorAmenitiesPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => OutdoorAmenitiesPage(isEditMode: isEditMode),
           settings: settings,
@@ -1237,7 +1211,7 @@ abstract class AppPages {
       case AppRoutes.recreationalAmenitiesPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => RecreationalAmenitiesPage(isEditMode: isEditMode),
           settings: settings,
@@ -1255,7 +1229,7 @@ abstract class AppPages {
       case AppRoutes.keyAccessPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => KeyAccessPage(isEditMode: isEditMode),
           settings: settings,
@@ -1263,7 +1237,7 @@ abstract class AppPages {
       case AppRoutes.keysProvidedPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => KeysProvidedPage(isEditMode: isEditMode),
           settings: settings,
@@ -1271,7 +1245,7 @@ abstract class AppPages {
       case AppRoutes.uploadImageForKeysPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => UploadImageForKeysPage(isEditMode: isEditMode),
           settings: settings,
@@ -1279,7 +1253,7 @@ abstract class AppPages {
       case AppRoutes.lockboxPhotoPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => LockboxPhotoPage(isEditMode: isEditMode),
           settings: settings,
@@ -1287,7 +1261,7 @@ abstract class AppPages {
       case AppRoutes.setPricingPage:
         final bool isEditMode =
             (settings.arguments as Map<String, dynamic>?)?['isEditMode'] ??
-                false;
+            false;
         return MaterialPageRoute(
           builder: (_) => SetPricingPage(isEditMode: isEditMode),
           settings: settings,
@@ -1300,8 +1274,7 @@ abstract class AppPages {
       case AppRoutes.creditReportWidget:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              CreditReportWidget(
+              (_) => CreditReportWidget(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -1309,8 +1282,7 @@ abstract class AppPages {
       case AppRoutes.paymentWidget:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              PaymentWidget(
+              (_) => PaymentWidget(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -1318,8 +1290,7 @@ abstract class AppPages {
       case AppRoutes.paymentSuccessWidget:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              PaymentSuccessWidget(
+              (_) => PaymentSuccessWidget(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
           settings: settings,
@@ -1356,8 +1327,7 @@ abstract class AppPages {
       case AppRoutes.propertyStepTwo:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              PropertyStepTwo(
+              (_) => PropertyStepTwo(
                 arguments: settings.arguments as Map<String, dynamic>?,
               ),
         );
@@ -1371,8 +1341,7 @@ abstract class AppPages {
         // Navigator.push(context, MaterialPageRoute(builder: (context) => TourDetailsView(tourId: tourData.id!,tourStatus: tourData.status,propertyId: tourData.propertyId,),));
         return MaterialPageRoute(
           builder:
-              (_) =>
-              TourDetailsView(
+              (_) => TourDetailsView(
                 // latitude: args['latitude'] as double,
                 // longitude: args['longitude'] as double,
                 imagePath: args['imagePath'] as String?,
@@ -1487,11 +1456,11 @@ abstract class AppPages {
           builder: (_) => PhoneNumberScreen(),
           settings: settings,
         );
-    // case AppRoutes.aboutRYPMPage:
-    //   return MaterialPageRoute(
-    //     builder: (_) => AboutRYPMPage(),
-    //     settings: settings,
-    //   );
+      // case AppRoutes.aboutRYPMPage:
+      //   return MaterialPageRoute(
+      //     builder: (_) => AboutRYPMPage(),
+      //     settings: settings,
+      //   );
       case AppRoutes.assessibilityPage:
         return MaterialPageRoute(
           builder: (_) => AccessibilityScreen(),
@@ -1550,11 +1519,8 @@ abstract class AppPages {
       case AppRoutes.dialerScreen:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              BlocProvider(
-                create: (context) =>
-                TwilioVoiceCubit()
-                  ..initialize(),
+              (_) => BlocProvider(
+                create: (context) => TwilioVoiceCubit()..initialize(),
                 child: const DialerScreen(),
               ),
           settings: settings,
@@ -1582,8 +1548,7 @@ abstract class AppPages {
       default:
         return MaterialPageRoute(
           builder:
-              (_) =>
-              Scaffold(
+              (_) => Scaffold(
                 body: Center(
                   child: Text(
                     'This screen is under development: ${settings.name}',
