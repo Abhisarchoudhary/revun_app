@@ -8,6 +8,7 @@ import 'package:rypm_app/utils/image_path.dart';
 class ContactListItem extends StatelessWidget {
   final String name;
   final String? imageUrl;
+  final String? imageAsset;
   final bool showCheckbox;
   final bool isSelected;
   final VoidCallback? onTap;
@@ -16,6 +17,7 @@ class ContactListItem extends StatelessWidget {
     super.key,
     required this.name,
     this.imageUrl,
+    this.imageAsset,
     this.showCheckbox = false,
     this.isSelected = false,
     this.onTap,
@@ -55,7 +57,7 @@ class ContactListItem extends StatelessWidget {
       ),
       child: ClipOval(
         child: Image.asset(
-          ImagePath.person1,
+          imageAsset ?? ImagePath.person1,
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) => _buildPlaceholder(),
         ),

@@ -11,11 +11,13 @@ import 'package:video_player/video_player.dart';
 class PhotoDetailsView extends StatefulWidget {
   final List<String> photoUrl;
   final String title;
+  final String? initialImagePath;
 
   const PhotoDetailsView({
     super.key,
     required this.photoUrl,
     required this.title,
+    this.initialImagePath,
   });
 
   @override
@@ -80,6 +82,7 @@ class _PhotoDetailsViewState extends State<PhotoDetailsView> {
 
   int currentIndex = 0;
   bool showTag = true;
+  late final PageController _pageController;
 
   @override
   void initState() {
@@ -96,10 +99,34 @@ class _PhotoDetailsViewState extends State<PhotoDetailsView> {
       }
     }
 
+    final initialPath = widget.initialImagePath;
+    if (initialPath != null) {
+      final matchIndex = _findInitialIndex(initialPath, widget.title);
+      if (matchIndex != -1) currentIndex = matchIndex;
+    }
+    _pageController = PageController(initialPage: currentIndex);
+
     // Hide tag after 3 sec
     Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
       setState(() => showTag = false);
     });
+  }
+
+  int _findInitialIndex(String path, String title) {
+    for (var i = 0; i < flatImages.length; i++) {
+      if (flatImages[i] == path && flatTitles[i] == title) return i;
+    }
+    for (var i = 0; i < flatImages.length; i++) {
+      if (flatImages[i] == path) return i;
+    }
+    return -1;
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   @override
@@ -144,6 +171,7 @@ class _PhotoDetailsViewState extends State<PhotoDetailsView> {
       body: SizedBox(
         height: MediaQuery.of(context).size.height * .79,
         child: PageView.builder(
+          controller: _pageController,
           itemCount: flatImages.length,
           onPageChanged: (i) {
             setState(() => currentIndex = i);

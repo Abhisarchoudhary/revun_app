@@ -1,15 +1,16 @@
 part of 'schedule_tour_view.dart';
 
-class TaskDetailsView extends StatefulWidget {
-  // final double latitude;
-  // final double longitude;
-  // final String? imagePath;
-  // final String? propertyId;
-  // final String? tourStatus;
-  final String taskId;
+enum TaskType { maintenance, keysOrder }
 
-  // final TaskData taskDetails;
-  const TaskDetailsView({super.key, required this.taskId});
+class TaskDetailsView extends StatefulWidget {
+  final String taskId;
+  final TaskType taskType;
+
+  const TaskDetailsView({
+    super.key,
+    required this.taskId,
+    this.taskType = TaskType.maintenance,
+  });
 
   @override
   State<TaskDetailsView> createState() => _TaskDetailsViewState();
@@ -17,1468 +18,874 @@ class TaskDetailsView extends StatefulWidget {
 
 class _TaskDetailsViewState extends State<TaskDetailsView> {
   GoogleMapController? _mapController;
-  Set<Marker> markers = {};
-  Set<Marker> markersBackup = {};
-
-  bool showList = true;
-  bool isMarkerSelected = false;
-
-  String? selectedMarkerId;
-
-  final Map<String, BitmapDescriptor> _markerIconCache = {};
-
-  bool isFetchingSimilarProperties = false;
-
-  // late ScheduleTourState state;
-  bool isCompareActive = false;
-
-  List<PropertiesListData> compareProperty = [];
+  Set<Marker> _markers = {};
   TaskData? taskDetails;
+
+  final DraggableScrollableController _sheetController =
+      DraggableScrollableController();
+  final ValueNotifier<double> _sheetSizeNotifier = ValueNotifier(0.45);
 
   @override
   void initState() {
     super.initState();
-    // state = context.read<ScheduleTourCubit>().state;
-    // _addMarkers();
+    _sheetController.addListener(_onSheetChanged);
     _loadTaskDetails();
   }
 
-  _loadTaskDetails() async {
-    taskDetails = await TourAndTaskServices.fetchTaskDetails(
-      widget.taskId.toString(),
-    );
+  void _onSheetChanged() {
+    if (_sheetController.isAttached) {
+      _sheetSizeNotifier.value = _sheetController.size;
+    }
+  }
+
+  Future<void> _loadTaskDetails() async {
+    taskDetails = await TourAndTaskServices.fetchTaskDetails(widget.taskId);
+    if (!mounted) return;
     setState(() {});
     _addMarkers();
   }
 
-  void _addMarkers() async {
-    // state = context.read<ScheduleTourCubit>().state;
-    Set<Marker> newMarkers = {};
-    var icon = await Container(
+  Future<void> _addMarkers() async {
+    final lat = double.tryParse(taskDetails?.latitude ?? '') ?? 43.6480;
+    final lng = double.tryParse(taskDetails?.longitude ?? '') ?? -79.3850;
+
+    final icon = await Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.blackColor, width: 3.w),
+        border: Border.all(color: _getStatusBorderColor(), width: 3.w),
         shape: BoxShape.circle,
       ),
-      child: /*(widget.imagePath != null)
-          ? Image.network(widget.imagePath!)
-          : */ Image.asset(ImagePath.tempHomeIcon),
-    ) /*Container(
-      clipBehavior: Clip.hardEdge,
-      height: 96.h,
-      width: 96.w,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.textWhiteColor, width: 1.5.w),
-        color: AppColors.primaryColor.withAlpha(51),
-      ),
-      child: Center(
-        child: Container(
-          clipBehavior: Clip.hardEdge,
-          height: 50.h,
-          width: 50.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              image:
-                  (widget.args?.propertyImage != null)
-                      ? NetworkImage(widget.args!.propertyImage!)
-                      : AssetImage(ImagePath.tempHomeIcon) as ImageProvider,
-              fit: BoxFit.cover,
-            ),
-            border: Border.all(color: AppColors.textWhiteColor, width: 1.5.w),
-          ),
-        ),
-      ),
-    )*/ .toBitmapDescriptor(
+      child: Image.asset(ImagePath.tempHomeIcon),
+    ).toBitmapDescriptor(
       logicalSize: const Size(80, 80),
       imageSize: const Size(200, 200),
     );
-    newMarkers.add(
-      Marker(
-        markerId: MarkerId('current_location'),
-        position: LatLng(
-          double.parse(taskDetails?.latitude ?? "0.0"),
-          double.parse(taskDetails?.longitude ?? "0.0"),
-        ),
-        icon: icon,
-      ),
-    );
+
+    if (!mounted) return;
     setState(() {
-      markers = newMarkers;
-      markersBackup = Set<Marker>.from(markers);
+      _markers = {
+        Marker(
+          markerId: const MarkerId('task_location'),
+          position: LatLng(lat, lng),
+          icon: icon,
+        ),
+      };
     });
-    if (mounted) {
-      // openDialog();
-    }
   }
 
   @override
   void dispose() {
+    _sheetController.removeListener(_onSheetChanged);
+    _sheetController.dispose();
+    _sheetSizeNotifier.dispose();
     _mapController?.dispose();
-    _markerIconCache.clear(); // Clear the icon cache
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final List<dynamic> addressParts =
+  String get _address {
+    final parts =
         [
           taskDetails?.streetAddress,
           taskDetails?.city,
           taskDetails?.province,
           taskDetails?.postalCode,
         ].where((e) => e != null && e.trim().isNotEmpty).toList();
-    final address = addressParts.join(', ');
-    return taskDetails == null
-        ? Scaffold(body: AppLoader())
-        : Scaffold(
-          backgroundColor: AppColors.textWhiteColor,
-          bottomNavigationBar: Container(
-            // height: 80.h,
-            padding: EdgeInsets.all(16),
-            decoration: ShapeDecoration(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(16),
-                  topRight: Radius.circular(16),
-                ),
-              ),
-              color: AppColors.primaryColor.withOpacity(.5),
-            ),
-            child: _BottomTaskButton(taskDetails: taskDetails!),
-          ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return parts.join(', ');
+  }
+
+  Color _getStatusBorderColor() {
+    switch (taskDetails?.status) {
+      case "PENDING":
+        return AppColors.newSurfaceColor.withValues(alpha: 0.3);
+      case "CONFIRMED":
+        return AppColors.verifyColor.withValues(alpha: 0.64);
+      case "CANCELLED":
+        return AppColors.errorColor.withValues(alpha: 0.64);
+      case "COMPLETED":
+        return AppColors.textWhiteColor;
+      default:
+        return AppColors.newSurfaceColor.withValues(alpha: 0.3);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (taskDetails == null) {
+      return Scaffold(body: AppLoader());
+    }
+    return Scaffold(
+      backgroundColor: AppColors.textWhiteColor,
+      body: Stack(
+        children: [
+          Column(
             children: [
               Expanded(
-                child: Builder(
-                  builder: (context) {
-                    // if (isFetchingSimilarProperties) {
-                    //   return Center(
-                    //     child: CircularProgressIndicator(
-                    //       color: AppColors.primaryText,
-                    //     ),
-                    //   );
-                    // }
-                    return Stack(
-                      alignment: Alignment.bottomCenter,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(16.r),
+                child: Stack(
+                  children: [
+                    ValueListenableBuilder<double>(
+                      valueListenable: _sheetSizeNotifier,
+                      builder: (context, sheetSize, _) {
+                        final mapHeight =
+                            (1 - (sheetSize - 0.15)) * getScreenHeight();
+                        return AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          curve: Curves.easeIn,
+                          height: mapHeight,
                           child: GoogleMap(
                             mapType: MapType.normal,
                             initialCameraPosition: CameraPosition(
                               target: LatLng(
-                                double.parse(
-                                  taskDetails?.latitude ?? "62.393303",
-                                ),
-                                double.parse(
-                                  taskDetails?.longitude ?? "-96.8181455",
-                                ),
+                                double.tryParse(taskDetails?.latitude ?? '') ??
+                                    43.6480,
+                                double.tryParse(taskDetails?.longitude ?? '') ??
+                                    -79.3850,
                               ),
-                              zoom: 15, // Increased zoom for better visibility
+                              zoom: 15,
                             ),
-                            onMapCreated: (controller) async {
-                              setState(() {
-                                _mapController = controller;
-                              });
+                            onMapCreated: (controller) {
+                              _mapController = controller;
                             },
-                            markers: markers,
+                            markers: _markers,
                             compassEnabled: true,
                             myLocationEnabled: true,
                             zoomControlsEnabled: true,
                             mapToolbarEnabled: false,
                             myLocationButtonEnabled: true,
                           ),
-                        ),
-                        Positioned(
-                          top: 60.h,
-                          left: 16.w,
-                          right: 16.w,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        );
+                      },
+                    ),
+                    _backButton(),
+                    _shareLocationPill(),
+                    DraggableScrollableSheet(
+                      initialChildSize: 0.45,
+                      minChildSize: 0.45,
+                      maxChildSize: 0.85,
+                      snap: true,
+                      snapSizes: const [0.45, 0.85],
+                      controller: _sheetController,
+                      builder: (context, scrollController) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.textWhiteColor,
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(16.r),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              InkWell(
-                                onTap: () {
-                                  Navigator.pop(context);
-                                },
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(240.r),
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 10,
-                                      sigmaY: 10,
-                                    ),
-                                    child: SvgPicture.string(
-                                      '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<foreignObject x="-12" y="-12" width="72" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_22180_300710_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="12">
-<path d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#001D3D" fill-opacity="0.3"/>
-<path d="M24.6667 17.334L18 24.0007L24.6667 30.6673" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<defs>
-<clipPath id="bgblur_0_22180_300710_clip_path" transform="translate(12 12)"><path d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"/>
-</clipPath></defs>
-</svg>
-''',
-                                      height: 48.h,
-                                      width: 48.w,
-                                    ),
+                              12.verticalSpace,
+                              Center(
+                                child: Container(
+                                  height: 3.h,
+                                  width: 70.w,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.textClayColor,
+                                    borderRadius: BorderRadius.circular(8.r),
                                   ),
                                 ),
                               ),
-                              // if(widget.tourStatus == PropertyScheduleStatus.confirmed.name)
-                              GestureDetector(
-                                onTap: () {
-                                  NavigationService.navigateTo(
-                                    AppRoutes.safetyToolsView,
-                                  );
-                                },
-                                child: ClipRRect(
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 12,
-                                      sigmaY: 12,
-                                    ),
-                                    child: Container(
-                                      height: 48.h,
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 8,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primaryColor.withOpacity(
-                                          .3,
+                              24.verticalSpace,
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: _directionsRow(),
+                              ),
+                              24.verticalSpace,
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  controller: scrollController,
+                                  physics: const BouncingScrollPhysics(),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
                                         ),
-                                        borderRadius: BorderRadius.circular(24.r),
+                                        child: _serviceDetails(),
                                       ),
-                                      child: Row(
-                                        children: [
-                                          SvgIcon(
-                                            assetPath: ImagePath.safetyIcon,
-                                            height: 24.h,
-                                            width: 24.w,
-                                          ),
-                                          4.horizontalSpace,
-                                          Text(
-                                            "Safety",
-                                            style: AppTextStyleSU.semiBold16(
-                                              AppColors.textWhiteColor,
-                                            ),
-                                          ),
-                                        ],
+                                      24.verticalSpace,
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                        ),
+                                        child:
+                                            widget.taskType ==
+                                                    TaskType.keysOrder
+                                                ? _physicalKeyCard()
+                                                : _maintenanceDetailsCard(),
                                       ),
-                                    ),
+                                      if (widget.taskType ==
+                                          TaskType.keysOrder) ...[
+                                        24.verticalSpace,
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 16.w,
+                                          ),
+                                          child: _keysLocationNotice(),
+                                        ),
+                                      ],
+                                      32.verticalSpace,
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                        ),
+                                        child:
+                                            widget.taskType ==
+                                                    TaskType.keysOrder
+                                                ? _meetTheHandyWorker()
+                                                : _meetTheTechnician(),
+                                      ),
+                                      160.verticalSpace,
+                                    ],
                                   ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        DraggableScrollableSheet(
-                          initialChildSize:
-                              taskDetails?.status ==
-                                      PropertyScheduleStatus.confirmed.name
-                                  ? 0.27
-                                  : 0.34,
-                          minChildSize:
-                              taskDetails?.status ==
-                                      PropertyScheduleStatus.confirmed.name
-                                  ? 0.27
-                                  : 0.34,
-                          maxChildSize: .7,
-                          builder: (context, scrollController) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.textWhiteColor,
-                                borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(16.r),
-                                ),
-                              ),
-                              child: Column(
-                                children: [
-                                  SingleChildScrollView(
-                                    controller: scrollController,
-                                    physics: BouncingScrollPhysics(),
-                                    child: Column(
-                                      children: [
-                                        10.verticalSpace,
-                                        Center(
-                                          child: Container(
-                                            height: 3.h,
-                                            width: 70.w,
-                                            decoration: BoxDecoration(
-                                              color: AppColors.textClayColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(8.r),
-                                            ),
-                                          ),
-                                        ),
-                                        24.verticalSpace,
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 16.0,
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              Text(
-                                                "Event Details",
-                                                style:
-                                                    AppTextStyleSU.semiBold20(
-                                                      AppColors.primaryText,
-                                                    ),
-                                              ),
-                                              Spacer(),
-                                              AppCommonButtonContainer(
-                                                height: 32.w,
-                                                backgroundColor:
-                                                    AppColors.backButtonBGColor,
-                                                text: '+ Invite',
-                                                padding: EdgeInsets.symmetric(
-                                                  horizontal: 12,
-                                                  vertical: 8,
-                                                ),
-                                                borderRadius:
-                                                    const BorderRadius.all(
-                                                      Radius.circular(16),
-                                                    ),
-                                                fontStyle:
-                                                    AppTextStyleSU.semiBold16(
-                                                      AppColors.primaryColor,
-                                                    ),
-                                                onPressed: () {
-                                                  NavigationService.navigateTo(
-                                                    AppRoutes.inviteTenantView,
-                                                    arguments: true,
-                                                  );
-                                                },
-                                              ),
-                                              if (address.isNotEmpty)
-                                                12.horizontalSpace,
-                                              if (address.isNotEmpty)
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    openGoogleMapsDirections(
-                                                      "43.6480,43.6480",
-                                                    );
-                                                  },
-                                                  child: SvgIcon(
-                                                    assetPath:
-                                                        ImagePath.googleMapIcon,
-                                                    height: 32.h,
-                                                    width: 32.w,
-                                                  ),
-                                                ),
-                                              if (address.isNotEmpty)
-                                                12.horizontalSpace,
-                                              if (address.isNotEmpty)
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    openUber(
-                                                      destLat: "43.6480",
-                                                      destLng: "43.6480",
-                                                    );
-                                                  },
-                                                  child: SvgIcon(
-                                                    assetPath:
-                                                        ImagePath.uberIcon,
-                                                    height: 32.h,
-                                                    width: 32.w,
-                                                  ),
-                                                ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: SingleChildScrollView(
-                                      controller: scrollController,
-                                      physics: BouncingScrollPhysics(),
-                                      child: Column(
-                                        children: [
-                                          24.verticalSpace,
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16.0,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                SvgIcon(
-                                                  assetPath:
-                                                      taskDetails!
-                                                          .meetingTypeStatus
-                                                          .iconPath,
-                                                  // assetPath: taskDetails?.meetingType == MeetType.inPerson.name
-                                                  //     ? ImagePath.personIcon
-                                                  //     : ImagePath.virtualIcon,
-                                                  width: 16.w,
-                                                  height: 16.h,
-                                                  color: AppColors.primaryColor,
-                                                ),
-                                                8.horizontalSpace,
-                                                Text(
-                                                  taskDetails
-                                                          ?.meetingTypeStatus
-                                                          .title ??
-                                                      '',
-                                                  // taskDetails?.meetingType == MeetType.inPerson.name
-                                                  //     ? "In Person Tour"
-                                                  //     : "Virtual Tour",
-                                                  style:
-                                                      AppTextStyleSU.regular18(
-                                                        AppColors.primaryText,
-                                                      ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          if (address.isNotEmpty)
-                                            16.verticalSpace,
-                                          if (address.isNotEmpty)
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 16.0,
-                                                  ),
-                                              child: Row(
-                                                children: [
-                                                  SvgIcon(
-                                                    assetPath:
-                                                        ImagePath
-                                                            .mapOutlinePinIcon,
-                                                    width: 20.w,
-                                                    height: 18.h,
-                                                    fit: BoxFit.fitWidth,
-                                                    color:
-                                                        AppColors.primaryText,
-                                                  ),
-                                                  8.horizontalSpace,
-                                                  Expanded(
-                                                    child: Text(
-                                                      address,
-                                                      style:
-                                                          AppTextStyleSU.regular18(
-                                                            AppColors
-                                                                .primaryText,
-                                                          ),
-                                                      maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          16.verticalSpace,
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16.0,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                SvgIcon(
-                                                  assetPath:
-                                                      ImagePath.calenderIcon,
-                                                  width: 16.w,
-                                                  height: 16.h,
-                                                ),
-                                                8.horizontalSpace,
-                                                Text(
-                                                  DateFormat(
-                                                    "EEEE, MMMM d, y",
-                                                  ).format(taskDetails!.date!),
-                                                  style:
-                                                      AppTextStyleSU.regular18(
-                                                        AppColors.primaryText,
-                                                      ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          16.verticalSpace,
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16.0,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                SvgIcon(
-                                                  assetPath:
-                                                      ImagePath.clockIcon,
-                                                  width: 16.w,
-                                                  height: 16.h,
-                                                ),
-                                                8.horizontalSpace,
-                                                Text(
-                                                  // "hiu",
-                                                  DateFormat(
-                                                    "h:mm a",
-                                                  ).format(taskDetails!.date!),
-                                                  style:
-                                                      AppTextStyleSU.regular18(
-                                                        AppColors.primaryText,
-                                                      ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          24.verticalSpace,
-                                          Container(
-                                            margin: const EdgeInsets.symmetric(
-                                              horizontal: 16.0,
-                                            ),
-                                            padding: EdgeInsets.all(8),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(16),
-                                              border: Border.all(
-                                                color:
-                                                    AppColors.fieldBorderColor,
-                                              ),
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                  child: Image.asset(
-                                                    taskDetails!
-                                                        .meetingTypeStatus
-                                                        .imagePath,
-                                                    height: 72.h,
-                                                    width: 116.w,
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                ),
-                                                Spacer(),
-
-                                                Text(
-                                                  taskDetails?.consultation ??
-                                                      '',
-                                                  style:
-                                                      AppTextStyleSU.semiBold18(
-                                                        AppColors.primaryText,
-                                                      ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          32.verticalSpace,
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16.0,
-                                            ),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  "Meet The Specialist",
-                                                  style:
-                                                      AppTextStyleSU.semiBold20(
-                                                        AppColors.primaryColor,
-                                                      ),
-                                                ),
-                                                24.verticalSpace,
-                                                Row(
-                                                  children: [
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        Navigator.push(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                            builder:
-                                                                (context) =>
-                                                                    OwnerProfileScreen(),
-                                                          ),
-                                                        );
-                                                      },
-                                                      child: Stack(
-                                                        children: [
-                                                          // CircleAvatar(
-                                                          //   backgroundImage: AssetImage(ImagePath.profileImage1),
-                                                          //   radius: 60,
-                                                          // ),
-                                                          Container(
-                                                            height: 120.h,
-                                                            width: 120.w,
-                                                            decoration: BoxDecoration(
-                                                              shape:
-                                                                  BoxShape
-                                                                      .circle,
-                                                              image: DecorationImage(
-                                                                image: AssetImage(
-                                                                  ImagePath
-                                                                      .profileImageRounded,
-                                                                ),
-                                                                fit:
-                                                                    BoxFit
-                                                                        .cover,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Positioned(
-                                                            bottom: 10,
-                                                            right: 4,
-                                                            child: SvgIcon(
-                                                              assetPath:
-                                                                  ImagePath
-                                                                      .verifiedBlueIcon,
-                                                              height: 24.h,
-                                                              width: 24.w,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    16.horizontalSpace,
-                                                    Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        22.verticalSpace,
-                                                        Text(
-                                                          "Mark A",
-                                                          style:
-                                                              AppTextStyleSU.semiBold20(
-                                                                AppColors
-                                                                    .primaryColor,
-                                                              ),
-                                                        ),
-                                                        8.verticalSpace,
-                                                        Container(
-                                                          padding:
-                                                              EdgeInsets.symmetric(
-                                                                horizontal:
-                                                                    16.w,
-                                                                vertical: 11.h,
-                                                              ),
-                                                          decoration: BoxDecoration(
-                                                            color:
-                                                                AppColors
-                                                                    .backButtonBGColor,
-                                                            borderRadius:
-                                                                BorderRadius.circular(
-                                                                  50.r,
-                                                                ),
-                                                          ),
-                                                          child: Row(
-                                                            children: [
-                                                              SvgPicture.asset(
-                                                                ImagePath
-                                                                    .chatBottomIcon,
-                                                                height: 21.h,
-                                                                width: 21.w,
-                                                                colorFilter:
-                                                                    const ColorFilter.mode(
-                                                                      AppColors
-                                                                          .primaryColor,
-                                                                      BlendMode
-                                                                          .srcIn,
-                                                                    ),
-                                                              ),
-                                                              11.horizontalSpace,
-                                                              Text(
-                                                                "Chat",
-                                                                style: AppTextStyleSU.regular16(
-                                                                  AppColors
-                                                                      .primaryColor,
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                                32.verticalSpace,
-                                                IntrinsicHeight(
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      Expanded(
-                                                        child: InkWell(
-                                                          onTap: () {
-                                                            Navigator.push(
-                                                              context,
-                                                              MaterialPageRoute(
-                                                                builder:
-                                                                    (
-                                                                      context,
-                                                                    ) => OwnerProfileScreen(
-                                                                      isReviews:
-                                                                          true,
-                                                                    ),
-                                                              ),
-                                                            );
-                                                          },
-                                                          child: Column(
-                                                            children: [
-                                                              Text(
-                                                                "4.7",
-                                                                style: AppTextStyleSU.regular18(
-                                                                  AppColors
-                                                                      .primaryText,
-                                                                ),
-                                                              ),
-                                                              8.verticalSpace,
-                                                              Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .center,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                textBaseline:
-                                                                    TextBaseline
-                                                                        .ideographic,
-                                                                children: [
-                                                                  SvgPicture.asset(
-                                                                    ImagePath
-                                                                        .starOutLineIcon,
-                                                                    height:
-                                                                        14.h,
-                                                                    width: 14.w,
-                                                                  ),
-                                                                  4.horizontalSpace,
-                                                                  Padding(
-                                                                    padding:
-                                                                        const EdgeInsets.only(
-                                                                          top:
-                                                                              3.0,
-                                                                        ),
-                                                                    child: Text(
-                                                                      "Rating",
-                                                                      style: AppTextStyleSU.regular16(
-                                                                        AppColors
-                                                                            .lightText,
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Container(
-                                                        margin:
-                                                            EdgeInsets.symmetric(
-                                                              horizontal: 12,
-                                                            ),
-                                                        width: 1,
-                                                        color:
-                                                            AppColors
-                                                                .lightGrayBorderColor,
-                                                      ),
-                                                      Expanded(
-                                                        child: Column(
-                                                          children: [
-                                                            Text(
-                                                              "1358",
-                                                              style: AppTextStyleSU.regular18(
-                                                                AppColors
-                                                                    .primaryText,
-                                                              ),
-                                                            ),
-                                                            8.verticalSpace,
-                                                            Row(
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .center,
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .center,
-                                                              children: [
-                                                                SvgPicture.asset(
-                                                                  ImagePath
-                                                                      .pointIcon,
-                                                                  height: 16,
-                                                                  width: 16,
-                                                                ),
-                                                                4.horizontalSpace,
-                                                                Padding(
-                                                                  padding:
-                                                                      const EdgeInsets.only(
-                                                                        top:
-                                                                            3.0,
-                                                                      ),
-                                                                  child: Text(
-                                                                    "Points",
-                                                                    style: AppTextStyleSU.regular16(
-                                                                      AppColors
-                                                                          .lightText,
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Container(
-                                                        margin:
-                                                            EdgeInsets.symmetric(
-                                                              horizontal: 12,
-                                                            ),
-                                                        width: 1,
-                                                        color:
-                                                            AppColors
-                                                                .lightGrayBorderColor,
-                                                      ),
-                                                      Expanded(
-                                                        child: Column(
-                                                          children: [
-                                                            Text(
-                                                              "6",
-                                                              style: AppTextStyleSU.regular18(
-                                                                AppColors
-                                                                    .primaryText,
-                                                              ),
-                                                            ),
-                                                            8.verticalSpace,
-                                                            Row(
-                                                              children: [
-                                                                SvgPicture.asset(
-                                                                  ImagePath
-                                                                      .homeBottomIcon,
-                                                                  height: 16,
-                                                                  width: 16,
-                                                                  colorFilter:
-                                                                      const ColorFilter.mode(
-                                                                        Color(
-                                                                          0xFF99A1AF,
-                                                                        ),
-                                                                        BlendMode
-                                                                            .srcIn,
-                                                                      ),
-                                                                ),
-                                                                4.horizontalSpace,
-                                                                Padding(
-                                                                  padding:
-                                                                      const EdgeInsets.only(
-                                                                        top:
-                                                                            3.0,
-                                                                      ),
-                                                                  child: Text(
-                                                                    "Properties",
-                                                                    style: AppTextStyleSU.regular16(
-                                                                      AppColors
-                                                                          .lightText,
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                32.verticalSpace,
-                                                Text(
-                                                  "Timeline",
-                                                  style:
-                                                      AppTextStyleSU.semiBold20(
-                                                        AppColors.primaryText,
-                                                      ),
-                                                ),
-                                                24.verticalSpace,
-                                                TourStatusStepper(
-                                                  currentStep: getTaskStatus,
-                                                  time: DateFormat(
-                                                    "h:mm a",
-                                                  ).format(taskDetails!.date!),
-                                                  date: DateFormat(
-                                                    "dd/MM/yy",
-                                                  ).format(taskDetails!.date!),
-                                                ),
-                                                // Container(
-                                                //   padding: EdgeInsets.symmetric(horizontal: 12.w),
-                                                //   decoration: BoxDecoration(
-                                                //       borderRadius: BorderRadius.circular(16),
-                                                //       border: Border.all(color: AppColors.fieldBorderColor)
-                                                //   ),
-                                                //   child: Column(
-                                                //     children: [
-                                                //       Row(
-                                                //         crossAxisAlignment: CrossAxisAlignment.start,
-                                                //         children: [
-                                                //           // 12.horizontalSpace,
-                                                //           Column(
-                                                //             children: [
-                                                //               if(taskDetails?.status == PropertyScheduleStatus.confirmed.name)
-                                                //               Container(
-                                                //                 height: 24,
-                                                //                 width: 2,
-                                                //                 color: AppColors.primaryColor,
-                                                //               )
-                                                //               else
-                                                //                 12.verticalSpace,
-                                                //               Container(
-                                                //                 height: 44.h,
-                                                //                 width: 44.w,
-                                                //                 decoration: BoxDecoration(
-                                                //                     color: AppColors.primaryColor,
-                                                //                     borderRadius: BorderRadius.circular(50.r)
-                                                //                 ),
-                                                //                 child: Center(
-                                                //                   child: SvgIcon(
-                                                //                     assetPath: taskDetails?.status == PropertyScheduleStatus.confirmed.name ? ImagePath.checkIcon : ImagePath.scheduledIcon,
-                                                //                     height: 24.h,
-                                                //                     width: 24.w,
-                                                //                     color: Colors.white,
-                                                //                   ),
-                                                //                 ),
-                                                //               ),
-                                                //               Container(
-                                                //                 height: 24,
-                                                //                 width: 2,
-                                                //                 color: AppColors.primaryColor,
-                                                //               ),
-                                                //             ],
-                                                //           ),
-                                                //           8.horizontalSpace,
-                                                //           Expanded(
-                                                //             child: Column(
-                                                //               crossAxisAlignment: CrossAxisAlignment.start,
-                                                //               children: [
-                                                //                 12.verticalSpace,
-                                                //                 Row(
-                                                //                   children: [
-                                                //                     Text(taskDetails?.status == PropertyScheduleStatus.confirmed.name ? "Confirmed" : "Scheduled",style: AppTextStyleSU.semiBold16(AppColors.primaryText),),
-                                                //                     Spacer(),
-                                                //                     Row(
-                                                //                       children: [
-                                                //                         SvgIcon(assetPath: ImagePath.clockIcon,height: 16.h,width: 16.w,color: AppColors.subTextColor),
-                                                //                         4.horizontalSpace,
-                                                //                         Text(DateFormat("h:mm a").format(taskDetails!.date!),style: AppTextStyleSU.regular14(AppColors.subTextColor),),
-                                                //                         2.horizontalSpace,
-                                                //                       ],
-                                                //                     ),
-                                                //                   ],
-                                                //                 ),
-                                                //                 8.verticalSpace,
-                                                //                 Row(
-                                                //                   crossAxisAlignment: CrossAxisAlignment.start,
-                                                //                   children: [
-                                                //                     Expanded(child: Text(taskDetails?.status == PropertyScheduleStatus.confirmed.name ? "The agent has confirmed your tour details and timing." : "Your tour has been successfully scheduled with the agent.",style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),)),
-                                                //                     Row(
-                                                //                       children: [
-                                                //                         SvgIcon(assetPath: ImagePath.calenderIcon,height: 16.h,width: 16.w,color: AppColors.subTextColor,),
-                                                //                         4.horizontalSpace,
-                                                //                         Text(DateFormat("dd/MM/yy").format(taskDetails!.date!),style: AppTextStyleSU.regular14(AppColors.subTextColor),),
-                                                //                       ],
-                                                //                     ),
-                                                //                   ],
-                                                //                 ),
-                                                //               ],
-                                                //             ),
-                                                //           ),
-                                                //           4.horizontalSpace,
-                                                //         ],
-                                                //       ),
-                                                //       AppCommonTextButton(
-                                                //         width: double.infinity,
-                                                //         text: "Show more", onPressed: () {},),
-                                                //     ],
-                                                //   ),
-                                                // )
-                                              ],
-                                            ),
-                                          ),
-                                          32.verticalSpace,
-                                          // Padding(
-                                          //   padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                          //   child: Align(alignment: AlignmentGeometry.centerLeft,child: Text("Similar units",style: AppTextStyleSU.semiBold20(AppColors.primaryText),)),
-                                          // ),
-                                          // 24.verticalSpace,
-                                          // SizedBox(
-                                          //   height: 338.h,
-                                          //   child: ListView.separated(
-                                          //     scrollDirection: Axis.horizontal,
-                                          //     shrinkWrap: true,
-                                          //     padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                          //     itemCount: state.similarPropertiesResponse?.data?.similarProperties?.length??0,
-                                          //     physics: BouncingScrollPhysics(),
-                                          //     separatorBuilder: (context, index) => 8.horizontalSpace,
-                                          //     itemBuilder: (context, index) {
-                                          //       final property = state.similarPropertiesResponse?.data?.similarProperties?[index];
-                                          //       bool isLiked = false;
-                                          //       return GestureDetector(
-                                          //         onTap: () {
-                                          //           if(isCompareActive) {
-                                          //             setState(() {
-                                          //               if (compareProperty.contains(property)) {
-                                          //                 // compareProperty.remove(property);
-                                          //               } else {
-                                          //                 // compareProperty.add(property!);
-                                          //               }
-                                          //             });
-                                          //           } else {
-                                          //             NavigationService.navigateTo(
-                                          //               AppRoutes.propertyDetailsView,
-                                          //               arguments: {"id": property?.id},
-                                          //             );
-                                          //           }
-                                          //         },
-                                          //         child: SizedBox(
-                                          //           width: 338.w,
-                                          //           child: Stack(
-                                          //             children: [
-                                          //               ClipRRect(
-                                          //                 borderRadius: BorderRadius.circular(12),
-                                          //                 child: AppCacheImage(
-                                          //                   url: property?.thumbnailUrl??'',
-                                          //                   // tempImage[getRandomBedUpTo3()],
-                                          //                   // ImagePath.homeImage,
-                                          //                   fit: BoxFit.cover,
-                                          //                   width: double.infinity,
-                                          //                   height: double.infinity,
-                                          //                 ),
-                                          //               ),
-                                          //               Positioned(
-                                          //                 bottom: 0,
-                                          //                 right: 0,
-                                          //                 left: 0,
-                                          //                 child: ClipRRect(
-                                          //                   borderRadius: BorderRadius.vertical(
-                                          //                     bottom: Radius.circular(12),
-                                          //                   ),
-                                          //                   child: BackdropFilter(
-                                          //                     filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
-                                          //                     child: Container(
-                                          //                       padding: EdgeInsets.symmetric(
-                                          //                         horizontal: 10.h,
-                                          //                         vertical: 10.h,
-                                          //                       ),
-                                          //                       width: MediaQuery.of(context).size.width * 0.8,
-                                          //                       decoration: BoxDecoration(
-                                          //                         color: AppColors.iconOverlayColor,
-                                          //                       ),
-                                          //                       child: Column(
-                                          //                         crossAxisAlignment: CrossAxisAlignment.start,
-                                          //                         mainAxisAlignment: MainAxisAlignment.center,
-                                          //                         children: [
-                                          //                           Row(
-                                          //                             children: [
-                                          //                               Expanded(
-                                          //                                 child: Text(
-                                          //                                   "\$${NumberFormat('#,###').format(property?.price??0)}",
-                                          //                                   style: AppTextStyleSU.semiBold18(
-                                          //                                     AppColors.textWhiteColor,
-                                          //                                   ),
-                                          //                                 ),
-                                          //                               ),
-                                          //                               SvgPicture.asset(
-                                          //                                 ImagePath.propertyBadIcon,
-                                          //                                 height: 24,
-                                          //                                 width: 24,
-                                          //                               ),
-                                          //                               2.horizontalSpace,
-                                          //                               Text(
-                                          //                                 removeTrailingZeros(property?.bedrooms),
-                                          //                                 style: AppTextStyleSU.regular13(
-                                          //                                   AppColors.textWhiteColor,
-                                          //                                 ),
-                                          //                               ),
-                                          //                               5.horizontalSpace,
-                                          //                               SvgPicture.asset(
-                                          //                                 ImagePath.propertyBathIcon,
-                                          //                                 height: 24,
-                                          //                                 width: 24,
-                                          //                               ),
-                                          //                               2.horizontalSpace,
-                                          //                               Text(
-                                          //                                 removeTrailingZeros(property?.bathrooms),
-                                          //                                 style: AppTextStyleSU.regular13(
-                                          //                                   AppColors.textWhiteColor,
-                                          //                                 ),
-                                          //                               ),
-                                          //                             ],
-                                          //                           ),
-                                          //                           4.verticalSpace,
-                                          //                           Row(
-                                          //                             children: [
-                                          //                               SvgPicture.asset(
-                                          //                                 ImagePath.mapOutlinePinIcon,
-                                          //                                 height: 16.h,
-                                          //                                 width: 16.w,
-                                          //                                 colorFilter: ColorFilter.mode(
-                                          //                                   Colors.white,
-                                          //                                   BlendMode.srcIn,
-                                          //                                 ),
-                                          //                               ),
-                                          //                               4.horizontalSpace,
-                                          //                               Expanded(
-                                          //                                 child: Text(
-                                          //                                   property?.address??'',
-                                          //                                   // "Portland St. Mississauga, ON",
-                                          //                                   style: AppTextStyleSU.regular16(
-                                          //                                     AppColors.textWhiteColor,
-                                          //                                   ),
-                                          //                                   overflow: TextOverflow.ellipsis,
-                                          //                                 ),
-                                          //                               ),
-                                          //                             ],
-                                          //                           ),
-                                          //                         ],
-                                          //                       ),
-                                          //                     ),
-                                          //                   ),
-                                          //                 ),
-                                          //               ),
-                                          //               Positioned(
-                                          //                 right: 16,
-                                          //                 top: 16,
-                                          //                 child: ClipRRect(
-                                          //                   child: BackdropFilter(
-                                          //                     filter: ImageFilter.blur(
-                                          //                       sigmaX: 15,
-                                          //                       sigmaY: 15,
-                                          //                     ),
-                                          //                     child: CommonOverlayIcon(
-                                          //                       padding: EdgeInsets.all(9),
-                                          //                       iconPath: ImagePath.propertyShareIcon,
-                                          //                       backgroundColor: AppColors.primaryText.withOpacity(.3),
-                                          //                       size: 40,
-                                          //                       onTap: () {
-                                          //                         setState(() {
-                                          //                           isCompareActive = !isCompareActive;
-                                          //                           compareProperty.add( state.similarPropertiesResponse!.data!.referenceProperty!);
-                                          //                           compareProperty.add(property!);
-                                          //                         });
-                                          //                       },
-                                          //                     ),
-                                          //                   ),
-                                          //                 ),
-                                          //               ),
-                                          //               Visibility(
-                                          //                 visible: isCompareActive,
-                                          //                 child: Positioned(
-                                          //                   left: 8.w,
-                                          //                   top: 8.h,
-                                          //                   child: Container(
-                                          //                     padding: EdgeInsets.zero,
-                                          //                     child: Transform.scale(
-                                          //                       scale: 1.5,
-                                          //                       child: Checkbox(
-                                          //                         value: compareProperty.contains(property),
-                                          //                         checkColor: Colors.white, // check mark color
-                                          //                         fillColor: WidgetStateProperty.resolveWith<Color>((
-                                          //                             Set<WidgetState> states,
-                                          //                             ) {
-                                          //                           if (states.contains(WidgetState.selected)) {
-                                          //                             return AppColors.primaryColor; // filled when checked
-                                          //                           }
-                                          //                           return Colors.white; // white background before selected
-                                          //                         }),
-                                          //                         side: const BorderSide(
-                                          //                           color: Colors.black,
-                                          //                           width: 2,
-                                          //                         ), // border for white box
-                                          //                         onChanged: (value) {
-                                          //                           setState(() {
-                                          //                             if (value!) {
-                                          //                               compareProperty.add(property!);
-                                          //                             } else {
-                                          //                               compareProperty.remove(property);
-                                          //                             }
-                                          //                           });
-                                          //                         },
-                                          //                       ),
-                                          //                     ),
-                                          //                   ),
-                                          //                 ),
-                                          //               ),
-                                          //             ],
-                                          //           ),
-                                          //         ),
-                                          //       );
-                                          //     },
-                                          //   ),
-                                          // ),
-                                          // 24.verticalSpace,
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                      ],
-                    );
-                  },
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                child: Container(
+                  width: getScreenWidth(),
+                  padding: EdgeInsets.only(left: 16.w, top: 16.h, right: 16.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(16.r),
+                      topRight: Radius.circular(16.r),
+                    ),
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: _BottomTaskButton(
+                      taskDetails: taskDetails!,
+                      taskType: widget.taskType,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _backButton() {
+    return Positioned(
+      top: 60.h,
+      left: 16.w,
+      child: InkWell(
+        onTap: () => Navigator.pop(context),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(240.r),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+            child: Container(
+              height: 48.w,
+              width: 48.w,
+              decoration: BoxDecoration(
+                color: const Color(0xFF3D6195).withValues(alpha: 0.3),
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: Icon(
+                Icons.arrow_back_ios_new,
+                color: AppColors.textWhiteColor,
+                size: 18.w,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _shareLocationPill() {
+    return ValueListenableBuilder<double>(
+      valueListenable: _sheetSizeNotifier,
+      builder: (context, sheetSize, _) {
+        final mapHeight = (1 - (sheetSize - 0.15)) * getScreenHeight();
+        return Positioned(
+          top: mapHeight - 56.h,
+          right: 16.w,
+          child: GestureDetector(
+            onTap: () => _shareLocation(),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(50.r),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                child: Container(
+                  height: 40.h,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF3D6195).withValues(alpha: 0.3),
+                    borderRadius: BorderRadius.circular(50.r),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.location_on,
+                        color: AppColors.textWhiteColor,
+                        size: 20.w,
+                      ),
+                      4.horizontalSpace,
+                      Text(
+                        "Share location",
+                        style: AppTextStyleSU.semiBold16(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         );
-  }
-
-  TourStep get getTaskStatus {
-    switch (taskDetails!.taskScheduleStatus) {
-      case PropertyScheduleStatus.pending:
-        return TourStep.scheduled;
-      case PropertyScheduleStatus.completed:
-        return TourStep.confirmed;
-      case PropertyScheduleStatus.cancelled:
-        return TourStep.cancelled;
-      default:
-        return TourStep.scheduled;
-    }
-  }
-
-  // Helper method to update a single marker
-  Future<void> _updateSingleMarker(String id) async {
-    // Find the marker data matching the given id
-    MarkerData? markerData = markerDataList.firstWhere(
-      (marker) => marker.id == id,
-      orElse: () => throw Exception('Marker data not found for id: $id'),
-    );
-
-    bool isSelected = selectedMarkerId == id;
-    BitmapDescriptor icon;
-
-    icon = await CustomMarker(
-      title: markerData.title,
-      color: isSelected ? AppColors.textWhiteColor : AppColors.primaryColor,
-      imagePath: isSelected ? ImagePath.markerBlue : ImagePath.marker,
-    ).toBitmapDescriptor(
-      logicalSize: const Size(75, 48.5),
-      imageSize: const Size(225, 150),
-    );
-    // }
-
-    // Create the new marker
-    final newMarker = Marker(
-      onTap: () {
-        onMarkerClicked(id: markerData.id);
       },
-      markerId: MarkerId(markerData.id),
-      position: markerData.position,
-      icon: icon,
     );
-
-    // Update the marker in the set
-    setState(() {
-      markers.removeWhere((marker) => marker.markerId.value == id);
-      markers.add(newMarker);
-    });
   }
 
-  void onMarkerClicked({required String id}) async {
-    // If we previously had a selected marker, we need to update that one and the newly selected one
-    String? previousSelectedId = selectedMarkerId;
+  void _shareLocation() {
+    final lat = taskDetails?.latitude ?? '';
+    final lng = taskDetails?.longitude ?? '';
+    if (lat.isEmpty || lng.isEmpty) return;
+    openGoogleMapsDirections('$lat,$lng');
+  }
 
-    // Update UI state
-    setState(() {
-      showList = false;
-      isMarkerSelected = true;
-      selectedMarkerId = id;
-    });
+  Widget _directionsRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              final lat = taskDetails?.latitude ?? '';
+              final lng = taskDetails?.longitude ?? '';
+              if (lat.isEmpty || lng.isEmpty) return;
+              openGoogleMapsDirections('$lat,$lng');
+            },
+            child: Container(
+              height: 42.h,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF6F7F8),
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              alignment: Alignment.center,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SvgPicture.string(
+                    '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.89209 14.6743C7.48014 15.408 8.07906 16.3306 8.39248 16.8878C8.77418 17.6122 8.93244 18.1014 9.21638 18.9775C9.3824 19.4573 9.54066 19.6028 9.8727 19.6028C10.2358 19.6028 10.4018 19.3583 10.529 18.9775C10.7944 18.1555 10.9992 17.5302 11.3234 16.9342C12.574 14.5814 14.6128 12.9097 15.761 10.6188C15.761 10.6188 16.5166 9.21951 16.5166 7.25987C16.5166 5.43334 15.7719 4.16406 15.7719 4.16406L6.89674 14.6898L6.89209 14.6743Z" fill="#34A853"/>
+<path d="M3.88293 10.3701C4.59822 11.9954 5.96207 13.4195 6.89303 14.6733L11.8271 8.83767C11.8271 8.83767 11.1304 9.74784 9.87209 9.74784C8.46945 9.74784 7.32747 8.63335 7.32747 7.22476C7.32747 6.25577 7.90622 5.58398 7.90622 5.58398C4.27549 6.12265 4.47719 7.00031 3.87207 10.367L3.88293 10.3701Z" fill="#FBBC04"/>
+<path d="M11.8883 0.892578C13.533 1.42041 14.9295 2.53335 15.7673 4.15865L11.8263 8.84879C11.8263 8.84879 12.405 8.17391 12.405 7.20802C12.405 5.77002 11.1886 4.68494 9.87591 4.68494C8.62998 4.68494 7.9209 5.58427 7.9209 5.58427C8.22346 4.897 11.3499 1.12631 11.893 0.894126L11.8883 0.892578Z" fill="#4285F4"/>
+<path d="M4.78223 2.95618C5.76283 1.79216 7.482 0.587891 9.85594 0.587891C11.0026 0.587891 11.873 0.891279 11.873 0.891279L7.91645 5.58142C7.64957 5.437 5.046 3.41436 4.78223 2.94999V2.95618Z" fill="#1A73E8"/>
+<path d="M3.88237 10.3716C3.88237 10.3716 3.23535 9.08996 3.23535 7.24486C3.23535 5.49574 3.92116 3.96331 4.78695 2.97266L7.92117 5.60409L3.88702 10.3716H3.88237Z" fill="#EA4335"/>
+</svg>
+''',
+                    height: 20.w,
+                    width: 20.w,
+                  ),
+                  6.horizontalSpace,
+                  Text(
+                    "Directions",
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        8.horizontalSpace,
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              final lat = taskDetails?.latitude ?? '';
+              final lng = taskDetails?.longitude ?? '';
+              if (lat.isEmpty || lng.isEmpty) return;
+              openUber(destLat: lat, destLng: lng);
+            },
+            child: Image.asset(
+              "assets/image_icons/uber_logo_wide.png",
+              height: 42.h,
+              fit: BoxFit.contain,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
-    // Instead of rebuilding all markers, only update the ones that changed
-    if (previousSelectedId != null && previousSelectedId != id) {
-      // Update previously selected marker
-      await _updateSingleMarker(previousSelectedId);
-    }
+  Widget _serviceDetails() {
+    final date = taskDetails?.date;
+    final time = taskDetails?.time ?? taskDetails?.date;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Service Details",
+          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+        ),
+        16.verticalSpace,
+        _serviceRow(
+          icon: Icons.person_outline,
+          text: taskDetails?.consultation ?? "Service",
+        ),
+        16.verticalSpace,
+        _serviceRow(
+          icon: Icons.location_on_outlined,
+          text: _address.isNotEmpty ? _address : "Address unavailable",
+        ),
+        16.verticalSpace,
+        _serviceRow(
+          icon: Icons.calendar_today_outlined,
+          text:
+              date != null
+                  ? DateFormat("EEEE, MMMM d, y").format(date)
+                  : "Date unavailable",
+        ),
+        16.verticalSpace,
+        _serviceRow(
+          icon: Icons.access_time,
+          text:
+              time != null
+                  ? "${DateFormat("h:mm a").format(time)} (Local Time)"
+                  : "Time unavailable",
+        ),
+      ],
+    );
+  }
 
-    // Update newly selected marker
-    await _updateSingleMarker(id);
+  Widget _serviceRow({required IconData icon, required String text}) {
+    return Row(
+      children: [
+        Icon(icon, color: AppColors.primaryText, size: 18.w),
+        8.horizontalSpace,
+        Expanded(
+          child: Text(
+            text,
+            style: AppTextStyleSU.regular18(AppColors.primaryText),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
 
-    // Backup the current state
-    setState(() {
-      markersBackup = Set<Marker>.from(markers);
-    });
+  Widget _maintenanceDetailsCard() {
+    return InkWell(
+      onTap: () {
+        // Navigate to maintenance details when wired up.
+      },
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        height: 88.h,
+        padding: EdgeInsets.fromLTRB(8.w, 6.h, 16.w, 6.h),
+        decoration: BoxDecoration(
+          color: AppColors.textWhiteColor,
+          border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: Image.asset(
+                ImagePath.maintenance,
+                height: 72.h,
+                width: 120.w,
+                fit: BoxFit.cover,
+              ),
+            ),
+            25.horizontalSpace,
+            Expanded(
+              child: Text(
+                "Maintenance\nDetails",
+                style: AppTextStyleSU.semiBold18(
+                  AppColors.primaryText,
+                ).copyWith(height: 24 / 18),
+              ),
+            ),
+            Icon(Icons.chevron_right, size: 20.w, color: AppColors.primaryText),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _physicalKeyCard() {
+    return Container(
+      height: 88.h,
+      padding: EdgeInsets.fromLTRB(8.w, 6.h, 16.w, 6.h),
+      decoration: BoxDecoration(
+        color: AppColors.textWhiteColor,
+        border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8.r),
+            child: Image.asset(
+              "assets/images/event_scheduled_keys.png",
+              height: 72.h,
+              width: 80.w,
+              fit: BoxFit.cover,
+            ),
+          ),
+          16.horizontalSpace,
+          Expanded(
+            child: Text(
+              "Physical Key\nConcierge Service",
+              style: AppTextStyleSU.semiBold18(
+                AppColors.primaryText,
+              ).copyWith(height: 24 / 18),
+            ),
+          ),
+          Icon(Icons.chevron_right, size: 24.w, color: AppColors.primaryText),
+        ],
+      ),
+    );
+  }
+
+  Widget _keysLocationNotice() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: const Color(0xFF176FEB).withValues(alpha: 0.4),
+          width: 1.5,
+        ),
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Leave your keys at your chosen pick-up spot to make this process easier.",
+            style: AppTextStyleSU.semiBold14(const Color(0xFF176FEB)),
+          ),
+          16.verticalSpace,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  "Keys location",
+                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                ),
+              ),
+              Text(
+                "Lockbox",
+                style: AppTextStyleSU.regular16(AppColors.primaryText),
+                textAlign: TextAlign.right,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _meetTheHandyWorker() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Meet the Handy Worker",
+          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+        ),
+        24.verticalSpace,
+        Row(
+          children: [
+            Stack(
+              children: [
+                Container(
+                  height: 108.h,
+                  width: 108.w,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: AssetImage(ImagePath.profileImageRounded),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 6,
+                  right: 4,
+                  child: SvgIcon(
+                    assetPath: ImagePath.verifiedBlueIcon,
+                    height: 24.h,
+                    width: 24.w,
+                  ),
+                ),
+              ],
+            ),
+            16.horizontalSpace,
+            Text(
+              "Anthony M",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+            ),
+          ],
+        ),
+        16.verticalSpace,
+        IntrinsicHeight(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: _statBlock(
+                  value: "4.7",
+                  label: "Rating",
+                  iconPath: ImagePath.starOutLineIcon,
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 12.w),
+                width: 1,
+                color: AppColors.lightGrayBorderColor,
+              ),
+              Expanded(
+                child: _statBlock(
+                  value: "1,358",
+                  label: "Tours",
+                  iconPath: ImagePath.pointIcon,
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 12.w),
+                width: 1,
+                color: AppColors.lightGrayBorderColor,
+              ),
+              Expanded(
+                child: _statBlock(
+                  value: "6",
+                  label: "Listings",
+                  iconPath: ImagePath.homeIcon,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _meetTheTechnician() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Meet the Technician",
+          style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+        ),
+        24.verticalSpace,
+        Row(
+          children: [
+            Stack(
+              children: [
+                Container(
+                  height: 120.h,
+                  width: 120.w,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: AssetImage(ImagePath.profileImageRounded),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 6,
+                  right: 4,
+                  child: SvgIcon(
+                    assetPath: ImagePath.verifiedBlueIcon,
+                    height: 24.h,
+                    width: 24.w,
+                  ),
+                ),
+              ],
+            ),
+            16.horizontalSpace,
+            Text(
+              "Mark A",
+              style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+            ),
+          ],
+        ),
+        16.verticalSpace,
+        IntrinsicHeight(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: _statBlock(
+                  value: "4.7",
+                  label: "Rating",
+                  iconPath: ImagePath.starOutLineIcon,
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 12.w),
+                width: 1,
+                color: AppColors.lightGrayBorderColor,
+              ),
+              Expanded(
+                child: _statBlock(
+                  value: "1358",
+                  label: "Points",
+                  iconPath: ImagePath.pointIcon,
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: 12.w),
+                width: 1,
+                color: AppColors.lightGrayBorderColor,
+              ),
+              Expanded(
+                child: _statBlock(
+                  value: "28",
+                  label: "Jobs",
+                  iconPath: ImagePath.maintenanceToolIcon,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _statBlock({
+    required String value,
+    required String label,
+    required String iconPath,
+  }) {
+    return Column(
+      children: [
+        Text(value, style: AppTextStyleSU.regular18(AppColors.primaryText)),
+        8.verticalSpace,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(iconPath, height: 16.h, width: 16.w),
+            4.horizontalSpace,
+            Padding(
+              padding: EdgeInsets.only(top: 3.h),
+              child: Text(
+                label,
+                style: AppTextStyleSU.regular16(AppColors.lightText),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
 class _BottomTaskButton extends StatelessWidget {
   final TaskData taskDetails;
+  final TaskType taskType;
 
-  const _BottomTaskButton({super.key, required this.taskDetails});
+  const _BottomTaskButton({required this.taskDetails, required this.taskType});
 
   @override
   Widget build(BuildContext context) {
-    final isTaskWithin24Hrs =
-        taskDetails.taskScheduleStatus == PropertyScheduleStatus.pending &&
-        taskDetails.date!.hour <= 24 &&
-        taskDetails.date!.hour >= 4;
-    if (isTaskWithin24Hrs) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Confirm Tour",
-                style: AppTextStyleSU.semiBold24(AppColors.textWhiteColor),
-              ),
-              Text(
-                "Auto Cancels:  ${formatRemainingTime(taskDetails.date!)}",
-                style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
-              ),
-            ],
-          ),
-          16.verticalSpace,
-          Row(
-            children: [
-              AppCommonOutlineButton(
-                borderWidth: 1.5,
-                borderRadius: BorderRadius.circular(16),
-                borderColor: /*widget.tourStatus != PropertyScheduleStatus.confirmed.name ? AppColors.activeBorderColor :*/
-                    AppColors.textWhiteColor,
-                textColor: /*widget.tourStatus != PropertyScheduleStatus.confirmed.name ? AppColors.activeBorderColor : */
-                    AppColors.textWhiteColor,
-                text: "Cancel",
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-              ),
-              16.horizontalSpace,
-              Expanded(
-                child: AppCommonButton(
-                  text: "Confirm",
-                  onPressed: () {
-                    NavigationService.navigateToReplacement(
-                      AppRoutes.bottomNavigationBarView,
-                    );
-                    // if(isUserFaceVerified) {
-                    //   showDialog(
-                    //     context: context,
-                    //     builder: (context) => TourConfirmDialogWidget(tour: widget.isShowReserveDetails,),
-                    //   );
-                    //   // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
-                    // } else {
-                    //   showDialog(
-                    //     context: NavigationService.context,
-                    //     builder: (context) => ConfirmTourDialogWidget(isFromPropertyDetails: true,),
-                    //   );
-                    // }
-                  },
-                ),
-              ),
-            ],
-          ),
-          26.verticalSpace,
-        ],
-      );
-    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (taskDetails.taskScheduleStatus == PropertyScheduleStatus.confirmed)
-          Row(
-            children: [
-              SvgIcon(
-                assetPath: ImagePath.arrivedIcon,
-                height: 40.h,
-                width: 40.w,
-              ),
-              12.horizontalSpace,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Mark A. is on time",
-                      style: AppTextStyleSU.semiBold20(
-                        AppColors.textWhiteColor,
-                      ),
-                    ),
-                    8.verticalSpace,
-                    Text(
-                      "Arriving at ${DateFormat("h:mm a").format(taskDetails!.date!)}",
-                      style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
-                    ),
-                  ],
-                ),
-              ),
-              8.horizontalSpace,
-              SvgIcon(
-                assetPath: ImagePath.downArrowIcon,
-                height: 8.h,
-                width: 14.w,
-                color: Colors.white,
-              ),
-            ],
-          ),
-        if (taskDetails.taskScheduleStatus == PropertyScheduleStatus.confirmed)
-          24.verticalSpace,
         Row(
           children: [
-            AppCommonOutlineButton(
-              borderWidth: 1.5,
-              borderRadius: BorderRadius.circular(16),
-              borderColor: /*widget.tourStatus != PropertyScheduleStatus.confirmed.name ? AppColors.activeBorderColor :*/
-                  AppColors.textWhiteColor,
-              textColor: /*widget.tourStatus != PropertyScheduleStatus.confirmed.name ? AppColors.activeBorderColor : */
-                  AppColors.textWhiteColor,
-              text: "Cancel",
-              onPressed: () {
-                showDialog(
-                  context: NavigationService.context,
-                  builder:
-                      (context) => CancelShowingDialog(
-                        rescheduleTap: () {
-                          NavigationService.navigateTo(
-                            AppRoutes.scheduleTourView,
-                            arguments: ScheduleTourArguments(
-                              useThreeStep: true,
-                              tourId: taskDetails.id,
-                              propertyId:
-                                  taskDetails.propertyId ?? staticPropertyID!,
-                            ),
-                          );
-                        },
-                        cancelAnywayTap: () {
-                          context.read<YourTourCubit>().cancelAnywayTap(
-                            taskDetails.id!,
-                            taskDetails.propertyId ?? staticPropertyID!,
-                            context,
-                          );
-                        },
-                      ),
-                );
-              },
-            ),
+            _cancelButton(context),
             16.horizontalSpace,
-            Expanded(
-              child: AppCommonButton(
-                text: "Reschedule",
-                onPressed: () {
-                  NavigationService.navigateToReplacement(
-                    AppRoutes.bottomNavigationBarView,
-                  );
-                  // if(isUserFaceVerified) {
-                  //   showDialog(
-                  //     context: context,
-                  //     builder: (context) => TourConfirmDialogWidget(tour: widget.isShowReserveDetails,),
-                  //   );
-                  //   // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
-                  // } else {
-                  //   showDialog(
-                  //     context: NavigationService.context,
-                  //     builder: (context) => ConfirmTourDialogWidget(isFromPropertyDetails: true,),
-                  //   );
-                  // }
-                },
-              ),
-            ),
+            Expanded(child: _primaryButton()),
           ],
         ),
         26.verticalSpace,
       ],
+    );
+  }
+
+  Widget _cancelButton(BuildContext context) => AppCommonOutlineButton(
+    borderWidth: 1.5,
+    borderRadius: BorderRadius.circular(16),
+    borderColor: Colors.transparent,
+    textColor: AppColors.textWhiteColor,
+    text: "Cancel",
+    onPressed: () {
+      showDialog(
+        context: NavigationService.context,
+        builder:
+            (_) => CancelShowingDialog(
+              rescheduleTap: () {
+                NavigationService.navigateTo(
+                  AppRoutes.scheduleTourView,
+                  arguments: ScheduleTourArguments(
+                    useThreeStep: true,
+                    tourId: taskDetails.id,
+                    propertyId: taskDetails.propertyId ?? staticPropertyID!,
+                  ),
+                );
+              },
+              cancelAnywayTap: () {
+                context.read<YourTourCubit>().cancelAnywayTap(
+                  taskDetails.id!,
+                  taskDetails.propertyId ?? staticPropertyID!,
+                  context,
+                );
+              },
+            ),
+      );
+    },
+  );
+
+  Widget _primaryButton() {
+    if (taskType == TaskType.keysOrder) {
+      return AppCommonButton(
+        borderColor: AppColors.textWhiteColor,
+        text: "Reserve",
+        backgroundColor: Colors.transparent,
+        onPressed: () {
+          // TODO: wire reserve action
+        },
+      );
+    }
+    return AppCommonButton(
+      borderColor: AppColors.textWhiteColor,
+      text: "Reschedule",
+      backgroundColor: Colors.transparent,
+      onPressed: () {
+        NavigationService.navigateTo(
+          AppRoutes.scheduleTourView,
+          arguments: ScheduleTourArguments(
+            useThreeStep: true,
+            propertyId: taskDetails.propertyId ?? staticPropertyID!,
+            tourId: taskDetails.id,
+          ),
+        );
+      },
     );
   }
 }

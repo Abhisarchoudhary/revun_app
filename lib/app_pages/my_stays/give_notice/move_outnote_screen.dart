@@ -532,7 +532,7 @@ class MoveOutNoteScreen extends StatelessWidget {
                 title: "Need Help Moving-out?",
                 subtitle:
                     "Seamless move-out support for a stress-free transition.",
-                buttonText: "Get a quote!",
+                buttonText: "Get a Quote!",
               ),
               const SizedBox(height: 16),
 
@@ -741,9 +741,9 @@ class MoveOutNoteScreen extends StatelessWidget {
 </svg>
 ''',
                 title: "Combo Offer!",
-                subtitle:
-                    "Let us handle the heavy lifting and the cleaning.Book a bundle and save 20%!",
-                buttonText: "Get a quote!",
+                subtitle: "Let us handle the heavy lifting and the cleaning.",
+                boldTitle: "Book a bundle and save 20%!",
+                buttonText: "Get a Quote!",
               ),
             ],
           ),
@@ -774,6 +774,7 @@ class MoveOutNoteScreen extends StatelessWidget {
     required String title,
     required String subtitle,
     required String buttonText,
+    String? boldTitle,
   }) {
     return Container(
       padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
@@ -801,6 +802,14 @@ class MoveOutNoteScreen extends StatelessWidget {
                     textHeight: 18 / 14,
                   ),
                 ),
+                if (boldTitle != null)
+                  Text(
+                    boldTitle,
+                    style: AppTextStyleSU.semiBold14(
+                      AppColors.subTextColor,
+                      textHeight: 18 / 14,
+                    ),
+                  ),
                 const SizedBox(height: 16),
                 AppCommonOutlineButton(
                   height: 36.h,

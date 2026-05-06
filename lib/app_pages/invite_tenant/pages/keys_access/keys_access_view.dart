@@ -240,7 +240,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
 
   Widget _kvRow(String label, String value) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 5.h),
+      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

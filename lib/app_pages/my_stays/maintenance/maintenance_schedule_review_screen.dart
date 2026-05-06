@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -14,24 +18,28 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: const CommonAppbar(title: "Schedule"),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            _buildTitle(),
-            24.verticalSpace,
-            _buildDetailRows(),
-            24.verticalSpace,
-            _buildPropertyImage(),
-            24.verticalSpace,
-            _buildLocationDetails(),
-            24.verticalSpace,
-            _buildMeetingWith(),
-            32.verticalSpace,
-          ],
-        ),
+      body: BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
+        builder: (context, state) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                24.verticalSpace,
+                _buildTitle(),
+                24.verticalSpace,
+                _buildDetailRows(state),
+                24.verticalSpace,
+                _buildPropertyImage(),
+                24.verticalSpace,
+                _buildLocationDetails(),
+                24.verticalSpace,
+                _buildMeetingWith(),
+                32.verticalSpace,
+              ],
+            ),
+          );
+        },
       ),
       bottomNavigationBar: _buildBottomCta(context),
     );
@@ -52,7 +60,17 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRows() {
+  Widget _buildDetailRows(EventSchedulingState state) {
+    final selectedDate = state.selectedDateTime;
+    final selectedTime = state.selectedTimeSlot;
+    final dateText =
+        selectedDate != null
+            ? DateFormat('EEEE, MMMM d, y').format(selectedDate)
+            : "Select date";
+    final timeText =
+        selectedTime != null
+            ? "${DateFormat('h:mm a').format(selectedTime)} (Local time)"
+            : "Select time";
     return Column(
       children: [
         _buildDetailRow(
@@ -62,7 +80,8 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
 <path d="M8.99989 9C10.8638 9 12.3749 7.48896 12.3749 5.625C12.3749 3.76104 10.8638 2.25 8.99989 2.25C7.13593 2.25 5.62489 3.76104 5.62489 5.625C5.62489 7.48896 7.13593 9 8.99989 9Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          text: "Plumbing work order",
+          text:
+              state.selectedConsultationType?.title ?? "Plumbing work order",
         ),
         12.verticalSpace,
         _buildDetailRow(
@@ -74,7 +93,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
 <path d="M12.75 9.33301C12.8768 9.33301 12.9697 9.37268 13.0498 9.45215C13.1286 9.53039 13.1679 9.62191 13.167 9.74805C13.166 9.87731 13.1254 9.97117 13.0469 10.0508C12.971 10.1277 12.8807 10.1675 12.752 10.167H12.75C12.6217 10.167 12.53 10.1269 12.4521 10.0488C12.3736 9.97002 12.3333 9.87728 12.333 9.74902C12.3327 9.62215 12.3724 9.53066 12.4512 9.45215C12.5307 9.37292 12.6231 9.33301 12.75 9.33301Z" stroke="#001D3D" stroke-width="0.666667"/>
 </svg>
 ''',
-          text: "Thursday, May 14, 2025",
+          text: dateText,
         ),
         12.verticalSpace,
         Row(
@@ -94,7 +113,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
             ),
             12.horizontalSpace,
             Text(
-              "10:30 AM (Local time)",
+              timeText,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],

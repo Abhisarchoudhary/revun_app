@@ -1,8 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
+import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_payment_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
+import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_start_date_screen.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -36,7 +41,7 @@ class _MaintenanceRequestDetailScreenState
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 4), () {
+    Future.delayed(const Duration(seconds: 1), () {
       if (mounted) {
         _isAnalyzing.value = false;
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -53,13 +58,40 @@ class _MaintenanceRequestDetailScreenState
     super.dispose();
   }
 
-  void _showSubmittedSheet() {
-    showModalBottomSheet<void>(
+  void _showSubmittedSheet() async {
+    await showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (_) => const MaintenanceRequestSubmittedSheet(),
     );
+    _onSchedule(context);
+  }
+
+  void _onSchedule(BuildContext context) async {
+    context.read<EventSchedulingCubit>().initializeMaintenanceFlow();
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const MaintenanceStartDateScreen()),
+    );
+    if (result == true && context.mounted) {
+      final response = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (_) => const MaintenancePaymentScreen()),
+      );
+      if (context.mounted) {
+        _makeEventAndShowDialog(context, response ?? false);
+      }
+    } else {
+      if (context.mounted) _makeEventAndShowDialog(context, true);
+    }
+  }
+
+  void _makeEventAndShowDialog(BuildContext context, bool show) async {
+    if (show == false) return;
+    final taskId = await context.read<EventSchedulingCubit>().createEvent();
+    if (taskId == null || !context.mounted) return;
+    await showMaintenanceScheduleSuccessSheet(context, taskId: taskId);
   }
 
   @override

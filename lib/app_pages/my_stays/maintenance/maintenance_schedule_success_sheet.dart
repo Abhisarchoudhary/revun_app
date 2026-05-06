@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -99,12 +101,16 @@ class _MaintenanceScheduleSuccessSheet extends StatelessWidget {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) => TaskDetailsView(taskId: taskId),
-              //   ),
-              // );
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const YourTourView()),
+              );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => TaskDetailsView(taskId: taskId),
+                ),
+              );
             },
             child: Text(
               "Done",

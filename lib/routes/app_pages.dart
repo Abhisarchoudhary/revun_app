@@ -515,6 +515,7 @@ abstract class AppPages {
               (_) => PhotoDetailsView(
                 photoUrl: args['photo'],
                 title: args['title'],
+                initialImagePath: args['initialImagePath'],
               ),
           settings: settings,
         );
