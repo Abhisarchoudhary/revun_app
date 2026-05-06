@@ -56,6 +56,8 @@ class _CounterOfferViewState extends State<CounterOfferView> {
   final ValueNotifier<int> _counterUpdate = ValueNotifier(0);
 
   final ValueNotifier<bool> _isSubmitEnabled = ValueNotifier(false);
+  final FocusNode _rentFocus = FocusNode();
+  final FocusNode _requestFocus = FocusNode();
   late final List<_CounterSectionConfig> sections = [
     _CounterSectionConfig(
       title: "Monthly Rent",
@@ -102,16 +104,43 @@ class _CounterOfferViewState extends State<CounterOfferView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _validateSections();
     });
+    _rentFocus.addListener(() => _scrollFocusedIntoView(_rentFocus));
+    _requestFocus.addListener(() => _scrollFocusedIntoView(_requestFocus));
+  }
+
+  void _scrollFocusedIntoView(FocusNode node) {
+    if (!node.hasFocus) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = node.context;
+      if (ctx == null) return;
+      Scrollable.ensureVisible(
+        ctx,
+        duration: const Duration(milliseconds: 300),
+        alignment: 0.5,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _rentFocus.dispose();
+    _requestFocus.dispose();
+    for (final s in sections) {
+      s.controller.dispose();
+    }
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Counter Offer"),
       body: Stack(
         children: [
           SingleChildScrollView(
+            padding: EdgeInsets.only(bottom: 90.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -212,74 +241,94 @@ class _CounterOfferViewState extends State<CounterOfferView> {
                     );
                   }),
                 ),
-                SizedBox(height: 120.h),
+                16.verticalSpace,
               ],
             ),
           ),
-          Column(
-            children: [
-              const Spacer(),
-              Container(
-                color: AppColors.textWhiteColor,
-                child: SafeArea(
-                  top: false,
-                  child: GestureDetector(
-                    onTap: () {
-                      widget.onNextPressed();
-                    },
-                    child: ValueListenableBuilder(
-                      valueListenable: _isSubmitEnabled,
-                      builder: (context, value, child) {
-                        return Container(
-                          width: double.infinity,
-                          margin: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 16.h,
-                          ),
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color:
-                                _isSubmitEnabled.value
-                                    ? AppColors.newPrimaryColor
-                                    : AppColors.disableButtonColor,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            "Next",
-                            style: AppTextStyleSU.semiBold18(
-                              _isSubmitEnabled.value
-                                  ? AppColors.textWhiteColor
-                                  : AppColors.disableButtonTextColor,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: keyboardHeight > 0 ? -100.h : 0,
+            child: _nextButton(),
+          ),
+          Positioned(left: 0, right: 0, bottom: 0, child: _doneToolbar()),
+        ],
+      ),
+    );
+  }
+
+  Widget _doneToolbar() {
+    return AnimatedBuilder(
+      animation: Listenable.merge([_rentFocus, _requestFocus]),
+      builder: (context, _) {
+        final hasFocus = _rentFocus.hasFocus || _requestFocus.hasFocus;
+        if (!hasFocus) return const SizedBox.shrink();
+        return Container(
+          width: double.infinity,
+          color: AppColors.dividerColor,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                child: Text(
+                  "Done",
+                  style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _nextButton() {
+    return Container(
+      color: AppColors.textWhiteColor,
+      child: SafeArea(
+        top: false,
+        child: ValueListenableBuilder<bool>(
+          valueListenable: _isSubmitEnabled,
+          builder: (context, enabled, _) {
+            return GestureDetector(
+              onTap: enabled ? widget.onNextPressed : null,
+              child: Container(
+                width: double.infinity,
+                margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                height: 50.h,
+                decoration: BoxDecoration(
+                  color:
+                      enabled
+                          ? AppColors.newPrimaryColor
+                          : AppColors.disableButtonColor,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  "Next",
+                  style: AppTextStyleSU.semiBold18(
+                    enabled
+                        ? AppColors.textWhiteColor
+                        : AppColors.disableButtonTextColor,
                   ),
                 ),
               ),
-            ],
-          ),
-        ],
+            );
+          },
+        ),
       ),
     );
   }
 
   void _validateSections() {
     for (var section in sections) {
-      section.controller.addListener(() {
-        final isAnyEmpty = sections.any(
-          (s) => s.controller.text.trim().isEmpty,
-        );
-
-        _isSubmitEnabled.value = !isAnyEmpty;
-      });
+      section.controller.addListener(_recomputeEnabled);
     }
-
-    // Initial validation check
-    final isAnyEmpty = sections.any((s) => s.controller.text.trim().isEmpty);
-    _isSubmitEnabled.value = !isAnyEmpty;
+    _recomputeEnabled();
   }
 
   Widget _sectionTitle({
@@ -341,7 +390,9 @@ class _CounterOfferViewState extends State<CounterOfferView> {
               height: 44,
               child: TextField(
                 controller: controller,
-                keyboardType: TextInputType.text,
+                focusNode: _rentFocus,
+                keyboardType: TextInputType.number,
+                onChanged: (_) => _recomputeEnabled(),
                 style: AppTextStyleSU.regular20(AppColors.primaryColor),
                 decoration: InputDecoration(
                   border: InputBorder.none,
@@ -357,6 +408,12 @@ class _CounterOfferViewState extends State<CounterOfferView> {
           ),
         ],
       ),
+    );
+  }
+
+  void _recomputeEnabled() {
+    _isSubmitEnabled.value = sections.any(
+      (s) => s.controller.text.trim().isNotEmpty,
     );
   }
 
@@ -526,10 +583,12 @@ class _CounterOfferViewState extends State<CounterOfferView> {
         children: [
           TextField(
             controller: controller,
+            focusNode: _requestFocus,
             maxLines: null,
             expands: true,
             onChanged: (value) {
               _counterUpdate.value = value.length;
+              _recomputeEnabled();
             },
             maxLength: 500,
             textAlign: TextAlign.left,

@@ -50,6 +50,29 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     _sheetController.addListener(_onSheetChanged);
     // state = context.read<ScheduleTourCubit>().state;
     fetchSimilarProperties();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _ensureLocationPermission();
+    });
+  }
+
+  Future<void> _ensureLocationPermission() async {
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      await Geolocator.openLocationSettings();
+      return;
+    }
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) return;
+    }
+    if (permission == LocationPermission.deniedForever) {
+      if (!mounted) return;
+      showDialog(
+        context: NavigationService.context,
+        builder: (_) => LocationPermissionWidget(),
+      );
+    }
   }
 
   void _onSheetChanged() {
@@ -119,6 +142,34 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         tourDetailsData?.propertyScheduleStatus ==
         PropertyScheduleStatus.completed;
 
+    final tourDate = tourDetailsData?.date;
+    final timeDifference = tourDate?.difference(DateTime.now());
+    final showPeopleMarkers =
+        timeDifference != null &&
+        !timeDifference.isNegative &&
+        timeDifference.inHours < 24;
+
+    final ImageProvider propertyImage =
+        (widget.imagePath != null)
+            ? NetworkImage(widget.imagePath!)
+            : AssetImage(ImagePath.tempHomeIcon) as ImageProvider;
+    final ImageProvider agentImage = AssetImage(ImagePath.person3);
+    final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
+    final ImageProvider tenantImage =
+        (tenantPhoto != null && tenantPhoto is String && tenantPhoto.isNotEmpty)
+            ? NetworkImage(tenantPhoto)
+            : AssetImage(ImagePath.person1) as ImageProvider;
+
+    if (mounted) {
+      await Future.wait([
+        precacheImage(propertyImage, context),
+        if (showPeopleMarkers) precacheImage(agentImage, context),
+        if (showPeopleMarkers && tourDetailsData?.typeOfTour == "in_person")
+          precacheImage(tenantImage, context),
+      ]);
+    }
+    if (!mounted) return;
+
     // Property marker with status-based border color
     var propertyIcon = await Container(
       clipBehavior: Clip.hardEdge,
@@ -126,10 +177,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         shape: BoxShape.circle,
         border: Border.all(color: _getStatusBorderColor(), width: 3.w),
         image: DecorationImage(
-          image:
-              (widget.imagePath != null)
-                  ? NetworkImage(widget.imagePath!)
-                  : AssetImage(ImagePath.tempHomeIcon),
+          image: propertyImage,
           fit: BoxFit.cover,
           colorFilter:
               isCompleted
@@ -164,60 +212,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       ),
     );
 
-    // Agent marker
-    var agentIcon = await Container(
-      clipBehavior: Clip.hardEdge,
-      height: 32.h,
-      width: 32.w,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.primaryColor, width: 2.w),
-        color: AppColors.primaryColor,
-        image: DecorationImage(
-          image: AssetImage(ImagePath.person3),
-          // (agentPhoto != null && agentPhoto.isNotEmpty)
-          //     ? NetworkImage(agentPhoto)
-          //     : AssetImage(ImagePath.person3),
-          fit: BoxFit.cover,
-        ),
-      ),
-      // child:
-      //     (agentPhoto == null || agentPhoto.isEmpty)
-      //         ? Center(
-      //           child: Text(
-      //             agentName.isNotEmpty ? agentName[0].toUpperCase() : 'A',
-      //             style: TextStyle(
-      //               color: Colors.white,
-      //               fontSize: 14.sp,
-      //               fontWeight: FontWeight.w600,
-      //             ),
-      //           ),
-      //         )
-      //         : null,
-    ).toBitmapDescriptor(
-      logicalSize: const Size(50, 50),
-      imageSize: const Size(150, 150),
-    );
-
-    final double propertyLat = double.parse(
-      tourDetailsData?.property?.latitude ?? "0.0",
-    );
-    final double propertyLng = double.parse(
-      tourDetailsData?.property?.longitude ?? "0.0",
-    );
-
-    newMarkers.add(
-      Marker(
-        markerId: MarkerId('agent_location'),
-        position: LatLng(propertyLat - 0.0015, propertyLng - 0.002),
-        icon: agentIcon,
-      ),
-    );
-
-    /// User/Tenant marker to be shown in in_person only
-    if (tourDetailsData?.typeOfTour == "in_person") {
-      final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
-      var userIcon = await Container(
+    // Agent marker (only if tour within 24 hours)
+    if (showPeopleMarkers) {
+      var agentIcon = await Container(
         clipBehavior: Clip.hardEdge,
         height: 32.h,
         width: 32.w,
@@ -225,41 +222,53 @@ class _TourDetailsViewState extends State<TourDetailsView> {
           shape: BoxShape.circle,
           border: Border.all(color: AppColors.primaryColor, width: 2.w),
           color: AppColors.primaryColor,
-          image: DecorationImage(
-            image:
-                (tenantPhoto != null &&
-                        tenantPhoto is String &&
-                        tenantPhoto.isNotEmpty)
-                    ? NetworkImage(tenantPhoto)
-                    : AssetImage(ImagePath.person1),
-            fit: BoxFit.cover,
-          ),
+          image: DecorationImage(image: agentImage, fit: BoxFit.cover),
         ),
-        // child:
-        //     (tenantPhoto == null || tenantPhoto is! String || tenantPhoto.isEmpty)
-        //         ? Center(
-        //           child: Text(
-        //             tenantName.isNotEmpty ? tenantName[0].toUpperCase() : 'U',
-        //             style: TextStyle(
-        //               color: Colors.white,
-        //               fontSize: 14.sp,
-        //               fontWeight: FontWeight.w600,
-        //             ),
-        //           ),
-        //         )
-        //         : null,
       ).toBitmapDescriptor(
         logicalSize: const Size(50, 50),
         imageSize: const Size(150, 150),
       );
 
+      final double propertyLat = double.parse(
+        tourDetailsData?.property?.latitude ?? "0.0",
+      );
+      final double propertyLng = double.parse(
+        tourDetailsData?.property?.longitude ?? "0.0",
+      );
+
       newMarkers.add(
         Marker(
-          markerId: MarkerId('user_location'),
-          position: LatLng(propertyLat + 0.0015, propertyLng + 0.002),
-          icon: userIcon,
+          markerId: MarkerId('agent_location'),
+          position: LatLng(propertyLat - 0.0015, propertyLng - 0.002),
+          icon: agentIcon,
         ),
       );
+
+      /// User/Tenant marker to be shown in in_person only
+      if (tourDetailsData?.typeOfTour == "in_person") {
+        var userIcon = await Container(
+          clipBehavior: Clip.hardEdge,
+          height: 32.h,
+          width: 32.w,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.primaryColor, width: 2.w),
+            color: AppColors.primaryColor,
+            image: DecorationImage(image: tenantImage, fit: BoxFit.cover),
+          ),
+        ).toBitmapDescriptor(
+          logicalSize: const Size(50, 50),
+          imageSize: const Size(150, 150),
+        );
+
+        newMarkers.add(
+          Marker(
+            markerId: MarkerId('user_location'),
+            position: LatLng(propertyLat + 0.0015, propertyLng + 0.002),
+            icon: userIcon,
+          ),
+        );
+      }
     }
 
     setState(() {
@@ -587,22 +596,17 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                               height: 3.h,
                                               width: 70.w,
                                               decoration: BoxDecoration(
-                                                color:
-                                                    AppColors
-                                                        .textClayColor,
+                                                color: AppColors.textClayColor,
                                                 borderRadius:
-                                                    BorderRadius.circular(
-                                                      8.r,
-                                                    ),
+                                                    BorderRadius.circular(8.r),
                                               ),
                                             ),
                                           ),
                                           24.verticalSpace,
                                           Padding(
-                                            padding:
-                                                const EdgeInsets.symmetric(
-                                                  horizontal: 16.0,
-                                                ),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 16.0,
+                                            ),
                                             child: _actionItems(),
                                           ),
                                           24.verticalSpace,
@@ -612,9 +616,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                               child: Column(
                                                 crossAxisAlignment:
                                                     CrossAxisAlignment.start,
-                                                children: [
-                                                  _commonDetailView(),
-                                                ],
+                                                children: [_commonDetailView()],
                                               ),
                                             ),
                                           ),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_payment_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
 class OrderLockboxIntroView extends StatelessWidget {
@@ -55,38 +56,32 @@ class OrderLockboxIntroView extends StatelessWidget {
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.only(bottom: 24.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  16.verticalSpace,
-                  _hero(),
-                  24.verticalSpace,
-                  _featureRow(_cloudIcon, "Weather-resistant metal body"),
-                  16.verticalSpace,
-                  _featureRow(_resetIcon, "Resettable security code"),
-                  16.verticalSpace,
-                  _featureRow(
-                    _installIcon,
-                    "Easy to install on a door handle or railing",
-                  ),
-                  16.verticalSpace,
-                  _featureRow(
-                    _agentIcon,
-                    "Ideal for showings, maintenance, and agent access",
-                  ),
-                  24.verticalSpace,
-                  _shipRow(),
-                ],
-              ),
+      body: SizedBox(
+        height: getScreenHeight(),
+        child: Column(
+          children: [
+            16.verticalSpace,
+            _hero(),
+            24.verticalSpace,
+            _featureRow(_cloudIcon, "Weather-resistant metal body"),
+            16.verticalSpace,
+            _featureRow(_resetIcon, "Resettable security code"),
+            16.verticalSpace,
+            _featureRow(
+              _installIcon,
+              "Easy to install on a door handle or railing",
             ),
-          ),
-          _bottomCta(context),
-        ],
+            16.verticalSpace,
+            _featureRow(
+              _agentIcon,
+              "Ideal for showings, maintenance, and agent access",
+            ),
+            24.verticalSpace,
+            _shipRow(),
+            const Spacer(),
+            _bottomCta(context),
+          ],
+        ),
       ),
     );
   }
@@ -104,38 +99,36 @@ class OrderLockboxIntroView extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                RichText(
-                  text: TextSpan(
-                    style: TextStyle(
-                      fontFamily: 'Helvetica',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 22.sp,
-                      height: 28 / 22,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: "Secure Your\nProperty with a\n",
-                        style: TextStyle(color: _primary),
-                      ),
-                      TextSpan(text: "Lockbox", style: TextStyle(color: _blue)),
-                    ],
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              24.verticalSpace,
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontFamily: 'Helvetica',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 22.sp,
+                    height: 28 / 22,
                   ),
+                  children: [
+                    TextSpan(
+                      text: "Secure Your\nProperty with a\n",
+                      style: TextStyle(color: _primary),
+                    ),
+                    TextSpan(text: "Lockbox", style: TextStyle(color: _blue)),
+                  ],
                 ),
-                28.verticalSpace,
-                Text(
-                  "Safe and convenient key access for authorized\nagents, maintenance staff, and showings.",
-                  style: AppTextStyleSU.regular16(
-                    _subtext,
-                  ).copyWith(height: 20 / 14),
-                ),
-                24.verticalSpace,
-              ],
-            ),
+              ),
+              28.verticalSpace,
+              Text(
+                "Safe and convenient key access for authorized\nagents, maintenance staff, and showings.",
+                style: AppTextStyleSU.regular16(
+                  _subtext,
+                ).copyWith(height: 20 / 14),
+              ),
+              24.verticalSpace,
+            ],
           ),
           Positioned(
             top: 4,

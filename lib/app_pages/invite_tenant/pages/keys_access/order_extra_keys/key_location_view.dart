@@ -90,14 +90,24 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                   ),
                   24.verticalSpace,
                   _row(
-                    icon: Icons.vpn_key_outlined,
+                    icon:
+                        '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.9072 19.4487C25.5606 19.4487 29.3339 15.6913 29.3339 11.0567C29.3339 6.42202 25.5606 2.66602 20.9072 2.66602C16.2539 2.66602 12.4846 6.42335 12.4846 11.0567C12.4846 13.2033 13.4632 14.7647 13.4632 14.7647L3.2739 24.9113C2.81656 25.3673 2.17656 26.5513 3.2739 27.6447L4.4499 28.8153C4.90723 29.206 6.05656 29.7527 6.99656 28.8153L8.3699 27.45C9.74056 28.8153 11.3086 28.0353 11.8966 27.254C12.8752 25.8887 11.7006 24.522 11.7006 24.522L12.0926 24.1314C13.9726 26.006 15.6192 24.9127 16.2072 24.1314C17.1872 22.766 16.2072 21.3993 16.2072 21.3993C15.8152 20.6193 15.0312 20.6193 16.0112 19.6433L17.1872 18.4727C18.1272 19.2527 20.0606 19.4487 20.9099 19.4487H20.9072Z" stroke="#001D3D" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M23.8461 11.0589C23.8443 11.8366 23.5338 12.5818 22.9827 13.1306C22.4316 13.6794 21.6852 13.9869 20.9074 13.9855C20.1297 13.9869 19.3832 13.6794 18.8321 13.1306C18.2811 12.5818 17.9705 11.8366 17.9688 11.0589C17.9694 10.6737 18.046 10.2924 18.1941 9.93673C18.3421 9.58111 18.5588 9.25814 18.8317 8.98625C19.1046 8.71436 19.4283 8.49887 19.7845 8.35211C20.1406 8.20534 20.5222 8.13016 20.9074 8.13086C21.2926 8.13016 21.6742 8.20534 22.0304 8.35211C22.3865 8.49887 22.7103 8.71436 22.9832 8.98625C23.256 9.25814 23.4727 9.58111 23.6208 9.93673C23.7688 10.2924 23.8454 10.6737 23.8461 11.0589Z" stroke="#001D3D" stroke-width="1.6"/>
+</svg>
+''',
                     label: "Keys location",
                     trailing: _locationDropdown(),
                   ),
                   if (widget.data.location == KeyLocation.lockbox) ...[
                     16.verticalSpace,
                     _row(
-                      icon: Icons.shield_outlined,
+                      icon:
+                          '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M24.9453 4.65935C22.4213 3.40468 19.3333 2.66602 15.9987 2.66602C12.6653 2.66602 9.57733 3.40468 7.05467 4.65935C5.81733 5.27535 5.19867 5.58335 4.6 6.55135C4.00133 7.51935 4 8.45535 4 10.33V14.9833C4 22.5607 10.056 26.7727 13.564 28.578C14.5427 29.0807 15.0307 29.3327 16 29.3327C16.9693 29.3327 17.4573 29.0807 18.436 28.578C21.9427 26.7727 28 22.5594 28 14.982V10.33C28 8.45535 28 7.51935 27.4 6.55135C26.8 5.58335 26.1827 5.27535 24.9453 4.65935Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.9987 14.6654C16.7059 14.6654 17.3842 14.3844 17.8843 13.8843C18.3844 13.3842 18.6654 12.7059 18.6654 11.9987C18.6654 11.2915 18.3844 10.6132 17.8843 10.1131C17.3842 9.61298 16.7059 9.33203 15.9987 9.33203C15.2915 9.33203 14.6132 9.61298 14.1131 10.1131C13.613 10.6132 13.332 11.2915 13.332 11.9987C13.332 12.7059 13.613 13.3842 14.1131 13.8843C14.6132 14.3844 15.2915 14.6654 15.9987 14.6654ZM15.9987 14.6654V17.9987M15.9987 17.9987V19.9987C15.9987 20.3523 16.1392 20.6915 16.3892 20.9415C16.6393 21.1916 16.9784 21.332 17.332 21.332H18.6654M15.9987 17.9987H17.9987" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
                       label: "Code",
                       trailing: _codeField(),
                     ),
@@ -115,7 +125,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
   }
 
   Widget _row({
-    required IconData icon,
+    required String icon,
     required String label,
     required Widget trailing,
   }) {
@@ -125,7 +135,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
           width: 40.w,
           height: 40.w,
           alignment: Alignment.center,
-          child: Icon(icon, color: _primary, size: 24.w),
+          child: SvgPicture.string(icon),
         ),
         12.horizontalSpace,
         Expanded(child: Text(label, style: AppTextStyleSU.regular16(_primary))),
@@ -269,7 +279,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                     children: [
                       const TextSpan(
                         text:
-                            "Order a lockbox to avoid waiting for a technician. ",
+                            "Order a lockbox to avoid waiting for a technician.\n",
                       ),
                       TextSpan(
                         text:

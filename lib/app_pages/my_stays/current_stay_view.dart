@@ -68,57 +68,67 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                     ),
                     child: Stack(
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(0.r),
-                          child: Image.asset(
-                            ImagePath.propertyTempImage2,
-                            height: 320.h,
-                            width: double.infinity,
-                            fit: BoxFit.fill,
+                        GestureDetector(
+                          onTap: () {
+                            _openPropertyPage();
+                          },
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(0.r),
+                            child: Image.asset(
+                              ImagePath.propertyTempImage2,
+                              height: 320.h,
+                              width: double.infinity,
+                              fit: BoxFit.fill,
+                            ),
                           ),
                         ),
                         Positioned(
                           bottom: 0,
-                          child: ClipRRect(
-                            child: BackdropFilter(
-                              filter: ImageFilter.blur(
-                                sigmaX: 7.1,
-                                sigmaY: 7.1,
-                              ),
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16.w,
-                                  vertical: 10.h,
+                          child: GestureDetector(
+                            onTap: () {
+                              _openPropertyPage();
+                            },
+                            child: ClipRRect(
+                              child: BackdropFilter(
+                                filter: ImageFilter.blur(
+                                  sigmaX: 7.1,
+                                  sigmaY: 7.1,
                                 ),
-                                width: getScreenWidth(),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primaryColor.withValues(
-                                    alpha: 0.3,
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w,
+                                    vertical: 10.h,
                                   ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    SvgPicture.string(
-                                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  width: getScreenWidth(),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryColor.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.string(
+                                        '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3 11.99V14.5C3 17.8 3 19.45 4.025 20.475C5.05 21.5 6.7 21.5 10 21.5H14C17.3 21.5 18.95 21.5 19.975 20.475C21 19.45 21 17.8 21 14.5V11.99C21 10.308 21 9.468 20.644 8.74C20.288 8.012 19.624 7.496 18.298 6.464L16.298 4.909C14.233 3.303 13.2 2.5 12 2.5C10.8 2.5 9.767 3.303 7.702 4.909L5.702 6.464C4.375 7.496 3.712 8.012 3.356 8.74C3 9.468 3 10.308 3 11.99Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M14 15C14 14.4696 13.7893 13.9609 13.4142 13.5858C13.0391 13.2107 12.5304 13 12 13C11.4696 13 10.9609 13.2107 10.5858 13.5858C10.2107 13.9609 10 14.4696 10 15C10 15.5304 10.2107 16.0391 10.5858 16.4142C10.9609 16.7893 11.4696 17 12 17C12.5304 17 13.0391 16.7893 13.4142 16.4142C13.7893 16.0391 14 15.5304 14 15Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
 </svg>
 ''',
-                                    ),
-                                    4.horizontalSpace,
-                                    Expanded(
-                                      child: Text(
-                                        widget.offer.property?.name ?? "",
-                                        style: AppTextStyleSU.regular18(
-                                          AppColors.textWhiteColor,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
                                       ),
-                                    ),
-                                    8.verticalSpace,
-                                    _statusBadge(),
-                                  ],
+                                      4.horizontalSpace,
+                                      Expanded(
+                                        child: Text(
+                                          widget.offer.property?.name ?? "",
+                                          style: AppTextStyleSU.regular18(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      8.verticalSpace,
+                                      _statusBadge(),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -485,6 +495,14 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     );
   }
 
+  _openPropertyPage() {
+    //todo: replace dummy id with actual property id when api is integrated
+    NavigationService.navigateTo(
+      AppRoutes.propertyDetailsView,
+      arguments: {"id": "bc5960bd-950a-49fe-b638-3dcdcbb7c6b2"},
+    );
+  }
+
   Widget? _bottomNavigationBar() {
     if (widget.offer.status == OfferStatus.noticeGiven.getFormattedStatus()) {
       return _buildSendReminderBar();
@@ -768,6 +786,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
               color: Colors.transparent,
               child: Container(
                 width: 230,
+                padding: EdgeInsets.only(top: 6, bottom: 6),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16.r),
