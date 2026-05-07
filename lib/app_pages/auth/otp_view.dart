@@ -166,92 +166,7 @@ class _OTPViewState extends State<OTPView> {
                             text: 'Verify',
                             isLoading: state.isLoadingVerify,
                             onPressed: () async {
-                              FocusScope.of(context).unfocus();
-                              if (isActive) {
-                                if (widget.comingFrom ==
-                                    AuthType.signupWithEmail.name) {
-                                  context.read<AuthCubit>().onEmailChanged(
-                                    widget.email,
-                                  );
-                                  context.read<AuthCubit>().setOtp(currentOtp);
-                                  AuthDataResponseModel? authDataResponseModel =
-                                      await context
-                                          .read<AuthCubit>()
-                                          .verifyOtpApiCall('email');
-
-                                  if (authDataResponseModel != null) {
-                                    NavigationService.navigateTo(
-                                      AppRoutes.createPasswardView,
-                                      arguments: widget.email,
-                                    );
-                                  }
-                                } else {
-                                  context
-                                      .read<AuthCubit>()
-                                      .setOtpVerificationParams(
-                                        widget.phoneNumber,
-                                        currentOtp,
-                                        widget.countryCode,
-                                      );
-                                  AuthDataResponseModel? authDataResponseModel =
-                                      await context
-                                          .read<AuthCubit>()
-                                          .verifyOtpApiCall('phone');
-                                  if (authDataResponseModel != null) {
-                                    UserRole userRole = UserRole.fromString(
-                                      PreferencesManager.getString(
-                                            "userRole",
-                                          ) ??
-                                          UserRole.tenant.name,
-                                    );
-                                    if (authDataResponseModel
-                                            .data
-                                            ?.isOnBoardingCompleted ==
-                                        false) {
-                                      final model = SignUpModel(
-                                        phoneNumber: state.phoneNumber,
-                                        authType: AuthType.loginWithMobile.name,
-                                        deviceToken: '',
-                                        countryCode: state.countryCode,
-                                        countryISOCode: state.countryISOCode,
-                                      );
-                                      context.read<AuthCubit>().setSignUpModel(
-                                        model,
-                                      );
-                                      debugPrint("Complete onboarding...");
-                                      NavigationService.navigateToReplacement(
-                                        userRole == UserRole.realtor
-                                            ? AppRoutes.signUpWithResume
-                                            : AppRoutes.signUpView,
-                                      );
-                                    } else {
-                                      if (state.isFromScheduleTour != true) {
-                                        NavigationService.navigateToAndRemoveAll(
-                                          userRole == UserRole.realtor
-                                              ? AppRoutes.resumeJobBoard
-                                              : AppRoutes
-                                                  .bottomNavigationBarView,
-                                        );
-                                      } else {
-                                        Navigator.of(context).popUntil(
-                                          (route) =>
-                                              route.settings.name ==
-                                              (state.openingPage ??
-                                                  AppRoutes.scheduleTourView),
-                                        );
-                                        if (state.openingPage ==
-                                            AppRoutes.propertyDetailsView) {
-                                          NavigationService.navigateTo(
-                                            AppRoutes.offerMoveInSelectionView,
-                                            // AppRoutes.inviteTenantView,
-                                            // arguments: true
-                                          );
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
+                              _verifyOtp(isActive, state);
                             },
                             isDisabled: !isActive,
                             backgroundColor:
@@ -379,5 +294,76 @@ class _OTPViewState extends State<OTPView> {
         ),
       ),
     );
+  }
+
+  void _verifyOtp(bool isActive, AuthState state) async {
+    FocusScope.of(context).unfocus();
+    if (isActive) {
+      if (widget.comingFrom == AuthType.signupWithEmail.name) {
+        context.read<AuthCubit>().onEmailChanged(widget.email);
+        context.read<AuthCubit>().setOtp(currentOtp);
+        AuthDataResponseModel? authDataResponseModel = await context
+            .read<AuthCubit>()
+            .verifyOtpApiCall('email');
+
+        if (authDataResponseModel != null) {
+          NavigationService.navigateTo(
+            AppRoutes.createPasswardView,
+            arguments: widget.email,
+          );
+        }
+      } else {
+        context.read<AuthCubit>().setOtpVerificationParams(
+          widget.phoneNumber,
+          currentOtp,
+          widget.countryCode,
+        );
+        AuthDataResponseModel? authDataResponseModel = await context
+            .read<AuthCubit>()
+            .verifyOtpApiCall('phone');
+        if (authDataResponseModel != null) {
+          UserRole userRole = UserRole.fromString(
+            PreferencesManager.getString("userRole") ?? UserRole.tenant.name,
+          );
+          if (authDataResponseModel.data?.isOnBoardingCompleted == false) {
+            final model = SignUpModel(
+              phoneNumber: state.phoneNumber,
+              authType: AuthType.loginWithMobile.name,
+              deviceToken: '',
+              countryCode: state.countryCode,
+              countryISOCode: state.countryISOCode,
+            );
+            context.read<AuthCubit>().setSignUpModel(model);
+            debugPrint("Complete onboarding...");
+            NavigationService.navigateToReplacement(
+              userRole == UserRole.realtor
+                  ? AppRoutes.signUpWithResume
+                  : AppRoutes.signUpView,
+            );
+          } else {
+            if (state.isFromScheduleTour != true) {
+              NavigationService.navigateToAndRemoveAll(
+                userRole == UserRole.realtor
+                    ? AppRoutes.resumeJobBoard
+                    : AppRoutes.bottomNavigationBarView,
+              );
+            } else {
+              Navigator.of(context).popUntil(
+                (route) =>
+                    route.settings.name ==
+                    (state.openingPage ?? AppRoutes.scheduleTourView),
+              );
+              if (state.openingPage == AppRoutes.propertyDetailsView) {
+                NavigationService.navigateTo(
+                  AppRoutes.offerMoveInSelectionView,
+                  // AppRoutes.inviteTenantView,
+                  // arguments: true
+                );
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

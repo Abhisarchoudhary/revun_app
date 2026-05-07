@@ -571,6 +571,10 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(phoneNumber: number));
   }
 
+  void setIsFromScheduleTour(bool value) {
+    emit(state.copyWith(isFromScheduleTour: value));
+  }
+
   void setOtpVerificationParams(
     String number,
     String otp,

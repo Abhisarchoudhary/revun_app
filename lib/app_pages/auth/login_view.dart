@@ -369,9 +369,12 @@ class _LoginViewState extends State<LoginView> {
                             // prevent double clicks during loading
                             print('clicked');
                             FocusScope.of(context).unfocus();
-                            context.read<AuthCubit>().setPhoneNumber(
-                              phoneController.text,
-                            );
+                            context.read<AuthCubit>()
+                              ..setPhoneNumber(phoneController.text)
+                              ..setIsFromScheduleTour(
+                                widget.args?['isFromScheduleTour'] == true,
+                              );
+
                             final result = await context
                                 .read<AuthCubit>()
                                 .sendOtpApiCall(type: 'phone');
