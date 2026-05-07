@@ -17,6 +17,7 @@ import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
 import 'package:rypm_app/app_pages/properties/widgets/location_permission_widget.dart';
+import 'package:rypm_app/app_pages/property_details/cubit/property_detail_cubit.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_state.dart';

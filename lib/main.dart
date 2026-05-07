@@ -21,6 +21,7 @@ import 'package:rypm_app/app_pages/personal_information/cubit/personal_informati
 import 'package:rypm_app/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:rypm_app/app_pages/profile/cubit/profile_cubit.dart';
 import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
+import 'package:rypm_app/app_pages/property_details/cubit/property_detail_cubit.dart';
 import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:rypm_app/app_pages/references/cubit/references_cubit.dart';
 import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
@@ -215,7 +216,7 @@ class MyApp extends StatelessWidget {
         providers: [
           BlocProvider(create: (context) => VoiceSearchCubit()),
           BlocProvider(create: (context) => MapCubit()),
-          // BlocProvider(create: (context) => PropertyDetailCubit()),
+          BlocProvider(create: (context) => PropertyDetailCubit()),
           BlocProvider(create: (context) => WishListCubit()),
           BlocProvider(create: (context) => RentalPreferencesCubit()),
           BlocProvider<AuthCubit>(create: (_) => AuthCubit()),

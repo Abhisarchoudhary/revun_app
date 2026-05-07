@@ -2111,6 +2111,10 @@ class _BottomTourButtonState extends State<BottomTourButton> {
         );
         return;
       }
+      final propertyId = widget.tourDetails.propertyId;
+      if (propertyId != null) {
+        context.read<PropertyDetailCubit>().loadProperty(propertyId);
+      }
       NavigationService.navigateTo(AppRoutes.offerMoveInSelectionView);
     },
   );

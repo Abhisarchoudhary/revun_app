@@ -203,13 +203,17 @@ class _FindYourAgentViewState extends State<FindYourAgentView> {
               },
             ),
           ),
-          (selectedIndex == null)
-              ? SizedBox.shrink()
-              : Padding(
+          Builder(
+            builder: (context) {
+              if (selectedIndex == null) return const SizedBox.shrink();
+              final agent = agents[selectedIndex!];
+              final canContinue =
+                  agent.isVerified && agent.company == 'MoveSmart Rentals';
+              return Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButtonContainer(
                   onPressed: () {
-                    final agent = agents[selectedIndex!];
+                    if (!canContinue) return;
                     NavigationService.navigateTo(
                       AppRoutes.representationStatusView,
                       arguments: {
@@ -221,11 +225,13 @@ class _FindYourAgentViewState extends State<FindYourAgentView> {
                     );
                   },
                   text: "Continue",
-                  isDisabled: selectedIndex == null,
+                  isDisabled: !canContinue,
                   borderRadius: BorderRadius.circular(16.r),
                   height: 50.h,
                 ),
-              ),
+              );
+            },
+          ),
         ],
       ),
     );

@@ -489,12 +489,9 @@ abstract class AppPages {
         // }
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
-                create: (context) => PropertyDetailCubit(),
-                child: PropertyDetailsView(
-                  isShowReserveDetails: scheduled as Tour?,
-                  propertyId: id ?? '',
-                ),
+              (_) => PropertyDetailsView(
+                isShowReserveDetails: scheduled as Tour?,
+                propertyId: id ?? '',
               ),
           settings: settings,
         );
@@ -907,13 +904,14 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder:
-              (_) =>
-                  OfferMoveInSelection(userRole: args?['userRole'] as String?),
+              (_) => OfferMoveInSelection(
+                userRole: args?['userRole'] as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.offerRentSelectionView:
         return MaterialPageRoute(
-          builder: (_) => OfferRentSelection(),
+          builder: (_) => const OfferRentSelection(),
           settings: settings,
         );
       case AppRoutes.offerInformationView:
