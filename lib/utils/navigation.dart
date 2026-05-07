@@ -55,7 +55,7 @@ class NavigationService {
   static navigatePopUntil(String routeName) => navigatorKey.currentState!
       .popUntil((route) => route.settings.name == routeName);
 
-  static get goBack => navigatorKey.currentState!.pop();
+  static get goBack => navigatorKey.currentState?.pop();
 
   //back with result
   static Future<T?> goBackWithResult<T>([T? result]) async {

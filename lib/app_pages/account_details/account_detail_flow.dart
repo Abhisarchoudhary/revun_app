@@ -3,8 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_state.dart';
+import 'package:rypm_app/app_pages/pets/cubit/pets_cubit.dart';
+import 'package:rypm_app/app_pages/pets/cubit/pets_state.dart';
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_icome_cubit.dart';
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_income_state.dart';
+import 'package:rypm_app/app_pages/vehicles/cubit/vehicles_cubit.dart';
+import 'package:rypm_app/app_pages/vehicles/cubit/vehicles_state.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -15,7 +19,6 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 import '../../routes/app_pages.dart';
-import '../pets/cubit/pets_cubit.dart';
 
 enum _RowRequirement { required, optional, requiredIfApplicable }
 
@@ -123,33 +126,50 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                             .onEmergencyContactTap();
                       },
                     ),
-                    _buildRow(
-                      iconPath: ImagePath.vehicles,
-                      title: "Vehicles",
-                      value: state.vehiclesProgress,
-                      requirement: _RowRequirement.requiredIfApplicable,
-                      onTap: () {
-                        if (state.vehiclesProgress > 0) {
-                          NavigationService.navigateTo(
-                            AppRoutes.vehiclesViewList,
-                          );
-                        } else {
-                          BlocProvider<PetsCubit>(create: (_) => PetsCubit());
-                          context.read<AccountDetailsCubit>().onVehiclesTap();
-                        }
+                    BlocBuilder<VehiclesCubit, VehiclesState>(
+                      builder: (context, vehicleState) {
+                        return _buildRow(
+                          iconPath: ImagePath.vehicles,
+                          title: "Vehicles",
+                          value:
+                              vehicleState.haveVehicle == HaveVehicle.no
+                                  ? 100
+                                  : state.vehiclesProgress,
+                          requirement: _RowRequirement.requiredIfApplicable,
+                          onTap: () {
+                            if (state.vehiclesProgress > 0) {
+                              NavigationService.navigateTo(
+                                AppRoutes.vehiclesViewList,
+                              );
+                            } else {
+                              context
+                                  .read<AccountDetailsCubit>()
+                                  .onVehiclesTap();
+                            }
+                          },
+                        );
                       },
                     ),
-                    _buildRow(
-                      iconPath: ImagePath.pets,
-                      title: "Pets",
-                      value: state.petsProgress,
-                      requirement: _RowRequirement.requiredIfApplicable,
-                      onTap: () {
-                        if (state.petsProgress > 0.0) {
-                          NavigationService.navigateTo(AppRoutes.petsViewList);
-                        } else {
-                          context.read<AccountDetailsCubit>().onPetsTap();
-                        }
+                    BlocBuilder<PetsCubit, PetsState>(
+                      builder: (context, petState) {
+                        return _buildRow(
+                          iconPath: ImagePath.pets,
+                          title: "Pets",
+                          value:
+                              petState.havePets == HavePets.no
+                                  ? 100
+                                  : state.petsProgress,
+                          requirement: _RowRequirement.requiredIfApplicable,
+                          onTap: () {
+                            if (state.petsProgress > 0.0) {
+                              NavigationService.navigateTo(
+                                AppRoutes.petsViewList,
+                              );
+                            } else {
+                              context.read<AccountDetailsCubit>().onPetsTap();
+                            }
+                          },
+                        );
                       },
                     ),
                     _buildRow(

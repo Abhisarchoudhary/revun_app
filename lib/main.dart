@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.d
 import 'package:rypm_app/app_pages/add_event/cubit/add_event_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:rypm_app/app_pages/common_pages/error_page_view.dart';
 import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
@@ -268,6 +269,7 @@ class MyApp extends StatelessWidget {
             create: (_) => ValidatePasswordCubit(),
           ),
           BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
+          BlocProvider<ChatCubit>(create: (_) => ChatCubit()),
         ],
         child: ScreenUtilInit(
           // designSize: const Size(360, 690),

@@ -29,6 +29,7 @@ class _IdSelectionViewState extends State<IdSelectionView> {
   void initState() {
     context.read<IdentityCubit>().resetState();
     super.initState();
+    context.read<IdentityCubit>().updateCountrySelection("Canada", "🇨🇦");
   }
 
   @override
@@ -82,13 +83,12 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                             ),
                           ),
                         ),
-                        onSelect:
-                            (Country country) => context
-                                .read<IdentityCubit>()
-                                .updateCountrySelection(
-                                  country.name,
-                                  country.flagEmoji,
-                                ),
+                        onSelect: (Country country) {
+                          context.read<IdentityCubit>().updateCountrySelection(
+                            country.name,
+                            country.flagEmoji,
+                          );
+                        },
                       );
                     },
                     child: Container(
@@ -135,87 +135,13 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: [
-                          Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(16.r),
-                                child: Image.asset(
-                                  ImagePath.sampleIdCardFrontImage,
-                                  height: 204.h,
-                                  width: 321.w,
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                              Positioned(
-                                bottom: 0,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.vertical(
-                                    bottom: Radius.circular(16.r),
-                                  ),
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 10,
-                                      sigmaY: 10,
-                                    ),
-                                    child: Container(
-                                      width: 321.w,
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                        vertical: 8.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primaryColor
-                                            .withOpacity(.5),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        spacing: 10,
-                                        children: [
-                                          Text(
-                                            "Sample ID",
-                                            style: AppTextStyleSU.regular16(
-                                              AppColors.textWhiteColor,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                          _sampleIdCard(ImagePath.sampleIdCardFrontImage),
                           12.horizontalSpace,
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: Image.asset(
-                              ImagePath.sampleIdCardBackImage,
-                              height: 204.h,
-                              width: 321.w,
-                            ),
-                          ),
+                          _sampleIdCard(ImagePath.sampleIdCardBackImage),
                           12.horizontalSpace,
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: Image.asset(
-                              ImagePath.canadaPassportImage,
-                              height: 204.h,
-                              width: 321.w,
-                            ),
-                          ),
+                          _sampleIdCard(ImagePath.canadaPassportImage),
                           12.horizontalSpace,
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: Image.asset(
-                              ImagePath.canadaIdImage,
-                              height: 204.h,
-                              width: 321.w,
-                            ),
-                          ),
+                          _sampleIdCard(ImagePath.canadaIdImage),
                         ],
                       ),
                     ),
@@ -295,43 +221,6 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                         },
                       ),
                     ),
-                  // 24.verticalSpace,
-                  // RichText(
-                  //   text: TextSpan(
-                  //     children: [
-                  //       TextSpan(
-                  //         text: "Your info is handled according to our ",
-                  //         style: AppTextStyleSU.regular14(
-                  //           AppColors.textBlackColor,
-                  //           textHeight: 1.5,
-                  //         ),
-                  //       ),
-                  //       TextSpan(
-                  //         text: "Privacy Policy.",
-                  //         style: AppTextStyleSU.semiBold14(
-                  //           AppColors.textBlackColor,
-                  //           isUnderline: true,
-                  //           textHeight: 1.5,
-                  //         ),
-                  //       ),
-                  //       TextSpan(
-                  //         text: " learn more about ",
-                  //         style: AppTextStyleSU.regular14(
-                  //           AppColors.textBlackColor,
-                  //           textHeight: 1.5,
-                  //         ),
-                  //       ),
-                  //       TextSpan(
-                  //         text: "identity verification.",
-                  //         style: AppTextStyleSU.semiBold14(
-                  //           AppColors.textBlackColor,
-                  //           isUnderline: true,
-                  //           textHeight: 1.5,
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
                   if (state.selectedCountry.isEmpty) Spacer(),
                   12.verticalSpace,
                   AppCommonButton(
@@ -377,6 +266,48 @@ class _IdSelectionViewState extends State<IdSelectionView> {
       ),
     );
   }
+
+  Widget _sampleIdCard(String image) => Stack(
+    children: [
+      ClipRRect(
+        borderRadius: BorderRadius.circular(16.r),
+        child: Image.asset(
+          image,
+          height: 204.h,
+          width: 321.w,
+          fit: BoxFit.fill,
+        ),
+      ),
+      Positioned(
+        bottom: 0,
+        child: ClipRRect(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+            child: Container(
+              width: 321.w,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+              decoration: BoxDecoration(
+                color: AppColors.primaryColor.withOpacity(.5),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: 10,
+                children: [
+                  Text(
+                    "Sample ID",
+                    style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 
   List<OnboardingPageData> _getVerifiedOnboardingPages() {
     const assetPath = 'assets/tutorial/get_verified';

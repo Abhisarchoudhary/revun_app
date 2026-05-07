@@ -168,7 +168,7 @@ class YourTourCubit extends Cubit<YourTourState> {
     } else {
       await showDialog(
         context: NavigationService.context,
-        builder: (context) => VerifyIndentityDialogWidget(),
+        builder: (context) => VerifyIdentityDialogWidget(),
       );
     }
     fetchTour();

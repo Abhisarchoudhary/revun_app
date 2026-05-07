@@ -73,6 +73,7 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
 
     pagesList.addAll(_getPages());
     context.read<AuthCubit>().getMeData();
+    context.read<ChatCubit>().initializeChat(context);
     super.initState();
 
     if (widget.onPageLoadDialog != null) {
@@ -159,83 +160,79 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      lazy: false,
-      create: (context) => ChatCubit()..initializeChat(context),
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        child: Scaffold(
-          resizeToAvoidBottomInset: false,
-          body: Stack(
-            children: [
-              pagesList[_currentPageIndex],
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        body: Stack(
+          children: [
+            pagesList[_currentPageIndex],
 
-              BlocListener<YourTourCubit, YourTourState>(
-                listenWhen:
-                    (prev, curr) =>
-                        prev.tourAndTaskResponse != curr.tourAndTaskResponse,
-                listener: (_, __) => _checkUpcomingTours(),
-                child: const SizedBox.shrink(),
-              ),
+            BlocListener<YourTourCubit, YourTourState>(
+              listenWhen:
+                  (prev, curr) =>
+                      prev.tourAndTaskResponse != curr.tourAndTaskResponse,
+              listener: (_, __) => _checkUpcomingTours(),
+              child: const SizedBox.shrink(),
+            ),
 
-              BlocBuilder<MapCubit, MapState>(
-                builder: (context, state) {
-                  if (state.enableCompareSelection) {
-                    return Positioned(
-                      bottom: 0,
-                      child: CompareBottomSelection(
-                        propertiesList: state.selectedProperties,
-                      ),
-                    );
-                  } else {
-                    return CustomBottomNavBar(
-                      currentIndex: _currentPageIndex,
-                      homesTabKey: _homesTabKey,
-                      toursTabKey: _toursTabKey,
-                      onTap: (index) {
-                        FocusScope.of(context).unfocus();
-                        setState(() {
-                          _currentPageIndex = index;
-                        });
-                      },
-                    );
-                  }
-                },
-              ),
-
-              // Tour starting soon popup
-              ValueListenableBuilder<Tour?>(
-                valueListenable: _upcomingTour,
-                builder: (_, tour, __) {
-                  if (tour == null) return const SizedBox.shrink();
+            BlocBuilder<MapCubit, MapState>(
+              builder: (context, state) {
+                if (state.enableCompareSelection) {
                   return Positioned(
-                    left: 16.w,
-                    right: 16.w,
-                    bottom: 140.h,
-                    child: TourStartingSoonPopup(
-                      tour: tour,
-                      minutesUntilStart: _minutesUntilStart.value,
-                      onDismiss: () {
-                        _upcomingTour.value = null;
-                      },
-                      onRunningLate: () {
-                        _upcomingTour.value = null;
-                        NavigationService.navigateTo(
-                          AppRoutes.runningLateView,
-                          arguments: tour,
-                        );
-                      },
-                      onOnTheWay: () {
-                        _upcomingTour.value = null;
-                        // TODO: Handle on-the-way action
-                      },
+                    bottom: 0,
+                    child: CompareBottomSelection(
+                      propertiesList: state.selectedProperties,
                     ),
                   );
-                },
-              ),
-            ],
-          ),
+                } else {
+                  return CustomBottomNavBar(
+                    currentIndex: _currentPageIndex,
+                    homesTabKey: _homesTabKey,
+                    toursTabKey: _toursTabKey,
+                    onTap: (index) {
+                      FocusScope.of(context).unfocus();
+                      setState(() {
+                        _currentPageIndex = index;
+                      });
+                    },
+                  );
+                }
+              },
+            ),
+
+            // Tour starting soon popup
+            ValueListenableBuilder<Tour?>(
+              valueListenable: _upcomingTour,
+              builder: (_, tour, __) {
+                if (tour == null) return const SizedBox.shrink();
+                return Positioned(
+                  left: 16.w,
+                  right: 16.w,
+                  bottom: 140.h,
+                  child: TourStartingSoonPopup(
+                    tour: tour,
+                    minutesUntilStart: _minutesUntilStart.value,
+                    onDismiss: () {
+                      _upcomingTour.value = null;
+                    },
+                    onRunningLate: () {
+                      _upcomingTour.value = null;
+                      NavigationService.navigateTo(
+                        AppRoutes.runningLateView,
+                        arguments: tour,
+                      );
+                    },
+                    onOnTheWay: () {
+                      _upcomingTour.value = null;
+                      // TODO: Handle on-the-way action
+                    },
+                  ),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
@@ -71,10 +72,23 @@ class VerificationOnboardView extends StatelessWidget {
                 ),
               ),
               24.verticalSpace,
-              Image.asset(
-                ImagePath.identityVerificationImage,
-                height: 369.h,
-                fit: BoxFit.fitHeight,
+              Stack(
+                children: [
+                  Image.asset(
+                    ImagePath.identityVerificationImage,
+                    height: 369.h,
+                    fit: BoxFit.fitHeight,
+                  ),
+                  Positioned(
+                    top: 60.h,
+                    left: 50.w,
+                    child: SvgPicture.asset(
+                      ImagePath.poweredByRevunTenant,
+                      height: 45.h,
+                      fit: BoxFit.fitHeight,
+                    ),
+                  ),
+                ],
               ),
               SizedBox(height: 16.h),
               8.verticalSpace,

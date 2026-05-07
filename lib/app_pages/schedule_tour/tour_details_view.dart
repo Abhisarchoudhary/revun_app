@@ -86,6 +86,63 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     setState(() {});
   }
 
+  Future<void> _openChatWithAgent() async {
+    final chatState = context.read<ChatCubit>().state;
+    if (!chatState.isConnected || chatState.client == null) {
+      ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
+      return;
+    }
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black54,
+      builder: (_) => const AppLoader(),
+    );
+
+    try {
+      final channelResponse = await ChatService.getOrCreateOneToOneChannel(
+        otherUserId: "41be36a9-4faf-497f-a219-a89e0a78b9d7", // markAgent.id,
+        otherUserType: 'user',
+      );
+
+      if (channelResponse == null || channelResponse.data == null) {
+        if (mounted) Navigator.of(context, rootNavigator: true).pop();
+        ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+        return;
+      }
+
+      final channelData = channelResponse.data!;
+      final client = chatState.client!;
+      final channel = client.channel(
+        channelData.streamChannelType,
+        id: channelData.channelId,
+      );
+      await channel.watch();
+
+      if (!mounted) return;
+      Navigator.of(context, rootNavigator: true).pop();
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder:
+              (_) => StreamChat(
+                client: client,
+                child: StreamChannel(
+                  channel: channel,
+                  child: const ChannelPage(),
+                ),
+              ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Failed to open chat: $e');
+      if (mounted) Navigator.of(context, rootNavigator: true).pop();
+      ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+    }
+  }
+
   Future<void> fetchSimilarProperties() async {
     isFetchingSimilarProperties = true;
     setState(() {});
@@ -372,48 +429,40 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                               children: [
                                 ValueListenableBuilder<double>(
                                   valueListenable: _sheetSizeNotifier,
-                                  builder: (context, sheetSize, _) {
+                                  child: GoogleMap(
+                                    mapType: MapType.normal,
+                                    initialCameraPosition: CameraPosition(
+                                      target: LatLng(
+                                        double.parse(
+                                          tourDetailsData?.property?.latitude ??
+                                              "0.0",
+                                        ),
+                                        double.parse(
+                                          tourDetailsData
+                                                  ?.property
+                                                  ?.longitude ??
+                                              "0.0",
+                                        ),
+                                      ),
+                                      zoom: 15,
+                                    ),
+                                    onMapCreated: (controller) {
+                                      _mapController = controller;
+                                    },
+                                    markers: markers,
+                                    compassEnabled: true,
+                                    myLocationEnabled: true,
+                                    zoomControlsEnabled: true,
+                                    mapToolbarEnabled: false,
+                                    myLocationButtonEnabled: true,
+                                  ),
+                                  builder: (context, sheetSize, child) {
                                     final mapHeight =
                                         (1 - (sheetSize - 0.15)) *
                                         getScreenHeight();
-                                    return AnimatedContainer(
-                                      duration: const Duration(
-                                        milliseconds: 200,
-                                      ),
-                                      curve: Curves.easeIn,
+                                    return SizedBox(
                                       height: mapHeight,
-                                      child: GoogleMap(
-                                        mapType: MapType.normal,
-                                        initialCameraPosition: CameraPosition(
-                                          target: LatLng(
-                                            double.parse(
-                                              tourDetailsData
-                                                      ?.property
-                                                      ?.latitude ??
-                                                  "0.0",
-                                            ),
-                                            double.parse(
-                                              tourDetailsData
-                                                      ?.property
-                                                      ?.longitude ??
-                                                  "0.0",
-                                            ),
-                                          ),
-                                          zoom:
-                                              15, // Increased zoom for better visibility
-                                        ),
-                                        onMapCreated: (controller) async {
-                                          setState(() {
-                                            _mapController = controller;
-                                          });
-                                        },
-                                        markers: markers,
-                                        compassEnabled: true,
-                                        myLocationEnabled: true,
-                                        zoomControlsEnabled: true,
-                                        mapToolbarEnabled: false,
-                                        myLocationButtonEnabled: true,
-                                      ),
+                                      child: child,
                                     );
                                   },
                                 ),
@@ -1011,32 +1060,37 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                 ),
                 8.verticalSpace,
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 11.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.backButtonBGColor,
-                    borderRadius: BorderRadius.circular(50.r),
-                  ),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        ImagePath.chatBottomIcon,
-                        height: 21.h,
-                        width: 21.w,
-                        colorFilter: const ColorFilter.mode(
-                          AppColors.primaryColor,
-                          BlendMode.srcIn,
+                GestureDetector(
+                  onTap: _openChatWithAgent,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 11.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.backButtonBGColor,
+                      borderRadius: BorderRadius.circular(50.r),
+                    ),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          ImagePath.chatBottomIcon,
+                          height: 21.h,
+                          width: 21.w,
+                          colorFilter: const ColorFilter.mode(
+                            AppColors.primaryColor,
+                            BlendMode.srcIn,
+                          ),
                         ),
-                      ),
-                      11.horizontalSpace,
-                      Text(
-                        "Chat",
-                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
-                      ),
-                    ],
+                        11.horizontalSpace,
+                        Text(
+                          "Chat",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -1871,7 +1925,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                   if (!isUserFaceVerified) {
                     await showDialog(
                       context: NavigationService.context,
-                      builder: (context) => VerifyIndentityDialogWidget(),
+                      builder: (context) => VerifyIdentityDialogWidget(),
                     );
                     return;
                   }
@@ -1944,7 +1998,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                 if (isUserFaceVerified == false) {
                   await showDialog(
                     context: NavigationService.context,
-                    builder: (context) => VerifyIndentityDialogWidget(),
+                    builder: (context) => VerifyIdentityDialogWidget(),
                   );
                   return;
                 }
@@ -2045,7 +2099,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
       if (!isUserFaceVerified) {
         await showDialog(
           context: NavigationService.context,
-          builder: (context) => VerifyIndentityDialogWidget(),
+          builder: (context) => VerifyIdentityDialogWidget(),
         );
         return;
       }

@@ -323,7 +323,7 @@ class NewTourListWidget extends StatelessWidget {
                     context.read<YourTourCubit>().updateTourDetail(tour);
                     await showDialog(
                       context: NavigationService.context,
-                      builder: (context) => VerifyIndentityDialogWidget(),
+                      builder: (context) => VerifyIdentityDialogWidget(),
                     );
                     return;
                   }
@@ -408,7 +408,7 @@ class NewTourListWidget extends StatelessWidget {
     if (!isUserFaceVerified) {
       await showDialog(
         context: NavigationService.context,
-        builder: (context) => VerifyIndentityDialogWidget(),
+        builder: (context) => VerifyIdentityDialogWidget(),
       );
       return;
     }

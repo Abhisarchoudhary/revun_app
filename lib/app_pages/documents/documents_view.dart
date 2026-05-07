@@ -12,6 +12,7 @@ import 'package:rypm_app/app_pages/documents/pages/flexible_image_widget.dart';
 import 'package:rypm_app/app_pages/documents/pages/government/government_camera_view.dart';
 import 'package:rypm_app/app_pages/documents/pages/income_verification/income_newPage.dart';
 import 'package:rypm_app/app_pages/documents/pages/pay_stubs/pay_stubs_newPage.dart';
+import 'package:rypm_app/app_pages/identity_verification/id_upload_view.dart';
 import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
 import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
@@ -148,6 +149,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   : DocumentStatus.required,
                           title: "Government ID",
                           onTileTap: () {
+                            showDownloadOption = true;
                             isGovernmentIdTileTapped = true;
                             NavigationService.navigateTo(
                               AppRoutes.govtIdIntroView,

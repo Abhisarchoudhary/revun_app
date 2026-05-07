@@ -12,7 +12,6 @@ import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 class VehiclesView extends StatefulWidget {
@@ -141,7 +140,7 @@ class _VehiclesViewState extends State<VehiclesView> {
             if (_currentStep > 1) {
               _goToPreviousStep();
             } else {
-              NavigationService.goBack();
+              Navigator.of(context).pop();
             }
           },
           borderRadius: BorderRadius.circular(50),

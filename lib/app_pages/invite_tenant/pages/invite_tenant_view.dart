@@ -451,7 +451,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                 isFromInviteTenantFlow = true;
                 await showDialog(
                   context: NavigationService.context,
-                  builder: (context) => VerifyIndentityDialogWidget(),
+                  builder: (context) => VerifyIdentityDialogWidget(),
                 );
                 // After verification pops back here, navigate to account detail flow
                 if (isUserFaceVerified) {

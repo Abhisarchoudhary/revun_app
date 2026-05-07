@@ -16,7 +16,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
-class IdUploadView extends StatelessWidget {
+bool showDownloadOption = false;
+
+class IdUploadView extends StatefulWidget {
   final bool isMultipleUpload;
   final String idName;
 
@@ -26,6 +28,11 @@ class IdUploadView extends StatelessWidget {
     required this.idName,
   });
 
+  @override
+  State<IdUploadView> createState() => _IdUploadViewState();
+}
+
+class _IdUploadViewState extends State<IdUploadView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -121,7 +128,7 @@ class IdUploadView extends StatelessWidget {
                                               bottom: Radius.circular(16.r),
                                             ),
                                             color: AppColors.primaryColor
-                                                .withOpacity(.3),
+                                                .withValues(alpha: .3),
                                           ),
                                           child: Row(
                                             children: [
@@ -218,21 +225,26 @@ class IdUploadView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: () => showDialog(
+                            onTap:
+                                () => showDialog(
                                   context: context,
-                                  builder: (context) => CustomConfirmDialog(
-                                    title: "Replace This Item?",
-                                    description: "Are you sure you want to Replace This Item?",
-                                    confirmText: "Replace",
-                                    confirmTextColor: AppColors.primaryColor,
-                                    onConfirm: () {
-                                      identityCubit.removeFrontSideImage();
-                                      NavigationService.goBack;
-                                      identityCubit.idVerification();
-                                    },
-                                    cancelText: "Cancel",
-                                    onCancel: () => NavigationService.goBack,
-                                  ),
+                                  builder:
+                                      (context) => CustomConfirmDialog(
+                                        title: "Replace This Item?",
+                                        description:
+                                            "Are you sure you want to Replace This Item?",
+                                        confirmText: "Replace",
+                                        confirmTextColor:
+                                            AppColors.primaryColor,
+                                        onConfirm: () {
+                                          identityCubit.removeFrontSideImage();
+                                          NavigationService.goBack;
+                                          identityCubit.idVerification();
+                                        },
+                                        cancelText: "Cancel",
+                                        onCancel:
+                                            () => NavigationService.goBack,
+                                      ),
                                 ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -262,12 +274,20 @@ class IdUploadView extends StatelessWidget {
                                 ImagePath.downloadIcon,
                                 height: 24.h,
                                 width: 24.h,
+                                colorFilter: ColorFilter.mode(
+                                  showDownloadOption
+                                      ? AppColors.primaryColor
+                                      : AppColors.disableButtonColor,
+                                  BlendMode.srcIn,
+                                ),
                               ),
                               4.horizontalSpace,
                               Text(
                                 "Download",
                                 style: AppTextStyleSU.semiBold18(
-                                  AppColors.primaryText,
+                                  showDownloadOption
+                                      ? AppColors.primaryText
+                                      : AppColors.disableButtonColor,
                                 ),
                               ),
                             ],
@@ -278,8 +298,10 @@ class IdUploadView extends StatelessWidget {
                     32.verticalSpace,
                     Visibility(
                       visible:
-                          (state.frontSideImage != null && isMultipleUpload) ||
-                          (isMultipleUpload && state.backSideImage != null),
+                          (state.frontSideImage != null &&
+                              widget.isMultipleUpload) ||
+                          (widget.isMultipleUpload &&
+                              state.backSideImage != null),
                       child: Container(
                         height: 204.h,
                         margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -415,7 +437,7 @@ class IdUploadView extends StatelessWidget {
                                                     ),
                                                   ),
                                               color: AppColors.primaryColor
-                                                  .withOpacity(.3),
+                                                  .withValues(alpha: .3),
                                             ),
                                             child: Row(
                                               children: [
@@ -448,18 +470,20 @@ class IdUploadView extends StatelessWidget {
                               }
                               showDialog(
                                 context: context,
-                                builder: (context) => CustomConfirmDialog(
-                                  title: "Replace This Item?",
-                                  description: "Are you sure you want to Replace This Item?",
-                                  confirmText: "Replace",
-                                  onConfirm: () {
-                                    identityCubit.removeBackSideImage();
-                                    NavigationService.goBack;
-                                    identityCubit.idVerification();
-                                  },
-                                  cancelText: "Cancel",
-                                  onCancel: () => NavigationService.goBack,
-                                ),
+                                builder:
+                                    (context) => CustomConfirmDialog(
+                                      title: "Replace This Item?",
+                                      description:
+                                          "Are you sure you want to Replace This Item?",
+                                      confirmText: "Replace",
+                                      onConfirm: () {
+                                        identityCubit.removeBackSideImage();
+                                        NavigationService.goBack;
+                                        identityCubit.idVerification();
+                                      },
+                                      cancelText: "Cancel",
+                                      onCancel: () => NavigationService.goBack,
+                                    ),
                               );
                             },
                             child: Row(
@@ -487,6 +511,7 @@ class IdUploadView extends StatelessWidget {
                             ),
                           ),
                         ),
+
                         15.horizontalSpace,
                         Expanded(
                           child: GestureDetector(
@@ -500,25 +525,20 @@ class IdUploadView extends StatelessWidget {
                               children: [
                                 SvgIcon(
                                   assetPath:
-                                      state.backSideImage != null
-                                          ? ImagePath.downloadIcon
-                                          : ImagePath.uploadIcon,
+                                      state.backSideImage == null
+                                          ? ImagePath.uploadIcon
+                                          : ImagePath.downloadIcon,
                                   height: 24.h,
                                   width: 24.h,
-                                  color:
-                                      state.backSideImage != null
-                                          ? AppColors.primaryText
-                                          : AppColors.newPrimaryColor,
+                                  color: _getColor(state),
                                 ),
                                 4.horizontalSpace,
                                 Text(
-                                  state.backSideImage != null
-                                      ? "Download"
-                                      : "Upload",
+                                  state.backSideImage == null
+                                      ? "Upload"
+                                      : "Download",
                                   style: AppTextStyleSU.semiBold18(
-                                    state.backSideImage != null
-                                        ? AppColors.primaryText
-                                        : AppColors.newPrimaryColor,
+                                    _getColor(state),
                                   ),
                                 ),
                               ],
@@ -539,7 +559,8 @@ class IdUploadView extends StatelessWidget {
                   backgroundColor: AppColors.newPrimaryColor,
                   borderColor: Colors.transparent,
                   onPressed: () async {
-                    if ((!isMultipleUpload && state.frontSideImage != null) ||
+                    if ((!widget.isMultipleUpload &&
+                            state.frontSideImage != null) ||
                         (state.frontSideImage != null &&
                             state.backSideImage != null)) {
                       NavigationService.navigateTo(AppRoutes.selfieOnboardView);
@@ -559,5 +580,20 @@ class IdUploadView extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Color _getColor(IdentityState state) {
+    if (showDownloadOption == false && state.backSideImage != null) {
+      return AppColors.disableButtonColor;
+    }
+    return state.backSideImage == null
+        ? AppColors.newPrimaryColor
+        : AppColors.primaryText;
+  }
+
+  @override
+  void dispose() {
+    showDownloadOption = false;
+    super.dispose();
   }
 }
