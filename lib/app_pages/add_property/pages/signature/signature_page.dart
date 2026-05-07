@@ -56,14 +56,14 @@ class _SignatureScreenState extends State<SignatureScreen> {
                       children: [
                         TextSpan(
                           text: "Choose How You Want to ",
-                          style: AppTextStyleSU.semiBold20(
+                          style: AppTextStyleSU.semiBold24(
                             AppColors.primaryColor,
                             textHeight: 24 / 20,
                           ),
                         ),
                         TextSpan(
                           text: "sign",
-                          style: AppTextStyleSU.semiBold20(
+                          style: AppTextStyleSU.semiBold24(
                             const Color(0xFF005CE6),
                             textHeight: 24 / 20,
                           ),

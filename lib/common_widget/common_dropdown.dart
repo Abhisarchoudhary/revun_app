@@ -97,7 +97,7 @@ class CommonDropdown extends StatelessWidget {
                                             ),
                                             child: Text(
                                               item,
-                                              style: AppTextStyleSU.regular14(
+                                              style: AppTextStyleSU.regular16(
                                                 isSelected
                                                     ? AppColors.textWhiteColor
                                                     : AppColors.primaryColor,

@@ -17,7 +17,7 @@ class _PaymentSuccessViewState extends State<PaymentSuccessView> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(milliseconds: 1800), () {
-      if (mounted) Navigator.pop(context);
+      if (mounted) Navigator.pop(context, true);
     });
   }
 

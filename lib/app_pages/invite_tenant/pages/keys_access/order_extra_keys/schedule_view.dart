@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/review_event_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
@@ -35,6 +37,17 @@ class _ScheduleViewState extends State<ScheduleView> {
   List<DateTime> _buildDates() {
     final base = DateTime(2025, 5, 12);
     return List.generate(4, (i) => base.add(Duration(days: i)));
+  }
+
+  DateTime _parseTimeOnDate(String label, DateTime date) {
+    final parts = label.split(' ');
+    final hm = parts[0].split(':');
+    var hour = int.tryParse(hm[0]) ?? 0;
+    final minute = hm.length > 1 ? (int.tryParse(hm[1]) ?? 0) : 0;
+    final isPm = parts.last.toUpperCase() == 'PM';
+    if (isPm && hour < 12) hour += 12;
+    if (!isPm && hour == 12) hour = 0;
+    return DateTime(date.year, date.month, date.day, hour, minute);
   }
 
   @override
@@ -153,11 +166,14 @@ class _ScheduleViewState extends State<ScheduleView> {
         widget.data.scheduledDate != null &&
         widget.data.scheduledDate!.day == d.day;
     return GestureDetector(
-      onTap:
-          () => setState(() {
-            widget.data.scheduledDate = d;
-            widget.data.scheduledTime = null;
-          }),
+      onTap: () {
+        setState(() {
+          widget.data.scheduledDate = d;
+          widget.data.scheduledTime = null;
+        });
+        context.read<EventSchedulingCubit>().selectDate(d);
+        context.read<EventSchedulingCubit>().selectTimeSlot(null);
+      },
       child: Container(
         width: 70.w,
         padding: EdgeInsets.symmetric(vertical: 14.h),
@@ -189,7 +205,15 @@ class _ScheduleViewState extends State<ScheduleView> {
   Widget _timeTile(String time) {
     final selected = widget.data.scheduledTime == time;
     return GestureDetector(
-      onTap: () => setState(() => widget.data.scheduledTime = time),
+      onTap: () {
+        setState(() => widget.data.scheduledTime = time);
+        final date = widget.data.scheduledDate;
+        if (date != null) {
+          context.read<EventSchedulingCubit>().selectTimeSlot(
+            _parseTimeOnDate(time, date),
+          );
+        }
+      },
       child: Container(
         height: 50.h,
         alignment: Alignment.center,

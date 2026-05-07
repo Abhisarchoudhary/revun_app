@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/add_event/cubit/add_event_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
@@ -25,6 +24,7 @@ import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dar
 import 'package:rypm_app/app_pages/references/cubit/references_cubit.dart';
 import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
+import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
 import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_icome_cubit.dart';
 import 'package:rypm_app/app_pages/vehicles/cubit/vehicles_cubit.dart';
@@ -34,14 +34,15 @@ import 'package:rypm_app/common_widget/voice_search_button.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/firebase_options.dart';
 import 'package:rypm_app/routes/app_pages.dart';
+import 'package:rypm_app/services/secure_storage_service.dart';
 import 'package:rypm_app/theme/app_theme.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'app_pages/bank_details/cubit/bank_details_cubit.dart';
-import 'app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'app_pages/bank_details/cubit/introductory_video_cubit.dart';
+import 'app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'app_pages/emergency_contact/cubit/emergency_contact_cubit.dart';
 import 'app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
 import 'app_pages/invite_tenant/cubit/addtetant_information1_cubit.dart';
@@ -51,7 +52,6 @@ import 'app_pages/settings/media/cubit/media_settings_cubit.dart';
 import 'app_pages/settings/notification/cubit/notification_settings_cubit.dart';
 import 'app_pages/settings/privacy_and_security/app_lock_verify_screen.dart';
 import 'app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
-import 'package:rypm_app/services/secure_storage_service.dart';
 
 late final FirebaseApp app;
 late final FirebaseAuth auth;
@@ -85,62 +85,59 @@ late final FirebaseAuth auth;
 // }
 
 Future<void> main() async {
-  // 🔐 Wrap everything in runZonedGuarded
-  // runZonedGuarded(
-  //   () async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await ScreenUtil.ensureScreenSize();
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarBrightness: Brightness.light,
-    ),
+  //🔐 Wrap everything in runZonedGuarded
+  runZonedGuarded(
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
+      await ScreenUtil.ensureScreenSize();
+      SystemChrome.setSystemUIOverlayStyle(
+        const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.dark,
+          statusBarBrightness: Brightness.light,
+        ),
+      );
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+      // Flutter framework-level error handling (e.g. build method errors)
+      FlutterError.onError = (FlutterErrorDetails details) {
+        FlutterError.presentError(details);
+        // You can log this to Crashlytics or any logging service
+        // FirebaseCrashlytics.instance.recordFlutterFatalError(details);
+      };
+
+      // Custom error UI for Flutter widget tree errors
+      ErrorWidget.builder = (FlutterErrorDetails details) {
+        return ErrorPageView(errorDetails: details);
+      };
+
+      // 🔥 Initialize Firebase
+      app = await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+
+      auth = FirebaseAuth.instanceFor(app: app);
+
+      PreferencesManager.init().then((value) {
+        // PreferencesManager.clear();
+        token = PreferencesManager.getAccessToken();
+        isUserFaceVerified = PreferencesManager.getBool(
+          PreferencesKeys.isUserFaceVerified,
+        );
+        // isUserFaceVerified = true;
+        print('token: $token');
+        runApp(const MyApp());
+      });
+    },
+    (error, stackTrace) {
+      /// 🌐 Global async error handling
+      // debugPrint('Uncaught error: $error');
+      // if(kReleaseMode) {
+      //   NavigationService.navigateTo(AppRoutes.errorPageView,arguments: FlutterErrorDetails(exception: error));
+      // }
+      ///You can log this as well:
+      //FirebaseCrashlytics.instance.recordError(error, stackTrace);
+    },
   );
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  // Flutter framework-level error handling (e.g. build method errors)
-  FlutterError.onError = (FlutterErrorDetails details) {
-    FlutterError.presentError(details);
-    // You can log this to Crashlytics or any logging service
-    // FirebaseCrashlytics.instance.recordFlutterFatalError(details);
-  };
-
-  // Custom error UI for Flutter widget tree errors
-  ErrorWidget.builder = (FlutterErrorDetails details) {
-    return ErrorPageView(errorDetails: details);
-  };
-
-  // 🔥 Initialize Firebase
-  app = await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
-  auth = FirebaseAuth.instanceFor(app: app);
-
-  PreferencesManager.init().then((value) {
-    // PreferencesManager.clear();
-    token = PreferencesManager.getAccessToken();
-    isUserFaceVerified = PreferencesManager.getBool(
-      PreferencesKeys.isUserFaceVerified,
-    );
-    // isUserFaceVerified = true;
-    print('token: $token');
-    runApp(const MyApp());
-    // runApp(
-    //   DevicePreview(enabled: !kReleaseMode, builder: (context) => MyApp()),
-    // );
-  });
-  //   },
-  //   (error, stackTrace) {
-  //     // 🌐 Global async error handling
-  //     debugPrint('Uncaught error: $error');
-  //     // if(kReleaseMode) {
-  //     //   NavigationService.navigateTo(AppRoutes.errorPageView,arguments: FlutterErrorDetails(exception: error));
-  //     // }
-  //     // You can log this as well:
-  //     // FirebaseCrashlytics.instance.recordError(error, stackTrace);
-  //   },
-  // );
 }
 
 /// Wraps the app and shows the PIN lock screen when the app resumes from background
@@ -151,7 +148,8 @@ class AppLockLifecycleWrapper extends StatefulWidget {
   final Widget child;
 
   @override
-  State<AppLockLifecycleWrapper> createState() => _AppLockLifecycleWrapperState();
+  State<AppLockLifecycleWrapper> createState() =>
+      _AppLockLifecycleWrapperState();
 }
 
 class _AppLockLifecycleWrapperState extends State<AppLockLifecycleWrapper>
@@ -186,15 +184,16 @@ class _AppLockLifecycleWrapperState extends State<AppLockLifecycleWrapper>
     setState(() => _isLockScreenShowing = true);
     navigator.push<void>(
       MaterialPageRoute(
-        builder: (ctx) => AppLockVerifyScreen(
-          canCancel: false,
-          title: 'Enter PIN',
-          subtitle: 'Enter your PIN to unlock the app',
-          onSuccess: () {
-            if (mounted) setState(() => _isLockScreenShowing = false);
-            navigator.pop();
-          },
-        ),
+        builder:
+            (ctx) => AppLockVerifyScreen(
+              canCancel: false,
+              title: 'Enter PIN',
+              subtitle: 'Enter your PIN to unlock the app',
+              onSuccess: () {
+                if (mounted) setState(() => _isLockScreenShowing = false);
+                navigator.pop();
+              },
+            ),
       ),
     );
   }
@@ -212,90 +211,96 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppLockLifecycleWrapper(
       child: MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => VoiceSearchCubit()),
-        BlocProvider(create: (context) => MapCubit()),
-        // BlocProvider(create: (context) => PropertyDetailCubit()),
-        BlocProvider(create: (context) => WishListCubit()),
-        BlocProvider(create: (context) => RentalPreferencesCubit()),
-        BlocProvider<AuthCubit>(create: (_) => AuthCubit()),
-        BlocProvider<ScheduleTourCubit>(create: (_) => ScheduleTourCubit()),
-        BlocProvider<AddEventCubit>(create: (_) => AddEventCubit()),
-        BlocProvider<ProfileCubit>(create: (_) => ProfileCubit()),
-        BlocProvider<PersonalInformationCubit>(
-          create: (_) => PersonalInformationCubit(),
-        ),
-        BlocProvider<TenantInformationCubit>(
-          create: (_) => TenantInformationCubit(),
-        ),
-        BlocProvider<AddTenantPersonalInformation1Cubit>(
-          create: (_) => AddTenantPersonalInformation1Cubit(),
-        ),
-        BlocProvider<CurrentResidenceCubit>(
-          create: (_) => CurrentResidenceCubit(),
-        ),
-        BlocProvider<AccountDetailsCubit>(create: (_) => AccountDetailsCubit()),
-        BlocProvider<VehiclesCubit>(create: (_) => VehiclesCubit()),
-        BlocProvider<PetsCubit>(create: (_) => PetsCubit()),
-        BlocProvider<DocumentsCubit>(create: (_) => DocumentsCubit()),
-        BlocProvider<SourceOfIncomeCubit>(create: (_) => SourceOfIncomeCubit()),
-        BlocProvider<AddTetantSourceOfIncomeCubit>(
-          create: (_) => AddTetantSourceOfIncomeCubit(),
-        ),
-        BlocProvider<EventSchedulingCubit>(
-          create: (_) => EventSchedulingCubit(),
-        ),
-        BlocProvider(create: (context) => IdentityCubit()),
-        BlocProvider(create: (context) => EmergencyContactCubit()),
-        BlocProvider(create: (context) => BankDetailsCubit()),
-        BlocProvider(create: (context) => IntroductoryVideoCubit()),
-        BlocProvider(create: (context) => ReferencesCubit()),
-        BlocProvider(create: (context) => YourTourCubit()),
-        BlocProvider(create: (context) => RoommateProfileCubit()),
-        BlocProvider(create: (context) => AddPropertyCubit()),
-        BlocProvider<NotificationSettingsCubit>(
-          create: (_) => NotificationSettingsCubit(),
-        ),
-        BlocProvider<MediaSettingsCubit>(create: (_) => MediaSettingsCubit()),
-        BlocProvider<LoginActivityCubit>(create: (_) => LoginActivityCubit()),
-        BlocProvider<CreateDisputeCubit>(create: (_) => CreateDisputeCubit()),
-        BlocProvider<SupportTicketCubit>(create: (_) => SupportTicketCubit()),
-        BlocProvider<AccountDetailCubit>(create: (_) => AccountDetailCubit()),
-        BlocProvider<ValidatePasswordCubit>(create: (_) => ValidatePasswordCubit()),
-        BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
-      ],
-      child: ScreenUtilInit(
-        // designSize: const Size(360, 690),
-        designSize: const Size(393, 852),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        // Use builder only if you need to use library outside ScreenUtilInit context
-        builder: (_, child) {
-          return GestureDetector(
-            onTap: () {
-              FocusManager.instance.primaryFocus?.unfocus();
-            },
-            child: StreamChatConfiguration(
-              data: StreamChatConfigurationData(),
-              child: StreamChatTheme(
-                data: StreamChatThemeData(),
-                child: MaterialApp(
-                  useInheritedMediaQuery: true,
-                  title: 'Revun',
-                  theme: appThemeData,
-                  debugShowCheckedModeBanner: false,
-                  onGenerateRoute: AppPages.generateRoute,
-                  initialRoute: AppRoutes.initialRoute,
-                  navigatorKey: NavigationService.navigatorKey,
-                  navigatorObservers: [NavigationService.routeObserver],
-                  // defaultTransition: Transition.fade,
+        providers: [
+          BlocProvider(create: (context) => VoiceSearchCubit()),
+          BlocProvider(create: (context) => MapCubit()),
+          // BlocProvider(create: (context) => PropertyDetailCubit()),
+          BlocProvider(create: (context) => WishListCubit()),
+          BlocProvider(create: (context) => RentalPreferencesCubit()),
+          BlocProvider<AuthCubit>(create: (_) => AuthCubit()),
+          BlocProvider<ScheduleTourCubit>(create: (_) => ScheduleTourCubit()),
+          BlocProvider<AddEventCubit>(create: (_) => AddEventCubit()),
+          BlocProvider<ProfileCubit>(create: (_) => ProfileCubit()),
+          BlocProvider<PersonalInformationCubit>(
+            create: (_) => PersonalInformationCubit(),
+          ),
+          BlocProvider<TenantInformationCubit>(
+            create: (_) => TenantInformationCubit(),
+          ),
+          BlocProvider<AddTenantPersonalInformation1Cubit>(
+            create: (_) => AddTenantPersonalInformation1Cubit(),
+          ),
+          BlocProvider<CurrentResidenceCubit>(
+            create: (_) => CurrentResidenceCubit(),
+          ),
+          BlocProvider<AccountDetailsCubit>(
+            create: (_) => AccountDetailsCubit(),
+          ),
+          BlocProvider<VehiclesCubit>(create: (_) => VehiclesCubit()),
+          BlocProvider<PetsCubit>(create: (_) => PetsCubit()),
+          BlocProvider<DocumentsCubit>(create: (_) => DocumentsCubit()),
+          BlocProvider<SourceOfIncomeCubit>(
+            create: (_) => SourceOfIncomeCubit(),
+          ),
+          BlocProvider<AddTetantSourceOfIncomeCubit>(
+            create: (_) => AddTetantSourceOfIncomeCubit(),
+          ),
+          BlocProvider<EventSchedulingCubit>(
+            create: (_) => EventSchedulingCubit(),
+          ),
+          BlocProvider(create: (context) => IdentityCubit()),
+          BlocProvider(create: (context) => EmergencyContactCubit()),
+          BlocProvider(create: (context) => BankDetailsCubit()),
+          BlocProvider(create: (context) => IntroductoryVideoCubit()),
+          BlocProvider(create: (context) => ReferencesCubit()),
+          BlocProvider(create: (context) => YourTourCubit()),
+          BlocProvider(create: (context) => RoommateProfileCubit()),
+          BlocProvider(create: (context) => AddPropertyCubit()),
+          BlocProvider<NotificationSettingsCubit>(
+            create: (_) => NotificationSettingsCubit(),
+          ),
+          BlocProvider<MediaSettingsCubit>(create: (_) => MediaSettingsCubit()),
+          BlocProvider<LoginActivityCubit>(create: (_) => LoginActivityCubit()),
+          BlocProvider<CreateDisputeCubit>(create: (_) => CreateDisputeCubit()),
+          BlocProvider<SupportTicketCubit>(create: (_) => SupportTicketCubit()),
+          BlocProvider<AccountDetailCubit>(create: (_) => AccountDetailCubit()),
+          BlocProvider<ValidatePasswordCubit>(
+            create: (_) => ValidatePasswordCubit(),
+          ),
+          BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
+        ],
+        child: ScreenUtilInit(
+          // designSize: const Size(360, 690),
+          designSize: const Size(393, 852),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          // Use builder only if you need to use library outside ScreenUtilInit context
+          builder: (_, child) {
+            return GestureDetector(
+              onTap: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              child: StreamChatConfiguration(
+                data: StreamChatConfigurationData(),
+                child: StreamChatTheme(
+                  data: StreamChatThemeData(),
+                  child: MaterialApp(
+                    useInheritedMediaQuery: true,
+                    title: 'Revun',
+                    theme: appThemeData,
+                    debugShowCheckedModeBanner: false,
+                    onGenerateRoute: AppPages.generateRoute,
+                    initialRoute: AppRoutes.initialRoute,
+                    navigatorKey: NavigationService.navigatorKey,
+                    navigatorObservers: [NavigationService.routeObserver],
+                    // defaultTransition: Transition.fade,
+                  ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
-    ),
     );
   }
 }

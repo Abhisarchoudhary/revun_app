@@ -57,6 +57,7 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
                   label: 'Wait for Owner Approval',
                   borderColor: AppColors.primaryText,
                   textColor: AppColors.primaryText,
+                  onPressed: () => Navigator.pop(context),
                 ),
                 SizedBox(height: 16.h),
                 _buildOutlinedButton(
@@ -64,6 +65,9 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
                   label: 'Schedule & Pay Now',
                   borderColor: AppColors.blueSegment,
                   textColor: AppColors.blueSegment,
+                  onPressed: () {
+                    Navigator.of(context).pop(true);
+                  },
                 ),
               ],
             ),
@@ -73,42 +77,40 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildDragHandle() {
-    return Center(
-      child: Container(
-        width: 70.w,
-        height: 3.h,
-        decoration: BoxDecoration(
-          color: AppColors.textClayColor,
-          borderRadius: BorderRadius.circular(10.r),
+Widget _buildDragHandle() {
+  return Center(
+    child: Container(
+      width: 70.w,
+      height: 3.h,
+      decoration: BoxDecoration(
+        color: AppColors.textClayColor,
+        borderRadius: BorderRadius.circular(10.r),
+      ),
+    ),
+  );
+}
+
+Widget _buildOutlinedButton(
+  BuildContext context, {
+  required String label,
+  required Color borderColor,
+  required Color textColor,
+  required VoidCallback onPressed,
+}) {
+  return SizedBox(
+    width: double.infinity,
+    height: 50.h,
+    child: OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        side: BorderSide(color: borderColor, width: 1.5),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
         ),
       ),
-    );
-  }
-
-  Widget _buildOutlinedButton(
-    BuildContext context, {
-    required String label,
-    required Color borderColor,
-    required Color textColor,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      height: 50.h,
-      child: OutlinedButton(
-        onPressed: () => Navigator.pop(context),
-        style: OutlinedButton.styleFrom(
-          side: BorderSide(color: borderColor, width: 1.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-        ),
-        child: Text(
-          label,
-          style: AppTextStyleSU.semiBold18(textColor),
-        ),
-      ),
-    );
-  }
+      child: Text(label, style: AppTextStyleSU.semiBold18(textColor)),
+    ),
+  );
 }

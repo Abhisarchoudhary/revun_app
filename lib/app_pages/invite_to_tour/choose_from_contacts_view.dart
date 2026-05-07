@@ -6,6 +6,7 @@ import 'package:rypm_app/app_pages/invite_to_tour/widgets/contact_list_item.dart
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/image_path.dart';
 
 class ChooseFromContactsView extends StatefulWidget {
   const ChooseFromContactsView({super.key});
@@ -21,21 +22,21 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
   // Mock contact data - will be replaced with API/contacts integration
   final Map<String, List<Map<String, String>>> _contacts = {
     'Recent': [
-      {'name': 'Amelia W'},
-      {'name': 'Bella F'},
+      {'name': 'Amelia W', 'image': ImagePath.person6},
+      {'name': 'Bella F', 'image': ImagePath.dummyperson},
     ],
     'Favorites': [
-      {'name': 'Amelia W'},
-      {'name': 'Bella F'},
+      {'name': 'Amelia W', 'image': ImagePath.person6},
+      {'name': 'Bella F', 'image': ImagePath.dummyperson},
     ],
     'A': [
-      {'name': 'Aiden O'},
-      {'name': 'Amelia W'},
-      {'name': 'Asher S'},
+      {'name': 'Aiden O', 'image': ImagePath.person3},
+      {'name': 'Amelia W', 'image': ImagePath.person6},
+      {'name': 'Asher S', 'image': ImagePath.person4},
     ],
     'B': [
-      {'name': 'Benny T'},
-      {'name': 'Bella F'},
+      {'name': 'Benny T', 'image': ImagePath.person5},
+      {'name': 'Bella F', 'image': ImagePath.dummyperson},
     ],
   };
 
@@ -148,6 +149,7 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
                   final name = contact['name']!;
                   return ContactListItem(
                     name: name,
+                    imageAsset: contact['image'],
                     showCheckbox: true,
                     isSelected: _selectedContacts.contains(name),
                     onTap: () => _toggleContact(name),
@@ -171,9 +173,8 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => InviteChatView(
-                  userName: _selectedContacts.first,
-                ),
+                builder:
+                    (_) => InviteChatView(userName: _selectedContacts.first),
               ),
             );
           },

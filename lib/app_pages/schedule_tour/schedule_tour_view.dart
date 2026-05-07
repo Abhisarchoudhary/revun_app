@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/api/api_service/account_details.dart';
@@ -12,6 +13,7 @@ import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:rypm_app/app_pages/invite_to_tour/invite_guest_view.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
+import 'package:rypm_app/app_pages/properties/widgets/location_permission_widget.dart';
 import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
@@ -37,7 +39,6 @@ import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/common_widget/tour_status_stepper.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/config/static_function.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
@@ -58,22 +59,14 @@ import 'package:widget_to_marker/widget_to_marker.dart';
 import '../../common_widget/common_overlay_icon.dart';
 
 part 'task_details_view.dart';
-
 part 'tour_details_view.dart';
-
 part 'widgets/calendar_widget.dart';
-
 part 'widgets/just_check_widget.dart';
-
+part 'widgets/preferred_move_in_date.dart';
 part 'widgets/radio_image_tile.dart';
-
 part 'widgets/schedule_tour_title_widgets.dart';
-
 part 'widgets/scheduled_tour_widget.dart';
-
 part 'widgets/select_tour_type_widget.dart';
-
-part 'widgets/your_details_widget.dart';
 
 class ScheduleTourArguments {
   final bool useThreeStep;

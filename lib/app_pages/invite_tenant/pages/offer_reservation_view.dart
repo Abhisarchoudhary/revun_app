@@ -47,53 +47,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     return Scaffold(
       appBar: CommonAppbar(title: "Offer to Lease"),
       extendBody: true,
-      bottomNavigationBar:
-          widget.offer.status == "Declined" ||
-                  widget.offer.status == "Counter-Offer Received"
-              ? ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-                  child: Container(
-                    padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(8.r),
-                      ),
-                    ),
-                    child: SafeArea(
-                      child: AppCommonButton(
-                        text:
-                            widget.offer.status ==
-                                    OfferStatus.counterOffer
-                                        .getFormattedStatus()
-                                ? "View Offer"
-                                : "Reserve",
-                        height: 50.h,
-                        width: double.infinity,
-                        backgroundColor: AppColors.newPrimaryColor,
-                        borderColor: AppColors.newPrimaryColor,
-                        onPressed: () {
-                          if (widget.offer.status ==
-                              OfferStatus.counterOffer.getFormattedStatus()) {
-                            Navigator.push(
-                              context,
-                              OfferInformationView.route(
-                                buttonShow: true,
-                                status: widget.offer.status,
-                              ),
-                            );
-                          } else {
-                            // start reservation flow again
-                          }
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-              )
-              : null,
+      bottomNavigationBar: _bottomNavigationBar(),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -738,69 +692,133 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     ),
                   ),
                   36.verticalSpace,
-
-                  if (widget.offer.status == "Pending") ...[
-                    RichText(
-                      text: TextSpan(
-                        style: AppTextStyleSU.regular14(AppColors.primaryText),
-                        children: [
-                          TextSpan(text: "Click "),
-                          TextSpan(
-                            text: "Send Reminder",
-                            style: AppTextStyleSU.semiBold14(
-                              AppColors.primaryText,
-                            ),
-                          ),
-                          TextSpan(text: " to remind all parties to sign."),
-                        ],
-                      ),
-                    ),
-                    16.verticalSpace,
-                    AppCommonOutlineButton(
-                      text: "Send reminder",
-                      width: double.infinity,
-                      height: 50.h,
-                      borderRadius: BorderRadius.circular(16.r),
-                      borderWidth: 1.5,
-                      borderColor: AppColors.newPrimaryColor,
-                      textColor: AppColors.newPrimaryColor,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SvgPicture.string(
-                            '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M7.79389 17.4974C8.3815 18.016 9.15337 18.3307 9.99874 18.3307C10.8441 18.3307 11.616 18.016 12.2036 17.4974M1.91032 4.84731C1.89836 3.63785 2.55043 2.50843 3.60383 1.91406M18.0839 4.84731C18.0958 3.63785 17.4437 2.50844 16.3903 1.91407M14.9987 6.66406C14.9987 5.33798 14.472 4.06621 13.5343 3.12853C12.5966 2.19085 11.3248 1.66406 9.99874 1.66406C8.67266 1.66406 7.40089 2.19085 6.46321 3.12853C5.52553 4.06621 4.99874 5.33798 4.99874 6.66406C4.99874 9.23922 4.34913 11.0024 3.62346 12.1686C3.01135 13.1523 2.70529 13.6442 2.71651 13.7814C2.72894 13.9333 2.76113 13.9912 2.88356 14.082C2.99413 14.1641 3.49257 14.1641 4.48945 14.1641H15.508C16.5049 14.1641 17.0034 14.1641 17.1139 14.082C17.2364 13.9912 17.2685 13.9333 17.281 13.7814C17.2922 13.6442 16.9861 13.1523 16.374 12.1686C15.6484 11.0024 14.9987 9.23922 14.9987 6.66406Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-                            height: 20.h,
-                            width: 20.w,
-                          ),
-                          12.horizontalSpace,
-                          Text(
-                            "Send reminder",
-                            style: AppTextStyleSU.semiBold18(
-                              AppColors.newPrimaryColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                      onPressed: () {},
-                    ),
-                    32.verticalSpace,
-                  ],
                   if (widget.offer.status == "Declined")
                     SizedBox(height: 100.h),
                 ],
               ),
             ),
-            widget.offer.status == "Declined" ||
+            widget.offer.status == "Pending" ||
+                    widget.offer.status == "Declined" ||
                     widget.offer.status == "Counter-Offer Received"
-                ? 100.verticalSpace
+                ? 110.verticalSpace
                 : 0.verticalSpace,
           ],
         ),
       ),
     );
+  }
+
+  Widget? _bottomNavigationBar() {
+    if (widget.offer.status == "Pending") {
+      return Container(
+        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+        decoration: BoxDecoration(
+          color: AppColors.textWhiteColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.lightGrayBorderColor,
+              blurRadius: 10,
+              offset: const Offset(0, -2),
+            ),
+          ],
+        ),
+        child: SafeArea(
+          child: Wrap(
+            children: [
+              RichText(
+                text: TextSpan(
+                  style: AppTextStyleSU.regular14(AppColors.primaryText),
+                  children: [
+                    TextSpan(text: "Click "),
+                    TextSpan(
+                      text: "Send Reminder",
+                      style: AppTextStyleSU.semiBold14(AppColors.primaryText),
+                    ),
+                    TextSpan(text: " to remind all parties to sign."),
+                  ],
+                ),
+              ),
+              26.verticalSpace,
+              AppCommonOutlineButton(
+                text: "Send reminder",
+                width: double.infinity,
+                height: 50.h,
+                borderRadius: BorderRadius.circular(16.r),
+                borderWidth: 1.5,
+                borderColor: AppColors.newPrimaryColor,
+                textColor: AppColors.newPrimaryColor,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SvgPicture.string(
+                      '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.79389 17.4974C8.3815 18.016 9.15337 18.3307 9.99874 18.3307C10.8441 18.3307 11.616 18.016 12.2036 17.4974M1.91032 4.84731C1.89836 3.63785 2.55043 2.50843 3.60383 1.91406M18.0839 4.84731C18.0958 3.63785 17.4437 2.50844 16.3903 1.91407M14.9987 6.66406C14.9987 5.33798 14.472 4.06621 13.5343 3.12853C12.5966 2.19085 11.3248 1.66406 9.99874 1.66406C8.67266 1.66406 7.40089 2.19085 6.46321 3.12853C5.52553 4.06621 4.99874 5.33798 4.99874 6.66406C4.99874 9.23922 4.34913 11.0024 3.62346 12.1686C3.01135 13.1523 2.70529 13.6442 2.71651 13.7814C2.72894 13.9333 2.76113 13.9912 2.88356 14.082C2.99413 14.1641 3.49257 14.1641 4.48945 14.1641H15.508C16.5049 14.1641 17.0034 14.1641 17.1139 14.082C17.2364 13.9912 17.2685 13.9333 17.281 13.7814C17.2922 13.6442 16.9861 13.1523 16.374 12.1686C15.6484 11.0024 14.9987 9.23922 14.9987 6.66406Z" stroke="#176FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                      height: 20.h,
+                      width: 20.w,
+                    ),
+                    12.horizontalSpace,
+                    Text(
+                      "Send reminder",
+                      style: AppTextStyleSU.semiBold18(
+                        AppColors.newPrimaryColor,
+                      ),
+                    ),
+                  ],
+                ),
+                onPressed: () {},
+              ),
+              32.verticalSpace,
+            ],
+          ),
+        ),
+      );
+    }
+    return widget.offer.status == "Declined" ||
+            widget.offer.status == "Counter-Offer Received"
+        ? ClipRRect(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+            child: Container(
+              padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+              decoration: BoxDecoration(
+                color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
+              ),
+              child: SafeArea(
+                child: AppCommonButton(
+                  text:
+                      widget.offer.status ==
+                              OfferStatus.counterOffer.getFormattedStatus()
+                          ? "View Offer"
+                          : "Reserve",
+                  height: 50.h,
+                  width: double.infinity,
+                  backgroundColor: AppColors.newPrimaryColor,
+                  borderColor: AppColors.newPrimaryColor,
+                  onPressed: () {
+                    if (widget.offer.status ==
+                        OfferStatus.counterOffer.getFormattedStatus()) {
+                      Navigator.push(
+                        context,
+                        OfferInformationView.route(
+                          buttonShow: true,
+                          status: widget.offer.status,
+                        ),
+                      );
+                    } else {
+                      // start reservation flow again
+                    }
+                  },
+                ),
+              ),
+            ),
+          ),
+        )
+        : null;
   }
 
   Widget _buildStatusSection() {

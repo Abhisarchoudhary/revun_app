@@ -220,7 +220,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Move-In-Date",
+                                "Move-In-date",
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -317,7 +317,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Pre-payment of Rent",
+                            "Pre-payment of rent",
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -775,26 +775,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                 ),
                                 10.horizontalSpace,
                                 Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "Persian Cat",
-                                        style: AppTextStyleSU.semiBold16(
-                                          AppColors.primaryText,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      8.verticalSpace,
-                                      Text(
-                                        "Cat",
-                                        style: AppTextStyleSU.regular16(
-                                          AppColors.subTextColor,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ],
+                                  child: Text(
+                                    "Maxy - Cat",
+                                    style: AppTextStyleSU.regular18(
+                                      AppColors.primaryText,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                                 Icon(
@@ -885,37 +871,41 @@ class _OfferInformationViewState extends State<OfferInformationView>
           icon: SvgPicture.asset(ImagePath.electricityIcon),
           title: "Electricity",
           showRequired: true,
-          onTap: () => Navigator.push(
-            context,
-            UtilityDocumentUploadScreen.route(UtilityType.electricity),
-          ),
+          onTap:
+              () => Navigator.push(
+                context,
+                UtilityDocumentUploadScreen.route(UtilityType.electricity),
+              ),
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitWaterIcon),
           title: "Water",
           showRequired: true,
-          onTap: () => Navigator.push(
-            context,
-            UtilityDocumentUploadScreen.route(UtilityType.water),
-          ),
+          onTap:
+              () => Navigator.push(
+                context,
+                UtilityDocumentUploadScreen.route(UtilityType.water),
+              ),
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitGasIcon),
           title: "Gas",
           showRequired: true,
-          onTap: () => Navigator.push(
-            context,
-            UtilityDocumentUploadScreen.route(UtilityType.gas),
-          ),
+          onTap:
+              () => Navigator.push(
+                context,
+                UtilityDocumentUploadScreen.route(UtilityType.gas),
+              ),
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
           title: "Hot Water Tank",
           showRequired: true,
-          onTap: () => Navigator.push(
-            context,
-            UtilityDocumentUploadScreen.route(UtilityType.hotWaterTank),
-          ),
+          onTap:
+              () => Navigator.push(
+                context,
+                UtilityDocumentUploadScreen.route(UtilityType.hotWaterTank),
+              ),
         ),
       ],
     ),
@@ -1352,8 +1342,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                 context,
                                 OfferReservationView.route(
                                   Offer(
-                                    id:
-                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                    id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
                                     createdAt: DateTime.parse(
                                       "2026-01-16T13:06:41.298Z",
                                     ),
@@ -1370,8 +1359,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                         "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
                                     offerAmount: 1650,
                                     property: Property(
-                                      id:
-                                          "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
                                       name:
                                           "Remembrance Road, Brampton, ON L7A 0G1",
                                       address: "Remembrance Road",

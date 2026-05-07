@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_rating_view.dart';
 import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
+import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/models/maintenance_request_model.dart';
@@ -1307,7 +1308,9 @@ class _MaintenanceRequestStatusScreenState
           context,
           MaterialPageRoute(builder: (_) => const MaintenancePaymentScreen()),
         );
-        if (context.mounted) _makeEventAndShowDialog(context, response ?? false);
+        if (context.mounted) {
+          _makeEventAndShowDialog(context, response ?? false);
+        }
       } else {
         if (context.mounted) _makeEventAndShowDialog(context, true);
       }
@@ -1404,7 +1407,18 @@ class _MaintenanceRequestStatusScreenState
           child: AppCommonButton(
             borderColor: AppColors.primaryColor,
             backgroundColor: Colors.transparent,
-            onPressed: () => _onSchedule(context),
+            onPressed: () {
+              //todo: replace dummy id with actual after api integration
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder:
+                      (context) => TaskDetailsView(
+                        taskId: "d8961913-0fdc-44e0-b412-b631a3b87749",
+                      ),
+                ),
+              );
+            },
             text: "Event Details",
             fontStyle: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),

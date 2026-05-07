@@ -357,7 +357,7 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
       context: context,
       initialDate: DateTime(DateTime.now().year, DateTime.now().month + 1, 1),
       firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(Duration(days: 30)),
+      lastDate: DateTime.now().add(Duration(days: 3330)),
     ) /*showDatePicker(
       context: context,
       initialDate: state.preferredMoveInDate ?? DateTime.now(),
