@@ -19,11 +19,13 @@ class TaskListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final date = tour.date;
-    final address = [
-      tour.streetAddress,
-      tour.city,
-      tour.province,
-    ].where((e) => e != null && e.trim().isNotEmpty).join(', ');
+    final String address = "Portland St, Mississauga, ON";
+    [
+      tour.streetAddress ?? 'Portland St',
+      tour.city ?? "Mississauga",
+      tour.province ?? "ON",
+    ].where((e) => e.trim().isNotEmpty).join(', ');
+    debugPrint("address: $address");
     return SizedBox(
       height: 393.h,
       width: 393.w,

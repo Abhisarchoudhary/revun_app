@@ -138,7 +138,7 @@ class _KeyRetrievalChecklistViewState extends State<KeyRetrievalChecklistView> {
                     Expanded(
                       child: Text(
                         _items[i],
-                        style: AppTextStyleSU.regular14(_subtext),
+                        style: AppTextStyleSU.regular16(_subtext),
                       ),
                     ),
                     Text("1", style: AppTextStyleSU.regular18(_primary)),

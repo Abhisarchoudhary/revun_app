@@ -141,10 +141,9 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
                                 moveInDate: DateTime.parse(
                                   "2026-01-16T13:06:41.298Z",
                                 ),
-                                expiresIn: "19h 59m",
+                                expiresIn: "",
                                 status: widget.offerStatus,
-                                agentId:
-                                    "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
                                 propertyId:
                                     "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
                                 offerAmount: 1650,

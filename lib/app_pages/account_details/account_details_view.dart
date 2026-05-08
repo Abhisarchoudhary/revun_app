@@ -7,7 +7,6 @@ import 'package:rypm_app/app_pages/account_details/cubit/account_details_state.d
 import 'package:rypm_app/app_pages/properties/properties_view.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/custom_bottom_navbar_widget.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -66,15 +65,15 @@ class _AccountDetailsViewWithBottomBarState
         body: Stack(
           children: [
             pagesList[4],
-            if (_currentPageIndex != 0)
-              CustomBottomNavBar(
-                currentIndex: _currentPageIndex,
-                onTap: (index) {
-                  setState(() {
-                    _currentPageIndex = index;
-                  });
-                },
-              ),
+            // if (_currentPageIndex != 0)
+            //   CustomBottomNavBar(
+            //     currentIndex: _currentPageIndex,
+            //     onTap: (index) {
+            //       setState(() {
+            //         _currentPageIndex = index;
+            //       });
+            //     },
+            //   ),
           ],
         ),
       ),

@@ -152,41 +152,39 @@ class OrderLockboxDetailView extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                RichText(
-                  text: TextSpan(
-                    style: TextStyle(
-                      fontFamily: 'Helvetica',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 22.sp,
-                      height: 28 / 22,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: "Lockbox Ordered\n",
-                        style: TextStyle(color: _primary),
-                      ),
-                      TextSpan(
-                        text: "Successfully",
-                        style: TextStyle(color: _blue),
-                      ),
-                    ],
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              24.verticalSpace,
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontFamily: 'Helvetica',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 22.sp,
+                    height: 28 / 22,
                   ),
+                  children: [
+                    TextSpan(
+                      text: "Lockbox Ordered\n",
+                      style: TextStyle(color: _primary),
+                    ),
+                    TextSpan(
+                      text: "Successfully",
+                      style: TextStyle(color: _blue),
+                    ),
+                  ],
                 ),
-                28.verticalSpace,
-                Text(
-                  "Your lockbox request has been\nplaced and is being prepared.",
-                  style: AppTextStyleSU.regular16(
-                    _subtext,
-                  ).copyWith(height: 20 / 14),
-                ),
-                24.verticalSpace,
-              ],
-            ),
+              ),
+              28.verticalSpace,
+              Text(
+                "Your lockbox request has been\nplaced and is being prepared.",
+                style: AppTextStyleSU.regular16(
+                  _subtext,
+                ).copyWith(height: 20 / 14),
+              ),
+              24.verticalSpace,
+            ],
           ),
           Positioned(
             top: 12,

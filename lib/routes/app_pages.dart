@@ -481,8 +481,12 @@ abstract class AppPages {
       case AppRoutes.propertyDetailsView:
         final args = settings.arguments as Map<String, dynamic>?;
         String? id = staticPropertyID;
+        bool showBottomBar = true;
         if (args?.containsKey("id") == true) {
           id = args?['id'];
+        }
+        if (args?.containsKey("showBottomBar") == true) {
+          showBottomBar = args?['showBottomBar'] ?? true;
         }
         // if (args?.containsKey("scheduled") == true) {
         final scheduled = args?['scheduled'];
@@ -492,6 +496,7 @@ abstract class AppPages {
               (_) => PropertyDetailsView(
                 isShowReserveDetails: scheduled as Tour?,
                 propertyId: id ?? '',
+                showBottomBar: showBottomBar,
               ),
           settings: settings,
         );
@@ -904,9 +909,8 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder:
-              (_) => OfferMoveInSelection(
-                userRole: args?['userRole'] as String?,
-              ),
+              (_) =>
+                  OfferMoveInSelection(userRole: args?['userRole'] as String?),
           settings: settings,
         );
       case AppRoutes.offerRentSelectionView:

@@ -17,6 +17,7 @@ import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dar
 import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_overview_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/offer/offer.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
@@ -31,14 +32,27 @@ import '../../../utils/svg_icon.dart';
 class OfferInformationView extends StatefulWidget {
   final bool? buttonshow;
   final String? status;
+  final int index;
 
-  const OfferInformationView({super.key, this.buttonshow, this.status});
+  const OfferInformationView({
+    this.index = 0,
+    super.key,
+    this.buttonshow,
+    this.status,
+  });
 
-  static MaterialPageRoute route({bool? buttonShow, String? status}) {
+  static MaterialPageRoute route({
+    bool? buttonShow,
+    String? status,
+    int index = 0,
+  }) {
     return MaterialPageRoute(
       builder:
-          (context) =>
-              OfferInformationView(buttonshow: buttonShow, status: status),
+          (context) => OfferInformationView(
+            buttonshow: buttonShow,
+            status: status,
+            index: index,
+          ),
       settings: RouteSettings(name: AppRoutes.offerInformationView),
     );
   }
@@ -51,10 +65,15 @@ class _OfferInformationViewState extends State<OfferInformationView>
     with TickerProviderStateMixin {
   late TabController _tabController;
   bool isSigned = false;
+  String notify = "notify";
 
   @override
   void initState() {
     _tabController = TabController(length: 3, vsync: this);
+    if (widget.index != 0) {
+      _tabController.index = widget.index;
+    }
+    ;
     super.initState();
   }
 
@@ -1284,19 +1303,20 @@ class _OfferInformationViewState extends State<OfferInformationView>
           name: "John D",
           hasVerifyTick: true,
           actionType: "upload",
-          onAction:
-              () => NavigationService.navigateTo(
-                AppRoutes.accountDetailsView,
-                arguments: {"initialIndex": 0},
-              ),
+          onAction: () => NavigationService.navigateTo(AppRoutes.documentsView),
         ),
         24.verticalSpace,
         _buildTenantDocRow(
           imagePath: "assets/my_stays/profile2.png",
           name: "Ami T",
           hasVerifyTick: true,
-          actionType: "notify",
-          onAction: () {},
+          actionType: notify,
+          onAction: () {
+            setState(() {
+              notify = "notified";
+            });
+            ShowAppMessage.showToast("Notification sent to Ami T");
+          },
         ),
         24.verticalSpace,
         _buildTenantDocRow(
@@ -1550,6 +1570,23 @@ class _OfferInformationViewState extends State<OfferInformationView>
             Text(
               "Notify",
               style: AppTextStyleSU.regular16(AppColors.newPrimaryColor),
+            ),
+          ],
+        );
+      case "notified":
+        return Row(
+          children: [
+            SvgPicture.string(
+              '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.79642 17.4974C8.38403 18.016 9.15591 18.3307 10.0013 18.3307C10.8466 18.3307 11.6185 18.016 12.2061 17.4974M15.0013 6.66406C15.0013 5.33798 14.4745 4.06621 13.5368 3.12853C12.5991 2.19085 11.3274 1.66406 10.0013 1.66406C8.6752 1.66406 7.40343 2.19085 6.46574 3.12853C5.52806 4.06621 5.00128 5.33798 5.00128 6.66406C5.00128 9.23922 4.35167 11.0024 3.626 12.1686C3.01388 13.1523 2.70783 13.6442 2.71905 13.7814C2.73147 13.9333 2.76366 13.9912 2.88609 14.082C2.99666 14.1641 3.4951 14.1641 4.49199 14.1641H15.5106C16.5075 14.1641 17.0059 14.1641 17.1165 14.082C17.2389 13.9912 17.2711 13.9333 17.2835 13.7814C17.2947 13.6442 16.9887 13.1523 16.3766 12.1686C15.6509 11.0024 15.0013 9.23922 15.0013 6.66406Z" stroke="#6A7282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''',
+              height: 20.h,
+              width: 20.w,
+            ),
+            8.horizontalSpace,
+            Text(
+              "Notified",
+              style: AppTextStyleSU.regular16(AppColors.subTextColor),
             ),
           ],
         );

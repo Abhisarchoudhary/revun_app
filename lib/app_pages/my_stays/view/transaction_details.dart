@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -211,20 +213,26 @@ class TransactionDetails extends StatelessWidget {
         _summaryRow(label: "Lease no.", value: leaseNo),
         _summaryRow(
           label: "Reference ID",
-          valueWidget: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                referenceId,
-                style: AppTextStyleSU.regular16(AppColors.primaryText),
-              ),
-              8.horizontalSpace,
-              Icon(
-                Icons.copy_outlined,
-                size: 18.w,
-                color: AppColors.primaryText,
-              ),
-            ],
+          valueWidget: GestureDetector(
+            onTap: () async {
+              await Clipboard.setData(ClipboardData(text: referenceId));
+              ShowAppMessage.showToast("Copied to clipboard");
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  referenceId,
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+                8.horizontalSpace,
+                Icon(
+                  Icons.copy_outlined,
+                  size: 18.w,
+                  color: AppColors.primaryText,
+                ),
+              ],
+            ),
           ),
         ),
         _summaryRow(

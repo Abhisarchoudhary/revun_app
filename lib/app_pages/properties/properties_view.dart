@@ -406,14 +406,16 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                   state.showSearchSuggestion
                       ? ClipRRect(
                         child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
                           child: Container(
                             constraints: BoxConstraints(
                               maxHeight:
                                   MediaQuery.of(context).size.height / 1.45,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.primaryColor.withOpacity(.5),
+                              color: AppColors.newSurfaceColor.withValues(
+                                alpha: .5,
+                              ),
                               borderRadius: BorderRadiusDirectional.vertical(
                                 bottom: Radius.circular(16),
                               ),

@@ -1,15 +1,22 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/api/api_service/chat_services.dart';
+import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
-import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
+import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
+import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/models/offer/offer.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -17,6 +24,7 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class OfferReservationView extends StatefulWidget {
   final Offer offer;
@@ -57,159 +65,164 @@ class _OfferReservationViewState extends State<OfferReservationView> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.r),
               ),
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(0.r),
-                    child: Image.asset(
-                      ImagePath.propertyTempImage2,
-                      height: 288.h,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
+              child: GestureDetector(
+                onTap: () {
+                  _openPropertyPage();
+                },
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(0.r),
+                      child: Image.asset(
+                        ImagePath.propertyTempImage2,
+                        height: 288.h,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
-                  Positioned(
-                    top: 16.h,
-                    left: 16.w,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16.r),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                        child: Container(
-                          height: 32,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10.w,
-                            vertical: 5.h,
-                          ),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: labelBGColor(widget.offer.status ?? ""),
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          child: RichText(
-                            text: TextSpan(
-                              text: widget.offer.status ?? "",
-                              style: AppTextStyleSU.semiBold16(
-                                AppColors.textWhiteColor,
-                              ),
-                              children: [
-                                if (widget.offer.expiresIn.isNotEmpty)
-                                  TextSpan(
-                                    text:
-                                        " · Expires in ${widget.offer.expiresIn}",
-                                    style: AppTextStyleSU.regular16(
-                                      AppColors.textWhiteColor,
+                    Positioned(
+                      top: 16.h,
+                      left: 16.w,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16.r),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                          child: Container(
+                            height: 32,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                              vertical: 5.h,
+                            ),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: labelBGColor(widget.offer.status ?? ""),
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                            child: RichText(
+                              text: TextSpan(
+                                text: widget.offer.status ?? "",
+                                style: AppTextStyleSU.semiBold16(
+                                  AppColors.textWhiteColor,
+                                ),
+                                children: [
+                                  if (widget.offer.expiresIn.isNotEmpty)
+                                    TextSpan(
+                                      text:
+                                          " · Expires in ${widget.offer.expiresIn}",
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.textWhiteColor,
+                                      ),
                                     ),
-                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      child: ClipRRect(
+                        // borderRadius: BorderRadius.vertical(
+                        //   bottom: Radius.circular(16.r),
+                        // ),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                              vertical: 10.h,
+                            ),
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              color: AppColors.iconOverlayColor,
+                            ),
+                            child: Column(
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    RichText(
+                                      text: TextSpan(
+                                        text:
+                                            "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
+                                        style: AppTextStyleSU.semiBold18(
+                                          AppColors.textWhiteColor,
+                                        ),
+                                        children: [
+                                          TextSpan(
+                                            text: "/month",
+                                            style: AppTextStyleSU.regular12(
+                                              AppColors.textWhiteColor,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    Row(
+                                      children: [
+                                        SvgPicture.asset(
+                                          ImagePath.propertyBadIcon,
+                                          height: 32.h,
+                                          width: 32.w,
+                                        ),
+                                        4.horizontalSpace,
+                                        Text(
+                                          "2",
+                                          style: AppTextStyleSU.regular18(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                        ),
+                                        8.horizontalSpace,
+                                        SvgPicture.asset(
+                                          ImagePath.propertyBathIcon,
+                                          height: 32.h,
+                                          width: 32.w,
+                                        ),
+                                        16.horizontalSpace,
+                                        Text(
+                                          "2",
+                                          style: AppTextStyleSU.regular18(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    SvgPicture.asset(
+                                      ImagePath.mapPinIcon,
+                                      colorFilter: const ColorFilter.mode(
+                                        Colors.white,
+                                        BlendMode.srcIn,
+                                      ),
+                                      width: 16.w,
+                                      height: 16.h,
+                                    ),
+                                    4.horizontalSpace,
+                                    Expanded(
+                                      child: Text(
+                                        "Portland St. Mississauga, ON",
+                                        style: AppTextStyleSU.regular16(
+                                          AppColors.textWhiteColor,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    child: ClipRRect(
-                      // borderRadius: BorderRadius.vertical(
-                      //   bottom: Radius.circular(16.r),
-                      // ),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 7.1, sigmaY: 7.1),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 10.h,
-                          ),
-                          width: MediaQuery.of(context).size.width,
-                          decoration: BoxDecoration(
-                            color: AppColors.iconOverlayColor,
-                          ),
-                          child: Column(
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  RichText(
-                                    text: TextSpan(
-                                      text:
-                                          "\$${NumberFormat('#,###').format(widget.offer.offerAmount)}",
-                                      style: AppTextStyleSU.semiBold18(
-                                        AppColors.textWhiteColor,
-                                      ),
-                                      children: [
-                                        TextSpan(
-                                          text: "/month",
-                                          style: AppTextStyleSU.regular12(
-                                            AppColors.textWhiteColor,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const Spacer(),
-                                  Row(
-                                    children: [
-                                      SvgPicture.asset(
-                                        ImagePath.propertyBadIcon,
-                                        height: 32.h,
-                                        width: 32.w,
-                                      ),
-                                      4.horizontalSpace,
-                                      Text(
-                                        "2",
-                                        style: AppTextStyleSU.regular18(
-                                          AppColors.textWhiteColor,
-                                        ),
-                                      ),
-                                      8.horizontalSpace,
-                                      SvgPicture.asset(
-                                        ImagePath.propertyBathIcon,
-                                        height: 32.h,
-                                        width: 32.w,
-                                      ),
-                                      16.horizontalSpace,
-                                      Text(
-                                        "2",
-                                        style: AppTextStyleSU.regular18(
-                                          AppColors.textWhiteColor,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                              Row(
-                                children: [
-                                  SvgPicture.asset(
-                                    ImagePath.mapPinIcon,
-                                    colorFilter: const ColorFilter.mode(
-                                      Colors.white,
-                                      BlendMode.srcIn,
-                                    ),
-                                    width: 16.w,
-                                    height: 16.h,
-                                  ),
-                                  4.horizontalSpace,
-                                  Expanded(
-                                    child: Text(
-                                      "Portland St. Mississauga, ON",
-                                      style: AppTextStyleSU.regular16(
-                                        AppColors.textWhiteColor,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             32.verticalSpace,
@@ -415,39 +428,62 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       separatorBuilder: (context, index) => 8.horizontalSpace,
                       itemBuilder: (context, index) {
                         final user = userData[index];
-                        return Column(
-                          children: [
-                            Stack(
-                              alignment: AlignmentGeometry.xy(.8, .9),
-                              children: [
-                                Container(
-                                  height: 108.h,
-                                  width: 108.w,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(100.r),
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(100.r),
-                                    child: Image.asset(
-                                      user["image"]!,
-                                      fit: BoxFit.cover,
+                        return GestureDetector(
+                          onTap: () {
+                            if (index == 0) {
+                              NavigationService.navigateTo(
+                                AppRoutes.accountDetailsView,
+                              );
+                            } else {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (context) => TenantProfileScreen(
+                                        profileName: user["name"]!,
+                                      ),
+                                ),
+                              );
+                            }
+                          },
+                          child: Column(
+                            children: [
+                              Stack(
+                                alignment: AlignmentGeometry.xy(.8, .9),
+                                children: [
+                                  Container(
+                                    height: 108.h,
+                                    width: 108.w,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                        100.r,
+                                      ),
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(
+                                        100.r,
+                                      ),
+                                      child: Image.asset(
+                                        user["image"]!,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                if (index == 0)
-                                  SvgIcon(
-                                    assetPath: ImagePath.blueVerifyTickIcon,
-                                  ),
-                              ],
-                            ),
-                            8.verticalSpace,
-                            Text(
-                              user["name"]!,
-                              style: AppTextStyleSU.regular16(
-                                AppColors.primaryText,
+                                  if (index == 0)
+                                    SvgIcon(
+                                      assetPath: ImagePath.blueVerifyTickIcon,
+                                    ),
+                                ],
                               ),
-                            ),
-                          ],
+                              8.verticalSpace,
+                              Text(
+                                user["name"]!,
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.primaryText,
+                                ),
+                              ),
+                            ],
+                          ),
                         );
                       },
                     ),
@@ -465,7 +501,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => OwnerProfileScreen(),
+                              builder: (context) => AgentProfileScreen(),
                             ),
                           );
                         },
@@ -510,34 +546,39 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             ),
                           ),
                           8.verticalSpace,
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 11.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.backButtonBGColor,
-                              borderRadius: BorderRadius.circular(50.r),
-                            ),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  ImagePath.chatBottomIcon,
-                                  height: 21.h,
-                                  width: 21.w,
-                                  colorFilter: const ColorFilter.mode(
-                                    AppColors.primaryColor,
-                                    BlendMode.srcIn,
+                          GestureDetector(
+                            onTap: () {
+                              _openChatWithAgent();
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 16.w,
+                                vertical: 11.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.backButtonBGColor,
+                                borderRadius: BorderRadius.circular(50.r),
+                              ),
+                              child: Row(
+                                children: [
+                                  SvgPicture.asset(
+                                    ImagePath.chatBottomIcon,
+                                    height: 21.h,
+                                    width: 21.w,
+                                    colorFilter: const ColorFilter.mode(
+                                      AppColors.primaryColor,
+                                      BlendMode.srcIn,
+                                    ),
                                   ),
-                                ),
-                                11.horizontalSpace,
-                                Text(
-                                  "Chat",
-                                  style: AppTextStyleSU.regular16(
-                                    AppColors.primaryColor,
+                                  11.horizontalSpace,
+                                  Text(
+                                    "Chat",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.primaryColor,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -557,7 +598,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                 MaterialPageRoute(
                                   builder:
                                       (context) =>
-                                          OwnerProfileScreen(isReviews: true),
+                                          AgentProfileScreen(isReviews: true),
                                 ),
                               );
                             },
@@ -708,6 +749,74 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     );
   }
 
+  _openPropertyPage() {
+    //todo: replace dummy id with actual property id when api is integrated
+    NavigationService.navigateTo(
+      AppRoutes.propertyDetailsView,
+      arguments: {
+        "id": "bc5960bd-950a-49fe-b638-3dcdcbb7c6b2",
+        "showBottomBar": false,
+      },
+    );
+  }
+
+  Future<void> _openChatWithAgent() async {
+    final chatState = context.read<ChatCubit>().state;
+    if (!chatState.isConnected || chatState.client == null) {
+      ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
+      return;
+    }
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black54,
+      builder: (_) => const AppLoader(),
+    );
+
+    try {
+      final channelResponse = await ChatService.getOrCreateOneToOneChannel(
+        otherUserId: "41be36a9-4faf-497f-a219-a89e0a78b9d7", // markAgent.id,
+        otherUserType: 'user',
+      );
+
+      if (channelResponse == null || channelResponse.data == null) {
+        if (mounted) Navigator.of(context, rootNavigator: true).pop();
+        ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+        return;
+      }
+
+      final channelData = channelResponse.data!;
+      final client = chatState.client!;
+      final channel = client.channel(
+        channelData.streamChannelType,
+        id: channelData.channelId,
+      );
+      await channel.watch();
+
+      if (!mounted) return;
+      Navigator.of(context, rootNavigator: true).pop();
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder:
+              (_) => StreamChat(
+                client: client,
+                child: StreamChannel(
+                  channel: channel,
+                  child: const ChannelPage(),
+                ),
+              ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Failed to open chat: $e');
+      if (mounted) Navigator.of(context, rootNavigator: true).pop();
+      ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+    }
+  }
+
   Widget? _bottomNavigationBar() {
     if (widget.offer.status == "Pending") {
       return Container(
@@ -811,6 +920,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       );
                     } else {
                       // start reservation flow again
+                      //todo: pass offer id and details here when api is integrated
+                      NavigationService.navigateTo(
+                        AppRoutes.reserveRoleSelectionView,
+                      );
                     }
                   },
                 ),
@@ -1018,7 +1131,21 @@ class _OfferReservationViewState extends State<OfferReservationView> {
           title: "Move-In Help & Services",
         ),
         16.verticalSpace,
-        _buildDocumentUploadProgress(),
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              OfferInformationView.route(
+                buttonShow:
+                    widget.offer.status ==
+                    OfferStatus.counterOffer.getFormattedStatus(),
+                status: widget.offer.status,
+                index: 1,
+              ),
+            );
+          },
+          child: _buildDocumentUploadProgress(),
+        ),
       ],
     );
   }

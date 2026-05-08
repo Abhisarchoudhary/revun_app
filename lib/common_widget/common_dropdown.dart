@@ -93,7 +93,7 @@ class CommonDropdown extends StatelessWidget {
                                           : Padding(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 16,
-                                              vertical: 8,
+                                              vertical: 12,
                                             ),
                                             child: Text(
                                               item,

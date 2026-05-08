@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
 import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -142,21 +143,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _onPay() {
-    final breakdown = _items
-        .where((i) => i.selected)
-        .map((i) => BreakdownItem(label: i.label, amount: i.amount))
-        .toList();
+    final breakdown =
+        _items
+            .where((i) => i.selected)
+            .map((i) => BreakdownItem(label: i.label, amount: i.amount))
+            .toList();
     if (_payable <= 0 && _includeWallet) {
       Navigator.push(
         context,
         MaterialPageRoute(
           settings: const RouteSettings(name: 'payment_flow'),
-          builder: (_) => PaymentSuccessScreen(
-            paidAmount: _selectedTotal,
-            breakdown: breakdown,
-            paymentMethod: "Wallet",
-            onDone: widget.onComplete,
-          ),
+          builder:
+              (_) => PaymentSuccessScreen(
+                paidAmount: _selectedTotal,
+                breakdown: breakdown,
+                paymentMethod: "Wallet",
+                onDone: widget.onComplete,
+              ),
         ),
       );
       return;
@@ -165,11 +168,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
       context,
       MaterialPageRoute(
         settings: const RouteSettings(name: 'payment_flow'),
-        builder: (_) => PaymentMethodScreen(
-          payableAmount: _payable,
-          breakdown: breakdown,
-          onComplete: widget.onComplete,
-        ),
+        builder:
+            (_) => PaymentMethodScreen(
+              payableAmount: _payable,
+              breakdown: breakdown,
+              onComplete: widget.onComplete,
+            ),
       ),
     );
   }
@@ -408,10 +412,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
                 8.horizontalSpace,
-                Icon(
-                  Icons.info_outline,
-                  size: 20.w,
-                  color: AppColors.subTextColor,
+                SvgPicture.string(
+                  '''<svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.08333 12.4167V9.08333M9.08333 5.75H9.09167M17.4167 9.08333C17.4167 13.6857 13.6857 17.4167 9.08333 17.4167C4.48096 17.4167 0.75 13.6857 0.75 9.08333C0.75 4.48096 4.48096 0.75 9.08333 0.75C13.6857 0.75 17.4167 4.48096 17.4167 9.08333Z" stroke="#6E7787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
                 ),
               ],
             ),
@@ -419,20 +424,29 @@ class _PaymentScreenState extends State<PaymentScreen> {
           _summaryRow(label: "Lease no.", value: widget.leaseNo),
           _summaryRow(
             label: "Reference ID",
-            valueWidget: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  widget.referenceId,
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-                8.horizontalSpace,
-                Icon(
-                  Icons.copy_outlined,
-                  size: 18.w,
-                  color: AppColors.primaryText,
-                ),
-              ],
+            valueWidget: GestureDetector(
+              onTap: () async {
+                await Clipboard.setData(
+                  ClipboardData(text: widget.referenceId),
+                );
+                ShowAppMessage.showToast("Copied to clipboard");
+              },
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.referenceId,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                  8.horizontalSpace,
+                  SvgPicture.string(
+                    '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.125 11.4583C2.34843 11.4583 1.96015 11.4583 1.65386 11.3315C1.24548 11.1623 0.921024 10.8379 0.751867 10.4295C0.625 10.1232 0.625 9.7349 0.625 8.95833V3.29167C0.625 2.35825 0.625 1.89154 0.806656 1.53502C0.966445 1.22141 1.22141 0.966445 1.53502 0.806656C1.89154 0.625 2.35825 0.625 3.29167 0.625H8.95833C9.7349 0.625 10.1232 0.625 10.4295 0.751867C10.8379 0.921024 11.1623 1.24548 11.3315 1.65386C11.4583 1.96015 11.4583 2.34843 11.4583 3.125M9.125 17.2917H14.625C15.5584 17.2917 16.0251 17.2917 16.3817 17.11C16.6953 16.9502 16.9502 16.6953 17.11 16.3817C17.2917 16.0251 17.2917 15.5584 17.2917 14.625V9.125C17.2917 8.19158 17.2917 7.72487 17.11 7.36835C16.9502 7.05475 16.6953 6.79978 16.3817 6.63999C16.0251 6.45833 15.5584 6.45833 14.625 6.45833H9.125C8.19158 6.45833 7.72487 6.45833 7.36835 6.63999C7.05475 6.79978 6.79978 7.05475 6.63999 7.36835C6.45833 7.72487 6.45833 8.19158 6.45833 9.125V14.625C6.45833 15.5584 6.45833 16.0251 6.63999 16.3817C6.79978 16.6953 7.05475 16.9502 7.36835 17.11C7.72487 17.2917 8.19158 17.2917 9.125 17.2917Z" stroke="#6E7787" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                  ),
+                ],
+              ),
             ),
           ),
           _summaryRow(

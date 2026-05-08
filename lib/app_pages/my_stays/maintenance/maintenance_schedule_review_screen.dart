@@ -80,8 +80,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
 <path d="M8.99989 9C10.8638 9 12.3749 7.48896 12.3749 5.625C12.3749 3.76104 10.8638 2.25 8.99989 2.25C7.13593 2.25 5.62489 3.76104 5.62489 5.625C5.62489 7.48896 7.13593 9 8.99989 9Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          text:
-              state.selectedConsultationType?.title ?? "Plumbing work order",
+          text: state.selectedConsultationType?.title ?? "Plumbing work order",
         ),
         12.verticalSpace,
         _buildDetailRow(
@@ -226,7 +225,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
                 ),
                 4.verticalSpace,
                 Text(
-                  "Plumber",
+                  "Handy worker",
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 ),
               ],

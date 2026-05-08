@@ -9,7 +9,7 @@ class TaskDetailsView extends StatefulWidget {
   const TaskDetailsView({
     super.key,
     required this.taskId,
-    this.taskType = TaskType.maintenance,
+    this.taskType = TaskType.keysOrder,
   });
 
   @override
@@ -448,7 +448,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
         16.verticalSpace,
         _serviceRow(
           icon: Icons.person_outline,
-          text: taskDetails?.consultation ?? "Service",
+          //text: "${taskDetails?.consultation} Work Order",
+          text: "In-Person Work Order",
         ),
         16.verticalSpace,
         _serviceRow(
@@ -681,8 +682,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               Expanded(
                 child: _statBlock(
                   value: "6",
-                  label: "Listings",
-                  iconPath: ImagePath.homeIcon,
+                  label: "Jobs",
+                  iconPath: ImagePath.jobIcon,
                 ),
               ),
             ],
@@ -862,16 +863,6 @@ class _BottomTaskButton extends StatelessWidget {
   );
 
   Widget _primaryButton() {
-    if (taskType == TaskType.keysOrder) {
-      return AppCommonButton(
-        borderColor: AppColors.textWhiteColor,
-        text: "Reserve",
-        backgroundColor: Colors.transparent,
-        onPressed: () {
-          // TODO: wire reserve action
-        },
-      );
-    }
     return AppCommonButton(
       borderColor: AppColors.textWhiteColor,
       text: "Reschedule",

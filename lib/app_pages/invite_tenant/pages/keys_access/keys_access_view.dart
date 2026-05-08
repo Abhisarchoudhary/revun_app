@@ -10,6 +10,8 @@ import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/lockbox_detai
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_intro_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_intro_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/report_issue/report_issue_view.dart';
+import 'package:rypm_app/app_pages/my_stays/payment/payment_method_screen.dart';
+import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -902,7 +904,29 @@ class _KeysAccessViewState extends State<KeysAccessView> {
             16.verticalSpace,
             _primaryButton(
               "Pay Now to Unlock Keys",
-              onTap: () => setState(() => _state = KeysAccessState.blurredCode),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    settings: const RouteSettings(name: 'payment_flow'),
+                    builder:
+                        (_) => PaymentMethodScreen(
+                          payableAmount: 250,
+                          breakdown: [],
+                          onComplete: ({
+                            required double paidAmount,
+                            required List<BreakdownItem> breakdown,
+                            required String paymentMethod,
+                          }) {
+                            Navigator.of(context).pop();
+                            setState(
+                              () => _state = KeysAccessState.blurredCode,
+                            );
+                          },
+                        ),
+                  ),
+                );
+              },
             ),
           ],
         );

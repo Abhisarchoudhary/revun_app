@@ -56,11 +56,13 @@ import 'know_the_place.dart';
 class PropertyDetailsView extends StatefulWidget {
   final Tour? isShowReserveDetails;
   final String propertyId;
+  final bool showBottomBar;
 
   const PropertyDetailsView({
     super.key,
     this.isShowReserveDetails,
     required this.propertyId,
+    required this.showBottomBar,
   });
 
   @override
@@ -141,246 +143,243 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                 return state.propertyDetailsModel?.data == null
                     ? AppLoader()
                     : CustomScrollView(
-                  controller: _scrollController,
-                  slivers: [
-                    SliverAppBar(
-                      pinned: true,
-                      expandedHeight: 393.h,
-                      backgroundColor: Colors.white,
-                      surfaceTintColor: Colors.white,
-                      elevation: 0,
-                      leadingWidth: 70.w,
-                      leading: Padding(
-                        padding: const EdgeInsets.all(6),
-                        child:
-                        isCompareActive
-                            ? InkWell(
-                          onTap:
-                              () =>
-                              setState(() {
-                                compareProperty = [];
-                                isCompareActive = false;
-                              }),
-                          child: Container(
-                            height: 40.h,
-                            width: 40.w,
-                            padding: const EdgeInsets.all(14.0),
-                            child: SvgIcon(
-                              assetPath: ImagePath.closeIcon,
-                              color: AppColors.primaryColor,
-                            ),
-                          ),
-                        )
-                            : GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: SvgIcon(
-                            assetPath: ImagePath.backIcon,
-                            height: 40.h,
-                            width: 40.w,
-                          ),
-                        ),
-                      ),
-                      actions:
-                      isCompareActive
-                          ? [
-                        Text(
-                          "${compareProperty.length} Selected",
-                          style: AppTextStyleSU.semiBold16(
-                            AppColors.primaryColor,
-                          ),
-                        ),
-                        16.horizontalSpace,
-                      ]
-                          : [
-                        InkWell(
-                          onTap: () async {
-                            if (token == null) {
-                              WishlistAuthenticationBottomSheet.show(
-                                context,
-                              );
-                              return;
-                            }
-                            if (state
-                                .propertyDetailsModel
-                                ?.data
-                                ?.liked ==
-                                false) {
-                              await context
-                                  .read<WishListCubit>()
-                                  .addToLikedApiCall(
-                                widget.propertyId,
-                              );
-                              showModalBottomSheet(
-                                context: context,
-                                isScrollControlled: true,
-                                backgroundColor: Colors.transparent,
-                                barrierColor: Colors.transparent,
-                                builder:
-                                    (c) =>
-                                    WishlistBottomSheet(
-                                      propertyId: widget.propertyId,
-                                    ),
-                              );
-                              // isPropertyLiked = true;
-                            } else {
-                              await context
-                                  .read<WishListCubit>()
-                                  .removeLikedApiCall([
-                                widget.propertyId,
-                              ]);
-                              print("Hellooooooo");
-                              // isPropertyLiked = false;
-                            }
-                            cubit.toggleLiked();
-                            // setState(() {});
-                          },
-                          child: Container(
-                            height: 44.h,
-                            width: 44.w,
-                            padding: EdgeInsets.all(11),
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryColor
-                                  .withOpacity(.3),
-                              borderRadius: BorderRadius.circular(
-                                100,
-                              ),
-                            ),
-                            child: SvgPicture.asset(
-                              state
-                                  .propertyDetailsModel
-                                  ?.data
-                                  ?.liked ==
-                                  true
-                                  ? ImagePath
-                                  .propertyFilledHeartIcon
-                                  : ImagePath.propertyHeartIcon,
-                            ),
-                          ),
-                        ),
-                        8.horizontalSpace,
-                        InkWell(
-                          onTap:
-                              () =>
-                              SharePlus.instance.share(
-                                ShareParams(
-                                  text: "http://google.com",
-                                ),
-                              ),
-                          child: SvgIcon(
-                            assetPath: ImagePath.msgIcon,
-                            height: 44,
-                          ),
-                        ),
-                        16.horizontalSpace,
-                      ],
-                      flexibleSpace: FlexibleSpaceBar(
-                        background: InkWell(
-                          onTap:
-                              () =>
-                              NavigationService.navigateTo(
-                                AppRoutes.photosAndVideosView,
-                              ),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              // Image.asset(
-                              //   ImagePath.propertyTempImage,
-                              //   fit: BoxFit.cover,
-                              // ),
-                              ClipRRect(
-                                // borderRadius: BorderRadius.circular(12),
-                                child: PageView.builder(
-                                  itemCount: fullPhotosList.length,
-                                  itemBuilder: (context, index) {
-                                    return Image.asset(
-                                      fullPhotosList[index],
-                                      fit: BoxFit.cover,
-                                      height: 393.h,
-                                    );
-                                  },
-                                ),
-                              ),
-                              Positioned(
-                                bottom: 16.h,
-                                right: 16.w,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(17),
-                                  child: BackdropFilter(
-                                    filter: dui.ImageFilter.blur(
-                                      sigmaX: 4,
-                                      sigmaY: 4,
-                                    ),
-                                    child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 8.w,
-                                        vertical: 6.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primaryColor
-                                            .withOpacity(0.3),
-                                        borderRadius: BorderRadius.circular(
-                                          16.r,
+                      controller: _scrollController,
+                      slivers: [
+                        SliverAppBar(
+                          pinned: true,
+                          expandedHeight: 393.h,
+                          backgroundColor: Colors.white,
+                          surfaceTintColor: Colors.white,
+                          elevation: 0,
+                          leadingWidth: 70.w,
+                          leading: Padding(
+                            padding: const EdgeInsets.all(6),
+                            child:
+                                isCompareActive
+                                    ? InkWell(
+                                      onTap:
+                                          () => setState(() {
+                                            compareProperty = [];
+                                            isCompareActive = false;
+                                          }),
+                                      child: Container(
+                                        height: 40.h,
+                                        width: 40.w,
+                                        padding: const EdgeInsets.all(14.0),
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.closeIcon,
+                                          color: AppColors.primaryColor,
                                         ),
                                       ),
-                                      child: Row(
-                                        children: [
-                                          SvgIcon(
-                                            assetPath: ImagePath.imageIcon,
-                                            height: 20.h,
-                                            width: 20.w,
-                                            color: Colors.white,
+                                    )
+                                    : GestureDetector(
+                                      onTap: () => Navigator.pop(context),
+                                      child: SvgIcon(
+                                        assetPath: ImagePath.backIcon,
+                                        height: 40.h,
+                                        width: 40.w,
+                                      ),
+                                    ),
+                          ),
+                          actions:
+                              isCompareActive
+                                  ? [
+                                    Text(
+                                      "${compareProperty.length} Selected",
+                                      style: AppTextStyleSU.semiBold16(
+                                        AppColors.primaryColor,
+                                      ),
+                                    ),
+                                    16.horizontalSpace,
+                                  ]
+                                  : [
+                                    InkWell(
+                                      onTap: () async {
+                                        if (token == null) {
+                                          WishlistAuthenticationBottomSheet.show(
+                                            context,
+                                          );
+                                          return;
+                                        }
+                                        if (state
+                                                .propertyDetailsModel
+                                                ?.data
+                                                ?.liked ==
+                                            false) {
+                                          await context
+                                              .read<WishListCubit>()
+                                              .addToLikedApiCall(
+                                                widget.propertyId,
+                                              );
+                                          showModalBottomSheet(
+                                            context: context,
+                                            isScrollControlled: true,
+                                            backgroundColor: Colors.transparent,
+                                            barrierColor: Colors.transparent,
+                                            builder:
+                                                (c) => WishlistBottomSheet(
+                                                  propertyId: widget.propertyId,
+                                                ),
+                                          );
+                                          // isPropertyLiked = true;
+                                        } else {
+                                          await context
+                                              .read<WishListCubit>()
+                                              .removeLikedApiCall([
+                                                widget.propertyId,
+                                              ]);
+                                          print("Hellooooooo");
+                                          // isPropertyLiked = false;
+                                        }
+                                        cubit.toggleLiked();
+                                        // setState(() {});
+                                      },
+                                      child: Container(
+                                        height: 44.h,
+                                        width: 44.w,
+                                        padding: EdgeInsets.all(11),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.primaryColor
+                                              .withOpacity(.3),
+                                          borderRadius: BorderRadius.circular(
+                                            100,
                                           ),
-                                          4.horizontalSpace,
-                                          Text(
-                                            "14",
-                                            style:
-                                            AppTextStyleSU.semiBold14(
-                                              AppColors.textWhiteColor,
+                                        ),
+                                        child: SvgPicture.asset(
+                                          state
+                                                      .propertyDetailsModel
+                                                      ?.data
+                                                      ?.liked ==
+                                                  true
+                                              ? ImagePath
+                                                  .propertyFilledHeartIcon
+                                              : ImagePath.propertyHeartIcon,
+                                        ),
+                                      ),
+                                    ),
+                                    8.horizontalSpace,
+                                    InkWell(
+                                      onTap:
+                                          () => SharePlus.instance.share(
+                                            ShareParams(
+                                              text: "http://google.com",
                                             ),
                                           ),
-                                          10.horizontalSpace,
-                                          SvgIcon(
-                                            assetPath: ImagePath.videoIcon,
-                                            height: 20.h,
-                                            width: 20.w,
-                                            color: Colors.white,
+                                      child: SvgIcon(
+                                        assetPath: ImagePath.msgIcon,
+                                        height: 44,
+                                      ),
+                                    ),
+                                    16.horizontalSpace,
+                                  ],
+                          flexibleSpace: FlexibleSpaceBar(
+                            background: InkWell(
+                              onTap:
+                                  () => NavigationService.navigateTo(
+                                    AppRoutes.photosAndVideosView,
+                                  ),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  // Image.asset(
+                                  //   ImagePath.propertyTempImage,
+                                  //   fit: BoxFit.cover,
+                                  // ),
+                                  ClipRRect(
+                                    // borderRadius: BorderRadius.circular(12),
+                                    child: PageView.builder(
+                                      itemCount: fullPhotosList.length,
+                                      itemBuilder: (context, index) {
+                                        return Image.asset(
+                                          fullPhotosList[index],
+                                          fit: BoxFit.cover,
+                                          height: 393.h,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 16.h,
+                                    right: 16.w,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(17),
+                                      child: BackdropFilter(
+                                        filter: dui.ImageFilter.blur(
+                                          sigmaX: 4,
+                                          sigmaY: 4,
+                                        ),
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 8.w,
+                                            vertical: 6.h,
                                           ),
-                                          4.horizontalSpace,
-                                          Text(
-                                            "01",
-                                            style:
-                                            AppTextStyleSU.semiBold14(
-                                              AppColors.textWhiteColor,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primaryColor
+                                                .withOpacity(0.3),
+                                            borderRadius: BorderRadius.circular(
+                                              16.r,
                                             ),
                                           ),
-                                        ],
+                                          child: Row(
+                                            children: [
+                                              SvgIcon(
+                                                assetPath: ImagePath.imageIcon,
+                                                height: 20.h,
+                                                width: 20.w,
+                                                color: Colors.white,
+                                              ),
+                                              4.horizontalSpace,
+                                              Text(
+                                                "14",
+                                                style:
+                                                    AppTextStyleSU.semiBold14(
+                                                      AppColors.textWhiteColor,
+                                                    ),
+                                              ),
+                                              10.horizontalSpace,
+                                              SvgIcon(
+                                                assetPath: ImagePath.videoIcon,
+                                                height: 20.h,
+                                                width: 20.w,
+                                                color: Colors.white,
+                                              ),
+                                              4.horizontalSpace,
+                                              Text(
+                                                "01",
+                                                style:
+                                                    AppTextStyleSU.semiBold14(
+                                                      AppColors.textWhiteColor,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.only(bottom: 90.h),
-                        child: _buildDetailsSection(
-                          context,
-                          state.propertyDetailsModel?.data,
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: 90.h),
+                            child: _buildDetailsSection(
+                              context,
+                              state.propertyDetailsModel?.data,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                );
+                      ],
+                    );
               },
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: _buildBottomBar(context),
-            ),
+            if (widget.showBottomBar)
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: _buildBottomBar(context),
+              ),
           ],
         ),
       ),
@@ -518,9 +517,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               final TextSpan span = TextSpan(
                 text: tabs[index],
                 style:
-                isActive
-                    ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
-                    : AppTextStyleSU.regular16(AppColors.secondaryText),
+                    isActive
+                        ? AppTextStyleSU.semiBold16(AppColors.primaryColor)
+                        : AppTextStyleSU.regular16(AppColors.secondaryText),
               );
 
               final double textWidth = getScreenWidth() / 3 - 24;
@@ -626,7 +625,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "EV charging station",
             subTitle:
-            (data?.propertyDetails2?.evChargingStation ?? '').toString(),
+                (data?.propertyDetails2?.evChargingStation ?? '').toString(),
             iconPath: ImagePath.buildingEVChargingPointIcon,
           ),
           FeatureItem(
@@ -637,13 +636,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Parking security",
             subTitle:
-            (data?.propertyDetails2?.parkingSecurity ?? '').toString(),
+                (data?.propertyDetails2?.parkingSecurity ?? '').toString(),
             iconPath: ImagePath.buildingParkingSecurityIcon,
           ),
           FeatureItem(
             title: "Wheelchair Access",
             subTitle:
-            (data?.propertyDetails2?.wheelchairAccess ?? '').toString(),
+                (data?.propertyDetails2?.wheelchairAccess ?? '').toString(),
             iconPath: ImagePath.wheelchairAccessIcon,
           ),
         ],
@@ -743,8 +742,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Library",
             subTitle:
-            (data?.propertyDetails2?.propertyDetails2Library ?? '')
-                .toString(),
+                (data?.propertyDetails2?.propertyDetails2Library ?? '')
+                    .toString(),
             iconPath: ImagePath.libraryIcon,
           ),
           FeatureItem(
@@ -785,7 +784,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Yoga/Pilates Room",
             subTitle:
-            (data?.propertyDetails2?.yogaPilatesRoom ?? '').toString(),
+                (data?.propertyDetails2?.yogaPilatesRoom ?? '').toString(),
             iconPath: ImagePath.yogaRoomIcon,
           ),
           FeatureItem(
@@ -843,11 +842,11 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Available Date",
             subTitle:
-            data?.availableDate != null
-                ? intl.DateFormat(
-              "MMM d, yyyy",
-            ).format(data!.availableDate!).toString()
-                : '', //"Sep 1, 2025"
+                data?.availableDate != null
+                    ? intl.DateFormat(
+                      "MMM d, yyyy",
+                    ).format(data!.availableDate!).toString()
+                    : '', //"Sep 1, 2025"
             iconPath: ImagePath.availableDateIcon,
           ),
           FeatureItem(
@@ -2072,11 +2071,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _similarUnits(BuildContext context) {
     final similarPropertyList =
-        context
-            .read<PropertyDetailCubit>()
-            .state
-            .similarPropertiesModel
-            ?.data;
+        context.read<PropertyDetailCubit>().state.similarPropertiesModel?.data;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2149,10 +2144,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                 horizontal: 10.h,
                                 vertical: 10.h,
                               ),
-                              width: MediaQuery
-                                  .of(context)
-                                  .size
-                                  .width * 0.8,
+                              width: MediaQuery.of(context).size.width * 0.8,
                               decoration: BoxDecoration(
                                 color: AppColors.iconOverlayColor,
                               ),
@@ -2164,9 +2156,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                     children: [
                                       Expanded(
                                         child: Text(
-                                          "\$${intl
-                                              .NumberFormat('#,###')
-                                              .format(property?.price)}",
+                                          "\$${intl.NumberFormat('#,###').format(property?.price)}",
                                           style: AppTextStyleSU.semiBold18(
                                             AppColors.textWhiteColor,
                                           ),
@@ -2274,7 +2264,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                 checkColor: Colors.white,
                                 // check mark color
                                 fillColor: WidgetStateProperty.resolveWith<
-                                    Color
+                                  Color
                                 >((Set<WidgetState> states) {
                                   if (states.contains(WidgetState.selected)) {
                                     return AppColors
@@ -2335,10 +2325,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   Widget _buildBottomBar(BuildContext context) {
-    final double screenWidth = MediaQuery
-        .of(context)
-        .size
-        .width;
+    final double screenWidth = MediaQuery.of(context).size.width;
 
     return Stack(
       children: [
@@ -2363,300 +2350,292 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         isCompareActive
             ? CompareBottomSelection(propertiesList: compareProperty)
             : Container(
-          width: screenWidth,
-          height: 105.h,
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(8.w),
-              topRight: Radius.circular(8.w),
-            ),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: AppCommonButtonContainer(
-                  height: 50.h,
-                  text:
-                  widget.isShowReserveDetails != null
-                      ? 'Cancel'
-                      : 'Reserve',
-                  backgroundColor: Colors.transparent,
-                  borderRadius: const BorderRadius.all(Radius.circular(16)),
-                  // padding: EdgeInsets.symmetric(
-                  //   horizontal: widget.isShowReserveDetails != null ? 16.w : 14.w,
-                  // ),
-                  fontStyle: AppTextStyleSU.semiBold18(
-                    AppColors.textWhiteColor,
-                  ),
-                  onPressed: () {
-                    if (widget.isShowReserveDetails != null) {
-                      showDialog(
-                        context: NavigationService.context,
-                        builder:
-                            (context) =>
-                            CancelShowingDialog(
-                              rescheduleTap:
-                                  () =>
-                                  NavigationService.navigateTo(
-                                    AppRoutes.scheduleTourView,
-                                    arguments: ScheduleTourArguments(
-                                      propertyId: widget.propertyId,
-                                    ),
-                                  ),
-                              cancelAnywayTap: () {
-                                //TODO: we need to manage this after calling api
-                                NavigationService.goBack;
-                                showDialog(
-                                  context: NavigationService.context,
-                                  builder:
-                                      (dialogContext,) =>
-                                      CancelConfirmDialog(
-                                        tour: widget.isShowReserveDetails!,
-                                        firstButtonTap: () {
-                                          if (dialogContext.mounted) {
-                                            Navigator.of(
-                                              dialogContext,
-                                            ).pop();
-                                            NavigationService.navigateTo(
-                                              AppRoutes.scheduleTourView,
-                                              arguments: ScheduleTourArguments(
-                                                useThreeStep: true,
-                                                tourId:
-                                                widget
-                                                    .isShowReserveDetails
-                                                    ?.id,
-                                                propertyId:
-                                                widget
-                                                    .isShowReserveDetails
-                                                    ?.propertyId ??
-                                                    staticPropertyID!,
-                                              ),
-                                            );
-                                          }
-                                        },
-                                        secondButtonTap: () {
-                                          if (dialogContext.mounted) {
-                                            NavigationService
-                                                .navigateToAndRemoveAll(
-                                              AppRoutes
-                                                  .bottomNavigationBarView,
-                                            );
-                                          }
-                                        },
+              width: screenWidth,
+              height: 105.h,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              decoration: BoxDecoration(
+                color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(8.w),
+                  topRight: Radius.circular(8.w),
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppCommonButtonContainer(
+                      height: 50.h,
+                      text:
+                          widget.isShowReserveDetails != null
+                              ? 'Cancel'
+                              : 'Reserve',
+                      backgroundColor: Colors.transparent,
+                      borderRadius: const BorderRadius.all(Radius.circular(16)),
+                      // padding: EdgeInsets.symmetric(
+                      //   horizontal: widget.isShowReserveDetails != null ? 16.w : 14.w,
+                      // ),
+                      fontStyle: AppTextStyleSU.semiBold18(
+                        AppColors.textWhiteColor,
+                      ),
+                      onPressed: () {
+                        if (widget.isShowReserveDetails != null) {
+                          showDialog(
+                            context: NavigationService.context,
+                            builder:
+                                (context) => CancelShowingDialog(
+                                  rescheduleTap:
+                                      () => NavigationService.navigateTo(
+                                        AppRoutes.scheduleTourView,
+                                        arguments: ScheduleTourArguments(
+                                          propertyId: widget.propertyId,
+                                        ),
                                       ),
-                                );
-                              },
-                            ),
-                      );
-                    } else {
-                      if (token == null) {
-                        loginOpeningPage = LoginOpeningPage.propertyDetails;
-                        NavigationService.navigateTo(
-                          AppRoutes.loginView,
-                          arguments: {
-                            "isFromScheduleTour": true,
-                            "openingPage": AppRoutes.propertyDetailsView,
-                          },
-                        );
-                      } else {
-                        final authState = context
-                            .read<AuthCubit>()
-                            .state;
-                        if (authState.userData?.firstName == null ||
-                            authState.userData?.firstName?.isEmpty ==
-                                true) {
-                          final model = SignUpModel(
-                            firstName: authState.userData?.firstName,
-                            lastName: authState.userData?.lastName,
-                            email: authState.userData?.email,
-                            countryCode: authState.userData?.countryCode,
-                            platform:
-                            Platform.isAndroid ? 'android' : 'ios',
-                            phoneNumber: authState.userData?.phoneNumber,
-                            authType: /*
-                            authState.userData?.isEmailVerified == true
-                                ? AuthType.signupWithEmail.name
-                                :*/
-                            AuthType.loginWithMobile.name,
-                            // deviceToken: authState.userData?.fcmToken,
-                          );
-                          context.read<AuthCubit>().init(
-                            args: {
-                              "isFromScheduleTour": true,
-                              "openingPage": AppRoutes.propertyDetailsView,
-                            },
-                          );
-                          context.read<AuthCubit>().setSignUpModel(model);
-                          context.read<AuthCubit>().onEmailChanged(
-                            authState.userData?.email ?? '',
-                          );
-                          context.read<AuthCubit>().isVerifiedEmail(
-                            authState.userData!.isEmailVerified!,
-                          );
-                          // if(authState.userData!.isEmailVerified!) {
-                          //   context.read<AuthCubit>().signupWithEmail();
-                          // }
-                          // if(authState.userData!.isPhoneVerified!) {
-                          //   context.read<AuthCubit>().loginWithMobile();
-                          // }
-                          context.read<AuthCubit>().onPhoneChanged(
-                            authState.userData?.phoneNumber ?? '',
-                            isButtonEnabled:
-                            !authState.userData!.isPhoneVerified!,
-                            showError: '',
-                            countryCode:
-                            authState.userData?.countryCode ?? '+1',
-                            countryISOCode:
-                            authState.userData?.countryISOCode ?? 'CA',
-                          );
-                          context.read<AuthCubit>().isVerifiedPhone(
-                            authState.userData!.isPhoneVerified!,
-                          );
-                          NavigationService.navigateTo(
-                            AppRoutes.signUpView,
-                            arguments: {
-                              "openingPage": AppRoutes.propertyDetailsView,
-                            },
+                                  cancelAnywayTap: () {
+                                    //TODO: we need to manage this after calling api
+                                    NavigationService.goBack;
+                                    showDialog(
+                                      context: NavigationService.context,
+                                      builder:
+                                          (
+                                            dialogContext,
+                                          ) => CancelConfirmDialog(
+                                            tour: widget.isShowReserveDetails!,
+                                            firstButtonTap: () {
+                                              if (dialogContext.mounted) {
+                                                Navigator.of(
+                                                  dialogContext,
+                                                ).pop();
+                                                NavigationService.navigateTo(
+                                                  AppRoutes.scheduleTourView,
+                                                  arguments: ScheduleTourArguments(
+                                                    useThreeStep: true,
+                                                    tourId:
+                                                        widget
+                                                            .isShowReserveDetails
+                                                            ?.id,
+                                                    propertyId:
+                                                        widget
+                                                            .isShowReserveDetails
+                                                            ?.propertyId ??
+                                                        staticPropertyID!,
+                                                  ),
+                                                );
+                                              }
+                                            },
+                                            secondButtonTap: () {
+                                              if (dialogContext.mounted) {
+                                                NavigationService.navigateToAndRemoveAll(
+                                                  AppRoutes
+                                                      .bottomNavigationBarView,
+                                                );
+                                              }
+                                            },
+                                          ),
+                                    );
+                                  },
+                                ),
                           );
                         } else {
-                          final authState = context
-                              .read<AuthCubit>()
-                              .state;
-                          if (authState.userData?.firstName == null ||
-                              authState.userData?.firstName?.isEmpty ==
-                                  true) {
-                            final model = SignUpModel(
-                              firstName: authState.userData?.firstName,
-                              lastName: authState.userData?.lastName,
-                              email: authState.userData?.email,
-                              countryCode: authState.userData?.countryCode,
-                              platform:
-                              Platform.isAndroid ? 'android' : 'ios',
-                              phoneNumber: authState.userData?.phoneNumber,
-                              authType: /*
-                              authState.userData?.isEmailVerified == true
-                                  ? AuthType.signupWithEmail.name
-                                  :*/
-                              AuthType.loginWithMobile.name,
-                              // deviceToken: authState.userData?.fcmToken,
-                            );
-                            log("model ==> ${model.toJson()}");
-                            context.read<AuthCubit>().init(
-                              args: {
-                                "isFromScheduleTour": true,
-                                "openingPage":
-                                AppRoutes.propertyDetailsView,
-                              },
-                            );
-                            context.read<AuthCubit>().setSignUpModel(model);
-                            context.read<AuthCubit>().onEmailChanged(
-                              authState.userData?.email ?? '',
-                            );
-                            context.read<AuthCubit>().isVerifiedEmail(
-                              authState.userData!.isEmailVerified!,
-                            );
-                            // if(authState.userData!.isEmailVerified!) {
-                            //   context.read<AuthCubit>().signupWithEmail();
-                            // }
-                            // if(authState.userData!.isPhoneVerified!) {
-                            //   context.read<AuthCubit>().loginWithMobile();
-                            // }
-                            context.read<AuthCubit>().onPhoneChanged(
-                              authState.userData?.phoneNumber ?? '',
-                              isButtonEnabled:
-                              !authState.userData!.isPhoneVerified!,
-                              showError: '',
-                              countryCode:
-                              authState.userData?.countryCode ?? '+1',
-                              countryISOCode:
-                              authState.userData?.countryISOCode ??
-                                  'CA',
-                            );
-                            context.read<AuthCubit>().isVerifiedPhone(
-                              authState.userData!.isPhoneVerified!,
-                            );
+                          if (token == null) {
+                            loginOpeningPage = LoginOpeningPage.propertyDetails;
                             NavigationService.navigateTo(
-                              AppRoutes.signUpView,
+                              AppRoutes.loginView,
                               arguments: {
-                                "openingPage":
-                                AppRoutes.propertyDetailsView,
+                                "isFromScheduleTour": true,
+                                "openingPage": AppRoutes.propertyDetailsView,
                               },
                             );
                           } else {
-                            NavigationService.navigateTo(
-                              AppRoutes.reserveRoleSelectionView,
-                            );
-                            // context.read<TenantInformationCubit>().init();
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) => AddTenantInformation(),
-                            //   ),
-                            // );
+                            final authState = context.read<AuthCubit>().state;
+                            if (authState.userData?.firstName == null ||
+                                authState.userData?.firstName?.isEmpty ==
+                                    true) {
+                              final model = SignUpModel(
+                                firstName: authState.userData?.firstName,
+                                lastName: authState.userData?.lastName,
+                                email: authState.userData?.email,
+                                countryCode: authState.userData?.countryCode,
+                                platform:
+                                    Platform.isAndroid ? 'android' : 'ios',
+                                phoneNumber: authState.userData?.phoneNumber,
+                                authType: /*
+                            authState.userData?.isEmailVerified == true
+                                ? AuthType.signupWithEmail.name
+                                :*/
+                                    AuthType.loginWithMobile.name,
+                                // deviceToken: authState.userData?.fcmToken,
+                              );
+                              context.read<AuthCubit>().init(
+                                args: {
+                                  "isFromScheduleTour": true,
+                                  "openingPage": AppRoutes.propertyDetailsView,
+                                },
+                              );
+                              context.read<AuthCubit>().setSignUpModel(model);
+                              context.read<AuthCubit>().onEmailChanged(
+                                authState.userData?.email ?? '',
+                              );
+                              context.read<AuthCubit>().isVerifiedEmail(
+                                authState.userData!.isEmailVerified!,
+                              );
+                              // if(authState.userData!.isEmailVerified!) {
+                              //   context.read<AuthCubit>().signupWithEmail();
+                              // }
+                              // if(authState.userData!.isPhoneVerified!) {
+                              //   context.read<AuthCubit>().loginWithMobile();
+                              // }
+                              context.read<AuthCubit>().onPhoneChanged(
+                                authState.userData?.phoneNumber ?? '',
+                                isButtonEnabled:
+                                    !authState.userData!.isPhoneVerified!,
+                                showError: '',
+                                countryCode:
+                                    authState.userData?.countryCode ?? '+1',
+                                countryISOCode:
+                                    authState.userData?.countryISOCode ?? 'CA',
+                              );
+                              context.read<AuthCubit>().isVerifiedPhone(
+                                authState.userData!.isPhoneVerified!,
+                              );
+                              NavigationService.navigateTo(
+                                AppRoutes.signUpView,
+                                arguments: {
+                                  "openingPage": AppRoutes.propertyDetailsView,
+                                },
+                              );
+                            } else {
+                              final authState = context.read<AuthCubit>().state;
+                              if (authState.userData?.firstName == null ||
+                                  authState.userData?.firstName?.isEmpty ==
+                                      true) {
+                                final model = SignUpModel(
+                                  firstName: authState.userData?.firstName,
+                                  lastName: authState.userData?.lastName,
+                                  email: authState.userData?.email,
+                                  countryCode: authState.userData?.countryCode,
+                                  platform:
+                                      Platform.isAndroid ? 'android' : 'ios',
+                                  phoneNumber: authState.userData?.phoneNumber,
+                                  authType: /*
+                              authState.userData?.isEmailVerified == true
+                                  ? AuthType.signupWithEmail.name
+                                  :*/
+                                      AuthType.loginWithMobile.name,
+                                  // deviceToken: authState.userData?.fcmToken,
+                                );
+                                log("model ==> ${model.toJson()}");
+                                context.read<AuthCubit>().init(
+                                  args: {
+                                    "isFromScheduleTour": true,
+                                    "openingPage":
+                                        AppRoutes.propertyDetailsView,
+                                  },
+                                );
+                                context.read<AuthCubit>().setSignUpModel(model);
+                                context.read<AuthCubit>().onEmailChanged(
+                                  authState.userData?.email ?? '',
+                                );
+                                context.read<AuthCubit>().isVerifiedEmail(
+                                  authState.userData!.isEmailVerified!,
+                                );
+                                // if(authState.userData!.isEmailVerified!) {
+                                //   context.read<AuthCubit>().signupWithEmail();
+                                // }
+                                // if(authState.userData!.isPhoneVerified!) {
+                                //   context.read<AuthCubit>().loginWithMobile();
+                                // }
+                                context.read<AuthCubit>().onPhoneChanged(
+                                  authState.userData?.phoneNumber ?? '',
+                                  isButtonEnabled:
+                                      !authState.userData!.isPhoneVerified!,
+                                  showError: '',
+                                  countryCode:
+                                      authState.userData?.countryCode ?? '+1',
+                                  countryISOCode:
+                                      authState.userData?.countryISOCode ??
+                                      'CA',
+                                );
+                                context.read<AuthCubit>().isVerifiedPhone(
+                                  authState.userData!.isPhoneVerified!,
+                                );
+                                NavigationService.navigateTo(
+                                  AppRoutes.signUpView,
+                                  arguments: {
+                                    "openingPage":
+                                        AppRoutes.propertyDetailsView,
+                                  },
+                                );
+                              } else {
+                                NavigationService.navigateTo(
+                                  AppRoutes.reserveRoleSelectionView,
+                                );
+                                // context.read<TenantInformationCubit>().init();
+                                // Navigator.push(
+                                //   context,
+                                //   MaterialPageRoute(
+                                //     builder: (context) => AddTenantInformation(),
+                                //   ),
+                                // );
+                              }
+                            }
                           }
+                          // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
                         }
-                      }
-                      // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
-                    }
-                  },
-                  borderWidth: 1.5,
-                  borderColor: AppColors.textWhiteColor,
-                ),
-              ),
-              15.horizontalSpace,
-              Expanded(
-                child: AppCommonButtonContainer(
-                  height: 50.h,
-                  text:
-                  widget.isShowReserveDetails != null
-                      ? 'Reserve'
-                      : 'Schedule Tour',
-                  backgroundColor: AppColors.newPrimaryColor,
-                  borderRadius: const BorderRadius.all(Radius.circular(16)),
-                  fontStyle: AppTextStyleSU.semiBold18(
-                    AppColors.textWhiteColor,
+                      },
+                      borderWidth: 1.5,
+                      borderColor: AppColors.textWhiteColor,
+                    ),
                   ),
-                  onPressed: () {
-                    if (widget.isShowReserveDetails != null) {
-                      if (isUserFaceVerified) {
-                        showDialog(
-                          context: context,
-                          builder:
-                              (context) =>
-                              TourConfirmDialogWidget(
-                                tour: widget.isShowReserveDetails,
-                              ),
-                        );
-                        // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
-                      } else {
-                        showDialog(
-                          context: NavigationService.context,
-                          builder:
-                              (context) =>
-                              VerifyIdentityDialogWidget(
-                                isFromPropertyDetails: true,
-                              ),
-                        );
-                      }
-                    } else {
-                      NavigationService.navigateTo(
-                        AppRoutes.scheduleTourView,
-                        arguments: ScheduleTourArguments(
-                          propertyId: widget.propertyId,
-                        ),
-                      );
-                    }
-                  },
-                  borderWidth: 1.5,
-                  borderColor: AppColors.newPrimaryColor,
-                ),
+                  15.horizontalSpace,
+                  Expanded(
+                    child: AppCommonButtonContainer(
+                      height: 50.h,
+                      text:
+                          widget.isShowReserveDetails != null
+                              ? 'Reserve'
+                              : 'Schedule Tour',
+                      backgroundColor: AppColors.newPrimaryColor,
+                      borderRadius: const BorderRadius.all(Radius.circular(16)),
+                      fontStyle: AppTextStyleSU.semiBold18(
+                        AppColors.textWhiteColor,
+                      ),
+                      onPressed: () {
+                        if (widget.isShowReserveDetails != null) {
+                          if (isUserFaceVerified) {
+                            showDialog(
+                              context: context,
+                              builder:
+                                  (context) => TourConfirmDialogWidget(
+                                    tour: widget.isShowReserveDetails,
+                                  ),
+                            );
+                            // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+                          } else {
+                            showDialog(
+                              context: NavigationService.context,
+                              builder:
+                                  (context) => VerifyIdentityDialogWidget(
+                                    isFromPropertyDetails: true,
+                                  ),
+                            );
+                          }
+                        } else {
+                          NavigationService.navigateTo(
+                            AppRoutes.scheduleTourView,
+                            arguments: ScheduleTourArguments(
+                              propertyId: widget.propertyId,
+                            ),
+                          );
+                        }
+                      },
+                      borderWidth: 1.5,
+                      borderColor: AppColors.newPrimaryColor,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
       ],
     );
   }
@@ -2720,19 +2699,19 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Listing Start Date",
             subTitle:
-            data?.createdAt != null
-                ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
-                : '',
+                data?.createdAt != null
+                    ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
+                    : '',
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
             title: "Available Date",
             subTitle:
-            data?.availableDate != null
-                ? intl.DateFormat(
-              "MMM d, yyyy",
-            ).format(data!.availableDate!)
-                : '',
+                data?.availableDate != null
+                    ? intl.DateFormat(
+                      "MMM d, yyyy",
+                    ).format(data!.availableDate!)
+                    : '',
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
@@ -2886,9 +2865,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Kitchen",
             subTitle:
-            data?.kitchen != null
-                ? removeTrailingZeros(data!.kitchen)
-                : '-',
+                data?.kitchen != null
+                    ? removeTrailingZeros(data!.kitchen)
+                    : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2910,11 +2889,11 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Cooling",
             subTitle:
-            details2?.centralHvac != null
-                ? (details2!.centralHvac == true
-                ? 'Available'
-                : 'Not Available')
-                : '-',
+                details2?.centralHvac != null
+                    ? (details2!.centralHvac == true
+                        ? 'Available'
+                        : 'Not Available')
+                    : '-',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2930,40 +2909,40 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Electricity",
             subTitle:
-            details2?.electricityNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+                details2?.electricityNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Gas",
             subTitle:
-            details2?.gasNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+                details2?.gasNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cable",
             subTitle:
-            details2?.cableTvNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+                details2?.cableTvNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Internet",
             subTitle:
-            details2?.internetNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Included',
+                details2?.internetNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Hot Water Tank",
             subTitle:
-            details2?.hotWaterTankNotCoveredByRent == true
-                ? 'Not Included'
+                details2?.hotWaterTankNotCoveredByRent == true
+                    ? 'Not Included'
                     : 'Included',
             iconPath: ImagePath.categoryIcon,
           ),

@@ -499,7 +499,10 @@ class _CurrentStayViewState extends State<CurrentStayView> {
     //todo: replace dummy id with actual property id when api is integrated
     NavigationService.navigateTo(
       AppRoutes.propertyDetailsView,
-      arguments: {"id": "bc5960bd-950a-49fe-b638-3dcdcbb7c6b2"},
+      arguments: {
+        "id": "bc5960bd-950a-49fe-b638-3dcdcbb7c6b2",
+        "showBottomBar": false,
+      },
     );
   }
 

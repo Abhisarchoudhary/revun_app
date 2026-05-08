@@ -245,6 +245,7 @@ class ImagePath {
       '$_imagePath/add_property/property-manage.png';
   static const String servicePropertySale =
       '$_imagePath/add_property/property-sale.png';
+
   // assets/svg_icons/Revun Tenant Rating.svg
   static const String tenantRatingIcon =
       '$_svgIconPath/Revun Tenant Rating.svg';
@@ -379,6 +380,8 @@ class ImagePath {
       '$_svgIconPath/property_heart_filled_icon.svg';
   static const String homeBottomIcon = '$_svgIconPath/home_bottom_icon.svg';
   static const String homeIcon = '$_svgIconPath/home_icon.svg';
+  static const String jobIcon = '$_svgIconPath/job_icon.svg';
+
   static const String homeServicesIcon = '$_svgIconPath/home_services_icon.svg';
   static const String chatBottomIcon = '$_svgIconPath/chat_bottom_icon.svg';
   static const String accountBottomIcon =

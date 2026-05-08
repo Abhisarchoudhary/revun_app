@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/payment_success_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_detail_view.dart';
 import 'package:rypm_app/app_pages/my_stays/payment/payment_method_svgs.dart';
@@ -233,9 +234,10 @@ class _OrderLockboxPaymentViewState extends State<OrderLockboxPaymentView> {
       MaterialPageRoute(builder: (_) => const PaymentSuccessView()),
     );
     if (!mounted) return;
-    Navigator.pushReplacement(
+    Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => const OrderLockboxDetailView()),
+      (route) => route.settings.name == KeysAccessView.name,
     );
   }
 }

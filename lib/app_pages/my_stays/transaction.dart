@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
+import 'package:rypm_app/app_pages/my_stays/current_stay_view.dart';
 import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
 import 'package:rypm_app/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
@@ -693,9 +695,11 @@ class _TransactionViewState extends State<TransactionView> {
     required List<BreakdownItem> breakdown,
     required String paymentMethod,
   }) {
-    Navigator.of(
-      context,
-    ).popUntil((route) => route.settings.name != _paymentFlowRoute);
+    Navigator.of(context).popUntil(
+      (route) =>
+          route.settings.name == OfferReservationView.name ||
+          route.settings.name == CurrentStayView.name,
+    );
     Navigator.push(
       context,
       MaterialPageRoute(

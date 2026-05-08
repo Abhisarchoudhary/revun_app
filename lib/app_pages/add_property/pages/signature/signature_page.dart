@@ -2,10 +2,14 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -32,6 +36,10 @@ class _SignatureScreenState extends State<SignatureScreen> {
   final GlobalKey<SfSignaturePadState> _initialsKey = GlobalKey();
   final GlobalKey<SfSignaturePadState> _signatureOptionKey = GlobalKey();
   final ValueNotifier _showSignatureHand = ValueNotifier(true);
+  final GlobalKey _autoInitialKey = GlobalKey();
+  final GlobalKey _autoSignatureKey = GlobalKey();
+  final ValueNotifier _showInitialAutoSign = ValueNotifier(true);
+  final ValueNotifier _showSignAutoSign = ValueNotifier(true);
 
   @override
   Widget build(BuildContext context) {
@@ -181,6 +189,10 @@ class _SignatureScreenState extends State<SignatureScreen> {
   }
 
   Widget _buildSignatureOptionsCard() {
+    final state = context.read<AuthCubit>().state;
+    debugPrint(
+      "=== SignatureScreen - AuthCubit state: ${state.userData?.toJson()} ===",
+    );
     return Container(
       width: double.infinity,
       height: 124.h,
@@ -190,6 +202,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
         border: Border.all(color: AppColors.primaryColor, width: 2),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           // Initials side
           Expanded(
@@ -200,12 +213,31 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   height: 70.h,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
-                    child: SfSignaturePad(
-                      key: _initialsKey,
-                      backgroundColor: const Color(0xFFF9FAFB),
-                      strokeColor: AppColors.primaryColor,
-                      minimumStrokeWidth: 1.5,
-                      maximumStrokeWidth: 3,
+                    child: Stack(
+                      children: [
+                        SfSignaturePad(
+                          key: _initialsKey,
+                          backgroundColor: const Color(0xFFF9FAFB),
+                          strokeColor: AppColors.primaryColor,
+                          minimumStrokeWidth: 1.5,
+                          maximumStrokeWidth: 3,
+                          onDraw: (_, __) {
+                            _showInitialAutoSign.value = false;
+                          },
+                        ),
+                        ValueListenableBuilder(
+                          valueListenable: _showInitialAutoSign,
+                          builder: (context, value, child) {
+                            if (!_showInitialAutoSign.value) {
+                              return SizedBox.shrink();
+                            }
+                            return _buildAutoSignSection(
+                              state.userData?.firstName?[0] ?? "NA",
+                              _autoInitialKey,
+                            );
+                          },
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -229,12 +261,31 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   height: 70.h,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
-                    child: SfSignaturePad(
-                      key: _signatureOptionKey,
-                      backgroundColor: const Color(0xFFF9FAFB),
-                      strokeColor: AppColors.primaryColor,
-                      minimumStrokeWidth: 1.5,
-                      maximumStrokeWidth: 3,
+                    child: Stack(
+                      children: [
+                        SfSignaturePad(
+                          key: _signatureOptionKey,
+                          backgroundColor: const Color(0xFFF9FAFB),
+                          strokeColor: AppColors.primaryColor,
+                          minimumStrokeWidth: 1.5,
+                          maximumStrokeWidth: 3,
+                          onDraw: (_, __) {
+                            _showSignAutoSign.value = false;
+                          },
+                        ),
+                        ValueListenableBuilder(
+                          valueListenable: _showSignAutoSign,
+                          builder: (context, value, child) {
+                            if (!_showSignAutoSign.value) {
+                              return SizedBox.shrink();
+                            }
+                            return _buildAutoSignSection(
+                              "${state.userData?.firstName}${state.userData?.lastName}",
+                              _autoSignatureKey,
+                            );
+                          },
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -252,6 +303,40 @@ class _SignatureScreenState extends State<SignatureScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildAutoSignSection(String text, GlobalKey key) {
+    return Row(
+      children: [
+        RepaintBoundary(
+          key: key,
+          child: Container(
+            width: getScreenWidth() / 2 - 32.w,
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            alignment: Alignment.center,
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: 'DancingScript',
+                fontSize: 16.sp,
+                color: AppColors.primaryColor,
+                height: 1.1,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<ui.Image?> _captureBoundary(GlobalKey key) async {
+    final boundary =
+        key.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) return null;
+    return boundary.toImage(pixelRatio: 3.0);
   }
 
   Widget _buildBottomSection() {
@@ -296,6 +381,12 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   );
                 }
               }
+
+              // 4. Auto-generated cursive (signature card)
+              image ??= await _captureBoundary(_autoSignatureKey);
+
+              // 5. Auto-generated cursive (initials card)
+              image ??= await _captureBoundary(_autoInitialKey);
 
               if (image == null) {
                 ShowAppMessage.showToast(
@@ -343,8 +434,8 @@ class _SignatureScreenState extends State<SignatureScreen> {
             textColor: Colors.white,
           ),
 
-          if (widget.showSteps) _buildProgressBar(),
-          if (widget.showSteps) 16.verticalSpace,
+          // if (widget.showSteps) _buildProgressBar(),
+          // if (widget.showSteps) 16.verticalSpace,
         ],
       ),
     );

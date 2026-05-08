@@ -43,6 +43,11 @@ class _NoticeDateViewState extends State<NoticeDateView> {
     return DateFormat('EEE, MMM dd, yyyy').format(date);
   }
 
+  DateTime get _oneYearFromNow {
+    final now = DateTime.now();
+    return DateTime(now.year + 1, now.month, now.day);
+  }
+
   String _formatLong(DateTime date) {
     return DateFormat('EEE, MMMM dd, yyyy').format(date);
   }
@@ -332,7 +337,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                 ),
                 10.verticalSpace,
                 Text(
-                  _formatLong(_selectedDate!),
+                  _formatLong(_oneYearFromNow),
                   style: AppTextStyleSU.regular18(AppColors.errorTextColor),
                 ),
               ],
