@@ -311,10 +311,9 @@ class _EmptyTourListWidget extends StatelessWidget {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap:
-                                () => NavigationService.navigateTo(
-                                  AppRoutes.consultationView,
-                                ),
+                            onTap: () {
+                              Navigator.of(context).push(ServicesView.route());
+                            },
                             child: Container(
                               height: 50.h,
                               alignment: Alignment.center,

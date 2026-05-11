@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/event_pin_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
@@ -207,59 +208,63 @@ class _YourTourViewState extends State<YourTourView> {
                         return ValueListenableBuilder<int>(
                           valueListenable: _pastEventsState,
                           builder: (context, pastState, _) {
-                        final showPast = pastState == 2;
-                        final List<Map<String, dynamic>> combinedList =
-                            _getCombinedTourTaskList(state);
-                        final now = DateTime.now();
-                        final today = DateTime(now.year, now.month, now.day);
-                        final displayList =
-                            combinedList.where((item) {
-                              final date = item['date'] as DateTime;
-                              return showPast ||
-                                  !DateTime(
-                                date.year,
-                                date.month,
-                                date.day,
-                              ).isBefore(today);
-                            }).toList();
-                        final bool isEmpty = displayList.isEmpty;
-                        return Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                if (isEmpty) return;
-                                NavigationService.navigateTo(
-                                  AppRoutes.consultationView,
-                                );
-                              },
-                              child: SvgIcon(
-                                assetPath: ImagePath.mapAdd,
-                                height: 48.h,
-                                width: 48.w,
-                                color:
-                                    isEmpty
-                                        ? AppColors.disableButtonTextColor
-                                        : null,
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                if (isEmpty) return;
-                                setState(() => isShowFilter = true);
-                              },
-                              child: SvgIcon(
-                                assetPath: ImagePath.mapFilter,
-                                height: 48.h,
-                                width: 48.w,
-                                color:
-                                    isEmpty
-                                        ? AppColors.disableButtonTextColor
-                                        : null,
-                              ),
-                            ),
-                            6.horizontalSpace,
-                          ],
-                        );
+                            final showPast = pastState == 2;
+                            final List<Map<String, dynamic>> combinedList =
+                                _getCombinedTourTaskList(state);
+                            final now = DateTime.now();
+                            final today = DateTime(
+                              now.year,
+                              now.month,
+                              now.day,
+                            );
+                            final displayList =
+                                combinedList.where((item) {
+                                  final date = item['date'] as DateTime;
+                                  return showPast ||
+                                      !DateTime(
+                                        date.year,
+                                        date.month,
+                                        date.day,
+                                      ).isBefore(today);
+                                }).toList();
+                            final bool isEmpty = displayList.isEmpty;
+                            return Row(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    if (isEmpty) return;
+                                    Navigator.of(
+                                      context,
+                                    ).push(ServicesView.route());
+                                  },
+                                  child: SvgIcon(
+                                    assetPath: ImagePath.mapAdd,
+                                    height: 48.h,
+                                    width: 48.w,
+                                    color:
+                                        isEmpty
+                                            ? AppColors.disableButtonTextColor
+                                            : null,
+                                  ),
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    if (isEmpty) return;
+                                    setState(() => isShowFilter = true);
+                                  },
+                                  child: SvgIcon(
+                                    assetPath: ImagePath.mapFilter,
+                                    height: 48.h,
+                                    width: 48.w,
+                                    color:
+                                        isEmpty
+                                            ? AppColors.disableButtonTextColor
+                                            : null,
+                                  ),
+                                ),
+                                6.horizontalSpace,
+                              ],
+                            );
                           },
                         );
                       },
