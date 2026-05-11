@@ -7,6 +7,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -49,6 +50,8 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
   final FocusNode _middleNameFocusNode = FocusNode();
   final FocusNode _surnameFocusNode = FocusNode();
   final FocusNode _emailFocusNode = FocusNode();
+  final FocusNode _phoneFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   // Error states
   String? _emailError;
@@ -178,12 +181,30 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
       }
     });
 
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.addListener(_updateKeyboardVisibility);
+    _surnameFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+
     _phoneController.addListener(() {
       if (_phoneError != null) {
         _phoneError = null;
         setState(() {});
       }
     });
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _middleNameFocusNode.hasFocus ||
+        _surnameFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
@@ -193,10 +214,16 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
     _surnameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _surnameFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
     _firstNameFocusNode.dispose();
     _middleNameFocusNode.dispose();
     _surnameFocusNode.dispose();
     _emailFocusNode.dispose();
+    _phoneFocusNode.dispose();
     super.dispose();
   }
 
@@ -493,6 +520,7 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
                 4.verticalSpace,
                 IntlPhoneField(
                   controller: _phoneController,
+                  focusNode: _phoneFocusNode,
                   inputFormatters: [phoneMaskFormatter],
                   disableLengthCheck: true,
                   showDropdownIcon: false,
@@ -595,6 +623,18 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
           final isFormValid = _isFormValid(
             context.read<RoommateProfileCubit>().state,
           );
+
+          if (_isKeyboardVisible) {
+            return KeyboardToolbar(
+              focusNodes: [
+                _firstNameFocusNode,
+                _middleNameFocusNode,
+                _surnameFocusNode,
+                _emailFocusNode,
+                _phoneFocusNode,
+              ],
+            );
+          }
 
           return Padding(
             padding: EdgeInsets.all(16.w),

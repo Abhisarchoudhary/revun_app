@@ -10,6 +10,7 @@ import 'package:rypm_app/common_widget/app_common_bullet_dialog.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -45,6 +46,7 @@ class _RoommateSourceOfIncomePageState
   // Focus nodes for keyboard navigation
   final FocusNode _monthlyIncomeFocusNode = FocusNode();
   final FocusNode _schoolNameFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   // Dropdown options - using existing app values (matching SourceOfIncomeType enum)
   final List<String> sourceOfIncomeOptions = [
@@ -104,9 +106,19 @@ class _RoommateSourceOfIncomePageState
     "Veterans Affairs Benefits",
   ];
 
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _monthlyIncomeFocusNode.hasFocus || _schoolNameFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _monthlyIncomeFocusNode.addListener(_updateKeyboardVisibility);
+    _schoolNameFocusNode.addListener(_updateKeyboardVisibility);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.showPopUp != true) {
         _showGeneratingDialog();
@@ -148,6 +160,8 @@ class _RoommateSourceOfIncomePageState
     _monthlyIncomeController.dispose();
     _schoolNameController.dispose();
     _occupationSearchController.dispose();
+    _monthlyIncomeFocusNode.removeListener(_updateKeyboardVisibility);
+    _schoolNameFocusNode.removeListener(_updateKeyboardVisibility);
     _monthlyIncomeFocusNode.dispose();
     _schoolNameFocusNode.dispose();
     super.dispose();
@@ -333,6 +347,15 @@ class _RoommateSourceOfIncomePageState
             builder: (context, state) {
               final cubit = context.read<RoommateProfileCubit>();
               final isValid = cubit.isFinancialInfoValid;
+
+              if (_isKeyboardVisible) {
+                return KeyboardToolbar(
+                  focusNodes: [
+                    _monthlyIncomeFocusNode,
+                    _schoolNameFocusNode,
+                  ],
+                );
+              }
 
               return Padding(
                 padding: EdgeInsets.all(16.w),

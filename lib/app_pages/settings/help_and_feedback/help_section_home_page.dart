@@ -18,6 +18,7 @@ import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/view_financial_statement_page.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/wallet_add_withdraw_page.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -32,6 +33,8 @@ class HelpSectionHomePage extends StatefulWidget {
 
 class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
   late final List<String> _commonTopics;
   late List<String> _filteredTopics;
   bool _showSuggestions = false;
@@ -92,10 +95,20 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
       // 'How do I list a new property on Revun?',
     ];
     _filteredTopics = List<String>.from(_commonTopics);
+    _searchFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _searchFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
+    _searchFocusNode.removeListener(_onFocusChanged);
+    _searchFocusNode.dispose();
     _searchController.dispose();
     super.dispose();
   }
@@ -103,9 +116,12 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "FAQs"),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -128,6 +144,8 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             // 2. Search Bar + Dropdown Suggestions
             TextField(
               controller: _searchController,
+              focusNode: _searchFocusNode,
+              textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: 'Search',
                 hintStyle: AppTextStyleSU.semiBold16(
@@ -300,6 +318,15 @@ class _HelpSectionHomePageState extends State<HelpSectionHomePage> {
             const SizedBox(height: 40),
           ],
         ),
+      ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_searchFocusNode]),
+            ),
+        ],
       ),
     );
   }

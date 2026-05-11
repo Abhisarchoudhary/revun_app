@@ -16,7 +16,9 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/text_field_storage.dart';
 
 class PropertyLocationWidget extends StatefulWidget {
-  const PropertyLocationWidget({super.key});
+  final ValueChanged<List<FocusNode>>? onFocusNodesReady;
+
+  const PropertyLocationWidget({super.key, this.onFocusNodesReady});
 
   @override
   State<PropertyLocationWidget> createState() => LocationSectionWidgetState();
@@ -83,6 +85,7 @@ class LocationSectionWidgetState extends State<PropertyLocationWidget> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _loadStoredValues();
+        widget.onFocusNodesReady?.call([cityFocusNode, localitiesFocusNode]);
       }
     });
 

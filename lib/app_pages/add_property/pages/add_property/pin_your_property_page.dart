@@ -11,6 +11,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 import 'package:rypm_app/app_pages/event_scheduling/screens/add_property/add_property_view.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -44,12 +45,24 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
   final TextEditingController postalCodeController = TextEditingController();
   final TextEditingController countryController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
+  final FocusNode _unitNumberFocusNode = FocusNode();
   GoogleMapController? _mapController;
   Set<Marker> markers = {};
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _searchFocusNode.hasFocus || _unitNumberFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    _searchFocusNode.addListener(_updateKeyboardVisibility);
+    _unitNumberFocusNode.addListener(_updateKeyboardVisibility);
 
     if (widget.isEditMode) {
       // Pre-populate controllers from existing cubit state
@@ -87,6 +100,14 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
         setState(() {});
       }
     });
+  }
+
+  List<FocusNode> get _activeFocusNodes {
+    final showUnit =
+        widget.showUnitNumberField &&
+        controller.text.isNotEmpty &&
+        context.read<AddPropertyCubit>().state.addPropertyData?.lat != null;
+    return [_searchFocusNode, if (showUnit) _unitNumberFocusNode];
   }
 
   // Helper method to update map when coordinates change
@@ -243,7 +264,10 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
     provinceController.dispose();
     postalCodeController.dispose();
     countryController.dispose();
+    _searchFocusNode.removeListener(_updateKeyboardVisibility);
+    _unitNumberFocusNode.removeListener(_updateKeyboardVisibility);
     _searchFocusNode.dispose();
+    _unitNumberFocusNode.dispose();
     _mapController?.dispose();
     super.dispose();
   }
@@ -417,6 +441,8 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                                   4.verticalSpace,
                                   TextFormField(
                                     controller: unitNumberController,
+                                    focusNode: _unitNumberFocusNode,
+                                    textInputAction: TextInputAction.done,
                                     decoration: InputDecoration(
                                       hintText: "",
                                       border: OutlineInputBorder(
@@ -539,47 +565,51 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                     ),
                   ),
                   16.verticalSpace,
-                  Builder(
-                    builder: (context) {
-                      bool isDisabled() {
-                        // Enable Save when a location is selected (has coordinates and text)
-                        bool baseCondition =
-                            controller.text.isEmpty ||
-                            state.addPropertyData?.lat == null ||
-                            state.addPropertyData?.lng == null;
+                  if (_isKeyboardVisible)
+                    KeyboardToolbar(focusNodes: _activeFocusNodes)
+                  else ...[
+                    Builder(
+                      builder: (context) {
+                        bool isDisabled() {
+                          // Enable Save when a location is selected (has coordinates and text)
+                          bool baseCondition =
+                              controller.text.isEmpty ||
+                              state.addPropertyData?.lat == null ||
+                              state.addPropertyData?.lng == null;
 
-                        // If unit number field is shown and location is selected, also require unit number
-                        if (widget.showUnitNumberField &&
-                            controller.text.isNotEmpty &&
-                            state.addPropertyData?.lat != null) {
-                          return baseCondition ||
-                              unitNumberController.text.isEmpty;
+                          // If unit number field is shown and location is selected, also require unit number
+                          if (widget.showUnitNumberField &&
+                              controller.text.isNotEmpty &&
+                              state.addPropertyData?.lat != null) {
+                            return baseCondition ||
+                                unitNumberController.text.isEmpty;
+                          }
+
+                          return baseCondition;
                         }
 
-                        return baseCondition;
-                      }
-
-                      return AppCommonButtonContainer(
-                        text: widget.isEditMode ? "Save" : "Next",
-                        isDisabled: isDisabled(),
-                        onPressed: () {
-                          context.read<AddPropertyCubit>().onAddPropertySave(
-                            isEditMode: widget.isEditMode,
-                          );
-                        },
-                        borderRadius: BorderRadius.circular(16.r),
-                      );
-                    },
-                  ),
-                  16.verticalSpace,
-                  if (!widget.isEditMode) ...[
-                    PercentageStepIndicator(
-                      currentStep: 1,
-                      totalSteps: 5,
-                      percentageCompleted: 100,
+                        return AppCommonButtonContainer(
+                          text: widget.isEditMode ? "Save" : "Next",
+                          isDisabled: isDisabled(),
+                          onPressed: () {
+                            context.read<AddPropertyCubit>().onAddPropertySave(
+                              isEditMode: widget.isEditMode,
+                            );
+                          },
+                          borderRadius: BorderRadius.circular(16.r),
+                        );
+                      },
                     ),
+                    16.verticalSpace,
+                    if (!widget.isEditMode) ...[
+                      PercentageStepIndicator(
+                        currentStep: 1,
+                        totalSteps: 5,
+                        percentageCompleted: 100,
+                      ),
+                    ],
+                    24.verticalSpace,
                   ],
-                  24.verticalSpace,
                 ],
               ),
             ),

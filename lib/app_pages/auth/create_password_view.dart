@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 
 import '../../common_widget/app_common_button.dart';
 import '../../common_widget/app_textfield.dart';
@@ -21,6 +22,34 @@ class CreatePasswordView extends StatefulWidget {
 class _CreatePasswordViewState extends State<CreatePasswordView> {
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController = TextEditingController();
+  final FocusNode passwordFocusNode = FocusNode();
+  final FocusNode confirmPasswordFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    passwordFocusNode.addListener(_updateKeyboardVisibility);
+    confirmPasswordFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        passwordFocusNode.hasFocus || confirmPasswordFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void dispose() {
+    passwordFocusNode.removeListener(_updateKeyboardVisibility);
+    confirmPasswordFocusNode.removeListener(_updateKeyboardVisibility);
+    passwordFocusNode.dispose();
+    confirmPasswordFocusNode.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -32,7 +61,9 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
         titleText: '',
       ),
       resizeToAvoidBottomInset: true,
-      body: Padding(
+      body: Stack(
+        children: [
+          Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SingleChildScrollView(
           child: ConstrainedBox(
@@ -63,6 +94,13 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                         height: 50.h,
                         child: AppTextField(
                           controller: passwordController,
+                          focusNode: passwordFocusNode,
+                          textInputAction: TextInputAction.next,
+                          onSubmitted: (_) {
+                            FocusScope.of(
+                              context,
+                            ).requestFocus(confirmPasswordFocusNode);
+                          },
                           focusedColor: AppColors.lightText,
                           hintText: '',
                           isPassword: true,
@@ -123,6 +161,11 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                         height: 50.h,
                         child: AppTextField(
                           controller: confirmPasswordController,
+                          focusNode: confirmPasswordFocusNode,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) {
+                            FocusScope.of(context).unfocus();
+                          },
                           focusedColor: AppColors.lightText,
                           // controller: wishListNameController,
                           hintText: '',
@@ -186,6 +229,17 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
             ),
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [passwordFocusNode, confirmPasswordFocusNode],
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/app_textfield.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -23,10 +24,29 @@ class PropertyAssessmentOwnerBePresentPage extends StatefulWidget {
 class _PropertyAssessmentOwnerBePresentPageState
     extends State<PropertyAssessmentOwnerBePresentPage> {
   final TextEditingController lockerCodeController = TextEditingController();
+  final FocusNode _lockerCodeFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _lockerCodeFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   initState() {
     super.initState();
+    _lockerCodeFocusNode.addListener(_updateKeyboardVisibility);
     context.read<AddPropertyCubit>().initPropertyAssessmentOwnerBePresent();
+  }
+
+  @override
+  void dispose() {
+    lockerCodeController.dispose();
+    _lockerCodeFocusNode.removeListener(_updateKeyboardVisibility);
+    _lockerCodeFocusNode.dispose();
+    super.dispose();
   }
 
   @override
@@ -328,6 +348,8 @@ class _PropertyAssessmentOwnerBePresentPageState
                                   child: AppTextField(
                                     hintText: "Enter",
                                     keyboardType: TextInputType.number,
+                                    focusNode: _lockerCodeFocusNode,
+                                    textInputAction: TextInputAction.done,
                                     onChanged: (value) {
                                       context
                                           .read<AddPropertyCubit>()
@@ -355,40 +377,44 @@ class _PropertyAssessmentOwnerBePresentPageState
               },
             ),
             Spacer(),
-            BlocBuilder<AddPropertyCubit, AddPropertyState>(
-              builder: (context, state) {
-                return AppCommonButtonContainer(
-                  text: "Save",
-                  onPressed: () {
-                    context
-                        .read<AddPropertyCubit>()
-                        .propertyAssessmentOwnerBePresentSaveButtonClicked();
-                  },
-                  borderRadius: BorderRadius.circular(16.r),
-                  isDisabled:
-                      (state.propertyAssessmentData?.ownerAvailableOrNot ==
-                              null ||
-                          (state.propertyAssessmentData?.ownerAvailableOrNot ==
-                                  OwnerAvailableOrNot.no &&
-                              (state.propertyAssessmentData?.keyLocation ==
-                                      null ||
-                                  (state.propertyAssessmentData?.keyLocation !=
-                                          KeyLocation.frontDesk &&
-                                      (state
-                                                  .propertyAssessmentData
-                                                  ?.keyLocation !=
-                                              null &&
-                                          (state
-                                                      .propertyAssessmentData
-                                                      ?.keyCode ==
-                                                  null ||
-                                              lockerCodeController
-                                                  .text
-                                                  .isEmpty)))))),
-                );
-              },
-            ),
-            24.verticalSpace,
+            if (_isKeyboardVisible)
+              KeyboardToolbar(focusNodes: [_lockerCodeFocusNode])
+            else ...[
+              BlocBuilder<AddPropertyCubit, AddPropertyState>(
+                builder: (context, state) {
+                  return AppCommonButtonContainer(
+                    text: "Save",
+                    onPressed: () {
+                      context
+                          .read<AddPropertyCubit>()
+                          .propertyAssessmentOwnerBePresentSaveButtonClicked();
+                    },
+                    borderRadius: BorderRadius.circular(16.r),
+                    isDisabled:
+                        (state.propertyAssessmentData?.ownerAvailableOrNot ==
+                                null ||
+                            (state.propertyAssessmentData?.ownerAvailableOrNot ==
+                                    OwnerAvailableOrNot.no &&
+                                (state.propertyAssessmentData?.keyLocation ==
+                                        null ||
+                                    (state.propertyAssessmentData?.keyLocation !=
+                                            KeyLocation.frontDesk &&
+                                        (state
+                                                    .propertyAssessmentData
+                                                    ?.keyLocation !=
+                                                null &&
+                                            (state
+                                                        .propertyAssessmentData
+                                                        ?.keyCode ==
+                                                    null ||
+                                                lockerCodeController
+                                                    .text
+                                                    .isEmpty)))))),
+                  );
+                },
+              ),
+              24.verticalSpace,
+            ],
           ],
         ),
       ),

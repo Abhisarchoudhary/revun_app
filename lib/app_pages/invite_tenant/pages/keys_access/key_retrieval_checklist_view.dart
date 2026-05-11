@@ -53,15 +53,6 @@ class _KeyRetrievalChecklistViewState extends State<KeyRetrievalChecklistView> {
           "Key Retrieval",
           style: AppTextStyleSU.semiBold16(_primary),
         ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 12.w),
-            child: IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.more_vert, color: _primary, size: 24.w),
-            ),
-          ),
-        ],
       ),
       body: Column(
         children: [

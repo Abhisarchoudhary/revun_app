@@ -5,6 +5,7 @@ import 'package:rypm_app/app_pages/my_stays/give_notice/notice_terms_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/common_dropdown.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -25,6 +26,8 @@ class MoveOutReasonView extends StatefulWidget {
 class _MoveOutReasonViewState extends State<MoveOutReasonView> {
   String? _selectedReason;
   final TextEditingController _otherController = TextEditingController();
+  final FocusNode _otherFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   static const List<String> _reasons = [
     "Job relocation",
@@ -48,11 +51,21 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
     _otherController.addListener(() {
       setState(() {});
     });
+    _otherFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _otherFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
     _otherController.dispose();
+    _otherFocusNode.removeListener(_onFocusChanged);
+    _otherFocusNode.dispose();
     super.dispose();
   }
 
@@ -60,6 +73,7 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Give Notice"),
       bottomNavigationBar: SafeArea(
         child: Padding(
@@ -82,7 +96,9 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
+      body: Stack(
+        children: [
+          SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.w),
           child: Column(
@@ -138,6 +154,7 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
                 8.verticalSpace,
                 TextField(
                   controller: _otherController,
+                  focusNode: _otherFocusNode,
                   maxLines: 1,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                   decoration: InputDecoration(
@@ -167,6 +184,15 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
             ],
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_otherFocusNode]),
+            ),
+        ],
       ),
     );
   }

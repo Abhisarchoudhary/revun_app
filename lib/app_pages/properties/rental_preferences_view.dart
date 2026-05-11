@@ -20,6 +20,7 @@ import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
 import '../../common_widget/app_bar_common.dart';
+import '../../common_widget/keyboard_toolbar.dart';
 import '../../utils/strings.dart';
 
 class RentalPreferencesView extends StatefulWidget {
@@ -34,6 +35,26 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
   final GlobalKey<LocationSectionWidgetState> _locationSectionKey =
   GlobalKey<LocationSectionWidgetState>();
   final Debouncer _debouncer = Debouncer(milliseconds: 2000);
+
+  bool _isKeyboardVisible = false;
+  List<FocusNode> _priceFocusNodes = const [];
+
+  void _onPriceFocusNodesReady(List<FocusNode> nodes) {
+    for (final n in _priceFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    _priceFocusNodes = nodes;
+    for (final n in _priceFocusNodes) {
+      n.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onFocusChanged() {
+    final visible = _priceFocusNodes.any((n) => n.hasFocus);
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
 
   // Property features data mapped to model field names
   final Map<String, Map<String, String>> propertyFeatures = {
@@ -292,6 +313,14 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
   }
 
   @override
+  void dispose() {
+    for (final n in _priceFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocListener<RentalPreferencesCubit, RentalPreferencesState>(
       listenWhen: (previous, current) => previous.data != current.data,
@@ -308,6 +337,7 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
       child: BlocBuilder<RentalPreferencesCubit, RentalPreferencesState>(
         builder: (context, state) {
           return Scaffold(
+            resizeToAvoidBottomInset: false,
             appBar: AppBarCommon(
               assetPath: ImagePath.backThemeIcon,
               iconHeight: 40,
@@ -348,7 +378,9 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                 },
               ),
             ),
-            body: SingleChildScrollView(
+            body: Stack(
+              children: [
+                SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -366,7 +398,7 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                   24.verticalSpace,
 
                   // Price Section
-                  PriceSectionWidget(),
+                  PriceSectionWidget(onFocusNodesReady: _onPriceFocusNodesReady),
 
                   30.verticalSpace,
 
@@ -405,6 +437,15 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                   32.verticalSpace,
                 ],
               ),
+            ),
+                if (_isKeyboardVisible && _priceFocusNodes.isNotEmpty)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                    child: KeyboardToolbar(focusNodes: _priceFocusNodes),
+                  ),
+              ],
             ),
           );
         },

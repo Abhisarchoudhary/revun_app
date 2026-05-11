@@ -12,6 +12,7 @@ import 'package:rypm_app/common_widget/app_common_bullet_dialog.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/app_textfield.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -35,6 +36,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
 
   final FocusNode _monthlyIncomeFocusNode = FocusNode();
   final FocusNode _schoolNameFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   /// Index of the income entry being edited, or null if adding new
   int? _editingIndex;
@@ -47,6 +49,33 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
   final Set<int> _selectedForDeletion = {};
 
   @override
+  void initState() {
+    super.initState();
+    _monthlyIncomeFocusNode.addListener(_updateKeyboardVisibility);
+    _schoolNameFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _monthlyIncomeFocusNode.hasFocus || _schoolNameFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void dispose() {
+    _monthlyIncomeController.dispose();
+    _schoolNameController.dispose();
+    _occupationSearchController.dispose();
+    _monthlyIncomeFocusNode.removeListener(_updateKeyboardVisibility);
+    _schoolNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _monthlyIncomeFocusNode.dispose();
+    _schoolNameFocusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final cubitState = context.read<ScheduleTourCubit>().state;
     final bool isSummaryForAppBar =
@@ -55,6 +84,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
         !_showForm;
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar:
           _isDeleteMode
               ? AppBar(
@@ -133,7 +163,9 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
                   Navigator.of(context).pop();
                 },
               ),
-      body: BlocBuilder<ScheduleTourCubit, ScheduleTourState>(
+      body: Stack(
+        children: [
+          BlocBuilder<ScheduleTourCubit, ScheduleTourState>(
         builder: (context, state) {
           print(
             "state.selectedSourceOfIncome ===> ${state.selectedSourceOfIncome}",
@@ -546,6 +578,17 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
             ),
           );
         },
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_monthlyIncomeFocusNode, _schoolNameFocusNode],
+              ),
+            ),
+        ],
       ),
     );
   }

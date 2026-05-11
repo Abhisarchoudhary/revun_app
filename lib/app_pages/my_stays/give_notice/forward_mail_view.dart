@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.
 import 'package:rypm_app/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart' show googleApiKey;
@@ -33,6 +34,8 @@ class _ForwardMailViewState extends State<ForwardMailView> {
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _unitController = TextEditingController();
   final FocusNode _addressFocusNode = FocusNode();
+  final FocusNode _unitFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   GoogleMapController? _mapController;
   final LatLng _defaultLatLng = const LatLng(43.6668, -79.3852);
@@ -49,13 +52,25 @@ class _ForwardMailViewState extends State<ForwardMailView> {
     _selectedLatLng = _defaultLatLng;
     _initializeMarker();
     _addressController.addListener(() => setState(() {}));
+    _addressFocusNode.addListener(_onFocusChanged);
+    _unitFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _addressFocusNode.hasFocus || _unitFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
     _addressController.dispose();
     _unitController.dispose();
+    _addressFocusNode.removeListener(_onFocusChanged);
+    _unitFocusNode.removeListener(_onFocusChanged);
     _addressFocusNode.dispose();
+    _unitFocusNode.dispose();
     _mapController?.dispose();
     super.dispose();
   }
@@ -159,6 +174,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
 
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "New Residence"),
       bottomNavigationBar: SafeArea(
         child: Padding(
@@ -195,7 +211,9 @@ class _ForwardMailViewState extends State<ForwardMailView> {
           ),
         ),
       ),
-      body: Column(
+      body: Stack(
+        children: [
+          Column(
         children: [
           Expanded(
             child: Padding(
@@ -331,6 +349,7 @@ class _ForwardMailViewState extends State<ForwardMailView> {
                     8.verticalSpace,
                     TextField(
                       controller: _unitController,
+                      focusNode: _unitFocusNode,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                       decoration: InputDecoration(
                         hintText: "",
@@ -389,6 +408,17 @@ class _ForwardMailViewState extends State<ForwardMailView> {
               ),
             ),
           ),
+        ],
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_addressFocusNode, _unitFocusNode],
+              ),
+            ),
         ],
       ),
     );

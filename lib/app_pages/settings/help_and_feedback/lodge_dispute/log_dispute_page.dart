@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/roomates/screens/profile_camera.dart';
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/case_confirmation.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -18,10 +19,14 @@ class IncidentModel {
   String description;
   final TextEditingController controller;
   final List<XFile> evidenceFiles;
+  final FocusNode timeFocusNode;
+  final FocusNode descriptionFocusNode;
 
   IncidentModel({this.date, String timeHint = '', this.description = ''})
     : timeController = TextEditingController(text: timeHint),
       controller = TextEditingController(),
+      timeFocusNode = FocusNode(),
+      descriptionFocusNode = FocusNode(),
       evidenceFiles = [];
 }
 
@@ -45,6 +50,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   // State Variables
   final List<IncidentModel> _incidents = [];
   final ImagePicker _picker = ImagePicker();
+  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
@@ -56,17 +62,46 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   @override
   void dispose() {
     for (var incident in _incidents) {
+      incident.timeFocusNode.removeListener(_updateKeyboardVisibility);
+      incident.descriptionFocusNode.removeListener(_updateKeyboardVisibility);
+      incident.timeFocusNode.dispose();
+      incident.descriptionFocusNode.dispose();
       incident.controller.dispose();
       incident.timeController.dispose();
     }
     super.dispose();
   }
 
+  void _updateKeyboardVisibility() {
+    bool hasFocus = false;
+    for (final inc in _incidents) {
+      if (inc.timeFocusNode.hasFocus || inc.descriptionFocusNode.hasFocus) {
+        hasFocus = true;
+        break;
+      }
+    }
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  List<FocusNode> _allFocusNodes() {
+    final nodes = <FocusNode>[];
+    for (final inc in _incidents) {
+      nodes.add(inc.timeFocusNode);
+      nodes.add(inc.descriptionFocusNode);
+    }
+    return nodes;
+  }
+
   // --- LOGIC HELPERS ---
 
   void _addIncident() {
     setState(() {
-      _incidents.add(IncidentModel());
+      final inc = IncidentModel();
+      inc.timeFocusNode.addListener(_updateKeyboardVisibility);
+      inc.descriptionFocusNode.addListener(_updateKeyboardVisibility);
+      _incidents.add(inc);
     });
   }
 
@@ -486,16 +521,19 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           ),
 
           // 6. Continue Button
-          Padding(
-            padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-            child: AppCommonButtonContainer(
-              text: "Continue",
-              isDisabled: !_isFormValid,
-              onPressed: _onContinuePressed,
-              height: 50.h,
-              borderRadius: BorderRadius.circular(16.r),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: _allFocusNodes())
+          else
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+              child: AppCommonButtonContainer(
+                text: "Continue",
+                isDisabled: !_isFormValid,
+                onPressed: _onContinuePressed,
+                height: 50.h,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -537,6 +575,13 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                 width: 120.w,
                 child: TextField(
                   controller: incident.timeController,
+                  focusNode: incident.timeFocusNode,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) {
+                    FocusScope.of(
+                      context,
+                    ).requestFocus(incident.descriptionFocusNode);
+                  },
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
                     hintText: '12:00 AM',
@@ -620,6 +665,7 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
                 ),
                 child: TextField(
                   controller: incident.controller,
+                  focusNode: incident.descriptionFocusNode,
                   maxLines: 4,
                   maxLength: 200, // Enforce limit
                   onChanged:

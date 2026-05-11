@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:rypm_app/common_widget/step_arc_widget.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:super_tooltip/super_tooltip.dart';
 
 class CreditReportDetailPage extends StatefulWidget {
   const CreditReportDetailPage({super.key});
@@ -1111,6 +1112,7 @@ class _PublicRecordTab extends StatelessWidget {
   Widget _overviewRow(
     String label, {
     bool hasInfo = false,
+    String? infoString,
     required bool isWarning,
     bool isLast = false,
   }) {
@@ -1129,10 +1131,34 @@ class _PublicRecordTab extends StatelessWidget {
                   ),
                   if (hasInfo) ...[
                     8.horizontalSpace,
-                    Icon(
-                      Icons.info_outline,
-                      size: 20,
-                      color: AppColors.textSecondary,
+                    SuperTooltip(
+                      interactionConfig: InteractionConfiguration(
+                        hideOnBarrierTap: true,
+                        hideOnTap: true,
+                      ),
+                      barrierConfig: BarrierConfiguration(
+                        show: true,
+                        color: Colors.transparent,
+                      ),
+                      constraints: BoxConstraints(maxWidth: 252.w),
+                      style: TooltipStyle(
+                        backgroundColor: Color(0xFF333333),
+                        borderRadius: 8,
+                      ),
+                      content: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          infoString ?? "",
+                          style: AppTextStyleSU.regular14(
+                            Colors.white,
+                          ).copyWith(height: 1.3),
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.info_outline,
+                        size: 20,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ],
@@ -1266,9 +1292,27 @@ class _PublicRecordTab extends StatelessWidget {
           _overviewRow('Fraud watchlist', isWarning: false),
           _overviewRow('Known affiliations', isWarning: false),
           _overviewRow('Global clearance check', isWarning: false),
-          _overviewRow('Openroom', hasInfo: true, isWarning: true),
-          _overviewRow('CanLII', hasInfo: true, isWarning: true),
-          _overviewRow('SOQUIJ / TAL', hasInfo: true, isWarning: true),
+          _overviewRow(
+            'Openroom',
+            hasInfo: true,
+            isWarning: true,
+            infoString:
+                "Scans the Openroom database for crowdsourced court orders, monetary judgments, or eviction records uploaded by other landlords. A warning indicates a potential match found in their records.",
+          ),
+          _overviewRow(
+            'CanLII',
+            hasInfo: true,
+            isWarning: true,
+            infoString:
+                "Checks the Canadian Legal Information Institute for publicly accessible decisions from provincial courts and administrative tribunals (like the LTB). This helps identify past legal disputes involving the applicant.",
+          ),
+          _overviewRow(
+            'SOQUIJ / TAL',
+            hasInfo: true,
+            isWarning: true,
+            infoString:
+                "Searches Quebec-specific legal databases, including the Tribunal administratif du logement (TAL). It identifies previous rental board hearings, judgments, or filings within the province of Quebec.",
+          ),
           _overviewRow('Public safety check', isWarning: false),
           _overviewRow('Other searches', isWarning: false, isLast: true),
           24.verticalSpace,
@@ -1374,7 +1418,8 @@ class _PublicRecordTab extends StatelessWidget {
               Container(
                 height: 27.h,
                 width: 92.w,
-                alignment: Alignment.center, // 👈 ADD THIS
+                alignment: Alignment.center,
+                // 👈 ADD THIS
                 decoration: BoxDecoration(
                   color: AppColors.selectedBGColor,
                   borderRadius: BorderRadius.circular(100),
@@ -1454,6 +1499,7 @@ class _PublicRecordTab extends StatelessWidget {
 
 class _PlaceholderTab extends StatelessWidget {
   final String title;
+
   const _PlaceholderTab({required this.title});
 
   @override

@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_sta
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -41,11 +42,29 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
     filter: {"#": RegExp(r'[0-9]')},
   );
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        firstNameFocusNode.hasFocus ||
+        lastNameFocusNode.hasFocus ||
+        phoneFocusNode.hasFocus ||
+        emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     // Apply formatter to any existing text in the phone controller
     _applyPhoneFormatting();
+
+    firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    lastNameFocusNode.addListener(_updateKeyboardVisibility);
+    phoneFocusNode.addListener(_updateKeyboardVisibility);
+    emailFocusNode.addListener(_updateKeyboardVisibility);
 
     // Add simple controller listeners for real-time validation
     phoneController.addListener(() {
@@ -164,12 +183,37 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
     lastNameController.dispose();
 
     // Dispose focus nodes
+    firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    lastNameFocusNode.removeListener(_updateKeyboardVisibility);
+    phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
     firstNameFocusNode.dispose();
     lastNameFocusNode.dispose();
     phoneFocusNode.dispose();
     emailFocusNode.dispose();
 
     super.dispose();
+  }
+
+  void _handleFormSubmit() {
+    final state = context.read<CurrentResidenceCubit>().state;
+    final cubit = context.read<CurrentResidenceCubit>();
+    _syncFormDataWithCubit(context);
+    if (state.email != null &&
+        state.email!.isNotEmpty &&
+        state.showEmailError) {
+      cubit.showEmailError();
+    }
+    if (state.phoneNumber != null &&
+        state.phoneNumber!.isNotEmpty &&
+        state.showPhoneError) {
+      cubit.showPhoneError();
+    }
+    if (_isFormValid(state) && !state.isLoading) {
+      cubit.onNextButton4Pressed(context);
+    } else if (!state.isLoading) {
+      cubit.validateForm2();
+    }
   }
 
   @override
@@ -409,6 +453,17 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                   );
                 },
               ),
+              if (_isKeyboardVisible)
+                KeyboardToolbar(
+                  focusNodes: [
+                    firstNameFocusNode,
+                    lastNameFocusNode,
+                    phoneFocusNode,
+                    emailFocusNode,
+                  ],
+                  onDone: _handleFormSubmit,
+                )
+              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(

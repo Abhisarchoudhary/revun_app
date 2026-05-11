@@ -729,7 +729,24 @@ class _ProfileViewState extends State<ProfileView> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _menuItem("My QR code", ImagePath.myQrCodeIcon),
+                    _menuItem(
+                      "My QR code",
+                      ImagePath.myQrCodeIcon,
+                      onTap: () {
+                        if (token == null) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) =>
+                                      LoginToContinue(title: "My QR code"),
+                            ),
+                          );
+                        } else {
+                          NavigationService.navigateTo(AppRoutes.myQrCodeView);
+                        }
+                      },
+                    ),
                     _divider(),
                     _menuItem(
                       "Settings",

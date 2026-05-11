@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/agent_profile_view/report_user_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_properties_page.dart';
 import 'package:rypm_app/app_pages/property_details/video_details_view.dart';
 import 'package:rypm_app/app_pages/property_details/widgets/review_dialog_widget.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -15,6 +17,7 @@ import 'package:rypm_app/utils/svg_icon.dart';
 
 class OwnerProfileScreen extends StatefulWidget {
   final bool isReviews;
+
   const OwnerProfileScreen({super.key, this.isReviews = false});
 
   @override
@@ -27,15 +30,22 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
   final ScrollController _scrollController = ScrollController();
 
   bool isShowVideo = false;
+  bool _isReported = false;
+
+  static const String _profiledUserName = 'Andres H';
 
   @override
   void initState() {
     _controller = TabController(length: 2, vsync: this);
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      if(widget.isReviews){
-        _scrollController.animateTo(400, duration: Duration(milliseconds: 200), curve: Curves.bounceIn);
+      if (widget.isReviews) {
+        _scrollController.animateTo(
+          400,
+          duration: Duration(milliseconds: 200),
+          curve: Curves.bounceIn,
+        );
       }
-    },);
+    });
     super.initState();
   }
 
@@ -44,15 +54,16 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: 'Profile', actions: [
-        GestureDetector(
-          onTap: () => _showProfileMenu(context),
-          child: Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: Icon(Icons.more_vert, color: AppColors.primaryText),
+        title: 'Profile',
+        actions: [
+          GestureDetector(
+            onTap: () => _showProfileMenu(context),
+            child: Padding(
+              padding: EdgeInsets.only(right: 16),
+              child: Icon(Icons.more_vert, color: AppColors.primaryText),
+            ),
           ),
-        )
-      ],
+        ],
       ),
 
       body: Column(
@@ -126,25 +137,33 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               26.verticalSpace,
-              Text("Mark A.",style: AppTextStyleSU.semiBold20(AppColors.primaryColor),),
+              Text(
+                "Mark A.",
+                style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
+              ),
               8.verticalSpace,
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 11.w,vertical: 11.h),
+                padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 11.h),
                 decoration: BoxDecoration(
-                    color: AppColors.backButtonBGColor,
-                    borderRadius: BorderRadius.circular(50.r)
+                  color: AppColors.backButtonBGColor,
+                  borderRadius: BorderRadius.circular(50.r),
                 ),
                 child: Row(
                   children: [
                     SvgPicture.asset(
-                      ImagePath.chatBottomIcon, height: 21.h, width: 21.w,
+                      ImagePath.chatBottomIcon,
+                      height: 21.h,
+                      width: 21.w,
                       colorFilter: const ColorFilter.mode(
                         AppColors.primaryColor,
                         BlendMode.srcIn,
                       ),
                     ),
                     11.horizontalSpace,
-                    Text("Chat",style: AppTextStyleSU.regular16(AppColors.primaryColor),),
+                    Text(
+                      "Chat",
+                      style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                    ),
                   ],
                 ),
               ),
@@ -163,27 +182,41 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
           children: [
             Expanded(
               child: InkWell(
-                onTap: () =>  _scrollController.animateTo(400, duration: Duration(milliseconds: 200), curve: Curves.bounceIn),
+                onTap:
+                    () => _scrollController.animateTo(
+                      400,
+                      duration: Duration(milliseconds: 200),
+                      curve: Curves.bounceIn,
+                    ),
                 child: Column(
                   children: [
-                    Text("4.7",style: AppTextStyleSU.regular18(AppColors.primaryText),),
+                    Text(
+                      "4.7",
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    ),
                     8.verticalSpace,
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       textBaseline: TextBaseline.ideographic,
                       children: [
-                        SvgPicture.asset(ImagePath.starOutLineIcon,
+                        SvgPicture.asset(
+                          ImagePath.starOutLineIcon,
                           height: 14.h,
                           width: 14.w,
                         ),
                         4.horizontalSpace,
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
-                          child: Text("Rating",style: AppTextStyleSU.regular16(AppColors.lightText),),
-                        )
+                          child: Text(
+                            "Rating",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.lightText,
+                            ),
+                          ),
+                        ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -196,24 +229,31 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
             Expanded(
               child: Column(
                 children: [
-                  Text("1358",style: AppTextStyleSU.regular18(AppColors.primaryText),),
+                  Text(
+                    "1358",
+                    style: AppTextStyleSU.regular18(AppColors.primaryText),
+                  ),
                   8.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     textBaseline: TextBaseline.ideographic,
                     children: [
-                      SvgPicture.asset(ImagePath.pointIcon,
+                      SvgPicture.asset(
+                        ImagePath.pointIcon,
                         height: 16,
                         width: 16,
                       ),
                       4.horizontalSpace,
                       Padding(
                         padding: const EdgeInsets.only(top: 3.0),
-                        child: Text("Points",style: AppTextStyleSU.regular16(AppColors.lightText),),
-                      )
+                        child: Text(
+                          "Points",
+                          style: AppTextStyleSU.regular16(AppColors.lightText),
+                        ),
+                      ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -225,15 +265,24 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
             Expanded(
               child: InkWell(
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerPropertiesPage(),));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => OwnerPropertiesPage(),
+                    ),
+                  );
                 },
                 child: Column(
                   children: [
-                    Text("6",style: AppTextStyleSU.regular18(AppColors.primaryText),),
+                    Text(
+                      "6",
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    ),
                     8.verticalSpace,
                     Row(
                       children: [
-                        SvgPicture.asset(ImagePath.homeBottomIcon,
+                        SvgPicture.asset(
+                          ImagePath.homeBottomIcon,
                           height: 16,
                           width: 16,
                           colorFilter: const ColorFilter.mode(
@@ -244,10 +293,15 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                         4.horizontalSpace,
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
-                          child: Text("Properties",style: AppTextStyleSU.regular16(AppColors.lightText),),
-                        )
+                          child: Text(
+                            "Properties",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.lightText,
+                            ),
+                          ),
+                        ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -266,7 +320,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.fieldBorderColor)
+        border: Border.all(color: AppColors.fieldBorderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,45 +330,63 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
           ),
           24.verticalSpace,
-            // Image Card
-         Expanded(
-           child: SingleChildScrollView(
-             padding: EdgeInsets.only(bottom: 24),
-             child: Column(
-               children: [
-                 isShowVideo ? Container(
-                   height: 297.h,
-                   child: VideoPlayerScreen(),
-                 ) : ClipRRect(
-                   borderRadius: BorderRadius.circular(14),
-                   child: GestureDetector(
-                     onTap: () {
-                       Navigator.push(context, MaterialPageRoute(builder: (context) => VideoDetailsView(),));
-                     },
-                     child: Image.asset(ImagePath.ownerVideoImage, height: 297, width: double.infinity, fit: BoxFit.cover),
-                   ),
-                 ),
+          // Image Card
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.only(bottom: 24),
+              child: Column(
+                children: [
+                  isShowVideo
+                      ? Container(height: 297.h, child: VideoPlayerScreen())
+                      : ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => VideoDetailsView(),
+                              ),
+                            );
+                          },
+                          child: Image.asset(
+                            ImagePath.ownerVideoImage,
+                            height: 297,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
 
-                 const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-                 Text(
-                   "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment.",
-                   style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.4),
-                 ),
-                 16.verticalSpace,
-                 Text(
-                   "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.",
-                   style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.4),
-                 ),
-                 16.verticalSpace,
-                 Text(
-                   "My ideal roommate would be someone who is considerate, responsible, and easygoing—someone who understands the importance of keeping common areas tidy and who communicates openly. I believe a good roommate relationship is built on trust, respect, and the little things that make daily life smoother for both people.",
-                   style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.4),
-                 ),
-               ],
-             ),
-           ),
-         )
+                  Text(
+                    "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment.",
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                      textHeight: 1.4,
+                    ),
+                  ),
+                  16.verticalSpace,
+                  Text(
+                    "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.",
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                      textHeight: 1.4,
+                    ),
+                  ),
+                  16.verticalSpace,
+                  Text(
+                    "My ideal roommate would be someone who is considerate, responsible, and easygoing—someone who understands the importance of keeping common areas tidy and who communicates openly. I believe a good roommate relationship is built on trust, respect, and the little things that make daily life smoother for both people.",
+                    style: AppTextStyleSU.regular16(
+                      AppColors.primaryText,
+                      textHeight: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -325,18 +397,20 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
   // ------------------------------------------------------------
   Widget _buildReviewsTab() {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 24,horizontal: 8),
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.fieldBorderColor)
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.fieldBorderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            children:  [
-              Text("Reviews",
-                  style:  AppTextStyleSU.semiBold18(AppColors.primaryText)),
+            children: [
+              Text(
+                "Reviews",
+                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+              ),
               Spacer(),
               Icon(Icons.star, color: AppColors.primaryText),
               Icon(Icons.star, color: AppColors.primaryText),
@@ -347,72 +421,95 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
           ),
 
           16.verticalSpace,
-          Expanded(child: SingleChildScrollView(
-            padding: EdgeInsets.only(bottom: 24),
-            child: Column(children: [
-            _reviewItem(
-              name: "James C",
-              avatar: ImagePath.ownerTempImage2,
-              text:
-              "“John took great care of the property and was easy to communicate with. Very reliable and low-maintenance tenant.”",
-            ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.only(bottom: 24),
+              child: Column(
+                children: [
+                  _reviewItem(
+                    name: "James C",
+                    avatar: ImagePath.ownerTempImage2,
+                    text:
+                        "“John took great care of the property and was easy to communicate with. Very reliable and low-maintenance tenant.”",
+                  ),
 
-            _reviewItem(
-              name: "Olivia B",
-              avatar: ImagePath.ownerTempImage3,
-              text: "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-            ),
+                  _reviewItem(
+                    name: "Olivia B",
+                    avatar: ImagePath.ownerTempImage3,
+                    text:
+                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                  ),
 
-            _reviewItem(
-              name: "James C",
-              avatar: ImagePath.profileImage1,
-              text: "John took great care of the property...",
-            ),
+                  _reviewItem(
+                    name: "James C",
+                    avatar: ImagePath.profileImage1,
+                    text: "John took great care of the property...",
+                  ),
 
-            _reviewItem(
-              name: "Olivia B",
-              avatar: ImagePath.ownerTempImage2,
-              text: "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                  _reviewItem(
+                    name: "Olivia B",
+                    avatar: ImagePath.ownerTempImage2,
+                    text:
+                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                  ),
+                  _reviewItem(
+                    name: "James C",
+                    avatar: ImagePath.ownerTempImage3,
+                    text:
+                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                  ),
+                  if (showMore)
+                    _reviewItem(
+                      name: "James C",
+                      avatar: ImagePath.ownerTempImage2,
+                      text: "John took great care of the property...",
+                    ),
+                  if (showMore)
+                    _reviewItem(
+                      name: "Olivia B",
+                      avatar: ImagePath.ownerTempImage3,
+                      text:
+                          "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                    ),
+                  if (showMore)
+                    _reviewItem(
+                      name: "James C",
+                      avatar: ImagePath.profileImage1,
+                      text:
+                          "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                    ),
+                  AppCommonTextButton(
+                    width: double.infinity,
+                    fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                    text: showMore ? "Show Less" : "Show More",
+                    onPressed: () {
+                      setState(() {
+                        showMore = !showMore;
+                      });
+                    },
+                  ),
+                ],
+              ),
             ),
-            _reviewItem(
-              name: "James C",
-              avatar: ImagePath.ownerTempImage3,
-              text: "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-            ),
-            if(showMore)
-            _reviewItem(
-              name: "James C",
-              avatar: ImagePath.ownerTempImage2,
-              text: "John took great care of the property...",
-            ),
-              if(showMore)
-            _reviewItem(
-              name: "Olivia B",
-              avatar: ImagePath.ownerTempImage3,
-              text: "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-            ),
-              if(showMore)
-            _reviewItem(
-              name: "James C",
-              avatar: ImagePath.profileImage1,
-              text: "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
-            ),
-              AppCommonTextButton(width: double.infinity,fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),text: showMore ? "Show Less" : "Show More", onPressed: () {
-                setState(() {
-                  showMore = !showMore;
-                });
-              },)
-          ],),))
+          ),
         ],
       ),
     );
   }
 
   bool showMore = false;
-  Widget _reviewItem({required String name, required String avatar, required String text}) {
+
+  Widget _reviewItem({
+    required String name,
+    required String avatar,
+    required String text,
+  }) {
     return GestureDetector(
       onTap: () {
-        showDialog(context: context, builder: (context) => ReviewDialogWidget(avatar: avatar),);
+        showDialog(
+          context: context,
+          builder: (context) => ReviewDialogWidget(avatar: avatar),
+        );
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 16),
@@ -446,19 +543,25 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                   ),
                 ),
               ],
-            ), const SizedBox(width: 12),
+            ),
+            const SizedBox(width: 12),
             Expanded(
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(name,
-                        style: AppTextStyleSU.regular18(AppColors.primaryText)),
+                    Text(
+                      name,
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    ),
                     16.horizontalSpace,
                     Text(
                       text,
-                      style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 1.29),
+                      style: AppTextStyleSU.regular14(
+                        AppColors.subTextColor,
+                        textHeight: 1.29,
+                      ),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -499,7 +602,10 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                     _menuItem("Calls", ImagePath.callIcon),
                     _menuItem("Events", ImagePath.ownerCalenderIcon),
                     _menuItem("Payments", ImagePath.paymentsIcon),
-                    _menuItem("Documents & media", ImagePath.documentAndMediaIcon),
+                    _menuItem(
+                      "Documents & media",
+                      ImagePath.documentAndMediaIcon,
+                    ),
                     _menuItem("Mute", ImagePath.muteIcon),
                     _menuItem("Share profile", ImagePath.shareIcon),
                     Container(
@@ -542,11 +648,23 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                       ),
                     ),
                     InkWell(
-                      onTap: () {
-                        NavigationService.goBack;
+                      onTap: () async {
+                        Navigator.of(context).pop();
+                        final result = await Navigator.of(context).pushNamed(
+                          AppRoutes.reportUserView,
+                          arguments: const ReportUserArgs(
+                            userName: _profiledUserName,
+                          ),
+                        );
+                        if (result == true && mounted) {
+                          setState(() => _isReported = true);
+                        }
                       },
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
                         child: Row(
                           children: [
                             SvgPicture.asset(
@@ -554,14 +672,41 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                               width: 20,
                               height: 22,
                               fit: BoxFit.fill,
-                              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
                             ),
                             8.horizontalSpace,
-                            Text("Report", style: AppTextStyleSU.regular16(AppColors.errorColor)),
+                            Text(
+                              "Report",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.errorColor,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                    )
+                    ),
+                    if (_isReported)
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          setState(() => _isReported = false);
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                "Unblock",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.primaryText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),

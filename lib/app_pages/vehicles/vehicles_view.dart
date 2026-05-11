@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/vehicles/cubit/vehicles_cubit.dart';
 import 'package:rypm_app/app_pages/vehicles/cubit/vehicles_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -32,6 +33,17 @@ class _VehiclesViewState extends State<VehiclesView> {
   final FocusNode vehicleModelFocusNode = FocusNode();
   final FocusNode vehicleLicensePlateFocusNode = FocusNode();
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        vehicleModelFocusNode.hasFocus ||
+        vehicleLicensePlateFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final MaskTextInputFormatter licensePlateFormatter = MaskTextInputFormatter(
     mask: '#### ###',
     filter: {"#": RegExp(r'[0-9a-zA-Z]')},
@@ -42,6 +54,8 @@ class _VehiclesViewState extends State<VehiclesView> {
     super.initState();
     // Apply formatter to any existing text in the license plate controller
     _applyLicensePlateFormatting();
+    vehicleModelFocusNode.addListener(_updateKeyboardVisibility);
+    vehicleLicensePlateFocusNode.addListener(_updateKeyboardVisibility);
   }
 
   void _goToNextStep() {
@@ -124,6 +138,8 @@ class _VehiclesViewState extends State<VehiclesView> {
     makeSearchController.dispose();
 
     // Dispose FocusNodes
+    vehicleModelFocusNode.removeListener(_updateKeyboardVisibility);
+    vehicleLicensePlateFocusNode.removeListener(_updateKeyboardVisibility);
     vehicleModelFocusNode.dispose();
     vehicleLicensePlateFocusNode.dispose();
 
@@ -755,6 +771,14 @@ class _VehiclesViewState extends State<VehiclesView> {
                 ),
               ),
               16.verticalSpace,
+              if (_isKeyboardVisible)
+                KeyboardToolbar(
+                  focusNodes: [
+                    vehicleModelFocusNode,
+                    vehicleLicensePlateFocusNode,
+                  ],
+                )
+              else
               BlocBuilder<VehiclesCubit, VehiclesState>(
                 builder: (context, state) {
                   return Padding(

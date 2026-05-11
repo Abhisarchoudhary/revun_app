@@ -13,6 +13,7 @@ import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.
 import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -40,13 +41,30 @@ class RecoveryPhoneScreen extends StatefulWidget {
 class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
   final TextEditingController _recoveryPhoneController =
       TextEditingController();
+  final FocusNode _recoveryPhoneFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
   );
 
   @override
+  void initState() {
+    super.initState();
+    _recoveryPhoneFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _recoveryPhoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
   void dispose() {
+    _recoveryPhoneFocusNode.removeListener(_onFocusChanged);
+    _recoveryPhoneFocusNode.dispose();
     _recoveryPhoneController.dispose();
     super.dispose();
   }
@@ -339,6 +357,9 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                               autovalidateMode:
                                   AutovalidateMode.onUserInteraction,
                               controller: _recoveryPhoneController,
+                              focusNode: _recoveryPhoneFocusNode,
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) => _onContinue(),
                               inputFormatters: [phoneMaskFormatter],
                               disableLengthCheck: true,
                               showDropdownIcon: false,
@@ -495,7 +516,12 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                     ),
                   ],
                   const Spacer(),
-                  if (state.recoveryPhoneEnabled &&
+                  if (_isKeyboardVisible)
+                    KeyboardToolbar(
+                      focusNodes: [_recoveryPhoneFocusNode],
+                      onDone: _onContinue,
+                    )
+                  else if (state.recoveryPhoneEnabled &&
                       state.recoveryPhoneNumberFromApi == null)
                     SizedBox(
                       width: double.infinity,

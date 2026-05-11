@@ -1,7 +1,8 @@
 part of '../current_residence_view3.dart';
 
 class LivingWithFamilyFriendsWidget extends StatefulWidget {
-  const LivingWithFamilyFriendsWidget({super.key});
+  final ValueChanged<FocusNode>? onFocusNodeReady;
+  const LivingWithFamilyFriendsWidget({super.key, this.onFocusNodeReady});
 
   @override
   State<LivingWithFamilyFriendsWidget> createState() =>
@@ -11,11 +12,15 @@ class LivingWithFamilyFriendsWidget extends StatefulWidget {
 class _LivingWithFamilyFriendsWidgetState
     extends State<LivingWithFamilyFriendsWidget> {
   final TextEditingController rentAmountController = TextEditingController();
+  final FocusNode rentAmountFocusNode = FocusNode();
   bool _isUserTyping = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodeReady?.call(rentAmountFocusNode);
+    });
     // Initialize controller with auto-filled value
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final state = context.read<CurrentResidenceCubit>().state;
@@ -52,6 +57,7 @@ class _LivingWithFamilyFriendsWidgetState
   @override
   void dispose() {
     rentAmountController.dispose();
+    rentAmountFocusNode.dispose();
     super.dispose();
   }
 
@@ -144,6 +150,7 @@ class _LivingWithFamilyFriendsWidgetState
             // 12.verticalSpace,
             MyAccountTextField(
               controller: rentAmountController,
+              focusNode: rentAmountFocusNode,
               labelWidget: RichText(
                 text: TextSpan(
                   text: "Current rent",

@@ -13,7 +13,8 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/text_field_storage.dart';
 
 class PriceSectionWidget extends StatefulWidget {
-  const PriceSectionWidget({super.key});
+  final ValueChanged<List<FocusNode>>? onFocusNodesReady;
+  const PriceSectionWidget({super.key, this.onFocusNodesReady});
 
   @override
   State<PriceSectionWidget> createState() => _PriceSectionWidgetState();
@@ -26,6 +27,9 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
   late TextEditingController _minController;
   late TextEditingController _maxController;
 
+  final FocusNode _minFocusNode = FocusNode();
+  final FocusNode _maxFocusNode = FocusNode();
+
   Timer? _minDebounce;
   Timer? _maxDebounce;
 
@@ -37,6 +41,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
 
     // Initialize Cubit values
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodesReady?.call([_minFocusNode, _maxFocusNode]);
       context.read<RentalPreferencesCubit>().updatePriceRange(
         minAllowed,
         maxAllowed,
@@ -48,6 +53,8 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
   void dispose() {
     _minController.dispose();
     _maxController.dispose();
+    _minFocusNode.dispose();
+    _maxFocusNode.dispose();
     _minDebounce?.cancel();
     _maxDebounce?.cancel();
     super.dispose();
@@ -186,6 +193,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                             width: 50,
                             child: TextField(
                               controller: _minController,
+                              focusNode: _minFocusNode,
                               maxLength: 5,
                               keyboardType: TextInputType.number,
                               textAlign: TextAlign.start,
@@ -251,6 +259,7 @@ class _PriceSectionWidgetState extends State<PriceSectionWidget> {
                             width: 60,
                             child: TextField(
                               controller: _maxController,
+                              focusNode: _maxFocusNode,
                               maxLength: 5,
                               keyboardType: TextInputType.number,
                               textAlign: TextAlign.start,

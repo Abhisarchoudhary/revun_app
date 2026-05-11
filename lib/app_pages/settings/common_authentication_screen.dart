@@ -6,6 +6,7 @@ import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
 import 'package:rypm_app/app_pages/settings/cubit/validate_password_state.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -35,6 +36,8 @@ class AuthenticationScreen extends StatefulWidget {
 class _AuthenticationScreenState extends State<AuthenticationScreen> {
   bool _isPasswordVisible = false;
   final TextEditingController _passwordController = TextEditingController();
+  final FocusNode _passwordFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
 
   @override
@@ -43,10 +46,20 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
     _passwordController.addListener(() {
       setState(() {});
     });
+    _passwordFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _passwordFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
+    _passwordFocusNode.removeListener(_onFocusChanged);
+    _passwordFocusNode.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -98,6 +111,9 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       ),
                       child: TextFormField(
                         controller: _passwordController,
+                        focusNode: _passwordFocusNode,
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _handleVerify(),
                         obscureText: !_isPasswordVisible,
                         style: const TextStyle(
                           fontSize: 16,
@@ -170,28 +186,34 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       ),
                     ),
                     const Spacer(),
-                    BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
-                      builder: (context, state) {
-                        print(
-                          'state.isPasswordLoading----- ${state.isPasswordLoading}',
-                        );
-                        return Padding(
-                          padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
-                          child: AppCommonButton(
-                            text: 'Verify',
-                            onPressed: _handleVerify,
-                            isDisabled:
-                                state.isPasswordLoading ||
-                                _passwordController.text.isEmpty,
-                            // isDisabled: state.errorMessage != null,
-                            isLoading: state.isPasswordLoading,
-                            height: 50.h,
-                            width: double.infinity,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                        );
-                      },
-                    ),
+                    if (_isKeyboardVisible)
+                      KeyboardToolbar(
+                        focusNodes: [_passwordFocusNode],
+                        onDone: _handleVerify,
+                      )
+                    else
+                      BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
+                        builder: (context, state) {
+                          print(
+                            'state.isPasswordLoading----- ${state.isPasswordLoading}',
+                          );
+                          return Padding(
+                            padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
+                            child: AppCommonButton(
+                              text: 'Verify',
+                              onPressed: _handleVerify,
+                              isDisabled:
+                                  state.isPasswordLoading ||
+                                  _passwordController.text.isEmpty,
+                              // isDisabled: state.errorMessage != null,
+                              isLoading: state.isPasswordLoading,
+                              height: 50.h,
+                              width: double.infinity,
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                          );
+                        },
+                      ),
                   ],
                 );
               },

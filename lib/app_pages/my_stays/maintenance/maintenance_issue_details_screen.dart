@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -20,6 +21,8 @@ class _MaintenanceIssueDetailsScreenState
     extends State<MaintenanceIssueDetailsScreen> {
   final TextEditingController _descriptionController = TextEditingController();
   final ValueNotifier<int> _charCount = ValueNotifier<int>(0);
+  final FocusNode _descriptionFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
@@ -27,12 +30,22 @@ class _MaintenanceIssueDetailsScreenState
     _descriptionController.addListener(() {
       _charCount.value = _descriptionController.text.length;
     });
+    _descriptionFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _descriptionFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
     _descriptionController.dispose();
     _charCount.dispose();
+    _descriptionFocusNode.removeListener(_onFocusChanged);
+    _descriptionFocusNode.dispose();
     super.dispose();
   }
 
@@ -40,6 +53,7 @@ class _MaintenanceIssueDetailsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "New Request"),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
@@ -64,22 +78,33 @@ class _MaintenanceIssueDetailsScreenState
           },
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: _buildTitle(),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                24.verticalSpace,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: _buildTitle(),
+                ),
+                24.verticalSpace,
+                _buildHeroImage(),
+                16.verticalSpace,
+                _buildDescriptionSection(),
+                24.verticalSpace,
+              ],
             ),
-            24.verticalSpace,
-            _buildHeroImage(),
-            16.verticalSpace,
-            _buildDescriptionSection(),
-            24.verticalSpace,
-          ],
-        ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_descriptionFocusNode]),
+            ),
+        ],
       ),
     );
   }
@@ -144,6 +169,7 @@ class _MaintenanceIssueDetailsScreenState
             children: [
               TextField(
                 controller: _descriptionController,
+                focusNode: _descriptionFocusNode,
                 maxLines: 5,
                 maxLength: 500,
                 buildCounter:

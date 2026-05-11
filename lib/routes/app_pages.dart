@@ -126,6 +126,8 @@ import 'package:rypm_app/app_pages/personal_information/personal_information_vie
 import 'package:rypm_app/app_pages/pets/pets_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photos_and_videos_view.dart';
+import 'package:rypm_app/app_pages/agent_profile_view/report_user_view.dart';
+import 'package:rypm_app/app_pages/profile/my_qr_code_view.dart';
 import 'package:rypm_app/app_pages/profile/profile_view.dart';
 import 'package:rypm_app/app_pages/profile/view_profile_view.dart';
 import 'package:rypm_app/app_pages/properties/properties_view.dart';
@@ -1392,6 +1394,19 @@ abstract class AppPages {
       case AppRoutes.settingsPage:
         return MaterialPageRoute(
           builder: (_) => SettingsPage(),
+          settings: settings,
+        );
+      case AppRoutes.myQrCodeView:
+        return MaterialPageRoute(
+          builder: (_) => const MyQrCodeView(),
+          settings: settings,
+        );
+      case AppRoutes.reportUserView:
+        final args = settings.arguments as ReportUserArgs?;
+        return MaterialPageRoute(
+          builder: (_) => ReportUserView(
+            userName: args?.userName ?? 'Andres H',
+          ),
           settings: settings,
         );
       case AppRoutes.notificationPage:

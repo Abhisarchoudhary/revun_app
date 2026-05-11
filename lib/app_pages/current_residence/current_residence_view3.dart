@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_sta
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -30,6 +31,27 @@ class CurrentResidenceView3 extends StatefulWidget {
 
 class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
   bool _hasSuccessfullyAutoFilled = false;
+  bool _isKeyboardVisible = false;
+  FocusNode? _rentFocusNode;
+
+  void _onRentFocusNodeReady(FocusNode node) {
+    _rentFocusNode?.removeListener(_onFocusChanged);
+    _rentFocusNode = node;
+    node.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _rentFocusNode?.hasFocus ?? false;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    _rentFocusNode?.removeListener(_onFocusChanged);
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -241,10 +263,12 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                           case 'Rented':
                             return RentingWidget(
                               key: const ValueKey('rented_widget'),
+                              onFocusNodeReady: _onRentFocusNodeReady,
                             );
                           case 'Owned – with mortgage':
                             return OwnedWithMortgageWidget(
                               key: const ValueKey('owned_mortgage_widget'),
+                              onFocusNodeReady: _onRentFocusNodeReady,
                             );
                           case 'Owned – mortgage-Free':
                             return OwnedMortgageFreeWidget(
@@ -253,6 +277,7 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                           case 'Living with family/ friends':
                             return LivingWithFamilyFriendsWidget(
                               key: const ValueKey('family_widget'),
+                              onFocusNodeReady: _onRentFocusNodeReady,
                             );
                           case 'Shelter':
                             return ShelterWidget(
@@ -268,6 +293,9 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   ],
                 ),
               ),
+              if (_isKeyboardVisible && _rentFocusNode != null)
+                KeyboardToolbar(focusNodes: [_rentFocusNode!])
+              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(

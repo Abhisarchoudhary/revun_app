@@ -4,12 +4,14 @@ class Step3SourceOfIncomeView extends StatefulWidget {
   final bool showStepIndicator;
   final VoidCallback? onPrevious;
   final VoidCallback? onComplete;
+  final ValueChanged<List<FocusNode>>? onFocusNodesReady;
 
   const Step3SourceOfIncomeView({
     super.key,
     this.showStepIndicator = true,
     this.onPrevious,
     this.onComplete,
+    this.onFocusNodesReady,
   });
 
   @override
@@ -45,6 +47,17 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodesReady?.call([
+        employerFocusNode,
+        managerNameFocusNode,
+        phoneFocusNode,
+        emailFocusNode,
+        businessRegFocusNode,
+        programRefFocusNode,
+        studentIdFocusNode,
+      ]);
+    });
     // Initialize controllers with existing values if available
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _updateControllersWithData();

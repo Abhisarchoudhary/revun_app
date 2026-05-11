@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetants_sourceincome_s
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
+import '../../../../common_widget/keyboard_toolbar.dart';
 import '../../../../common_widget/step_indicator.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../theme/app_colors.dart';
@@ -47,6 +48,19 @@ class _AddTetantsStep3SourceOfIncomeViewState
   late FocusNode _phoneFocusNode;
   late FocusNode _emailFocusNode;
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _employerFocusNode.hasFocus ||
+        _managerNameFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
@@ -61,6 +75,11 @@ class _AddTetantsStep3SourceOfIncomeViewState
     _managerNameFocusNode = FocusNode();
     _phoneFocusNode = FocusNode();
     _emailFocusNode = FocusNode();
+
+    _employerFocusNode.addListener(_updateKeyboardVisibility);
+    _managerNameFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
 
     // Initialize controllers with existing values if available
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -85,6 +104,10 @@ class _AddTetantsStep3SourceOfIncomeViewState
     phoneController.dispose();
 
     // Dispose FocusNode controllers
+    _employerFocusNode.removeListener(_updateKeyboardVisibility);
+    _managerNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
     _employerFocusNode.dispose();
     _managerNameFocusNode.dispose();
     _phoneFocusNode.dispose();
@@ -129,6 +152,16 @@ class _AddTetantsStep3SourceOfIncomeViewState
               ),
             ),
             16.verticalSpace,
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [
+                  _employerFocusNode,
+                  _managerNameFocusNode,
+                  _phoneFocusNode,
+                  _emailFocusNode,
+                ],
+              )
+            else
             // Navigation buttons
             Row(
               children: [

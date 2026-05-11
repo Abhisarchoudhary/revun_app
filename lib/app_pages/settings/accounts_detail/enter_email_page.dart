@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail
 import 'package:rypm_app/app_pages/settings/accounts_detail/otp_context.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -20,9 +21,26 @@ class EnterEmailPage extends StatefulWidget {
 
 class _EnterEmailPageState extends State<EnterEmailPage> {
   final TextEditingController emailController = TextEditingController();
+  final FocusNode _emailFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   @override
   void dispose() {
+    _emailFocusNode.removeListener(_onFocusChanged);
+    _emailFocusNode.dispose();
     emailController.dispose();
     super.dispose();
   }
@@ -83,8 +101,11 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
                 8.verticalSpace,
                 TextField(
                   controller: emailController,
+                  focusNode: _emailFocusNode,
                   maxLines: 1,
                   keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => _handleVerify(),
                   decoration: InputDecoration(
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -106,17 +127,23 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
                   ),
                 ),
                 const Spacer(),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
-                  child: AppCommonButtonContainer(
-                    text: 'Verify',
-                    onPressed: _handleVerify,
-                    isDisabled: state.isSendOtpLoading,
-                    isLoading: state.isSendOtpLoading,
-                    height: 50.h,
-                    borderRadius: BorderRadius.circular(16.r),
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [_emailFocusNode],
+                    onDone: _handleVerify,
+                  )
+                else
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
+                    child: AppCommonButtonContainer(
+                      text: 'Verify',
+                      onPressed: _handleVerify,
+                      isDisabled: state.isSendOtpLoading,
+                      isLoading: state.isSendOtpLoading,
+                      height: 50.h,
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
                   ),
-                ),
               ],
             );
           },

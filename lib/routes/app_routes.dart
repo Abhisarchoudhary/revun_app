@@ -61,6 +61,8 @@ abstract class AppRoutes {
   static const faceVerificationView = '/face_verification_view';
   static const youAreVerifiedView = '/you_are_verified_view';
   static const profileView = '/profile_view';
+  static const myQrCodeView = '/my_qr_code_view';
+  static const reportUserView = '/report_user_view';
   static const sourceOfIncomeView = '/source_of_income_view';
 
   static const sourceOfIncomeView2 = '/source_of_income_view2';

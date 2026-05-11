@@ -496,14 +496,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   ) {
     return InkWell(
       onTap: () {
+        Navigator.pop(context);
         if (title == "Documents Vault") {
-          Navigator.pop(context);
           NavigationService.navigateTo(AppRoutes.documentsView);
         } else if (title == "View profile as User") {
-          Navigator.pop(context);
           NavigationService.navigateTo(AppRoutes.viewProfileAsUserView);
+        } else {
+          NavigationService.navigateTo(AppRoutes.myQrCodeView);
         }
-        print("Tapped → $title");
       },
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),

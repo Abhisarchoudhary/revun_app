@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:blur/blur.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +9,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
 import 'package:rypm_app/app_pages/schedule_tour/event_pin_view.dart';
 import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
@@ -21,8 +19,9 @@ import 'package:rypm_app/app_pages/your_tour/widgets/task_list_widget.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
+import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -31,7 +30,6 @@ import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:share_plus/share_plus.dart';
 
 part 'widgets/calendar_map_widget.dart';
 part 'widgets/empty_tour_list_widget.dart';
@@ -120,6 +118,11 @@ class _YourTourViewState extends State<YourTourView> {
   Widget build(BuildContext context) {
     final isFilterEnable =
         fromDateController.text.isEmpty || toDateController.text.isEmpty;
+    final bool isListEmpty = context.select<YourTourCubit, bool>((c) {
+      final tours = c.state.tourAndTaskResponse?.data?.tours ?? [];
+      final tasks = c.state.tourAndTaskResponse?.data?.tasks ?? [];
+      return tours.isEmpty && tasks.isEmpty;
+    });
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
     );
@@ -199,27 +202,68 @@ class _YourTourViewState extends State<YourTourView> {
                     16.horizontalSpace,
                   ]
                   : [
-                    GestureDetector(
-                      onTap: () {
-                        NavigationService.navigateTo(
-                          AppRoutes.consultationView,
+                    BlocBuilder<YourTourCubit, YourTourState>(
+                      builder: (context, state) {
+                        return ValueListenableBuilder<int>(
+                          valueListenable: _pastEventsState,
+                          builder: (context, pastState, _) {
+                        final showPast = pastState == 2;
+                        final List<Map<String, dynamic>> combinedList =
+                            _getCombinedTourTaskList(state);
+                        final now = DateTime.now();
+                        final today = DateTime(now.year, now.month, now.day);
+                        final displayList =
+                            combinedList.where((item) {
+                              final date = item['date'] as DateTime;
+                              return showPast ||
+                                  !DateTime(
+                                date.year,
+                                date.month,
+                                date.day,
+                              ).isBefore(today);
+                            }).toList();
+                        final bool isEmpty = displayList.isEmpty;
+                        return Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                if (isEmpty) return;
+                                NavigationService.navigateTo(
+                                  AppRoutes.consultationView,
+                                );
+                              },
+                              child: SvgIcon(
+                                assetPath: ImagePath.mapAdd,
+                                height: 48.h,
+                                width: 48.w,
+                                color:
+                                    isEmpty
+                                        ? AppColors.disableButtonTextColor
+                                        : null,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                if (isEmpty) return;
+                                setState(() => isShowFilter = true);
+                              },
+                              child: SvgIcon(
+                                assetPath: ImagePath.mapFilter,
+                                height: 48.h,
+                                width: 48.w,
+                                color:
+                                    isEmpty
+                                        ? AppColors.disableButtonTextColor
+                                        : null,
+                              ),
+                            ),
+                            6.horizontalSpace,
+                          ],
+                        );
+                          },
                         );
                       },
-                      child: SvgIcon(
-                        assetPath: ImagePath.mapAdd,
-                        height: 48.h,
-                        width: 48.w,
-                      ),
                     ),
-                    GestureDetector(
-                      onTap: () => setState(() => isShowFilter = true),
-                      child: SvgIcon(
-                        assetPath: ImagePath.mapFilter,
-                        height: 48.h,
-                        width: 48.w,
-                      ),
-                    ),
-                    6.horizontalSpace,
                   ],
         ),
         body: BlocBuilder<YourTourCubit, YourTourState>(
@@ -433,9 +477,8 @@ class _YourTourViewState extends State<YourTourView> {
                                 displayList.isEmpty;
                             final int tourCount =
                                 showStatusWidget ? 0 : displayList.length;
-                            // +3 = explore header, horizontal list, bottom spacer
                             final int totalCount =
-                                (showStatusWidget ? 1 : tourCount) + 3;
+                                showStatusWidget ? 1 : tourCount;
 
                             return Column(
                               children: [
@@ -470,69 +513,8 @@ class _YourTourViewState extends State<YourTourView> {
                                     controller: _sheetScrollController,
                                     itemCount: totalCount,
                                     itemBuilder: (context, index) {
-                                      // Reversed list layout (bottom → top visually):
-                                      // index 0 = spacer (bottom)
-                                      // index 1 = horizontal property list
-                                      // index 2 = "Explore More Units" header
-                                      // index 3+ = tour items (reversed mapping to displayList)
-
-                                      // Trailing items (at bottom of reversed list)
-                                      if (index == 0) {
-                                        return 42.verticalSpace;
-                                      }
-                                      if (index == 1) {
-                                        return SizedBox(
-                                          height: 338.h,
-                                          child: ListView.separated(
-                                            scrollDirection: Axis.horizontal,
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 16.w,
-                                            ),
-                                            itemBuilder: (context, i) {
-                                              var property =
-                                                  context
-                                                      .read<MapCubit>()
-                                                      .state
-                                                      .propertiesModel
-                                                      ?.data?[i];
-                                              return ExploreMoreUnitWidget(
-                                                property: property,
-                                              );
-                                            },
-                                            separatorBuilder:
-                                                (context, i) =>
-                                                    10.horizontalSpace,
-                                            itemCount:
-                                                context
-                                                    .read<MapCubit>()
-                                                    .state
-                                                    .propertiesModel
-                                                    ?.data
-                                                    ?.length ??
-                                                0,
-                                          ),
-                                        );
-                                      }
-                                      if (index == 2) {
-                                        return SizedBox(
-                                          height: 50.h,
-                                          child: Row(
-                                            children: [
-                                              16.horizontalSpace,
-                                              Text(
-                                                "Explore More Units",
-                                                style:
-                                                    AppTextStyleSU.semiBold20(
-                                                      AppColors.primaryColor,
-                                                    ),
-                                              ),
-                                            ],
-                                          ),
-                                        );
-                                      }
-
                                       // Status widget (loading / login / empty)
-                                      final contentIndex = index - 3;
+                                      final contentIndex = index;
                                       if (showStatusWidget &&
                                           contentIndex == 0) {
                                         final decoration = BoxDecoration(
@@ -542,14 +524,7 @@ class _YourTourViewState extends State<YourTourView> {
                                           ),
                                         );
                                         if (state.isLoading) {
-                                          return Container(
-                                            decoration: decoration,
-                                            child: const Center(
-                                              child: CircularProgressIndicator(
-                                                color: AppColors.primaryColor,
-                                              ),
-                                            ),
-                                          );
+                                          return const SizedBox.shrink();
                                         }
                                         if (token == null || token!.isEmpty) {
                                           return Container(
@@ -558,6 +533,7 @@ class _YourTourViewState extends State<YourTourView> {
                                           );
                                         }
                                         return Container(
+                                          height: getScreenHeight() - 145,
                                           decoration: decoration,
                                           child: _EmptyTourListWidget(),
                                         );
@@ -585,55 +561,69 @@ class _YourTourViewState extends State<YourTourView> {
                     ),
                   ],
                 ),
-                Positioned(
-                  bottom: 16.h,
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(16.r),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-                      child: InkResponse(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => TourMapView(),
-                            ),
-                          );
-                        },
-                        child: Container(
-                          height: 48.h,
-                          width: 96.w,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 12.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withOpacity(.3),
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(16.r),
-                              topRight: Radius.circular(16.r),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              SvgIcon(
-                                assetPath: ImagePath.searchMapIcon,
-                                color: Colors.white,
+                if (!isListEmpty)
+                  Positioned(
+                    bottom: 16.h,
+                    child: ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(16.r),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                        child: InkResponse(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => TourMapView(),
                               ),
-                              8.horizontalSpace,
-                              Text(
-                                "Map",
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.textWhiteColor,
+                            );
+                          },
+                          child: Container(
+                            height: 48.h,
+                            width: 96.w,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                              vertical: 12.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor.withOpacity(.3),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(16.r),
+                                topRight: Radius.circular(16.r),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                SvgIcon(
+                                  assetPath: ImagePath.searchMapIcon,
+                                  color: Colors.white,
                                 ),
-                              ),
-                            ],
+                                8.horizontalSpace,
+                                Text(
+                                  "Map",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.textWhiteColor,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
+                if (state.isLoading)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: Center(
+                        child: LoadingIndicator(
+                          color: AppColors.primaryColor,
+                          width: 40,
+                          height: 40,
+                          radius: 16,
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             );
           },
@@ -823,7 +813,10 @@ class _YourTourViewState extends State<YourTourView> {
             text: 'Everything, ',
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
-              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Scheduled',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
             ],
           ),
         ),
@@ -844,7 +837,10 @@ class _YourTourViewState extends State<YourTourView> {
             text: 'See ',
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
-              TextSpan(text: 'Events', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Events',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
               TextSpan(text: ' on the Map'),
             ],
           ),
@@ -866,7 +862,10 @@ class _YourTourViewState extends State<YourTourView> {
             text: 'Navigate',
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
-              TextSpan(text: ' the Best Route', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: ' the Best Route',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -887,7 +886,10 @@ class _YourTourViewState extends State<YourTourView> {
             text: 'Safety',
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
-              TextSpan(text: ' Tools, Built In', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: ' Tools, Built In',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -908,7 +910,10 @@ class _YourTourViewState extends State<YourTourView> {
             text: 'Start Your Tour ',
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
-              TextSpan(text: 'Safely', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Safely',
+                style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+              ),
             ],
           ),
         ),
@@ -942,155 +947,6 @@ class _YourTourViewState extends State<YourTourView> {
       ),
     ];
   }
-}
-
-class ExploreMoreUnitWidget extends StatelessWidget {
-  const ExploreMoreUnitWidget({super.key, required this.property});
-
-  final PropertiesListData? property;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        NavigationService.navigateTo(
-          AppRoutes.propertyDetailsView,
-          arguments: {"id": property?.id},
-        );
-      },
-      child: Container(
-        height: 338.h,
-        width: 338.w,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.r),
-          image: DecorationImage(
-            image:
-                property?.thumbnailUrl != null
-                    ? NetworkImage(property!.thumbnailUrl!)
-                    : AssetImage(getShuffledImages().first) as ImageProvider,
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: InkWell(
-                    onTap: () {
-                      SharePlus.instance.share(
-                        ShareParams(text: "http://google.com"),
-                      );
-                    },
-                    child: SizedBox(height: 40.h, width: 40.w).blurred(
-                      blur: 4,
-                      borderRadius: BorderRadius.circular(50.r),
-                      blurColor: AppColors.primaryColor,
-                      colorOpacity: 0.3,
-                      overlay: Center(
-                        child: SvgPicture.asset(
-                          ImagePath.propertyShareIcon,
-                          height: 14.h,
-                          width: 24.w,
-                          colorFilter: const ColorFilter.mode(
-                            AppColors.textWhiteColor,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 64.h, width: double.infinity).blurred(
-              blur: 7.1,
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(16.r),
-                bottomRight: Radius.circular(16.r),
-              ),
-              blurColor: AppColors.primaryColor,
-              colorOpacity: 0.3,
-              overlay: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          '\$${property?.price?.addCommas ?? "0"}',
-                          style: AppTextStyleSU.semiBold18(
-                            AppColors.textWhiteColor,
-                          ),
-                        ),
-                        Spacer(),
-                        SvgIcon(
-                          assetPath: ImagePath.newBedIcon,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        3.horizontalSpace,
-                        Text(
-                          property?.bedrooms ?? "2",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.textWhiteColor,
-                          ),
-                        ),
-                        SvgIcon(
-                          assetPath: ImagePath.newBathIcon,
-                          height: 24.h,
-                          width: 24.w,
-                        ),
-                        3.horizontalSpace,
-                        Text(
-                          property?.bathrooms ?? "2",
-                          style: AppTextStyleSU.regular14(
-                            AppColors.textWhiteColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                    4.verticalSpace,
-                    Row(
-                      children: [
-                        SvgIcon(
-                          assetPath: ImagePath.mapOutlinePinIcon,
-                          height: 16.h,
-                          width: 16.w,
-                          color: AppColors.textWhiteColor,
-                        ),
-                        4.horizontalSpace,
-                        Expanded(
-                          child: Text(
-                            property?.address ?? 'Property Location',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyleSU.regular16(
-                              AppColors.textWhiteColor,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-extension on num? {
-  get addCommas =>
-      this == null ? null : NumberFormat('#,##0', 'en_US').format(this);
 }
 
 class DateSectionOffset {

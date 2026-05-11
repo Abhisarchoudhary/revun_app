@@ -1,7 +1,8 @@
 part of '../current_residence_view3.dart';
 
 class RentingWidget extends StatefulWidget {
-  const RentingWidget({super.key});
+  final ValueChanged<FocusNode>? onFocusNodeReady;
+  const RentingWidget({super.key, this.onFocusNodeReady});
 
   @override
   State<RentingWidget> createState() => _RentingWidgetState();
@@ -9,6 +10,7 @@ class RentingWidget extends StatefulWidget {
 
 class _RentingWidgetState extends State<RentingWidget> {
   final TextEditingController rentAmountController = TextEditingController();
+  final FocusNode rentAmountFocusNode = FocusNode();
   bool _isUserTyping = false;
 
   // Helper function to format number with commas
@@ -44,6 +46,9 @@ class _RentingWidgetState extends State<RentingWidget> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodeReady?.call(rentAmountFocusNode);
+    });
     // Initialize controller with auto-filled value
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final state = context.read<CurrentResidenceCubit>().state;
@@ -85,6 +90,7 @@ class _RentingWidgetState extends State<RentingWidget> {
   @override
   void dispose() {
     rentAmountController.dispose();
+    rentAmountFocusNode.dispose();
     super.dispose();
   }
 
@@ -178,6 +184,7 @@ class _RentingWidgetState extends State<RentingWidget> {
             // 12.verticalSpace,
             MyAccountTextField(
               controller: rentAmountController,
+              focusNode: rentAmountFocusNode,
               labelText: "Current rent",
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,

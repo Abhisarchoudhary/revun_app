@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_dialog.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 
 import '../../common_widget/app_common_button.dart';
 import '../../common_widget/app_textfield.dart';
@@ -28,18 +29,34 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
   String currentOtp = '';
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final FocusNode emailFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
     context.read<AuthCubit>().onLoginPasswordChanged("");
     context.read<AuthCubit>().onLoginEmailChanged("");
+    emailFocusNode.addListener(_updateKeyboardVisibility);
+    passwordFocusNode.addListener(_updateKeyboardVisibility);
     super.initState();
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = emailFocusNode.hasFocus || passwordFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
+    passwordFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.dispose();
+    passwordFocusNode.dispose();
     super.dispose();
   }
 
@@ -52,7 +69,9 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
         titleText: '',
       ),
       resizeToAvoidBottomInset: true,
-      body: Padding(
+      body: Stack(
+        children: [
+          Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SingleChildScrollView(
           child: ConstrainedBox(
@@ -124,6 +143,13 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
 
                               focusedColor: AppColors.lightText,
                               controller: emailController,
+                              focusNode: emailFocusNode,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) {
+                                FocusScope.of(
+                                  context,
+                                ).requestFocus(passwordFocusNode);
+                              },
                               hintStyle: AppTextStyleSU.regular16(
                                 AppColors.lightText,
                               ),
@@ -174,7 +200,11 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                                   passwordController.text.isNotEmpty;
                               return AppTextField(
                                 controller: passwordController,
-
+                                focusNode: passwordFocusNode,
+                                textInputAction: TextInputAction.done,
+                                onSubmitted: (_) {
+                                  FocusScope.of(context).unfocus();
+                                },
                                 borderColor:
                                     hasValue
                                         ? AppColors.lightText
@@ -347,6 +377,17 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
             ),
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [emailFocusNode, passwordFocusNode],
+              ),
+            ),
+        ],
       ),
     );
   }

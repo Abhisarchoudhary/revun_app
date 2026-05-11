@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -33,6 +34,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
   String? _selectedFeature;
   final TextEditingController _featureDetailController =
       TextEditingController();
+  final FocusNode _featureDetailFocusNode = FocusNode();
   final List<String> _featureOptions = [
     'Property search',
     'Roommate search & management',
@@ -45,12 +47,34 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
 
   // Step 3
   final TextEditingController _improvementController = TextEditingController();
+  final FocusNode _improvementFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
 
   // Step 4
   double _recommendationScore = 3.0; // Default middle value
 
   @override
+  void initState() {
+    super.initState();
+    _featureDetailFocusNode.addListener(_updateKeyboardVisibility);
+    _improvementFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _featureDetailFocusNode.hasFocus || _improvementFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
   void dispose() {
+    _featureDetailFocusNode.removeListener(_updateKeyboardVisibility);
+    _improvementFocusNode.removeListener(_updateKeyboardVisibility);
+    _featureDetailFocusNode.dispose();
+    _improvementFocusNode.dispose();
     _pageController.dispose();
     _featureDetailController.dispose();
     _improvementController.dispose();
@@ -127,13 +151,21 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
             ),
 
             // --- BOTTOM BAR SECTION ---
-            Container(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // End/Submit Button
-                  AppCommonOutlineButton(
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [
+                  _featureDetailFocusNode,
+                  _improvementFocusNode,
+                ],
+              )
+            else
+              Container(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // End/Submit Button
+                    AppCommonOutlineButton(
                     width: double.infinity,
                     height: 50,
                     borderRadius: BorderRadius.circular(12),
@@ -470,6 +502,8 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
             // Optional Text Input
             TextField(
               controller: _featureDetailController,
+              focusNode: _featureDetailFocusNode,
+              textInputAction: TextInputAction.done,
               maxLines: 4,
               decoration: InputDecoration(
                 hintText: 'Add more details (optional)',
@@ -525,6 +559,8 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
 
             TextField(
               controller: _improvementController,
+              focusNode: _improvementFocusNode,
+              textInputAction: TextInputAction.done,
               maxLines: 3,
               decoration: InputDecoration(
                 hintText: 'Specific features, design, services,...',

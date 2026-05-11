@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/roomates/widgets/price.dart';
 import 'package:rypm_app/app_pages/roomates/widgets/property_type.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -29,11 +30,59 @@ class PropertyPreferencesPage extends StatefulWidget {
 }
 
 class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
+  bool _isKeyboardVisible = false;
+  List<FocusNode> _locationNodes = const [];
+  List<FocusNode> _priceNodes = const [];
+
+  void _onLocationNodesReady(List<FocusNode> nodes) {
+    for (final n in _locationNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    _locationNodes = nodes;
+    for (final n in _locationNodes) {
+      n.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onPriceNodesReady(List<FocusNode> nodes) {
+    for (final n in _priceNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    _priceNodes = nodes;
+    for (final n in _priceNodes) {
+      n.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onFocusChanged() {
+    final visible =
+        _locationNodes.any((n) => n.hasFocus) ||
+            _priceNodes.any((n) => n.hasFocus);
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final n in _locationNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    for (final n in _priceNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final allNodes = [..._locationNodes, ..._priceNodes];
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Property Preferences"),
-      body: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
+      body: Stack(
+        children: [
+          BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -41,13 +90,13 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 24.verticalSpace,
-                PropertyLocationWidget(),
+                PropertyLocationWidget(onFocusNodesReady: _onLocationNodesReady),
                 24.verticalSpace,
                 24.verticalSpace,
                 // Property Type Section
                 PreferencesTypeSectionWidget(),
                 24.verticalSpace,
-                PropertyPriceWidget(),
+                PropertyPriceWidget(onFocusNodesReady: _onPriceNodesReady),
                 16.verticalSpace,
 
                 // Validation message
@@ -55,6 +104,15 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
             ),
           );
         },
+      ),
+          if (_isKeyboardVisible && allNodes.isNotEmpty)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: allNodes),
+            ),
+        ],
       ),
       bottomNavigationBar: BlocBuilder<
         RoommateProfileCubit,

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/api/api_service/tenant_account_service.dart';
 import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -21,6 +22,10 @@ class ChangePasswordScreen extends StatefulWidget {
 class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final TextEditingController _newPassCtrl = TextEditingController();
   final TextEditingController _confirmPassCtrl = TextEditingController();
+
+  final FocusNode _newPassFocusNode = FocusNode();
+  final FocusNode _confirmPassFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   bool _obscureNew = true;
   bool _obscureConfirm = true;
@@ -40,10 +45,24 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     super.initState();
     _newPassCtrl.addListener(_validatePassword);
     _confirmPassCtrl.addListener(() => setState(() {}));
+    _newPassFocusNode.addListener(_updateKeyboardVisibility);
+    _confirmPassFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _newPassFocusNode.hasFocus || _confirmPassFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
+    _newPassFocusNode.removeListener(_updateKeyboardVisibility);
+    _confirmPassFocusNode.removeListener(_updateKeyboardVisibility);
+    _newPassFocusNode.dispose();
+    _confirmPassFocusNode.dispose();
     _newPassCtrl.dispose();
     _confirmPassCtrl.dispose();
     super.dispose();
@@ -150,6 +169,11 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     controller: _newPassCtrl,
                     obscure: _obscureNew,
                     onToggle: () => setState(() => _obscureNew = !_obscureNew),
+                    focusNode: _newPassFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) {
+                      FocusScope.of(context).requestFocus(_confirmPassFocusNode);
+                    },
                   ),
 
                   12.verticalSpace,
@@ -183,50 +207,61 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     onToggle:
                         () =>
                             setState(() => _obscureConfirm = !_obscureConfirm),
+                    focusNode: _confirmPassFocusNode,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _submit(),
                   ),
                 ],
               ),
             ),
           ),
 
-          Padding(
-            padding: EdgeInsets.all(24.w),
-            child: SizedBox(
-              width: double.infinity,
-              height: 52.h,
-              child: ElevatedButton(
-                onPressed: _isFormValid && !_isSubmitting ? _submit : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryColor,
-                  disabledBackgroundColor: AppColors.lightGrayBorderColor,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16.r),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [_newPassFocusNode, _confirmPassFocusNode],
+              onDone: () {
+                if (_isFormValid && !_isSubmitting) _submit();
+              },
+            )
+          else
+            Padding(
+              padding: EdgeInsets.all(24.w),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52.h,
+                child: ElevatedButton(
+                  onPressed: _isFormValid && !_isSubmitting ? _submit : null,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryColor,
+                    disabledBackgroundColor: AppColors.lightGrayBorderColor,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
                   ),
-                ),
-                child:
-                    _isSubmitting
-                        ? SizedBox(
-                          width: 20.w,
-                          height: 20.w,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              AppColors.textWhiteColor,
+                  child:
+                      _isSubmitting
+                          ? SizedBox(
+                            width: 20.w,
+                            height: 20.w,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                AppColors.textWhiteColor,
+                              ),
+                            ),
+                          )
+                          : Text(
+                            'Set new password',
+                            style: AppTextStyleSU.semiBold16(
+                              _isFormValid
+                                  ? AppColors.textWhiteColor
+                                  : AppColors.buttonDisabledColor,
                             ),
                           ),
-                        )
-                        : Text(
-                          'Set new password',
-                          style: AppTextStyleSU.semiBold16(
-                            _isFormValid
-                                ? AppColors.textWhiteColor
-                                : AppColors.buttonDisabledColor,
-                          ),
-                        ),
+                ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -238,9 +273,15 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     required TextEditingController controller,
     required bool obscure,
     required VoidCallback onToggle,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    ValueChanged<String>? onSubmitted,
   }) {
     return TextField(
       controller: controller,
+      focusNode: focusNode,
+      textInputAction: textInputAction,
+      onSubmitted: onSubmitted,
       obscureText: obscure,
       // Use bold, larger dots for password
       style:

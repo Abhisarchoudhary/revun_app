@@ -9,7 +9,9 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/text_field_storage.dart';
 
 class PropertyPriceWidget extends StatefulWidget {
-  const PropertyPriceWidget({super.key});
+  final ValueChanged<List<FocusNode>>? onFocusNodesReady;
+
+  const PropertyPriceWidget({super.key, this.onFocusNodesReady});
 
   @override
   State<PropertyPriceWidget> createState() => _PriceSectionWidgetState();
@@ -24,6 +26,11 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        widget.onFocusNodesReady?.call([_minPriceFocusNode, _maxPriceFocusNode]);
+      }
+    });
     // _loadStoredValues();
   }
 

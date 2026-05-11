@@ -12,6 +12,7 @@ import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/cubit
 import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -37,6 +38,8 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
   final ImagePicker _picker = ImagePicker();
   final List<_TicketAttachment> _attachments = [];
   final TextEditingController _descriptionController = TextEditingController();
+  final FocusNode _descriptionFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   static const List<String> _issueTypes = [
     "App technical glitches or login errors",
@@ -50,7 +53,22 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _descriptionFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _descriptionFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
   void dispose() {
+    _descriptionFocusNode.removeListener(_onFocusChanged);
+    _descriptionFocusNode.dispose();
     _descriptionController.dispose();
     super.dispose();
   }
@@ -300,6 +318,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
                     children: [
                       TextField(
                         controller: _descriptionController,
+                        focusNode: _descriptionFocusNode,
                         maxLines: 4,
 
                         style: AppTextStyleSU.regular18(AppColors.primaryColor),
@@ -476,7 +495,10 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
           ),
 
           // Submit Button
-          BlocConsumer<SupportTicketCubit, SupportTicketState>(
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_descriptionFocusNode])
+          else
+            BlocConsumer<SupportTicketCubit, SupportTicketState>(
             listener: (context, state) {
               if (state.errorMessage != null &&
                   state.errorMessage!.isNotEmpty) {

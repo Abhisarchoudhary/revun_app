@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -17,12 +18,36 @@ class OfferAdditionalNotes extends StatefulWidget {
 
 class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
   TextEditingController notesController = TextEditingController();
+  final FocusNode _notesFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _notesFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _notesFocusNode.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    _notesFocusNode.removeListener(_onFocusChanged);
+    _notesFocusNode.dispose();
+    notesController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final hasValue = notesController.text.isNotEmpty;
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         titleText: "Offer to Lease",
@@ -84,7 +109,9 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
+      body: Stack(
+        children: [
+          SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,6 +160,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                 ),
                 child: TextField(
                   controller: notesController,
+                  focusNode: _notesFocusNode,
                   maxLines: null,
                   expands: true,
                   textAlignVertical: TextAlignVertical.top,
@@ -159,6 +187,15 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
             ),
           ],
         ),
+      ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_notesFocusNode]),
+            ),
+        ],
       ),
     );
   }

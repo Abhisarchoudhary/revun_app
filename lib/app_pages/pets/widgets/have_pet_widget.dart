@@ -2,7 +2,8 @@ part of '../pets_view.dart';
 
 class HavePetWidget extends StatefulWidget {
   final VoidCallback? onSubmit;
-  const HavePetWidget({super.key, this.onSubmit});
+  final ValueChanged<List<FocusNode>>? onFocusNodesReady;
+  const HavePetWidget({super.key, this.onSubmit, this.onFocusNodesReady});
 
   @override
   State<HavePetWidget> createState() => _HavePetWidgetState();
@@ -22,6 +23,13 @@ class _HavePetWidgetState extends State<HavePetWidget> {
   void initState() {
     // context.read<PetsCubit>().init();
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodesReady?.call([
+        petBreedFocusNode,
+        petOtherTypeFocusNode,
+        petWeightFocusNode,
+      ]);
+    });
   }
 
   // Add controller synchronization method

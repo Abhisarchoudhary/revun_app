@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/chat/cubit/create_contact/create_contact_stat
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -43,6 +44,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
   final FocusNode _firstNameFocus = FocusNode();
   final FocusNode _lastNameFocus = FocusNode();
   final FocusNode _phoneFocus = FocusNode();
+  bool _isKeyboardVisible = false;
 
   final _phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
@@ -50,7 +52,28 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    _firstNameFocus.addListener(_updateKeyboardVisibility);
+    _lastNameFocus.addListener(_updateKeyboardVisibility);
+    _phoneFocus.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocus.hasFocus ||
+        _lastNameFocus.hasFocus ||
+        _phoneFocus.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
   void dispose() {
+    _firstNameFocus.removeListener(_updateKeyboardVisibility);
+    _lastNameFocus.removeListener(_updateKeyboardVisibility);
+    _phoneFocus.removeListener(_updateKeyboardVisibility);
     _firstNameController.dispose();
     _lastNameController.dispose();
     _phoneController.dispose();
@@ -143,8 +166,15 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
                   ],
                 ),
               ),
-              _buildAddContactButton(state),
-              24.verticalSpace,
+              if (_isKeyboardVisible)
+                KeyboardToolbar(
+                  focusNodes: [_firstNameFocus, _lastNameFocus, _phoneFocus],
+                  onDone: _handleAddContact,
+                )
+              else ...[
+                _buildAddContactButton(state),
+                24.verticalSpace,
+              ],
             ],
           );
         },
@@ -190,6 +220,8 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
       autovalidateMode: AutovalidateMode.onUserInteraction,
       controller: _phoneController,
       focusNode: _phoneFocus,
+      textInputAction: TextInputAction.done,
+      onSubmitted: (_) => _handleAddContact(),
       inputFormatters: [_phoneMaskFormatter],
       disableLengthCheck: true,
       showDropdownIcon: false,

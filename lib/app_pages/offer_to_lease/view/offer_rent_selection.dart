@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/property_details/cubit/property_detail_cubit.
 import 'package:rypm_app/app_pages/property_details/cubit/property_detail_state.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
@@ -24,12 +25,29 @@ class OfferRentSelection extends StatefulWidget {
 class _OfferRentSelectionState extends State<OfferRentSelection> {
   final TextEditingController priceController = TextEditingController();
   final NumberFormat _moneyFormat = NumberFormat("#,##0.##");
+  final FocusNode _priceFocusNode = FocusNode();
   bool _initialized = false;
+  bool _isKeyboardVisible = false;
 
   String _formatMoney(num value) => "\$${_moneyFormat.format(value)}";
 
   @override
+  void initState() {
+    super.initState();
+    _priceFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _priceFocusNode.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
   void dispose() {
+    _priceFocusNode.removeListener(_onFocusChanged);
+    _priceFocusNode.dispose();
     priceController.dispose();
     super.dispose();
   }
@@ -50,7 +68,9 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
             titleText: "Offer to lease",
             iconHeight: 40,
           ),
-          bottomNavigationBar: SafeArea(
+          bottomNavigationBar: _isKeyboardVisible
+              ? KeyboardToolbar(focusNodes: [_priceFocusNode])
+              : SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -128,7 +148,9 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                     ),
                     labelSpace: 16.verticalSpace,
                     hintText: price != null ? _formatMoney(price) : "\$1,650",
-                    textInputAction: TextInputAction.next,
+                    focusNode: _priceFocusNode,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => FocusScope.of(context).unfocus(),
                     keyboardType: TextInputType.number,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,

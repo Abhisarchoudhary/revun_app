@@ -1,7 +1,8 @@
 part of '../current_residence_view3.dart';
 
 class OwnedWithMortgageWidget extends StatefulWidget {
-  const OwnedWithMortgageWidget({super.key});
+  final ValueChanged<FocusNode>? onFocusNodeReady;
+  const OwnedWithMortgageWidget({super.key, this.onFocusNodeReady});
 
   @override
   State<OwnedWithMortgageWidget> createState() =>
@@ -10,11 +11,15 @@ class OwnedWithMortgageWidget extends StatefulWidget {
 
 class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
   final TextEditingController rentAmountController = TextEditingController();
+  final FocusNode rentAmountFocusNode = FocusNode();
   bool _isUserTyping = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodeReady?.call(rentAmountFocusNode);
+    });
     // Initialize controller with auto-filled value
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final state = context.read<CurrentResidenceCubit>().state;
@@ -51,6 +56,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
   @override
   void dispose() {
     rentAmountController.dispose();
+    rentAmountFocusNode.dispose();
     super.dispose();
   }
 
@@ -142,6 +148,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
             // 12.verticalSpace,
             MyAccountTextField(
               controller: rentAmountController,
+              focusNode: rentAmountFocusNode,
               labelText: "Current rent",
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,

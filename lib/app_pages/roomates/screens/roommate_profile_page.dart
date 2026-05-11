@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/personal_information/personal_information_vie
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -43,6 +44,7 @@ class _RoommateProfilePageState extends State<RoommateProfilePage> {
   final FocusNode _firstNameFocusNode = FocusNode();
   final FocusNode _middleNameFocusNode = FocusNode();
   final FocusNode _surnameFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   // Flag to track if auto-fill has been done
   bool _hasAutoFilled = false;
@@ -53,6 +55,19 @@ class _RoommateProfilePageState extends State<RoommateProfilePage> {
   initState() {
     super.initState();
     getData();
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.addListener(_updateKeyboardVisibility);
+    _surnameFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _middleNameFocusNode.hasFocus ||
+        _surnameFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   Future<void> getData() async {
@@ -178,6 +193,9 @@ class _RoommateProfilePageState extends State<RoommateProfilePage> {
     _dateOfBirthController.dispose();
 
     // Dispose focus nodes
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _surnameFocusNode.removeListener(_updateKeyboardVisibility);
     _firstNameFocusNode.dispose();
     _middleNameFocusNode.dispose();
     _surnameFocusNode.dispose();
@@ -199,6 +217,16 @@ class _RoommateProfilePageState extends State<RoommateProfilePage> {
         builder: (context, state) {
           final cubit = context.read<RoommateProfileCubit>();
           final isValid = cubit.isFormValid;
+
+          if (_isKeyboardVisible) {
+            return KeyboardToolbar(
+              focusNodes: [
+                _firstNameFocusNode,
+                _middleNameFocusNode,
+                _surnameFocusNode,
+              ],
+            );
+          }
 
           return Padding(
             padding: EdgeInsets.all(16.w),

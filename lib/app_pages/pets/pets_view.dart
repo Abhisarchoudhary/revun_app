@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:rypm_app/app_pages/pets/cubit/pets_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -26,11 +27,38 @@ class PetsView extends StatefulWidget {
 
 class _PetsViewState extends State<PetsView> {
   bool _showSecondPage = false;
+  bool _isKeyboardVisible = false;
+  List<FocusNode> _havePetFocusNodes = const [];
 
   @override
   void initState() {
     // context.read<PetsCubit>().init();
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    for (final node in _havePetFocusNodes) {
+      node.removeListener(_onFocusChanged);
+    }
+    super.dispose();
+  }
+
+  void _onFocusNodesReady(List<FocusNode> nodes) {
+    for (final node in _havePetFocusNodes) {
+      node.removeListener(_onFocusChanged);
+    }
+    _havePetFocusNodes = nodes;
+    for (final node in _havePetFocusNodes) {
+      node.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onFocusChanged() {
+    final visible = _havePetFocusNodes.any((n) => n.hasFocus);
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
   }
 
   @override
@@ -318,10 +346,13 @@ class _PetsViewState extends State<PetsView> {
 
                     24.verticalSpace,
                     // Show the existing pet details form
-                    HavePetWidget(),
+                    HavePetWidget(onFocusNodesReady: _onFocusNodesReady),
                   ],
                 ),
               ),
+              if (_isKeyboardVisible && _havePetFocusNodes.isNotEmpty)
+                KeyboardToolbar(focusNodes: _havePetFocusNodes)
+              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(

@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:rypm_app/app_pages/auth/services/social_services.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_dialog.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
 
 import '../../common_widget/app_common_button.dart';
@@ -30,11 +31,29 @@ class SignUpEmailView extends StatefulWidget {
 class _SignUpEmailViewState extends State<SignUpEmailView> {
   String currentOtp = '';
   final TextEditingController emailController = TextEditingController();
+  final FocusNode emailFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   @override
   void initState() {
     context.read<AuthCubit>().onEmailChanged("");
+    emailFocusNode.addListener(_updateKeyboardVisibility);
     super.initState();
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.dispose();
+    super.dispose();
   }
 
   @override
@@ -46,7 +65,9 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
         titleText: '',
       ),
       resizeToAvoidBottomInset: true,
-      body: Padding(
+      body: Stack(
+        children: [
+          Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: SingleChildScrollView(
           child: ConstrainedBox(
@@ -97,6 +118,11 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                         child: AppTextField(
                           focusedColor: AppColors.lightText,
                           controller: emailController,
+                          focusNode: emailFocusNode,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) {
+                            FocusScope.of(context).unfocus();
+                          },
                           hintText: '',
                           hintStyle: AppTextStyleSU.regular16(
                             AppColors.lightText,
@@ -371,6 +397,15 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
             ),
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [emailFocusNode]),
+            ),
+        ],
       ),
     );
   }

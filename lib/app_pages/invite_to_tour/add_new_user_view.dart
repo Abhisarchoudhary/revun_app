@@ -6,6 +6,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_textfield.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -24,10 +25,17 @@ class _AddNewUserViewState extends State<AddNewUserView> {
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
 
+  final _firstNameFocusNode = FocusNode();
+  final _lastNameFocusNode = FocusNode();
+  final _phoneFocusNode = FocusNode();
+  final _emailFocusNode = FocusNode();
+
   final _phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
   );
+
+  bool _isKeyboardVisible = false;
 
   bool get _isFormValid =>
       _firstNameController.text.isNotEmpty &&
@@ -42,9 +50,25 @@ class _AddNewUserViewState extends State<AddNewUserView> {
     _lastNameController.addListener(_onFieldChanged);
     _phoneController.addListener(_onFieldChanged);
     _emailController.addListener(_onFieldChanged);
+
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
   }
 
   void _onFieldChanged() => setState(() {});
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _lastNameFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   @override
   void dispose() {
@@ -52,6 +76,14 @@ class _AddNewUserViewState extends State<AddNewUserView> {
     _lastNameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _firstNameFocusNode.dispose();
+    _lastNameFocusNode.dispose();
+    _phoneFocusNode.dispose();
+    _emailFocusNode.dispose();
     super.dispose();
   }
 
@@ -74,6 +106,11 @@ class _AddNewUserViewState extends State<AddNewUserView> {
                       label: 'First name',
                       child: AppTextField(
                         controller: _firstNameController,
+                        focusNode: _firstNameFocusNode,
+                        textInputAction: TextInputAction.next,
+                        onSubmitted: (_) => FocusScope.of(
+                          context,
+                        ).requestFocus(_lastNameFocusNode),
                         textCapitalization: TextCapitalization.words,
                         borderColor: AppColors.fieldBorderColor,
                         focusedColor: AppColors.fieldBorderColor,
@@ -84,6 +121,11 @@ class _AddNewUserViewState extends State<AddNewUserView> {
                       label: 'Last name',
                       child: AppTextField(
                         controller: _lastNameController,
+                        focusNode: _lastNameFocusNode,
+                        textInputAction: TextInputAction.next,
+                        onSubmitted: (_) => FocusScope.of(
+                          context,
+                        ).requestFocus(_phoneFocusNode),
                         textCapitalization: TextCapitalization.words,
                         borderColor: AppColors.fieldBorderColor,
                         focusedColor: AppColors.fieldBorderColor,
@@ -99,6 +141,9 @@ class _AddNewUserViewState extends State<AddNewUserView> {
                       label: 'Email Address',
                       child: AppTextField(
                         controller: _emailController,
+                        focusNode: _emailFocusNode,
+                        textInputAction: TextInputAction.done,
+                        onSubmitted: (_) => FocusScope.of(context).unfocus(),
                         keyboardType: TextInputType.emailAddress,
                         borderColor: AppColors.fieldBorderColor,
                         focusedColor: AppColors.fieldBorderColor,
@@ -109,7 +154,17 @@ class _AddNewUserViewState extends State<AddNewUserView> {
               ),
             ),
           ),
-          _buildSubmitButton(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _firstNameFocusNode,
+                _lastNameFocusNode,
+                _phoneFocusNode,
+                _emailFocusNode,
+              ],
+            )
+          else
+            _buildSubmitButton(),
         ],
       ),
     );
@@ -169,6 +224,10 @@ class _AddNewUserViewState extends State<AddNewUserView> {
       ),
       autovalidateMode: AutovalidateMode.disabled,
       controller: _phoneController,
+      focusNode: _phoneFocusNode,
+      textInputAction: TextInputAction.next,
+      onSubmitted: (_) =>
+          FocusScope.of(context).requestFocus(_emailFocusNode),
       inputFormatters: [_phoneMaskFormatter],
       disableLengthCheck: true,
       showDropdownIcon: false,

@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -21,10 +22,37 @@ class UtilitiesInfoPage extends StatefulWidget {
 }
 
 class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
+  final Map<int, FocusNode> _focusNodes = {};
+  bool _isKeyboardVisible = false;
+
+  FocusNode _getFocusNode(int index) {
+    return _focusNodes.putIfAbsent(index, () {
+      final node = FocusNode();
+      node.addListener(_updateKeyboardVisibility);
+      return node;
+    });
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _focusNodes.values.any((n) => n.hasFocus);
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     context.read<AddPropertyCubit>().initializeUtilitiesInfo();
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    for (final node in _focusNodes.values) {
+      node.removeListener(_updateKeyboardVisibility);
+      node.dispose();
+    }
+    super.dispose();
   }
 
   @override
@@ -206,7 +234,12 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                   ),
                 ),
               ),
-              _buildBottomSection(context, isFormValid),
+              if (_isKeyboardVisible)
+                KeyboardToolbar(
+                  focusNodes: _focusNodes.values.toList(),
+                )
+              else
+                _buildBottomSection(context, isFormValid),
             ],
           );
         },
@@ -347,6 +380,8 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                         Expanded(
                           child: TextField(
                             controller: item.controller,
+                            focusNode: _getFocusNode(index),
+                            textInputAction: TextInputAction.done,
                             keyboardType: TextInputType.number,
                             textAlign: TextAlign.center,
                             decoration: InputDecoration(

@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -27,16 +28,44 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
+  final FocusNode firstNameFocusNode = FocusNode();
   final FocusNode lastNameFocusNode = FocusNode();
   final FocusNode emailFocusNode = FocusNode();
   final FocusNode phoneFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        firstNameFocusNode.hasFocus ||
+        lastNameFocusNode.hasFocus ||
+        phoneFocusNode.hasFocus ||
+        emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
   );
+
+  @override
+  void initState() {
+    super.initState();
+    firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    lastNameFocusNode.addListener(_updateKeyboardVisibility);
+    phoneFocusNode.addListener(_updateKeyboardVisibility);
+    emailFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
   @override
   void dispose() {
+    firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    lastNameFocusNode.removeListener(_updateKeyboardVisibility);
+    phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
+    firstNameFocusNode.dispose();
     lastNameFocusNode.dispose();
     emailFocusNode.dispose();
     phoneFocusNode.dispose();
@@ -276,6 +305,8 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                   12.verticalSpace,
                                   MyAccountTextField(
                                     controller: firstNameController,
+                                    focusNode: firstNameFocusNode,
+                                    textInputAction: TextInputAction.next,
                                     onSubmitted: (p0) {
                                       lastNameFocusNode.requestFocus();
                                     },
@@ -305,6 +336,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                   MyAccountTextField(
                                     focusNode: lastNameFocusNode,
                                     controller: lastNameController,
+                                    textInputAction: TextInputAction.next,
+                                    onSubmitted: (_) =>
+                                        phoneFocusNode.requestFocus(),
                                     labelText: "Enter last name Here",
                                     labelTextSize: 14.sp,
                                     onChanged: (value) {
@@ -351,6 +385,7 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
 
                             return IntlPhoneField(
                               controller: phoneController,
+                              focusNode: phoneFocusNode,
                               inputFormatters: [phoneMaskFormatter],
                               disableLengthCheck: true,
                               showDropdownIcon: false,
@@ -363,7 +398,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               initialCountryCode: 'CA',
-                              textInputAction: TextInputAction.done,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) =>
+                                  emailFocusNode.requestFocus(),
                               onChanged: (phone) {
                                 context
                                     .read<AddPropertyCubit>()
@@ -399,6 +436,8 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                         12.verticalSpace,
                         MyAccountTextField(
                           controller: emailController,
+                          focusNode: emailFocusNode,
+                          textInputAction: TextInputAction.done,
                           labelText: "Enter email address here",
                           labelTextSize: 14.sp,
                           keyboardType: TextInputType.emailAddress,
@@ -412,6 +451,16 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                     ],
                   ),
                 ),
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [
+                      firstNameFocusNode,
+                      lastNameFocusNode,
+                      phoneFocusNode,
+                      emailFocusNode,
+                    ],
+                  )
+                else
                 Padding(
                   padding: EdgeInsets.only(
                     left: 16.w,

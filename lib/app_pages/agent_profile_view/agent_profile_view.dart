@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/app_pages/agent_profile_view/report_user_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_properties_page.dart';
 import 'package:rypm_app/app_pages/property_details/video_details_view.dart';
 import 'package:rypm_app/app_pages/property_details/widgets/review_dialog_widget.dart';
+import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
@@ -16,6 +18,7 @@ import 'package:rypm_app/utils/svg_icon.dart';
 
 class AgentProfileScreen extends StatefulWidget {
   final bool isReviews;
+
   const AgentProfileScreen({super.key, this.isReviews = false});
 
   @override
@@ -29,6 +32,9 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
 
   bool isShowVideo = false;
   bool isExpanded = false;
+  bool _isReported = false;
+
+  static const String _profiledUserName = 'Andres H';
 
   @override
   void initState() {
@@ -211,16 +217,12 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
           children: [
             Expanded(
               child: InkWell(
-                onTap: () {
-
-                },
+                onTap: () {},
                 child: Column(
                   children: [
                     Text(
                       "4.7",
-                      style: AppTextStyleSU.regular18(
-                        AppColors.primaryText,
-                      ),
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     8.verticalSpace,
                     Row(
@@ -229,10 +231,10 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                       textBaseline: TextBaseline.ideographic,
                       children: [
                         SvgPicture.string(
-                            '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M7.35742 0.987305C7.61541 0.404412 8.38459 0.404412 8.64258 0.987305L10.0498 4.16797C10.3085 4.75291 10.8466 5.1684 11.4824 5.24707L14.8174 5.65918C15.3937 5.73044 15.6939 6.52581 15.2119 6.99121L12.7461 9.36914C12.287 9.81193 12.0868 10.4642 12.2061 11.0908L12.8613 14.5264C12.9939 15.2225 12.3061 15.6348 11.8242 15.3535L8.89355 13.6436C8.33923 13.3199 7.66077 13.3199 7.10645 13.6436L4.17578 15.3535C3.69395 15.6348 3.00606 15.2225 3.13867 14.5264L3.79395 11.0908C3.91315 10.4642 3.71298 9.81193 3.25391 9.36914L0.788086 6.99121C0.306062 6.5258 0.606334 5.73044 1.18262 5.65918L4.51758 5.24707C5.15338 5.1684 5.6915 4.75291 5.9502 4.16797L7.35742 0.987305Z" stroke="#6A7282" stroke-width="1.1"/>
 </svg>
-'''
+''',
                         ),
                         4.horizontalSpace,
                         Padding(
@@ -268,12 +270,12 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SvgPicture.string(
-                          '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        '''<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.75 16.5V6C3.75 3.879 3.75 2.81775 4.40925 2.15925C5.06775 1.5 6.129 1.5 8.25 1.5H9.75C11.871 1.5 12.9323 1.5 13.5908 2.15925C14.25 2.81775 14.25 3.879 14.25 6V16.5H3.75Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M2.25 16.5H15.75M9 3.75V9.75M12 6.75H6M6 8.25V5.25C6 4.00875 6.25875 3.75 7.5 3.75H10.5C11.7412 3.75 12 4.00875 12 5.25V8.25C12 9.49125 11.7412 9.75 10.5 9.75H7.5C6.25875 9.75 6 9.49125 6 8.25Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M6.00502 12.75H5.99902" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
-'''
+''',
                       ),
                       4.horizontalSpace,
                       Padding(
@@ -309,16 +311,14 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                   children: [
                     Text(
                       "6",
-                      style: AppTextStyleSU.regular18(
-                        AppColors.primaryText,
-                      ),
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     8.verticalSpace,
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SvgPicture.string(
-                            '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_30894_1414)">
 <path d="M8.62432 1.56821L14.6407 6.3171C14.7947 6.43842 14.907 6.60473 14.9621 6.79287C15.0171 6.98101 15.0121 7.18163 14.9479 7.36682C14.8836 7.552 14.7631 7.71254 14.6033 7.82609C14.4436 7.93965 14.2523 8.00057 14.0563 8.00038H13.5993V10.4501C13.5993 12.4294 13.5993 13.4198 12.9841 14.0343C12.3695 14.6495 11.3792 14.6495 9.39982 14.6495H6.60019C4.62084 14.6495 3.63047 14.6495 3.01595 14.0343C2.40073 13.4198 2.40073 12.4294 2.40073 10.4501V8.00038H1.94369C1.74766 8.00057 1.55645 7.93965 1.39666 7.82609C1.23687 7.71254 1.11645 7.552 1.05215 7.36682C0.987858 7.18163 0.982886 6.98101 1.03793 6.79287C1.09298 6.60473 1.2053 6.43842 1.35927 6.3171L7.37568 1.56821C7.55353 1.42788 7.77346 1.35156 8 1.35156C8.22654 1.35156 8.44648 1.42788 8.62432 1.56821Z" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M9.74954 14.6494V11.4998C9.74954 10.8454 9.74954 10.5185 9.60886 10.2749C9.51672 10.1153 9.3842 9.98282 9.22461 9.89068C8.98104 9.75 8.65419 9.75 7.99977 9.75C7.34536 9.75 7.0185 9.75 6.77493 9.89068C6.61535 9.98282 6.48282 10.1153 6.39068 10.2749C6.25 10.5185 6.25 10.8454 6.25 11.4998V14.6494" stroke="#6A7282" stroke-linecap="round" stroke-linejoin="round"/>
@@ -329,7 +329,7 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
 </clipPath>
 </defs>
 </svg>
-'''
+''',
                         ),
                         4.horizontalSpace,
                         Padding(
@@ -533,15 +533,23 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                     8.verticalSpace,
                     Row(
                       children: [
-                        SvgPicture.string('''<svg width="21" height="18" viewBox="0 0 21 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        SvgPicture.string(
+                          '''<svg width="21" height="18" viewBox="0 0 21 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M2.13477 6.76367H18.3594C19.3824 6.76391 20.2402 7.65442 20.2402 8.7793V16.9443C20.2402 17.0695 20.1479 17.1445 20.0664 17.1445C19.985 17.1443 19.8936 17.0693 19.8936 16.9443V15.3301H0.600586V16.9443C0.600586 17.0695 0.508217 17.1445 0.426758 17.1445C0.34532 17.1444 0.25293 17.0694 0.25293 16.9443V8.7793C0.25293 7.65427 1.11151 6.76367 2.13477 6.76367ZM0.600586 14.9297H19.6396V14.6758H19.8936V12.6084H0.600586V14.9297Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
 <path d="M3.46765 0.25293H17.0292C17.6122 0.25293 18.1291 0.403283 18.4921 0.631836C18.8585 0.862613 19.036 1.14921 19.036 1.42285V4.81348C19.0327 4.81623 19.0289 4.82104 19.0223 4.8252C18.9869 4.84753 18.9221 4.8691 18.8378 4.86914H15.8671C15.8678 4.85896 15.869 4.84839 15.869 4.83789C15.869 4.68836 15.8416 4.54052 15.785 4.39941H15.786L15.3339 3.26074C15.1767 2.86644 14.8305 2.55723 14.4081 2.34961C13.9827 2.14052 13.4579 2.02344 12.9042 2.02344H7.5907C7.03659 2.02348 6.51214 2.14146 6.08679 2.35059C5.66468 2.55822 5.31866 2.86678 5.16199 3.26074L4.70984 4.39941C4.65341 4.54092 4.62585 4.68909 4.62585 4.83887C4.62586 4.84949 4.62807 4.85983 4.62878 4.87012H1.65906C1.57457 4.87012 1.50997 4.84754 1.47449 4.8252C1.46745 4.82076 1.46321 4.81631 1.45984 4.81348V1.42285C1.45997 1.14893 1.63841 0.862567 2.00476 0.631836C2.36773 0.403282 2.88473 0.25293 3.46765 0.25293Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
 </svg>
-'''),
+''',
+                        ),
                         13.horizontalSpace,
-                        Text("3", style: AppTextStyleSU.regular18(AppColors.primaryColor)),
+                        Text(
+                          "3",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryColor,
+                          ),
+                        ),
                         16.horizontalSpace,
-                        SvgPicture.string('''<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        SvgPicture.string(
+                          '''<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.24109 6.26855C4.4334 6.26855 4.58969 6.42489 4.58972 6.61719C4.58972 6.80952 4.43342 6.96582 4.24109 6.96582C4.04879 6.96579 3.89246 6.8095 3.89246 6.61719C3.89249 6.4249 4.04881 6.26859 4.24109 6.26855Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
 <path d="M4.26282 0.25293C5.11806 0.25293 5.81448 0.949463 5.81458 1.80469C5.81458 2.65999 5.11812 3.35645 4.26282 3.35645C3.40759 3.35635 2.71106 2.65993 2.71106 1.80469C2.71115 0.949521 3.40765 0.253023 4.26282 0.25293Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
 <path d="M8.44666 3.8584C9.63386 3.8584 10.5999 4.82455 10.6 6.01172C10.6 7.199 9.63393 8.16504 8.44666 8.16504C7.25948 8.16491 6.29333 7.19892 6.29333 6.01172C6.29346 4.82462 7.25956 3.85852 8.44666 3.8584Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
@@ -550,9 +558,15 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
 <path d="M1.20312 9.91797H3.35645V11.8184H1.20312C0.678576 11.8183 0.25293 11.3927 0.25293 10.8682C0.252992 10.3436 0.678603 9.91803 1.20312 9.91797Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
 <path d="M3.35388 13.5293V15.0811C3.35388 16.2161 4.27651 17.1394 5.4115 17.1396H9.02185C10.1569 17.1395 11.0795 16.2162 11.0795 15.0811V13.5293H18.9115L18.4467 15.8574C18.2427 16.8769 17.6439 17.7697 16.8402 18.3389L16.5951 18.5117L16.807 18.7246L17.6683 19.5859H18.7279C18.9204 19.586 19.0756 19.742 19.0756 19.9346C19.0754 20.127 18.9203 20.2821 18.7279 20.2822H17.5248C17.4324 20.2822 17.344 20.2459 17.2787 20.1807L16.0365 18.9385L15.9261 18.8291L15.7787 18.877C15.3893 19.0037 14.9832 19.0791 14.5648 19.0791H5.96521C5.54685 19.0791 5.14066 19.0037 4.75134 18.877L4.60291 18.8291L3.25134 20.1807C3.18602 20.2459 3.09763 20.2822 3.00525 20.2822H1.80212C1.60964 20.2822 1.45364 20.127 1.45349 19.9346C1.45349 19.742 1.60955 19.586 1.80212 19.5859H2.86169L3.72302 18.7246L3.93494 18.5117L3.68982 18.3389C2.88613 17.7697 2.28732 16.8769 2.08337 15.8574L1.61853 13.5293H3.35388Z" fill="#001D3D" stroke="#001D3D" stroke-width="0.506757"/>
 </svg>
-'''),
+''',
+                        ),
                         13.horizontalSpace,
-                        Text("2", style: AppTextStyleSU.regular18(AppColors.primaryColor)),
+                        Text(
+                          "2",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.primaryColor,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -674,6 +688,7 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
   }
 
   bool showMore = false;
+
   Widget _reviewItem({
     required String name,
     required String title,
@@ -741,25 +756,21 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                     RichText(
                       text: TextSpan(
                         text: name,
-                        style: AppTextStyleSU.regular16(
-                          AppColors.primaryColor,
-                        ),
+                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
                         children: [
                           TextSpan(
                             text: " ($title)",
                             style: AppTextStyleSU.regular12(
                               AppColors.primaryColor,
                             ),
-                          )
-                        ]
-                      )
+                          ),
+                        ],
+                      ),
                     ),
                     8.verticalSpace,
                     Text(
                       "3 days ago",
-                      style: AppTextStyleSU.regular14(
-                        AppColors.subTextColor,
-                      ),
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ],
                 ),
@@ -844,8 +855,17 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                       ),
                     ),
                     InkWell(
-                      onTap: () {
-                        NavigationService.goBack;
+                      onTap: () async {
+                        Navigator.of(context).pop();
+                        final result = await Navigator.of(context).pushNamed(
+                          AppRoutes.reportUserView,
+                          arguments: const ReportUserArgs(
+                            userName: _profiledUserName,
+                          ),
+                        );
+                        if (result == true && mounted) {
+                          setState(() => _isReported = true);
+                        }
                       },
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -859,7 +879,6 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                               width: 20,
                               height: 22,
                               fit: BoxFit.fill,
-                              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
                             ),
                             8.horizontalSpace,
                             Text(
@@ -872,6 +891,29 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                         ),
                       ),
                     ),
+                    if (_isReported)
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          setState(() => _isReported = false);
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                "Unblock",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.primaryText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),

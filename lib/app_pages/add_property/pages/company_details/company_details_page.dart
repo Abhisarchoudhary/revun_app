@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/company_details/company_location_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -23,6 +24,25 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   late TextEditingController _taxIdController;
   late TextEditingController _websiteController;
   String? _phoneNumber;
+
+  final FocusNode _companyNameFocusNode = FocusNode();
+  final FocusNode _corporationNumberFocusNode = FocusNode();
+  final FocusNode _taxIdFocusNode = FocusNode();
+  final FocusNode _phoneFocusNode = FocusNode();
+  final FocusNode _websiteFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _companyNameFocusNode.hasFocus ||
+        _corporationNumberFocusNode.hasFocus ||
+        _taxIdFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus ||
+        _websiteFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   final maskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
@@ -41,6 +61,11 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     _taxIdController = TextEditingController(text: state?.taxId);
     _websiteController = TextEditingController(text: state?.website);
     _phoneNumber = state?.companyPhoneNumber;
+    _companyNameFocusNode.addListener(_updateKeyboardVisibility);
+    _corporationNumberFocusNode.addListener(_updateKeyboardVisibility);
+    _taxIdFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+    _websiteFocusNode.addListener(_updateKeyboardVisibility);
   }
 
   @override
@@ -49,6 +74,16 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     _corporationNumberController.dispose();
     _taxIdController.dispose();
     _websiteController.dispose();
+    _companyNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _corporationNumberFocusNode.removeListener(_updateKeyboardVisibility);
+    _taxIdFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _websiteFocusNode.removeListener(_updateKeyboardVisibility);
+    _companyNameFocusNode.dispose();
+    _corporationNumberFocusNode.dispose();
+    _taxIdFocusNode.dispose();
+    _phoneFocusNode.dispose();
+    _websiteFocusNode.dispose();
     super.dispose();
   }
 
@@ -90,6 +125,11 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   8.verticalSpace,
                   _buildTextField(
                     controller: _companyNameController,
+                    focusNode: _companyNameFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => FocusScope.of(
+                      context,
+                    ).requestFocus(_corporationNumberFocusNode),
                     hintText: "",
                     onChanged: (_) => setState(() => _updateState()),
                   ),
@@ -98,6 +138,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   8.verticalSpace,
                   _buildTextField(
                     controller: _corporationNumberController,
+                    focusNode: _corporationNumberFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) =>
+                        FocusScope.of(context).requestFocus(_taxIdFocusNode),
                     hintText: "",
                     keyboardType: TextInputType.visiblePassword,
                     onChanged: (_) => setState(() => _updateState()),
@@ -107,6 +151,10 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   8.verticalSpace,
                   _buildTextField(
                     controller: _taxIdController,
+                    focusNode: _taxIdFocusNode,
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) =>
+                        FocusScope.of(context).requestFocus(_phoneFocusNode),
                     hintText: "",
                     keyboardType: TextInputType.visiblePassword,
                     onChanged: (_) => setState(() => _updateState()),
@@ -120,6 +168,8 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                   8.verticalSpace,
                   _buildTextField(
                     controller: _websiteController,
+                    focusNode: _websiteFocusNode,
+                    textInputAction: TextInputAction.done,
                     hintText: "Enter link",
                     suffixIcon: Icon(
                       Icons.link,
@@ -133,7 +183,18 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
               ),
             ),
           ),
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _companyNameFocusNode,
+                _corporationNumberFocusNode,
+                _taxIdFocusNode,
+                _phoneFocusNode,
+                _websiteFocusNode,
+              ],
+            )
+          else
+            _buildBottomSection(),
         ],
       ),
     );
@@ -155,12 +216,18 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
     Widget? suffixIcon,
     Function(String)? onChanged,
     TextInputType? keyboardType,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    Function(String)? onSubmitted,
   }) {
     // Using Container for height constraint but moving decoration to TextField
     return SizedBox(
       height: 50.h,
       child: TextField(
         controller: controller,
+        focusNode: focusNode,
+        textInputAction: textInputAction,
+        onSubmitted: onSubmitted,
         keyboardType: keyboardType,
         style: AppTextStyleSU.regular16(
           AppColors.primaryColor,
@@ -200,6 +267,8 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
 
   Widget _buildPhoneField() {
     return IntlPhoneField(
+      focusNode: _phoneFocusNode,
+      textInputAction: TextInputAction.next,
       initialCountryCode: 'CA',
       disableLengthCheck: true,
       flagsButtonPadding: EdgeInsets.only(left: 10.w),

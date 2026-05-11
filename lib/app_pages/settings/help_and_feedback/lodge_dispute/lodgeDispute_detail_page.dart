@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/crea
 import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/log_dispute_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -33,6 +34,8 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
   String? _selectedUserId;
 
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
   Timer? _searchDebounce;
   final ScrollController _propertyScrollController = ScrollController();
   final ScrollController _tenantScrollController = ScrollController();
@@ -43,13 +46,23 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
     context.read<CreateDisputeCubit>().fetchTenants(reset: true);
     context.read<CreateDisputeCubit>().fetchProperties(reset: true);
     _searchController.addListener(_onSearchChanged);
+    _searchFocusNode.addListener(_onFocusChanged);
     _propertyScrollController.addListener(_onPropertyScroll);
     _tenantScrollController.addListener(_onTenantScroll);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _searchFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
   void dispose() {
     _searchDebounce?.cancel();
+    _searchFocusNode.removeListener(_onFocusChanged);
+    _searchFocusNode.dispose();
     _searchController.dispose();
     _propertyScrollController.dispose();
     _tenantScrollController.dispose();
@@ -246,6 +259,8 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                       const SizedBox(height: 8),
                       TextField(
                         controller: _searchController,
+                        focusNode: _searchFocusNode,
+                        textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
                           hintText: 'Search',
                           hintStyle: AppTextStyleSU.regular16(
@@ -300,30 +315,33 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-                child: AppCommonButtonContainer(
-                  text: "Continue",
-                  onPressed: () {
-                    if (_isFormValid) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder:
-                              (context) => DisputeTimelineScreen(
-                                coreIssue: _selectedCoreIssue!,
-                                propertyId: _selectedPropertyId!,
-                                disputedAgainstId: _selectedUserId!,
-                              ),
-                        ),
-                      );
-                    }
-                  },
-                  isDisabled: !_isFormValid,
-                  height: 50.h,
-                  borderRadius: BorderRadius.circular(16.r),
+              if (_isKeyboardVisible)
+                KeyboardToolbar(focusNodes: [_searchFocusNode])
+              else
+                Padding(
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+                  child: AppCommonButtonContainer(
+                    text: "Continue",
+                    onPressed: () {
+                      if (_isFormValid) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => DisputeTimelineScreen(
+                                  coreIssue: _selectedCoreIssue!,
+                                  propertyId: _selectedPropertyId!,
+                                  disputedAgainstId: _selectedUserId!,
+                                ),
+                          ),
+                        );
+                      }
+                    },
+                    isDisabled: !_isFormValid,
+                    height: 50.h,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
                 ),
-              ),
             ],
           );
         },

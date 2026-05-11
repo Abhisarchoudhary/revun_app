@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/add_property/pages/schedule_tour/schedule_tou
 import 'package:rypm_app/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -43,6 +44,21 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
 
   // Door code input
   final TextEditingController _doorCodeController = TextEditingController();
+  final FocusNode _doorCodeFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _doorCodeFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _doorCodeFocusNode.addListener(_updateKeyboardVisibility);
+  }
 
   String get _appBarTitle {
     return widget.assessmentType == AssessmentType.tenantPlacement
@@ -65,6 +81,8 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
   @override
   void dispose() {
     _doorCodeController.dispose();
+    _doorCodeFocusNode.removeListener(_updateKeyboardVisibility);
+    _doorCodeFocusNode.dispose();
     super.dispose();
   }
 
@@ -102,7 +120,10 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
               ),
             ),
           ),
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_doorCodeFocusNode])
+          else
+            _buildBottomSection(),
         ],
       ),
     );
@@ -330,6 +351,8 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
           ),
           child: TextField(
             controller: _doorCodeController,
+            focusNode: _doorCodeFocusNode,
+            textInputAction: TextInputAction.done,
             keyboardType: TextInputType.number,
             textAlign: TextAlign.left,
             decoration: InputDecoration(

@@ -10,6 +10,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/app_pages/auth/services/social_services.dart';
 import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
@@ -35,6 +36,8 @@ class LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<LoginView> {
   final TextEditingController phoneController = TextEditingController();
+  final FocusNode phoneFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
@@ -44,7 +47,15 @@ class _LoginViewState extends State<LoginView> {
   @override
   void initState() {
     context.read<AuthCubit>().init(args: widget.args);
+    phoneFocusNode.addListener(_updateKeyboardVisibility);
     super.initState();
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
@@ -59,6 +70,8 @@ class _LoginViewState extends State<LoginView> {
   @override
   void dispose() {
     phoneController.dispose();
+    phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    phoneFocusNode.dispose();
     super.dispose();
   }
 
@@ -70,14 +83,27 @@ class _LoginViewState extends State<LoginView> {
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: SingleChildScrollView(
-            child:
-                userRole == UserRole.realtor ? _realtorLogin() : _normalLogin(),
+      body: Stack(
+        children: [
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SingleChildScrollView(
+                child:
+                    userRole == UserRole.realtor
+                        ? _realtorLogin()
+                        : _normalLogin(),
+              ),
+            ),
           ),
-        ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [phoneFocusNode]),
+            ),
+        ],
       ),
     );
   }
@@ -219,6 +245,7 @@ class _LoginViewState extends State<LoginView> {
                       ),
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       controller: phoneController,
+                      focusNode: phoneFocusNode,
                       inputFormatters: [phoneMaskFormatter],
                       disableLengthCheck: true,
                       showDropdownIcon: false,
@@ -794,6 +821,7 @@ class _LoginViewState extends State<LoginView> {
                       ),
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       controller: phoneController,
+                      focusNode: phoneFocusNode,
                       inputFormatters: [phoneMaskFormatter],
                       disableLengthCheck: true,
                       showDropdownIcon: false,

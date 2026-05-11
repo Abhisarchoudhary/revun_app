@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -21,6 +22,20 @@ class SetPricePage extends StatefulWidget {
 class _SetPricePageState extends State<SetPricePage> {
   final TextEditingController _priceController = TextEditingController();
   final FocusNode _priceFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _priceFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _priceFocusNode.addListener(_updateKeyboardVisibility);
+  }
   bool _utilitiesIncluded = false;
   final double _recommendedPrice = 1650;
   bool _isFirstTap = true;
@@ -51,6 +66,7 @@ class _SetPricePageState extends State<SetPricePage> {
   @override
   void dispose() {
     _priceController.dispose();
+    _priceFocusNode.removeListener(_updateKeyboardVisibility);
     _priceFocusNode.dispose();
     super.dispose();
   }
@@ -99,7 +115,10 @@ class _SetPricePageState extends State<SetPricePage> {
               ),
             ),
           ),
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_priceFocusNode])
+          else
+            _buildBottomSection(),
         ],
       ),
     );

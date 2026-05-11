@@ -14,6 +14,7 @@ import 'package:rypm_app/app_pages/personal_information/personal_information_vie
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/gif_loading_dialog_widget.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -56,6 +57,9 @@ class _AddPropertyViewState extends State<AddPropertyView> {
   final TextEditingController streetAddressController = TextEditingController();
   // final TextEditingController cityController = TextEditingController();
   final TextEditingController unitNumberController = TextEditingController();
+  final FocusNode locationFocusNode = FocusNode();
+  final FocusNode unitNumberFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
   // final TextEditingController provinceController = TextEditingController();
   // final TextEditingController postalCodeController = TextEditingController();
   // final TextEditingController countryController = TextEditingController();
@@ -66,6 +70,15 @@ class _AddPropertyViewState extends State<AddPropertyView> {
   void initState() {
     super.initState();
     context.read<EventSchedulingCubit>().initAddProperty();
+    locationFocusNode.addListener(_onFocusChanged);
+    unitNumberFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = locationFocusNode.hasFocus || unitNumberFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   // Helper method to update map when coordinates change
@@ -118,6 +131,10 @@ class _AddPropertyViewState extends State<AddPropertyView> {
     // provinceController.dispose();
     // postalCodeController.dispose();
     // countryController.dispose();
+    locationFocusNode.removeListener(_onFocusChanged);
+    unitNumberFocusNode.removeListener(_onFocusChanged);
+    locationFocusNode.dispose();
+    unitNumberFocusNode.dispose();
     _mapController?.dispose();
     super.dispose();
   }
@@ -125,13 +142,16 @@ class _AddPropertyViewState extends State<AddPropertyView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       // appBar: AppBarCommon(titleText: "Add Property"),
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
         titleText: 'Property location',
       ),
-      body: BlocConsumer<EventSchedulingCubit, EventSchedulingState>(
+      body: Stack(
+        children: [
+          BlocConsumer<EventSchedulingCubit, EventSchedulingState>(
         listenWhen: (previous, current) {
           // Listen for changes in addPropertyState's lat/lng or address fields
           final prevLat = previous.addPropertyData?.lat;
@@ -245,7 +265,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                       ),
                       4.verticalSpace,
                       GooglePlaceAutoCompleteTextField(
-                        focusNode: FocusNode(),
+                        focusNode: locationFocusNode,
                         showError: false,
                         textEditingController: controller,
                         googleAPIKey: googleApiKey,
@@ -314,6 +334,7 @@ class _AddPropertyViewState extends State<AddPropertyView> {
                         MyAccountTextField(
                           textInputAction: TextInputAction.next,
                           labelTextSize: 14,
+                          focusNode: unitNumberFocusNode,
                           hasError:
                           state.addPropertyData!.unitNumberError !=
                               null &&
@@ -586,6 +607,17 @@ class _AddPropertyViewState extends State<AddPropertyView> {
             ),
           );
         },
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [locationFocusNode, unitNumberFocusNode],
+              ),
+            ),
+        ],
       ),
     );
   }

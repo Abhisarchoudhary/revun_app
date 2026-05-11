@@ -31,13 +31,18 @@ class KeyboardToolbar extends StatefulWidget {
   /// Label shown when focused on the last field.
   final String doneLabel;
 
+  /// When null, Skip is auto-hidden if there is a single focus node
+  /// (Done-only mode) and shown otherwise.
+  final bool? showSkip;
+
   const KeyboardToolbar({
     super.key,
     required this.focusNodes,
     this.onDone,
     this.skipLabel = 'Skip',
     this.nextLabel = 'Next',
-    this.doneLabel = 'Next',
+    this.doneLabel = 'Done',
+    this.showSkip,
   });
 
   @override
@@ -122,16 +127,19 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          GestureDetector(
-            onTap: _onSkip,
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
-              child: Text(
-                widget.skipLabel,
-                style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
+          if (widget.showSkip ?? widget.focusNodes.length > 1)
+            GestureDetector(
+              onTap: _onSkip,
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
+                child: Text(
+                  widget.skipLabel,
+                  style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
+                ),
               ),
-            ),
-          ),
+            )
+          else
+            const SizedBox.shrink(),
           GestureDetector(
             onTap: _onNext,
             child: Container(

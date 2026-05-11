@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
 import '../../../../common_widget/currency_Input_formatter.dart';
+import '../../../../common_widget/keyboard_toolbar.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../utils/app_textstyle_su.dart';
@@ -47,12 +48,28 @@ class _AddTetantStep2SourceOfIncomeViewState
   late FocusNode _schoolNameFocusNode;
   late FocusNode _currentRoleFocusNode;
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _monthlyIncomeFocusNode.hasFocus ||
+        _schoolNameFocusNode.hasFocus ||
+        _currentRoleFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     _monthlyIncomeFocusNode = FocusNode();
     _schoolNameFocusNode = FocusNode();
     _currentRoleFocusNode = FocusNode();
+
+    _monthlyIncomeFocusNode.addListener(_updateKeyboardVisibility);
+    _schoolNameFocusNode.addListener(_updateKeyboardVisibility);
+    _currentRoleFocusNode.addListener(_updateKeyboardVisibility);
 
     // Clear service provider to prevent value conflicts
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -75,6 +92,9 @@ class _AddTetantStep2SourceOfIncomeViewState
     occupationSearchController.dispose();
 
     // Dispose FocusNode controllers
+    _monthlyIncomeFocusNode.removeListener(_updateKeyboardVisibility);
+    _schoolNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _currentRoleFocusNode.removeListener(_updateKeyboardVisibility);
     _monthlyIncomeFocusNode.dispose();
     _schoolNameFocusNode.dispose();
     _currentRoleFocusNode.dispose();
@@ -271,6 +291,11 @@ class _AddTetantStep2SourceOfIncomeViewState
             //   },
             // ),
             16.verticalSpace,
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: _activeFocusNodes(state),
+              )
+            else
             Builder(
               builder: (context) {
                 return AppCommonButtonContainer(
@@ -944,6 +969,22 @@ class _AddTetantStep2SourceOfIncomeViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [studentWidget(), 16.verticalSpace],
     );
+  }
+
+  List<FocusNode> _activeFocusNodes(AddTetantSourceOfIncomeState state) {
+    switch (state.sourceOfIncomeType) {
+      case AddTetantSourceOfIncomeType.employed:
+        return [_currentRoleFocusNode, _monthlyIncomeFocusNode];
+      case AddTetantSourceOfIncomeType.selfEmployed:
+      case AddTetantSourceOfIncomeType.governmentAssistance:
+        return [_monthlyIncomeFocusNode];
+      case AddTetantSourceOfIncomeType.studentNoIncome:
+        return [_schoolNameFocusNode];
+      case AddTetantSourceOfIncomeType.studentSupported:
+        return [_schoolNameFocusNode, _monthlyIncomeFocusNode];
+      default:
+        return [_monthlyIncomeFocusNode];
+    }
   }
 
   bool isFormDisabled(AddTetantSourceOfIncomeState state) {

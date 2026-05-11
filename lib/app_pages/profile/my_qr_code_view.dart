@@ -1,0 +1,333 @@
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../theme/app_colors.dart';
+import '../../utils/app_textstyle_su.dart';
+import '../../utils/image_path.dart';
+
+class MyQrCodeView extends StatefulWidget {
+  const MyQrCodeView({super.key});
+
+  @override
+  State<MyQrCodeView> createState() => _MyQrCodeViewState();
+}
+
+class _MyQrCodeViewState extends State<MyQrCodeView> {
+  final ValueNotifier<bool> _showToast = ValueNotifier(false);
+  Timer? _toastTimer;
+
+  static const String _displayName = 'Beata J';
+
+  @override
+  void dispose() {
+    _toastTimer?.cancel();
+    _showToast.dispose();
+    super.dispose();
+  }
+
+  void _onResetQrCode() {
+    _toastTimer?.cancel();
+    _showToast.value = true;
+    _toastTimer = Timer(const Duration(seconds: 3), () {
+      if (mounted) _showToast.value = false;
+    });
+  }
+
+  void _onShareQrCode() {
+    SharePlus.instance.share(
+      ShareParams(text: 'Scan my QR code to add me as a contact on RYPM.'),
+    );
+  }
+
+  void _onScanQrCode() {
+    //todo: implement scan QR code functionality
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.textWhiteColor,
+      appBar: CommonAppbar(
+        title: "My QR code",
+        actions: [
+          IconButton(
+            padding: EdgeInsets.zero,
+            onPressed: _onShareQrCode,
+            icon: SvgPicture.string(
+              '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 12V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V12M8 6L12 2L16 6M12 2V15" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+              width: 24.w,
+              height: 24.h,
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        bottom: false,
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 0),
+                    child: Column(
+                      children: [
+                        _buildQrCard(),
+                        16.verticalSpace,
+                        _buildInstructionSection(),
+                      ],
+                    ),
+                  ),
+                ),
+                _buildCta(),
+              ],
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 92.h,
+              child: ValueListenableBuilder<bool>(
+                valueListenable: _showToast,
+                builder: (_, visible, __) {
+                  return IgnorePointer(
+                    ignoring: !visible,
+                    child: AnimatedOpacity(
+                      duration: const Duration(milliseconds: 200),
+                      opacity: visible ? 1 : 0,
+                      child: _buildToast(),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      height: 60.h,
+      padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
+      color: AppColors.textWhiteColor,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 48.w,
+            height: 48.h,
+            child: IconButton(
+              padding: EdgeInsets.only(right: 8.w),
+              onPressed: () => Navigator.of(context).pop(),
+              icon: SvgPicture.asset(
+                ImagePath.backArrowIcon,
+                width: 24.w,
+                height: 24.h,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Center(
+              child: Text(
+                'My QR code',
+                textAlign: TextAlign.center,
+                style: AppTextStyleSU.bold16(
+                  AppColors.primaryText,
+                  textHeight: 1.2,
+                ).copyWith(letterSpacing: 0.32),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 48.w,
+            height: 48.h,
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              onPressed: _onShareQrCode,
+              icon: SvgPicture.asset(
+                ImagePath.shareIcon,
+                width: 24.w,
+                height: 24.h,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQrCard() {
+    return Padding(
+      padding: EdgeInsets.all(64.w),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 233,
+            height: 233,
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16.r),
+                  child: Image.asset("assets/images/my_qr_code.png"),
+                ),
+                Align(
+                  alignment: Alignment.center,
+                  child: Container(
+                    width: 64.w,
+                    height: 64.w,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.textWhiteColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(28.r),
+                      child: Image.asset(
+                        ImagePath.profileImage2,
+                        fit: BoxFit.cover,
+                        width: 56.w,
+                        height: 56.w,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          16.verticalSpace,
+          Text(
+            _displayName,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyleSU.semiBold16(
+              AppColors.primaryText,
+              textHeight: 1.2,
+            ).copyWith(letterSpacing: 0.32),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInstructionSection() {
+    return Padding(
+      padding: EdgeInsets.all(16.w),
+      child: Column(
+        children: [
+          Text(
+            'Please keep your QR code private as anyone can scan it to add you to their contact',
+            textAlign: TextAlign.center,
+            style: AppTextStyleSU.regular16(
+              AppColors.textSecondary,
+              textHeight: 1.4,
+            ).copyWith(letterSpacing: 0.32),
+          ),
+          8.verticalSpace,
+          InkWell(
+            onTap: _onResetQrCode,
+            child: Container(
+              height: 36.h,
+              alignment: Alignment.center,
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+              child: Text(
+                'Reset QR code',
+                textAlign: TextAlign.center,
+                style: AppTextStyleSU.bold16(
+                  AppColors.primaryColor,
+                  textHeight: 1.15,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCta() {
+    return Container(
+      width: double.infinity,
+      color: AppColors.textWhiteColor,
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+      child: InkWell(
+        onTap: _onScanQrCode,
+        borderRadius: BorderRadius.circular(12.r),
+        child: Container(
+          height: 42.h,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.primaryColor, width: 1.5),
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          child: Text(
+            'Scan a QR code',
+            textAlign: TextAlign.center,
+            style: AppTextStyleSU.bold16(
+              AppColors.primaryColor,
+              textHeight: 1.15,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildToast() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 361.w),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16.r),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+              child: Container(
+                padding: EdgeInsets.all(16.w),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColor.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SvgPicture.asset(
+                      ImagePath.whiteCheckIcon,
+                      width: 20.w,
+                      height: 20.w,
+                      colorFilter: const ColorFilter.mode(
+                        AppColors.textWhiteColor,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                    8.horizontalSpace,
+                    Flexible(
+                      child: Text(
+                        'Your QR code has been reset to a new one',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyleSU.regular14(
+                          AppColors.textWhiteColor,
+                          textHeight: 1.3,
+                        ).copyWith(letterSpacing: 0.384),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

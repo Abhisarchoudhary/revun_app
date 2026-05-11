@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/schedule_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -28,9 +29,26 @@ class _KeyLocationViewState extends State<KeyLocationView> {
   late final TextEditingController _codeCtl = TextEditingController(
     text: widget.data.lockboxCode ?? '',
   );
+  final FocusNode _codeFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _codeFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _codeFocusNode.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
 
   @override
   void dispose() {
+    _codeFocusNode.removeListener(_onFocusChanged);
+    _codeFocusNode.dispose();
     _codeCtl.dispose();
     super.dispose();
   }
@@ -118,7 +136,10 @@ class _KeyLocationViewState extends State<KeyLocationView> {
               ),
             ),
           ),
-          _bottom(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_codeFocusNode])
+          else
+            _bottom(),
         ],
       ),
     );
@@ -184,6 +205,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
       alignment: Alignment.centerLeft,
       child: TextField(
         controller: _codeCtl,
+        focusNode: _codeFocusNode,
         onChanged: (v) {
           widget.data.lockboxCode = v;
           setState(() {});

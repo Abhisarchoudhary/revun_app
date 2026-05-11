@@ -8,6 +8,7 @@ import 'package:rypm_app/app_pages/personal_information/personal_information_vie
 import 'package:rypm_app/app_pages/references/cubit/references_cubit.dart';
 import 'package:rypm_app/app_pages/references/cubit/references_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -38,6 +39,19 @@ class _ReferencesViewState extends State<ReferencesView> {
   final FocusNode surnameFocusNode = FocusNode();
   final FocusNode emailFocusNode = FocusNode();
   final FocusNode phoneFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        firstnameFocusNode.hasFocus ||
+        surnameFocusNode.hasFocus ||
+        emailFocusNode.hasFocus ||
+        phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   // Time known options for dropdown
   final List<String> timeKnownOptions = [
@@ -75,6 +89,10 @@ class _ReferencesViewState extends State<ReferencesView> {
   @override
   void initState() {
     _loadReferenceData();
+    firstnameFocusNode.addListener(_updateKeyboardVisibility);
+    surnameFocusNode.addListener(_updateKeyboardVisibility);
+    emailFocusNode.addListener(_updateKeyboardVisibility);
+    phoneFocusNode.addListener(_updateKeyboardVisibility);
 
     super.initState();
   }
@@ -218,6 +236,10 @@ class _ReferencesViewState extends State<ReferencesView> {
     emailController.dispose();
 
     // Dispose FocusNodes
+    firstnameFocusNode.removeListener(_updateKeyboardVisibility);
+    surnameFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
+    phoneFocusNode.removeListener(_updateKeyboardVisibility);
     firstnameFocusNode.dispose();
     surnameFocusNode.dispose();
     emailFocusNode.dispose();
@@ -717,6 +739,16 @@ class _ReferencesViewState extends State<ReferencesView> {
                 ),
                 16.verticalSpace,
 
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [
+                      firstnameFocusNode,
+                      surnameFocusNode,
+                      emailFocusNode,
+                      phoneFocusNode,
+                    ],
+                  )
+                else
                 AppCommonButtonContainer(
                   height: 50.h,
                   onPressed: () {

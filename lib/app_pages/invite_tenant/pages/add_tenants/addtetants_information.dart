@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_info
 
 import '../../../../common_widget/app_common_button_container.dart';
 // import '../../../../common_widget/common_appbar.dart';
+import '../../../../common_widget/keyboard_toolbar.dart';
 import '../../../../common_widget/loading_indicator.dart';
 // import '../../../../common_widget/my_account_text_field.dart';
 import '../../../../theme/app_colors.dart';
@@ -49,6 +50,20 @@ class _AddTenantPersonalInformation1State
   late FocusNode _emailFocusNode;
   late FocusNode _phoneFocusNode;
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _middleNameFocusNode.hasFocus ||
+        _surnameFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
@@ -64,6 +79,12 @@ class _AddTenantPersonalInformation1State
     _surnameFocusNode = FocusNode();
     _emailFocusNode = FocusNode();
     _phoneFocusNode = FocusNode();
+
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.addListener(_updateKeyboardVisibility);
+    _surnameFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
 
     // Apply formatter to any existing text in the phone controller
     _applyPhoneFormatting();
@@ -201,6 +222,11 @@ class _AddTenantPersonalInformation1State
     emailController.dispose();
 
     // Dispose FocusNode controllers
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _surnameFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
     _firstNameFocusNode.dispose();
     _middleNameFocusNode.dispose();
     _surnameFocusNode.dispose();
@@ -432,7 +458,18 @@ class _AddTenantPersonalInformation1State
               ),
             ),
             16.verticalSpace,
-            AppCommonButtonContainer(
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [
+                  _firstNameFocusNode,
+                  _middleNameFocusNode,
+                  _surnameFocusNode,
+                  _emailFocusNode,
+                  _phoneFocusNode,
+                ],
+              )
+            else
+              AppCommonButtonContainer(
               height: 50.h,
               onPressed:
                   widget.onPressed ??

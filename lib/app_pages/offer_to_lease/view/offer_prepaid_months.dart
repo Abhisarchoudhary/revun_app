@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_bar_common.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
@@ -19,12 +20,36 @@ class OfferPrepaidMonths extends StatefulWidget {
 
 class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
   TextEditingController amountController = TextEditingController();
+  final FocusNode _amountFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _amountFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _amountFocusNode.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    _amountFocusNode.removeListener(_onFocusChanged);
+    _amountFocusNode.dispose();
+    amountController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final hasValue = amountController.text.isNotEmpty;
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         titleText: "Offer to Lease",
@@ -86,7 +111,9 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
+      body: Stack(
+        children: [
+          SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,6 +179,7 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                     Expanded(
                       child: TextField(
                         controller: amountController,
+                        focusNode: _amountFocusNode,
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
@@ -182,6 +210,15 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
             ),
           ],
         ),
+      ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_amountFocusNode]),
+            ),
+        ],
       ),
     );
   }

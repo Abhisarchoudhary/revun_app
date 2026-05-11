@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -63,9 +64,26 @@ class MaxValueFormatter extends TextInputFormatter {
 
 class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
   final Map<int, GlobalKey> _textFieldKeys = {};
+  final Map<int, FocusNode> _focusNodes = {};
+  bool _isKeyboardVisible = false;
 
   GlobalKey _getKeyForIndex(int index) {
     return _textFieldKeys.putIfAbsent(index, () => GlobalKey());
+  }
+
+  FocusNode _getFocusNode(int index) {
+    return _focusNodes.putIfAbsent(index, () {
+      final node = FocusNode();
+      node.addListener(_updateKeyboardVisibility);
+      return node;
+    });
+  }
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _focusNodes.values.any((n) => n.hasFocus);
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
   }
 
   @override
@@ -79,6 +97,15 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
         context.read<AddPropertyCubit>().initializeUtilitiesInfo();
       }
     }
+  }
+
+  @override
+  void dispose() {
+    for (final node in _focusNodes.values) {
+      node.removeListener(_updateKeyboardVisibility);
+      node.dispose();
+    }
+    super.dispose();
   }
 
   bool get _isFormValid {
@@ -114,7 +141,10 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                   child: _buildUtilitiesContent(utilities),
                 ),
               ),
-              _buildBottomSection(),
+              if (_isKeyboardVisible)
+                KeyboardToolbar(focusNodes: _focusNodes.values.toList())
+              else
+                _buildBottomSection(),
             ],
           ),
         );
@@ -427,6 +457,8 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                         }
                       },
                       child: TextField(
+                        focusNode: _getFocusNode(index),
+                        textInputAction: TextInputAction.done,
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,

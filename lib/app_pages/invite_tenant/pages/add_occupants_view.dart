@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_adults.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
@@ -64,6 +65,18 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
   late FocusNode _surnameFocusNode;
   late FocusNode _dateOfBirthFocusNode;
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _middleNameFocusNode.hasFocus ||
+        _surnameFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -73,6 +86,10 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
     _middleNameFocusNode = FocusNode();
     _surnameFocusNode = FocusNode();
     _dateOfBirthFocusNode = FocusNode();
+
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.addListener(_updateKeyboardVisibility);
+    _surnameFocusNode.addListener(_updateKeyboardVisibility);
 
     // Single delayed check for auto-fill
     Future.delayed(Duration(milliseconds: 500), () {
@@ -108,6 +125,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
     dateOfBirthController.dispose();
 
     // Dispose FocusNode controllers
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _middleNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _surnameFocusNode.removeListener(_updateKeyboardVisibility);
     _firstNameFocusNode.dispose();
     _middleNameFocusNode.dispose();
     _surnameFocusNode.dispose();
@@ -177,9 +197,9 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
                   MyAccountTextField(
                     controller: surnameController,
                     focusNode: _surnameFocusNode,
-                    textInputAction: TextInputAction.next,
+                    textInputAction: TextInputAction.done,
                     onSubmitted: (value) {
-                      _dateOfBirthFocusNode.requestFocus();
+                      FocusScope.of(context).unfocus();
                     },
                     labelText: "Last name (as per ID)",
                     labelTextSize: 16.sp,
@@ -410,7 +430,16 @@ class _TenantsOccupantsState extends State<TenantsOccupants> {
               ),
             ),
             16.verticalSpace,
-            AppCommonButtonContainer(
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [
+                  _firstNameFocusNode,
+                  _middleNameFocusNode,
+                  _surnameFocusNode,
+                ],
+              )
+            else
+              AppCommonButtonContainer(
               height: 50.h,
               onPressed:
                   state.isFormValid && !state.isLoading

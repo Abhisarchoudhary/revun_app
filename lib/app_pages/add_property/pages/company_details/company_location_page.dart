@@ -13,6 +13,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/terms_and_conditions/terms_and_conditions_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
@@ -52,8 +53,17 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
   final Completer<GoogleMapController> _controller =
       Completer<GoogleMapController>();
   late TextEditingController _searchController;
+  final FocusNode _searchFocusNode = FocusNode();
   GoogleMapController? _mapController;
   Set<Marker> markers = {};
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _searchFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   // Initial position (Toronto default)
   static const CameraPosition _kGooglePlex = CameraPosition(
@@ -72,11 +82,14 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
       _pickedLocation = LatLng(state!.companyLat!, state.companyLng!);
       // We need to defer map update until map is created, but we can set markers
     }
+    _searchFocusNode.addListener(_updateKeyboardVisibility);
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.removeListener(_updateKeyboardVisibility);
+    _searchFocusNode.dispose();
     _mapController?.dispose();
     super.dispose();
   }
@@ -213,7 +226,10 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
               ),
             ),
           ),
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_searchFocusNode])
+          else
+            _buildBottomSection(),
         ],
       ),
     );
@@ -248,6 +264,7 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
         border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
       ),
       child: GooglePlaceAutoCompleteTextField(
+        focusNode: _searchFocusNode,
         textEditingController: _searchController,
         googleAPIKey: googleApiKey,
         inputDecoration: InputDecoration(

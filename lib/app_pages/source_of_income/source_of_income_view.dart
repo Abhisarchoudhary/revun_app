@@ -13,6 +13,7 @@ import 'package:rypm_app/app_pages/personal_information/personal_information_vie
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_icome_cubit.dart';
 import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_income_state.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -47,6 +48,34 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
   /// Delete mode state
   bool _isDeleteMode = false;
   final Set<int> _selectedForDeletion = {};
+
+  bool _isKeyboardVisible = false;
+  List<FocusNode> _activeFocusNodes = const [];
+
+  void _onFocusNodesReady(List<FocusNode> nodes) {
+    for (final n in _activeFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    _activeFocusNodes = nodes;
+    for (final n in _activeFocusNodes) {
+      n.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onFocusChanged() {
+    final visible = _activeFocusNodes.any((n) => n.hasFocus);
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final n in _activeFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -258,12 +287,23 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
 
         return Scaffold(
           appBar: _buildAppBar(isShowingSummary),
-          body: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0),
-            child:
-                (isShowingSummary || _isDeleteMode)
-                    ? _buildSummaryView(state, incomeList)
-                    : _buildFormView(state, hasIncomes),
+          body: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                child:
+                    (isShowingSummary || _isDeleteMode)
+                        ? _buildSummaryView(state, incomeList)
+                        : _buildFormView(state, hasIncomes),
+              ),
+              if (_isKeyboardVisible && _activeFocusNodes.isNotEmpty)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+                ),
+            ],
           ),
         );
       },
@@ -545,17 +585,20 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
           showStepIndicator: widget.showStepIndicator ?? true,
           onNext: _goToNextStep,
           onComplete: _resetFormAndShowList,
+          onFocusNodesReady: _onFocusNodesReady,
         );
       case 3:
         return Step3SourceOfIncomeView(
           showStepIndicator: widget.showStepIndicator ?? true,
           onComplete: _resetFormAndShowList,
+          onFocusNodesReady: _onFocusNodesReady,
         );
       default:
         return Step2SourceOfIncomeView(
           showStepIndicator: widget.showStepIndicator ?? true,
           onNext: _goToNextStep,
           onComplete: _resetFormAndShowList,
+          onFocusNodesReady: _onFocusNodesReady,
         );
     }
   }
@@ -571,6 +614,34 @@ class SourceOfIncomeView2 extends StatefulWidget {
 }
 
 class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
+  bool _isKeyboardVisible = false;
+  List<FocusNode> _activeFocusNodes = const [];
+
+  void _onFocusNodesReady(List<FocusNode> nodes) {
+    for (final n in _activeFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    _activeFocusNodes = nodes;
+    for (final n in _activeFocusNodes) {
+      n.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onFocusChanged() {
+    final visible = _activeFocusNodes.any((n) => n.hasFocus);
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final n in _activeFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -610,11 +681,23 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Step2SourceOfIncomeView(
-          showStepIndicator: widget.showStepIndicator ?? true,
-        ),
+      body: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Step2SourceOfIncomeView(
+              showStepIndicator: widget.showStepIndicator ?? true,
+              onFocusNodesReady: _onFocusNodesReady,
+            ),
+          ),
+          if (_isKeyboardVisible && _activeFocusNodes.isNotEmpty)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+            ),
+        ],
       ),
     );
   }
@@ -630,6 +713,34 @@ class SourceOfIncomeView3 extends StatefulWidget {
 }
 
 class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
+  bool _isKeyboardVisible = false;
+  List<FocusNode> _activeFocusNodes = const [];
+
+  void _onFocusNodesReady(List<FocusNode> nodes) {
+    for (final n in _activeFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    _activeFocusNodes = nodes;
+    for (final n in _activeFocusNodes) {
+      n.addListener(_onFocusChanged);
+    }
+  }
+
+  void _onFocusChanged() {
+    final visible = _activeFocusNodes.any((n) => n.hasFocus);
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final n in _activeFocusNodes) {
+      n.removeListener(_onFocusChanged);
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -667,11 +778,23 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Step3SourceOfIncomeView(
-          showStepIndicator: widget.showStepIndicator ?? true,
-        ),
+      body: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Step3SourceOfIncomeView(
+              showStepIndicator: widget.showStepIndicator ?? true,
+              onFocusNodesReady: _onFocusNodesReady,
+            ),
+          ),
+          if (_isKeyboardVisible && _activeFocusNodes.isNotEmpty)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+            ),
+        ],
       ),
     );
   }

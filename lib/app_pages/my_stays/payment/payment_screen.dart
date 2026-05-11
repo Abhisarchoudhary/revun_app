@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
 import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -754,14 +755,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-  PayableItem? _nextEditableItem(PayableItem current) {
-    final idx = _items.indexOf(current);
-    for (int i = idx + 1; i < _items.length; i++) {
-      if (_items[i].selected) return _items[i];
-    }
-    return null;
-  }
-
   void _saveEdit(PayableItem item) {
     final raw = _controllers[item.id]!.text.replaceAll(',', '').trim();
     final parsed = double.tryParse(raw);
@@ -774,53 +767,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
     }
   }
 
-  void _onKeyboardNext() {
-    final id = _editingId;
-    if (id == null) return;
-    final current = _items.firstWhere((i) => i.id == id);
-    _saveEdit(current);
-    final next = _nextEditableItem(current);
-    if (next != null) {
-      setState(() {
-        _editingId = next.id;
-        _controllers[next.id]!.text = _formatRaw(next.amount);
-      });
-      _focusNodes[next.id]?.requestFocus();
-    } else {
-      setState(() => _editingId = null);
-      FocusManager.instance.primaryFocus?.unfocus();
-    }
-  }
-
   Widget _keyboardNextBar() {
-    final id = _editingId;
-    final hasNext =
-        id != null &&
-        _nextEditableItem(_items.firstWhere((i) => i.id == id)) != null;
-    return Container(
-      color: Colors.white,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          GestureDetector(
-            onTap: _onKeyboardNext,
-            child: Container(
-              height: 36.h,
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.newPrimaryColor,
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: Text(
-                hasNext ? "Next" : "Done",
-                style: AppTextStyleSU.semiBold16(Colors.white),
-              ),
-            ),
-          ),
-        ],
-      ),
+    final orderedNodes = <FocusNode>[
+      for (final item in _items)
+        if (_focusNodes[item.id] != null) _focusNodes[item.id]!,
+    ];
+    return KeyboardToolbar(
+      focusNodes: orderedNodes,
+      onDone: () {
+        final id = _editingId;
+        if (id != null) {
+          final current = _items.firstWhere((i) => i.id == id);
+          _saveEdit(current);
+        }
+        setState(() => _editingId = null);
+      },
     );
   }
 

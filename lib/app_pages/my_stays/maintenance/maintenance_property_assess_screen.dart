@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -20,12 +21,29 @@ class _MaintenancePropertyAssessScreenState
   final ValueNotifier<String?> _presence = ValueNotifier<String?>(null);
   final ValueNotifier<String?> _keyLocation = ValueNotifier<String?>(null);
   final TextEditingController _codeController = TextEditingController();
+  final FocusNode _codeFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _codeFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = _codeFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   @override
   void dispose() {
     _presence.dispose();
     _keyLocation.dispose();
     _codeController.dispose();
+    _codeFocusNode.removeListener(_onFocusChanged);
+    _codeFocusNode.dispose();
     super.dispose();
   }
 
@@ -45,19 +63,31 @@ class _MaintenancePropertyAssessScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: false,
       appBar: const CommonAppbar(title: "Property Assess"),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            24.verticalSpace,
-            _buildTitle(),
-            24.verticalSpace,
-            _buildPresenceDropdown(),
-            _buildKeyLocationSection(),
-          ],
-        ),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                24.verticalSpace,
+                _buildTitle(),
+                24.verticalSpace,
+                _buildPresenceDropdown(),
+                _buildKeyLocationSection(),
+              ],
+            ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_codeFocusNode]),
+            ),
+        ],
       ),
       bottomNavigationBar: _buildBottomCta(),
     );
@@ -235,6 +265,7 @@ class _MaintenancePropertyAssessScreenState
                         height: 50.h,
                         child: TextField(
                           controller: _codeController,
+                          focusNode: _codeFocusNode,
                           decoration: InputDecoration(
                             hintText: "Enter code",
                             hintStyle: AppTextStyleSU.regular14(

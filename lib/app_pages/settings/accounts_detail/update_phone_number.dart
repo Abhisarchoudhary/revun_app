@@ -9,6 +9,7 @@ import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail
 import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -34,15 +35,108 @@ class UpdatePhoneNumber extends StatefulWidget {
 
 class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
   final TextEditingController phoneController = TextEditingController();
+  final FocusNode phoneFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
 
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
     filter: {"#": RegExp(r'[0-9]')},
   );
+
+  @override
+  void initState() {
+    super.initState();
+    phoneFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final hasFocus = phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void dispose() {
+    phoneFocusNode.removeListener(_onFocusChanged);
+    phoneFocusNode.dispose();
     phoneController.dispose();
     super.dispose();
+  }
+
+  Future<void> _onContinuePressed() async {
+    final isRecovery = widget.isRecoveryPhone;
+    final cubit = context.read<AccountDetailCubit>();
+    final state = cubit.state;
+    final isActive =
+        isRecovery
+            ? state.isRecoveryPhoneButtonEnabled
+            : state.isPhoneButtonEnabled;
+    final verifiedPassword = widget.verifiedPassword;
+    final canContinue =
+        isRecovery ? isActive : (isActive && verifiedPassword != null);
+    if (!canContinue) return;
+    FocusScope.of(context).unfocus();
+    if (isRecovery) {
+      final success = await cubit.sendChangeRecoveryPhoneOtp(
+        state.recoveryPhoneNumber,
+        state.recoveryCountryCode,
+        state.recoveryCountryISOCode,
+      );
+      if (success && mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder:
+                (context) => BlocProvider.value(
+                  value: cubit,
+                  child: CommonOtpPage(
+                    phoneNumber: state.recoveryPhoneNumber,
+                    email: '',
+                    countryCode: state.recoveryCountryCode,
+                    comingFrom: 'changeRecoveryPhone',
+                    countryISOCode: state.recoveryCountryISOCode,
+                  ),
+                ),
+          ),
+        );
+      } else if (mounted) {
+        ShowAppMessage.showToast(
+          cubit.state.otpMessage ?? 'Failed to send OTP',
+          type: ToastType.error,
+        );
+      }
+    } else {
+      final success = await cubit.sendChangePhoneOtp(
+        password: verifiedPassword!,
+        newPhoneNumber: state.phoneNumber,
+        countryCode: state.countryCode,
+        countryIsoCode: state.countryISOCode,
+      );
+      if (success && mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder:
+                (context) => BlocProvider.value(
+                  value: cubit,
+                  child: CommonOtpPage(
+                    phoneNumber: state.phoneNumber,
+                    email: '',
+                    countryCode: state.countryCode,
+                    comingFrom: 'changePhone',
+                    countryISOCode: state.countryISOCode,
+                  ),
+                ),
+          ),
+        );
+      } else if (mounted) {
+        ShowAppMessage.showToast(
+          cubit.state.otpMessage ?? 'Failed to send OTP',
+          type: ToastType.error,
+        );
+      }
+    }
   }
 
   @override
@@ -125,6 +219,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                       ),
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       controller: phoneController,
+                      focusNode: phoneFocusNode,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _onContinuePressed(),
                       inputFormatters: [phoneMaskFormatter],
                       disableLengthCheck: true,
                       showDropdownIcon: false,
@@ -270,99 +367,40 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
               },
             ),
             Spacer(),
-            BlocBuilder<AccountDetailCubit, AccountDetailState>(
-              builder: (context, state) {
-                final isActive =
-                    isRecovery
-                        ? state.isRecoveryPhoneButtonEnabled
-                        : state.isPhoneButtonEnabled;
-                final verifiedPassword = widget.verifiedPassword;
-                final canContinue =
-                    isRecovery
-                        ? isActive
-                        : (isActive && verifiedPassword != null);
-                return SizedBox(
-                  width: double.infinity,
-                  height: 50.h,
-                  child: AppCommonButton(
-                    text: 'Continue',
-                    elevation: 0,
-                    onPressed: () async {
-                      if (!canContinue) return;
-                      FocusScope.of(context).unfocus();
-                      final cubit = context.read<AccountDetailCubit>();
-                      if (isRecovery) {
-                        final success = await cubit.sendChangeRecoveryPhoneOtp(
-                          state.recoveryPhoneNumber,
-                          state.recoveryCountryCode,
-                          state.recoveryCountryISOCode,
-                        );
-                        if (success && mounted) {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => BlocProvider.value(
-                                    value: cubit,
-                                    child: CommonOtpPage(
-                                      phoneNumber: state.recoveryPhoneNumber,
-                                      email: '',
-                                      countryCode: state.recoveryCountryCode,
-                                      comingFrom: 'changeRecoveryPhone',
-                                      countryISOCode:
-                                          state.recoveryCountryISOCode,
-                                    ),
-                                  ),
-                            ),
-                          );
-                        } else if (mounted) {
-                          ShowAppMessage.showToast(
-                            cubit.state.otpMessage ?? 'Failed to send OTP',
-                            type: ToastType.error,
-                          );
-                        }
-                      } else {
-                        final success = await cubit.sendChangePhoneOtp(
-                          password: verifiedPassword!,
-                          newPhoneNumber: state.phoneNumber,
-                          countryCode: state.countryCode,
-                          countryIsoCode: state.countryISOCode,
-                        );
-                        if (success && mounted) {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => BlocProvider.value(
-                                    value: cubit,
-                                    child: CommonOtpPage(
-                                      phoneNumber: state.phoneNumber,
-                                      email: '',
-                                      countryCode: state.countryCode,
-                                      comingFrom: 'changePhone',
-                                      countryISOCode: state.countryISOCode,
-                                    ),
-                                  ),
-                            ),
-                          );
-                        } else if (mounted) {
-                          ShowAppMessage.showToast(
-                            cubit.state.otpMessage ?? 'Failed to send OTP',
-                            type: ToastType.error,
-                          );
-                        }
-                      }
-                    },
-                    isDisabled: !canContinue,
-                    backgroundColor: AppColors.primaryColor,
-                    disabledBackgroundColor: AppColors.disableButtonColor,
-                    borderRadius: BorderRadius.circular(16),
-                    borderColor: AppColors.lightGrayBorderColor,
-                    isLoading: state.isSendOtpLoading,
-                  ),
-                );
-              },
-            ),
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [phoneFocusNode],
+                onDone: _onContinuePressed,
+              )
+            else
+              BlocBuilder<AccountDetailCubit, AccountDetailState>(
+                builder: (context, state) {
+                  final isActive =
+                      isRecovery
+                          ? state.isRecoveryPhoneButtonEnabled
+                          : state.isPhoneButtonEnabled;
+                  final verifiedPassword = widget.verifiedPassword;
+                  final canContinue =
+                      isRecovery
+                          ? isActive
+                          : (isActive && verifiedPassword != null);
+                  return SizedBox(
+                    width: double.infinity,
+                    height: 50.h,
+                    child: AppCommonButton(
+                      text: 'Continue',
+                      elevation: 0,
+                      onPressed: _onContinuePressed,
+                      isDisabled: !canContinue,
+                      backgroundColor: AppColors.primaryColor,
+                      disabledBackgroundColor: AppColors.disableButtonColor,
+                      borderRadius: BorderRadius.circular(16),
+                      borderColor: AppColors.lightGrayBorderColor,
+                      isLoading: state.isSendOtpLoading,
+                    ),
+                  );
+                },
+              ),
           ],
         ),
       ),

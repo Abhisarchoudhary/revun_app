@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
@@ -27,7 +28,24 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
-  
+
+  final FocusNode _firstNameFocusNode = FocusNode();
+  final FocusNode _lastNameFocusNode = FocusNode();
+  final FocusNode _phoneFocusNode = FocusNode();
+  final FocusNode _emailFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _lastNameFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   final _formKey = GlobalKey<FormState>();
   
   // Notice period options
@@ -44,11 +62,28 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
   final List<String> _occupantTypeOptions = ['Tenant', 'Owner'];
 
   @override
+  void initState() {
+    super.initState();
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
+  }
+
+  @override
   void dispose() {
     _firstNameController.dispose();
     _lastNameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _firstNameFocusNode.dispose();
+    _lastNameFocusNode.dispose();
+    _phoneFocusNode.dispose();
+    _emailFocusNode.dispose();
     super.dispose();
   }
 
@@ -141,6 +176,11 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                               child: _buildTextField(
                                 label: "Tenant first name",
                                 controller: _firstNameController,
+                                focusNode: _firstNameFocusNode,
+                                textInputAction: TextInputAction.next,
+                                onFieldSubmitted: (_) => FocusScope.of(
+                                  context,
+                                ).requestFocus(_lastNameFocusNode),
                                 hintText: "",
                               ),
                             ),
@@ -149,6 +189,11 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                               child: _buildTextField(
                                 label: "Tenant last name",
                                 controller: _lastNameController,
+                                focusNode: _lastNameFocusNode,
+                                textInputAction: TextInputAction.next,
+                                onFieldSubmitted: (_) => FocusScope.of(
+                                  context,
+                                ).requestFocus(_phoneFocusNode),
                                 hintText: "",
                               ),
                             ),
@@ -162,6 +207,8 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                         _buildTextField(
                           label: "Email",
                           controller: _emailController,
+                          focusNode: _emailFocusNode,
+                          textInputAction: TextInputAction.done,
                           hintText: "",
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
@@ -179,7 +226,17 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
               ),
             ),
           ),
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(
+              focusNodes: [
+                _firstNameFocusNode,
+                _lastNameFocusNode,
+                _phoneFocusNode,
+                _emailFocusNode,
+              ],
+            )
+          else
+            _buildBottomSection(),
         ],
       ),
     );
@@ -321,6 +378,9 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
     required String hintText,
     TextInputType keyboardType = TextInputType.text,
     String? Function(String?)? validator,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
+    Function(String)? onFieldSubmitted,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,6 +406,9 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
           ),
           child: TextFormField(
             controller: controller,
+            focusNode: focusNode,
+            textInputAction: textInputAction,
+            onFieldSubmitted: onFieldSubmitted,
             keyboardType: keyboardType,
             style: AppTextStyleSU.regular18(
               AppColors.primaryColor,
@@ -421,6 +484,10 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
               Expanded(
                 child: TextFormField(
                   controller: _phoneController,
+                  focusNode: _phoneFocusNode,
+                  textInputAction: TextInputAction.next,
+                  onFieldSubmitted: (_) =>
+                      FocusScope.of(context).requestFocus(_emailFocusNode),
                   keyboardType: TextInputType.phone,
                   inputFormatters: [
                     _PhoneNumberFormatter(), // Filters digits and formats as (XXX) XXX-XXXX

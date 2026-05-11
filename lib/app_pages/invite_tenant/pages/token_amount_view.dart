@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -21,9 +22,34 @@ class TokenAmountView extends StatefulWidget {
 class _TokenAmountViewState extends State<TokenAmountView> {
   TextEditingController amountController = TextEditingController(text: "\$500");
   bool toggleAgreement = false;
+  final FocusNode _amountFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _amountFocusNode.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _amountFocusNode.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
+  }
+
+  @override
+  void dispose() {
+    _amountFocusNode.removeListener(_onFocusChanged);
+    _amountFocusNode.dispose();
+    amountController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         titleWidget: Text(
           "Payment",
@@ -47,7 +73,9 @@ class _TokenAmountViewState extends State<TokenAmountView> {
           ),
         ),
       ),
-      body: Column(
+      body: Stack(
+        children: [
+          Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           36.verticalSpace,
@@ -91,6 +119,7 @@ class _TokenAmountViewState extends State<TokenAmountView> {
                   textAlign: TextAlign.center,
                   cursorColor: Colors.white,
                   cursorHeight: 46,
+                  focusNode: _amountFocusNode,
                   style: TextStyle(
                     color: AppColors.textWhiteColor,
                     fontSize: 64,
@@ -181,6 +210,15 @@ class _TokenAmountViewState extends State<TokenAmountView> {
             ),
           ),
           24.verticalSpace,
+        ],
+      ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_amountFocusNode]),
+            ),
         ],
       ),
     );

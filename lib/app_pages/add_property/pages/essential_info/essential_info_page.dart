@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:rypm_app/app_pages/add_property/pages/parking_storage/parking_storage_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/app_toast.dart';
@@ -29,7 +30,16 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
   String? _selectedBedrooms;
   String? _selectedBathrooms;
   final TextEditingController _squareFeetController = TextEditingController();
+  final FocusNode _squareFeetFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
   DateTime? _selectedDate;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _squareFeetFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   final List<String> _bedroomOptions = [
     '1',
@@ -75,6 +85,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
   @override
   void initState() {
     super.initState();
+    _squareFeetFocusNode.addListener(_updateKeyboardVisibility);
     if (widget.isEditMode) {
       // Pre-populate form fields from existing cubit state
       final state = context.read<AddPropertyCubit>().state;
@@ -93,6 +104,8 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
   @override
   void dispose() {
     _squareFeetController.dispose();
+    _squareFeetFocusNode.removeListener(_updateKeyboardVisibility);
+    _squareFeetFocusNode.dispose();
     super.dispose();
   }
 
@@ -126,7 +139,10 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               ),
             ),
           ),
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_squareFeetFocusNode])
+          else
+            _buildBottomSection(),
         ],
       ),
     );
@@ -234,6 +250,8 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
                 label: "Square feet",
                 child: _buildTextField(
                   controller: _squareFeetController,
+                  focusNode: _squareFeetFocusNode,
+                  textInputAction: TextInputAction.done,
                   hint: "Enter",
                   suffix: "sqft.",
                   keyboardType: TextInputType.number,
@@ -364,6 +382,8 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
     required String hint,
     String? suffix,
     TextInputType? keyboardType,
+    FocusNode? focusNode,
+    TextInputAction? textInputAction,
   }) {
     return Container(
       height: 50.h,
@@ -377,6 +397,8 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
           Expanded(
             child: TextField(
               controller: controller,
+              focusNode: focusNode,
+              textInputAction: textInputAction,
               keyboardType: keyboardType,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryColor,

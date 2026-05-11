@@ -14,6 +14,7 @@ import 'package:rypm_app/app_pages/personal_information/cubit/personal_informati
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -60,6 +61,20 @@ class _SignUpViewState extends State<SignUpView> {
   late FocusNode _otpPhoneFocusNode;
 
   late bool? isFromScheduleTour;
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        _firstNameFocusNode.hasFocus ||
+        _lastNameFocusNode.hasFocus ||
+        _emailFocusNode.hasFocus ||
+        _phoneFocusNode.hasFocus ||
+        _otpEmailFocusNode.hasFocus ||
+        _otpPhoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   @override
   void initState() {
@@ -75,6 +90,13 @@ class _SignUpViewState extends State<SignUpView> {
     _phoneFocusNode = FocusNode();
     _otpEmailFocusNode = FocusNode();
     _otpPhoneFocusNode = FocusNode();
+
+    _firstNameFocusNode.addListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.addListener(_updateKeyboardVisibility);
+    _emailFocusNode.addListener(_updateKeyboardVisibility);
+    _phoneFocusNode.addListener(_updateKeyboardVisibility);
+    _otpEmailFocusNode.addListener(_updateKeyboardVisibility);
+    _otpPhoneFocusNode.addListener(_updateKeyboardVisibility);
 
     context.read<AuthCubit>().isVerifiedPhone(false);
     context.read<AuthCubit>().isVerifiedEmail(false);
@@ -169,6 +191,12 @@ class _SignUpViewState extends State<SignUpView> {
     _otpEmailController.dispose();
 
     // Dispose FocusNode controllers
+    _firstNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _lastNameFocusNode.removeListener(_updateKeyboardVisibility);
+    _emailFocusNode.removeListener(_updateKeyboardVisibility);
+    _phoneFocusNode.removeListener(_updateKeyboardVisibility);
+    _otpEmailFocusNode.removeListener(_updateKeyboardVisibility);
+    _otpPhoneFocusNode.removeListener(_updateKeyboardVisibility);
     _firstNameFocusNode.dispose();
     _lastNameFocusNode.dispose();
     _emailFocusNode.dispose();
@@ -421,7 +449,9 @@ class _SignUpViewState extends State<SignUpView> {
               ),
             ],
           ),
-          body: SingleChildScrollView(
+          body: Stack(
+            children: [
+              SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -964,6 +994,22 @@ class _SignUpViewState extends State<SignUpView> {
                 ),
               ],
             ),
+          ),
+              if (_isKeyboardVisible)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: [
+                      _firstNameFocusNode,
+                      _lastNameFocusNode,
+                      _phoneFocusNode,
+                      _otpPhoneFocusNode,
+                    ],
+                  ),
+                ),
+            ],
           ),
         );
       },

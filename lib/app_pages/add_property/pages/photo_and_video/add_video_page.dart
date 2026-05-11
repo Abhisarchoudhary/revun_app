@@ -7,6 +7,7 @@ import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/add_video_camera_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/step_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -25,14 +26,24 @@ class AddVideoPage extends StatefulWidget {
 
 class _AddVideoPageState extends State<AddVideoPage> {
   final TextEditingController _linkController = TextEditingController();
+  final FocusNode _linkFocusNode = FocusNode();
   final _formKey = GlobalKey<FormState>();
   String? _videoPath;
   VideoPlayerController? _videoPlayerController;
   ChewieController? _chewieController;
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _linkFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    _linkFocusNode.addListener(_updateKeyboardVisibility);
     _linkController.addListener(() {
       context.read<AddPropertyCubit>().networkVideoUrlChanged(
         _linkController.text,
@@ -44,6 +55,8 @@ class _AddVideoPageState extends State<AddVideoPage> {
   @override
   void dispose() {
     _linkController.dispose();
+    _linkFocusNode.removeListener(_updateKeyboardVisibility);
+    _linkFocusNode.dispose();
     _videoPlayerController?.dispose();
     _chewieController?.dispose();
     super.dispose();
@@ -138,6 +151,8 @@ class _AddVideoPageState extends State<AddVideoPage> {
                     key: _formKey,
                     child: TextFormField(
                       controller: _linkController,
+                      focusNode: _linkFocusNode,
+                      textInputAction: TextInputAction.done,
                       validator: (value) {
                         if (value != null &&
                             value.isNotEmpty &&
@@ -188,6 +203,9 @@ class _AddVideoPageState extends State<AddVideoPage> {
           ),
 
           // Bottom Section (Buttons + Progress) - Matched DenPage style
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_linkFocusNode])
+          else
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Column(

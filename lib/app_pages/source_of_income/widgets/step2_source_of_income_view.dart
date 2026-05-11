@@ -5,12 +5,14 @@ class Step2SourceOfIncomeView extends StatefulWidget {
   final VoidCallback? onNext;
   final VoidCallback? onPrevious;
   final VoidCallback? onComplete;
+  final ValueChanged<List<FocusNode>>? onFocusNodesReady;
   const Step2SourceOfIncomeView({
     super.key,
     this.showStepIndicator = true,
     this.onNext,
     this.onPrevious,
     this.onComplete,
+    this.onFocusNodesReady,
   });
 
   @override
@@ -46,6 +48,13 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onFocusNodesReady?.call([
+        monthlyIncomeFocusNode,
+        schoolNameFocusNode,
+        currentRoleFocusNode,
+      ]);
+    });
     // Delay the initialization to avoid conflicts
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeControllers();

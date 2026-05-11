@@ -7,6 +7,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 
@@ -35,6 +36,19 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
   final FocusNode surnameFocusNode = FocusNode();
   final FocusNode emailFocusNode = FocusNode();
   final FocusNode phoneFocusNode = FocusNode();
+
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        firstnameFocusNode.hasFocus ||
+        surnameFocusNode.hasFocus ||
+        emailFocusNode.hasFocus ||
+        phoneFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   // Time known options for dropdown
   final List<String> timeKnownOptions = [
@@ -76,6 +90,10 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
   void initState() {
     context.read<EmergencyContactCubit>().init();
     _loadReferenceData();
+    firstnameFocusNode.addListener(_updateKeyboardVisibility);
+    surnameFocusNode.addListener(_updateKeyboardVisibility);
+    emailFocusNode.addListener(_updateKeyboardVisibility);
+    phoneFocusNode.addListener(_updateKeyboardVisibility);
     super.initState();
   }
 
@@ -221,6 +239,10 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
     emailController.dispose();
 
     // Dispose FocusNodes
+    firstnameFocusNode.removeListener(_updateKeyboardVisibility);
+    surnameFocusNode.removeListener(_updateKeyboardVisibility);
+    emailFocusNode.removeListener(_updateKeyboardVisibility);
+    phoneFocusNode.removeListener(_updateKeyboardVisibility);
     firstnameFocusNode.dispose();
     surnameFocusNode.dispose();
     emailFocusNode.dispose();
@@ -688,6 +710,16 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                   ),
                 ),
                 16.verticalSpace,
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [
+                      firstnameFocusNode,
+                      surnameFocusNode,
+                      emailFocusNode,
+                      phoneFocusNode,
+                    ],
+                  )
+                else
                 BlocBuilder<EmergencyContactCubit, EmergencyContactState>(
                   builder: (context, state) {
                     return AppCommonButtonContainer(

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
@@ -22,6 +23,15 @@ class KeyAccessPage extends StatefulWidget {
 class _KeyAccessPageState extends State<KeyAccessPage> {
   String? _selectedLocation;
   final TextEditingController _codeController = TextEditingController();
+  final FocusNode _codeFocusNode = FocusNode();
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus = _codeFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   final List<String> _locationOptions = [
     'Owner',
@@ -48,6 +58,7 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
   @override
   void initState() {
     super.initState();
+    _codeFocusNode.addListener(_updateKeyboardVisibility);
     final state = context.read<AddPropertyCubit>().state.keyAccessState;
 
     // Check if we need to initialize the keys list
@@ -71,6 +82,8 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
   @override
   void dispose() {
     _codeController.dispose();
+    _codeFocusNode.removeListener(_updateKeyboardVisibility);
+    _codeFocusNode.dispose();
     super.dispose();
   }
 
@@ -142,7 +155,10 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           ),
 
           // Bottom section
-          _buildBottomSection(),
+          if (_isKeyboardVisible)
+            KeyboardToolbar(focusNodes: [_codeFocusNode])
+          else
+            _buildBottomSection(),
         ],
       ),
     );
@@ -262,6 +278,8 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
           height: 50.h,
           child: TextField(
             controller: _codeController,
+            focusNode: _codeFocusNode,
+            textInputAction: TextInputAction.done,
             onChanged: (value) {
               setState(() {});
               context.read<AddPropertyCubit>().updateKeyLocationCode(value);

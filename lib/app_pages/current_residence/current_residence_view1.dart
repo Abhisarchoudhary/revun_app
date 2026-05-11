@@ -10,6 +10,7 @@ import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_sta
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/loading_indicator.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
@@ -52,6 +53,21 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
   bool countryEnabled = true;
 
   bool _hasInitialized = false;
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        googlePlacesFocusNode.hasFocus ||
+        aptOrUnitFocusNode.hasFocus ||
+        streetAddressFocusNode.hasFocus ||
+        cityFocusNode.hasFocus ||
+        provinceFocusNode.hasFocus ||
+        postalCodeFocusNode.hasFocus ||
+        countryFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
 
   // Google Map controller and state
   GoogleMapController? _mapController;
@@ -73,6 +89,13 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
     });
 
     googlePlacesFocusNode = FocusNode();
+    googlePlacesFocusNode.addListener(_updateKeyboardVisibility);
+    aptOrUnitFocusNode.addListener(_updateKeyboardVisibility);
+    streetAddressFocusNode.addListener(_updateKeyboardVisibility);
+    cityFocusNode.addListener(_updateKeyboardVisibility);
+    provinceFocusNode.addListener(_updateKeyboardVisibility);
+    postalCodeFocusNode.addListener(_updateKeyboardVisibility);
+    countryFocusNode.addListener(_updateKeyboardVisibility);
     _selectedLatLng = _defaultLatLng;
     _initializeMarker();
   }
@@ -614,6 +637,13 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
     countryController.dispose();
 
     // Dispose FocusNodes
+    googlePlacesFocusNode.removeListener(_updateKeyboardVisibility);
+    aptOrUnitFocusNode.removeListener(_updateKeyboardVisibility);
+    streetAddressFocusNode.removeListener(_updateKeyboardVisibility);
+    cityFocusNode.removeListener(_updateKeyboardVisibility);
+    provinceFocusNode.removeListener(_updateKeyboardVisibility);
+    postalCodeFocusNode.removeListener(_updateKeyboardVisibility);
+    countryFocusNode.removeListener(_updateKeyboardVisibility);
     googlePlacesFocusNode.dispose();
     aptOrUnitFocusNode.dispose();
     streetAddressFocusNode.dispose();
@@ -1169,37 +1199,51 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                         ],
                       ),
                     ),
-                    16.verticalSpace,
-                    AppCommonButtonContainer(
-                      height: 50.h,
-                      onPressed: () {
-                        _handleFormSubmit();
-                      },
-                      backgroundColor:
-                          context.read<CurrentResidenceCubit>().isForm1Valid &&
-                                  controller.text.isNotEmpty
-                              ? AppColors.newPrimaryColor
-                              : AppColors.lightWhiteTextColor,
-                      text: '', // Empty text since we're using child property
-                      borderRadius: BorderRadius.circular(16.r),
-                      child:
-                          state.isLoading
-                              ? LoadingIndicator()
-                              : Text(
-                                'Next',
-                                style: AppTextStyleSU.semiBold18(
-                                  context
-                                              .read<CurrentResidenceCubit>()
-                                              .isForm1Valid &&
-                                          controller.text.isNotEmpty
-                                      ? AppColors.textWhiteColor
-                                      : AppColors.buttonDisabledColor,
+                    if (_isKeyboardVisible)
+                      KeyboardToolbar(
+                        focusNodes: [
+                          googlePlacesFocusNode,
+                          aptOrUnitFocusNode,
+                          streetAddressFocusNode,
+                          cityFocusNode,
+                          postalCodeFocusNode,
+                          provinceFocusNode,
+                          countryFocusNode,
+                        ],
+                        onDone: _handleFormSubmit,
+                      )
+                    else ...[
+                      16.verticalSpace,
+                      AppCommonButtonContainer(
+                        height: 50.h,
+                        onPressed: () {
+                          _handleFormSubmit();
+                        },
+                        backgroundColor:
+                            context.read<CurrentResidenceCubit>().isForm1Valid &&
+                                    controller.text.isNotEmpty
+                                ? AppColors.newPrimaryColor
+                                : AppColors.lightWhiteTextColor,
+                        text: '',
+                        borderRadius: BorderRadius.circular(16.r),
+                        child:
+                            state.isLoading
+                                ? LoadingIndicator()
+                                : Text(
+                                  'Next',
+                                  style: AppTextStyleSU.semiBold18(
+                                    context
+                                                .read<CurrentResidenceCubit>()
+                                                .isForm1Valid &&
+                                            controller.text.isNotEmpty
+                                        ? AppColors.textWhiteColor
+                                        : AppColors.buttonDisabledColor,
+                                  ),
                                 ),
-                              ),
-                    ),
-                    16.verticalSpace,
-                    // HalfStepIndicator(index: 1, totalSteps: 10),
-                    24.verticalSpace,
+                      ),
+                      16.verticalSpace,
+                      24.verticalSpace,
+                    ],
                   ],
                 ),
               );

@@ -15,6 +15,7 @@ import 'package:rypm_app/app_pages/bank_details/widgets/deposit_form_dailog.dart
 import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 
 import 'package:rypm_app/theme/app_colors.dart';
@@ -54,9 +55,26 @@ class _BankDetailsViewState extends State<BankDetailsView> {
   final FocusNode transitNumberFocusNode = FocusNode();
   final FocusNode accountNumberFocusNode = FocusNode();
 
+  bool _isKeyboardVisible = false;
+
+  void _updateKeyboardVisibility() {
+    final hasFocus =
+        accountHolderNameFocusNode.hasFocus ||
+        institutionNumberFocusNode.hasFocus ||
+        transitNumberFocusNode.hasFocus ||
+        accountNumberFocusNode.hasFocus;
+    if (hasFocus != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = hasFocus);
+    }
+  }
+
   @override
   void initState() {
     _loadReferenceData();
+    accountHolderNameFocusNode.addListener(_updateKeyboardVisibility);
+    institutionNumberFocusNode.addListener(_updateKeyboardVisibility);
+    transitNumberFocusNode.addListener(_updateKeyboardVisibility);
+    accountNumberFocusNode.addListener(_updateKeyboardVisibility);
 
     super.initState();
   }
@@ -189,6 +207,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
     accountBranchController.dispose();
 
     // Dispose FocusNodes
+    accountHolderNameFocusNode.removeListener(_updateKeyboardVisibility);
+    institutionNumberFocusNode.removeListener(_updateKeyboardVisibility);
+    transitNumberFocusNode.removeListener(_updateKeyboardVisibility);
+    accountNumberFocusNode.removeListener(_updateKeyboardVisibility);
     accountHolderNameFocusNode.dispose();
     institutionNumberFocusNode.dispose();
     transitNumberFocusNode.dispose();
@@ -893,6 +915,16 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                     ),
                   ),
                   16.verticalSpace,
+                  if (_isKeyboardVisible)
+                    KeyboardToolbar(
+                      focusNodes: [
+                        accountHolderNameFocusNode,
+                        institutionNumberFocusNode,
+                        transitNumberFocusNode,
+                        accountNumberFocusNode,
+                      ],
+                    )
+                  else
                   BlocBuilder<BankDetailsCubit, BankDetailsState>(
                     builder: (context, state) {
                       final isFormValid = state.isFormValid;
