@@ -80,7 +80,7 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
             ),),
 
             16.verticalSpace,
-            Text("Select your language and RYPM will update chat, help, and listings so it feels just like home.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.5),),
+            Text("Select your language and Revun will update chat, help, and listings so it feels just like home.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.5),),
             Visibility(visible: selectedLanguageIndex != null,replacement: 24.verticalSpace,child:12.verticalSpace),
             Visibility(visible: selectedLanguageIndex != null,child: Text("Your Selection",style: AppTextStyleSU.semiBold18(AppColors.primaryText),)),
             Visibility(visible: selectedLanguageIndex != null,child: 12.verticalSpace),

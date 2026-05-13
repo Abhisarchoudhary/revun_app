@@ -179,7 +179,7 @@ class HelpCenterDetailPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              "support@rypm.com",
+              "support@revun.com",
               style: AppTextStyleSU.regular14(
                 AppColors.primaryColor,
               ).copyWith(fontWeight: FontWeight.w500),

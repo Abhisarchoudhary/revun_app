@@ -139,7 +139,7 @@ class DocumentVaultPage extends StatelessWidget {
         GestureDetector(
           onTap: () {},
           child: Text(
-            "support@rypm.com",
+            "support@revun.com",
             style: AppTextStyleSU.regular14(
               AppColors.primaryColor,
             ).copyWith(fontWeight: FontWeight.w500),

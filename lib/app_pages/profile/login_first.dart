@@ -33,7 +33,7 @@ class LoginToContinue extends StatelessWidget {
             SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
             16.verticalSpace,
             Text(
-              'Log in to RYPM',
+              'Log in to Revun',
               style: AppTextStyleSU.semiBold24(AppColors.primaryText),
             ),
             16.verticalSpace,

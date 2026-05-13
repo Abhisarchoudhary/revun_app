@@ -402,7 +402,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                 ),
                 Expanded(
                   child: Text(
-                    'DPC-RYPM-2025-4789',
+                    'DPC-REVUN-2025-4789',
                     style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                   ),
                 ),
@@ -414,7 +414,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                   ),
                   onPressed: () {
                     Clipboard.setData(
-                      const ClipboardData(text: 'DPC-RYPM-2025-4789'),
+                      const ClipboardData(text: 'DPC-REVUN-2025-4789'),
                     );
                     ScaffoldMessenger.of(
                       context,

@@ -149,7 +149,7 @@ class InviteTenantInfo extends StatelessWidget {
                 ),
                 16.verticalSpace,
                 Text(
-                  "If the user is not already registered on the RYPM app, They will receive an email invitation to sign up before they can proceed.",
+                  "If the user is not already registered on the Revun app, They will receive an email invitation to sign up before they can proceed.",
                   style: AppTextStyleSU.semiBold14(
                     AppColors.primaryText,
                     textHeight: 1.25,

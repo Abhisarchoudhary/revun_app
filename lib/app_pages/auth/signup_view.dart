@@ -283,7 +283,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 ),
                               ),
                               TextSpan(
-                                text: ", I agree to RYPM's ",
+                                text: ", I agree to Revun's ",
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                   textHeight: 1.6,

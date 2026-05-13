@@ -41,7 +41,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
 
   void _onShareQrCode() {
     SharePlus.instance.share(
-      ShareParams(text: 'Scan my QR code to add me as a contact on RYPM.'),
+      ShareParams(text: 'Scan my QR code to add me as a contact on Revun.'),
     );
   }
 

@@ -45,7 +45,7 @@ class AccountCreatedDialogWidget extends StatelessWidget {
                   20.verticalSpace,
                   Image.asset(ImagePath.splashImage, height: 110, width: 91,color: AppColors.primaryColor,),
                   16.verticalSpace,
-                  Text("Log in to RYPM",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
+                  Text("Log in to Revun",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
                   24.verticalSpace,
                   AppCommonButton(
                     width: double.infinity,

@@ -25,7 +25,7 @@ class BlockUserDialog extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             Text(
-              'If you block $userName, they will not be able to message or call you through RYPM',
+              'If you block $userName, they will not be able to message or call you through Revun',
               style: AppTextStyleSU.regular16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),

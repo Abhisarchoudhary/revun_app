@@ -207,7 +207,7 @@ class _TermsAndConditionViewState extends State<TermsAndConditionView> {
                                 ),
                                 16.verticalSpace,
                                 Text(
-                                  "Once executed by the tenant, this agreement is irrevocable by the tenant for a period of three (3) calendar days. By executing this agreement, the tenant makes a binding offer to enter into a formal lease agreement with the owner for the leased premises, using the standard form of lease approved by the Province of Ontario, along with the additional terms and conditions of RYPM. The standard form of lease and RYPM's terms and conditions are available to the tenant upon request. By signing this agreement, the tenant warrants that all information provided is accurate and reflects their financial condition as of the date of execution. The tenant further warrants that no bankruptcy proceedings are in progress or anticipated. The tenant is only obligated to pay the last month's rent deposit and sign the lease agreement if the offer is accepted by the owner. `",
+                                  "Once executed by the tenant, this agreement is irrevocable by the tenant for a period of three (3) calendar days. By executing this agreement, the tenant makes a binding offer to enter into a formal lease agreement with the owner for the leased premises, using the standard form of lease approved by the Province of Ontario, along with the additional terms and conditions of Revun. The standard form of lease and Revun's terms and conditions are available to the tenant upon request. By signing this agreement, the tenant warrants that all information provided is accurate and reflects their financial condition as of the date of execution. The tenant further warrants that no bankruptcy proceedings are in progress or anticipated. The tenant is only obligated to pay the last month's rent deposit and sign the lease agreement if the offer is accepted by the owner. `",
                                   style: AppTextStyleSU.regular15(
                                     AppColors.primaryText,
                                     textHeight: 1.3,
@@ -239,7 +239,7 @@ class _TermsAndConditionViewState extends State<TermsAndConditionView> {
                                 ),
                                 multiTextWidget([
                                   "Payment of the Last Month's Rent deposit.",
-                                  "Execution of the Standard Form of Lease, including RYPM's terms and conditions.",
+                                  "Execution of the Standard Form of Lease, including Revun's terms and conditions.",
                                 ]),
                                 // 8.verticalSpace,
                                 Text(
@@ -401,7 +401,7 @@ class _TermsAndConditionViewState extends State<TermsAndConditionView> {
                                 multiTextWidget([
                                   "The Tenant forfeits their right to possession of the Leased Premises.",
                                   "The Tenant is liable for damages, which include a penalty fee equal to one (1) month's rent, as outlined in Section 2, and a \$195 setup fee. All fees are subject to HST. ",
-                                  "Any amounts already paid by the Tenant, including deposits, may be retained by RYPM to cover administrative costs and damages incurred by the Owner and/or RYPM. Additionally, if the Leased Premises cannot be re-leased by the proposed lease commencement date or at the original rental amount, the Tenant shall be responsible for compensating the Owner for any resulting loss of income. Right to Substitute a Tenant In the event of a material breach, the Tenant has the right to propose a replacement Tenant, provided the replacement Tenant meets or exceeds the original Tenant's qualifications in terms of monthly income and credit score, as set forth in this Agreement. The acceptance of the replacement Tenant is subject to the Owner's sole discretion and written approval. By signing this Agreement, the Tenant agrees to the terms outlined above and acknowledges their obligations and liabilities in the event of non-compliance or breach.",
+                                  "Any amounts already paid by the Tenant, including deposits, may be retained by Revun to cover administrative costs and damages incurred by the Owner and/or Revun. Additionally, if the Leased Premises cannot be re-leased by the proposed lease commencement date or at the original rental amount, the Tenant shall be responsible for compensating the Owner for any resulting loss of income. Right to Substitute a Tenant In the event of a material breach, the Tenant has the right to propose a replacement Tenant, provided the replacement Tenant meets or exceeds the original Tenant's qualifications in terms of monthly income and credit score, as set forth in this Agreement. The acceptance of the replacement Tenant is subject to the Owner's sole discretion and written approval. By signing this Agreement, the Tenant agrees to the terms outlined above and acknowledges their obligations and liabilities in the event of non-compliance or breach.",
                                 ]),
                               ],
                             ),

@@ -33,7 +33,7 @@ class AboutScreen extends StatelessWidget {
 
           // --- APP NAME ---
           Text(
-            "RYPM",
+            "Revun",
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
           ),
 
