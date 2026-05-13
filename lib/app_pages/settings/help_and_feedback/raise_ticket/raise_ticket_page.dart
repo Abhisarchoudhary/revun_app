@@ -170,8 +170,11 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Raise a ticket'),
-      body: Column(
+      body: Stack(
+        children: [
+          Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
@@ -495,10 +498,7 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
           ),
 
           // Submit Button
-          if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_descriptionFocusNode])
-          else
-            BlocConsumer<SupportTicketCubit, SupportTicketState>(
+          BlocConsumer<SupportTicketCubit, SupportTicketState>(
             listener: (context, state) {
               if (state.errorMessage != null &&
                   state.errorMessage!.isNotEmpty) {
@@ -555,6 +555,15 @@ class _RaiseTicketScreenState extends State<RaiseTicketScreen> {
               );
             },
           ),
+        ],
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_descriptionFocusNode]),
+            ),
         ],
       ),
     );

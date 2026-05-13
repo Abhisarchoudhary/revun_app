@@ -206,7 +206,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: "assets/my_stays/profile2.png",
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "Last month's rent",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 1650,
@@ -214,7 +214,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "First month's rent",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 2650,
@@ -222,7 +222,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "Rent - Dec 2025",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 1650,
@@ -230,7 +230,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "Key deposit",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 250,

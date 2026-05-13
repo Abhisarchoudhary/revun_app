@@ -71,29 +71,29 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
           bottomNavigationBar: _isKeyboardVisible
               ? KeyboardToolbar(focusNodes: [_priceFocusNode])
               : SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                12.verticalSpace,
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: AppCommonButtonContainer(
-                    onPressed: () async {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const OfferPrepaidMonths(),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      12.verticalSpace,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: AppCommonButtonContainer(
+                          onPressed: () async {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const OfferPrepaidMonths(),
+                              ),
+                            );
+                          },
+                          text: "Confirm",
+                          isDisabled: priceController.text.isEmpty,
+                          borderRadius: BorderRadius.circular(16.r),
                         ),
-                      );
-                    },
-                    text: "Confirm",
-                    isDisabled: priceController.text.isEmpty,
-                    borderRadius: BorderRadius.circular(16.r),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
-          ),
           body: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: Column(

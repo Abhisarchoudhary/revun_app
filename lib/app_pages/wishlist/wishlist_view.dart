@@ -201,6 +201,27 @@ class _WishlistViewState extends State<WishlistView> {
                                                                   .lightGrayBorderColor,
                                                         );
                                                       }
+                                                      final propertyThumbs =
+                                                          state
+                                                              .getAllWishlistModel
+                                                              ?.data?[0]
+                                                              .properties ??
+                                                          const <String>[];
+                                                      final url =
+                                                          index <
+                                                                  propertyThumbs
+                                                                      .length
+                                                              ? propertyThumbs[index]
+                                                              : null;
+                                                      if (url != null &&
+                                                          url.isNotEmpty) {
+                                                        return AppCacheImage(
+                                                          url: url,
+                                                          height:
+                                                              double.infinity,
+                                                          fit: BoxFit.cover,
+                                                        );
+                                                      }
                                                       return Image.asset(
                                                         tempImage[getRandomBedUpTo3()],
                                                         height: double.infinity,

@@ -49,6 +49,7 @@ import 'package:rypm_app/app_pages/add_property/pages/tour_setting/select_tour_s
 import 'package:rypm_app/app_pages/add_property/pages/tour_setting/select_your_tour_setting_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/utilities_info/utilities_info_page.dart';
 import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
+import 'package:rypm_app/app_pages/agent_profile_view/report_user_view.dart';
 import 'package:rypm_app/app_pages/auth/check_your_email_view.dart';
 import 'package:rypm_app/app_pages/auth/choose_language_view.dart';
 import 'package:rypm_app/app_pages/auth/create_password_view.dart';
@@ -126,7 +127,6 @@ import 'package:rypm_app/app_pages/personal_information/personal_information_vie
 import 'package:rypm_app/app_pages/pets/pets_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photos_and_videos_view.dart';
-import 'package:rypm_app/app_pages/agent_profile_view/report_user_view.dart';
 import 'package:rypm_app/app_pages/profile/my_qr_code_view.dart';
 import 'package:rypm_app/app_pages/profile/profile_view.dart';
 import 'package:rypm_app/app_pages/profile/view_profile_view.dart';
@@ -508,8 +508,12 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.photosAndVideosView:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final urls =
+            (args?['imageUrls'] as List?)?.whereType<String>().toList() ??
+            const <String>[];
         return MaterialPageRoute(
-          builder: (_) => PhotosAndVideosView(),
+          builder: (_) => PhotosAndVideosView(imageUrls: urls),
           settings: settings,
         );
       case AppRoutes.photoDetailsView:
@@ -1404,9 +1408,8 @@ abstract class AppPages {
       case AppRoutes.reportUserView:
         final args = settings.arguments as ReportUserArgs?;
         return MaterialPageRoute(
-          builder: (_) => ReportUserView(
-            userName: args?.userName ?? 'Andres H',
-          ),
+          builder:
+              (_) => ReportUserView(userName: args?.userName ?? 'Andres H'),
           settings: settings,
         );
       case AppRoutes.notificationPage:

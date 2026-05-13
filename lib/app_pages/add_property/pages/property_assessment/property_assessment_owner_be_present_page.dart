@@ -52,12 +52,15 @@ class _PropertyAssessmentOwnerBePresentPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Property Assessment"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      body: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
             8.verticalSpace,
             Text(
               "Schedule Event",
@@ -376,47 +379,52 @@ class _PropertyAssessmentOwnerBePresentPageState
                 );
               },
             ),
-            Spacer(),
-            if (_isKeyboardVisible)
-              KeyboardToolbar(focusNodes: [_lockerCodeFocusNode])
-            else ...[
-              BlocBuilder<AddPropertyCubit, AddPropertyState>(
-                builder: (context, state) {
-                  return AppCommonButtonContainer(
-                    text: "Save",
-                    onPressed: () {
-                      context
-                          .read<AddPropertyCubit>()
-                          .propertyAssessmentOwnerBePresentSaveButtonClicked();
-                    },
-                    borderRadius: BorderRadius.circular(16.r),
-                    isDisabled:
-                        (state.propertyAssessmentData?.ownerAvailableOrNot ==
-                                null ||
-                            (state.propertyAssessmentData?.ownerAvailableOrNot ==
-                                    OwnerAvailableOrNot.no &&
-                                (state.propertyAssessmentData?.keyLocation ==
-                                        null ||
-                                    (state.propertyAssessmentData?.keyLocation !=
-                                            KeyLocation.frontDesk &&
-                                        (state
-                                                    .propertyAssessmentData
-                                                    ?.keyLocation !=
-                                                null &&
-                                            (state
-                                                        .propertyAssessmentData
-                                                        ?.keyCode ==
-                                                    null ||
-                                                lockerCodeController
-                                                    .text
-                                                    .isEmpty)))))),
-                  );
-                },
-              ),
-              24.verticalSpace,
-            ],
-          ],
-        ),
+                Spacer(),
+                BlocBuilder<AddPropertyCubit, AddPropertyState>(
+                  builder: (context, state) {
+                    return AppCommonButtonContainer(
+                      text: "Save",
+                      onPressed: () {
+                        context
+                            .read<AddPropertyCubit>()
+                            .propertyAssessmentOwnerBePresentSaveButtonClicked();
+                      },
+                      borderRadius: BorderRadius.circular(16.r),
+                      isDisabled:
+                          (state.propertyAssessmentData?.ownerAvailableOrNot ==
+                                  null ||
+                              (state.propertyAssessmentData?.ownerAvailableOrNot ==
+                                      OwnerAvailableOrNot.no &&
+                                  (state.propertyAssessmentData?.keyLocation ==
+                                          null ||
+                                      (state.propertyAssessmentData?.keyLocation !=
+                                              KeyLocation.frontDesk &&
+                                          (state
+                                                      .propertyAssessmentData
+                                                      ?.keyLocation !=
+                                                  null &&
+                                              (state
+                                                          .propertyAssessmentData
+                                                          ?.keyCode ==
+                                                      null ||
+                                                  lockerCodeController
+                                                      .text
+                                                      .isEmpty)))))),
+                    );
+                  },
+                ),
+                24.verticalSpace,
+              ],
+            ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_lockerCodeFocusNode]),
+            ),
+        ],
       ),
     );
   }

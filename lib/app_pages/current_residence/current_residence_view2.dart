@@ -221,6 +221,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
     return BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
       builder: (context, state) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(
             title: "Current Residence",
             leading: InkWell(
@@ -241,7 +242,9 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
               ),
             ),
           ),
-          body: Column(
+          body: Stack(
+            children: [
+              Column(
             children: [
               BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
                 builder: (context, state) {
@@ -453,17 +456,6 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                   );
                 },
               ),
-              if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: [
-                    firstNameFocusNode,
-                    lastNameFocusNode,
-                    phoneFocusNode,
-                    emailFocusNode,
-                  ],
-                  onDone: _handleFormSubmit,
-                )
-              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(
@@ -534,6 +526,23 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                   ],
                 ),
               ),
+            ],
+          ),
+              if (_isKeyboardVisible)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: [
+                      firstNameFocusNode,
+                      lastNameFocusNode,
+                      phoneFocusNode,
+                      emailFocusNode,
+                    ],
+                    onDone: _handleFormSubmit,
+                  ),
+                ),
             ],
           ),
         );

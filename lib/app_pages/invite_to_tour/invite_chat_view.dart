@@ -139,7 +139,7 @@ class _InviteChatViewState extends State<InviteChatView> {
     return InviteCardWidget(
       eventTitle: 'Consultation - Financing',
       tourType: 'In Person Tour',
-      address: '704-75 Portland St. Toronto, ON',
+      address: '422 Cherry Street, Toronto, ON',
       date: 'Thursday, May 14, 2025',
       time: '10:30 AM (Local Time)',
       onCancelInvite: () {

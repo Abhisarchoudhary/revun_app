@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:rypm_app/common_widget/app_cache_image.dart';
 import 'package:rypm_app/config/static_function.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/theme/app_colors.dart';
@@ -58,10 +59,13 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
   @override
   void initState() {
     super.initState();
-    // Convert single image to array with two copies
-    // images = [widget.image, widget.image];
-    // images = [tempImage[getRandomBedUpTo3()], tempImage[getRandomBedUpTo3()],tempImage[getRandomBedUpTo3()]];
-    images = getShuffledImages();
+    //Convert single image to array with two copies
+    if (widget.image.isEmpty) {
+      images = getShuffledImages();
+    } else {
+      images = [widget.image];
+    }
+    //images = [tempImage[getRandomBedUpTo3()], tempImage[getRandomBedUpTo3()],tempImage[getRandomBedUpTo3()]];
     // _pageController = PageController(initialPage: 0);
     // Auto-scroll timer
     // _timer = Timer.periodic(const Duration(seconds: 3), (Timer timer) {
@@ -102,12 +106,19 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
               scrollDirection: Axis.horizontal,
               itemCount: images.length,
               itemBuilder: (context, index) {
-                return Image.asset(
-                  images[index],
-                  height: 393.h,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                );
+                return widget.image.isEmpty
+                    ? Image.asset(
+                      images[index],
+                      height: 393.h,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    )
+                    : AppCacheImage(
+                      url: images[index],
+                      height: 393.h,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    );
               },
             ),
           ),

@@ -275,6 +275,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
@@ -312,17 +313,19 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
               width: 1,
             ),
           );
-          return GestureDetector(
-            onTap: () {
-              // Dismiss keyboard and any overlays when tapping outside
-              FocusManager.instance.primaryFocus?.unfocus();
-            },
-            behavior: HitTestBehavior.translucent,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          return Stack(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  // Dismiss keyboard and any overlays when tapping outside
+                  FocusManager.instance.primaryFocus?.unfocus();
+                },
+                behavior: HitTestBehavior.translucent,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   8.verticalSpace,
                   RichText(
                     text: TextSpan(
@@ -564,55 +567,60 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                       ),
                     ),
                   ),
-                  16.verticalSpace,
-                  if (_isKeyboardVisible)
-                    KeyboardToolbar(focusNodes: _activeFocusNodes)
-                  else ...[
-                    Builder(
-                      builder: (context) {
-                        bool isDisabled() {
-                          // Enable Save when a location is selected (has coordinates and text)
-                          bool baseCondition =
-                              controller.text.isEmpty ||
-                              state.addPropertyData?.lat == null ||
-                              state.addPropertyData?.lng == null;
+                      16.verticalSpace,
+                      Builder(
+                        builder: (context) {
+                          bool isDisabled() {
+                            // Enable Save when a location is selected (has coordinates and text)
+                            bool baseCondition =
+                                controller.text.isEmpty ||
+                                state.addPropertyData?.lat == null ||
+                                state.addPropertyData?.lng == null;
 
-                          // If unit number field is shown and location is selected, also require unit number
-                          if (widget.showUnitNumberField &&
-                              controller.text.isNotEmpty &&
-                              state.addPropertyData?.lat != null) {
-                            return baseCondition ||
-                                unitNumberController.text.isEmpty;
+                            // If unit number field is shown and location is selected, also require unit number
+                            if (widget.showUnitNumberField &&
+                                controller.text.isNotEmpty &&
+                                state.addPropertyData?.lat != null) {
+                              return baseCondition ||
+                                  unitNumberController.text.isEmpty;
+                            }
+
+                            return baseCondition;
                           }
 
-                          return baseCondition;
-                        }
-
-                        return AppCommonButtonContainer(
-                          text: widget.isEditMode ? "Save" : "Next",
-                          isDisabled: isDisabled(),
-                          onPressed: () {
-                            context.read<AddPropertyCubit>().onAddPropertySave(
-                              isEditMode: widget.isEditMode,
-                            );
-                          },
-                          borderRadius: BorderRadius.circular(16.r),
-                        );
-                      },
-                    ),
-                    16.verticalSpace,
-                    if (!widget.isEditMode) ...[
-                      PercentageStepIndicator(
-                        currentStep: 1,
-                        totalSteps: 5,
-                        percentageCompleted: 100,
+                          return AppCommonButtonContainer(
+                            text: widget.isEditMode ? "Save" : "Next",
+                            isDisabled: isDisabled(),
+                            onPressed: () {
+                              context.read<AddPropertyCubit>().onAddPropertySave(
+                                isEditMode: widget.isEditMode,
+                              );
+                            },
+                            borderRadius: BorderRadius.circular(16.r),
+                          );
+                        },
                       ),
+                      16.verticalSpace,
+                      if (!widget.isEditMode) ...[
+                        PercentageStepIndicator(
+                          currentStep: 1,
+                          totalSteps: 5,
+                          percentageCompleted: 100,
+                        ),
+                      ],
+                      24.verticalSpace,
                     ],
-                    24.verticalSpace,
-                  ],
-                ],
+                  ),
+                ),
               ),
-            ),
+              if (_isKeyboardVisible)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+                ),
+            ],
           );
         },
       ),

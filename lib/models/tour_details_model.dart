@@ -148,12 +148,14 @@ class TourDetailsData {
 }
 
 class Agent {
+  String? id;
   String? name;
   String? email;
   dynamic phoneNumber;
   String? profilePhoto;
 
   Agent({
+    this.id,
     this.name,
     this.email,
     this.phoneNumber,
@@ -161,6 +163,7 @@ class Agent {
   });
 
   factory Agent.fromJson(Map<String, dynamic> json) => Agent(
+    id: json["id"],
     name: json["name"],
     email: json["email"],
     phoneNumber: json["phone_number"],
@@ -168,6 +171,7 @@ class Agent {
   );
 
   Map<String, dynamic> toJson() => {
+    "id": id,
     "name": name,
     "email": email,
     "phone_number": phoneNumber,

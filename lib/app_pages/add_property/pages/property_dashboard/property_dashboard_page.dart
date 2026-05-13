@@ -167,7 +167,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                       10.horizontalSpace,
                       Expanded(
                         child: Text(
-                          "75 Portland St. Mississauga, ON,\n M5V 2M9, Canada",
+                          "422 Cherry Street, Toronto, ON\n M5A 4T3, Canada",
                           style: AppTextStyleSU.regular16(
                             Colors.white,
                           ).copyWith(fontSize: 16.sp, height: 1.2),

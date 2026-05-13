@@ -89,41 +89,50 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         title: _appBarTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    24.verticalSpace,
-                    // Title
-                    _buildTitleSection(),
-                    24.verticalSpace,
-                    // Yes/No Dropdown
-                    _buildOwnerPresentDropdown(),
-                    // Property Keys Location (only if No is selected)
-                    if (_ownerPresent == false) ...[
-                      32.verticalSpace,
-                      _buildKeyLocationSection(),
-                    ],
-                    24.verticalSpace,
-                  ],
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        24.verticalSpace,
+                        // Title
+                        _buildTitleSection(),
+                        24.verticalSpace,
+                        // Yes/No Dropdown
+                        _buildOwnerPresentDropdown(),
+                        // Property Keys Location (only if No is selected)
+                        if (_ownerPresent == false) ...[
+                          32.verticalSpace,
+                          _buildKeyLocationSection(),
+                        ],
+                        24.verticalSpace,
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
+              _buildBottomSection(),
+            ],
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_doorCodeFocusNode])
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_doorCodeFocusNode]),
+            ),
         ],
       ),
     );

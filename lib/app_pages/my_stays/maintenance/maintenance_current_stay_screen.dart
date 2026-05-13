@@ -46,7 +46,7 @@ class _MaintenanceCurrentStayScreenState
     ),
     MaintenanceRequest(
       id: '2',
-      title: 'Electrical',
+      title: 'Plumbing',
       timelineStatus: MaintenanceTimelineStatus.authorized,
       priority: MaintenancePriority.medium,
       timeAgo: '2 hrs. ago',
@@ -58,7 +58,7 @@ class _MaintenanceCurrentStayScreenState
     ),
     MaintenanceRequest(
       id: '3',
-      title: 'HVAC',
+      title: 'Plumbing',
       timelineStatus: MaintenanceTimelineStatus.declined,
       priority: MaintenancePriority.low,
       timeAgo: '1 day ago',
@@ -336,22 +336,23 @@ class _MaintenanceCurrentStayScreenState
               height: 4.h,
               margin: const EdgeInsets.only(bottom: 10),
               color: const Color(0xFFF6F7F8),
-              child: currentIndex > 0
-                  ? FractionallySizedBox(
-                      alignment: Alignment.centerLeft,
-                      widthFactor: currentIndex / 3,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              activeColor.withValues(alpha: 0.3),
-                              activeColor,
-                            ],
+              child:
+                  currentIndex > 0
+                      ? FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: currentIndex / 3,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                activeColor.withValues(alpha: 0.3),
+                                activeColor,
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    )
-                  : null,
+                      )
+                      : null,
             ),
           ),
           Row(

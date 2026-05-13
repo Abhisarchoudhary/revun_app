@@ -1322,8 +1322,13 @@ class _OfferInformationViewState extends State<OfferInformationView>
         _buildTenantDocRow(
           name: "Emily C",
           hasVerifyTick: false,
-          actionType: "completed",
-          onAction: () {},
+          actionType: notify,
+          onAction: () {
+            setState(() {
+              notify = "notified";
+            });
+            ShowAppMessage.showToast("Notification sent to Emily C");
+          },
         ),
         widget.buttonshow == true ? 100.verticalSpace : 0.verticalSpace,
       ],
@@ -1362,7 +1367,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                 context,
                                 OfferReservationView.route(
                                   Offer(
-                                    id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                    id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                     createdAt: DateTime.parse(
                                       "2026-01-16T13:06:41.298Z",
                                     ),
@@ -1374,19 +1379,21 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                         OfferStatus.declined
                                             .getFormattedStatus(),
                                     agentId:
-                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                        "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                     propertyId:
-                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                        "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                     offerAmount: 1650,
                                     property: Property(
-                                      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                       name:
-                                          "Remembrance Road, Brampton, ON L7A 0G1",
-                                      address: "Remembrance Road",
-                                      latitude: "43.6969828",
-                                      longitude: "-79.8499702",
-                                      thumbnailImage: null,
-                                      city: "Brampton",
+                                          "422 Cherry Street, Toronto, ON M5A 4T3",
+                                      address:
+                                          "422 Cherry Street, Toronto, ON M5A 4T3",
+                                      latitude: "43.6494",
+                                      longitude: "-79.3551",
+                                      thumbnailImage:
+                                          "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+                                      city: "Toronto",
                                       isTaskScheduled: false,
                                     ),
                                   ),

@@ -63,33 +63,24 @@ class _MaintenancePropertyAssessScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false,
       appBar: const CommonAppbar(title: "Property Assess"),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                _buildTitle(),
-                24.verticalSpace,
-                _buildPresenceDropdown(),
-                _buildKeyLocationSection(),
-              ],
-            ),
-          ),
-          if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_codeFocusNode]),
-            ),
-        ],
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            24.verticalSpace,
+            _buildTitle(),
+            24.verticalSpace,
+            _buildPresenceDropdown(),
+            _buildKeyLocationSection(),
+          ],
+        ),
       ),
-      bottomNavigationBar: _buildBottomCta(),
+      bottomNavigationBar:
+          _isKeyboardVisible
+              ? KeyboardToolbar(focusNodes: [_codeFocusNode])
+              : _buildBottomCta(),
     );
   }
 

@@ -251,6 +251,7 @@ class _ReferencesViewState extends State<ReferencesView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         titleWidget: Text(
           "References",
@@ -289,7 +290,11 @@ class _ReferencesViewState extends State<ReferencesView> {
         //   ),
         // ],
       ),
-      body: Padding(
+      body: Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14.0),
         child: BlocBuilder<ReferencesCubit, ReferencesState>(
           buildWhen: (previous, current) {
@@ -739,16 +744,6 @@ class _ReferencesViewState extends State<ReferencesView> {
                 ),
                 16.verticalSpace,
 
-                if (_isKeyboardVisible)
-                  KeyboardToolbar(
-                    focusNodes: [
-                      firstnameFocusNode,
-                      surnameFocusNode,
-                      emailFocusNode,
-                      phoneFocusNode,
-                    ],
-                  )
-                else
                 AppCommonButtonContainer(
                   height: 50.h,
                   onPressed: () {
@@ -810,6 +805,23 @@ class _ReferencesViewState extends State<ReferencesView> {
             );
           },
         ),
+      ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  firstnameFocusNode,
+                  surnameFocusNode,
+                  emailFocusNode,
+                  phoneFocusNode,
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

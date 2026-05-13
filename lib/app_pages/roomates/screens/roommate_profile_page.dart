@@ -209,7 +209,15 @@ class _RoommateProfilePageState extends State<RoommateProfilePage> {
       appBar: CommonAppbar(title: "Roommate profile"),
 
       // 👇 Button को bottomNavigationBar में डालें
-      bottomNavigationBar: BlocConsumer<
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(
+              focusNodes: [
+                _firstNameFocusNode,
+                _middleNameFocusNode,
+                _surnameFocusNode,
+              ],
+            )
+          : BlocConsumer<
         RoommateProfileCubit,
         RoommateProfileState
       >(
@@ -217,16 +225,6 @@ class _RoommateProfilePageState extends State<RoommateProfilePage> {
         builder: (context, state) {
           final cubit = context.read<RoommateProfileCubit>();
           final isValid = cubit.isFormValid;
-
-          if (_isKeyboardVisible) {
-            return KeyboardToolbar(
-              focusNodes: [
-                _firstNameFocusNode,
-                _middleNameFocusNode,
-                _surnameFocusNode,
-              ],
-            );
-          }
 
           return Padding(
             padding: EdgeInsets.all(16.w),

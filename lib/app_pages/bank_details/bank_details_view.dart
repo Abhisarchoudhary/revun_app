@@ -243,8 +243,13 @@ class _BankDetailsViewState extends State<BankDetailsView> {
             "Button Status:${state.depositSlipBase64}---- ${state.isFormValid}---${hasDocument}",
           ); // Debug here
           return Scaffold(
+            resizeToAvoidBottomInset: false,
             appBar: CommonAppbar(title: "Bank Details"),
-            body: Padding(
+            body: Stack(
+              children: [
+                SafeArea(
+                  top: false,
+                  child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 14.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -915,16 +920,6 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                     ),
                   ),
                   16.verticalSpace,
-                  if (_isKeyboardVisible)
-                    KeyboardToolbar(
-                      focusNodes: [
-                        accountHolderNameFocusNode,
-                        institutionNumberFocusNode,
-                        transitNumberFocusNode,
-                        accountNumberFocusNode,
-                      ],
-                    )
-                  else
                   BlocBuilder<BankDetailsCubit, BankDetailsState>(
                     builder: (context, state) {
                       final isFormValid = state.isFormValid;
@@ -990,6 +985,23 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                   24.verticalSpace,
                 ],
               ),
+            ),
+                ),
+                if (_isKeyboardVisible)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                    child: KeyboardToolbar(
+                      focusNodes: [
+                        accountHolderNameFocusNode,
+                        institutionNumberFocusNode,
+                        transitNumberFocusNode,
+                        accountNumberFocusNode,
+                      ],
+                    ),
+                  ),
+              ],
             ),
           );
         },

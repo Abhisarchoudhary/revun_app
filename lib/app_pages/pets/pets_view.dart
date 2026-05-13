@@ -64,6 +64,7 @@ class _PetsViewState extends State<PetsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: "Pets",
         leading: InkWell(
@@ -236,7 +237,11 @@ class _PetsViewState extends State<PetsView> {
           // }
 
           // Second page: Show the complete page with selected value and pet details
-          return Column(
+          return Stack(
+            children: [
+              SafeArea(
+                top: false,
+                child: Column(
             children: [
               Expanded(
                 flex: 1,
@@ -350,9 +355,6 @@ class _PetsViewState extends State<PetsView> {
                   ],
                 ),
               ),
-              if (_isKeyboardVisible && _havePetFocusNodes.isNotEmpty)
-                KeyboardToolbar(focusNodes: _havePetFocusNodes)
-              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(
@@ -392,6 +394,16 @@ class _PetsViewState extends State<PetsView> {
                   ],
                 ),
               ),
+            ],
+                ),
+              ),
+              if (_isKeyboardVisible && _havePetFocusNodes.isNotEmpty)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: _havePetFocusNodes),
+                ),
             ],
           );
         },

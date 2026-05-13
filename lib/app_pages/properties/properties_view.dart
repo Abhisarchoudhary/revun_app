@@ -279,6 +279,12 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                                             children: [
                                               SimilarListingsNearbyBanner(
                                                 tours: tours,
+                                                onClearFilter:
+                                                    () => setState(
+                                                      () =>
+                                                          _showScheduledToursBanner =
+                                                              false,
+                                                    ),
                                               ),
                                               18.verticalSpace,
                                             ],

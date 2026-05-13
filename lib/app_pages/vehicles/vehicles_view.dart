@@ -149,6 +149,7 @@ class _VehiclesViewState extends State<VehiclesView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: "Vehicles",
         leading: InkWell(
@@ -178,7 +179,11 @@ class _VehiclesViewState extends State<VehiclesView> {
           _syncControllersWithState(state);
 
           // Step 2: Show the complete vehicle details form
-          return Column(
+          return Stack(
+            children: [
+              SafeArea(
+                top: false,
+                child: Column(
             children: [
               Expanded(
                 child: ListView(
@@ -771,14 +776,6 @@ class _VehiclesViewState extends State<VehiclesView> {
                 ),
               ),
               16.verticalSpace,
-              if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: [
-                    vehicleModelFocusNode,
-                    vehicleLicensePlateFocusNode,
-                  ],
-                )
-              else
               BlocBuilder<VehiclesCubit, VehiclesState>(
                 builder: (context, state) {
                   return Padding(
@@ -903,6 +900,21 @@ class _VehiclesViewState extends State<VehiclesView> {
               //   child: HalfStepIndicator(index: 5, totalSteps: 10),
               // ),
               16.verticalSpace,
+            ],
+                ),
+              ),
+              if (_isKeyboardVisible)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: [
+                      vehicleModelFocusNode,
+                      vehicleLicensePlateFocusNode,
+                    ],
+                  ),
+                ),
             ],
           );
         },

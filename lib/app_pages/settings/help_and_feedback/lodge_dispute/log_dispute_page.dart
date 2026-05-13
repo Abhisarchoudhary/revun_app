@@ -293,8 +293,11 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Dispute case'),
-      body: Column(
+      body: Stack(
+        children: [
+          Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
@@ -521,18 +524,24 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           ),
 
           // 6. Continue Button
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+            child: AppCommonButtonContainer(
+              text: "Continue",
+              isDisabled: !_isFormValid,
+              onPressed: _onContinuePressed,
+              height: 50.h,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+          ),
+        ],
+          ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: _allFocusNodes())
-          else
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-              child: AppCommonButtonContainer(
-                text: "Continue",
-                isDisabled: !_isFormValid,
-                onPressed: _onContinuePressed,
-                height: 50.h,
-                borderRadius: BorderRadius.circular(16.r),
-              ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: _allFocusNodes()),
             ),
         ],
       ),

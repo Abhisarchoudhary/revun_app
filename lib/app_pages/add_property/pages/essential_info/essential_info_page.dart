@@ -112,37 +112,46 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Essential Info"),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Title Section
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        24.verticalSpace,
-                        _buildTitleSection(),
-                        24.verticalSpace,
-                      ],
-                    ),
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Title Section
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            24.verticalSpace,
+                            _buildTitleSection(),
+                            24.verticalSpace,
+                          ],
+                        ),
+                      ),
+                      // Hero Image with overlapping form
+                      _buildHeroWithForm(),
+                    ],
                   ),
-                  // Hero Image with overlapping form
-                  _buildHeroWithForm(),
-                ],
+                ),
               ),
-            ),
+              _buildBottomSection(),
+            ],
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_squareFeetFocusNode])
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_squareFeetFocusNode]),
+            ),
         ],
       ),
     );

@@ -1,25 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:rypm_app/api/api_service/chat_services.dart';
 import 'package:rypm_app/app_pages/agent_profile_view/report_user_view.dart';
+import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
+import 'package:rypm_app/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:rypm_app/app_pages/property_details/owner_properties_page.dart';
 import 'package:rypm_app/app_pages/property_details/video_details_view.dart';
 import 'package:rypm_app/app_pages/property_details/widgets/review_dialog_widget.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/common_widget/app_common_text_button.dart';
+import 'package:rypm_app/common_widget/app_loader.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/extensions/screen_dimensions.dart';
 import 'package:rypm_app/theme/app_colors.dart';
+import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class AgentProfileScreen extends StatefulWidget {
   final bool isReviews;
+  final String? agentId;
+  final String? agentName;
 
-  const AgentProfileScreen({super.key, this.isReviews = false});
+  const AgentProfileScreen({
+    super.key,
+    this.isReviews = false,
+    this.agentId,
+    this.agentName,
+  });
 
   @override
   State<AgentProfileScreen> createState() => _AgentProfileScreenState();
@@ -49,6 +63,69 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
       }
     });
     super.initState();
+  }
+
+  Future<void> _openChatWithAgent() async {
+    final agentId = widget.agentId;
+    if (agentId == null || agentId.isEmpty) {
+      ShowAppMessage.showToast('Agent unavailable', type: ToastType.error);
+      return;
+    }
+
+    final chatState = context.read<ChatCubit>().state;
+    if (!chatState.isConnected || chatState.client == null) {
+      ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
+      return;
+    }
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black54,
+      builder: (_) => const AppLoader(),
+    );
+
+    try {
+      final channelResponse = await ChatService.getOrCreateOneToOneChannel(
+        otherUserId: agentId,
+        otherUserType: 'user',
+      );
+
+      if (channelResponse == null || channelResponse.data == null) {
+        if (mounted) Navigator.of(context, rootNavigator: true).pop();
+        ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+        return;
+      }
+
+      final channelData = channelResponse.data!;
+      final client = chatState.client!;
+      final channel = client.channel(
+        channelData.streamChannelType,
+        id: channelData.channelId,
+      );
+      await channel.watch();
+
+      if (!mounted) return;
+      Navigator.of(context, rootNavigator: true).pop();
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder:
+              (_) => StreamChat(
+                client: client,
+                child: StreamChannel(
+                  channel: channel,
+                  child: const ChannelPage(),
+                ),
+              ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Failed to open chat: $e');
+      if (mounted) Navigator.of(context, rootNavigator: true).pop();
+      ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+    }
   }
 
   @override
@@ -125,33 +202,39 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
             children: [
               26.verticalSpace,
               Text(
-                "Mark A.",
+                widget.agentName ?? '',
                 style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
               ),
               8.verticalSpace,
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 11.h),
-                decoration: BoxDecoration(
-                  color: AppColors.backButtonBGColor,
-                  borderRadius: BorderRadius.circular(50.r),
-                ),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      ImagePath.chatBottomIcon,
-                      height: 21.h,
-                      width: 21.w,
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.primaryColor,
-                        BlendMode.srcIn,
+              GestureDetector(
+                onTap: _openChatWithAgent,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 11.w,
+                    vertical: 11.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.backButtonBGColor,
+                    borderRadius: BorderRadius.circular(50.r),
+                  ),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        ImagePath.chatBottomIcon,
+                        height: 21.h,
+                        width: 21.w,
+                        colorFilter: const ColorFilter.mode(
+                          AppColors.primaryColor,
+                          BlendMode.srcIn,
+                        ),
                       ),
-                    ),
-                    11.horizontalSpace,
-                    Text(
-                      "Chat",
-                      style: AppTextStyleSU.regular16(AppColors.primaryColor),
-                    ),
-                  ],
+                      11.horizontalSpace,
+                      Text(
+                        "Chat",
+                        style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

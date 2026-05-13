@@ -618,14 +618,8 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
           );
         },
       ),
-      bottomNavigationBar: Builder(
-        builder: (context) {
-          final isFormValid = _isFormValid(
-            context.read<RoommateProfileCubit>().state,
-          );
-
-          if (_isKeyboardVisible) {
-            return KeyboardToolbar(
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(
               focusNodes: [
                 _firstNameFocusNode,
                 _middleNameFocusNode,
@@ -633,8 +627,12 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
                 _emailFocusNode,
                 _phoneFocusNode,
               ],
-            );
-          }
+            )
+          : Builder(
+        builder: (context) {
+          final isFormValid = _isFormValid(
+            context.read<RoommateProfileCubit>().state,
+          );
 
           return Padding(
             padding: EdgeInsets.all(16.w),

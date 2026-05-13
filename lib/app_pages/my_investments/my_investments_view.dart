@@ -753,7 +753,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
             onTap: () {
               Navigator.of(context).push(
                 PropertyListingDetail.route(
-                  "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                  "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                 ),
               );
             },

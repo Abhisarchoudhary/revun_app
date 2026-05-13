@@ -174,46 +174,47 @@ class _ForwardMailViewState extends State<ForwardMailView> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "New Residence"),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox(
-                width: 102.w,
-                height: 50.h,
-                child: Center(
-                  child: GestureDetector(
-                    onTap: _hasAddress ? null : _onSubmit,
-                    child: Text(
-                      "Skip",
-                      style: AppTextStyleSU.regular18(
-                        _hasAddress
-                            ? const Color(0xFFE5E7EB)
-                            : AppColors.newPrimaryColor,
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(
+              focusNodes: [_addressFocusNode, _unitFocusNode],
+            )
+          : SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 102.w,
+                      height: 50.h,
+                      child: Center(
+                        child: GestureDetector(
+                          onTap: _hasAddress ? null : _onSubmit,
+                          child: Text(
+                            "Skip",
+                            style: AppTextStyleSU.regular18(
+                              _hasAddress
+                                  ? const Color(0xFFE5E7EB)
+                                  : AppColors.newPrimaryColor,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    SizedBox(
+                      width: 243.w,
+                      child: AppCommonButton(
+                        text: "Continue",
+                        backgroundColor: AppColors.newPrimaryColor,
+                        onPressed: _onSubmit,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(
-                width: 243.w,
-                child: AppCommonButton(
-                  text: "Continue",
-                  backgroundColor: AppColors.newPrimaryColor,
-                  onPressed: _onSubmit,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      body: Stack(
-        children: [
-          Column(
+            ),
+      body: Column(
         children: [
           Expanded(
             child: Padding(
@@ -408,17 +409,6 @@ class _ForwardMailViewState extends State<ForwardMailView> {
               ),
             ),
           ),
-        ],
-          ),
-          if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(
-                focusNodes: [_addressFocusNode, _unitFocusNode],
-              ),
-            ),
         ],
       ),
     );

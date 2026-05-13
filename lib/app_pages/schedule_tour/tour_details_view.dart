@@ -102,7 +102,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
     try {
       final channelResponse = await ChatService.getOrCreateOneToOneChannel(
-        otherUserId: "41be36a9-4faf-497f-a219-a89e0a78b9d7", // markAgent.id,
+        otherUserId: tourDetailsData?.agent?.id ?? '',
         otherUserType: 'user',
       );
 
@@ -1022,7 +1022,13 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => AgentProfileScreen()),
+                  MaterialPageRoute(
+                    builder:
+                        (context) => AgentProfileScreen(
+                          agentId: tourDetailsData?.agent?.id,
+                          agentName: tourDetailsData?.agent?.name,
+                        ),
+                  ),
                 );
               },
               child: Stack(
@@ -1056,7 +1062,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               children: [
                 22.verticalSpace,
                 Text(
-                  "Mark A",
+                  tourDetailsData?.agent?.name ?? '',
                   style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                 ),
                 8.verticalSpace,

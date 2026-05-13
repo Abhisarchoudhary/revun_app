@@ -109,7 +109,7 @@ class _UnitDetailViewState extends State<UnitDetailView> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Unit 704 - 75 Portland",
+                          "422 Cherry Street",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyleSU.regular16(
@@ -216,7 +216,7 @@ class _UnitDetailViewState extends State<UnitDetailView> {
           Container(
             constraints: BoxConstraints(maxWidth: 200.w),
             child: Text(
-              "Unit 704 - 75 Portland St. Mississauga, ON, M5V 2M9, Canada",
+              "422 Cherry Street, Toronto, ON M5A 4T3, Canada",
               style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

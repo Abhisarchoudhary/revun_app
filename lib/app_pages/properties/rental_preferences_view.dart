@@ -337,7 +337,6 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
       child: BlocBuilder<RentalPreferencesCubit, RentalPreferencesState>(
         builder: (context, state) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
             appBar: AppBarCommon(
               assetPath: ImagePath.backThemeIcon,
               iconHeight: 40,
@@ -369,18 +368,18 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
               },
               titleText: Strings.rentalPreferences,
             ),
-            bottomNavigationBar: Padding(
-              // padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
-              child: BottomButtonsWidget(
-                onSaveValues: () {
-                  _locationSectionKey.currentState?.saveCurrentValues();
-                },
-              ),
-            ),
-            body: Stack(
-              children: [
-                SingleChildScrollView(
+            bottomNavigationBar: _isKeyboardVisible && _priceFocusNodes.isNotEmpty
+                ? KeyboardToolbar(focusNodes: _priceFocusNodes)
+                : Padding(
+                    // padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+                    child: BottomButtonsWidget(
+                      onSaveValues: () {
+                        _locationSectionKey.currentState?.saveCurrentValues();
+                      },
+                    ),
+                  ),
+            body: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -437,15 +436,6 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                   32.verticalSpace,
                 ],
               ),
-            ),
-                if (_isKeyboardVisible && _priceFocusNodes.isNotEmpty)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: MediaQuery.of(context).viewInsets.bottom,
-                    child: KeyboardToolbar(focusNodes: _priceFocusNodes),
-                  ),
-              ],
             ),
           );
         },

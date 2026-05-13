@@ -59,7 +59,7 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: 'Utilities Info',
         onBackPressed: () => Navigator.pop(context),
@@ -73,12 +73,14 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
             return true;
           }) ?? false;
 
-          return Column(
+          return Stack(
             children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
+              Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
                       // Title Section
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -229,17 +231,23 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                           ),
                         ],
                       ),
-                      30.verticalSpace,
-                    ],
+                          30.verticalSpace,
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  _buildBottomSection(context, isFormValid),
+                ],
               ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: _focusNodes.values.toList(),
-                )
-              else
-                _buildBottomSection(context, isFormValid),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: _focusNodes.values.toList(),
+                  ),
+                ),
             ],
           );
         },

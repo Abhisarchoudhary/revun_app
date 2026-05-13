@@ -1,15 +1,15 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
 import 'package:rypm_app/common_widget/app_common_button_container.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
 
 enum OccupantType { tenant, owner }
 
@@ -23,7 +23,7 @@ class OccupantInfoPage extends StatefulWidget {
 class _OccupantInfoPageState extends State<OccupantInfoPage> {
   OccupantType? _selectedOccupantType;
   String? _selectedNoticePeriod;
-  
+
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
@@ -47,7 +47,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
   }
 
   final _formKey = GlobalKey<FormState>();
-  
+
   // Notice period options
   final List<String> _noticePeriodOptions = [
     '1 hour',
@@ -57,7 +57,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
     '24 hours',
     'No notice required',
   ];
-  
+
   // Occupant type options
   final List<String> _occupantTypeOptions = ['Tenant', 'Owner'];
 
@@ -90,14 +90,14 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
   bool get _isFormValid {
     if (_selectedOccupantType == null) return false;
     if (_selectedNoticePeriod == null) return false;
-    
+
     if (_selectedOccupantType == OccupantType.tenant) {
       if (_firstNameController.text.isEmpty) return false;
       if (_lastNameController.text.isEmpty) return false;
       if (!_isValidPhone(_phoneController.text)) return false;
       if (!_isValidEmail(_emailController.text)) return false;
     }
-    
+
     return true;
   }
 
@@ -118,125 +118,142 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         title: "Property status",
         onBackPressed: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      24.verticalSpace,
-                      _buildTitle(),
-                      24.verticalSpace,
-                      // Occupant Type Dropdown
-                      _buildDropdownField(
-                        label: "Select an occupant type",
-                        value: _selectedOccupantType != null
-                            ? (_selectedOccupantType == OccupantType.tenant
-                                ? 'Tenant'
-                                : 'Owner')
-                            : null,
-                        options: _occupantTypeOptions,
-                        onChanged: (value) {
-                          setState(() {
-                            _selectedOccupantType = value == 'Tenant'
-                                ? OccupantType.tenant
-                                : OccupantType.owner;
-                          });
-                        },
-                      ),
-                      24.verticalSpace,
-                      // Notice Period Dropdown
-                      _buildDropdownField(
-                        label: "Select notice period for occupants before tours",
-                        value: _selectedNoticePeriod,
-                        options: _noticePeriodOptions,
-                        onChanged: (value) {
-                          setState(() {
-                            _selectedNoticePeriod = value;
-                          });
-                        },
-                      ),
-                      // Tenant-specific fields
-                      if (_selectedOccupantType == OccupantType.tenant) ...[
-                        24.verticalSpace,
-                        // First Name & Last Name Row
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _buildTextField(
-                                label: "Tenant first name",
-                                controller: _firstNameController,
-                                focusNode: _firstNameFocusNode,
-                                textInputAction: TextInputAction.next,
-                                onFieldSubmitted: (_) => FocusScope.of(
-                                  context,
-                                ).requestFocus(_lastNameFocusNode),
-                                hintText: "",
-                              ),
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          24.verticalSpace,
+                          _buildTitle(),
+                          24.verticalSpace,
+                          // Occupant Type Dropdown
+                          _buildDropdownField(
+                            label: "Select an occupant type",
+                            value:
+                                _selectedOccupantType != null
+                                    ? (_selectedOccupantType ==
+                                            OccupantType.tenant
+                                        ? 'Tenant'
+                                        : 'Owner')
+                                    : null,
+                            options: _occupantTypeOptions,
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedOccupantType =
+                                    value == 'Tenant'
+                                        ? OccupantType.tenant
+                                        : OccupantType.owner;
+                              });
+                            },
+                          ),
+                          24.verticalSpace,
+                          // Notice Period Dropdown
+                          _buildDropdownField(
+                            label:
+                                "Select notice period for occupants before tours",
+                            value: _selectedNoticePeriod,
+                            options: _noticePeriodOptions,
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedNoticePeriod = value;
+                              });
+                            },
+                          ),
+                          // Tenant-specific fields
+                          if (_selectedOccupantType == OccupantType.tenant) ...[
+                            24.verticalSpace,
+                            // First Name & Last Name Row
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _buildTextField(
+                                    label: "Tenant first name",
+                                    controller: _firstNameController,
+                                    focusNode: _firstNameFocusNode,
+                                    textInputAction: TextInputAction.next,
+                                    onFieldSubmitted:
+                                        (_) => FocusScope.of(
+                                          context,
+                                        ).requestFocus(_lastNameFocusNode),
+                                    hintText: "",
+                                  ),
+                                ),
+                                15.horizontalSpace,
+                                Expanded(
+                                  child: _buildTextField(
+                                    label: "Tenant last name",
+                                    controller: _lastNameController,
+                                    focusNode: _lastNameFocusNode,
+                                    textInputAction: TextInputAction.next,
+                                    onFieldSubmitted:
+                                        (_) => FocusScope.of(
+                                          context,
+                                        ).requestFocus(_phoneFocusNode),
+                                    hintText: "",
+                                  ),
+                                ),
+                              ],
                             ),
-                            15.horizontalSpace,
-                            Expanded(
-                              child: _buildTextField(
-                                label: "Tenant last name",
-                                controller: _lastNameController,
-                                focusNode: _lastNameFocusNode,
-                                textInputAction: TextInputAction.next,
-                                onFieldSubmitted: (_) => FocusScope.of(
-                                  context,
-                                ).requestFocus(_phoneFocusNode),
-                                hintText: "",
-                              ),
+                            24.verticalSpace,
+                            // Phone Number
+                            _buildPhoneField(),
+                            24.verticalSpace,
+                            // Email
+                            _buildTextField(
+                              label: "Email",
+                              controller: _emailController,
+                              focusNode: _emailFocusNode,
+                              textInputAction: TextInputAction.done,
+                              hintText: "",
+                              keyboardType: TextInputType.emailAddress,
+                              validator: (value) {
+                                if (value != null &&
+                                    value.isNotEmpty &&
+                                    !_isValidEmail(value)) {
+                                  return 'Please enter a valid email';
+                                }
+                                return null;
+                              },
                             ),
                           ],
-                        ),
-                        24.verticalSpace,
-                        // Phone Number
-                        _buildPhoneField(),
-                        24.verticalSpace,
-                        // Email
-                        _buildTextField(
-                          label: "Email",
-                          controller: _emailController,
-                          focusNode: _emailFocusNode,
-                          textInputAction: TextInputAction.done,
-                          hintText: "",
-                          keyboardType: TextInputType.emailAddress,
-                          validator: (value) {
-                            if (value != null && value.isNotEmpty && !_isValidEmail(value)) {
-                              return 'Please enter a valid email';
-                            }
-                            return null;
-                          },
-                        ),
-                      ],
-                      24.verticalSpace,
-                    ],
+                          24.verticalSpace,
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+              _buildBottomSection(),
+            ],
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(
-              focusNodes: [
-                _firstNameFocusNode,
-                _lastNameFocusNode,
-                _phoneFocusNode,
-                _emailFocusNode,
-              ],
-            )
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  _firstNameFocusNode,
+                  _lastNameFocusNode,
+                  _phoneFocusNode,
+                  _emailFocusNode,
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -286,10 +303,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: const Color(0xFFF3F4F6),
-              width: 1.5,
-            ),
+            border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton2<String>(
@@ -305,18 +319,19 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                 ),
               ),
               value: value,
-              items: options.map((String option) {
-                return DropdownMenuItem<String>(
-                  value: option,
-                  child: Text(
-                    option,
-                    style: AppTextStyleSU.regular16(
-                      AppColors.primaryColor,
-                      textHeight: 16 / 16,
-                    ),
-                  ),
-                );
-              }).toList(),
+              items:
+                  options.map((String option) {
+                    return DropdownMenuItem<String>(
+                      value: option,
+                      child: Text(
+                        option,
+                        style: AppTextStyleSU.regular16(
+                          AppColors.primaryColor,
+                          textHeight: 16 / 16,
+                        ),
+                      ),
+                    );
+                  }).toList(),
               onChanged: onChanged,
               selectedItemBuilder: (context) {
                 return options.map((item) {
@@ -399,10 +414,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
           height: 50.h,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(
-              color: const Color(0xFFF3F4F6),
-              width: 1.5,
-            ),
+            border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
           ),
           child: TextFormField(
             controller: controller,
@@ -410,16 +422,13 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
             textInputAction: textInputAction,
             onFieldSubmitted: onFieldSubmitted,
             keyboardType: keyboardType,
-            style: AppTextStyleSU.regular18(
-              AppColors.primaryColor,
-            ),
+            style: AppTextStyleSU.regular18(AppColors.primaryColor),
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle: AppTextStyleSU.regular18(
-                const Color(0xFF9AA2B0),
-              ),
+              hintStyle: AppTextStyleSU.regular18(const Color(0xFF9AA2B0)),
               border: InputBorder.none,
-              focusedBorder: InputBorder.none, // No focus border per Figma
+              focusedBorder: InputBorder.none,
+              // No focus border per Figma
               enabledBorder: InputBorder.none,
               contentPadding: EdgeInsets.symmetric(
                 horizontal: 16.w,
@@ -452,10 +461,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
           height: 50.h,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(
-              color: const Color(0xFFF3F4F6),
-              width: 1.5,
-            ),
+            border: Border.all(color: const Color(0xFFF3F4F6), width: 1.5),
           ),
           child: Row(
             children: [
@@ -465,16 +471,11 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                 child: Row(
                   children: [
                     // Canada flag emoji
-                    Text(
-                      "🇨🇦",
-                      style: TextStyle(fontSize: 20.sp),
-                    ),
+                    Text("🇨🇦", style: TextStyle(fontSize: 20.sp)),
                     5.horizontalSpace,
                     Text(
                       "+1",
-                      style: AppTextStyleSU.regular18(
-                        AppColors.primaryColor,
-                      ),
+                      style: AppTextStyleSU.regular18(AppColors.primaryColor),
                     ),
                   ],
                 ),
@@ -486,22 +487,23 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
                   controller: _phoneController,
                   focusNode: _phoneFocusNode,
                   textInputAction: TextInputAction.next,
-                  onFieldSubmitted: (_) =>
-                      FocusScope.of(context).requestFocus(_emailFocusNode),
+                  onFieldSubmitted:
+                      (_) =>
+                          FocusScope.of(context).requestFocus(_emailFocusNode),
                   keyboardType: TextInputType.phone,
                   inputFormatters: [
-                    _PhoneNumberFormatter(), // Filters digits and formats as (XXX) XXX-XXXX
+                    _PhoneNumberFormatter(),
+                    // Filters digits and formats as (XXX) XXX-XXXX
                   ],
-                  style: AppTextStyleSU.regular18(
-                    AppColors.primaryColor,
-                  ),
+                  style: AppTextStyleSU.regular18(AppColors.primaryColor),
                   decoration: InputDecoration(
                     hintText: "(XXX) XXX-XXXX",
                     hintStyle: AppTextStyleSU.regular18(
                       const Color(0xFF9AA2B0),
                     ),
                     border: InputBorder.none,
-                    focusedBorder: InputBorder.none, // No focus border per Figma
+                    focusedBorder: InputBorder.none,
+                    // No focus border per Figma
                     enabledBorder: InputBorder.none,
                     contentPadding: EdgeInsets.symmetric(vertical: 12.h),
                   ),
@@ -519,9 +521,7 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
     return Container(
       height: 110.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-      ),
+      decoration: const BoxDecoration(color: Colors.white),
       child: Column(
         children: [
           12.verticalSpace,
@@ -531,15 +531,33 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
             height: 50.h,
             onPressed: () async {
               if (_isFormValid) {
-                final success = await context.read<AddPropertyCubit>().saveOccupantDetails(
-                  occupancyStatus: "Occupied", // Implied since we are on this page
-                  whoOccupied: _selectedOccupantType == OccupantType.owner ? "OWNER" : "TENANT",
-                  noticePeriod: _selectedNoticePeriod!,
-                  tenantFirstName: _selectedOccupantType == OccupantType.tenant ? _firstNameController.text : null,
-                  tenantLastName: _selectedOccupantType == OccupantType.tenant ? _lastNameController.text : null,
-                  tenantPhone: _selectedOccupantType == OccupantType.tenant ? _phoneController.text : null,
-                  tenantEmail: _selectedOccupantType == OccupantType.tenant ? _emailController.text : null,
-                );
+                final success = await context
+                    .read<AddPropertyCubit>()
+                    .saveOccupantDetails(
+                      occupancyStatus: "Occupied",
+                      // Implied since we are on this page
+                      whoOccupied:
+                          _selectedOccupantType == OccupantType.owner
+                              ? "OWNER"
+                              : "TENANT",
+                      noticePeriod: _selectedNoticePeriod!,
+                      tenantFirstName:
+                          _selectedOccupantType == OccupantType.tenant
+                              ? _firstNameController.text
+                              : null,
+                      tenantLastName:
+                          _selectedOccupantType == OccupantType.tenant
+                              ? _lastNameController.text
+                              : null,
+                      tenantPhone:
+                          _selectedOccupantType == OccupantType.tenant
+                              ? _phoneController.text
+                              : null,
+                      tenantEmail:
+                          _selectedOccupantType == OccupantType.tenant
+                              ? _emailController.text
+                              : null,
+                    );
 
                 if (success && mounted) {
                   Navigator.push(
@@ -553,9 +571,8 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,
-            backgroundColor: _isFormValid
-                ? AppColors.primaryColor
-                : const Color(0xFFE5E7EB),
+            backgroundColor:
+                _isFormValid ? AppColors.primaryColor : const Color(0xFFE5E7EB),
             textColor: _isFormValid ? Colors.white : const Color(0xFF9AA2B0),
           ),
           12.verticalSpace,
@@ -572,49 +589,51 @@ class _OccupantInfoPageState extends State<OccupantInfoPage> {
     return Row(
       children: List.generate(6, (index) {
         return Expanded(
-          child: index == 1
-              // Second segment - half filled
-              ? Container(
-                  height: 4.h,
-                  margin: EdgeInsets.only(right: 5.w),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryColor,
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(4.75.r),
-                              bottomLeft: Radius.circular(4.75.r),
+          child:
+              index == 1
+                  // Second segment - half filled
+                  ? Container(
+                    height: 4.h,
+                    margin: EdgeInsets.only(right: 5.w),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor,
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(4.75.r),
+                                bottomLeft: Radius.circular(4.75.r),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Expanded(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFE5E7EB),
-                            borderRadius: BorderRadius.only(
-                              topRight: Radius.circular(4.75.r),
-                              bottomRight: Radius.circular(4.75.r),
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFE5E7EB),
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(4.75.r),
+                                bottomRight: Radius.circular(4.75.r),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
+                  )
+                  // Other segments - full color
+                  : Container(
+                    height: 4.h,
+                    margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
+                    decoration: BoxDecoration(
+                      color:
+                          index == 0
+                              ? AppColors.primaryColor
+                              : const Color(0xFFE5E7EB),
+                      borderRadius: BorderRadius.circular(4.75.r),
+                    ),
                   ),
-                )
-              // Other segments - full color
-              : Container(
-                  height: 4.h,
-                  margin: EdgeInsets.only(right: index < 5 ? 5.w : 0),
-                  decoration: BoxDecoration(
-                    color: index == 0
-                        ? AppColors.primaryColor
-                        : const Color(0xFFE5E7EB),
-                    borderRadius: BorderRadius.circular(4.75.r),
-                  ),
-                ),
         );
       }),
     );
@@ -630,12 +649,11 @@ class _PhoneNumberFormatter extends TextInputFormatter {
   ) {
     // Extract only digits from input
     final digitsOnly = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
-    
+
     // Limit to 10 digits (Canadian phone number)
-    final limitedDigits = digitsOnly.length > 10 
-        ? digitsOnly.substring(0, 10) 
-        : digitsOnly;
-    
+    final limitedDigits =
+        digitsOnly.length > 10 ? digitsOnly.substring(0, 10) : digitsOnly;
+
     if (limitedDigits.isEmpty) {
       return const TextEditingValue(text: '');
     }

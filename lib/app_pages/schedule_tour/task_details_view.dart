@@ -585,7 +585,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
         children: [
           Text(
             "Leave your keys at your chosen pick-up spot to make this process easier.",
-            style: AppTextStyleSU.semiBold14(const Color(0xFF176FEB)),
+            style: AppTextStyleSU.semiBold14(
+              const Color(0xFF176FEB),
+            ).copyWith(height: 1.2),
           ),
           16.verticalSpace,
           Row(

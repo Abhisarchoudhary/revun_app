@@ -143,10 +143,13 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
   Widget build(BuildContext context) {
     final isRecovery = widget.isRecoveryPhone;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: isRecovery ? 'Change recovery number' : 'Change number',
       ),
-      body: Padding(
+      body: Stack(
+        children: [
+          Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,42 +370,48 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
               },
             ),
             Spacer(),
-            if (_isKeyboardVisible)
-              KeyboardToolbar(
-                focusNodes: [phoneFocusNode],
-                onDone: _onContinuePressed,
-              )
-            else
-              BlocBuilder<AccountDetailCubit, AccountDetailState>(
-                builder: (context, state) {
-                  final isActive =
-                      isRecovery
-                          ? state.isRecoveryPhoneButtonEnabled
-                          : state.isPhoneButtonEnabled;
-                  final verifiedPassword = widget.verifiedPassword;
-                  final canContinue =
-                      isRecovery
-                          ? isActive
-                          : (isActive && verifiedPassword != null);
-                  return SizedBox(
-                    width: double.infinity,
-                    height: 50.h,
-                    child: AppCommonButton(
-                      text: 'Continue',
-                      elevation: 0,
-                      onPressed: _onContinuePressed,
-                      isDisabled: !canContinue,
-                      backgroundColor: AppColors.primaryColor,
-                      disabledBackgroundColor: AppColors.disableButtonColor,
-                      borderRadius: BorderRadius.circular(16),
-                      borderColor: AppColors.lightGrayBorderColor,
-                      isLoading: state.isSendOtpLoading,
-                    ),
-                  );
-                },
-              ),
+            BlocBuilder<AccountDetailCubit, AccountDetailState>(
+              builder: (context, state) {
+                final isActive =
+                    isRecovery
+                        ? state.isRecoveryPhoneButtonEnabled
+                        : state.isPhoneButtonEnabled;
+                final verifiedPassword = widget.verifiedPassword;
+                final canContinue =
+                    isRecovery
+                        ? isActive
+                        : (isActive && verifiedPassword != null);
+                return SizedBox(
+                  width: double.infinity,
+                  height: 50.h,
+                  child: AppCommonButton(
+                    text: 'Continue',
+                    elevation: 0,
+                    onPressed: _onContinuePressed,
+                    isDisabled: !canContinue,
+                    backgroundColor: AppColors.primaryColor,
+                    disabledBackgroundColor: AppColors.disableButtonColor,
+                    borderRadius: BorderRadius.circular(16),
+                    borderColor: AppColors.lightGrayBorderColor,
+                    isLoading: state.isSendOtpLoading,
+                  ),
+                );
+              },
+            ),
           ],
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [phoneFocusNode],
+                onDone: _onContinuePressed,
+              ),
+            ),
+        ],
       ),
     );
   }

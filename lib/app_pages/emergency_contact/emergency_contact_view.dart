@@ -254,6 +254,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: "Emergency Contact",
 
@@ -273,7 +274,11 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
         //   ),
         // ],
       ),
-      body: Padding(
+      body: Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14.0),
         child: BlocBuilder<EmergencyContactCubit, EmergencyContactState>(
           buildWhen: (previous, current) {
@@ -710,16 +715,6 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                   ),
                 ),
                 16.verticalSpace,
-                if (_isKeyboardVisible)
-                  KeyboardToolbar(
-                    focusNodes: [
-                      firstnameFocusNode,
-                      surnameFocusNode,
-                      emailFocusNode,
-                      phoneFocusNode,
-                    ],
-                  )
-                else
                 BlocBuilder<EmergencyContactCubit, EmergencyContactState>(
                   builder: (context, state) {
                     return AppCommonButtonContainer(
@@ -766,6 +761,23 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
             );
           },
         ),
+      ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  firstnameFocusNode,
+                  surnameFocusNode,
+                  emailFocusNode,
+                  phoneFocusNode,
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

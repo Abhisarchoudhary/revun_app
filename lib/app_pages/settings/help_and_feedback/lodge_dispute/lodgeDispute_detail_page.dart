@@ -119,6 +119,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Dispute case'),
       body: BlocConsumer<CreateDisputeCubit, CreateDisputeState>(
         listener: (context, state) {
@@ -133,7 +134,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
           }
         },
         builder: (context, state) {
-          return Column(
+          return Stack(
+            children: [
+              Column(
             children: [
               Expanded(
                 child: SingleChildScrollView(
@@ -315,32 +318,38 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                   ),
                 ),
               ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+                child: AppCommonButtonContainer(
+                  text: "Continue",
+                  onPressed: () {
+                    if (_isFormValid) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => DisputeTimelineScreen(
+                                coreIssue: _selectedCoreIssue!,
+                                propertyId: _selectedPropertyId!,
+                                disputedAgainstId: _selectedUserId!,
+                              ),
+                        ),
+                      );
+                    }
+                  },
+                  isDisabled: !_isFormValid,
+                  height: 50.h,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+            ],
+          ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(focusNodes: [_searchFocusNode])
-              else
-                Padding(
-                  padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  child: AppCommonButtonContainer(
-                    text: "Continue",
-                    onPressed: () {
-                      if (_isFormValid) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder:
-                                (context) => DisputeTimelineScreen(
-                                  coreIssue: _selectedCoreIssue!,
-                                  propertyId: _selectedPropertyId!,
-                                  disputedAgainstId: _selectedUserId!,
-                                ),
-                          ),
-                        );
-                      }
-                    },
-                    isDisabled: !_isFormValid,
-                    height: 50.h,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: [_searchFocusNode]),
                 ),
             ],
           );

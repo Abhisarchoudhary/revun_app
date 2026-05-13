@@ -11,7 +11,9 @@ import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:rypm_app/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
 import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
+import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
 import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
+import 'package:rypm_app/common_widget/app_cache_image.dart';
 import 'package:rypm_app/common_widget/app_common_button.dart';
 import 'package:rypm_app/common_widget/app_common_outline_button.dart';
 import 'package:rypm_app/common_widget/app_loader.dart';
@@ -73,12 +75,20 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(0.r),
-                      child: Image.asset(
-                        ImagePath.propertyTempImage2,
-                        height: 288.h,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                      ),
+                      child:
+                          widget.offer.property?.thumbnailImage == null
+                              ? Image.asset(
+                                ImagePath.propertyTempImage2,
+                                height: 288.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              )
+                              : AppCacheImage(
+                                url: widget.offer.property!.thumbnailImage!,
+                                height: 288.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
                     ),
                     Positioned(
                       top: 16.h,
@@ -342,35 +352,40 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                       ),
                       12.horizontalSpace,
                       Expanded(
-                        child: Container(
-                          height: 112.h,
-                          padding: EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadiusGeometry.circular(16),
-                            border: Border.all(
-                              width: 1.5,
-                              color: AppColors.fieldBorderColor,
+                        child: InkResponse(
+                          onTap: () {
+                            Navigator.of(context).push(ServicesView.route());
+                          },
+                          child: Container(
+                            height: 112.h,
+                            padding: EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadiusGeometry.circular(16),
+                              border: Border.all(
+                                width: 1.5,
+                                color: AppColors.fieldBorderColor,
+                              ),
                             ),
-                          ),
-                          child: Column(
-                            children: [
-                              SvgPicture.string(
-                                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            child: Column(
+                              children: [
+                                SvgPicture.string(
+                                  '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M32.8889 32.8889L40 40M36.4444 22.2222C36.4444 18.4503 34.946 14.8328 32.2789 12.1656C29.6117 9.49841 25.9942 8 22.2222 8C18.4503 8 14.8328 9.49841 12.1656 12.1656C9.49841 14.8328 8 18.4503 8 22.2222C8 25.9942 9.49841 29.6117 12.1656 32.2789C14.8328 34.946 18.4503 36.4444 22.2222 36.4444C25.9942 36.4444 29.6117 34.946 32.2789 32.2789C34.946 29.6117 36.4444 25.9942 36.4444 22.2222Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M22.889 21.1105C22.889 20.1674 22.5144 19.263 21.8475 18.5962C21.1807 17.9293 20.2762 17.5547 19.3332 17.5547C18.3901 17.5547 17.4857 17.9293 16.8188 18.5962C16.152 19.263 15.7773 20.1674 15.7773 21.1105C15.7773 22.0536 16.152 22.958 16.8188 23.6249C17.4857 24.2917 18.3901 24.6663 19.3332 24.6663C20.2762 24.6663 21.1807 24.2917 21.8475 23.6249C22.5144 22.958 22.889 22.0536 22.889 21.1105Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M21.1463 18.0508C21.0341 17.253 21.1963 16.4407 21.6061 15.747C22.016 15.0533 22.6493 14.5194 23.4023 14.2327C24.1552 13.946 24.9833 13.9236 25.7507 14.169C26.5181 14.4144 27.1794 14.9132 27.6263 15.5836C28.0732 16.2541 28.2791 17.0564 28.2104 17.8592C28.1416 18.6619 27.8023 19.4176 27.248 20.0023C26.6936 20.587 25.9571 20.9661 25.1592 21.0775C24.3612 21.1889 23.5491 21.026 22.8558 20.6155M24.6675 30.0002C24.6675 28.5856 24.1055 27.2289 23.1052 26.2287C22.105 25.2284 20.7483 24.6664 19.3337 24.6664C17.9191 24.6664 16.5625 25.2284 15.5622 26.2287C14.5619 27.2289 14 28.5856 14 30.0002" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M30.0017 26.4431C30.0017 25.0285 29.4398 23.6719 28.4395 22.6716C27.4392 21.6713 26.0826 21.1094 24.668 21.1094" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                              ),
-                              8.verticalSpace,
-                              Text(
-                                "Services",
-                                style: AppTextStyleSU.regular14(
-                                  AppColors.primaryText,
                                 ),
-                              ),
-                            ],
+                                8.verticalSpace,
+                                Text(
+                                  "Services",
+                                  style: AppTextStyleSU.regular14(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -501,7 +516,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => AgentProfileScreen(),
+                              builder:
+                                  (context) => AgentProfileScreen(
+                                    agentId:
+                                        "41be36a9-4faf-497f-a219-a89e0a78b9d7",
+                                    agentName: "Matelda Yousef",
+                                  ),
                             ),
                           );
                         },
@@ -540,7 +560,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         children: [
                           22.verticalSpace,
                           Text(
-                            "Mark A",
+                            "Matelda Yousef",
                             style: AppTextStyleSU.semiBold20(
                               AppColors.primaryColor,
                             ),
@@ -750,13 +770,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   }
 
   _openPropertyPage() {
-    //todo: replace dummy id with actual property id when api is integrated
     NavigationService.navigateTo(
       AppRoutes.propertyDetailsView,
-      arguments: {
-        "id": "bc5960bd-950a-49fe-b638-3dcdcbb7c6b2",
-        "showBottomBar": false,
-      },
+      arguments: {"id": widget.offer.propertyId, "showBottomBar": false},
     );
   }
 

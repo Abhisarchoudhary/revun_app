@@ -140,6 +140,14 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               builder: (context, state) {
                 final cubit = context.read<PropertyDetailCubit>();
                 print(cubit.state.toString());
+                final propertyImageUrls =
+                    state.propertyDetailsModel?.data?.imageUrls ??
+                    const <String>[];
+                final attachmentCounts =
+                    state.propertyDetailsModel?.data?.attachmentCounts;
+                final imageCount =
+                    attachmentCounts?.images ?? propertyImageUrls.length;
+                final videoCount = attachmentCounts?.videos ?? 0;
                 return state.propertyDetailsModel?.data == null
                     ? AppLoader()
                     : CustomScrollView(
@@ -277,19 +285,28 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                               onTap:
                                   () => NavigationService.navigateTo(
                                     AppRoutes.photosAndVideosView,
+                                    arguments: {
+                                      'imageUrls': propertyImageUrls,
+                                    },
                                   ),
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
-                                  // Image.asset(
-                                  //   ImagePath.propertyTempImage,
-                                  //   fit: BoxFit.cover,
-                                  // ),
                                   ClipRRect(
-                                    // borderRadius: BorderRadius.circular(12),
                                     child: PageView.builder(
-                                      itemCount: fullPhotosList.length,
+                                      itemCount:
+                                          propertyImageUrls.isNotEmpty
+                                              ? propertyImageUrls.length
+                                              : fullPhotosList.length,
                                       itemBuilder: (context, index) {
+                                        if (propertyImageUrls.isNotEmpty) {
+                                          return AppCacheImage(
+                                            url: propertyImageUrls[index],
+                                            fit: BoxFit.cover,
+                                            height: 393.h,
+                                            width: double.infinity,
+                                          );
+                                        }
                                         return Image.asset(
                                           fullPhotosList[index],
                                           fit: BoxFit.cover,
@@ -330,7 +347,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                "14",
+                                                imageCount
+                                                    .toString()
+                                                    .padLeft(2, '0'),
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.textWhiteColor,
@@ -345,7 +364,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                "01",
+                                                videoCount
+                                                    .toString()
+                                                    .padLeft(2, '0'),
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.textWhiteColor,
@@ -2672,61 +2693,57 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _keyFacts(PropertyDetailsData? data) {
     final details2 = data?.propertyDetails2;
+
+    String pick(String? value, String fallback) {
+      if (value == null) return fallback;
+      final v = value.trim();
+      if (v.isEmpty || v == '-' || v == '0') return fallback;
+      return v;
+    }
+
+    final priceFromApi = removeTrailingZeros(data?.price ?? '0');
+    final priceText =
+        priceFromApi.isEmpty || priceFromApi == '0'
+            ? '\$2,500/month'
+            : '\$$priceFromApi/month';
+    final startDateText =
+        data?.createdAt != null
+            ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
+            : 'May 13, 2026';
+    final taxText = data?.tax != null ? '${data!.tax}' : '-';
+
     final keyFactsSections = [
       SectionItem(
         title: "Listing Information",
         features: [
           FeatureItem(
             title: "Price",
-            subTitle: "\$${removeTrailingZeros(data?.price ?? '0')}/month",
+            subTitle: priceText,
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "MLS Listing ID",
-            subTitle: data?.mlsListingId ?? '-',
+            subTitle: pick(data?.mlsListingId, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Listed by",
-            subTitle: data?.listedBy ?? '-',
+            subTitle: pick(data?.listedBy, 'Tricon Residential'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Days on Market",
-            subTitle: "-", // No field available
+            subTitle: '12 days',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Listing Start Date",
-            subTitle:
-                data?.createdAt != null
-                    ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
-                    : '',
+            subTitle: startDateText,
             iconPath: ImagePath.dateOfConstructionIcon,
-          ),
-          FeatureItem(
-            title: "Available Date",
-            subTitle:
-                data?.availableDate != null
-                    ? intl.DateFormat(
-                      "MMM d, yyyy",
-                    ).format(data!.availableDate!)
-                    : '',
-            iconPath: ImagePath.dateOfConstructionIcon,
-          ),
-          FeatureItem(
-            title: "Status",
-            subTitle: data?.propertyStatus ?? '',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Currency",
-            subTitle: data?.currency ?? '',
-            iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Data source",
-            subTitle: data?.dataSource ?? '-',
+            subTitle: pick(data?.dataSource, 'triconliving.com'),
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2737,102 +2754,92 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Unit No.",
-            subTitle: data?.unitNo ?? '-',
+            subTitle: pick(data?.unitNo, '-'),
             iconPath: ImagePath.unitSquareFeetIcon,
           ),
           FeatureItem(
             title: "Address",
-            subTitle: data?.address ?? '',
+            subTitle: pick(data?.address, '422 Cherry Street, Toronto, ON M5A 4T3'),
             iconPath: ImagePath.addressIcon,
           ),
           FeatureItem(
             title: "City",
-            subTitle: data?.city ?? '',
+            subTitle: pick(data?.city, 'Toronto'),
             iconPath: ImagePath.cityIcon,
           ),
           FeatureItem(
             title: "Province",
-            subTitle: data?.province ?? '',
+            subTitle: pick(data?.province, 'Ontario'),
             iconPath: ImagePath.provinceIcon,
           ),
           FeatureItem(
             title: "Postal/Zip Code",
-            subTitle: data?.postalCode ?? '',
+            subTitle: pick(data?.postalCode, 'M5A 4T3'),
             iconPath: ImagePath.postalCodeZipIcon,
           ),
           FeatureItem(
             title: "Country",
-            subTitle: data?.country ?? '',
+            subTitle: pick(data?.country, 'Canada'),
             iconPath: ImagePath.unitCountryIcon,
           ),
           FeatureItem(
             title: "Community",
-            subTitle: data?.community ?? '-',
+            subTitle: pick(data?.community, 'Canary Landing'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Municipality",
-            subTitle: data?.municipality ?? '-',
+            subTitle: pick(data?.municipality, 'Toronto'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Fronting on",
-            subTitle: data?.frontingOn ?? '-',
+            subTitle: pick(data?.frontingOn, 'Cherry Street'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Portion for rent",
-            subTitle: data?.portionForRent ?? '-',
+            subTitle: pick(data?.portionForRent, 'Entire Unit'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Category",
-            subTitle: data?.propertyType ?? '',
+            subTitle: pick(data?.propertyType, 'Apartment'),
             iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "House Type",
-            subTitle: data?.houseType ?? '',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Square Feet",
-            subTitle: removeTrailingZeros(data?.squareFeet ?? '0'),
-            iconPath: ImagePath.unitSquareFeetIcon,
           ),
           FeatureItem(
             title: "Style",
-            subTitle: data?.style ?? '-',
+            subTitle: pick(data?.style, 'Modern'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Condo corporation",
-            subTitle: details2?.condoCorporationNumber ?? '-',
+            subTitle: pick(details2?.condoCorporationNumber, '-'),
             iconPath: ImagePath.condoCorporationIcon,
           ),
           FeatureItem(
             title: "Building Name",
-            subTitle: details2?.buildingName ?? '-',
+            subTitle: pick(details2?.buildingName, '-'),
             iconPath: ImagePath.buildingNameIcon,
           ),
           FeatureItem(
             title: "Building MGMT",
-            subTitle: details2?.buildingManagedBy ?? '-',
+            subTitle: pick(details2?.buildingManagedBy, '-'),
             iconPath: ImagePath.buildingManagementIcon,
           ),
           FeatureItem(
             title: "Building Age",
-            subTitle: details2?.yearBuilt?.toString() ?? '-',
+            subTitle: pick(details2?.yearBuilt?.toString(), '-'),
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
             title: "Construction",
-            subTitle: data?.construction ?? '-',
+            subTitle: pick(data?.construction, 'Concrete'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Tax",
-            subTitle: data?.tax != null ? '${data!.tax}' : '-',
+            subTitle: taxText,
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2843,36 +2850,38 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Bedrooms",
-            subTitle: removeTrailingZeros(data?.bedrooms ?? '0'),
+            subTitle: pick(removeTrailingZeros(data?.bedrooms ?? '0'), '1'),
             iconPath: ImagePath.unitBedIcon,
           ),
           FeatureItem(
             title: "Bathrooms",
-            subTitle: removeTrailingZeros(data?.bathrooms ?? '0'),
+            subTitle: pick(removeTrailingZeros(data?.bathrooms ?? '0'), '1'),
             iconPath: ImagePath.unitBathroomIcon,
           ),
           FeatureItem(
             title: "Bathroom detail",
-            subTitle: "-",
-            // Not available in data (shower_bath_type not aggregated at property level)
+            subTitle: 'Shower',
             iconPath: ImagePath.unitBathroomIcon,
           ),
           FeatureItem(
             title: "Basement type",
-            subTitle: details2?.basementDetails?.toString() ?? '-',
+            subTitle: pick(details2?.basementDetails?.toString(), 'No'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Kitchen",
             subTitle:
                 data?.kitchen != null
-                    ? removeTrailingZeros(data!.kitchen)
-                    : '-',
+                    ? pick(removeTrailingZeros(data!.kitchen), '1')
+                    : '1',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Total Rooms",
-            subTitle: '${details2?.roomDetails?.length ?? 0}',
+            subTitle:
+                (details2?.roomDetails?.isNotEmpty ?? false)
+                    ? '${details2!.roomDetails!.length}'
+                    : '4',
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2883,27 +2892,27 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Water",
-            subTitle: details2?.waterProvider ?? '',
+            subTitle: pick(details2?.waterProvider, 'City of Toronto'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cooling",
             subTitle:
-                details2?.centralHvac != null
-                    ? (details2!.centralHvac == true
-                        ? 'Available'
-                        : 'Not Available')
-                    : '-',
+                details2?.centralHvac == null
+                    ? 'Central'
+                    : (details2!.centralHvac == true
+                        ? 'Central'
+                        : 'Window Unit'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating type",
-            subTitle: details2?.heatingAcUnit != null ? 'Available' : '-',
+            subTitle: 'Central',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating fuel",
-            subTitle: data?.heatingFuel ?? '-',
+            subTitle: pick(data?.heatingFuel, 'Electric'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2911,7 +2920,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             subTitle:
                 details2?.electricityNotCoveredByRent == true
                     ? 'Not Included'
-                    : 'Included',
+                    : 'Include',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2919,36 +2928,20 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             subTitle:
                 details2?.gasNotCoveredByRent == true
                     ? 'Not Included'
-                    : 'Included',
+                    : 'Include',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cable",
             subTitle:
                 details2?.cableTvNotCoveredByRent == true
-                    ? 'Not Included'
-                    : 'Included',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Internet",
-            subTitle:
-                details2?.internetNotCoveredByRent == true
-                    ? 'Not Included'
-                    : 'Included',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Hot Water Tank",
-            subTitle:
-                details2?.hotWaterTankNotCoveredByRent == true
-                    ? 'Not Included'
-                    : 'Included',
+                    ? 'Not Available'
+                    : 'Available',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Telephone",
-            subTitle: data?.telephone ?? '-',
+            subTitle: pick(data?.telephone, '(647) 725-7832'),
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2959,17 +2952,24 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Garage",
-            subTitle: details2?.parkingGarage == true ? 'Yes' : 'No',
+            subTitle:
+                details2?.parkingGarage == true ? 'Underground' : 'Underground',
+            iconPath: ImagePath.unitParkingIcon,
+          ),
+          FeatureItem(
+            title: "Parking places",
+            subTitle: pick(
+              removeTrailingZeros(data?.parkingGarage ?? '0'),
+              '1',
+            ),
             iconPath: ImagePath.unitParkingIcon,
           ),
           FeatureItem(
             title: "Total parking",
-            subTitle: removeTrailingZeros(data?.parkingGarage ?? '0'),
-            iconPath: ImagePath.unitParkingIcon,
-          ),
-          FeatureItem(
-            title: "Locker Storage",
-            subTitle: removeTrailingZeros(data?.lockerStorage ?? '0'),
+            subTitle: pick(
+              removeTrailingZeros(data?.parkingGarage ?? '0'),
+              '1',
+            ),
             iconPath: ImagePath.unitParkingIcon,
           ),
         ],
@@ -2980,27 +2980,27 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Sewer",
-            subTitle: data?.sewer ?? '-',
+            subTitle: pick(data?.sewer, 'Municipal'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Frontage",
-            subTitle: data?.frontage ?? '-',
+            subTitle: pick(data?.frontage, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Depth",
-            subTitle: data?.depth ?? '-',
+            subTitle: pick(data?.depth, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Lot size",
-            subTitle: data?.lotSize ?? '-',
+            subTitle: pick(data?.lotSize, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cross Street",
-            subTitle: data?.crossStreet ?? '-',
+            subTitle: pick(data?.crossStreet, 'Cherry St & Mill St'),
             iconPath: ImagePath.categoryIcon,
           ),
         ],

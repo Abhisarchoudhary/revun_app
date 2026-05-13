@@ -94,17 +94,20 @@ class _AddVideoPageState extends State<AddVideoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Add Video"),
       // Use Column for layout: Title, Upload Card, Link Input, Spacing, Bottom Buttons
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   8.verticalSpace,
                   // Title
                   RichText(
@@ -197,81 +200,90 @@ class _AddVideoPageState extends State<AddVideoPage> {
                       ),
                     ),
                   ),
-                ],
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
 
-          // Bottom Section (Buttons + Progress) - Matched DenPage style
-          if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_linkFocusNode])
-          else
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              children: [
-                16.verticalSpace,
-                Row(
+              // Bottom Section (Buttons + Progress) - Matched DenPage style
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
                   children: [
-                    // Skip Button
-                    AppCommonButtonContainer(
-                      height: 50.h,
-                      width: 102.w,
-                      text: "Skip",
-                      onPressed: () {
-                        context.read<AddPropertyCubit>().addVideoSaveClicked(
-                          isEditMode: widget.isEditMode,
-                        );
-                      },
-                      borderRadius: BorderRadius.circular(16.r),
-                      backgroundColor: AppColors.textWhiteColor,
-                      borderColor: AppColors.primaryColor,
-                      fontStyle: AppTextStyleSU.semiBold16(
-                        AppColors.primaryColor,
-                        textHeight: 18 / 16,
-                      ),
-                    ),
-                    16.horizontalSpace,
-                    // Next Button
-                    Expanded(
-                      child: AppCommonButtonContainer(
-                        height: 50.h,
-                        text: widget.isEditMode ? "Save" : "Next",
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
+                    16.verticalSpace,
+                    Row(
+                      children: [
+                        // Skip Button
+                        AppCommonButtonContainer(
+                          height: 50.h,
+                          width: 102.w,
+                          text: "Skip",
+                          onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
                                 .addVideoSaveClicked(
                                   isEditMode: widget.isEditMode,
                                 );
-                          }
-                        },
-                        borderRadius: BorderRadius.circular(16.r),
-                        // Disable if no video AND no link?
-                        // If link is invalid, validate() handles it.
-                        // If empty video and empty link, is it disabled?
-                        isDisabled:
-                            _videoPath == null && _linkController.text.isEmpty,
-                      ),
+                          },
+                          borderRadius: BorderRadius.circular(16.r),
+                          backgroundColor: AppColors.textWhiteColor,
+                          borderColor: AppColors.primaryColor,
+                          fontStyle: AppTextStyleSU.semiBold16(
+                            AppColors.primaryColor,
+                            textHeight: 18 / 16,
+                          ),
+                        ),
+                        16.horizontalSpace,
+                        // Next Button
+                        Expanded(
+                          child: AppCommonButtonContainer(
+                            height: 50.h,
+                            text: widget.isEditMode ? "Save" : "Next",
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                context
+                                    .read<AddPropertyCubit>()
+                                    .addVideoSaveClicked(
+                                      isEditMode: widget.isEditMode,
+                                    );
+                              }
+                            },
+                            borderRadius: BorderRadius.circular(16.r),
+                            // Disable if no video AND no link?
+                            // If link is invalid, validate() handles it.
+                            // If empty video and empty link, is it disabled?
+                            isDisabled:
+                                _videoPath == null &&
+                                _linkController.text.isEmpty,
+                          ),
+                        ),
+                      ],
                     ),
+                    16.verticalSpace,
+                    // Progress Bar - Step ?
+                    // If AllPhotos was Step 6 (Photos), this might be same step or next?
+                    // Visual consistency: If Photos was 6/6 (10%), maybe this is 6/6 (50%)?
+                    // Or if total steps is 6, and photos was the LAST step.
+                    if (!widget.isEditMode) ...[
+                      const PercentageStepIndicator(
+                        totalSteps: 6,
+                        currentStep: 6,
+                        percentageCompleted: 10,
+                      ),
+                    ],
+                    24.verticalSpace,
                   ],
                 ),
-                16.verticalSpace,
-                // Progress Bar - Step ?
-                // If AllPhotos was Step 6 (Photos), this might be same step or next?
-                // Visual consistency: If Photos was 6/6 (10%), maybe this is 6/6 (50%)?
-                // Or if total steps is 6, and photos was the LAST step.
-                if (!widget.isEditMode) ...[
-                  const PercentageStepIndicator(
-                    totalSteps: 6,
-                    currentStep: 6,
-                    percentageCompleted: 10,
-                  ),
-                ],
-                24.verticalSpace,
-              ],
-            ),
+              ),
+            ],
           ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_linkFocusNode]),
+            ),
         ],
       ),
     );

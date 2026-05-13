@@ -272,6 +272,10 @@ class YourTourCubit extends Cubit<YourTourState> {
     emit(state.copyWith(mapController: mapController));
   }
 
+  void selectTourMarker(Tour? tour) {
+    emit(state.copyWith(selectedTour: NullableValue(tour)));
+  }
+
   Future<void> updateMapMarkers() async {
     final tourAndTaskResponse = state.tourAndTaskResponse;
     print("tourAndTaskResponse ==> ${tourAndTaskResponse}");
@@ -346,6 +350,7 @@ class YourTourCubit extends Cubit<YourTourState> {
               double.parse(tour.property!.longitude!),
             ),
             icon: icon,
+            onTap: () => selectTourMarker(tour),
           ),
         );
       }

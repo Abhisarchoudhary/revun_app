@@ -343,7 +343,8 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                   );
                                   if (picked != null) {
-                                    fromDateController.text = picked.toString();
+                                    fromDateController.text =
+                                        DateFormat('yyyy-MM-dd').format(picked);
                                     setState(() {});
                                   }
                                 },
@@ -381,7 +382,8 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                   );
                                   if (picked != null) {
-                                    toDateController.text = picked.toString();
+                                    toDateController.text =
+                                        DateFormat('yyyy-MM-dd').format(picked);
                                     setState(() {});
                                   }
                                 },
@@ -505,7 +507,7 @@ class _YourTourViewState extends State<YourTourView> {
                                   ),
                                 Expanded(
                                   child: ListView.builder(
-                                    reverse: true,
+                                    reverse: totalCount > 1,
                                     key: const PageStorageKey<String>(
                                       'my_unique_list_id',
                                     ),

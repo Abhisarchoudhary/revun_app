@@ -73,32 +73,31 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Give Notice"),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-          child: AppCommonButton(
-            text: "Next",
-            isDisabled: _isNextDisabled,
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder:
-                      (context) => NoticeTermsView(
-                        noticeType: widget.noticeType,
-                        terminationDate: widget.terminationDate,
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(focusNodes: [_otherFocusNode])
+          : SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+                child: AppCommonButton(
+                  text: "Next",
+                  isDisabled: _isNextDisabled,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => NoticeTermsView(
+                              noticeType: widget.noticeType,
+                              terminationDate: widget.terminationDate,
+                            ),
                       ),
+                    );
+                  },
                 ),
-              );
-            },
-          ),
-        ),
-      ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
+              ),
+            ),
+      body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(16.w),
           child: Column(
@@ -184,15 +183,6 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
             ],
           ),
         ),
-          ),
-          if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_otherFocusNode]),
-            ),
-        ],
       ),
     );
   }

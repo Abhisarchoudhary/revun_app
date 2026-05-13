@@ -353,7 +353,7 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "704-75 Portland St.",
+                    "422 Cherry Street",
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryColor,
                       textHeight: 1.3,
@@ -561,7 +561,7 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
         title: "Property Info",
         isExpanded: true,
         children: [
-          FeatureRow(iconPath: ImagePath.addressIcon, title: "Address", subtitle: "75 Portland Street"),
+          FeatureRow(iconPath: ImagePath.addressIcon, title: "Address", subtitle: "422 Cherry Street"),
           FeatureRow(iconPath: ImagePath.cityIcon, title: "City", subtitle: "Toronto"),
           FeatureRow(iconPath: ImagePath.provinceIcon, title: "Province", subtitle: "Ontario"),
           FeatureRow(iconPath: ImagePath.postalCodeZipIcon, title: "Postal/Zip Code", subtitle: "M5V 2M9"),

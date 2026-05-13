@@ -59,6 +59,7 @@ class _CounterOfferViewState extends State<CounterOfferView> {
   final ValueNotifier<bool> _isSubmitEnabled = ValueNotifier(false);
   final FocusNode _rentFocus = FocusNode();
   final FocusNode _requestFocus = FocusNode();
+  bool _isKeyboardVisible = false;
   late final List<_CounterSectionConfig> sections = [
     _CounterSectionConfig(
       title: "Monthly Rent",
@@ -107,6 +108,15 @@ class _CounterOfferViewState extends State<CounterOfferView> {
     });
     _rentFocus.addListener(() => _scrollFocusedIntoView(_rentFocus));
     _requestFocus.addListener(() => _scrollFocusedIntoView(_requestFocus));
+    _rentFocus.addListener(_onFocusChanged);
+    _requestFocus.addListener(_onFocusChanged);
+  }
+
+  void _onFocusChanged() {
+    final visible = _rentFocus.hasFocus || _requestFocus.hasFocus;
+    if (visible != _isKeyboardVisible) {
+      setState(() => _isKeyboardVisible = visible);
+    }
   }
 
   void _scrollFocusedIntoView(FocusNode node) {
@@ -124,6 +134,8 @@ class _CounterOfferViewState extends State<CounterOfferView> {
 
   @override
   void dispose() {
+    _rentFocus.removeListener(_onFocusChanged);
+    _requestFocus.removeListener(_onFocusChanged);
     _rentFocus.dispose();
     _requestFocus.dispose();
     for (final s in sections) {
@@ -134,9 +146,9 @@ class _CounterOfferViewState extends State<CounterOfferView> {
 
   @override
   Widget build(BuildContext context) {
-    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
     return Scaffold(
       backgroundColor: Colors.white,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Counter Offer"),
       body: Stack(
         children: [
@@ -246,26 +258,16 @@ class _CounterOfferViewState extends State<CounterOfferView> {
               ],
             ),
           ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: keyboardHeight > 0 ? -100.h : 0,
-            child: _nextButton(),
-          ),
-          Positioned(left: 0, right: 0, bottom: 0, child: _doneToolbar()),
+          Positioned(left: 0, right: 0, bottom: 0, child: _nextButton()),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_rentFocus, _requestFocus]),
+            ),
         ],
       ),
-    );
-  }
-
-  Widget _doneToolbar() {
-    return AnimatedBuilder(
-      animation: Listenable.merge([_rentFocus, _requestFocus]),
-      builder: (context, _) {
-        final hasFocus = _rentFocus.hasFocus || _requestFocus.hasFocus;
-        if (!hasFocus) return const SizedBox.shrink();
-        return KeyboardToolbar(focusNodes: [_rentFocus, _requestFocus]);
-      },
     );
   }
 

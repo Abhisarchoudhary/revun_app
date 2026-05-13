@@ -78,11 +78,8 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
   Widget build(BuildContext context) {
     final allNodes = [..._locationNodes, ..._priceNodes];
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Property Preferences"),
-      body: Stack(
-        children: [
-          BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
+      body: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -105,16 +102,9 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
           );
         },
       ),
-          if (_isKeyboardVisible && allNodes.isNotEmpty)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: allNodes),
-            ),
-        ],
-      ),
-      bottomNavigationBar: BlocBuilder<
+      bottomNavigationBar: _isKeyboardVisible && allNodes.isNotEmpty
+          ? KeyboardToolbar(focusNodes: allNodes)
+          : BlocBuilder<
         RoommateProfileCubit,
         RoommateProfileState
       >(

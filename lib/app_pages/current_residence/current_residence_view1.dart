@@ -756,6 +756,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
         );
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(title: "Current Residence"),
           // appBar: CommonAppbar(
           //   titleWidget: Text(
@@ -782,7 +783,9 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
           // ),
           body: BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
             builder: (context, state) {
-              return Padding(
+              return Stack(
+                children: [
+                  Padding(
                 padding: EdgeInsets.symmetric(horizontal: 14.w),
                 child: Column(
                   children: [
@@ -1199,8 +1202,45 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                         ],
                       ),
                     ),
-                    if (_isKeyboardVisible)
-                      KeyboardToolbar(
+                    16.verticalSpace,
+                    AppCommonButtonContainer(
+                      height: 50.h,
+                      onPressed: () {
+                        _handleFormSubmit();
+                      },
+                      backgroundColor:
+                          context.read<CurrentResidenceCubit>().isForm1Valid &&
+                                  controller.text.isNotEmpty
+                              ? AppColors.newPrimaryColor
+                              : AppColors.lightWhiteTextColor,
+                      text: '',
+                      borderRadius: BorderRadius.circular(16.r),
+                      child:
+                          state.isLoading
+                              ? LoadingIndicator()
+                              : Text(
+                                'Next',
+                                style: AppTextStyleSU.semiBold18(
+                                  context
+                                              .read<CurrentResidenceCubit>()
+                                              .isForm1Valid &&
+                                          controller.text.isNotEmpty
+                                      ? AppColors.textWhiteColor
+                                      : AppColors.buttonDisabledColor,
+                                ),
+                              ),
+                    ),
+                    16.verticalSpace,
+                    24.verticalSpace,
+                  ],
+                ),
+              ),
+                  if (_isKeyboardVisible)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: MediaQuery.of(context).viewInsets.bottom,
+                      child: KeyboardToolbar(
                         focusNodes: [
                           googlePlacesFocusNode,
                           aptOrUnitFocusNode,
@@ -1211,41 +1251,9 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                           countryFocusNode,
                         ],
                         onDone: _handleFormSubmit,
-                      )
-                    else ...[
-                      16.verticalSpace,
-                      AppCommonButtonContainer(
-                        height: 50.h,
-                        onPressed: () {
-                          _handleFormSubmit();
-                        },
-                        backgroundColor:
-                            context.read<CurrentResidenceCubit>().isForm1Valid &&
-                                    controller.text.isNotEmpty
-                                ? AppColors.newPrimaryColor
-                                : AppColors.lightWhiteTextColor,
-                        text: '',
-                        borderRadius: BorderRadius.circular(16.r),
-                        child:
-                            state.isLoading
-                                ? LoadingIndicator()
-                                : Text(
-                                  'Next',
-                                  style: AppTextStyleSU.semiBold18(
-                                    context
-                                                .read<CurrentResidenceCubit>()
-                                                .isForm1Valid &&
-                                            controller.text.isNotEmpty
-                                        ? AppColors.textWhiteColor
-                                        : AppColors.buttonDisabledColor,
-                                  ),
-                                ),
                       ),
-                      16.verticalSpace,
-                      24.verticalSpace,
-                    ],
-                  ],
-                ),
+                    ),
+                ],
               );
             },
           ),

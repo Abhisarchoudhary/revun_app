@@ -90,16 +90,19 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Keys Access"),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          Column(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   16.verticalSpace,
 
                   // Title: "Please tell us the key location"
@@ -148,17 +151,23 @@ class _KeyAccessPageState extends State<KeyAccessPage> {
                   // Lockbox card
                   _buildLockboxCard(),
 
-                  32.verticalSpace,
-                ],
+                      32.verticalSpace,
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
 
-          // Bottom section
+              // Bottom section (pinned)
+              _buildBottomSection(),
+            ],
+          ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_codeFocusNode])
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_codeFocusNode]),
+            ),
         ],
       ),
     );

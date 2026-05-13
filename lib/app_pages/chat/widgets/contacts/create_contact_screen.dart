@@ -96,6 +96,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: 'New contact',
         actions: [
@@ -112,7 +113,11 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
       ),
       body: BlocBuilder<CreateContactCubit, CreateContactState>(
         builder: (context, state) {
-          return Column(
+          return Stack(
+            children: [
+              SafeArea(
+                top: false,
+                child: Column(
             children: [
               Expanded(
                 child: ListView(
@@ -166,15 +171,21 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
                   ],
                 ),
               ),
+              _buildAddContactButton(state),
+              24.verticalSpace,
+            ],
+                ),
+              ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: [_firstNameFocus, _lastNameFocus, _phoneFocus],
-                  onDone: _handleAddContact,
-                )
-              else ...[
-                _buildAddContactButton(state),
-                24.verticalSpace,
-              ],
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: [_firstNameFocus, _lastNameFocus, _phoneFocus],
+                    onDone: _handleAddContact,
+                  ),
+                ),
             ],
           );
         },

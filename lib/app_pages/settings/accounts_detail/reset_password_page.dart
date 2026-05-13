@@ -150,8 +150,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Change password"),
-      body: Column(
+      body: Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
@@ -216,50 +221,57 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             ),
           ),
 
-          if (_isKeyboardVisible)
-            KeyboardToolbar(
-              focusNodes: [_newPassFocusNode, _confirmPassFocusNode],
-              onDone: () {
-                if (_isFormValid && !_isSubmitting) _submit();
-              },
-            )
-          else
-            Padding(
-              padding: EdgeInsets.all(24.w),
-              child: SizedBox(
-                width: double.infinity,
-                height: 52.h,
-                child: ElevatedButton(
-                  onPressed: _isFormValid && !_isSubmitting ? _submit : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryColor,
-                    disabledBackgroundColor: AppColors.lightGrayBorderColor,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
+          Padding(
+            padding: EdgeInsets.all(24.w),
+            child: SizedBox(
+              width: double.infinity,
+              height: 52.h,
+              child: ElevatedButton(
+                onPressed: _isFormValid && !_isSubmitting ? _submit : null,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryColor,
+                  disabledBackgroundColor: AppColors.lightGrayBorderColor,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.r),
                   ),
-                  child:
-                      _isSubmitting
-                          ? SizedBox(
-                            width: 20.w,
-                            height: 20.w,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.textWhiteColor,
-                              ),
-                            ),
-                          )
-                          : Text(
-                            'Set new password',
-                            style: AppTextStyleSU.semiBold16(
-                              _isFormValid
-                                  ? AppColors.textWhiteColor
-                                  : AppColors.buttonDisabledColor,
+                ),
+                child:
+                    _isSubmitting
+                        ? SizedBox(
+                          width: 20.w,
+                          height: 20.w,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              AppColors.textWhiteColor,
                             ),
                           ),
-                ),
+                        )
+                        : Text(
+                          'Set new password',
+                          style: AppTextStyleSU.semiBold16(
+                            _isFormValid
+                                ? AppColors.textWhiteColor
+                                : AppColors.buttonDisabledColor,
+                          ),
+                        ),
+              ),
+            ),
+          ),
+        ],
+            ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_newPassFocusNode, _confirmPassFocusNode],
+                onDone: () {
+                  if (_isFormValid && !_isSubmitting) _submit();
+                },
               ),
             ),
         ],

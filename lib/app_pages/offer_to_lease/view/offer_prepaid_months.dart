@@ -49,71 +49,70 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
     final hasValue = amountController.text.isNotEmpty;
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         titleText: "Offer to Lease",
         iconHeight: 40,
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-          child: Row(
-            children: [
-              Expanded(
-                child: AppCommonButtonContainer(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const OfferAdditionalNotes(),
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(focusNodes: [_amountFocusNode])
+          : SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: AppCommonButtonContainer(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const OfferAdditionalNotes(),
+                            ),
+                          );
+                        },
+                        text: "Skip & Continue",
+                        height: 50.h,
+                        backgroundColor: Colors.transparent,
+                        borderColor: Colors.transparent,
+                        textColor:
+                            hasValue
+                                ? AppColors.disableButtonColor
+                                : AppColors.newPrimaryColor,
+                        fontStyle: AppTextStyleSU.regular18(
+                          hasValue
+                              ? AppColors.disableButtonColor
+                              : AppColors.newPrimaryColor,
+                        ),
+                        borderRadius: BorderRadius.circular(16.r),
                       ),
-                    );
-                  },
-                  text: "Skip & Continue",
-                  height: 50.h,
-                  backgroundColor: Colors.transparent,
-                  borderColor: Colors.transparent,
-                  textColor:
-                      hasValue
-                          ? AppColors.disableButtonColor
-                          : AppColors.newPrimaryColor,
-                  fontStyle: AppTextStyleSU.regular18(
-                    hasValue
-                        ? AppColors.disableButtonColor
-                        : AppColors.newPrimaryColor,
-                  ),
-                  borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    16.horizontalSpace,
+                    SizedBox(
+                      width: 173.w,
+                      child: AppCommonButtonContainer(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const OfferAdditionalNotes(),
+                            ),
+                          );
+                        },
+                        text: "Confirm",
+                        height: 50.h,
+                        isDisabled: !hasValue,
+                        borderRadius: BorderRadius.circular(16.r),
+                        fontStyle: AppTextStyleSU.semiBold18(
+                          hasValue ? Colors.white : AppColors.disableButtonTextColor,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              16.horizontalSpace,
-              SizedBox(
-                width: 173.w,
-                child: AppCommonButtonContainer(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const OfferAdditionalNotes(),
-                      ),
-                    );
-                  },
-                  text: "Confirm",
-                  height: 50.h,
-                  isDisabled: !hasValue,
-                  borderRadius: BorderRadius.circular(16.r),
-                  fontStyle: AppTextStyleSU.semiBold18(
-                    hasValue ? Colors.white : AppColors.disableButtonTextColor,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
+            ),
+      body: SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,15 +209,6 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
             ),
           ],
         ),
-      ),
-          if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_amountFocusNode]),
-            ),
-        ],
       ),
     );
   }

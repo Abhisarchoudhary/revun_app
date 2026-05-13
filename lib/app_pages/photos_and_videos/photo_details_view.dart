@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -92,10 +93,15 @@ class _PhotoDetailsViewState extends State<PhotoDetailsView> {
     flatImages = [];
     flatTitles = [];
 
-    for (var section in sections) {
-      for (var img in section["images"]) {
-        flatImages.add(img);
-        flatTitles.add(section["title"]);
+    if (widget.photoUrl.isNotEmpty) {
+      flatImages.addAll(widget.photoUrl);
+      flatTitles.addAll(List.filled(widget.photoUrl.length, widget.title));
+    } else {
+      for (var section in sections) {
+        for (var img in section["images"]) {
+          flatImages.add(img);
+          flatTitles.add(section["title"]);
+        }
       }
     }
 
@@ -180,13 +186,19 @@ class _PhotoDetailsViewState extends State<PhotoDetailsView> {
             final title = flatTitles[index];
             final img = flatImages[index];
 
+            final isUrl =
+                img.startsWith('http://') || img.startsWith('https://');
             return title == "Video"
                 ? const VideoPlayerScreen()
                 : Stack(
               alignment: Alignment.center,
               children: [
                 PhotoView(
-                  imageProvider: AssetImage(img),
+                  imageProvider:
+                      isUrl
+                          ? CachedNetworkImageProvider(img)
+                              as ImageProvider<Object>
+                          : AssetImage(img),
                   customSize: Size(
                     MediaQuery.of(context).size.width, 352.h,
                   ),

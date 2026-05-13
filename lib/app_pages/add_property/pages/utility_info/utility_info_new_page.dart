@@ -120,31 +120,42 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
       builder: (context, state) {
         final utilities = state.utilitiesInfoList ?? [];
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
             title: "Utilities info",
             onBackPressed: () => Navigator.pop(context),
           ),
-          body: Column(
+          body: Stack(
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: EdgeInsets.only(left: 16.w, top: 16.h),
-                  child: _buildTitle(),
-                ),
-              ),
-              8.verticalSpace,
-              _buildHeroImageWithOverlay(),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: _buildUtilitiesContent(utilities),
-                ),
+              Column(
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 16.w, top: 16.h),
+                      child: _buildTitle(),
+                    ),
+                  ),
+                  8.verticalSpace,
+                  _buildHeroImageWithOverlay(),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: _buildUtilitiesContent(utilities),
+                    ),
+                  ),
+                  _buildBottomSection(),
+                ],
               ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(focusNodes: _focusNodes.values.toList())
-              else
-                _buildBottomSection(),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: _focusNodes.values.toList(),
+                  ),
+                ),
             ],
           ),
         );

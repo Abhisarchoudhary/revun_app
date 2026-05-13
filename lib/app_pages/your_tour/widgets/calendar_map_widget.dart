@@ -39,6 +39,9 @@ class _CalendarMapWidgetState extends State<CalendarMapWidget> {
           onCameraMove: (position) {
             context.read<YourTourCubit>().resetCurrentLocation(position);
           },
+          onTap: (_) {
+            context.read<YourTourCubit>().selectTourMarker(null);
+          },
           onMapCreated: (controller) {
             context.read<YourTourCubit>().setMapController(controller);
             context.read<YourTourCubit>().onCurrentLocationSelected();

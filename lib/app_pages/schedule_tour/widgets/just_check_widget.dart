@@ -31,13 +31,14 @@ class JustCheckWidget extends StatelessWidget {
           var tour = state.createTourResponse?.data?.copyWith(
             property: Property(
               id: state.propertyDetails!.data!.id,
-              latitude: state.propertyDetails!.data!.latitude,
-              longitude: state.propertyDetails!.data!.longitude,
+              latitude: state.propertyDetails?.data?.latitude ?? "43.666906",
+              longitude: state.propertyDetails?.data?.longitude ?? "-79.388265",
               address: state.propertyDetails!.data!.address,
               city: state.propertyDetails!.data!.city,
               thumbnailImage: state.propertyDetails!.data!.thumbnailUrl,
             ),
           );
+          print("tour ==>> ${tour?.toJson()}");
           NavigationService.navigateToReplacementAndRemove(
             AppRoutes.propertiesMapView,
             argument: tour,
@@ -449,7 +450,7 @@ class _Dialog extends StatelessWidget {
                           child: AppCommonTextButton(
                             onPressed: () {
                               if (tour == null) return;
-                              Navigator.push(
+                              Navigator.pushAndRemoveUntil(
                                 context,
                                 MaterialPageRoute(
                                   builder:
@@ -460,6 +461,9 @@ class _Dialog extends StatelessWidget {
                                         propertyId: tour!.propertyId,
                                       ),
                                 ),
+                                (route) =>
+                                    route.settings.name ==
+                                    AppRoutes.bottomNavigationBarView,
                               );
                             },
                             height: 50.h,

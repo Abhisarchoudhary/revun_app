@@ -117,8 +117,11 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Export data'),
-      body: SafeArea(
+      body: Stack(
+        children: [
+          SafeArea(
         child: Padding(
           padding: EdgeInsets.only(left: 16.0, top: 30.h, right: 16),
           child: BlocListener<ValidatePasswordCubit, ValidatePasswordState>(
@@ -250,32 +253,38 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   ),
                 ),
                 const Spacer(),
-                if (_isKeyboardVisible)
-                  KeyboardToolbar(
-                    focusNodes: [_passwordFocusNode],
-                    onDone: _handleExport,
-                  )
-                else
-                  BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
-                    builder: (context, state) {
-                      return Padding(
-                        padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
-                        child: AppCommonButton(
-                          text: 'Export',
-                          onPressed: _handleExport,
-                          isLoading: state.isPasswordLoading,
-                          isDisabled: _isPasswordEmpty,
-                          height: 50.h,
-                          width: double.infinity,
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                      );
-                    },
-                  ),
+                BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
+                  builder: (context, state) {
+                    return Padding(
+                      padding: EdgeInsets.fromLTRB(0, 12, 0, 12),
+                      child: AppCommonButton(
+                        text: 'Export',
+                        onPressed: _handleExport,
+                        isLoading: state.isPasswordLoading,
+                        isDisabled: _isPasswordEmpty,
+                        height: 50.h,
+                        width: double.infinity,
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                    );
+                  },
+                ),
               ],
             ),
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_passwordFocusNode],
+                onDone: _handleExport,
+              ),
+            ),
+        ],
       ),
     );
   }

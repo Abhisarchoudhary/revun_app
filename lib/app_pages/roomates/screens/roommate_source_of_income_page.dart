@@ -342,20 +342,17 @@ class _RoommateSourceOfIncomePageState
           );
         },
       ),
-      bottomNavigationBar:
-          BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(
+              focusNodes: [
+                _monthlyIncomeFocusNode,
+                _schoolNameFocusNode,
+              ],
+            )
+          : BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
             builder: (context, state) {
               final cubit = context.read<RoommateProfileCubit>();
               final isValid = cubit.isFinancialInfoValid;
-
-              if (_isKeyboardVisible) {
-                return KeyboardToolbar(
-                  focusNodes: [
-                    _monthlyIncomeFocusNode,
-                    _schoolNameFocusNode,
-                  ],
-                );
-              }
 
               return Padding(
                 padding: EdgeInsets.all(16.w),

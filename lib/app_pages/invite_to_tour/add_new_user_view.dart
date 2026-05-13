@@ -90,81 +90,94 @@ class _AddNewUserViewState extends State<AddNewUserView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: 'Add New User'),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    24.verticalSpace,
-                    _buildLabeledField(
-                      label: 'First name',
-                      child: AppTextField(
-                        controller: _firstNameController,
-                        focusNode: _firstNameFocusNode,
-                        textInputAction: TextInputAction.next,
-                        onSubmitted: (_) => FocusScope.of(
-                          context,
-                        ).requestFocus(_lastNameFocusNode),
-                        textCapitalization: TextCapitalization.words,
-                        borderColor: AppColors.fieldBorderColor,
-                        focusedColor: AppColors.fieldBorderColor,
+          SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          24.verticalSpace,
+                          _buildLabeledField(
+                            label: 'First name',
+                            child: AppTextField(
+                              controller: _firstNameController,
+                              focusNode: _firstNameFocusNode,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) => FocusScope.of(
+                                context,
+                              ).requestFocus(_lastNameFocusNode),
+                              textCapitalization: TextCapitalization.words,
+                              borderColor: AppColors.fieldBorderColor,
+                              focusedColor: AppColors.fieldBorderColor,
+                            ),
+                          ),
+                          16.verticalSpace,
+                          _buildLabeledField(
+                            label: 'Last name',
+                            child: AppTextField(
+                              controller: _lastNameController,
+                              focusNode: _lastNameFocusNode,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) => FocusScope.of(
+                                context,
+                              ).requestFocus(_phoneFocusNode),
+                              textCapitalization: TextCapitalization.words,
+                              borderColor: AppColors.fieldBorderColor,
+                              focusedColor: AppColors.fieldBorderColor,
+                            ),
+                          ),
+                          40.verticalSpace,
+                          _buildLabeledField(
+                            label: 'Phone number',
+                            child: _buildPhoneField(),
+                          ),
+                          16.verticalSpace,
+                          _buildLabeledField(
+                            label: 'Email Address',
+                            child: AppTextField(
+                              controller: _emailController,
+                              focusNode: _emailFocusNode,
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) =>
+                                  FocusScope.of(context).unfocus(),
+                              keyboardType: TextInputType.emailAddress,
+                              borderColor: AppColors.fieldBorderColor,
+                              focusedColor: AppColors.fieldBorderColor,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    16.verticalSpace,
-                    _buildLabeledField(
-                      label: 'Last name',
-                      child: AppTextField(
-                        controller: _lastNameController,
-                        focusNode: _lastNameFocusNode,
-                        textInputAction: TextInputAction.next,
-                        onSubmitted: (_) => FocusScope.of(
-                          context,
-                        ).requestFocus(_phoneFocusNode),
-                        textCapitalization: TextCapitalization.words,
-                        borderColor: AppColors.fieldBorderColor,
-                        focusedColor: AppColors.fieldBorderColor,
-                      ),
-                    ),
-                    40.verticalSpace,
-                    _buildLabeledField(
-                      label: 'Phone number',
-                      child: _buildPhoneField(),
-                    ),
-                    16.verticalSpace,
-                    _buildLabeledField(
-                      label: 'Email Address',
-                      child: AppTextField(
-                        controller: _emailController,
-                        focusNode: _emailFocusNode,
-                        textInputAction: TextInputAction.done,
-                        onSubmitted: (_) => FocusScope.of(context).unfocus(),
-                        keyboardType: TextInputType.emailAddress,
-                        borderColor: AppColors.fieldBorderColor,
-                        focusedColor: AppColors.fieldBorderColor,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+                _buildSubmitButton(),
+              ],
             ),
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(
-              focusNodes: [
-                _firstNameFocusNode,
-                _lastNameFocusNode,
-                _phoneFocusNode,
-                _emailFocusNode,
-              ],
-            )
-          else
-            _buildSubmitButton(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  _firstNameFocusNode,
+                  _lastNameFocusNode,
+                  _phoneFocusNode,
+                  _emailFocusNode,
+                ],
+              ),
+            ),
         ],
       ),
     );

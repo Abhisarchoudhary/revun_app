@@ -53,56 +53,54 @@ class _MaintenanceIssueDetailsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "New Request"),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
-        child: ValueListenableBuilder<int>(
-          valueListenable: _charCount,
-          builder: (context, count, _) {
-            return AppCommonButton(
-              text: "Next",
-              isDisabled: count == 0,
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (_) => MaintenanceUploadPhotosScreen(
-                          description: _descriptionController.text,
-                        ),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
-      body: Stack(
+      body: Column(
         children: [
-          SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: _buildTitle(),
-                ),
-                24.verticalSpace,
-                _buildHeroImage(),
-                16.verticalSpace,
-                _buildDescriptionSection(),
-                24.verticalSpace,
-              ],
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  24.verticalSpace,
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: _buildTitle(),
+                  ),
+                  24.verticalSpace,
+                  _buildHeroImage(),
+                  16.verticalSpace,
+                  _buildDescriptionSection(),
+                  24.verticalSpace,
+                ],
+              ),
             ),
           ),
           if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_descriptionFocusNode]),
+            KeyboardToolbar(focusNodes: [_descriptionFocusNode])
+          else
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
+              child: ValueListenableBuilder<int>(
+                valueListenable: _charCount,
+                builder: (context, count, _) {
+                  return AppCommonButton(
+                    width: double.infinity,
+                    text: "Next",
+                    isDisabled: count == 0,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (_) => MaintenanceUploadPhotosScreen(
+                                description: _descriptionController.text,
+                              ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
         ],
       ),

@@ -186,7 +186,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         titleWidget: Text(
           "Payment",
@@ -195,22 +195,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ),
       body: Stack(
         children: [
-          Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _topBlock(),
-                      if (widget.isSingle) _singleSummary() else _multiList(),
-                    ],
+          SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _topBlock(),
+                        if (widget.isSingle) _singleSummary() else _multiList(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              if (!keyboardOpen) _bottomCta(),
-              if (keyboardOpen) _keyboardNextBar(),
-            ],
+                _bottomCta(),
+              ],
+            ),
           ),
           if (_showAmountUpdatedToast)
             Positioned(
@@ -221,6 +223,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       ? MediaQuery.of(context).viewInsets.bottom + 60.h
                       : 108.h,
               child: _toast("Amount updated"),
+            ),
+          if (keyboardOpen)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: _keyboardNextBar(),
             ),
         ],
       ),

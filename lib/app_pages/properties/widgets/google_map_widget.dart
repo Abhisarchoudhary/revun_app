@@ -121,10 +121,23 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
             ? '${intl.DateFormat('h:mma').format(dateTime).toLowerCase()} ${intl.DateFormat('E').format(dateTime)}'
             : '';
 
-    final borderColor =
-        selected
-            ? AppColors.newPrimaryColor
-            : AppColors.newSurfaceColor.withValues(alpha: 0.64);
+    Color markerBorderColor() {
+      switch (widget.tour!.propertyScheduleStatus) {
+        case PropertyScheduleStatus.pending:
+          return AppColors.newPrimaryColor;
+        case PropertyScheduleStatus.confirmed:
+          return AppColors.verifyColor.withValues(alpha: 0.64);
+        case PropertyScheduleStatus.cancelled:
+          return AppColors.errorColor.withValues(alpha: 0.64);
+        case PropertyScheduleStatus.completed:
+          return AppColors.textWhiteColor;
+      }
+    }
+
+    final borderColor = markerBorderColor();
+    final borderHex = (borderColor.toARGB32() & 0xFFFFFF)
+        .toRadixString(16)
+        .padLeft(6, '0');
 
     final icon = await Column(
       mainAxisSize: MainAxisSize.min,
@@ -136,18 +149,10 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
             child: Stack(
               children: [
                 SvgPicture.string(
-                  selected
-                      ? '''<svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-<foreignObject x="-12" y="-12" width="124" height="59.6641"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_29525_240109_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z" fill="#176FEB"/>
+                  '''<svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-12" y="-12" width="124" height="59.6641"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_29525_240109_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z" fill="#$borderHex"/>
 <defs>
 <clipPath id="bgblur_0_29525_240109_clip_path" transform="translate(12 12)"><path d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z"/>
-</clipPath></defs>
-</svg>
-'''
-                      : '''<svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-<foreignObject x="-12" y="-12" width="124" height="59.6646"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_29525_240021_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="12" d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z" fill="#365B81" fill-opacity="0.5"/>
-<defs>
-<clipPath id="bgblur_0_29525_240021_clip_path" transform="translate(12 12)"><path d="M0 15.5844C0 6.97737 6.97738 0 15.5844 0H84.4156C93.0226 0 100 6.97737 100 15.5844C100 24.1914 93.0226 31.1688 84.4156 31.1688H56.75C55.5745 31.1688 54.6094 31.7267 53.8072 32.5665C49.9498 36.6044 49.8196 36.752 46.0042 32.6744C45.1646 31.7771 44.2331 31.1688 43.25 31.1688H15.5844C6.97738 31.1688 0 24.1914 0 15.5844Z"/>
 </clipPath></defs>
 </svg>
 ''',

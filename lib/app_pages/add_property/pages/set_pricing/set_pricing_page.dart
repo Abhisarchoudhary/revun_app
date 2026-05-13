@@ -51,14 +51,17 @@ class _SetPricingPageState extends State<SetPricingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Set Pricing"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      body: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: GestureDetector(
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
               8.verticalSpace,
               Text(
                 "Now, Let's set your\nproperty price",
@@ -210,37 +213,42 @@ class _SetPricingPageState extends State<SetPricingPage> {
               ),
               Spacer(),
               16.verticalSpace,
-              if (_isKeyboardVisible)
-                KeyboardToolbar(focusNodes: [_priceFocusNode])
-              else ...[
-                BlocBuilder<AddPropertyCubit, AddPropertyState>(
-                  builder: (context, state) {
-                    return AppCommonButtonContainer(
-                      height: 50.h,
-                      text: "Save",
-                      isDisabled: state.pricingInfoState?.price == null,
-                      onPressed: () {
-                        context
-                            .read<AddPropertyCubit>()
-                            .setPricingPageSaveClicked(
-                              isEditMode: widget.isEditMode,
-                            );
-                      },
-                      borderRadius: BorderRadius.circular(16.r),
-                    );
-                  },
-                ),
-                16.verticalSpace,
-                PercentageStepIndicator(
-                  totalSteps: 6,
-                  currentStep: 5,
-                  percentageCompleted: 100,
-                ),
-                24.verticalSpace,
-              ],
-            ],
+              BlocBuilder<AddPropertyCubit, AddPropertyState>(
+                builder: (context, state) {
+                  return AppCommonButtonContainer(
+                    height: 50.h,
+                    text: "Save",
+                    isDisabled: state.pricingInfoState?.price == null,
+                    onPressed: () {
+                      context
+                          .read<AddPropertyCubit>()
+                          .setPricingPageSaveClicked(
+                            isEditMode: widget.isEditMode,
+                          );
+                    },
+                    borderRadius: BorderRadius.circular(16.r),
+                  );
+                },
+              ),
+              16.verticalSpace,
+              PercentageStepIndicator(
+                totalSteps: 6,
+                currentStep: 5,
+                percentageCompleted: 100,
+              ),
+              24.verticalSpace,
+                ],
+              ),
+            ),
           ),
-        ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_priceFocusNode]),
+            ),
+        ],
       ),
     );
   }

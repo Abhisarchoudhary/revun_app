@@ -118,27 +118,27 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
     // Placeholder property data
     final properties = [
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My stays',
         imagePath: ImagePath.modernHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My stays',
         imagePath: ImagePath.detachedHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My stays',
         imagePath: ImagePath.semiDetachedHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My Investments',
         imagePath: ImagePath.townHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My Investments',
         imagePath: ImagePath.fullHouse,
       ),

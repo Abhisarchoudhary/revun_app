@@ -82,7 +82,7 @@ class _LoginViewState extends State<LoginView> {
     );
 
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           SafeArea(

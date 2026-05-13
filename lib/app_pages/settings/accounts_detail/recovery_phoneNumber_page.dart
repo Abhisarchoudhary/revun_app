@@ -179,10 +179,13 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Recovery phone number"),
-      body: SafeArea(
-        child: BlocBuilder<AccountDetailCubit, AccountDetailState>(
-          builder: (context, state) {
+      body: Stack(
+        children: [
+          SafeArea(
+            child: BlocBuilder<AccountDetailCubit, AccountDetailState>(
+              builder: (context, state) {
             print(
               'state.recoveryPhoneEnabled----- ${state.recoveryPhoneEnabled}',
             );
@@ -516,12 +519,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                     ),
                   ],
                   const Spacer(),
-                  if (_isKeyboardVisible)
-                    KeyboardToolbar(
-                      focusNodes: [_recoveryPhoneFocusNode],
-                      onDone: _onContinue,
-                    )
-                  else if (state.recoveryPhoneEnabled &&
+                  if (state.recoveryPhoneEnabled &&
                       state.recoveryPhoneNumberFromApi == null)
                     SizedBox(
                       width: double.infinity,
@@ -545,7 +543,19 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
               ),
             );
           },
-        ),
+            ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_recoveryPhoneFocusNode],
+                onDone: _onContinue,
+              ),
+            ),
+        ],
       ),
     );
   }

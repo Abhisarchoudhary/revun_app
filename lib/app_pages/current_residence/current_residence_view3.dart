@@ -115,8 +115,11 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
         // No auto-fill in builder to prevent excessive calls
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(title: "Current Residence"),
-          body: Column(
+          body: Stack(
+            children: [
+              Column(
             children: [
               Expanded(
                 flex: 1,
@@ -293,9 +296,6 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   ],
                 ),
               ),
-              if (_isKeyboardVisible && _rentFocusNode != null)
-                KeyboardToolbar(focusNodes: [_rentFocusNode!])
-              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(
@@ -361,6 +361,15 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   ],
                 ),
               ),
+            ],
+          ),
+              if (_isKeyboardVisible && _rentFocusNode != null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: [_rentFocusNode!]),
+                ),
             ],
           ),
         );

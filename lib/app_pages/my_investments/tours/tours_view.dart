@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -19,6 +17,7 @@ import 'package:rypm_app/utils/svg_icon.dart';
 
 class ToursView extends StatefulWidget {
   final bool showAppBar;
+
   const ToursView({this.showAppBar = true, super.key});
 
   @override
@@ -41,34 +40,36 @@ class _ToursViewState extends State<ToursView> {
 
   final List<Tour> tours = [
     Tour(
-      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+        name: "422 Cherry Street, Toronto, ON M5A 4T3",
+        address: "422 Cherry Street, Toronto, ON M5A 4T3",
+        latitude: "43.6494",
+        longitude: "-79.3551",
+        thumbnailImage:
+            "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
     Tour(
       id: "4c7d8a2c-d062-4c9e-8b20-3bw8e7683brf",
       createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+        name: "422 Cherry Street, Toronto, ON M5A 4T3",
+        address: "422 Cherry Street, Toronto, ON M5A 4T3",
+        latitude: "43.6494",
+        longitude: "-79.3551",
+        thumbnailImage:
+            "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
@@ -82,95 +83,102 @@ class _ToursViewState extends State<ToursView> {
       pages: _toursOnboardingPages(),
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: widget.showAppBar ? CommonAppbar(
-          titleWidget: ValueListenableBuilder(
-            valueListenable: _showFilter,
-            builder: (context, value, child) {
-              if (_showFilter.value) return SizedBox.shrink();
-              return RichText(
-                text: TextSpan(
-                  text: "Tours   ",
-                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  children: [
-                    TextSpan(
-                      text: tours.isEmpty ? "" : "${tours.length}",
-                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-          actions: [
-            ValueListenableBuilder(
-              valueListenable: _showFilter,
-              builder: (context, value, child) {
-                return _showFilter.value
-                    ? Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            _showFilter.value = false;
-                          },
-                          child: Row(
-                            children: [
-                              SvgPicture.string(
-                                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        appBar:
+            widget.showAppBar
+                ? CommonAppbar(
+                  titleWidget: ValueListenableBuilder(
+                    valueListenable: _showFilter,
+                    builder: (context, value, child) {
+                      if (_showFilter.value) return SizedBox.shrink();
+                      return RichText(
+                        text: TextSpan(
+                          text: "Tours   ",
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.primaryText,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: tours.isEmpty ? "" : "${tours.length}",
+                              style: AppTextStyleSU.regular14(
+                                AppColors.subTextColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                  actions: [
+                    ValueListenableBuilder(
+                      valueListenable: _showFilter,
+                      builder: (context, value, child) {
+                        return _showFilter.value
+                            ? Row(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    _showFilter.value = false;
+                                  },
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.string(
+                                        '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M15 5L5 15M5 5L15 15" stroke="#99A1AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                              ),
-                              5.horizontalSpace,
-                              Text(
-                                "Clear",
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.activeBorderColor,
+                                      ),
+                                      5.horizontalSpace,
+                                      Text(
+                                        "Clear",
+                                        style: AppTextStyleSU.regular18(
+                                          AppColors.activeBorderColor,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        24.horizontalSpace,
-                        GestureDetector(
-                          onTap: () {
-                            _showFilter.value = false;
-                          },
-                          child: Row(
-                            children: [
-                              SvgPicture.string(
-                                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                24.horizontalSpace,
+                                GestureDetector(
+                                  onTap: () {
+                                    _showFilter.value = false;
+                                  },
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.string(
+                                        '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M16.6654 5L7.4987 14.1667L3.33203 10" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                              ),
-                              5.horizontalSpace,
-                              Text(
-                                "Apply",
-                                style: AppTextStyleSU.semiBold18(
-                                  AppColors.primaryText,
+                                      ),
+                                      5.horizontalSpace,
+                                      Text(
+                                        "Apply",
+                                        style: AppTextStyleSU.semiBold18(
+                                          AppColors.primaryText,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
+                              ],
+                            )
+                            : IconButton(
+                              onPressed: () {
+                                _showToursMenu(context);
+                              },
+                              icon: SvgIcon(
+                                assetPath: ImagePath.more,
+                                height: 18.h,
+                                width: 4.w,
+                                color: AppColors.primaryText,
                               ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )
-                    : IconButton(
-                      onPressed: () {
-                        _showToursMenu(context);
+                            );
                       },
-                      icon: SvgIcon(
-                        assetPath: ImagePath.more,
-                        height: 18.h,
-                        width: 4.w,
-                        color: AppColors.primaryText,
-                      ),
-                    );
-              },
-            ),
-            12.horizontalSpace,
-          ],
-        ) : null,
+                    ),
+                    12.horizontalSpace,
+                  ],
+                )
+                : null,
         body: SafeArea(
           child: Column(
             children: [
@@ -573,7 +581,7 @@ class _ToursViewState extends State<ToursView> {
                     _menuItem(
                       "Tour Settings",
                       ImagePath.settingsIcon2,
-                      onTap: () async{
+                      onTap: () async {
                         Navigator.of(context).pop();
                         await Future.delayed(Duration(milliseconds: 200));
                         Navigator.of(context).push(TourSettings.route());

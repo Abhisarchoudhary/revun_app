@@ -78,8 +78,11 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: widget.title),
-      body: SafeArea(
+      body: Stack(
+        children: [
+          SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
           child: BlocListener<ValidatePasswordCubit, ValidatePasswordState>(
@@ -186,40 +189,46 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       ),
                     ),
                     const Spacer(),
-                    if (_isKeyboardVisible)
-                      KeyboardToolbar(
-                        focusNodes: [_passwordFocusNode],
-                        onDone: _handleVerify,
-                      )
-                    else
-                      BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
-                        builder: (context, state) {
-                          print(
-                            'state.isPasswordLoading----- ${state.isPasswordLoading}',
-                          );
-                          return Padding(
-                            padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
-                            child: AppCommonButton(
-                              text: 'Verify',
-                              onPressed: _handleVerify,
-                              isDisabled:
-                                  state.isPasswordLoading ||
-                                  _passwordController.text.isEmpty,
-                              // isDisabled: state.errorMessage != null,
-                              isLoading: state.isPasswordLoading,
-                              height: 50.h,
-                              width: double.infinity,
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                          );
-                        },
-                      ),
+                    BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
+                      builder: (context, state) {
+                        print(
+                          'state.isPasswordLoading----- ${state.isPasswordLoading}',
+                        );
+                        return Padding(
+                          padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
+                          child: AppCommonButton(
+                            text: 'Verify',
+                            onPressed: _handleVerify,
+                            isDisabled:
+                                state.isPasswordLoading ||
+                                _passwordController.text.isEmpty,
+                            // isDisabled: state.errorMessage != null,
+                            isLoading: state.isPasswordLoading,
+                            height: 50.h,
+                            width: double.infinity,
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 );
               },
             ),
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_passwordFocusNode],
+                onDone: _handleVerify,
+              ),
+            ),
+        ],
       ),
     );
   }

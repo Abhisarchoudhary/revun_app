@@ -12,6 +12,7 @@ import 'package:rypm_app/common_widget/create_wishlist_pop_widget.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
 
@@ -19,6 +20,7 @@ class MoveWishlistDialog extends StatefulWidget {
   final Function(int index) onMovePressed;
   String currentWishlistId; // Add current wishlist index
   bool isFromAdd;
+
   MoveWishlistDialog({
     super.key,
     required this.onMovePressed,
@@ -339,7 +341,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Remove from this wishlist? ",
+                        "Remove From This Wishlist? ",
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -358,7 +360,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               ),
                             ),
                             TextSpan(
-                              text: " $wishlistName",
+                              text: " ${wishlistName.capitalize}",
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.textBlackColor,
                                 textHeight: 1.25,

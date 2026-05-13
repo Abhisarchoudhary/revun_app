@@ -74,51 +74,60 @@ class _SetPricePageState extends State<SetPricePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         title: "Set Price",
         onBackPressed: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    24.verticalSpace,
-                    // Title
-                    _buildTitleSection(),
-                    12.verticalSpace,
-                    // Subtitle
-                    _buildSubtitle(),
-                    16.verticalSpace,
-                    // Utilities toggle row
-                    _buildUtilitiesRow(),
-                    32.verticalSpace,
-                    // Price input
-                    _buildPriceInput(),
-                    16.verticalSpace,
-                    // Recommended & CAD
-                    _buildRecommendedSection(),
-                    48.verticalSpace,
-                    // Similar listings title
-                    _buildSimilarListingsTitle(),
-                    16.verticalSpace,
-                    // Similar listings carousel
-                    _buildSimilarListingsCarousel(),
-                    24.verticalSpace,
-                  ],
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        24.verticalSpace,
+                        // Title
+                        _buildTitleSection(),
+                        12.verticalSpace,
+                        // Subtitle
+                        _buildSubtitle(),
+                        16.verticalSpace,
+                        // Utilities toggle row
+                        _buildUtilitiesRow(),
+                        32.verticalSpace,
+                        // Price input
+                        _buildPriceInput(),
+                        16.verticalSpace,
+                        // Recommended & CAD
+                        _buildRecommendedSection(),
+                        48.verticalSpace,
+                        // Similar listings title
+                        _buildSimilarListingsTitle(),
+                        16.verticalSpace,
+                        // Similar listings carousel
+                        _buildSimilarListingsCarousel(),
+                        24.verticalSpace,
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
+              _buildBottomSection(),
+            ],
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_priceFocusNode])
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_priceFocusNode]),
+            ),
         ],
       ),
     );

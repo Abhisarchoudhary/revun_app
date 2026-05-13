@@ -38,7 +38,7 @@ enum RoomDetailsType {
   kitchen,
 }
 
-String? staticPropertyID;
+String? staticPropertyID = 'e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2';
 // extension SpacingExtension on num {
 //
 //   ///[SizedBox] with height set to the value

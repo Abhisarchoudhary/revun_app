@@ -107,19 +107,22 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         title: "Company detail",
         onBackPressed: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   24.verticalSpace,
                   _buildLabel("Company Name"),
                   8.verticalSpace,
@@ -178,23 +181,29 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     ),
                     onChanged: (_) => setState(() => _updateState()),
                   ),
-                  24.verticalSpace,
+                      24.verticalSpace,
+                    ],
+                  ),
+                ),
+              ),
+              _buildBottomSection(),
+            ],
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  _companyNameFocusNode,
+                  _corporationNumberFocusNode,
+                  _taxIdFocusNode,
+                  _phoneFocusNode,
+                  _websiteFocusNode,
                 ],
               ),
             ),
-          ),
-          if (_isKeyboardVisible)
-            KeyboardToolbar(
-              focusNodes: [
-                _companyNameFocusNode,
-                _corporationNumberFocusNode,
-                _taxIdFocusNode,
-                _phoneFocusNode,
-                _websiteFocusNode,
-              ],
-            )
-          else
-            _buildBottomSection(),
         ],
       ),
     );

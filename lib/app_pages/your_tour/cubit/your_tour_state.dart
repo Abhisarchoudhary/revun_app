@@ -34,6 +34,7 @@ class YourTourState {
   final GoogleMapController? mapController;
   final Set<Marker> mapMarkers;
   final Tour? tour;
+  final Tour? selectedTour;
   const YourTourState({
     this.runningLateSelectedTime,
     this.selectedFilter = TourAndTaskFilter.all,
@@ -45,6 +46,7 @@ class YourTourState {
     this.mapController,
     this.mapMarkers = const {},
     this.tour,
+    this.selectedTour,
   });
 
   factory YourTourState.initial() {
@@ -66,6 +68,7 @@ class YourTourState {
     GoogleMapController? mapController,
     Set<Marker>? mapMarkers,
     Tour? tour,
+    NullableValue<Tour>? selectedTour,
   }) {
     return YourTourState(
       runningLateSelectedTime:
@@ -82,6 +85,8 @@ class YourTourState {
       mapController: mapController ?? this.mapController,
       mapMarkers: mapMarkers ?? this.mapMarkers,
       tour: tour ?? this.tour,
+      selectedTour:
+          selectedTour != null ? selectedTour.value : this.selectedTour,
     );
   }
 }

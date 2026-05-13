@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,14 +13,23 @@ import 'package:rypm_app/utils/navigation.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class PhotosAndVideosView extends StatefulWidget {
-  const PhotosAndVideosView({super.key});
+  final List<String> imageUrls;
+
+  const PhotosAndVideosView({super.key, this.imageUrls = const []});
 
   @override
   State<PhotosAndVideosView> createState() => _PhotosAndVideosViewState();
 }
 
 class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
-  final List<Map<String, dynamic>> sections = [
+  late final List<Map<String, dynamic>> sections =
+      widget.imageUrls.isNotEmpty
+          ? [
+            {"title": "Photos", "images": widget.imageUrls},
+          ]
+          : _defaultSections;
+
+  final List<Map<String, dynamic>> _defaultSections = [
     {
       "title": "Video",
       "images": [ImagePath.tempPropertyKitchenImage],
@@ -204,7 +214,39 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
   final ScrollController verticalScrollController = ScrollController();
   final ItemScrollController horizontalScrollController =
       ItemScrollController();
-  String activeTitle = 'Video';
+  late String activeTitle = sections.first['title'];
+
+  bool _isNetworkUrl(String src) =>
+      src.startsWith('http://') || src.startsWith('https://');
+
+  Widget _buildThumbImage(
+    String src, {
+    double? height,
+    double? width,
+    BoxFit fit = BoxFit.cover,
+  }) {
+    if (_isNetworkUrl(src)) {
+      return CachedNetworkImage(
+        imageUrl: src,
+        height: height,
+        width: width,
+        fit: fit,
+        placeholder:
+            (_, __) => Container(
+              height: height,
+              width: width,
+              color: AppColors.newSurfaceColor,
+            ),
+        errorWidget:
+            (_, __, ___) => Container(
+              height: height,
+              width: width,
+              color: AppColors.newSurfaceColor,
+            ),
+      );
+    }
+    return Image.asset(src, height: height, width: width, fit: fit);
+  }
 
   @override
   void initState() {
@@ -326,7 +368,8 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                   }).toList(),
             ),
           ),
-          Stack(
+          if (sections.length > 1)
+            Stack(
             alignment: Alignment.bottomLeft,
             children: [
               ClipRRect(
@@ -372,7 +415,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(8.r),
-                                  child: Image.asset(
+                                  child: _buildThumbImage(
                                     thumb,
                                     height: 116.h,
                                     width: 116.w,
@@ -457,7 +500,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                               : Colors.transparent,
                                     ),
                                   ),
-                                  child: Image.asset(
+                                  child: _buildThumbImage(
                                     sections[0]['images'].first,
                                     fit: BoxFit.cover,
                                   ),
@@ -540,7 +583,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
+                      child: _buildThumbImage(
                         singleImage,
                         fit: BoxFit.cover,
                         width: double.infinity,
@@ -588,7 +631,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                       ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
+                    child: _buildThumbImage(
                       currentImage,
                       fit: BoxFit.cover,
                       width: double.infinity,
