@@ -156,8 +156,14 @@ class _LoginViewState extends State<LoginView> {
                 ),
               ),
             24.verticalSpace,
-            SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
-            16.verticalSpace,
+            SizedBox(
+              width: 126.w,
+              child: SvgIcon(
+                assetPath: ImagePath.logoIcon,
+                width: 91.w,
+                height: 100.h,
+              ),
+            ),
             RichText(
               text: TextSpan(
                 text: 'Sign in to ',
@@ -732,8 +738,14 @@ class _LoginViewState extends State<LoginView> {
                 ),
               ),
             33.verticalSpace,
-            SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
-            16.verticalSpace,
+            SizedBox(
+              width: 126.w,
+              child: SvgIcon(
+                assetPath: ImagePath.logoIcon,
+                width: 126.w,
+                height: 100.h,
+              ),
+            ),
             RichText(
               text: TextSpan(
                 text: 'Sign in to ',

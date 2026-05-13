@@ -10,7 +10,6 @@ import 'package:rypm_app/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:rypm_app/app_pages/chat/services/incoming_call_service.dart';
 import 'package:rypm_app/common_widget/common_appbar.dart';
 import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:stream_video_flutter/stream_video_flutter.dart';
 import 'package:rypm_app/common_widget/show_app_message.dart';
 import 'package:rypm_app/config/preferences_manager.dart';
 import 'package:rypm_app/routes/app_pages.dart';
@@ -19,6 +18,7 @@ import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
+import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -77,7 +77,7 @@ class SettingsPage extends StatelessWidget {
             //   },
             // ),
             _menuItem(
-              "About RYPM",
+              "About Revun",
               ImagePath.logoIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.aboutPage);
@@ -341,11 +341,16 @@ Widget _menuItem(String title, String iconPath, {VoidCallback? onTap}) {
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
-          SvgPicture.asset(
-            iconPath,
+          SizedBox(
             width: 30.sp,
             height: 30.sp,
-            // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+            child: SvgPicture.asset(
+              iconPath,
+              width: 30.sp,
+              height: 30.sp,
+              fit: BoxFit.fitWidth,
+              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+            ),
           ),
           SizedBox(width: 16),
           Text(title, style: AppTextStyleSU.regular18(AppColors.primaryColor)),

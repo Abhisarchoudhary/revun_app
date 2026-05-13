@@ -762,7 +762,7 @@ class _ProfileViewState extends State<ProfileView> {
                     _menuItem("Careers", ImagePath.careersIcon2),
                     _divider(),
                     _menuItem("Support", ImagePath.supportIcon),
-                    _menuItem("About RYPM", ImagePath.aboutRYPMIcon),
+                    _menuItem("About Revun", ImagePath.logoIcon),
                   ],
                 ),
               ),
@@ -792,11 +792,16 @@ class _ProfileViewState extends State<ProfileView> {
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            SvgPicture.asset(
-              iconPath,
-              width: 22,
-              height: 22,
-              // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+            SizedBox(
+              width: 22.sp,
+              height: 22.sp,
+              child: SvgPicture.asset(
+                iconPath,
+                width: 22.sp,
+                height: 22.sp,
+                fit: BoxFit.fitWidth,
+                // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
+              ),
             ),
             SizedBox(width: 16),
             Text(title, style: AppTextStyleSU.regular16(AppColors.primaryText)),

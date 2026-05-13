@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_enums.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/constants.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
@@ -65,11 +64,16 @@ class _SplashViewState extends State<SplashView> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset(ImagePath.splashImage, height: 96, width: 96),
-              const SizedBox(height: 14),
-              Text(
-                "Revun",
-                style: AppTextStyleSU.bold32(AppColors.textWhiteColor),
+              SizedBox(
+                height: 156,
+                width: 156,
+                child: SvgPicture.asset(
+                  ImagePath.logoIcon,
+                  height: 156,
+                  width: 156,
+                  fit: BoxFit.fitWidth,
+                  colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                ),
               ),
             ],
           ),
