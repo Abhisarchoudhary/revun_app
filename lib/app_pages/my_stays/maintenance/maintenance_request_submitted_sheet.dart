@@ -66,7 +66,7 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
                   borderColor: AppColors.blueSegment,
                   textColor: AppColors.blueSegment,
                   onPressed: () {
-                    Navigator.of(context).pop(true);
+                    Navigator.of(context).pop();
                   },
                 ),
               ],

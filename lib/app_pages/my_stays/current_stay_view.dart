@@ -43,8 +43,17 @@ class CurrentStayView extends StatefulWidget {
 
 class _CurrentStayViewState extends State<CurrentStayView> {
   final List<Map<String, String>> userData = [
-    {"image": "assets/my_stays/profile1.png", "name": "John D"},
-    {"image": "assets/my_stays/name.png", "name": "Emily C"},
+    {
+      "image": "assets/my_stays/profile1.png",
+      "name": "John D",
+      "verified": "1",
+    },
+    {
+      "image": "assets/my_stays/profile5.png",
+      "name": "Monica S",
+      "verified": "1",
+    },
+    {"image": "assets/my_stays/name.png", "name": "Emily C", "verified": "0"},
   ];
 
   @override
@@ -444,10 +453,11 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                             ),
                                           ),
                                         ),
-                                        SvgIcon(
-                                          assetPath:
-                                              ImagePath.blueVerifyTickIcon,
-                                        ),
+                                        if (user["verified"] == "1")
+                                          SvgIcon(
+                                            assetPath:
+                                                ImagePath.blueVerifyTickIcon,
+                                          ),
                                       ],
                                     ),
                                     8.verticalSpace,

@@ -557,6 +557,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     MaterialPageRoute(
                                       builder:
                                           (context) => TenantProfileScreen(
+                                            image:
+                                                "assets/my_stays/profile5.png",
                                             profileName: 'Monica S.',
                                             signed: true,
                                           ),
@@ -605,6 +607,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     MaterialPageRoute(
                                       builder:
                                           (context) => TenantProfileScreen(
+                                            image: "assets/my_stays/name.png",
                                             profileName: 'Emily C.',
                                             signed: false,
                                           ),
@@ -619,14 +622,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     children: [
                                       Image(
                                         image: AssetImage(
-                                          "assets/my_stays/profile2.png",
+                                          "assets/my_stays/name.png",
                                         ),
 
                                         height: 88.h,
                                         width: 88.w,
-                                      ),
-                                      SvgIcon(
-                                        assetPath: ImagePath.blueVerifyTickIcon,
                                       ),
                                     ],
                                   ),
@@ -1307,8 +1307,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         24.verticalSpace,
         _buildTenantDocRow(
-          imagePath: "assets/my_stays/profile2.png",
-          name: "Ami T",
+          imagePath: "assets/my_stays/profile5.png",
+          name: "Monica S",
           hasVerifyTick: true,
           actionType: notify,
           onAction: () {

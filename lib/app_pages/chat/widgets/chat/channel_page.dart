@@ -8,22 +8,21 @@ import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_state.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
-import 'package:revun/theme/app_colors.dart';
-
+import '../video_call/video_call_screen.dart';
+import 'custom_message_input.dart';
+import 'custom_message_widget.dart';
 import 'dialogs/block_user_dialog.dart';
 import 'dialogs/delete_chat_dialog.dart';
 import 'dialogs/mute_notification_dialog.dart';
 import 'dialogs/report_message_page.dart';
 import 'dialogs/report_user_page.dart';
-import '../video_call/video_call_screen.dart';
-import 'custom_message_input.dart';
-import 'custom_message_widget.dart';
 import 'swipeable_message_wrapper.dart';
 
 class ChannelPage extends StatefulWidget {
@@ -1376,6 +1375,16 @@ class _ChannelPageState extends State<ChannelPage> {
     return null;
   }
 
+  String _trimRepeatedTrailingInitial(String name) {
+    final parts = name.trim().split(RegExp(r'\s+'));
+    if (parts.length >= 2 &&
+        parts.last.length == 1 &&
+        parts[parts.length - 2].toLowerCase() == parts.last.toLowerCase()) {
+      parts.removeLast();
+    }
+    return parts.join(' ');
+  }
+
   String _getDisplayName(Channel channel, List<Member> otherMembers) {
     final channelName = channel.extraData['name'] as String?;
     if (channelName != null && channelName.isNotEmpty) {
@@ -1384,14 +1393,20 @@ class _ChannelPageState extends State<ChannelPage> {
 
     if (otherMembers.length == 1) {
       final user = otherMembers.first.user;
-      return user?.name ?? user?.id ?? 'Unknown';
+      return _trimRepeatedTrailingInitial(
+        user?.name ?? user?.id ?? 'Unknown',
+      );
     }
 
     if (otherMembers.isNotEmpty) {
       final names =
           otherMembers
               .take(2)
-              .map((m) => m.user?.name ?? m.user?.id ?? 'Unknown')
+              .map(
+                (m) => _trimRepeatedTrailingInitial(
+                  m.user?.name ?? m.user?.id ?? 'Unknown',
+                ),
+              )
               .toList();
 
       if (otherMembers.length > 2) {

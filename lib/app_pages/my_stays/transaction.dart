@@ -308,19 +308,19 @@ class _TransactionViewState extends State<TransactionView> {
           "Transactions",
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 12.w),
-            child: IconButton(
-              onPressed: () {},
-              icon: Icon(
-                Icons.more_vert,
-                color: AppColors.primaryText,
-                size: 24.w,
-              ),
-            ),
-          ),
-        ],
+        // actions: [
+        //   Padding(
+        //     padding: EdgeInsets.only(right: 12.w),
+        //     child: IconButton(
+        //       onPressed: () {},
+        //       icon: Icon(
+        //         Icons.more_vert,
+        //         color: AppColors.primaryText,
+        //         size: 24.w,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Column(
         children: [

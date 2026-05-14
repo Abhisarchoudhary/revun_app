@@ -18,11 +18,13 @@ import 'package:revun/utils/svg_icon.dart';
 class TenantProfileScreen extends StatefulWidget {
   final String profileName;
   final bool signed;
+  final String? image;
 
   const TenantProfileScreen({
     super.key,
     required this.profileName,
     this.signed = true,
+    this.image,
   });
 
   @override
@@ -406,7 +408,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                     );
                   },
                   child: Image.asset(
-                    ImagePath.ownerVideoImage,
+                    widget.image ?? ImagePath.ownerVideoImage,
                     height: 297,
                     width: double.infinity,
                     fit: BoxFit.cover,
@@ -797,9 +799,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                   children: [
                     Text(
                       "Remove Tenant",
-                      style: AppTextStyleSU.semiBold24(
-                        AppColors.primaryText,
-                      ),
+                      style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
                     24.verticalSpace,

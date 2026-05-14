@@ -170,9 +170,7 @@ class _MaintenanceRequestStatusScreenState
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     image: DecorationImage(
-                                      image: AssetImage(
-                                        ImagePath.profileImage1,
-                                      ),
+                                      image: AssetImage(ImagePath.person7),
                                       fit: BoxFit.cover,
                                     ),
                                   ),

@@ -40,6 +40,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
   final GlobalKey _autoSignatureKey = GlobalKey();
   final ValueNotifier _showInitialAutoSign = ValueNotifier(true);
   final ValueNotifier _showSignAutoSign = ValueNotifier(true);
+  final ValueNotifier<bool> _bottomPadActive = ValueNotifier<bool>(false);
 
   @override
   Widget build(BuildContext context) {
@@ -102,52 +103,67 @@ class _SignatureScreenState extends State<SignatureScreen> {
 
                   // Signature Pad
                   Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(
-                          color: const Color(0xFFF3F4F6),
-                          width: 1.5,
-                        ),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(14.5.r),
-                        child: Stack(
-                          children: [
-                            // Signature pad
-                            SfSignaturePad(
-                              onDraw: (_, __) {
-                                _showSignatureHand.value = false;
-                              },
-                              key: _signatureKey,
-                              backgroundColor: Colors.white,
-                              strokeColor: AppColors.primaryColor,
-                              minimumStrokeWidth: 2,
-                              maximumStrokeWidth: 4,
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: _bottomPadActive,
+                      builder:
+                          (context, active, _) => Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16.r),
+                              border: Border.all(
+                                color:
+                                    active
+                                        ? AppColors.newPrimaryColor
+                                        : const Color(0xFFF3F4F6),
+                                width: active ? 2 : 1.5,
+                              ),
                             ),
-                            // Placeholder illustration
-                            ValueListenableBuilder(
-                              valueListenable: _showSignatureHand,
-                              builder: (context, value, child) {
-                                if (!_showSignatureHand.value) {
-                                  return SizedBox.shrink();
-                                }
-                                return IgnorePointer(
-                                  child: Center(
-                                    child: Image.asset(
-                                      ImagePath.signatureSignImage,
-                                      height: 200.h,
-                                      fit: BoxFit.contain,
-                                    ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(14.5.r),
+                              child: Listener(
+                                behavior: HitTestBehavior.translucent,
+                                onPointerDown: (_) {
+                                  _showSignatureHand.value = false;
+                                  _bottomPadActive.value = true;
+                                },
+                                child: Stack(
+                                children: [
+                                  // Signature pad
+                                  SfSignaturePad(
+                                    onDraw: (_, __) {
+                                      _showSignatureHand.value = false;
+                                      _bottomPadActive.value = true;
+                                    },
+                                    key: _signatureKey,
+                                    backgroundColor: Colors.white,
+                                    strokeColor: AppColors.primaryColor,
+                                    minimumStrokeWidth: 2,
+                                    maximumStrokeWidth: 4,
                                   ),
-                                );
-                              },
+                                  // Placeholder illustration
+                                  ValueListenableBuilder(
+                                    valueListenable: _showSignatureHand,
+                                    builder: (context, value, child) {
+                                      if (!_showSignatureHand.value) {
+                                        return SizedBox.shrink();
+                                      }
+                                      return IgnorePointer(
+                                        child: Center(
+                                          child: Image.asset(
+                                            ImagePath.signatureSignImage,
+                                            height: 200.h,
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                              ),
                             ),
-                          ],
-                        ),
-                      ),
+                          ),
                     ),
                   ),
 
@@ -193,115 +209,127 @@ class _SignatureScreenState extends State<SignatureScreen> {
     debugPrint(
       "=== SignatureScreen - AuthCubit state: ${state.userData?.toJson()} ===",
     );
-    return Container(
-      width: double.infinity,
-      height: 124.h,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.primaryColor, width: 2),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          // Initials side
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+    return ValueListenableBuilder<bool>(
+      valueListenable: _bottomPadActive,
+      builder:
+          (context, bottomActive, _) => GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _bottomPadActive.value = false,
+            child: Container(
+            width: double.infinity,
+            height: 124.h,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF9FAFB),
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color:
+                    bottomActive
+                        ? const Color(0xFFF3F4F6)
+                        : AppColors.newPrimaryColor,
+                width: bottomActive ? 1.5 : 2,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                SizedBox(
-                  height: 70.h,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8.r),
-                    child: Stack(
-                      children: [
-                        SfSignaturePad(
-                          key: _initialsKey,
-                          backgroundColor: const Color(0xFFF9FAFB),
-                          strokeColor: AppColors.primaryColor,
-                          minimumStrokeWidth: 1.5,
-                          maximumStrokeWidth: 3,
-                          onDraw: (_, __) {
-                            _showInitialAutoSign.value = false;
-                          },
+                // Initials side
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        height: 70.h,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: Stack(
+                            children: [
+                              IgnorePointer(
+                                child: SfSignaturePad(
+                                  key: _initialsKey,
+                                  backgroundColor: const Color(0xFFF9FAFB),
+                                  strokeColor: AppColors.primaryColor,
+                                  minimumStrokeWidth: 1.5,
+                                  maximumStrokeWidth: 3,
+                                ),
+                              ),
+                              ValueListenableBuilder(
+                                valueListenable: _showInitialAutoSign,
+                                builder: (context, value, child) {
+                                  if (!_showInitialAutoSign.value) {
+                                    return SizedBox.shrink();
+                                  }
+                                  return _buildAutoSignSection(
+                                    state.userData?.firstName?[0] ?? "NA",
+                                    _autoInitialKey,
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
                         ),
-                        ValueListenableBuilder(
-                          valueListenable: _showInitialAutoSign,
-                          builder: (context, value, child) {
-                            if (!_showInitialAutoSign.value) {
-                              return SizedBox.shrink();
-                            }
-                            return _buildAutoSignSection(
-                              state.userData?.firstName?[0] ?? "NA",
-                              _autoInitialKey,
-                            );
-                          },
+                      ),
+                      4.verticalSpace,
+                      Text(
+                        "Initials",
+                        style: AppTextStyleSU.regular18(
+                          const Color(0xFF6A7282),
+                          textHeight: 20 / 18,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-                4.verticalSpace,
-                Text(
-                  "Initials",
-                  style: AppTextStyleSU.regular18(
-                    const Color(0xFF6A7282),
-                    textHeight: 20 / 18,
+                // Signature side
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        height: 70.h,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: Stack(
+                            children: [
+                              IgnorePointer(
+                                child: SfSignaturePad(
+                                  key: _signatureOptionKey,
+                                  backgroundColor: const Color(0xFFF9FAFB),
+                                  strokeColor: AppColors.primaryColor,
+                                  minimumStrokeWidth: 1.5,
+                                  maximumStrokeWidth: 3,
+                                ),
+                              ),
+                              ValueListenableBuilder(
+                                valueListenable: _showSignAutoSign,
+                                builder: (context, value, child) {
+                                  if (!_showSignAutoSign.value) {
+                                    return SizedBox.shrink();
+                                  }
+                                  return _buildAutoSignSection(
+                                    "${state.userData?.firstName}${state.userData?.lastName}",
+                                    _autoSignatureKey,
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      4.verticalSpace,
+                      Text(
+                        "Signature",
+                        style: AppTextStyleSU.regular18(
+                          const Color(0xFF6A7282),
+                          textHeight: 20 / 18,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-          // Signature side
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: 70.h,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8.r),
-                    child: Stack(
-                      children: [
-                        SfSignaturePad(
-                          key: _signatureOptionKey,
-                          backgroundColor: const Color(0xFFF9FAFB),
-                          strokeColor: AppColors.primaryColor,
-                          minimumStrokeWidth: 1.5,
-                          maximumStrokeWidth: 3,
-                          onDraw: (_, __) {
-                            _showSignAutoSign.value = false;
-                          },
-                        ),
-                        ValueListenableBuilder(
-                          valueListenable: _showSignAutoSign,
-                          builder: (context, value, child) {
-                            if (!_showSignAutoSign.value) {
-                              return SizedBox.shrink();
-                            }
-                            return _buildAutoSignSection(
-                              "${state.userData?.firstName}${state.userData?.lastName}",
-                              _autoSignatureKey,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                4.verticalSpace,
-                Text(
-                  "Signature",
-                  style: AppTextStyleSU.regular18(
-                    const Color(0xFF6A7282),
-                    textHeight: 20 / 18,
-                  ),
-                ),
-              ],
-            ),
           ),
-        ],
-      ),
     );
   }
 

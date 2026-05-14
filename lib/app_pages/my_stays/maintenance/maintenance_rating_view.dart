@@ -77,7 +77,7 @@ class _MaintenanceRatingViewState extends State<MaintenanceRatingView> {
         children: [
           const Spacer(),
           Text(
-            'Rate Your Tour',
+            'Rate This Service',
             style: AppTextStyleSU.bold16(AppColors.primaryText),
           ),
           Expanded(
@@ -114,7 +114,7 @@ class _MaintenanceRatingViewState extends State<MaintenanceRatingView> {
                 CircleAvatar(
                   radius: 54.r,
                   backgroundImage:
-                      AssetImage(ImagePath.person3) as ImageProvider,
+                      AssetImage(ImagePath.person7) as ImageProvider,
                 ),
                 Positioned(
                   bottom: 0,
