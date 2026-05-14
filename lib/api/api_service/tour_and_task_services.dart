@@ -1,12 +1,12 @@
 import 'dart:developer';
 
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/models/tour_and_task/create_tour_model.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
-import 'package:rypm_app/models/tour_and_task/tour_user_details.dart';
-import 'package:rypm_app/models/tour_details_model.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/models/tour_and_task/create_tour_model.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/models/tour_and_task/tour_slots.dart';
+import 'package:revun/models/tour_and_task/tour_user_details.dart';
+import 'package:revun/models/tour_details_model.dart';
 
 class TourAndTaskServices {
   static Future<TourSlotsResponse?> fetchTourSlots(String propertyId) async {

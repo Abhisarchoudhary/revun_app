@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/models/google_place_detail_model.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:revun/models/google_place_detail_model.dart';
+import 'package:revun/models/properties_list_model.dart';
 
 class MapState {
   static const _unset = Object();

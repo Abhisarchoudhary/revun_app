@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/current_roommates_page.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/disliked_list_page.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/liked_list_page.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/matched_roommates_page.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_search_page.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/current_roommates_page.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/disliked_list_page.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/liked_list_page.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/matched_roommates_page.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_search_page.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class ManageRoommatesPage extends StatefulWidget {
   const ManageRoommatesPage({super.key});

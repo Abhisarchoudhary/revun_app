@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/common_widget/app_common_text_button.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class TourConfirmDialogWidget extends StatelessWidget {
   const TourConfirmDialogWidget({super.key, this.tour});
@@ -178,11 +178,15 @@ class TourConfirmDialogWidget extends StatelessWidget {
 ''',
                                       ),
                                       4.horizontalSpace,
-                                      Text(
-                                        tour?.property?.address ??
-                                            "1241-123 Main Street Niagara falls, ON.",
-                                        style: AppTextStyleSU.regular16(
-                                          AppColors.textWhiteColor,
+                                      Expanded(
+                                        child: Text(
+                                          tour?.property?.address ??
+                                              "1241-123 Main Street Niagara falls, ON.",
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ],
@@ -200,16 +204,19 @@ class TourConfirmDialogWidget extends StatelessWidget {
                 AppCommonTextButton(
                   text: "Done",
                   onPressed: () {
-                    NavigationService.navigateToReplacementAndRemove(
-                      AppRoutes.tourDetailsView,
-                      argument: {
-                        "imagePath": tour?.property?.thumbnailImage,
-                        "propertyId": tour?.propertyId,
-                        "tourStatus": tour?.propertyScheduleStatus.name,
-                        "id": tour?.id,
-                      },
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => TourDetailsView(
+                              tourId: tour!.id!,
+                              tourStatus: tour!.propertyScheduleStatus.name,
+                              propertyId: tour!.propertyId,
+                              imagePath: tour?.property?.thumbnailImage,
+                            ),
+                      ),
+                      (route) => route.settings.name == AppRoutes.yourTourView,
                     );
-                    //NavigationService.navigateTo(AppRoutes.yourTourView);
                   },
                   width: double.infinity,
                   height: 50.h,

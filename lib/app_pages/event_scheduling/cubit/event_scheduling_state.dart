@@ -1,6 +1,6 @@
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/utils/image_path.dart';
 
 part 'enums.dart';
 part 'models.dart';

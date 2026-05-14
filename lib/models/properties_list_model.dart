@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/utils/constants.dart';
 
 PropertiesListModel propertiesListModelFromJson(String str) => PropertiesListModel.fromJson(json.decode(str));
 

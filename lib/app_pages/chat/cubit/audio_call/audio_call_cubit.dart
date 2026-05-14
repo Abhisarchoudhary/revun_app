@@ -3,7 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
+import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart' as stream_chat;
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 

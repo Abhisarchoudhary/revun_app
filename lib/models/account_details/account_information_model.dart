@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:rypm_app/models/source_of_income_model.dart';
+import 'package:revun/models/source_of_income_model.dart';
 
 /// Root model
 class AccountInfoResponse {

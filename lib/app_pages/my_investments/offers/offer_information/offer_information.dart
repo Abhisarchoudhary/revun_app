@@ -2,21 +2,21 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/add_property/pages/signature/signature_page.dart';
+import 'package:revun/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
+import 'package:revun/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
 
 class OfferInformation extends StatefulWidget {
   const OfferInformation({super.key});

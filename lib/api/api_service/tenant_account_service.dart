@@ -1,5 +1,5 @@
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
 
 class TenantAccountService {
   /// Validate tenant's current password. Used before moving to next screen.

@@ -1,6 +1,6 @@
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/material.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 
 enum ToastType { success, error, info }
 

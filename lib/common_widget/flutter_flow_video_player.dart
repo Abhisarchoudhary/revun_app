@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 import 'package:video_player/video_player.dart';
 
 

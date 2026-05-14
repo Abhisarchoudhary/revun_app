@@ -41,7 +41,7 @@ N11 PDF: `assets/legal/form_of_lease.pdf` (reuse as N11 placeholder)
 Replace the "Next" button's snackbar with navigation to `ChooseNoticeTypeView`:
 
 ```dart
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
 ```
 
 In the `bottomNavigationBar`, change `onPressed`:
@@ -74,11 +74,11 @@ Run: `flutter analyze lib/app_pages/my_stays/give_notice/`
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/notice_date_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/my_stays/give_notice/notice_date_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 enum NoticeType { n9, n11 }
 
@@ -260,13 +260,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/move_out_reason_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/move_out_reason_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class NoticeDateView extends StatefulWidget {
   final NoticeType noticeType;
@@ -541,12 +541,12 @@ git commit -m "feat: add NoticeDateView with N9 dropdown and N11 date picker"
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/notice_terms_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/notice_terms_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class MoveOutReasonView extends StatefulWidget {
   final NoticeType noticeType;
@@ -781,13 +781,13 @@ git commit -m "feat: add MoveOutReasonView with dropdown and Other text field"
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/forward_mail_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/forward_mail_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class NoticeTermsView extends StatefulWidget {
@@ -964,12 +964,12 @@ git commit -m "feat: add NoticeTermsView with PDF preview and sign navigation"
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class ForwardMailView extends StatefulWidget {
   final NoticeType noticeType;
@@ -1204,10 +1204,10 @@ git commit -m "feat: add ForwardMailView with address input and map placeholder"
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class NoticeSubmittedDialog {
   static void show(

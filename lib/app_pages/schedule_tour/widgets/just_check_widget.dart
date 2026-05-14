@@ -459,6 +459,8 @@ class _Dialog extends StatelessWidget {
                                         tourStatus:
                                             tour!.propertyScheduleStatus.name,
                                         propertyId: tour!.propertyId,
+                                        imagePath:
+                                            tour?.property?.thumbnailImage,
                                       ),
                                 ),
                                 (route) =>

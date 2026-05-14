@@ -786,7 +786,7 @@ class ImagePath {
   static const String listAPropertyIcon =
       '$_svgIconPath/list_a_property_icon.svg';
 
-  // /Users/prince/StudioProjects/rypm_app/assets/svg_icons/my_investments.svg
+  // /Users/prince/StudioProjects/revun/assets/svg_icons/my_investments.svg
 
   static const String referalIcon = '$_svgIconPath/referal_icon.svg';
   static const String paymentsIcon = '$_svgIconPath/payments_icon.svg';

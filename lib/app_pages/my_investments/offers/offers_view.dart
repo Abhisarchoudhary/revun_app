@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offers_list_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/my_investments/offers/offers_list_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/feature_onboarding_overlay.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class OffersView extends StatefulWidget {
   const OffersView({super.key});

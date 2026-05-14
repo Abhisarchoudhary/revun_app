@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
-import 'package:rypm_app/models/me_model.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
+import 'package:revun/models/me_model.dart';
 
 import '../../../theme/app_colors.dart';
 

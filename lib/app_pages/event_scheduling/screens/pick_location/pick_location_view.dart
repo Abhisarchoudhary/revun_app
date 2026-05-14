@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/gif_loading_dialog_widget.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/gif_loading_dialog_widget.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 class PickLocationView extends StatefulWidget {

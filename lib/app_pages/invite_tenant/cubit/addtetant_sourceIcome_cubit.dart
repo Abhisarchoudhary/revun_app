@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetants_sourceincome_state.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/addtetants_sourceincome_step2.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/addtetants_sourceincome_state.dart';
+import 'package:revun/app_pages/invite_tenant/pages/add_tenants/addtetants_sourceincome_step2.dart';
+import 'package:revun/theme/app_colors.dart';
 
 import '../../../routes/app_pages.dart';
 import '../../../utils/navigation.dart';

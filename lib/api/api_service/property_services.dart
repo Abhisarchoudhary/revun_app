@@ -1,20 +1,20 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/models/add_property/add_property_occupancy_request.dart';
-import 'package:rypm_app/models/add_property/add_property_occupancy_response.dart';
-import 'package:rypm_app/models/add_property/add_property_request.dart';
-import 'package:rypm_app/models/add_property/add_tour_schedule_request.dart';
-import 'package:rypm_app/models/occupants_list_model.dart';
-import 'package:rypm_app/models/occupants_model.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
-import 'package:rypm_app/models/property/similar_property_response.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/rental_preferences_model.dart';
-import 'package:rypm_app/models/roommate_preferences_model.dart';
-import 'package:rypm_app/models/similar_properties_model.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/models/add_property/add_property_occupancy_request.dart';
+import 'package:revun/models/add_property/add_property_occupancy_response.dart';
+import 'package:revun/models/add_property/add_property_request.dart';
+import 'package:revun/models/add_property/add_tour_schedule_request.dart';
+import 'package:revun/models/occupants_list_model.dart';
+import 'package:revun/models/occupants_model.dart';
+import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/property/similar_property_response.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/rental_preferences_model.dart';
+import 'package:revun/models/roommate_preferences_model.dart';
+import 'package:revun/models/similar_properties_model.dart';
+import 'package:revun/utils/constants.dart';
 
 class PropertyServices {
   static Future<PropertiesListModel?> getPropertiesList({

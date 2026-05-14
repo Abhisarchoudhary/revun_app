@@ -1,10 +1,10 @@
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:rypm_app/models/property/similar_property_response.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
-import 'package:rypm_app/models/tour_and_task/tour_user_details.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/models/property/similar_property_response.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/models/tour_and_task/tour_slots.dart';
+import 'package:revun/models/tour_and_task/tour_user_details.dart';
 
 enum TourType { virtual, inPerson }
 

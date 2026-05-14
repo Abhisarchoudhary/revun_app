@@ -207,8 +207,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         timeDifference.inHours < 24;
 
     final ImageProvider propertyImage =
-        (widget.imagePath != null)
-            ? NetworkImage(widget.imagePath!)
+        (tourDetailsData?.property?.thumbnailUrl != null)
+            ? NetworkImage(tourDetailsData?.property?.thumbnailUrl!)
             : AssetImage(ImagePath.tempHomeIcon) as ImageProvider;
     final ImageProvider agentImage = AssetImage(ImagePath.person3);
     final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
@@ -922,7 +922,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
           onTap:
               () => NavigationService.navigateTo(
                 AppRoutes.propertyDetailsView,
-                arguments: {'id': widget.propertyId},
+                arguments: {'id': widget.propertyId, 'showReserveOnly': true},
               ),
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -935,12 +935,20 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    ImagePath.propertyTempImage,
-                    height: 72.h,
-                    width: 116.w,
-                    fit: BoxFit.cover,
-                  ),
+                  child:
+                      tourDetailsData?.property?.thumbnailUrl == null
+                          ? Image.asset(
+                            ImagePath.propertyTempImage,
+                            height: 72.h,
+                            width: 116.w,
+                            fit: BoxFit.cover,
+                          )
+                          : AppCacheImage(
+                            url: tourDetailsData?.property?.thumbnailUrl!,
+                            height: 72.h,
+                            width: 116.w,
+                            fit: BoxFit.cover,
+                          ),
                 ),
                 Expanded(
                   child: Center(

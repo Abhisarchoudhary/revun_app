@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/utils/image_path.dart';
 
 class AppCacheImage extends StatelessWidget {
   final String url;

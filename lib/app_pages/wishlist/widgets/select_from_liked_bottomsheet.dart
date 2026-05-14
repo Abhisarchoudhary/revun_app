@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_state.dart';
-import 'package:rypm_app/common_widget/property_list_widget.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
-import 'package:rypm_app/models/wishlist_details_model.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
+import 'package:revun/common_widget/property_list_widget.dart';
+import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/wishlist_details_model.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class SelectFromLikedBottomSheet extends StatefulWidget {
   final void Function(List<PropertiesListData> selectedIds) onDoneTap;

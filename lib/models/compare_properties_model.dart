@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:rypm_app/models/property_details_model.dart';
+import 'package:revun/models/property_details_model.dart';
 
 ComparePropertiesModel comparePropertiesModelFromJson(String str) => ComparePropertiesModel.fromJson(json.decode(str));
 

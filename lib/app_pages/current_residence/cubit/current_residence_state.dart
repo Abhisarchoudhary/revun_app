@@ -1,5 +1,5 @@
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 
 class CurrentResidenceState {
   final String? aptOrUnit;

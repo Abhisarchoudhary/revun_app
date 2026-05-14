@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/utils/constants.dart';
 
 TourDetailsModel tourDetailsModelFromJson(String str) => TourDetailsModel.fromJson(json.decode(str));
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/common_widget/app_loader.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/utils/navigation.dart';
 
 class AppDialogLoader {
   static void show({

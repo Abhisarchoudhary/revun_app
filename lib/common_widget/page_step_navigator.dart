@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
+import 'package:revun/theme/app_colors.dart';
 
 /// Page step item data model
 class PageStepItem {

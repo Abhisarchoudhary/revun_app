@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/schedule_tour/schedule_tour_page.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
+import 'package:revun/app_pages/add_property/pages/schedule_tour/schedule_tour_page.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class PaymentSuccessPage extends StatefulWidget {
   final AssessmentType assessmentType;

@@ -1,4 +1,4 @@
-import 'package:rypm_app/app_pages/chat/model/channel_response_model.dart';
+import 'package:revun/app_pages/chat/model/channel_response_model.dart';
 
 class ContactModel {
   final String id;

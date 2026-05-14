@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/account_details.dart';
-import 'package:rypm_app/api/api_service/property_services.dart';
-import 'package:rypm_app/api/api_service/tour_and_task_services.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:rypm_app/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/models/tour_and_task/create_tour_model.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/constants.dart'
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/api/api_service/property_services.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/models/tour_and_task/create_tour_model.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/models/tour_and_task/tour_slots.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/constants.dart'
     show
         occupationList,
         token,
         staticPropertyID,
         sourceOfIncomeOptions,
         showCustomDatePicker;
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/utils/navigation.dart';
 
 List<String> creditScoreList = [
   "New To Canada",

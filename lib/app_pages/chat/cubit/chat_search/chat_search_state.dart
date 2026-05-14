@@ -1,5 +1,5 @@
-import 'package:rypm_app/app_pages/chat/model/call_log_entry.dart';
-import 'package:rypm_app/app_pages/chat/model/contact_model.dart';
+import 'package:revun/app_pages/chat/model/call_log_entry.dart';
+import 'package:revun/app_pages/chat/model/contact_model.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 enum ChatSearchStatus { initial, loading, loaded, error }

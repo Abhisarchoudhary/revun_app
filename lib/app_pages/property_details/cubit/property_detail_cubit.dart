@@ -11,12 +11,12 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_cluster_manager_2/google_maps_cluster_manager_2.dart'
     as cluster;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/app_pages/properties/widgets/info_store_details_widget.dart';
-import 'package:rypm_app/app_pages/property_details/cubit/property_detail_state.dart';
-import 'package:rypm_app/config/json_helper.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/similar_properties_model.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/properties/widgets/info_store_details_widget.dart';
+import 'package:revun/app_pages/property_details/cubit/property_detail_state.dart';
+import 'package:revun/config/json_helper.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/similar_properties_model.dart';
+import 'package:revun/utils/image_path.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 import '../../../api/api_service/property_services.dart';

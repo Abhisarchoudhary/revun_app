@@ -3,14 +3,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:reorderable_grid_view/reorderable_grid_view.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/property_camera_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/photo_and_video/all_photos_page.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/pages/photo_and_video/property_camera_page.dart';
+import 'package:revun/app_pages/add_property/pages/photo_and_video/all_photos_page.dart';
 
 class ReviewPhotosPage extends StatefulWidget {
   final List<String> initialPhotos;

@@ -8,33 +8,34 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_state.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
-import 'package:rypm_app/app_pages/properties/widgets/destination_tile.dart';
-import 'package:rypm_app/app_pages/properties/widgets/map_toggle_button.dart';
-import 'package:rypm_app/app_pages/properties/widgets/nearby_list_widget.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/tour_list_widget.dart';
-import 'package:rypm_app/common_widget/app_loader.dart';
-import 'package:rypm_app/common_widget/search_with_actions.dart';
-import 'package:rypm_app/common_widget/voice_search_button.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart' show Tour;
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/debouncer.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/stack_dialog_loader.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/map_state.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
+import 'package:revun/app_pages/properties/widgets/map_toggle_button.dart';
+import 'package:revun/app_pages/properties/widgets/nearby_list_widget.dart';
+import 'package:revun/app_pages/properties/widgets/property_search_overlay.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/your_tour/widgets/tour_list_widget.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/common_widget/search_with_actions.dart';
+import 'package:revun/common_widget/voice_search_button.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart' show Tour;
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/stack_dialog_loader.dart';
+import 'package:revun/utils/svg_icon.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
+
+enum MapInitialAction { nearby, localInfo }
 
 class GoogleMapWidget extends StatefulWidget {
   final Tour? tour;
+  final MapInitialAction? initialAction;
 
-  const GoogleMapWidget({this.tour, super.key});
+  const GoogleMapWidget({this.tour, this.initialAction, super.key});
 
   @override
   State<GoogleMapWidget> createState() => _GoogleMapWidgetState();
@@ -42,8 +43,6 @@ class GoogleMapWidget extends StatefulWidget {
 
 class _GoogleMapWidgetState extends State<GoogleMapWidget> {
   GoogleMapController? _mapController;
-  late List<String> recentSearches = [];
-  late List<String> recentSearchPlaceIdList = [];
   final ScrollController _nearbyScrollController = ScrollController();
   final ScrollController _scrollController = ScrollController();
   Set<Marker> _tourMarkers = {};
@@ -52,19 +51,12 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
 
   static const double _zoomThreshold = 14.0;
 
-  final Debouncer _debouncer = Debouncer(milliseconds: 500);
   final TextEditingController _searchController = TextEditingController();
   TextEditingController controller = TextEditingController();
 
   @override
   void initState() {
     sheetInitialOffset == 0.0;
-    recentSearches = PreferencesManager.getStringList(
-      PreferencesKeys.recentSearch,
-    );
-    recentSearchPlaceIdList = PreferencesManager.getStringList(
-      PreferencesKeys.recentSearchPlaceId,
-    );
     final mapState = context.read<MapCubit>().state;
     final tourLocation = _tourLatLng;
     print("tourLocation ==> ${tourLocation?.toJson().toString()}");
@@ -287,6 +279,14 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                       // user's current location.
                       _addTourMarker();
                       _moveCameraToTourLocation();
+                    } else if (widget.initialAction ==
+                        MapInitialAction.nearby) {
+                      cubit.onCurrentLocationSelected(controller);
+                    } else if (widget.initialAction ==
+                        MapInitialAction.localInfo) {
+                      cubit.onCurrentLocationSelected(controller);
+                      cubit.onMapOptionSelected('Local Info');
+                      cubit.disableDrawing();
                     } else {
                       cubit.onCurrentLocationSelected(controller);
                       if (currentState.data?.city != null &&
@@ -388,477 +388,62 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                   child: Column(
                     children: [
                       state.showSearchSuggestion
-                          ? ClipRRect(
-                            child: BackdropFilter(
-                              filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-                              child: Container(
-                                constraints: BoxConstraints(
-                                  maxHeight:
-                                      MediaQuery.of(context).size.height /
-                                      (recentSearches.isNotEmpty ? 1.25 : 1.45),
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Color(
-                                    0xFF3D6195,
-                                  ).withValues(alpha: 0.5),
-                                  borderRadius:
-                                      BorderRadiusDirectional.vertical(
-                                        bottom: Radius.circular(16),
+                          ? PropertySearchOverlay(
+                            controller: controller,
+                            onClose: () => cubit.changeSearchSuggestion(false),
+                            onNearbyTap: () {
+                              cubit.onCurrentLocationSelected(_mapController!);
+                              cubit.changeSearchSuggestion(false);
+                            },
+                            onLocalInfoTap: () {
+                              cubit.onMapOptionSelected('Local Info');
+                              cubit.disableDrawing();
+                              cubit.changeSearchSuggestion(false);
+                            },
+                            onCityTap: (_, coords) {
+                              cubit.changeLocation(_mapController!, coords);
+                              cubit.changeSearchSuggestion(false);
+                            },
+                            onSuggestionTap: (city) async {
+                              cubit.changeSearchSuggestion(false);
+                              StackDialogLoader.show();
+                              try {
+                                final cityLatLng = await cubit
+                                    .getLatLngFromPlaceId(city['place_id']);
+                                if (cityLatLng != null) {
+                                  _mapController?.moveCamera(
+                                    CameraUpdate.newCameraPosition(
+                                      CameraPosition(
+                                        target: cityLatLng,
+                                        zoom: 16,
                                       ),
-                                ),
-                                child: SafeArea(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16.0,
                                     ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        12.verticalSpace,
-                                        // Search Bar
-                                        Container(
-                                          height: 48,
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.circular(
-                                              24,
-                                            ),
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              InkWell(
-                                                onTap: () {
-                                                  cubit.changeSearchSuggestion(
-                                                    false,
-                                                  );
-                                                  controller.clear();
-                                                  context
-                                                      .read<VoiceSearchCubit>()
-                                                      .reset();
-                                                },
-                                                child: SizedBox(
-                                                  height: 20,
-                                                  width: 36,
-                                                  child: Transform.scale(
-                                                    scaleX: 1.1,
-                                                    child: Icon(
-                                                      Icons.arrow_back_ios_new,
-                                                      size: 17,
-                                                    ),
-                                                  ),
-                                                  // child: Center(
-                                                  //   child: SvgIcon(
-                                                  //     assetPath:
-                                                  //         ImagePath
-                                                  //             .backArrowIcon,
-                                                  //     height: 12,
-                                                  //     width: 7,
-                                                  //   ),
-                                                  // ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: BlocConsumer<
-                                                  VoiceSearchCubit,
-                                                  VoiceSearchState
-                                                >(
-                                                  listener: (context, state) {
-                                                    if (state.recognizedText !=
-                                                        controller.text) {
-                                                      controller.text =
-                                                          state.recognizedText;
-                                                      _debouncer.run(() {
-                                                        cubit.fetchCitySuggestions(
-                                                          state.recognizedText,
-                                                        );
-                                                      });
-                                                    }
-                                                  },
-                                                  builder: (context, state) {
-                                                    return TextField(
-                                                      controller: controller,
-                                                      style:
-                                                          AppTextStyleSU.regular14(
-                                                            AppColors
-                                                                .primaryText,
-                                                          ),
-                                                      autofocus: true,
-                                                      decoration: InputDecoration(
-                                                        isDense: true,
-                                                        contentPadding:
-                                                            EdgeInsets.zero,
-                                                        hintText: 'Search Here',
-                                                        hintStyle:
-                                                            AppTextStyleSU.regular14(
-                                                              AppColors
-                                                                  .lightText,
-                                                            ),
-                                                        border:
-                                                            InputBorder.none,
-                                                        focusedBorder:
-                                                            InputBorder.none,
-                                                      ),
-                                                      onChanged: (value) {
-                                                        context
-                                                            .read<
-                                                              VoiceSearchCubit
-                                                            >()
-                                                            .setRecognizedText(
-                                                              value,
-                                                            );
-                                                        _debouncer.run(() {
-                                                          cubit
-                                                              .fetchCitySuggestions(
-                                                                value,
-                                                              );
-                                                        });
-                                                      },
-                                                    );
-                                                  },
-                                                ),
-                                              ),
-                                              Icon(
-                                                Icons.search,
-                                                color: AppColors.lightText,
-                                                size: 22,
-                                              ),
-                                              // VoiceSearchButton(
-                                              //   iconColor:
-                                              //       AppColors.primaryColor,
-                                              // ),
-                                              16.horizontalSpace,
-                                            ],
-                                          ),
-                                        ),
-                                        20.verticalSpace,
-                                        Expanded(
-                                          child: SingleChildScrollView(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                if (recentSearches.isNotEmpty)
-                                                  Text(
-                                                    "Recent Searches",
-                                                    style:
-                                                        AppTextStyleSU.regular14(
-                                                          AppColors
-                                                              .textWhiteColor,
-                                                        ),
-                                                  ),
-                                                if (recentSearches.isNotEmpty)
-                                                  8.verticalSpace,
-                                                if (recentSearches.isNotEmpty)
-                                                  ListView.builder(
-                                                    keyboardDismissBehavior:
-                                                        ScrollViewKeyboardDismissBehavior
-                                                            .onDrag,
-                                                    shrinkWrap: true,
-                                                    physics:
-                                                        NeverScrollableScrollPhysics(),
-                                                    itemCount:
-                                                        recentSearches.length,
-                                                    itemBuilder: (
-                                                      context,
-                                                      index,
-                                                    ) {
-                                                      return DestinationTile(
-                                                        onTap: () async {
-                                                          print(
-                                                            "You are tapped here",
-                                                          );
-                                                          // cubit.onCurrentLocationSelected(_mapController!);
-                                                          StackDialogLoader.show();
-                                                          try {
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                            LatLng?
-                                                            cityLatLng = await cubit
-                                                                .getLatLngFromPlaceId(
-                                                                  recentSearchPlaceIdList[index],
-                                                                );
-                                                            if (cityLatLng !=
-                                                                null) {
-                                                              print(
-                                                                "cityLatLng ==> $cityLatLng",
-                                                              );
-                                                              final cameraUpdate =
-                                                                  CameraUpdate.newCameraPosition(
-                                                                    CameraPosition(
-                                                                      target:
-                                                                          cityLatLng,
-                                                                      zoom: 16,
-                                                                    ),
-                                                                  );
-                                                              _mapController
-                                                                  ?.moveCamera(
-                                                                    cameraUpdate,
-                                                                  );
-                                                            }
-                                                          } catch (e) {
-                                                            print(
-                                                              "Error here ==> ${e.toString()}",
-                                                            );
-                                                          } finally {
-                                                            StackDialogLoader.hide();
-                                                          }
-                                                        },
-                                                        iconPath:
-                                                            ImagePath
-                                                                .whiteMapPinIcon,
-                                                        title:
-                                                            recentSearches[index],
-                                                        subtitle: "City",
-                                                      );
-                                                    },
-                                                  ),
-                                                if (recentSearches.isNotEmpty)
-                                                  8.verticalSpace,
-                                                Text(
-                                                  "Suggested destinations",
-                                                  style:
-                                                      AppTextStyleSU.regular14(
-                                                        AppColors
-                                                            .textWhiteColor,
-                                                      ),
-                                                ),
-                                                8.verticalSpace,
-                                                // Suggested Tiles
-                                                state.citySuggestions.isEmpty
-                                                    ? ListView(
-                                                      keyboardDismissBehavior:
-                                                          ScrollViewKeyboardDismissBehavior
-                                                              .onDrag,
-                                                      padding: EdgeInsets.only(
-                                                        bottom: 8,
-                                                      ),
-                                                      shrinkWrap: true,
-                                                      physics:
-                                                          NeverScrollableScrollPhysics(),
-                                                      children: [
-                                                        DestinationTile(
-                                                          onTap: () {
-                                                            cubit.onCurrentLocationSelected(
-                                                              _mapController!,
-                                                            );
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .nearbySuggestionIcon,
-                                                          title: 'Nearby',
-                                                          subtitle:
-                                                              "Find what's nearby you",
-                                                        ),
-                                                        DestinationTile(
-                                                          onTap: () {
-                                                            cubit
-                                                                .onMapOptionSelected(
-                                                                  'Local Info',
-                                                                );
-                                                            cubit
-                                                                .disableDrawing();
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .localInfoSuggestionIcon,
-                                                          title:
-                                                              'Local Information',
-                                                          subtitle:
-                                                              'Looking for grocery stores or schools?',
-                                                        ),
-                                                        DestinationTile(
-                                                          onTap: () {
-                                                            cubit.changeLocation(
-                                                              _mapController!,
-                                                              LatLng(
-                                                                // coordinates of New York
-                                                                40.712776,
-                                                                -74.005974,
-                                                              ),
-                                                            );
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .newYorkLogo,
-                                                          title:
-                                                              'New York, USA',
-                                                          subtitle:
-                                                              'Find your next home in the heart of the city.',
-                                                        ),
-                                                        DestinationTile(
-                                                          onTap: () {
-                                                            cubit.changeLocation(
-                                                              _mapController!,
-                                                              LatLng(
-                                                                // coordinates of Tokyo
-                                                                35.689487,
-                                                                139.691711,
-                                                              ),
-                                                            );
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .tokyoLogo,
-                                                          title: 'Tokyo, Japan',
-                                                          subtitle:
-                                                              'Live closer to everything that matters.',
-                                                        ),
-                                                        DestinationTile(
-                                                          onTap: () {
-                                                            cubit.changeLocation(
-                                                              _mapController!,
-                                                              LatLng(
-                                                                // coordinates of Paris
-                                                                48.856613,
-                                                                2.352222,
-                                                              ),
-                                                            );
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .parisLogo,
-                                                          title:
-                                                              'Paris, France',
-                                                          subtitle:
-                                                              'Move-in ready homes in top locations.',
-                                                        ),
-                                                        DestinationTile(
-                                                          onTap: () {
-                                                            cubit.changeLocation(
-                                                              _mapController!,
-                                                              LatLng(
-                                                                // coordinates of Toronto
-                                                                43.65107,
-                                                                -79.347015,
-                                                              ),
-                                                            );
-                                                            cubit
-                                                                .changeSearchSuggestion(
-                                                                  false,
-                                                                );
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .torontoLogo,
-                                                          title:
-                                                              'Toronto, Canada',
-                                                          subtitle:
-                                                              'From studios to villas—find it all here.',
-                                                        ),
-                                                      ],
-                                                    )
-                                                    : ListView.builder(
-                                                      keyboardDismissBehavior:
-                                                          ScrollViewKeyboardDismissBehavior
-                                                              .onDrag,
-                                                      shrinkWrap: true,
-                                                      physics:
-                                                          NeverScrollableScrollPhysics(),
-                                                      itemCount:
-                                                          state
-                                                              .citySuggestions
-                                                              .length,
-                                                      itemBuilder: (
-                                                        context,
-                                                        index,
-                                                      ) {
-                                                        final city =
-                                                            state
-                                                                .citySuggestions[index];
-                                                        return DestinationTile(
-                                                          onTap: () async {
-                                                            print(
-                                                              "You are tapped here",
-                                                            );
-                                                            // cubit.onCurrentLocationSelected(_mapController!);
-                                                            StackDialogLoader.show();
-                                                            try {
-                                                              cubit
-                                                                  .changeSearchSuggestion(
-                                                                    false,
-                                                                  );
-                                                              LatLng?
-                                                              cityLatLng = await cubit
-                                                                  .getLatLngFromPlaceId(
-                                                                    city['place_id'],
-                                                                  );
-                                                              saveRecentSearch(
-                                                                city:
-                                                                    city['description'],
-                                                                placeId:
-                                                                    city['place_id'],
-                                                              );
-                                                              if (cityLatLng !=
-                                                                  null) {
-                                                                print(
-                                                                  "cityLatLng ==> $cityLatLng",
-                                                                );
-                                                                final cameraUpdate =
-                                                                    CameraUpdate.newCameraPosition(
-                                                                      CameraPosition(
-                                                                        target:
-                                                                            cityLatLng,
-                                                                        zoom:
-                                                                            16,
-                                                                      ),
-                                                                    );
-                                                                _mapController
-                                                                    ?.moveCamera(
-                                                                      cameraUpdate,
-                                                                    );
-                                                              }
-                                                            } catch (e) {
-                                                              print(
-                                                                "Error here ==> ${e.toString()}",
-                                                              );
-                                                            } finally {
-                                                              StackDialogLoader.hide();
-                                                            }
-                                                          },
-                                                          iconPath:
-                                                              ImagePath
-                                                                  .whiteMapPinIcon,
-                                                          title:
-                                                              city['description'],
-                                                          subtitle: "City",
-                                                          highlightText:
-                                                              controller.text,
-                                                        );
-                                                      },
-                                                    ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                  );
+                                }
+                              } finally {
+                                StackDialogLoader.hide();
+                              }
+                            },
+                            onRecentTap: (city, placeId) async {
+                              cubit.changeSearchSuggestion(false);
+                              StackDialogLoader.show();
+                              try {
+                                final cityLatLng = await cubit
+                                    .getLatLngFromPlaceId(placeId);
+                                if (cityLatLng != null) {
+                                  _mapController?.moveCamera(
+                                    CameraUpdate.newCameraPosition(
+                                      CameraPosition(
+                                        target: cityLatLng,
+                                        zoom: 16,
+                                      ),
                                     ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                                  );
+                                }
+                              } finally {
+                                StackDialogLoader.hide();
+                              }
+                            },
                           )
                           : SearchWithActions(
                             onTapToggle: () => NavigationService.goBack,
@@ -1295,6 +880,8 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                                   tourStatus:
                                       widget.tour!.propertyScheduleStatus.name,
                                   propertyId: widget.tour!.propertyId,
+                                  imagePath:
+                                      widget.tour?.property?.thumbnailImage,
                                 ),
                           ),
                         );
@@ -1342,21 +929,5 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
     } else {
       return ['Local Info', 'Satellite', 'Draw'];
     }
-  }
-
-  void saveRecentSearch({required String city, required String placeId}) {
-    List<String> saveDataList = recentSearches;
-    List<String> saveDataListId = recentSearchPlaceIdList;
-    saveDataList.add(city);
-    saveDataListId.add(placeId);
-
-    PreferencesManager.setStringList(
-      PreferencesKeys.recentSearch,
-      saveDataList,
-    );
-    PreferencesManager.setStringList(
-      PreferencesKeys.recentSearchPlaceId,
-      saveDataListId,
-    );
   }
 }

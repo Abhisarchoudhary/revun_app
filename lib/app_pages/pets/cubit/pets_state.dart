@@ -1,4 +1,4 @@
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 
 class PetsState {
   final HavePets? havePets;

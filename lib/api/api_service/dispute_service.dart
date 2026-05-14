@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:rypm_app/api/api_service/property_services.dart';
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/models/dispute/dispute_case_model.dart';
-import 'package:rypm_app/models/dispute/tenant_list_model.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:revun/api/api_service/property_services.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/models/dispute/dispute_case_model.dart';
+import 'package:revun/models/dispute/tenant_list_model.dart';
+import 'package:revun/models/properties_list_model.dart';
 
 class DisputeService {
   /// GET dispute cases (my list) with pagination

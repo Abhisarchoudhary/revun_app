@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/email_detail_page.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
-import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/me_model.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:revun/app_pages/settings/accounts_detail/email_detail_page.dart';
+import 'package:revun/app_pages/settings/accounts_detail/reset_password_page.dart';
+import 'package:revun/app_pages/settings/common_authentication_screen.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/me_model.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/navigation.dart';
 
 class AccountDetailPage extends StatefulWidget {
   const AccountDetailPage({super.key});

@@ -1,4 +1,4 @@
-import 'package:rypm_app/models/settings/notification.dart';
+import 'package:revun/models/settings/notification.dart';
 
 class NotificationSettingsState {
   NotificationSettingsData? settings;

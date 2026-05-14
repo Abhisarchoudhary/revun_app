@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import '../../../../api/api_service/account_details.dart';
 import '../../../../api/base_service.dart';
 import 'introductory_video_state.dart';

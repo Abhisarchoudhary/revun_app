@@ -2,9 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_cubit.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/common_widget/common_appbar.dart';
 
 import '../../../../common_widget/app_loader.dart';
 import '../../documents_view.dart';

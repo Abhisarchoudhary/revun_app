@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/app_enums.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/app_enums.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 import '../../config/preferences_manager.dart';
 
@@ -64,16 +64,12 @@ class _SplashViewState extends State<SplashView> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
+              SvgPicture.asset(
+                ImagePath.logoIcon,
                 height: 156,
                 width: 156,
-                child: SvgPicture.asset(
-                  ImagePath.logoIcon,
-                  height: 156,
-                  width: 156,
-                  fit: BoxFit.fitWidth,
-                  colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                ),
+                fit: BoxFit.contain,
+                colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
               ),
             ],
           ),

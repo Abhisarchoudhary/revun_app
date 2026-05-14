@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/chat_services.dart';
+import 'package:revun/api/api_service/chat_services.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 import 'channel_list_state.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/settings_service.dart';
-import 'package:rypm_app/app_pages/settings/media/cubit/media_settings_state.dart';
+import 'package:revun/api/api_service/settings_service.dart';
+import 'package:revun/app_pages/settings/media/cubit/media_settings_state.dart';
 
-import 'package:rypm_app/models/settings/media_settings.dart';
+import 'package:revun/models/settings/media_settings.dart';
 
 class MediaSettingsCubit extends Cubit<MediaSettingsState> {
   MediaSettingsCubit() : super(MediaSettingsState());

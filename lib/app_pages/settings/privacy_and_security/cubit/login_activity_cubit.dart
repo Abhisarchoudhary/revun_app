@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/settings_service.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
+import 'package:revun/api/api_service/settings_service.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
 
 class LoginActivityCubit extends Cubit<LoginActivityState> {
   LoginActivityCubit() : super(LoginActivityState());

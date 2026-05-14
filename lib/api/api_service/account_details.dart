@@ -2,13 +2,13 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/models/account_details/account_information_model.dart';
-import 'package:rypm_app/models/account_details/current_residence_model.dart';
-import 'package:rypm_app/models/account_details/personal_information_step1_model.dart';
-import 'package:rypm_app/models/account_details/personal_information_step2_model.dart';
-import 'package:rypm_app/models/all_account_detail_model.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/models/account_details/current_residence_model.dart';
+import 'package:revun/models/account_details/personal_information_step1_model.dart';
+import 'package:revun/models/account_details/personal_information_step2_model.dart';
+import 'package:revun/models/all_account_detail_model.dart';
 
 import '../../models/account_details/bank_details_model.dart';
 import '../../models/account_details/emergency_contact_model.dart';

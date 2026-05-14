@@ -3,17 +3,17 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
-import 'package:rypm_app/app_pages/property_details/video_details_view.dart';
-import 'package:rypm_app/app_pages/property_details/widgets/review_dialog_widget.dart';
-import 'package:rypm_app/common_widget/app_common_text_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/photos_and_videos/photo_details_view.dart';
+import 'package:revun/app_pages/property_details/video_details_view.dart';
+import 'package:revun/app_pages/property_details/widgets/review_dialog_widget.dart';
+import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class TenantProfileScreen extends StatefulWidget {
   final String profileName;

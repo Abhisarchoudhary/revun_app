@@ -5,19 +5,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/tour_list_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_state.dart';
+import 'package:revun/app_pages/your_tour/widgets/tour_list_widget.dart';
+import 'package:revun/app_pages/your_tour/your_tour_view.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class TourMapView extends StatefulWidget {
   const TourMapView({super.key});
@@ -110,7 +110,9 @@ class _TourMapViewState extends State<TourMapView> {
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: InkResponse(
                         onTap: () {
-                          context.read<YourTourCubit>().onCurrentLocationSelected();
+                          context
+                              .read<YourTourCubit>()
+                              .onCurrentLocationSelected();
                         },
                         child: Container(
                           height: 48.h,
@@ -503,12 +505,14 @@ class _TourMapViewState extends State<TourMapView> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => TourDetailsView(
-                              tourId: selected.id!,
-                              tourStatus:
-                                  selected.propertyScheduleStatus.name,
-                              propertyId: selected.propertyId,
-                            ),
+                            builder:
+                                (context) => TourDetailsView(
+                                  tourId: selected.id!,
+                                  tourStatus:
+                                      selected.propertyScheduleStatus.name,
+                                  propertyId: selected.propertyId,
+                                  imagePath: selected.property?.thumbnailImage,
+                                ),
                           ),
                         );
                       },

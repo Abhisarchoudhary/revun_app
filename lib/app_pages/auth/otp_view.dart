@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/auth/model/auth_data_response_model.dart';
-import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
-import 'package:rypm_app/common_widget/app_bar_common.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/auth/model/auth_data_response_model.dart';
+import 'package:revun/app_pages/onboarding/choose_user_type.dart';
+import 'package:revun/common_widget/app_bar_common.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_common_button.dart';
 import '../../common_widget/app_underline_text.dart';

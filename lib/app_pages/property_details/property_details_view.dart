@@ -9,34 +9,34 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
-import 'package:rypm_app/app_pages/agreement_dialog/agreement_dialog.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
-import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
-import 'package:rypm_app/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
-import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
-import 'package:rypm_app/app_pages/property_details/owner_properties_page.dart';
-import 'package:rypm_app/app_pages/property_details/property_detail_calculator.dart';
-import 'package:rypm_app/app_pages/property_details/widgets/building_feature_widget.dart';
-import 'package:rypm_app/app_pages/property_details/widgets/unit_feature_widget.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
-import 'package:rypm_app/common_widget/app_cache_image.dart';
-import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
-import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
-import 'package:rypm_app/common_widget/compare_bottom_selection.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/config/static_function.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/utils/app_enums.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
+import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
+import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
+import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/property_details/owner_properties_page.dart';
+import 'package:revun/app_pages/property_details/property_detail_calculator.dart';
+import 'package:revun/app_pages/property_details/widgets/building_feature_widget.dart';
+import 'package:revun/app_pages/property_details/widgets/unit_feature_widget.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
+import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/common_widget/cancel_confirm_dialog.dart';
+import 'package:revun/common_widget/cancel_showing_dialog.dart';
+import 'package:revun/common_widget/compare_bottom_selection.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/config/static_function.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/utils/app_enums.dart';
+import 'package:revun/utils/constants.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../common_widget/app_common_button_container.dart';
@@ -57,12 +57,14 @@ class PropertyDetailsView extends StatefulWidget {
   final Tour? isShowReserveDetails;
   final String propertyId;
   final bool showBottomBar;
+  final bool showReserveOnly;
 
   const PropertyDetailsView({
     super.key,
     this.isShowReserveDetails,
     required this.propertyId,
     required this.showBottomBar,
+    required this.showReserveOnly,
   });
 
   @override
@@ -285,9 +287,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                               onTap:
                                   () => NavigationService.navigateTo(
                                     AppRoutes.photosAndVideosView,
-                                    arguments: {
-                                      'imageUrls': propertyImageUrls,
-                                    },
+                                    arguments: {'imageUrls': propertyImageUrls},
                                   ),
                               child: Stack(
                                 fit: StackFit.expand,
@@ -347,9 +347,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                imageCount
-                                                    .toString()
-                                                    .padLeft(2, '0'),
+                                                imageCount.toString().padLeft(
+                                                  2,
+                                                  '0',
+                                                ),
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.textWhiteColor,
@@ -364,9 +365,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                videoCount
-                                                    .toString()
-                                                    .padLeft(2, '0'),
+                                                videoCount.toString().padLeft(
+                                                  2,
+                                                  '0',
+                                                ),
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.textWhiteColor,
@@ -2347,6 +2349,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
+    final bool hideFirst =
+        widget.showReserveOnly && widget.isShowReserveDetails != null;
+    final bool hideSecond =
+        widget.showReserveOnly && widget.isShowReserveDetails == null;
 
     return Stack(
       children: [
@@ -2384,6 +2390,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (!hideFirst)
                   Expanded(
                     child: AppCommonButtonContainer(
                       height: 50.h,
@@ -2608,7 +2615,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                       borderColor: AppColors.textWhiteColor,
                     ),
                   ),
-                  15.horizontalSpace,
+                  if (!hideFirst && !hideSecond) 15.horizontalSpace,
+                  if (!hideSecond)
                   Expanded(
                     child: AppCommonButtonContainer(
                       height: 50.h,
@@ -2759,7 +2767,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Address",
-            subTitle: pick(data?.address, '422 Cherry Street, Toronto, ON M5A 4T3'),
+            subTitle: pick(
+              data?.address,
+              '422 Cherry Street, Toronto, ON M5A 4T3',
+            ),
             iconPath: ImagePath.addressIcon,
           ),
           FeatureItem(

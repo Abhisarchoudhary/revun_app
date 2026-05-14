@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class LocationCard extends StatelessWidget {
   final String name;

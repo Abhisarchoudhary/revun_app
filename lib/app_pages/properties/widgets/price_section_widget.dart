@@ -5,12 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
-import 'package:rypm_app/app_pages/properties/widgets/custom_range_slider_thumb.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/text_field_storage.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/app_pages/properties/widgets/custom_range_slider_thumb.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/text_field_storage.dart';
 
 class PriceSectionWidget extends StatefulWidget {
   final ValueChanged<List<FocusNode>>? onFocusNodesReady;

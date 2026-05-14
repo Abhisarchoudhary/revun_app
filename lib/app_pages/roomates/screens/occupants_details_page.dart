@@ -1,11 +1,11 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:rypm_app/common_widget/app_common_button.dart';
-// import 'package:rypm_app/common_widget/common_appbar.dart';
-// import 'package:rypm_app/routes/app_pages.dart';
-// import 'package:rypm_app/theme/app_colors.dart';
-// import 'package:rypm_app/utils/app_textstyle_su.dart';
+// import 'package:revun/common_widget/app_common_button.dart';
+// import 'package:revun/common_widget/common_appbar.dart';
+// import 'package:revun/routes/app_pages.dart';
+// import 'package:revun/theme/app_colors.dart';
+// import 'package:revun/utils/app_textstyle_su.dart';
 
 // import '../cubit/roommate_profile_cubit.dart';
 // import '../cubit/roommate_profile_state.dart';
@@ -441,19 +441,19 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/app_loader.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:rypm_app/api/api_service/property_services.dart';
-import 'package:rypm_app/models/occupants_list_model.dart';
+import 'package:revun/api/api_service/property_services.dart';
+import 'package:revun/models/occupants_list_model.dart';
 
 import '../../../utils/svg_icon.dart';
 

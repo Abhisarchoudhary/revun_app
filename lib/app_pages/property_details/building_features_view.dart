@@ -1,7 +1,7 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:rypm_app/app_pages/property_details/cubit/property_detail_state.dart';
+// import 'package:revun/app_pages/property_details/cubit/property_detail_state.dart';
 //
 // import '../../common_widget/app_bar_common.dart';
 // import '../../theme/app_colors.dart';

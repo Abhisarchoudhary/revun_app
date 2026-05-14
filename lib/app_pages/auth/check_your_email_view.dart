@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/app_common_dialog.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_common_dialog.dart';
 
 import '../../common_widget/app_bar_common.dart';
 import '../../routes/app_pages.dart';

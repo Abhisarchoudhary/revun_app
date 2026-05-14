@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 class IncomingCallState extends Equatable {

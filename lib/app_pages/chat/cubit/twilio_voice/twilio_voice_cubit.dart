@@ -3,8 +3,8 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/voice_service.dart';
-import 'package:rypm_app/app_pages/chat/cubit/twilio_voice/twilio_voice_state.dart';
+import 'package:revun/api/api_service/voice_service.dart';
+import 'package:revun/app_pages/chat/cubit/twilio_voice/twilio_voice_state.dart';
 import 'package:twilio_voice/twilio_voice.dart';
 
 class TwilioVoiceCubit extends Cubit<TwilioVoiceState> {

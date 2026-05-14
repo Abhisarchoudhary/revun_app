@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/common_privacy_selection_screen.dart';
-import 'package:rypm_app/app_pages/settings/media/cubit/media_settings_cubit.dart';
-import 'package:rypm_app/app_pages/settings/media/cubit/media_settings_state.dart';
-import 'package:rypm_app/app_pages/settings/media/media_auto_download_options_page.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/settings/media_settings.dart';
-import 'package:rypm_app/models/settings/notification.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/settings/common_privacy_selection_screen.dart';
+import 'package:revun/app_pages/settings/media/cubit/media_settings_cubit.dart';
+import 'package:revun/app_pages/settings/media/cubit/media_settings_state.dart';
+import 'package:revun/app_pages/settings/media/media_auto_download_options_page.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/settings/media_settings.dart';
+import 'package:revun/models/settings/notification.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class MediaSettingPage extends StatefulWidget {
   const MediaSettingPage({super.key});

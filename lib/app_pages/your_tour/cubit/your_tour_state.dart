@@ -1,7 +1,7 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/utils/image_path.dart';
 
 enum TourAndTaskFilter {
   all('All', ImagePath.filterAll),

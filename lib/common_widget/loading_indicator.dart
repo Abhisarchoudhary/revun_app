@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 
 class LoadingIndicator extends StatelessWidget {
   final double? width;

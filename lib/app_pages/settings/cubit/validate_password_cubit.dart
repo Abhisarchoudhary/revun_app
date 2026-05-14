@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/tenant_account_service.dart';
-import 'package:rypm_app/app_pages/settings/cubit/validate_password_state.dart';
+import 'package:revun/api/api_service/tenant_account_service.dart';
+import 'package:revun/app_pages/settings/cubit/validate_password_state.dart';
 
 class ValidatePasswordCubit extends Cubit<ValidatePasswordState> {
   ValidatePasswordCubit() : super(ValidatePasswordState());

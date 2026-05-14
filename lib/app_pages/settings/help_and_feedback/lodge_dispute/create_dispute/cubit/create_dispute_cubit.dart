@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/dispute_service.dart';
-import 'package:rypm_app/models/dispute/dispute_case_model.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
+import 'package:revun/api/api_service/dispute_service.dart';
+import 'package:revun/models/dispute/dispute_case_model.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
 
 class CreateDisputeCubit extends Cubit<CreateDisputeState> {
   CreateDisputeCubit() : super(CreateDisputeState());

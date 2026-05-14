@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_event/cubit/add_event_state.dart';
+import 'package:revun/app_pages/add_event/cubit/add_event_state.dart';
 
 class AddEventCubit extends Cubit<AddEventState> {
   AddEventCubit() : super(const AddEventState());

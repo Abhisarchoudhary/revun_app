@@ -4,12 +4,12 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/auth_services.dart';
-import 'package:rypm_app/app_pages/auth/model/request_models/email_password_model.dart';
-import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/constants.dart' show token;
+import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/app_pages/auth/model/request_models/email_password_model.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/constants.dart' show token;
 
 import '../../../models/toggle_notification_model.dart';
 import '../../../routes/app_pages.dart';

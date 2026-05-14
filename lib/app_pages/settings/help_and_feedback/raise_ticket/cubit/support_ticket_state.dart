@@ -1,4 +1,4 @@
-import 'package:rypm_app/models/settings/support_ticket_model.dart';
+import 'package:revun/models/settings/support_ticket_model.dart';
 
 class SupportTicketState {
   final List<SupportTicket> tickets;

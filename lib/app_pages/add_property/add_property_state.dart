@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/phone_number.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
-import 'package:rypm_app/models/tour_and_task/tour_slots.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
+import 'package:revun/models/tour_and_task/tour_slots.dart';
+import 'package:revun/utils/image_path.dart';
 
 part 'enums.dart';
 part 'state/bathroom_info_state.dart';

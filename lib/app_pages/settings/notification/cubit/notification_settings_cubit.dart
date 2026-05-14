@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/settings_service.dart';
-import 'package:rypm_app/app_pages/settings/notification/cubit/notification_settings_state.dart';
-import 'package:rypm_app/models/settings/notification.dart';
+import 'package:revun/api/api_service/settings_service.dart';
+import 'package:revun/app_pages/settings/notification/cubit/notification_settings_state.dart';
+import 'package:revun/models/settings/notification.dart';
 
 class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
   NotificationSettingsCubit() : super(NotificationSettingsState());

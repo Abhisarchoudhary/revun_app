@@ -1,4 +1,4 @@
-import 'package:rypm_app/models/settings/media_settings.dart';
+import 'package:revun/models/settings/media_settings.dart';
 
 class MediaSettingsState {
   MediaSettingsData? settings;

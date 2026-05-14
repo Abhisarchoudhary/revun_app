@@ -1,4 +1,4 @@
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
 
 enum OfferStatus {
   pending("Pending"),

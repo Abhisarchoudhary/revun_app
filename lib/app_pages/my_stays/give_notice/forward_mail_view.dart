@@ -4,16 +4,16 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart' show googleApiKey;
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/notice_submitted_dialog.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart' show googleApiKey;
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 class ForwardMailView extends StatefulWidget {

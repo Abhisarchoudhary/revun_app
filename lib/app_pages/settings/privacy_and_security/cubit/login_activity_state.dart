@@ -1,5 +1,5 @@
-import 'package:rypm_app/models/settings/privacy_security_settings.dart';
-import 'package:rypm_app/models/settings/session_model.dart';
+import 'package:revun/models/settings/privacy_security_settings.dart';
+import 'package:revun/models/settings/session_model.dart';
 
 class LoginActivityState {
   List<Session>? sessions;

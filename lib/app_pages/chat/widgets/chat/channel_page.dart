@@ -4,17 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
-import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
-import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_state.dart';
-import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
+import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_state.dart';
+import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 
 import 'dialogs/block_user_dialog.dart';
 import 'dialogs/delete_chat_dialog.dart';

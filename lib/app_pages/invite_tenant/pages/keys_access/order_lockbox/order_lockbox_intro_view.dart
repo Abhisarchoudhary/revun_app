@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_payment_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_payment_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class OrderLockboxIntroView extends StatelessWidget {
   const OrderLockboxIntroView({super.key});

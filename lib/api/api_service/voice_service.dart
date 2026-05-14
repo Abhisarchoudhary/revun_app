@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/utils/constants.dart';
 
 class VoiceService {
   static Dio _getDio() {

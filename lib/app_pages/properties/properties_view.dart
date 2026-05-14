@@ -1,33 +1,31 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_state.dart';
-import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
-import 'package:rypm_app/app_pages/properties/widgets/destination_tile.dart';
-import 'package:rypm_app/app_pages/properties/widgets/scheduled_tours_banner.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
-import 'package:rypm_app/common_widget/app_loader.dart';
-import 'package:rypm_app/common_widget/property_list_widget.dart';
-import 'package:rypm_app/common_widget/search_with_actions.dart';
-import 'package:rypm_app/common_widget/voice_search_button.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/debouncer.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/map_state.dart';
+import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
+import 'package:revun/app_pages/properties/widgets/google_map_widget.dart';
+import 'package:revun/app_pages/properties/widgets/property_search_overlay.dart';
+import 'package:revun/app_pages/properties/widgets/scheduled_tours_banner.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_state.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/common_widget/property_list_widget.dart';
+import 'package:revun/common_widget/search_with_actions.dart';
+import 'package:revun/common_widget/voice_search_button.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/debouncer.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class PropertiesView extends StatefulWidget {
   final GlobalKey? mapButtonKey;
@@ -409,290 +407,64 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                       ),
                     ],
                   ),
-                  state.showSearchSuggestion
-                      ? ClipRRect(
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-                          child: Container(
-                            constraints: BoxConstraints(
-                              maxHeight:
-                                  MediaQuery.of(context).size.height / 1.45,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.newSurfaceColor.withValues(
-                                alpha: .5,
-                              ),
-                              borderRadius: BorderRadiusDirectional.vertical(
-                                bottom: Radius.circular(16),
-                              ),
-                            ),
-                            child: SafeArea(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16.0,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    12.verticalSpace,
-                                    // Search Bar
-                                    Container(
-                                      height: 48,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(24),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          InkWell(
-                                            onTap: () {
-                                              cubit.changeSearchSuggestion(
-                                                false,
-                                              );
-                                              controller.clear();
-                                              context
-                                                  .read<VoiceSearchCubit>()
-                                                  .reset();
-                                            },
-                                            child: SizedBox(
-                                              height: 32,
-                                              width: 40,
-                                              child: Center(
-                                                child: SvgIcon(
-                                                  assetPath:
-                                                      ImagePath.backArrowIcon,
-                                                  height: 14,
-                                                  width: 7,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          8.horizontalSpace,
-                                          Expanded(
-                                            child: BlocConsumer<
-                                              VoiceSearchCubit,
-                                              VoiceSearchState
-                                            >(
-                                              listener: (context, state) {
-                                                if (state.recognizedText !=
-                                                    controller.text) {
-                                                  controller.text =
-                                                      state.recognizedText;
-                                                  _debouncer.run(() {
-                                                    cubit.fetchCitySuggestions(
-                                                      state.recognizedText,
-                                                    );
-                                                  });
-                                                }
-                                              },
-                                              builder: (context, state) {
-                                                return TextField(
-                                                  controller: controller,
-                                                  style:
-                                                      AppTextStyleSU.regular14(
-                                                        AppColors.primaryText,
-                                                      ),
-                                                  autofocus: true,
-                                                  decoration: InputDecoration(
-                                                    isDense: true,
-                                                    contentPadding:
-                                                        EdgeInsets.zero,
-                                                    hintText: 'Search Here',
-                                                    hintStyle:
-                                                        AppTextStyleSU.regular14(
-                                                          AppColors.lightText,
-                                                        ),
-                                                    border: InputBorder.none,
-                                                    focusedBorder:
-                                                        InputBorder.none,
-                                                  ),
-                                                  onChanged: (value) {
-                                                    context
-                                                        .read<
-                                                          VoiceSearchCubit
-                                                        >()
-                                                        .setRecognizedText(
-                                                          value,
-                                                        );
-                                                    _debouncer.run(() {
-                                                      cubit
-                                                          .fetchCitySuggestions(
-                                                            value,
-                                                          );
-                                                    });
-                                                  },
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                          SvgIcon(
-                                            assetPath: ImagePath.searchGreyIcon,
-                                            height: 18.h,
-                                            width: 18.w,
-                                          ),
-                                          // Icon(Icons.search,color: AppColors.lightText,size: 22,),
-                                          // VoiceSearchButton(
-                                          //   iconColor:
-                                          //   AppColors.primaryColor,
-                                          // ),
-                                          16.horizontalSpace,
-                                        ],
-                                      ),
-                                    ),
-                                    20.verticalSpace,
-                                    Text(
-                                      "Suggested destinations",
-                                      style: AppTextStyleSU.regular14(
-                                        AppColors.textWhiteColor,
-                                      ),
-                                    ),
-                                    8.verticalSpace,
-                                    // Suggested Tiles
-                                    state.citySuggestions.isEmpty
-                                        ? ListView(
-                                          keyboardDismissBehavior:
-                                              ScrollViewKeyboardDismissBehavior
-                                                  .onDrag,
-                                          padding: EdgeInsets.only(bottom: 8),
-                                          shrinkWrap: true,
-                                          children: [
-                                            DestinationTile(
-                                              onTap: () {
-                                                context
-                                                    .read<MapCubit>()
-                                                    .loadPropertiesList(
-                                                      search: "Tokyo, Japan",
-                                                    );
-                                                _searchController.text =
-                                                    'New York, USA';
-                                                cubit.changeSearchSuggestion(
-                                                  false,
-                                                );
-                                              },
-                                              iconPath: ImagePath.newYorkLogo,
-                                              title: 'New York, USA',
-                                              subtitle:
-                                                  'Find your next home in the heart of the city.',
-                                            ),
-                                            DestinationTile(
-                                              onTap: () {
-                                                // cubit.changeLocation(_mapController!,
-                                                //   LatLng(
-                                                //     // coordinates of Tokyo
-                                                //     35.689487,
-                                                //     139.691711,
-                                                //   ),
-                                                // );
-                                                _searchController.text =
-                                                    'Tokyo, Japan';
-                                                context
-                                                    .read<MapCubit>()
-                                                    .loadPropertiesList(
-                                                      search: "Tokyo, Japan",
-                                                    );
-                                                cubit.changeSearchSuggestion(
-                                                  false,
-                                                );
-                                              },
-                                              iconPath: ImagePath.tokyoLogo,
-                                              title: 'Tokyo, Japan',
-                                              subtitle:
-                                                  'Live closer to everything that matters.',
-                                            ),
-                                            DestinationTile(
-                                              onTap: () {
-                                                // cubit.changeLocation(
-                                                //   _mapController!,
-                                                //   LatLng(
-                                                //     // coordinates of Paris
-                                                //     48.856613,
-                                                //     2.352222,
-                                                //   ),
-                                                // );
-                                                _searchController.text =
-                                                    'Paris, France';
-                                                context
-                                                    .read<MapCubit>()
-                                                    .loadPropertiesList(
-                                                      search: "Paris, France",
-                                                    );
-                                                cubit.changeSearchSuggestion(
-                                                  false,
-                                                );
-                                              },
-                                              iconPath: ImagePath.parisLogo,
-                                              title: 'Paris, France',
-                                              subtitle:
-                                                  'Move-in ready homes in top locations.',
-                                            ),
-                                            DestinationTile(
-                                              onTap: () {
-                                                // cubit.changeLocation(
-                                                //   _mapController!,
-                                                //   LatLng(
-                                                //     // coordinates of Toronto
-                                                //     43.65107,
-                                                //     -79.347015,
-                                                //   ),
-                                                // );
-                                                _searchController.text =
-                                                    'Toronto, Canada';
-                                                context
-                                                    .read<MapCubit>()
-                                                    .loadPropertiesList(
-                                                      search: "Toronto, Canada",
-                                                    );
-                                                cubit.changeSearchSuggestion(
-                                                  false,
-                                                );
-                                              },
-                                              iconPath: ImagePath.torontoLogo,
-                                              title: 'Toronto, Canada',
-                                              subtitle:
-                                                  'From studios to villas—find it all here.',
-                                            ),
-                                          ],
-                                        )
-                                        : ListView.builder(
-                                          keyboardDismissBehavior:
-                                              ScrollViewKeyboardDismissBehavior
-                                                  .onDrag,
-                                          shrinkWrap: true,
-                                          itemCount:
-                                              state.citySuggestions.length,
-                                          itemBuilder: (context, index) {
-                                            final city =
-                                                state.citySuggestions[index];
-                                            return DestinationTile(
-                                              onTap: () async {
-                                                _searchController.text =
-                                                    city['description'];
-                                                context
-                                                    .read<MapCubit>()
-                                                    .loadPropertiesList(
-                                                      search:
-                                                          city['description'],
-                                                    );
-                                                cubit.changeSearchSuggestion(
-                                                  false,
-                                                );
-                                              },
-                                              iconPath:
-                                                  ImagePath.whiteMapPinIcon,
-                                              title: city['description'],
-                                              subtitle: "City",
-                                              highlightText: controller.text,
-                                            );
-                                          },
-                                        ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      )
-                      : SizedBox(),
+                  if (state.showSearchSuggestion)
+                    Positioned.fill(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          FocusScope.of(context).unfocus();
+                          cubit.changeSearchSuggestion(false);
+                        },
+                      ),
+                    ),
+                  if (state.showSearchSuggestion)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {},
+                      child: PropertySearchOverlay(
+                        controller: controller,
+                        onClose: () => cubit.changeSearchSuggestion(false),
+                        onNearbyTap: () {
+                          cubit.changeSearchSuggestion(false);
+                          NavigationService.navigateTo(
+                            AppRoutes.propertiesMapView,
+                            arguments: {
+                              'action': MapInitialAction.nearby,
+                            },
+                          );
+                        },
+                        onLocalInfoTap: () {
+                          cubit.changeSearchSuggestion(false);
+                          NavigationService.navigateTo(
+                            AppRoutes.propertiesMapView,
+                            arguments: {
+                              'action': MapInitialAction.localInfo,
+                            },
+                          );
+                        },
+                        onCityTap: (label, _) {
+                          _searchController.text = label;
+                          context.read<MapCubit>().loadPropertiesList(
+                            search: label,
+                          );
+                          cubit.changeSearchSuggestion(false);
+                        },
+                        onSuggestionTap: (city) async {
+                          _searchController.text = city['description'];
+                          context.read<MapCubit>().loadPropertiesList(
+                            search: city['description'],
+                          );
+                          cubit.changeSearchSuggestion(false);
+                        },
+                        onRecentTap: (city, _) async {
+                          _searchController.text = city;
+                          context.read<MapCubit>().loadPropertiesList(
+                            search: city,
+                          );
+                          cubit.changeSearchSuggestion(false);
+                        },
+                      ),
+                    ),
                 ],
               ),
             ),

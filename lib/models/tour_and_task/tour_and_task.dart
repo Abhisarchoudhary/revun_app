@@ -1,5 +1,5 @@
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
+import 'package:revun/utils/constants.dart';
 
 class TourAndTaskResponse {
   int? statusCode;

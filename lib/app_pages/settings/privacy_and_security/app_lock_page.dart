@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
-import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_pin.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/app_lock_verify_screen.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/services/secure_storage_service.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/settings/common_authentication_screen.dart';
+import 'package:revun/app_pages/settings/cubit/validate_password_cubit.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/app_lock_pin.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/app_lock_verify_screen.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/services/secure_storage_service.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class AppLockSetupPage extends StatefulWidget {
   const AppLockSetupPage({super.key});

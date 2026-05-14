@@ -2,9 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/chat/model/call_log_entry.dart';
-import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/app_pages/chat/model/call_log_entry.dart';
+import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/theme/app_colors.dart';
 
 class CallHistoryItem extends StatelessWidget {
   final CallLogEntry call;

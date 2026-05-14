@@ -4,17 +4,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:rypm_app/app_pages/documents/pages/flexible_image_widget.dart';
-import 'package:rypm_app/app_pages/pets/cubit/pets_cubit.dart';
-import 'package:rypm_app/app_pages/pets/cubit/pets_state.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/custom_confirmation_dialog.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/documents/pages/flexible_image_widget.dart';
+import 'package:revun/app_pages/pets/cubit/pets_cubit.dart';
+import 'package:revun/app_pages/pets/cubit/pets_state.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/custom_confirmation_dialog.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class PetsPhotoView extends StatefulWidget {
   const PetsPhotoView({super.key});

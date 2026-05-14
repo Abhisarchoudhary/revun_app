@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:rypm_app/app_pages/chat/model/call_log_entry.dart';
+import 'package:revun/app_pages/chat/model/call_log_entry.dart';
 
 /// Enum representing the status of the call history loading
 enum CallHistoryStatus { initial, loading, loaded, loadingMore, error }

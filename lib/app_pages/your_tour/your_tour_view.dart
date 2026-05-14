@@ -8,29 +8,29 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/my_investments/services/services_view.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/app_pages/schedule_tour/event_pin_view.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
-import 'package:rypm_app/app_pages/your_tour/tour_map_view.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/new_tour_list_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/task_list_widget.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/my_investments/services/services_view.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/app_pages/schedule_tour/event_pin_view.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_state.dart';
+import 'package:revun/app_pages/your_tour/tour_map_view.dart';
+import 'package:revun/app_pages/your_tour/widgets/new_tour_list_widget.dart';
+import 'package:revun/app_pages/your_tour/widgets/task_list_widget.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/feature_onboarding_overlay.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 part 'widgets/calendar_map_widget.dart';
 part 'widgets/empty_tour_list_widget.dart';
@@ -343,8 +343,9 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                   );
                                   if (picked != null) {
-                                    fromDateController.text =
-                                        DateFormat('yyyy-MM-dd').format(picked);
+                                    fromDateController.text = DateFormat(
+                                      'yyyy-MM-dd',
+                                    ).format(picked);
                                     setState(() {});
                                   }
                                 },
@@ -382,8 +383,9 @@ class _YourTourViewState extends State<YourTourView> {
                                     ),
                                   );
                                   if (picked != null) {
-                                    toDateController.text =
-                                        DateFormat('yyyy-MM-dd').format(picked);
+                                    toDateController.text = DateFormat(
+                                      'yyyy-MM-dd',
+                                    ).format(picked);
                                     setState(() {});
                                   }
                                 },
@@ -793,6 +795,7 @@ class _YourTourViewState extends State<YourTourView> {
                             tourId: tourData.id!,
                             tourStatus: tourData.propertyScheduleStatus.name,
                             propertyId: tourData.propertyId,
+                            imagePath: tourData.property?.thumbnailImage,
                           ),
                     ),
                   );

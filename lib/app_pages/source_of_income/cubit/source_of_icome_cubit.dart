@@ -2,10 +2,10 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_income_state.dart';
-import 'package:rypm_app/app_pages/source_of_income/source_of_income_view.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/app_pages/source_of_income/cubit/source_of_income_state.dart';
+import 'package:revun/app_pages/source_of_income/source_of_income_view.dart';
+import 'package:revun/utils/constants.dart';
 
 import '../../../api/base_service.dart';
 import '../../../common_widget/app_common_bullet_dialog.dart';

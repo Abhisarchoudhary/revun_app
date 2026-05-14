@@ -1,4 +1,4 @@
-import 'package:rypm_app/models/rental_preferences_model.dart';
+import 'package:revun/models/rental_preferences_model.dart';
 
 class RentalPreferencesState {
   // API response data
