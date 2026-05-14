@@ -310,7 +310,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         videoType: VideoType.network,
         // width: double.infinity,
         // height: 222.0,
-        autoPlay: false,
+        autoPlay: true,
         looping: true,
         showControls: true,
         allowFullScreen: true,

@@ -15,6 +15,7 @@ import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
+import 'package:revun/app_pages/photos_and_videos/photos_and_videos_view.dart';
 import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
 import 'package:revun/app_pages/property_details/owner_profile_view.dart';
 import 'package:revun/app_pages/property_details/owner_properties_page.dart';
@@ -57,14 +58,12 @@ class PropertyDetailsView extends StatefulWidget {
   final Tour? isShowReserveDetails;
   final String propertyId;
   final bool showBottomBar;
-  final bool showReserveOnly;
 
   const PropertyDetailsView({
     super.key,
     this.isShowReserveDetails,
     required this.propertyId,
     required this.showBottomBar,
-    required this.showReserveOnly,
   });
 
   @override
@@ -145,6 +144,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                 final propertyImageUrls =
                     state.propertyDetailsModel?.data?.imageUrls ??
                     const <String>[];
+
                 final attachmentCounts =
                     state.propertyDetailsModel?.data?.attachmentCounts;
                 final imageCount =
@@ -284,11 +284,20 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   ],
                           flexibleSpace: FlexibleSpaceBar(
                             background: InkWell(
-                              onTap:
-                                  () => NavigationService.navigateTo(
-                                    AppRoutes.photosAndVideosView,
-                                    arguments: {'imageUrls': propertyImageUrls},
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder:
+                                        (_) => PhotosAndVideosView(
+                                          attachments:
+                                              state
+                                                  .propertyDetailsModel
+                                                  ?.data
+                                                  ?.propertyAttachments,
+                                        ),
                                   ),
+                                );
+                              },
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
@@ -410,7 +419,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   Widget _buildDetailsSection(BuildContext context, PropertyDetailsData? data) {
-    final addressLine1 = data?.address ?? '';
+    final addressLine1 = data?.streetAddress ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1833,7 +1842,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => AgentProfileScreen()),
+          MaterialPageRoute(
+            builder:
+                (context) => AgentProfileScreen(
+                  agentName: "Mark A",
+                  agentId: "41be36a9-4faf-497f-a219-a89e0a78b9d7",
+                ),
+          ),
         );
       },
       child: Column(
@@ -2349,10 +2364,18 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
+    final bool showReserveOnly =
+        context
+            .watch<PropertyDetailCubit>()
+            .state
+            .propertyDetailsModel
+            ?.data
+            ?.tourScheduled !=
+        null;
     final bool hideFirst =
-        widget.showReserveOnly && widget.isShowReserveDetails != null;
+        showReserveOnly && widget.isShowReserveDetails != null;
     final bool hideSecond =
-        widget.showReserveOnly && widget.isShowReserveDetails == null;
+        showReserveOnly && widget.isShowReserveDetails == null;
 
     return Stack(
       children: [
@@ -2391,144 +2414,90 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (!hideFirst)
-                  Expanded(
-                    child: AppCommonButtonContainer(
-                      height: 50.h,
-                      text:
-                          widget.isShowReserveDetails != null
-                              ? 'Cancel'
-                              : 'Reserve',
-                      backgroundColor: Colors.transparent,
-                      borderRadius: const BorderRadius.all(Radius.circular(16)),
-                      // padding: EdgeInsets.symmetric(
-                      //   horizontal: widget.isShowReserveDetails != null ? 16.w : 14.w,
-                      // ),
-                      fontStyle: AppTextStyleSU.semiBold18(
-                        AppColors.textWhiteColor,
-                      ),
-                      onPressed: () {
-                        if (widget.isShowReserveDetails != null) {
-                          showDialog(
-                            context: NavigationService.context,
-                            builder:
-                                (context) => CancelShowingDialog(
-                                  rescheduleTap:
-                                      () => NavigationService.navigateTo(
-                                        AppRoutes.scheduleTourView,
-                                        arguments: ScheduleTourArguments(
-                                          propertyId: widget.propertyId,
-                                        ),
-                                      ),
-                                  cancelAnywayTap: () {
-                                    //TODO: we need to manage this after calling api
-                                    NavigationService.goBack;
-                                    showDialog(
-                                      context: NavigationService.context,
-                                      builder:
-                                          (
-                                            dialogContext,
-                                          ) => CancelConfirmDialog(
-                                            tour: widget.isShowReserveDetails!,
-                                            firstButtonTap: () {
-                                              if (dialogContext.mounted) {
-                                                Navigator.of(
-                                                  dialogContext,
-                                                ).pop();
-                                                NavigationService.navigateTo(
-                                                  AppRoutes.scheduleTourView,
-                                                  arguments: ScheduleTourArguments(
-                                                    useThreeStep: true,
-                                                    tourId:
-                                                        widget
-                                                            .isShowReserveDetails
-                                                            ?.id,
-                                                    propertyId:
-                                                        widget
-                                                            .isShowReserveDetails
-                                                            ?.propertyId ??
-                                                        staticPropertyID!,
-                                                  ),
-                                                );
-                                              }
-                                            },
-                                            secondButtonTap: () {
-                                              if (dialogContext.mounted) {
-                                                NavigationService.navigateToAndRemoveAll(
-                                                  AppRoutes
-                                                      .bottomNavigationBarView,
-                                                );
-                                              }
-                                            },
+                    Expanded(
+                      child: AppCommonButtonContainer(
+                        height: 50.h,
+                        text:
+                            widget.isShowReserveDetails != null
+                                ? 'Cancel'
+                                : 'Reserve',
+                        backgroundColor: Colors.transparent,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(16),
+                        ),
+                        // padding: EdgeInsets.symmetric(
+                        //   horizontal: widget.isShowReserveDetails != null ? 16.w : 14.w,
+                        // ),
+                        fontStyle: AppTextStyleSU.semiBold18(
+                          AppColors.textWhiteColor,
+                        ),
+                        onPressed: () {
+                          if (widget.isShowReserveDetails != null) {
+                            showDialog(
+                              context: NavigationService.context,
+                              builder:
+                                  (context) => CancelShowingDialog(
+                                    rescheduleTap:
+                                        () => NavigationService.navigateTo(
+                                          AppRoutes.scheduleTourView,
+                                          arguments: ScheduleTourArguments(
+                                            propertyId: widget.propertyId,
                                           ),
-                                    );
-                                  },
-                                ),
-                          );
-                        } else {
-                          if (token == null) {
-                            loginOpeningPage = LoginOpeningPage.propertyDetails;
-                            NavigationService.navigateTo(
-                              AppRoutes.loginView,
-                              arguments: {
-                                "isFromScheduleTour": true,
-                                "openingPage": AppRoutes.propertyDetailsView,
-                              },
+                                        ),
+                                    cancelAnywayTap: () {
+                                      //TODO: we need to manage this after calling api
+                                      NavigationService.goBack;
+                                      showDialog(
+                                        context: NavigationService.context,
+                                        builder:
+                                            (
+                                              dialogContext,
+                                            ) => CancelConfirmDialog(
+                                              tour:
+                                                  widget.isShowReserveDetails!,
+                                              firstButtonTap: () {
+                                                if (dialogContext.mounted) {
+                                                  Navigator.of(
+                                                    dialogContext,
+                                                  ).pop();
+                                                  NavigationService.navigateTo(
+                                                    AppRoutes.scheduleTourView,
+                                                    arguments: ScheduleTourArguments(
+                                                      useThreeStep: true,
+                                                      tourId:
+                                                          widget
+                                                              .isShowReserveDetails
+                                                              ?.id,
+                                                      propertyId:
+                                                          widget
+                                                              .isShowReserveDetails
+                                                              ?.propertyId ??
+                                                          staticPropertyID!,
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                              secondButtonTap: () {
+                                                if (dialogContext.mounted) {
+                                                  NavigationService.navigateToAndRemoveAll(
+                                                    AppRoutes
+                                                        .bottomNavigationBarView,
+                                                  );
+                                                }
+                                              },
+                                            ),
+                                      );
+                                    },
+                                  ),
                             );
                           } else {
-                            final authState = context.read<AuthCubit>().state;
-                            if (authState.userData?.firstName == null ||
-                                authState.userData?.firstName?.isEmpty ==
-                                    true) {
-                              final model = SignUpModel(
-                                firstName: authState.userData?.firstName,
-                                lastName: authState.userData?.lastName,
-                                email: authState.userData?.email,
-                                countryCode: authState.userData?.countryCode,
-                                platform:
-                                    Platform.isAndroid ? 'android' : 'ios',
-                                phoneNumber: authState.userData?.phoneNumber,
-                                authType: /*
-                            authState.userData?.isEmailVerified == true
-                                ? AuthType.signupWithEmail.name
-                                :*/
-                                    AuthType.loginWithMobile.name,
-                                // deviceToken: authState.userData?.fcmToken,
-                              );
-                              context.read<AuthCubit>().init(
-                                args: {
-                                  "isFromScheduleTour": true,
-                                  "openingPage": AppRoutes.propertyDetailsView,
-                                },
-                              );
-                              context.read<AuthCubit>().setSignUpModel(model);
-                              context.read<AuthCubit>().onEmailChanged(
-                                authState.userData?.email ?? '',
-                              );
-                              context.read<AuthCubit>().isVerifiedEmail(
-                                authState.userData!.isEmailVerified!,
-                              );
-                              // if(authState.userData!.isEmailVerified!) {
-                              //   context.read<AuthCubit>().signupWithEmail();
-                              // }
-                              // if(authState.userData!.isPhoneVerified!) {
-                              //   context.read<AuthCubit>().loginWithMobile();
-                              // }
-                              context.read<AuthCubit>().onPhoneChanged(
-                                authState.userData?.phoneNumber ?? '',
-                                isButtonEnabled:
-                                    !authState.userData!.isPhoneVerified!,
-                                showError: '',
-                                countryCode:
-                                    authState.userData?.countryCode ?? '+1',
-                                countryISOCode:
-                                    authState.userData?.countryISOCode ?? 'CA',
-                              );
-                              context.read<AuthCubit>().isVerifiedPhone(
-                                authState.userData!.isPhoneVerified!,
-                              );
+                            if (token == null) {
+                              loginOpeningPage =
+                                  LoginOpeningPage.propertyDetails;
                               NavigationService.navigateTo(
-                                AppRoutes.signUpView,
+                                AppRoutes.loginView,
                                 arguments: {
+                                  "isFromScheduleTour": true,
                                   "openingPage": AppRoutes.propertyDetailsView,
                                 },
                               );
@@ -2546,13 +2515,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                       Platform.isAndroid ? 'android' : 'ios',
                                   phoneNumber: authState.userData?.phoneNumber,
                                   authType: /*
-                              authState.userData?.isEmailVerified == true
-                                  ? AuthType.signupWithEmail.name
-                                  :*/
+                            authState.userData?.isEmailVerified == true
+                                ? AuthType.signupWithEmail.name
+                                :*/
                                       AuthType.loginWithMobile.name,
                                   // deviceToken: authState.userData?.fcmToken,
                                 );
-                                log("model ==> ${model.toJson()}");
                                 context.read<AuthCubit>().init(
                                   args: {
                                     "isFromScheduleTour": true,
@@ -2595,73 +2563,142 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   },
                                 );
                               } else {
-                                NavigationService.navigateTo(
-                                  AppRoutes.reserveRoleSelectionView,
-                                );
-                                // context.read<TenantInformationCubit>().init();
-                                // Navigator.push(
-                                //   context,
-                                //   MaterialPageRoute(
-                                //     builder: (context) => AddTenantInformation(),
-                                //   ),
-                                // );
+                                final authState =
+                                    context.read<AuthCubit>().state;
+                                if (authState.userData?.firstName == null ||
+                                    authState.userData?.firstName?.isEmpty ==
+                                        true) {
+                                  final model = SignUpModel(
+                                    firstName: authState.userData?.firstName,
+                                    lastName: authState.userData?.lastName,
+                                    email: authState.userData?.email,
+                                    countryCode:
+                                        authState.userData?.countryCode,
+                                    platform:
+                                        Platform.isAndroid ? 'android' : 'ios',
+                                    phoneNumber:
+                                        authState.userData?.phoneNumber,
+                                    authType: /*
+                              authState.userData?.isEmailVerified == true
+                                  ? AuthType.signupWithEmail.name
+                                  :*/
+                                        AuthType.loginWithMobile.name,
+                                    // deviceToken: authState.userData?.fcmToken,
+                                  );
+                                  log("model ==> ${model.toJson()}");
+                                  context.read<AuthCubit>().init(
+                                    args: {
+                                      "isFromScheduleTour": true,
+                                      "openingPage":
+                                          AppRoutes.propertyDetailsView,
+                                    },
+                                  );
+                                  context.read<AuthCubit>().setSignUpModel(
+                                    model,
+                                  );
+                                  context.read<AuthCubit>().onEmailChanged(
+                                    authState.userData?.email ?? '',
+                                  );
+                                  context.read<AuthCubit>().isVerifiedEmail(
+                                    authState.userData!.isEmailVerified!,
+                                  );
+                                  // if(authState.userData!.isEmailVerified!) {
+                                  //   context.read<AuthCubit>().signupWithEmail();
+                                  // }
+                                  // if(authState.userData!.isPhoneVerified!) {
+                                  //   context.read<AuthCubit>().loginWithMobile();
+                                  // }
+                                  context.read<AuthCubit>().onPhoneChanged(
+                                    authState.userData?.phoneNumber ?? '',
+                                    isButtonEnabled:
+                                        !authState.userData!.isPhoneVerified!,
+                                    showError: '',
+                                    countryCode:
+                                        authState.userData?.countryCode ?? '+1',
+                                    countryISOCode:
+                                        authState.userData?.countryISOCode ??
+                                        'CA',
+                                  );
+                                  context.read<AuthCubit>().isVerifiedPhone(
+                                    authState.userData!.isPhoneVerified!,
+                                  );
+                                  NavigationService.navigateTo(
+                                    AppRoutes.signUpView,
+                                    arguments: {
+                                      "openingPage":
+                                          AppRoutes.propertyDetailsView,
+                                    },
+                                  );
+                                } else {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.reserveRoleSelectionView,
+                                  );
+                                  // context.read<TenantInformationCubit>().init();
+                                  // Navigator.push(
+                                  //   context,
+                                  //   MaterialPageRoute(
+                                  //     builder: (context) => AddTenantInformation(),
+                                  //   ),
+                                  // );
+                                }
                               }
                             }
+                            // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
                           }
-                          // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
-                        }
-                      },
-                      borderWidth: 1.5,
-                      borderColor: AppColors.textWhiteColor,
+                        },
+                        borderWidth: 1.5,
+                        borderColor: AppColors.textWhiteColor,
+                      ),
                     ),
-                  ),
                   if (!hideFirst && !hideSecond) 15.horizontalSpace,
                   if (!hideSecond)
-                  Expanded(
-                    child: AppCommonButtonContainer(
-                      height: 50.h,
-                      text:
-                          widget.isShowReserveDetails != null
-                              ? 'Reserve'
-                              : 'Schedule Tour',
-                      backgroundColor: AppColors.newPrimaryColor,
-                      borderRadius: const BorderRadius.all(Radius.circular(16)),
-                      fontStyle: AppTextStyleSU.semiBold18(
-                        AppColors.textWhiteColor,
-                      ),
-                      onPressed: () {
-                        if (widget.isShowReserveDetails != null) {
-                          if (isUserFaceVerified) {
-                            showDialog(
-                              context: context,
-                              builder:
-                                  (context) => TourConfirmDialogWidget(
-                                    tour: widget.isShowReserveDetails,
-                                  ),
-                            );
-                            // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+                    Expanded(
+                      child: AppCommonButtonContainer(
+                        height: 50.h,
+                        text:
+                            widget.isShowReserveDetails != null
+                                ? 'Reserve'
+                                : 'Schedule Tour',
+                        backgroundColor: AppColors.newPrimaryColor,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(16),
+                        ),
+                        fontStyle: AppTextStyleSU.semiBold18(
+                          AppColors.textWhiteColor,
+                        ),
+                        onPressed: () {
+                          if (widget.isShowReserveDetails != null) {
+                            if (isUserFaceVerified) {
+                              showDialog(
+                                context: context,
+                                builder:
+                                    (context) => TourConfirmDialogWidget(
+                                      tour: widget.isShowReserveDetails,
+                                    ),
+                              );
+                              // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+                            } else {
+                              showDialog(
+                                context: NavigationService.context,
+                                builder:
+                                    (context) => VerifyIdentityDialogWidget(
+                                      isFromPropertyDetails: true,
+                                    ),
+                              );
+                            }
                           } else {
-                            showDialog(
-                              context: NavigationService.context,
-                              builder:
-                                  (context) => VerifyIdentityDialogWidget(
-                                    isFromPropertyDetails: true,
-                                  ),
+                            NavigationService.navigateTo(
+                              AppRoutes.scheduleTourView,
+                              arguments: ScheduleTourArguments(
+                                propertyId: widget.propertyId,
+                              ),
                             );
                           }
-                        } else {
-                          NavigationService.navigateTo(
-                            AppRoutes.scheduleTourView,
-                            arguments: ScheduleTourArguments(
-                              propertyId: widget.propertyId,
-                            ),
-                          );
-                        }
-                      },
-                      borderWidth: 1.5,
-                      borderColor: AppColors.newPrimaryColor,
+                        },
+                        borderWidth: 1.5,
+                        borderColor: AppColors.newPrimaryColor,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -2718,6 +2755,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         data?.createdAt != null
             ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
             : 'May 13, 2026';
+    final daysOnMarketText = () {
+      if (data?.createdAt == null) return '-';
+      final diff = DateTime.now().difference(data!.createdAt!).inDays;
+      final days = diff < 0 ? 0 : diff;
+      return days == 1 ? '1 day' : '$days days';
+    }();
     final taxText = data?.tax != null ? '${data!.tax}' : '-';
 
     final keyFactsSections = [
@@ -2731,7 +2774,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "MLS Listing ID",
-            subTitle: pick(data?.mlsListingId, '-'),
+            subTitle: pick(data?.mlsListingId, 'C8472193'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2741,7 +2784,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Days on Market",
-            subTitle: '12 days',
+            subTitle: daysOnMarketText,
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2768,7 +2811,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           FeatureItem(
             title: "Address",
             subTitle: pick(
-              data?.address,
+              data?.streetAddress,
               '422 Cherry Street, Toronto, ON M5A 4T3',
             ),
             iconPath: ImagePath.addressIcon,

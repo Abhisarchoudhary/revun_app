@@ -486,7 +486,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                   MaterialPageRoute(
                                     builder:
                                         (context) => OwnerProfileScreen(
-                                          ownerName: "Matelda Yousef",
+                                          ownerName: "Mark A",
                                           ownerId:
                                               "41be36a9-4faf-497f-a219-a89e0a78b9d7",
                                         ),
@@ -522,7 +522,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             ),
                             16.horizontalSpace,
                             Text(
-                              "Matelda Yousef",
+                              "Mark A",
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryColor,
                               ),

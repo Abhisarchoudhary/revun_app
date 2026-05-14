@@ -922,7 +922,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
           onTap:
               () => NavigationService.navigateTo(
                 AppRoutes.propertyDetailsView,
-                arguments: {'id': widget.propertyId, 'showReserveOnly': true},
+                arguments: {'id': widget.propertyId},
               ),
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 16.0),

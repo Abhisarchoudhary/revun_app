@@ -520,7 +520,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                   (context) => AgentProfileScreen(
                                     agentId:
                                         "41be36a9-4faf-497f-a219-a89e0a78b9d7",
-                                    agentName: "Matelda Yousef",
+                                    agentName: "Mark A",
                                   ),
                             ),
                           );
@@ -560,7 +560,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         children: [
                           22.verticalSpace,
                           Text(
-                            "Matelda Yousef",
+                            "Mark A",
                             style: AppTextStyleSU.semiBold20(
                               AppColors.primaryColor,
                             ),

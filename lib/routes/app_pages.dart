@@ -492,15 +492,11 @@ abstract class AppPages {
         final args = settings.arguments as Map<String, dynamic>?;
         String? id = staticPropertyID;
         bool showBottomBar = true;
-        bool showReserveOnly = false;
         if (args?.containsKey("id") == true) {
           id = args?['id'];
         }
         if (args?.containsKey("showBottomBar") == true) {
           showBottomBar = args?['showBottomBar'] ?? true;
-        }
-        if (args?.containsKey("showReserveOnly") == true) {
-          showReserveOnly = args?['showReserveOnly'] ?? true;
         }
         // if (args?.containsKey("scheduled") == true) {
         final scheduled = args?['scheduled'];
@@ -511,7 +507,6 @@ abstract class AppPages {
                 isShowReserveDetails: scheduled as Tour?,
                 propertyId: id ?? '',
                 showBottomBar: showBottomBar,
-                showReserveOnly: showReserveOnly,
               ),
           settings: settings,
         );
