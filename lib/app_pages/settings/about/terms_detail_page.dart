@@ -1,4 +1,4 @@
-import 'package:rypm_app/common_widget/common_content_page.dart';
+import 'package:revun/common_widget/common_content_page.dart';
 import 'package:flutter/material.dart';
 
 class TermsOfUseScreen extends StatelessWidget {
