@@ -305,8 +305,8 @@ Widget _buildToggleItem({
           child: Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: Colors.white,
-            activeTrackColor: AppColors.primaryColor,
+            activeThumbColor: AppColors.newPrimaryColor,
+            activeTrackColor: AppColors.primaryBlurColor,
             inactiveThumbColor: Colors.white,
             inactiveTrackColor: Colors.grey.shade300,
             trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
@@ -314,7 +314,7 @@ Widget _buildToggleItem({
               if (states.contains(WidgetState.selected)) {
                 return const Icon(
                   Icons.check,
-                  color: AppColors.primaryColor,
+                  color: AppColors.textWhiteColor,
                   size: 16,
                 );
               }

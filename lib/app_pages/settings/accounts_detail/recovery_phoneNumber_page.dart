@@ -77,22 +77,21 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
 
     if (!hasPassword) {
       navigator.push(
-        MaterialPageRoute(
-          builder: (_) => const ChangePasswordScreen(),
-        ),
+        MaterialPageRoute(builder: (_) => const ChangePasswordScreen()),
       );
       return;
     }
 
     navigator.push(
       MaterialPageRoute(
-        builder: (_) => AuthenticationScreen(
-          title: 'Verification',
-          onPasswordVerified: () async {
-            navigator.pop(); // Close AuthenticationScreen
-            await cubit.toggleRecoveryPhone(false);
-          },
-        ),
+        builder:
+            (_) => AuthenticationScreen(
+              title: 'Verification',
+              onPasswordVerified: () async {
+                navigator.pop(); // Close AuthenticationScreen
+                await cubit.toggleRecoveryPhone(false);
+              },
+            ),
       ),
     );
   }
@@ -266,8 +265,8 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                                 .whenComplete(() {});
                           }
                         },
-                        activeThumbColor: Colors.white,
-                        activeTrackColor: AppColors.primaryColor,
+                        activeThumbColor: AppColors.newPrimaryColor,
+                        activeTrackColor: AppColors.primaryBlurColor,
                         inactiveThumbColor: Colors.white,
                         inactiveTrackColor: AppColors.lightGrayBorderColor,
                         trackOutlineColor: WidgetStateProperty.all(
@@ -279,11 +278,15 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                           if (states.contains(WidgetState.selected)) {
                             return const Icon(
                               Icons.check,
-                              color: AppColors.primaryColor,
+                              color: AppColors.textWhiteColor,
                               size: 12,
                             );
                           }
-                          return const Icon(Icons.circle, color: Colors.transparent, size: 16);
+                          return const Icon(
+                            Icons.circle,
+                            color: Colors.transparent,
+                            size: 16,
+                          );
                         }),
                       ),
                     ],
@@ -582,7 +585,9 @@ void showRemoveRecoveryPhoneDialog(
               Text(
                 'Remove recovery phone number?',
                 textAlign: TextAlign.center,
-                style: AppTextStyleSU.semiBold20(AppColors.primaryColor).copyWith(height: 1.4),
+                style: AppTextStyleSU.semiBold20(
+                  AppColors.primaryColor,
+                ).copyWith(height: 1.4),
               ),
               // const SizedBox(height: 16),
               // Text(

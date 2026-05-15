@@ -157,109 +157,137 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           SafeArea(
             top: false,
             child: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // --- New Password ---
-                  Text(
-                    'New Password',
-                    style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                  ),
-                  8.verticalSpace,
-                  _buildPasswordField(
-                    controller: _newPassCtrl,
-                    obscure: _obscureNew,
-                    onToggle: () => setState(() => _obscureNew = !_obscureNew),
-                    focusNode: _newPassFocusNode,
-                    textInputAction: TextInputAction.next,
-                    onSubmitted: (_) {
-                      FocusScope.of(context).requestFocus(_confirmPassFocusNode);
-                    },
-                  ),
-
-                  12.verticalSpace,
-
-                  // --- VALIDATION WRAP ---
-                  // Items flow naturally to the next line
-                  Wrap(
-                    spacing: 12.0, // Horizontal gap
-                    runSpacing: 8.0, // Vertical gap
-                    children: [
-                      _buildValidationTag("8-25 Characters only", _lengthValid),
-                      _buildValidationTag("1 Number", _numberValid),
-                      _buildValidationTag("1 Uppercase", _upperValid),
-                      _buildValidationTag("Special character", _specialValid),
-                      _buildValidationTag("No space", _noSpaceValid),
-                      _buildValidationTag("1 Lowercase", _lowerValid),
-                    ],
-                  ),
-
-                  24.verticalSpace,
-
-                  // --- Confirm Password ---
-                  Text(
-                    'Confirm Password',
-                    style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                  ),
-                  8.verticalSpace,
-                  _buildPasswordField(
-                    controller: _confirmPassCtrl,
-                    obscure: _obscureConfirm,
-                    onToggle:
-                        () =>
-                            setState(() => _obscureConfirm = !_obscureConfirm),
-                    focusNode: _confirmPassFocusNode,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _submit(),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          Padding(
-            padding: EdgeInsets.all(24.w),
-            child: SizedBox(
-              width: double.infinity,
-              height: 52.h,
-              child: ElevatedButton(
-                onPressed: _isFormValid && !_isSubmitting ? _submit : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryColor,
-                  disabledBackgroundColor: AppColors.lightGrayBorderColor,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                ),
-                child:
-                    _isSubmitting
-                        ? SizedBox(
-                          width: 20.w,
-                          height: 20.w,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              AppColors.textWhiteColor,
-                            ),
-                          ),
-                        )
-                        : Text(
-                          'Set new password',
-                          style: AppTextStyleSU.semiBold16(
-                            _isFormValid
-                                ? AppColors.textWhiteColor
-                                : AppColors.buttonDisabledColor,
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 30.h,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // --- New Password ---
+                        Text(
+                          'New Password',
+                          style: AppTextStyleSU.regular16(
+                            AppColors.subTextColor2,
                           ),
                         ),
-              ),
-            ),
-          ),
-        ],
+                        8.verticalSpace,
+                        _buildPasswordField(
+                          controller: _newPassCtrl,
+                          obscure: _obscureNew,
+                          onToggle:
+                              () => setState(() => _obscureNew = !_obscureNew),
+                          focusNode: _newPassFocusNode,
+                          textInputAction: TextInputAction.next,
+                          onSubmitted: (_) {
+                            FocusScope.of(
+                              context,
+                            ).requestFocus(_confirmPassFocusNode);
+                          },
+                        ),
+
+                        12.verticalSpace,
+
+                        // --- VALIDATION WRAP ---
+                        // Items flow naturally to the next line
+                        Wrap(
+                          spacing: 12.0, // Horizontal gap
+                          runSpacing: 8.0, // Vertical gap
+                          children: [
+                            _buildValidationTag(
+                              "8-25 Characters only",
+                              _lengthValid,
+                            ),
+                            _buildValidationTag("1 Number", _numberValid),
+                            _buildValidationTag("1 Uppercase", _upperValid),
+                            _buildValidationTag(
+                              "Special character",
+                              _specialValid,
+                            ),
+                            _buildValidationTag("No space", _noSpaceValid),
+                            _buildValidationTag("1 Lowercase", _lowerValid),
+                          ],
+                        ),
+
+                        24.verticalSpace,
+
+                        // --- Confirm Password ---
+                        Text(
+                          'Confirm Password',
+                          style: AppTextStyleSU.regular16(
+                            AppColors.subTextColor2,
+                          ),
+                        ),
+                        8.verticalSpace,
+                        _buildPasswordField(
+                          controller: _confirmPassCtrl,
+                          obscure: _obscureConfirm,
+                          onToggle:
+                              () => setState(
+                                () => _obscureConfirm = !_obscureConfirm,
+                              ),
+                          focusNode: _confirmPassFocusNode,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => _submit(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                if (_isKeyboardVisible)
+                  KeyboardToolbar(
+                    focusNodes: [_newPassFocusNode, _confirmPassFocusNode],
+                    onDone: () {
+                      if (_isFormValid && !_isSubmitting) _submit();
+                    },
+                  )
+                else
+                  Padding(
+                    padding: EdgeInsets.all(24.w),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 52.h,
+                      child: ElevatedButton(
+                        onPressed:
+                            _isFormValid && !_isSubmitting ? _submit : null,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.newPrimaryColor,
+                          disabledBackgroundColor:
+                              AppColors.lightGrayBorderColor,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                        ),
+
+                        child:
+                            _isSubmitting
+                                ? SizedBox(
+                                  width: 20.w,
+                                  height: 20.w,
+                                  child: const CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColors.textWhiteColor,
+                                    ),
+                                  ),
+                                )
+                                : Text(
+                                  'Set new password',
+                                  style: AppTextStyleSU.semiBold16(
+                                    _isFormValid
+                                        ? AppColors.textWhiteColor
+                                        : AppColors.buttonDisabledColor,
+                                  ),
+                                ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
           if (_isKeyboardVisible)

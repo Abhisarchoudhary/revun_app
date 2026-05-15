@@ -1507,7 +1507,9 @@ abstract class AppPages {
         );
       case AppRoutes.privacyDetailPage:
         return MaterialPageRoute(
-          builder: (_) => PrivacyCookiesScreen(),
+          builder: (_) => PrivacyCookiesScreen(
+            sectionTitle: settings.arguments as String?,
+          ),
           settings: settings,
         );
       case AppRoutes.termsDetailPage:

@@ -22,11 +22,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
   bool _hasInitialized = false;
 
   static final _qualityOptions = [
-    SelectionOption(
-      id: 'standard',
-      title: 'Standard (default)',
-      subtitle: '',
-    ),
+    SelectionOption(id: 'standard', title: 'Standard (default)', subtitle: ''),
     SelectionOption(
       id: 'hd',
       title: 'HD quality',
@@ -87,7 +83,8 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 _buildNavItem(
                   context,
                   title: 'Media Upload quality',
-                  currentValue: uploadQuality == 'hd' ? 'HD quality' : 'Standard',
+                  currentValue:
+                      uploadQuality == 'hd' ? 'HD quality' : 'Standard',
                   headingText:
                       'Upload quality settings apply to the image, audio and video files only.',
                   options: _qualityOptions,
@@ -106,9 +103,9 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                   options: _qualityOptions,
                   initialSelectionId: downloadQuality,
                   onSelectionChanged: (id) {
-                    context
-                        .read<MediaSettingsCubit>()
-                        .updateDownloadQuality(id);
+                    context.read<MediaSettingsCubit>().updateDownloadQuality(
+                      id,
+                    );
                   },
                 ),
                 10.verticalSpace,
@@ -127,8 +124,9 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
                 _buildAutoDownloadNavItem(
                   context,
                   title: 'Over mobile data',
-                  currentValue:
-                      _formatAutoDownloadSummary(s?.autoDownloadMobileData),
+                  currentValue: _formatAutoDownloadSummary(
+                    s?.autoDownloadMobileData,
+                  ),
                   isWifi: false,
                 ),
                 _buildAutoDownloadNavItem(
@@ -161,7 +159,7 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
       padding: const EdgeInsets.only(top: 20, bottom: 10),
       child: Text(
         title,
-        style: AppTextStyleSU.bold14(AppColors.subTextColor2),
+        style: AppTextStyleSU.semiBold14(AppColors.subTextColor2),
       ),
     );
   }
@@ -182,13 +180,14 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => GenericSelectionScreen(
-                headingText: headingText,
-                pageTitle: title,
-                options: options,
-                initialSelectionId: initialSelectionId,
-                onSelectionChanged: onSelectionChanged,
-              ),
+              builder:
+                  (context) => GenericSelectionScreen(
+                    headingText: headingText,
+                    pageTitle: title,
+                    options: options,
+                    initialSelectionId: initialSelectionId,
+                    onSelectionChanged: onSelectionChanged,
+                  ),
             ),
           );
         },
@@ -233,9 +232,8 @@ class _MediaSettingPageState extends State<MediaSettingPage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => MediaAutoDownloadOptionsPage(
-                isWifi: isWifi,
-              ),
+              builder:
+                  (context) => MediaAutoDownloadOptionsPage(isWifi: isWifi),
             ),
           );
         },
@@ -290,8 +288,9 @@ Widget _buildToggleItem({
               8.verticalSpace,
               Text(
                 subtitle,
-                style: AppTextStyleSU.regular14(AppColors.subTextColor2)
-                    .copyWith(height: 1.4),
+                style: AppTextStyleSU.regular14(
+                  AppColors.subTextColor2,
+                ).copyWith(height: 1.4),
               ),
             ],
           ),
@@ -302,8 +301,8 @@ Widget _buildToggleItem({
           child: Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: Colors.white,
-            activeTrackColor: AppColors.primaryColor,
+            activeThumbColor: AppColors.newPrimaryColor,
+            activeTrackColor: AppColors.primaryBlurColor,
             inactiveThumbColor: Colors.white,
             inactiveTrackColor: Colors.grey.shade300,
             trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
@@ -311,11 +310,15 @@ Widget _buildToggleItem({
               if (states.contains(WidgetState.selected)) {
                 return const Icon(
                   Icons.check,
-                  color: AppColors.primaryColor,
+                  color: AppColors.textWhiteColor,
                   size: 16,
                 );
               }
-              return const Icon(Icons.circle, color: Colors.transparent, size: 16);
+              return const Icon(
+                Icons.circle,
+                color: Colors.transparent,
+                size: 16,
+              );
             }),
           ),
         ),

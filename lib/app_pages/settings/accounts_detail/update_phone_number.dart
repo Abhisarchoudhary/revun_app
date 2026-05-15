@@ -370,34 +370,40 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
               },
             ),
             Spacer(),
-            BlocBuilder<AccountDetailCubit, AccountDetailState>(
-              builder: (context, state) {
-                final isActive =
-                    isRecovery
-                        ? state.isRecoveryPhoneButtonEnabled
-                        : state.isPhoneButtonEnabled;
-                final verifiedPassword = widget.verifiedPassword;
-                final canContinue =
-                    isRecovery
-                        ? isActive
-                        : (isActive && verifiedPassword != null);
-                return SizedBox(
-                  width: double.infinity,
-                  height: 50.h,
-                  child: AppCommonButton(
-                    text: 'Continue',
-                    elevation: 0,
-                    onPressed: _onContinuePressed,
-                    isDisabled: !canContinue,
-                    backgroundColor: AppColors.primaryColor,
-                    disabledBackgroundColor: AppColors.disableButtonColor,
-                    borderRadius: BorderRadius.circular(16),
-                    borderColor: AppColors.lightGrayBorderColor,
-                    isLoading: state.isSendOtpLoading,
-                  ),
-                );
-              },
-            ),
+            if (_isKeyboardVisible)
+              KeyboardToolbar(
+                focusNodes: [phoneFocusNode],
+                onDone: _onContinuePressed,
+              )
+            else
+              BlocBuilder<AccountDetailCubit, AccountDetailState>(
+                builder: (context, state) {
+                  final isActive =
+                      isRecovery
+                          ? state.isRecoveryPhoneButtonEnabled
+                          : state.isPhoneButtonEnabled;
+                  final verifiedPassword = widget.verifiedPassword;
+                  final canContinue =
+                      isRecovery
+                          ? isActive
+                          : (isActive && verifiedPassword != null);
+                  return SizedBox(
+                    width: double.infinity,
+                    height: 50.h,
+                    child: AppCommonButton(
+                      text: 'Continue',
+                      elevation: 0,
+                      onPressed: _onContinuePressed,
+                      isDisabled: !canContinue,
+                      backgroundColor: AppColors.newPrimaryColor,
+                      disabledBackgroundColor: AppColors.disableButtonColor,
+                      borderRadius: BorderRadius.circular(16),
+                      borderColor: AppColors.lightGrayBorderColor,
+                      isLoading: state.isSendOtpLoading,
+                    ),
+                  );
+                },
+              ),
           ],
         ),
           ),

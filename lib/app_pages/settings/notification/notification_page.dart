@@ -504,8 +504,8 @@ class _NotificationPageState extends State<NotificationPage> {
         value: value,
         onChanged: onChanged,
         // Colors
-        activeThumbColor: Colors.white, // The Thumb color when ON
-        activeTrackColor: _navyBlue, // The Track color when ON
+        activeThumbColor: AppColors.newPrimaryColor,
+        activeTrackColor: AppColors.primaryBlurColor,
         inactiveThumbColor: Colors.white,
         inactiveTrackColor: Colors.grey.shade300,
         // Remove the border outline
@@ -515,7 +515,7 @@ class _NotificationPageState extends State<NotificationPage> {
         trackOutlineWidth: WidgetStateProperty.all(0),
         thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
           if (states.contains(WidgetState.selected)) {
-            return Icon(Icons.check, color: _navyBlue, size: 16);
+            return Icon(Icons.check, color: AppColors.textWhiteColor, size: 16);
           }
           return const Icon(Icons.circle, color: Colors.transparent, size: 16);
         }),

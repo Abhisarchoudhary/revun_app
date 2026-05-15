@@ -55,6 +55,7 @@ class AppColors {
   static const Color primaryText = Color(0xFF001D3D);
 
   static const Color newPrimaryColor = Color(0xFF176FEB);
+  static const Color primaryBlurColor = Color(0xFFD6E5FB);
 
   static const Color lightText = Color(0xFF99A1AF);
   static const Color secondaryText = Color(0xFF727B8C);
