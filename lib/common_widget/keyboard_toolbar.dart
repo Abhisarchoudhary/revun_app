@@ -35,6 +35,19 @@ class KeyboardToolbar extends StatefulWidget {
   /// (Done-only mode) and shown otherwise.
   final bool? showSkip;
 
+  /// Optional override for Skip/Next advance behavior. Called with the
+  /// current focus index when not on the last field. When provided, the
+  /// toolbar will NOT internally call `requestFocus` on the next node —
+  /// the caller is responsible for advancing focus (useful when fields
+  /// are rendered conditionally, e.g. one-at-a-time edit mode).
+  final void Function(int currentIndex)? onAdvance;
+
+  /// Optional explicit current index. When provided, overrides the
+  /// internal focus-tracking — useful when the consumer manages edit
+  /// state directly (e.g. one-at-a-time edit mode where focus changes
+  /// may race with rebuilds).
+  final int? currentIndex;
+
   const KeyboardToolbar({
     super.key,
     required this.focusNodes,
@@ -43,6 +56,8 @@ class KeyboardToolbar extends StatefulWidget {
     this.nextLabel = 'Next',
     this.doneLabel = 'Done',
     this.showSkip,
+    this.onAdvance,
+    this.currentIndex,
   });
 
   @override
@@ -79,15 +94,18 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
     }
   }
 
-  bool get _isLastField => _currentIndex >= widget.focusNodes.length - 1;
+  int get _effectiveIndex => widget.currentIndex ?? _currentIndex;
+
+  bool get _isLastField => _effectiveIndex >= widget.focusNodes.length - 1;
 
   void _onSkip() {
     if (_isLastField) {
       _dismissKeyboard();
       widget.onDone?.call();
+    } else if (widget.onAdvance != null) {
+      widget.onAdvance!(_effectiveIndex);
     } else {
-      // Skip to the next field
-      final nextIndex = _currentIndex + 1;
+      final nextIndex = _effectiveIndex + 1;
       if (nextIndex < widget.focusNodes.length) {
         widget.focusNodes[nextIndex].requestFocus();
       }
@@ -98,8 +116,10 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
     if (_isLastField) {
       _dismissKeyboard();
       widget.onDone?.call();
+    } else if (widget.onAdvance != null) {
+      widget.onAdvance!(_effectiveIndex);
     } else {
-      final nextIndex = _currentIndex + 1;
+      final nextIndex = _effectiveIndex + 1;
       if (nextIndex < widget.focusNodes.length) {
         widget.focusNodes[nextIndex].requestFocus();
       }
@@ -127,7 +147,8 @@ class _KeyboardToolbarState extends State<KeyboardToolbar> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          if (widget.showSkip ?? widget.focusNodes.length > 1)
+          if ((widget.showSkip ?? widget.focusNodes.length > 1) &&
+              !_isLastField)
             GestureDetector(
               onTap: _onSkip,
               child: Padding(

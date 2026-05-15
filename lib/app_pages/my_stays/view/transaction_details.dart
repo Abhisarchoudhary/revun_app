@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -20,6 +21,7 @@ class TransactionDetails extends StatelessWidget {
   final double amount;
   final String paidBy;
   final String paidByAvatar;
+  final String? receivedByLogo;
   final String receivedBy;
   final String paidTo;
   final String paidToAvatar;
@@ -34,6 +36,7 @@ class TransactionDetails extends StatelessWidget {
     this.amount = 1650,
     this.paidBy = "Amelia W",
     this.paidByAvatar = "assets/my_stays/profile1.png",
+    this.receivedByLogo,
     this.receivedBy = "MS Rentals",
     this.paidTo = "John D",
     this.paidToAvatar = "assets/my_stays/profile2.png",
@@ -52,6 +55,67 @@ class TransactionDetails extends StatelessWidget {
   static const Color _paidBlock = Color(0xFFF6FBF7);
   static const Color _errorRed = Color(0xFFEB1C26);
   static const Color _errorBg = Color(0x1AEB1C26);
+
+  Future<void> _showDownloadMenu(BuildContext context) async {
+    final RenderBox button = context.findRenderObject() as RenderBox;
+    final RenderBox overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox;
+    final position = RelativeRect.fromRect(
+      Rect.fromPoints(
+        button.localToGlobal(
+          button.size.bottomLeft(Offset.zero),
+          ancestor: overlay,
+        ),
+        button.localToGlobal(
+          button.size.bottomRight(Offset.zero),
+          ancestor: overlay,
+        ),
+      ),
+      Offset.zero & overlay.size,
+    );
+    final selected = await showMenu<String>(
+      context: context,
+      position: position,
+      color: Colors.white,
+      elevation: 1,
+      constraints: BoxConstraints(maxWidth: 195),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8.r),
+        side: BorderSide(color: AppColors.fieldBorderColor),
+      ),
+      items: [
+        PopupMenuItem<String>(
+          value: 'download',
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.string(
+                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.5 12.5V13.5C17.5 14.9001 17.5 15.6002 17.2275 16.135C16.9878 16.6054 16.6054 16.9878 16.135 17.2275C15.6002 17.5 14.9001 17.5 13.5 17.5H6.5C5.09987 17.5 4.3998 17.5 3.86502 17.2275C3.39462 16.9878 3.01217 16.6054 2.77248 16.135C2.5 15.6002 2.5 14.9001 2.5 13.5V12.5M5.83333 8.33333L10 12.5L14.1667 8.33333M10 12.5V2.5" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                width: 20.w,
+                height: 20.w,
+                colorFilter: ColorFilter.mode(
+                  AppColors.primaryText,
+                  BlendMode.srcIn,
+                ),
+              ),
+              8.horizontalSpace,
+              Text(
+                'Download Receipt',
+                style: AppTextStyleSU.regular16(AppColors.primaryText),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    if (selected == 'download') {
+      ShowAppMessage.showToast('Receipt downloaded');
+    }
+  }
 
   String _money(double v) {
     final fixed = v.toStringAsFixed(2);
@@ -75,13 +139,16 @@ class TransactionDetails extends StatelessWidget {
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 12.w),
-            child: IconButton(
-              onPressed: () {},
-              icon: Icon(
-                Icons.more_vert,
-                color: AppColors.primaryText,
-                size: 24.w,
-              ),
+            child: Builder(
+              builder:
+                  (btnContext) => IconButton(
+                    onPressed: () => _showDownloadMenu(btnContext),
+                    icon: Icon(
+                      Icons.more_vert,
+                      color: AppColors.primaryText,
+                      size: 24.w,
+                    ),
+                  ),
             ),
           ),
         ],
@@ -195,7 +262,12 @@ class TransactionDetails extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 alignment: Alignment.center,
-                child: Image.asset("assets/images/ms_rentals.png"),
+                child:
+                    receivedByLogo?.contains("svg") == true
+                        ? SvgPicture.asset(receivedByLogo ?? "")
+                        : Image.asset(
+                          receivedByLogo ?? "assets/images/ms_rentals.png",
+                        ),
               ),
               8.horizontalSpace,
               Text(
@@ -376,7 +448,13 @@ class TransactionDetails extends StatelessWidget {
             child: Column(
               children: [
                 _timelineStep(
-                  icon: Icons.credit_card,
+                  icon:
+                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.3457 16.1972L16.1747 3.36719M18.6317 11.0552L16.4317 13.2552M14.5547 15.1092L13.5757 16.0882" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
+<path d="M3.175 16.141C2.80249 15.7686 2.50699 15.3265 2.30538 14.8399C2.10377 14.3533 2 13.8317 2 13.305C2 12.7783 2.10377 12.2567 2.30538 11.7701C2.50699 11.2835 2.80249 10.8414 3.175 10.469L10.469 3.175C10.8414 2.80249 11.2835 2.50699 11.7701 2.30538C12.2567 2.10377 12.7783 2 13.305 2C13.8317 2 14.3533 2.10377 14.8399 2.30538C15.3265 2.50699 15.7686 2.80249 16.141 3.175L20.825 7.859C21.1975 8.23139 21.493 8.67351 21.6946 9.16012C21.8962 9.64672 22 10.1683 22 10.695C22 11.2217 21.8962 11.7433 21.6946 12.2299C21.493 12.7165 21.1975 13.1586 20.825 13.531L13.531 20.825C13.1586 21.1975 12.7165 21.493 12.2299 21.6946C11.7433 21.8962 11.2217 22 10.695 22C10.1683 22 9.64672 21.8962 9.16012 21.6946C8.67351 21.493 8.23139 21.1975 7.859 20.825L3.175 16.141Z" stroke="#001D3D" stroke-width="2"/>
+<path d="M4 22H20" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
+</svg>
+''',
                   title: "Paid",
                   time: "9:15 AM",
                   date: "Jan 18, 2026",
@@ -385,7 +463,12 @@ class TransactionDetails extends StatelessWidget {
                   isLast: false,
                 ),
                 _timelineStep(
-                  icon: Icons.access_time,
+                  icon:
+                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2C16.478 2 20.226 4.943 21.5 9H19" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 8V12L14 14M21.955 13C21.985 12.67 22 12.3367 22 12M15 22C15.3401 21.8873 15.6739 21.7565 16 21.608M20.79 17C20.984 16.628 21.1557 16.2433 21.305 15.846M18.192 20.229C18.5373 19.9437 18.863 19.6363 19.169 19.307" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
                   title: "In process",
                   time: "10:24 AM",
                   date: "Jan 18, 2026",
@@ -394,7 +477,13 @@ class TransactionDetails extends StatelessWidget {
                   isLast: false,
                 ),
                 _timelineStep(
-                  icon: Icons.receipt_long_outlined,
+                  icon:
+                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.755 2H7.245C6.086 2 5.507 2 5.039 2.163C4.59793 2.31972 4.19885 2.57586 3.87267 2.91158C3.54649 3.24731 3.30195 3.6536 3.158 4.099C3 4.581 3 5.177 3 6.37V20.374C3 21.232 3.985 21.688 4.608 21.118C4.78279 20.9565 5.01202 20.8668 5.25 20.8668C5.48798 20.8668 5.71721 20.9565 5.892 21.118L6.375 21.56C6.68121 21.8432 7.08293 22.0004 7.5 22.0004C7.91707 22.0004 8.31879 21.8432 8.625 21.56C8.93121 21.2768 9.33293 21.1196 9.75 21.1196C10.1671 21.1196 10.5688 21.2768 10.875 21.56C11.1812 21.8432 11.5829 22.0004 12 22.0004C12.4171 22.0004 12.8188 21.8432 13.125 21.56C13.4312 21.2768 13.8329 21.1196 14.25 21.1196C14.6671 21.1196 15.0688 21.2768 15.375 21.56C15.6812 21.8432 16.0829 22.0004 16.5 22.0004C16.9171 22.0004 17.3188 21.8432 17.625 21.56L18.108 21.118C18.2828 20.9565 18.512 20.8668 18.75 20.8668C18.988 20.8668 19.2172 20.9565 19.392 21.118C20.015 21.688 21 21.232 21 20.374V6.37C21 5.177 21 4.58 20.842 4.1C20.6982 3.65441 20.4537 3.24792 20.1275 2.91202C19.8013 2.57612 19.4022 2.31982 18.961 2.163C18.493 2 17.914 2 16.755 2Z" stroke="white" stroke-width="1.5"/>
+<path d="M9.5 10.4L10.929 12L14.5 8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 15.5H16.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+''',
                   title: "Completed",
                   time: paid ? "11:47 AM" : null,
                   date: paid ? "Jan 19, 2026" : null,
@@ -424,7 +513,7 @@ class TransactionDetails extends StatelessWidget {
   }
 
   Widget _timelineStep({
-    required IconData icon,
+    required String icon,
     required String title,
     String? time,
     String? date,
@@ -459,7 +548,8 @@ class TransactionDetails extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: Icon(icon, size: 22.w, color: iconColor),
+                padding: const EdgeInsets.all(10),
+                child: SvgPicture.string(icon),
               ),
               8.horizontalSpace,
               Expanded(
