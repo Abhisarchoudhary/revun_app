@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
 
 class UtilityItem {
   final String name;
@@ -120,31 +120,42 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
       builder: (context, state) {
         final utilities = state.utilitiesInfoList ?? [];
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
             title: "Utilities info",
             onBackPressed: () => Navigator.pop(context),
           ),
-          body: Column(
+          body: Stack(
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: EdgeInsets.only(left: 16.w, top: 16.h),
-                  child: _buildTitle(),
-                ),
-              ),
-              8.verticalSpace,
-              _buildHeroImageWithOverlay(),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: _buildUtilitiesContent(utilities),
-                ),
+              Column(
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 16.w, top: 16.h),
+                      child: _buildTitle(),
+                    ),
+                  ),
+                  8.verticalSpace,
+                  _buildHeroImageWithOverlay(),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: _buildUtilitiesContent(utilities),
+                    ),
+                  ),
+                  _buildBottomSection(),
+                ],
               ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(focusNodes: _focusNodes.values.toList())
-              else
-                _buildBottomSection(),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: _focusNodes.values.toList(),
+                  ),
+                ),
             ],
           ),
         );

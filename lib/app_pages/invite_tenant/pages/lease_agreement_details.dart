@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class LeaseAgreementDetails extends StatelessWidget {
   const LeaseAgreementDetails({super.key});
@@ -69,22 +69,23 @@ class LeaseAgreementDetails extends StatelessWidget {
                   context,
                   OfferReservationView.route(
                     Offer(
-                      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                       createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
                       moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
                       expiresIn: "19h 59m",
                       status: OfferStatus.pending.getFormattedStatus(),
-                      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                      agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+                      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                       offerAmount: 1650,
                       property: Property(
-                        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-                        name: "Remembrance Road, Brampton, ON L7A 0G1",
-                        address: "Remembrance Road",
-                        latitude: "43.6969828",
-                        longitude: "-79.8499702",
-                        thumbnailImage: null,
-                        city: "Brampton",
+                        id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+                        name: "422 Cherry Street, Toronto, ON M5A 4T3",
+                        address: "422 Cherry Street, Toronto, ON M5A 4T3",
+                        latitude: "43.6494",
+                        longitude: "-79.3551",
+                        thumbnailImage:
+                            "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+                        city: "Toronto",
                         isTaskScheduled: false,
                       ),
                     ),

@@ -17,7 +17,7 @@ class NeedToLoginWidget extends StatelessWidget {
           ),
           24.verticalSpace,
           Text(
-            "Log in to RYPM",
+            "Log in to Revun",
             style: AppTextStyleSU.semiBold18(AppColors.textBlackColor),
           ),
           16.verticalSpace,

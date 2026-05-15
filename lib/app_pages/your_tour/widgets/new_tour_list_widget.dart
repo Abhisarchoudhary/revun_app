@@ -1,27 +1,25 @@
 import 'dart:ui';
 
-import 'package:blur/blur.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/app_common_outline_button.dart';
-import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
-import 'package:rypm_app/config/static_function.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:revun/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
+import 'package:revun/app_pages/your_tour/widgets/tour_status_label.dart';
+import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_common_outline_button.dart';
+import 'package:revun/common_widget/cancel_showing_dialog.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class NewTourListWidget extends StatelessWidget {
   final Tour tour;
@@ -193,20 +191,6 @@ class NewTourListWidget extends StatelessWidget {
                     : null,
           ),
         ),
-        if (tour.propertyScheduleStatus == PropertyScheduleStatus.confirmed)
-          Positioned(
-            top: 16.h,
-            right: 16.w,
-            child: SizedBox(height: 24.h, width: 60.w).blurred(
-              blurColor: AppColors.primaryColor,
-              colorOpacity: 0.3,
-              borderRadius: BorderRadius.circular(16.r),
-              overlay: Text(
-                "Tour",
-                style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
-              ),
-            ),
-          ),
       ],
     );
   }
@@ -274,31 +258,6 @@ class NewTourListWidget extends StatelessWidget {
                   arguments: tour,
                 );
               },
-            ),
-            const Spacer(),
-            GestureDetector(
-              onTap:
-                  () => openGoogleMapsDirections(
-                    "${tour.property!.latitude},${tour.property!.longitude}",
-                  ),
-              child: Image.asset(
-                ImagePath.googleMapImage,
-                height: 40.h,
-                width: 40.h,
-              ),
-            ),
-            12.horizontalSpace,
-            GestureDetector(
-              onTap:
-                  () => openUber(
-                    destLat: tour.property?.latitude.toString() ?? '',
-                    destLng: tour.property?.longitude.toString() ?? '',
-                  ),
-              child: SvgPicture.asset(
-                ImagePath.uberIcon,
-                height: 40.h,
-                width: 40.h,
-              ),
             ),
           ],
         );

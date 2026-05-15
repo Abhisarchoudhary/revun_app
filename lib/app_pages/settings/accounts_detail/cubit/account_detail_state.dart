@@ -1,6 +1,6 @@
-import 'package:rypm_app/models/me_model.dart';
-import 'package:rypm_app/models/tenant_account/email_history_model.dart';
-import 'package:rypm_app/models/tenant_account/phone_history_model.dart';
+import 'package:revun/models/me_model.dart';
+import 'package:revun/models/tenant_account/email_history_model.dart';
+import 'package:revun/models/tenant_account/phone_history_model.dart';
 
 class AccountDetailState {
   final bool isLoading;

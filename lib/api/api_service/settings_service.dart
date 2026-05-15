@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/models/settings/media_settings.dart';
-import 'package:rypm_app/models/settings/notification.dart';
-import 'package:rypm_app/models/settings/privacy_security_settings.dart';
-import 'package:rypm_app/models/settings/session_model.dart';
-import 'package:rypm_app/models/settings/support_ticket_model.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/models/settings/media_settings.dart';
+import 'package:revun/models/settings/notification.dart';
+import 'package:revun/models/settings/privacy_security_settings.dart';
+import 'package:revun/models/settings/session_model.dart';
+import 'package:revun/models/settings/support_ticket_model.dart';
 
 class SettingsService {
   /// Fetch notification settings from API

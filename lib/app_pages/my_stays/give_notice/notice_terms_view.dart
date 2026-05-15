@@ -3,13 +3,13 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/forward_mail_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/add_property/pages/signature/signature_page.dart';
+import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/forward_mail_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class NoticeTermsView extends StatefulWidget {

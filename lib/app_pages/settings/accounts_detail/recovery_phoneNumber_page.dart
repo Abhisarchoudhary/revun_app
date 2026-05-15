@@ -4,22 +4,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/common_otp_page.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/update_phone_number.dart';
-import 'package:rypm_app/app_pages/settings/common_authentication_screen.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart' as constants;
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/settings/accounts_detail/common_otp_page.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:revun/app_pages/settings/accounts_detail/reset_password_page.dart';
+import 'package:revun/app_pages/settings/accounts_detail/update_phone_number.dart';
+import 'package:revun/app_pages/settings/common_authentication_screen.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart' as constants;
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 String maskPhoneForDisplay(String? fullPhone, String? countryCode) {
   print('fullPhone----- $fullPhone');
@@ -178,10 +178,13 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Recovery phone number"),
-      body: SafeArea(
-        child: BlocBuilder<AccountDetailCubit, AccountDetailState>(
-          builder: (context, state) {
+      body: Stack(
+        children: [
+          SafeArea(
+            child: BlocBuilder<AccountDetailCubit, AccountDetailState>(
+              builder: (context, state) {
             print(
               'state.recoveryPhoneEnabled----- ${state.recoveryPhoneEnabled}',
             );
@@ -519,12 +522,7 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
                     ),
                   ],
                   const Spacer(),
-                  if (_isKeyboardVisible)
-                    KeyboardToolbar(
-                      focusNodes: [_recoveryPhoneFocusNode],
-                      onDone: _onContinue,
-                    )
-                  else if (state.recoveryPhoneEnabled &&
+                  if (state.recoveryPhoneEnabled &&
                       state.recoveryPhoneNumberFromApi == null)
                     SizedBox(
                       width: double.infinity,
@@ -548,7 +546,19 @@ class _RecoveryPhoneScreenState extends State<RecoveryPhoneScreen> {
               ),
             );
           },
-        ),
+            ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_recoveryPhoneFocusNode],
+                onDone: _onContinue,
+              ),
+            ),
+        ],
       ),
     );
   }

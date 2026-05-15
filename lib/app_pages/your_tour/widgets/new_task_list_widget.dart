@@ -6,22 +6,22 @@
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:flutter_svg/flutter_svg.dart';
 // import 'package:intl/intl.dart';
-// import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-// import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-// import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
-// import 'package:rypm_app/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
-// import 'package:rypm_app/app_pages/your_tour/widgets/tour_status_label.dart';
-// import 'package:rypm_app/common_widget/app_common_button.dart';
-// import 'package:rypm_app/common_widget/app_common_outline_button.dart';
-// import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
-// import 'package:rypm_app/config/static_function.dart';
-// import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-// import 'package:rypm_app/routes/app_pages.dart';
-// import 'package:rypm_app/theme/app_colors.dart';
-// import 'package:rypm_app/utils/app_textstyle_su.dart';
-// import 'package:rypm_app/utils/constants.dart';
-// import 'package:rypm_app/utils/image_path.dart';
-// import 'package:rypm_app/utils/navigation.dart';
+// import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+// import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+// import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
+// import 'package:revun/app_pages/your_tour/widgets/donnot_miss_tour_widget.dart';
+// import 'package:revun/app_pages/your_tour/widgets/tour_status_label.dart';
+// import 'package:revun/common_widget/app_common_button.dart';
+// import 'package:revun/common_widget/app_common_outline_button.dart';
+// import 'package:revun/common_widget/cancel_showing_dialog.dart';
+// import 'package:revun/config/static_function.dart';
+// import 'package:revun/models/tour_and_task/tour_and_task.dart';
+// import 'package:revun/routes/app_pages.dart';
+// import 'package:revun/theme/app_colors.dart';
+// import 'package:revun/utils/app_textstyle_su.dart';
+// import 'package:revun/utils/constants.dart';
+// import 'package:revun/utils/image_path.dart';
+// import 'package:revun/utils/navigation.dart';
 //
 // class TaskListWidget extends StatelessWidget {
 //   final TaskData task;

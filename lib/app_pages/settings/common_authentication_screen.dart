@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/reset_password_page.dart';
-import 'package:rypm_app/app_pages/settings/cubit/validate_password_cubit.dart';
-import 'package:rypm_app/app_pages/settings/cubit/validate_password_state.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/settings/accounts_detail/reset_password_page.dart';
+import 'package:revun/app_pages/settings/cubit/validate_password_cubit.dart';
+import 'package:revun/app_pages/settings/cubit/validate_password_state.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 /// Common authentication screen for password verification.
 /// Used before sensitive operations (e.g. change email, change phone).
@@ -78,8 +78,11 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: widget.title),
-      body: SafeArea(
+      body: Stack(
+        children: [
+          SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
           child: BlocListener<ValidatePasswordCubit, ValidatePasswordState>(
@@ -186,40 +189,46 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                       ),
                     ),
                     const Spacer(),
-                    if (_isKeyboardVisible)
-                      KeyboardToolbar(
-                        focusNodes: [_passwordFocusNode],
-                        onDone: _handleVerify,
-                      )
-                    else
-                      BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
-                        builder: (context, state) {
-                          print(
-                            'state.isPasswordLoading----- ${state.isPasswordLoading}',
-                          );
-                          return Padding(
-                            padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
-                            child: AppCommonButton(
-                              text: 'Verify',
-                              onPressed: _handleVerify,
-                              isDisabled:
-                                  state.isPasswordLoading ||
-                                  _passwordController.text.isEmpty,
-                              // isDisabled: state.errorMessage != null,
-                              isLoading: state.isPasswordLoading,
-                              height: 50.h,
-                              width: double.infinity,
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                          );
-                        },
-                      ),
+                    BlocBuilder<ValidatePasswordCubit, ValidatePasswordState>(
+                      builder: (context, state) {
+                        print(
+                          'state.isPasswordLoading----- ${state.isPasswordLoading}',
+                        );
+                        return Padding(
+                          padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
+                          child: AppCommonButton(
+                            text: 'Verify',
+                            onPressed: _handleVerify,
+                            isDisabled:
+                                state.isPasswordLoading ||
+                                _passwordController.text.isEmpty,
+                            // isDisabled: state.errorMessage != null,
+                            isLoading: state.isPasswordLoading,
+                            height: 50.h,
+                            width: double.infinity,
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 );
               },
             ),
           ),
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_passwordFocusNode],
+                onDone: _handleVerify,
+              ),
+            ),
+        ],
       ),
     );
   }

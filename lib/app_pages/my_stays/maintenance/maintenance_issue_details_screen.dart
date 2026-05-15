@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 import 'maintenance_upload_photos_screen.dart';
 
@@ -53,56 +53,54 @@ class _MaintenanceIssueDetailsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "New Request"),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
-        child: ValueListenableBuilder<int>(
-          valueListenable: _charCount,
-          builder: (context, count, _) {
-            return AppCommonButton(
-              text: "Next",
-              isDisabled: count == 0,
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (_) => MaintenanceUploadPhotosScreen(
-                          description: _descriptionController.text,
-                        ),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
-      body: Stack(
+      body: Column(
         children: [
-          SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: _buildTitle(),
-                ),
-                24.verticalSpace,
-                _buildHeroImage(),
-                16.verticalSpace,
-                _buildDescriptionSection(),
-                24.verticalSpace,
-              ],
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  24.verticalSpace,
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: _buildTitle(),
+                  ),
+                  24.verticalSpace,
+                  _buildHeroImage(),
+                  16.verticalSpace,
+                  _buildDescriptionSection(),
+                  24.verticalSpace,
+                ],
+              ),
             ),
           ),
           if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_descriptionFocusNode]),
+            KeyboardToolbar(focusNodes: [_descriptionFocusNode])
+          else
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
+              child: ValueListenableBuilder<int>(
+                valueListenable: _charCount,
+                builder: (context, count, _) {
+                  return AppCommonButton(
+                    width: double.infinity,
+                    text: "Next",
+                    isDisabled: count == 0,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (_) => MaintenanceUploadPhotosScreen(
+                                description: _descriptionController.text,
+                              ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
         ],
       ),

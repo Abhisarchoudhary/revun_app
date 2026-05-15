@@ -3,16 +3,16 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
 
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class UtilitiesInfoPage extends StatefulWidget {
   const UtilitiesInfoPage({super.key});
@@ -59,7 +59,7 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: 'Utilities Info',
         onBackPressed: () => Navigator.pop(context),
@@ -73,12 +73,14 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
             return true;
           }) ?? false;
 
-          return Column(
+          return Stack(
             children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
+              Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
                       // Title Section
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -229,17 +231,23 @@ class _UtilitiesInfoPageState extends State<UtilitiesInfoPage> {
                           ),
                         ],
                       ),
-                      30.verticalSpace,
-                    ],
+                          30.verticalSpace,
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  _buildBottomSection(context, isFormValid),
+                ],
               ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: _focusNodes.values.toList(),
-                )
-              else
-                _buildBottomSection(context, isFormValid),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: _focusNodes.values.toList(),
+                  ),
+                ),
             ],
           );
         },

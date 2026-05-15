@@ -4,12 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/pages/key_access/upload_image_for_keys_page.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/pages/key_access/upload_image_for_keys_page.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class KeysCameraPage extends StatefulWidget {
   const KeysCameraPage({super.key, required this.index});

@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_bar_common.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/feature_onboarding_overlay.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_bar_common.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/feature_onboarding_overlay.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class OfferMoveInSelection extends StatefulWidget {
   final String? userRole;

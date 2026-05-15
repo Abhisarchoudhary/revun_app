@@ -1,8 +1,8 @@
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/models/google_place_detail_model.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/similar_properties_model.dart';
+import 'package:revun/models/google_place_detail_model.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/similar_properties_model.dart';
 
 class PropertyDetailState {
   static const _unset = Object();

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/navigation.dart';
 
 class WishlistAuthenticationBottomSheet extends StatelessWidget {
   const WishlistAuthenticationBottomSheet({super.key});

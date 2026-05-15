@@ -452,6 +452,37 @@ class PropertyDetailsData {
       tourScheduled: tourScheduled ?? this.tourScheduled,
     );
   }
+
+  List<String> get imageUrls {
+    final items = propertyAttachments;
+    if (items == null || items.isEmpty) return const [];
+    const keys = [
+      'url',
+      'image_url',
+      'file_url',
+      'attachment_url',
+      'file_path',
+      'path',
+      'secure_url',
+    ];
+    final urls = <String>[];
+    for (final item in items) {
+      String? url;
+      if (item is String) {
+        url = item;
+      } else if (item is Map) {
+        for (final k in keys) {
+          final v = item[k];
+          if (v is String && v.isNotEmpty) {
+            url = v;
+            break;
+          }
+        }
+      }
+      if (url != null && url.isNotEmpty) urls.add(url);
+    }
+    return urls;
+  }
 }
 
 class AttachmentCounts {

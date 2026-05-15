@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
-import 'package:rypm_app/app_pages/my_stays/current_stay_view.dart';
-import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
-import 'package:rypm_app/app_pages/my_stays/payment/payment_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
+import 'package:revun/app_pages/my_stays/current_stay_view.dart';
+import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
+import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
+import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
+import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 import '../../utils/svg_icon.dart';
 
@@ -206,7 +206,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: "assets/my_stays/profile2.png",
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "Last month's rent",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 1650,
@@ -214,7 +214,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "First month's rent",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 2650,
@@ -222,7 +222,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "Rent - Dec 2025",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 1650,
@@ -230,7 +230,7 @@ class _TransactionViewState extends State<TransactionView> {
       avatar: ImagePath.propertyTempImage2,
     ),
     TransactionItem(
-      title: "704 - 75 Portland St.",
+      title: "422 Cherry Street",
       subtitle: "Key deposit",
       time: DateTime(2025, 12, 15, 19, 20),
       amount: 250,
@@ -308,19 +308,19 @@ class _TransactionViewState extends State<TransactionView> {
           "Transactions",
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 12.w),
-            child: IconButton(
-              onPressed: () {},
-              icon: Icon(
-                Icons.more_vert,
-                color: AppColors.primaryText,
-                size: 24.w,
-              ),
-            ),
-          ),
-        ],
+        // actions: [
+        //   Padding(
+        //     padding: EdgeInsets.only(right: 12.w),
+        //     child: IconButton(
+        //       onPressed: () {},
+        //       icon: Icon(
+        //         Icons.more_vert,
+        //         color: AppColors.primaryText,
+        //         size: 24.w,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Column(
         children: [

@@ -6,17 +6,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
-import 'package:rypm_app/config/static_function.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
+import 'package:revun/config/static_function.dart';
+import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class PropertyDetailsWidget extends StatefulWidget {
   final PropertiesListData propertyData;

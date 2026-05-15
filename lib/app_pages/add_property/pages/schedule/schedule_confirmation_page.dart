@@ -1,20 +1,20 @@
 import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
-import 'package:rypm_app/app_pages/chat/chat_view.dart';
-import 'package:rypm_app/app_pages/properties/properties_view.dart';
-import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/property_dashboard_page.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/bottom_navigation_bar_view.dart';
+import 'package:revun/app_pages/chat/chat_view.dart';
+import 'package:revun/app_pages/properties/properties_view.dart';
+import 'package:revun/app_pages/add_property/pages/property_dashboard/property_dashboard_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 import 'dart:developer';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/app_pages/add_property/pages/schedule/schedule_success_dialog.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/app_pages/add_property/pages/schedule/schedule_success_dialog.dart';
 
 class ScheduleConfirmationPage extends StatelessWidget {
   final String callType; // 'Voice Call' or 'Video Call'

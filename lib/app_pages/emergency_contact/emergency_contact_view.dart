@@ -4,12 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 import '../../common_widget/app_common_button_container.dart';
 import '../../common_widget/loading_indicator.dart';
@@ -254,6 +254,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: "Emergency Contact",
 
@@ -273,7 +274,11 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
         //   ),
         // ],
       ),
-      body: Padding(
+      body: Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14.0),
         child: BlocBuilder<EmergencyContactCubit, EmergencyContactState>(
           buildWhen: (previous, current) {
@@ -710,16 +715,6 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                   ),
                 ),
                 16.verticalSpace,
-                if (_isKeyboardVisible)
-                  KeyboardToolbar(
-                    focusNodes: [
-                      firstnameFocusNode,
-                      surnameFocusNode,
-                      emailFocusNode,
-                      phoneFocusNode,
-                    ],
-                  )
-                else
                 BlocBuilder<EmergencyContactCubit, EmergencyContactState>(
                   builder: (context, state) {
                     return AppCommonButtonContainer(
@@ -766,6 +761,23 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
             );
           },
         ),
+      ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  firstnameFocusNode,
+                  surnameFocusNode,
+                  emailFocusNode,
+                  phoneFocusNode,
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

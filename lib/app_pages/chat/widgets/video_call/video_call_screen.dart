@@ -4,12 +4,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_cubit.dart';
-import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
-import 'package:rypm_app/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
-import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_cubit.dart';
+import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
+import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart' as stream_chat;
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 

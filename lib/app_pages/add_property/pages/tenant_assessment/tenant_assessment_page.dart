@@ -1,14 +1,14 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/add_property/pages/set_price/set_price_page.dart';
+import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time_page.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/pages/set_price/set_price_page.dart';
 
 class TenantAssessmentPage extends StatefulWidget {
   const TenantAssessmentPage({super.key});

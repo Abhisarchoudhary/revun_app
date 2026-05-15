@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/invite_to_tour/widgets/invite_card_widget.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/invite_to_tour/widgets/invite_card_widget.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class InviteChatView extends StatefulWidget {
   final String userName;
@@ -139,7 +139,7 @@ class _InviteChatViewState extends State<InviteChatView> {
     return InviteCardWidget(
       eventTitle: 'Consultation - Financing',
       tourType: 'In Person Tour',
-      address: '704-75 Portland St. Toronto, ON',
+      address: '422 Cherry Street, Toronto, ON',
       date: 'Thursday, May 14, 2025',
       time: '10:30 AM (Local Time)',
       onCancelInvite: () {

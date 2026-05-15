@@ -1,4 +1,4 @@
-import 'package:rypm_app/app_pages/chat/model/contact_model.dart';
+import 'package:revun/app_pages/chat/model/contact_model.dart';
 
 enum ContactListStatus { initial, loading, loaded, error }
 

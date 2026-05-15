@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
-import 'package:rypm_app/models/rental_preferences_model.dart';
-import 'package:rypm_app/utils/text_field_storage.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/models/rental_preferences_model.dart';
+import 'package:revun/utils/text_field_storage.dart';
 
 class RentalPreferencesCubit extends Cubit<RentalPreferencesState> {
   RentalPreferencesCubit() : super(RentalPreferencesState.initial());

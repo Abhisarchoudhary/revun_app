@@ -5,16 +5,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_cubit.dart';
-import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_state.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
+import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 
 part 'widgets/living_with_family_friends_widget.dart';
 part 'widgets/owned_mortgage_free_widget.dart';
@@ -115,8 +115,11 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
         // No auto-fill in builder to prevent excessive calls
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(title: "Current Residence"),
-          body: Column(
+          body: Stack(
+            children: [
+              Column(
             children: [
               Expanded(
                 flex: 1,
@@ -293,9 +296,6 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   ],
                 ),
               ),
-              if (_isKeyboardVisible && _rentFocusNode != null)
-                KeyboardToolbar(focusNodes: [_rentFocusNode!])
-              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(
@@ -361,6 +361,15 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                   ],
                 ),
               ),
+            ],
+          ),
+              if (_isKeyboardVisible && _rentFocusNode != null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: [_rentFocusNode!]),
+                ),
             ],
           ),
         );

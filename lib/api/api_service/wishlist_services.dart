@@ -1,8 +1,8 @@
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/models/compare_properties_model.dart';
-import 'package:rypm_app/models/remove_wishlist_model.dart';
-import 'package:rypm_app/models/wishlist_details_model.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/models/compare_properties_model.dart';
+import 'package:revun/models/remove_wishlist_model.dart';
+import 'package:revun/models/wishlist_details_model.dart';
 
 import '../../models/all_likes_model.dart';
 import '../../models/all_wishlist_model.dart';

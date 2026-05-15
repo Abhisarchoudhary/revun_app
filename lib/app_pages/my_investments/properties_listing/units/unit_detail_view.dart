@@ -4,17 +4,17 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:rypm_app/app_pages/my_investments/properties_listing/stays/stays_view.dart';
-import 'package:rypm_app/app_pages/my_investments/transactions/transactions_screen.dart';
-import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/my_investments/properties_listing/stays/stays_view.dart';
+import 'package:revun/app_pages/my_investments/transactions/transactions_screen.dart';
+import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class UnitDetailView extends StatefulWidget {
   const UnitDetailView({super.key});
@@ -109,7 +109,7 @@ class _UnitDetailViewState extends State<UnitDetailView> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Unit 704 - 75 Portland",
+                          "422 Cherry Street",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyleSU.regular16(
@@ -216,7 +216,7 @@ class _UnitDetailViewState extends State<UnitDetailView> {
           Container(
             constraints: BoxConstraints(maxWidth: 200.w),
             child: Text(
-              "Unit 704 - 75 Portland St. Mississauga, ON, M5V 2M9, Canada",
+              "422 Cherry Street, Toronto, ON M5A 4T3, Canada",
               style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

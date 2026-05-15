@@ -3,13 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/pages/company_details/company_location_page.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/pages/company_details/company_location_page.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class CompanyDetailsPage extends StatefulWidget {
   const CompanyDetailsPage({super.key});
@@ -107,19 +107,22 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         title: "Company detail",
         onBackPressed: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   24.verticalSpace,
                   _buildLabel("Company Name"),
                   8.verticalSpace,
@@ -178,23 +181,29 @@ class _CompanyDetailsPageState extends State<CompanyDetailsPage> {
                     ),
                     onChanged: (_) => setState(() => _updateState()),
                   ),
-                  24.verticalSpace,
+                      24.verticalSpace,
+                    ],
+                  ),
+                ),
+              ),
+              _buildBottomSection(),
+            ],
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  _companyNameFocusNode,
+                  _corporationNumberFocusNode,
+                  _taxIdFocusNode,
+                  _phoneFocusNode,
+                  _websiteFocusNode,
                 ],
               ),
             ),
-          ),
-          if (_isKeyboardVisible)
-            KeyboardToolbar(
-              focusNodes: [
-                _companyNameFocusNode,
-                _corporationNumberFocusNode,
-                _taxIdFocusNode,
-                _phoneFocusNode,
-                _websiteFocusNode,
-              ],
-            )
-          else
-            _buildBottomSection(),
         ],
       ),
     );

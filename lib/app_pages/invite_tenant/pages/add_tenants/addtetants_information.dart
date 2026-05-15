@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetant_information1_cubit.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetant_information1_state.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/addtetant_information1_cubit.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/addtetant_information1_state.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_tetants.dart';
+import 'package:revun/app_pages/invite_tenant/pages/add_tenants/personal_information_tetants.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
 // import '../../../../common_widget/common_appbar.dart';

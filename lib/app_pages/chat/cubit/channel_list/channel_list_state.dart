@@ -1,4 +1,4 @@
-import 'package:rypm_app/app_pages/chat/model/channel_response_model.dart';
+import 'package:revun/app_pages/chat/model/channel_response_model.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 enum ChannelListStatus { initial, loading, loaded, error }

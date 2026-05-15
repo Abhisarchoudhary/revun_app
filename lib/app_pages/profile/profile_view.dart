@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:rypm_app/app_pages/add_property/pages/list_property/list_property_page.dart';
-import 'package:rypm_app/app_pages/profile/cubit/profile_cubit.dart';
-import 'package:rypm_app/app_pages/profile/login_first.dart';
-import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/roommate_loading_dialog.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/pages/list_property/list_property_page.dart';
+import 'package:revun/app_pages/profile/cubit/profile_cubit.dart';
+import 'package:revun/app_pages/profile/login_first.dart';
+import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/roommate_dashboard_page.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/roommate_loading_dialog.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 import '../../theme/app_colors.dart';
 import '../../utils/app_textstyle_su.dart';
@@ -762,7 +762,7 @@ class _ProfileViewState extends State<ProfileView> {
                     _menuItem("Careers", ImagePath.careersIcon2),
                     _divider(),
                     _menuItem("Support", ImagePath.supportIcon),
-                    _menuItem("About RYPM", ImagePath.aboutRYPMIcon),
+                    _menuItem("About Revun", ImagePath.logoIcon),
                   ],
                 ),
               ),
@@ -794,8 +794,9 @@ class _ProfileViewState extends State<ProfileView> {
           children: [
             SvgPicture.asset(
               iconPath,
-              width: 22,
-              height: 22,
+              width: 20.sp,
+              height: 20.sp,
+              fit: BoxFit.fitWidth,
               // colorFilter: ColorFilter.mode(Color(0xFF0A2342), BlendMode.srcIn),
             ),
             SizedBox(width: 16),

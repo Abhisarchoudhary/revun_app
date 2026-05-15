@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
-import 'package:rypm_app/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/models/settings/session_model.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_cubit.dart';
+import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/models/settings/session_model.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class LoginActivityScreen extends StatefulWidget {
   const LoginActivityScreen({super.key});

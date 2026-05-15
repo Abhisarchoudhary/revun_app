@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/common_appbar.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../theme/app_colors.dart';
@@ -41,7 +41,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
 
   void _onShareQrCode() {
     SharePlus.instance.share(
-      ShareParams(text: 'Scan my QR code to add me as a contact on RYPM.'),
+      ShareParams(text: 'Scan my QR code to add me as a contact on Revun.'),
     );
   }
 

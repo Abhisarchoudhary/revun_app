@@ -3,23 +3,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/api/api_service/tour_and_task_services.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/location_permission_widget.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/time_adjusted_dialog_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
-import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
+import 'package:revun/app_pages/properties/widgets/location_permission_widget.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_state.dart';
+import 'package:revun/app_pages/your_tour/widgets/time_adjusted_dialog_widget.dart';
+import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
+import 'package:revun/common_widget/cancel_confirm_dialog.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 class YourTourCubit extends Cubit<YourTourState> {
@@ -272,6 +272,10 @@ class YourTourCubit extends Cubit<YourTourState> {
     emit(state.copyWith(mapController: mapController));
   }
 
+  void selectTourMarker(Tour? tour) {
+    emit(state.copyWith(selectedTour: NullableValue(tour)));
+  }
+
   Future<void> updateMapMarkers() async {
     final tourAndTaskResponse = state.tourAndTaskResponse;
     print("tourAndTaskResponse ==> ${tourAndTaskResponse}");
@@ -346,6 +350,7 @@ class YourTourCubit extends Cubit<YourTourState> {
               double.parse(tour.property!.longitude!),
             ),
             icon: icon,
+            onTap: () => selectTourMarker(tour),
           ),
         );
       }

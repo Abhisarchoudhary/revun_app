@@ -6,18 +6,18 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/app_pages/event_scheduling/screens/add_property/add_property_view.dart';
-import 'package:rypm_app/common_widget/app_bar_common.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
+import 'package:revun/app_pages/event_scheduling/screens/add_property/add_property_view.dart';
+import 'package:revun/common_widget/app_bar_common.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class PinYourPropertyPage extends StatefulWidget {
   /// Whether to show the Apt/Unit number field (for Room, Condo, Apartment, Laneway/Coach)
@@ -275,6 +275,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
@@ -312,17 +313,19 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
               width: 1,
             ),
           );
-          return GestureDetector(
-            onTap: () {
-              // Dismiss keyboard and any overlays when tapping outside
-              FocusManager.instance.primaryFocus?.unfocus();
-            },
-            behavior: HitTestBehavior.translucent,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          return Stack(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  // Dismiss keyboard and any overlays when tapping outside
+                  FocusManager.instance.primaryFocus?.unfocus();
+                },
+                behavior: HitTestBehavior.translucent,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                   8.verticalSpace,
                   RichText(
                     text: TextSpan(
@@ -564,55 +567,60 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                       ),
                     ),
                   ),
-                  16.verticalSpace,
-                  if (_isKeyboardVisible)
-                    KeyboardToolbar(focusNodes: _activeFocusNodes)
-                  else ...[
-                    Builder(
-                      builder: (context) {
-                        bool isDisabled() {
-                          // Enable Save when a location is selected (has coordinates and text)
-                          bool baseCondition =
-                              controller.text.isEmpty ||
-                              state.addPropertyData?.lat == null ||
-                              state.addPropertyData?.lng == null;
+                      16.verticalSpace,
+                      Builder(
+                        builder: (context) {
+                          bool isDisabled() {
+                            // Enable Save when a location is selected (has coordinates and text)
+                            bool baseCondition =
+                                controller.text.isEmpty ||
+                                state.addPropertyData?.lat == null ||
+                                state.addPropertyData?.lng == null;
 
-                          // If unit number field is shown and location is selected, also require unit number
-                          if (widget.showUnitNumberField &&
-                              controller.text.isNotEmpty &&
-                              state.addPropertyData?.lat != null) {
-                            return baseCondition ||
-                                unitNumberController.text.isEmpty;
+                            // If unit number field is shown and location is selected, also require unit number
+                            if (widget.showUnitNumberField &&
+                                controller.text.isNotEmpty &&
+                                state.addPropertyData?.lat != null) {
+                              return baseCondition ||
+                                  unitNumberController.text.isEmpty;
+                            }
+
+                            return baseCondition;
                           }
 
-                          return baseCondition;
-                        }
-
-                        return AppCommonButtonContainer(
-                          text: widget.isEditMode ? "Save" : "Next",
-                          isDisabled: isDisabled(),
-                          onPressed: () {
-                            context.read<AddPropertyCubit>().onAddPropertySave(
-                              isEditMode: widget.isEditMode,
-                            );
-                          },
-                          borderRadius: BorderRadius.circular(16.r),
-                        );
-                      },
-                    ),
-                    16.verticalSpace,
-                    if (!widget.isEditMode) ...[
-                      PercentageStepIndicator(
-                        currentStep: 1,
-                        totalSteps: 5,
-                        percentageCompleted: 100,
+                          return AppCommonButtonContainer(
+                            text: widget.isEditMode ? "Save" : "Next",
+                            isDisabled: isDisabled(),
+                            onPressed: () {
+                              context.read<AddPropertyCubit>().onAddPropertySave(
+                                isEditMode: widget.isEditMode,
+                              );
+                            },
+                            borderRadius: BorderRadius.circular(16.r),
+                          );
+                        },
                       ),
+                      16.verticalSpace,
+                      if (!widget.isEditMode) ...[
+                        PercentageStepIndicator(
+                          currentStep: 1,
+                          totalSteps: 5,
+                          percentageCompleted: 100,
+                        ),
+                      ],
+                      24.verticalSpace,
                     ],
-                    24.verticalSpace,
-                  ],
-                ],
+                  ),
+                ),
               ),
-            ),
+              if (_isKeyboardVisible)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+                ),
+            ],
           );
         },
       ),

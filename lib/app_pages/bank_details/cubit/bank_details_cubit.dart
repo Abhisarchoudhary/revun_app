@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 
 import '../../../../api/api_service/account_details.dart';
 import '../../../../common_widget/show_app_message.dart';

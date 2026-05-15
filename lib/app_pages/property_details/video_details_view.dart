@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/app_pages/photos_and_videos/photo_details_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
+import 'package:revun/app_pages/photos_and_videos/photo_details_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
 
 class VideoDetailsView extends StatelessWidget {
   const VideoDetailsView({super.key});

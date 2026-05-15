@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:rypm_app/app_pages/roomates/screens/profile_camera.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/case_confirmation.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/roomates/screens/profile_camera.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/case_confirmation.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class IncidentModel {
   DateTime? date;
@@ -293,8 +293,11 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Dispute case'),
-      body: Column(
+      body: Stack(
+        children: [
+          Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
@@ -521,18 +524,24 @@ class _DisputeTimelineScreenState extends State<DisputeTimelineScreen> {
           ),
 
           // 6. Continue Button
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+            child: AppCommonButtonContainer(
+              text: "Continue",
+              isDisabled: !_isFormValid,
+              onPressed: _onContinuePressed,
+              height: 50.h,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+          ),
+        ],
+          ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: _allFocusNodes())
-          else
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-              child: AppCommonButtonContainer(
-                text: "Continue",
-                isDisabled: !_isFormValid,
-                onPressed: _onContinuePressed,
-                height: 50.h,
-                borderRadius: BorderRadius.circular(16.r),
-              ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: _allFocusNodes()),
             ),
         ],
       ),

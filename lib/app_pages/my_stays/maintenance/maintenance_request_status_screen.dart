@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
-import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_rating_view.dart';
-import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/maintenance_request_model.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
+import 'package:revun/app_pages/my_stays/maintenance/maintenance_rating_view.dart';
+import 'package:revun/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/maintenance_request_model.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 import 'maintenance_payment_screen.dart';
 import 'maintenance_start_date_screen.dart';
@@ -170,9 +170,7 @@ class _MaintenanceRequestStatusScreenState
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     image: DecorationImage(
-                                      image: AssetImage(
-                                        ImagePath.profileImage1,
-                                      ),
+                                      image: AssetImage(ImagePath.person7),
                                       fit: BoxFit.cover,
                                     ),
                                   ),

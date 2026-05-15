@@ -4,16 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
-import 'package:rypm_app/app_pages/my_stays/current_stay_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/config/static_function.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
+import 'package:revun/app_pages/my_stays/current_stay_view.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/config/static_function.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
 
 class MyStaysView extends StatefulWidget {
   const MyStaysView({super.key});
@@ -44,79 +46,96 @@ class _MyStaysViewState extends State<MyStaysView>
       id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
       createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
       moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      expiresIn: "",
-      status: OfferStatus.counterOffer.getFormattedStatus(),
+      expiresIn: "16h 19m",
+      status: OfferStatus.pending.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       offerAmount: 1650,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+        name: "422 Cherry Street, Toronto, ON M5A 4T3",
+        address: "422 Cherry Street, Toronto, ON M5A 4T3",
+        latitude: "43.6494",
+        longitude: "-79.3551",
+        thumbnailImage:
+            "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
     Offer(
-      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      id: "c1ca5fb1-9643-4e8b-9bed-e00b339732ac",
+      createdAt: DateTime.parse("2026-01-19T12:41:53.988Z"),
+      moveInDate: DateTime.parse("2026-02-01T00:00:00.000Z"),
       expiresIn: "19h 59m",
       status: OfferStatus.pending.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      offerAmount: 1650,
+      propertyId: "c1ca5fb1-9643-4e8b-9bed-e00b339732ac",
+      offerAmount: 3500,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "c1ca5fb1-9643-4e8b-9bed-e00b339732ac",
+        name: "Main Street, Toronto, ON M5V 2H1",
+        address: "Main Street, Toronto, ON M5V 2H1",
+        latitude: "43.6532",
+        longitude: "-79.3832",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
     Offer(
-      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683abf",
-      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      id: "156fa403-59e4-4efc-bdaa-03ef75f5dcab",
+      createdAt: DateTime.parse("2025-12-02T19:37:48.803Z"),
+      moveInDate: DateTime.parse("2025-12-11T00:00:00.000Z"),
       expiresIn: "",
       status: OfferStatus.approved.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      offerAmount: 1959,
+      propertyId: "156fa403-59e4-4efc-bdaa-03ef75f5dcab",
+      offerAmount: 2000,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "156fa403-59e4-4efc-bdaa-03ef75f5dcab",
+        name: "Portland sea view, Toronto, ON M5V 2M9",
+        address: "Portland sea view, Toronto, ON M5V 2M9",
+        latitude: "43.6439201",
+        longitude: "-79.3994776",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
     Offer(
-      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+      id: "a9f2291d-fe89-4156-899f-bdfd3f00a906",
+      createdAt: DateTime.parse("2026-01-16T13:14:38.805Z"),
+      moveInDate: DateTime.parse("2023-11-01T00:00:00.000Z"),
       expiresIn: "",
       status: OfferStatus.declined.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      offerAmount: 1719,
+      propertyId: "a9f2291d-fe89-4156-899f-bdfd3f00a906",
+      offerAmount: 4590,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "a9f2291d-fe89-4156-899f-bdfd3f00a906",
+        name: "Galt Avenue, Toronto, ON M4M 2Z4",
+        address: "Galt Avenue, Toronto, ON M4M 2Z4",
+        latitude: "43.6678",
+        longitude: "-79.3325",
+        city: "Toronto",
+        isTaskScheduled: false,
+      ),
+    ),
+    Offer(
+      id: "54e76290-3f6d-4470-861b-7c6eb1fe2e1a",
+      createdAt: DateTime.parse("2026-01-16T13:14:36.861Z"),
+      moveInDate: DateTime.parse("2023-09-06T00:00:00.000Z"),
+      expiresIn: "",
+      status: OfferStatus.counterOffer.getFormattedStatus(),
+      agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "54e76290-3f6d-4470-861b-7c6eb1fe2e1a",
+      offerAmount: 2650,
+      property: Property(
+        id: "54e76290-3f6d-4470-861b-7c6eb1fe2e1a",
+        name: "Kensington Ave, Toronto, ON M5T 2K2",
+        address: "Kensington Ave, Toronto, ON M5T 2K2",
+        latitude: "43.6549",
+        longitude: "-79.4005",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
@@ -130,16 +149,17 @@ class _MyStaysViewState extends State<MyStaysView>
       expiresIn: "",
       status: OfferStatus.active.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       offerAmount: 1650,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+        name: "422 Cherry Street, Toronto, ON M5A 4T3",
+        address: "422 Cherry Street, Toronto, ON M5A 4T3",
+        latitude: "43.6494",
+        longitude: "-79.3551",
+        thumbnailImage:
+            "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
@@ -150,16 +170,15 @@ class _MyStaysViewState extends State<MyStaysView>
       expiresIn: "August 15, 2026",
       status: OfferStatus.noticeGiven.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       offerAmount: 1650,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "c1ca5fb1-9643-4e8b-9bed-e00b339732ac",
+        name: "Main Street, Toronto, ON M5V 2H1",
+        address: "Main Street, Toronto, ON M5V 2H1",
+        latitude: "43.6532",
+        longitude: "-79.3832",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
@@ -167,19 +186,18 @@ class _MyStaysViewState extends State<MyStaysView>
       id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
       createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
       moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      expiresIn: "August 15, 2026",
+      expiresIn: "",
       status: OfferStatus.counterNoticeGiven.getFormattedStatus(),
       agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+      propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
       offerAmount: 1650,
       property: Property(
-        id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-        name: "Remembrance Road, Brampton, ON L7A 0G1",
-        address: "Remembrance Road",
-        latitude: "43.6969828",
-        longitude: "-79.8499702",
-        thumbnailImage: null,
-        city: "Brampton",
+        id: "c1ca5fb1-9643-4e8b-9bed-e00b339732ac",
+        name: "Main Street, Toronto, ON M5V 2H1",
+        address: "Main Street, Toronto, ON M5V 2H1",
+        latitude: "43.6532",
+        longitude: "-79.3832",
+        city: "Toronto",
         isTaskScheduled: false,
       ),
     ),
@@ -258,10 +276,7 @@ class _MyStaysViewState extends State<MyStaysView>
     itemBuilder: (context, index) {
       return InkResponse(
         onTap: () {
-          Navigator.push(
-            context,
-            OfferReservationView.route(offers[index]),
-          );
+          Navigator.push(context, OfferReservationView.route(offers[index]));
         },
         child: _offerView(offers[index]),
       );
@@ -278,10 +293,7 @@ class _MyStaysViewState extends State<MyStaysView>
     itemBuilder: (context, index) {
       return InkResponse(
         onTap: () {
-          Navigator.push(
-            context,
-            OfferReservationView.route(offers[index]),
-          );
+          Navigator.push(context, OfferReservationView.route(offers[index]));
         },
         child: Container(
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
@@ -434,12 +446,20 @@ class _MyStaysViewState extends State<MyStaysView>
     decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
     child: Stack(
       children: [
-        Image.asset(
-          ImagePath.propertyTempImage2,
-          height: 393.h,
-          width: double.infinity,
-          fit: BoxFit.fill,
-        ),
+        offer.property?.thumbnailImage == null
+            ? Image.asset(
+              key: Key(offer.id ?? ""),
+              getShuffledImages().first,
+              height: 393.h,
+              width: double.infinity,
+              fit: BoxFit.fill,
+            )
+            : AppCacheImage(
+              url: offer.property!.thumbnailImage!,
+              height: 393.h,
+              width: double.infinity,
+              fit: BoxFit.fill,
+            ),
         Positioned(
           bottom: 0,
           child: ClipRRect(
@@ -566,7 +586,7 @@ class _MyStaysViewState extends State<MyStaysView>
                     children: [
                       if (offer.expiresIn.isNotEmpty)
                         TextSpan(
-                          text: " · Expires in ${offer.expiresIn}",
+                          text: " · Expires ${offer.expiresIn}",
                           style: AppTextStyleSU.regular16(
                             AppColors.textWhiteColor,
                           ),

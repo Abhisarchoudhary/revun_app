@@ -2,13 +2,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/chat/utils.dart';
-import 'package:rypm_app/common_widget/app_image.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/common_widget/app_image.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 
 class ChatListTile extends StatelessWidget {
   final Channel channel;

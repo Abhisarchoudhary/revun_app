@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
 
 class MoveInDateSectionWidget extends StatefulWidget {
   const MoveInDateSectionWidget({super.key});

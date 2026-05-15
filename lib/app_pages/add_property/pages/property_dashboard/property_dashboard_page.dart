@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/edit_property_details_page.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/pages/property_dashboard/edit_property_details_page.dart';
 
 class PropertyDashboardPage extends StatefulWidget {
   const PropertyDashboardPage({super.key});
@@ -167,7 +167,7 @@ class _PropertyDashboardPageState extends State<PropertyDashboardPage> {
                       10.horizontalSpace,
                       Expanded(
                         child: Text(
-                          "75 Portland St. Mississauga, ON,\n M5V 2M9, Canada",
+                          "422 Cherry Street, Toronto, ON\n M5A 4T3, Canada",
                           style: AppTextStyleSU.regular16(
                             Colors.white,
                           ).copyWith(fontSize: 16.sp, height: 1.2),

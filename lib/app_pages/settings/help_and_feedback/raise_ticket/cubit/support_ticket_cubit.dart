@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/settings_service.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_state.dart';
-import 'package:rypm_app/models/settings/support_ticket_model.dart';
+import 'package:revun/api/api_service/settings_service.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_state.dart';
+import 'package:revun/models/settings/support_ticket_model.dart';
 
 class SupportTicketCubit extends Cubit<SupportTicketState> {
   SupportTicketCubit() : super(SupportTicketState());

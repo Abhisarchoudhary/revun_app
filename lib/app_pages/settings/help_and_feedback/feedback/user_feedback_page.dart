@@ -1,11 +1,11 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/common_widget/app_common_outline_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/common_widget/app_common_outline_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class FeedbackWizardScreen extends StatefulWidget {
   const FeedbackWizardScreen({super.key});
@@ -101,9 +101,12 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Send feeback"),
-      body: SafeArea(
+      body: Stack(
+        children: [
+          SafeArea(
         child: Column(
           children: [
             // --- HEADER SECTION (Static across all steps) ---
@@ -151,21 +154,13 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
             ),
 
             // --- BOTTOM BAR SECTION ---
-            if (_isKeyboardVisible)
-              KeyboardToolbar(
-                focusNodes: [
-                  _featureDetailFocusNode,
-                  _improvementFocusNode,
-                ],
-              )
-            else
-              Container(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // End/Submit Button
-                    AppCommonOutlineButton(
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // End/Submit Button
+                  AppCommonOutlineButton(
                     width: double.infinity,
                     height: 50,
                     borderRadius: BorderRadius.circular(12),
@@ -231,6 +226,20 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
             ),
           ],
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [
+                  _featureDetailFocusNode,
+                  _improvementFocusNode,
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -35,6 +35,7 @@ enum ConsultationType {
   final String title;
   final String iconPath;
   final String imagePath;
+
   const ConsultationType({
     required this.title,
     required this.iconPath,
@@ -51,15 +52,17 @@ enum MeetType {
 
   final String title;
   final String imagePath;
+
   const MeetType({required this.title, required this.imagePath});
 }
 
 enum InPersonEventLocationType {
-  rypmOffice(title: "RYPM Office", imagePath: ImagePath.rypmOffice),
+  rypmOffice(title: "Revun Office", imagePath: ImagePath.rypmOffice),
   yourLocation(title: "Your Location", imagePath: ImagePath.yourLocation);
 
   final String title;
   final String imagePath;
+
   const InPersonEventLocationType({
     required this.title,
     required this.imagePath,

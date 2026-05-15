@@ -1,14 +1,14 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:rypm_app/app_pages/find_a_roomates/cubit/roommate_profile_cubit.dart';
-// import 'package:rypm_app/app_pages/find_a_roomates/cubit/roommate_profile_state.dart';
-// import 'package:rypm_app/app_pages/find_a_roomates/widgets/location.dart';
-// import 'package:rypm_app/app_pages/find_a_roomates/widgets/price.dart';
-// import 'package:rypm_app/app_pages/find_a_roomates/widgets/property_type.dart';
-// import 'package:rypm_app/common_widget/app_common_button.dart';
-// import 'package:rypm_app/common_widget/common_appbar.dart';
-// import 'package:rypm_app/theme/app_colors.dart';
+// import 'package:revun/app_pages/find_a_roomates/cubit/roommate_profile_cubit.dart';
+// import 'package:revun/app_pages/find_a_roomates/cubit/roommate_profile_state.dart';
+// import 'package:revun/app_pages/find_a_roomates/widgets/location.dart';
+// import 'package:revun/app_pages/find_a_roomates/widgets/price.dart';
+// import 'package:revun/app_pages/find_a_roomates/widgets/property_type.dart';
+// import 'package:revun/common_widget/app_common_button.dart';
+// import 'package:revun/common_widget/common_appbar.dart';
+// import 'package:revun/theme/app_colors.dart';
 
 // class PropertyPreferencesPage extends StatefulWidget {
 //   const PropertyPreferencesPage({super.key});

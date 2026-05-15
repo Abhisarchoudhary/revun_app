@@ -3,9 +3,9 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/chat/cubit/audio_call/audio_call_state.dart';
-import 'package:rypm_app/app_pages/chat/widgets/video_call/video_call_screen.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
+import 'package:revun/app_pages/chat/widgets/video_call/video_call_screen.dart';
+import 'package:revun/utils/navigation.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 import 'incoming_call_state.dart';

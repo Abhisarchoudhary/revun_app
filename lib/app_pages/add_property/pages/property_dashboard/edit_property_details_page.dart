@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/essential_info/essential_info_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/set_monthly_rent/set_monthly_rent_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
-import 'package:rypm_app/app_pages/add_property/pages/key_access/key_access_page.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
+import 'package:revun/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
+import 'package:revun/app_pages/add_property/pages/essential_info/essential_info_page.dart';
+import 'package:revun/app_pages/add_property/pages/set_monthly_rent/set_monthly_rent_page.dart';
+import 'package:revun/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
+import 'package:revun/app_pages/add_property/pages/key_access/key_access_page.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class EditPropertyDetailsPage extends StatelessWidget {
   const EditPropertyDetailsPage({super.key});

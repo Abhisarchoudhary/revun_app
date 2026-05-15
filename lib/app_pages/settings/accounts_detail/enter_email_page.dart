@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/common_otp_page.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/otp_context.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/settings/accounts_detail/common_otp_page.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:revun/app_pages/settings/accounts_detail/otp_context.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class EnterEmailPage extends StatefulWidget {
   const EnterEmailPage({super.key});
@@ -82,72 +82,81 @@ class _EnterEmailPageState extends State<EnterEmailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Enter Email'),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: BlocBuilder<AccountDetailCubit, AccountDetailState>(
-          buildWhen: (prev, curr) =>
-              prev.isSendOtpLoading != curr.isSendOtpLoading ||
-              prev.otpMessage != curr.otpMessage,
-          builder: (context, state) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                16.verticalSpace,
-                Text(
-                  'New Email',
-                  style: AppTextStyleSU.regular14(AppColors.subTextColor2),
-                ),
-                8.verticalSpace,
-                TextField(
-                  controller: emailController,
-                  focusNode: _emailFocusNode,
-                  maxLines: 1,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => _handleVerify(),
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColors.backButtonBorderColor,
+      body: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: BlocBuilder<AccountDetailCubit, AccountDetailState>(
+              buildWhen: (prev, curr) =>
+                  prev.isSendOtpLoading != curr.isSendOtpLoading ||
+                  prev.otpMessage != curr.otpMessage,
+              builder: (context, state) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    16.verticalSpace,
+                    Text(
+                      'New Email',
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor2),
+                    ),
+                    8.verticalSpace,
+                    TextField(
+                      controller: emailController,
+                      focusNode: _emailFocusNode,
+                      maxLines: 1,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _handleVerify(),
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: AppColors.backButtonBorderColor,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(color: AppColors.primaryColor),
+                        ),
+                        contentPadding: const EdgeInsets.all(16),
                       ),
                     ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: AppColors.backButtonBorderColor,
+                    const Spacer(),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
+                      child: AppCommonButtonContainer(
+                        text: 'Verify',
+                        onPressed: _handleVerify,
+                        isDisabled: state.isSendOtpLoading,
+                        isLoading: state.isSendOtpLoading,
+                        height: 50.h,
+                        borderRadius: BorderRadius.circular(16.r),
                       ),
                     ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.primaryColor),
-                    ),
-                    contentPadding: const EdgeInsets.all(16),
-                  ),
-                ),
-                const Spacer(),
-                if (_isKeyboardVisible)
-                  KeyboardToolbar(
-                    focusNodes: [_emailFocusNode],
-                    onDone: _handleVerify,
-                  )
-                else
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(0, 12, 0, 24),
-                    child: AppCommonButtonContainer(
-                      text: 'Verify',
-                      onPressed: _handleVerify,
-                      isDisabled: state.isSendOtpLoading,
-                      isLoading: state.isSendOtpLoading,
-                      height: 50.h,
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
+                  ],
+                );
+              },
+            ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [_emailFocusNode],
+                onDone: _handleVerify,
+              ),
+            ),
+        ],
       ),
     );
   }

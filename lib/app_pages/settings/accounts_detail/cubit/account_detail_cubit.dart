@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/auth_services.dart';
-import 'package:rypm_app/api/api_service/tenant_account_service.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
-import 'package:rypm_app/models/tenant_account/email_history_model.dart';
-import 'package:rypm_app/models/tenant_account/phone_history_model.dart';
-import 'package:rypm_app/models/tenant_account/recovery_phone_status_model.dart';
+import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/api/api_service/tenant_account_service.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:revun/models/tenant_account/email_history_model.dart';
+import 'package:revun/models/tenant_account/phone_history_model.dart';
+import 'package:revun/models/tenant_account/recovery_phone_status_model.dart';
 
 class AccountDetailCubit extends Cubit<AccountDetailState> {
   AccountDetailCubit() : super(AccountDetailState());

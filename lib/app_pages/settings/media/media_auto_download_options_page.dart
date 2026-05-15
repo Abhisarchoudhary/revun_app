@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/media/cubit/media_settings_cubit.dart';
-import 'package:rypm_app/app_pages/settings/media/cubit/media_settings_state.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/settings/media_settings.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/settings/media/cubit/media_settings_cubit.dart';
+import 'package:revun/app_pages/settings/media/cubit/media_settings_state.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/settings/media_settings.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 /// Screen for auto-download options (Photos, Audio, Videos, Documents)
 /// over mobile data or Wi-Fi. [isWifi] true = Wi-Fi, false = mobile data.

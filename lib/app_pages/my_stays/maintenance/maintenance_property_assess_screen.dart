@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 import 'maintenance_schedule_review_screen.dart';
 
@@ -63,33 +63,24 @@ class _MaintenancePropertyAssessScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: false,
       appBar: const CommonAppbar(title: "Property Assess"),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                _buildTitle(),
-                24.verticalSpace,
-                _buildPresenceDropdown(),
-                _buildKeyLocationSection(),
-              ],
-            ),
-          ),
-          if (_isKeyboardVisible)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [_codeFocusNode]),
-            ),
-        ],
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            24.verticalSpace,
+            _buildTitle(),
+            24.verticalSpace,
+            _buildPresenceDropdown(),
+            _buildKeyLocationSection(),
+          ],
+        ),
       ),
-      bottomNavigationBar: _buildBottomCta(),
+      bottomNavigationBar:
+          _isKeyboardVisible
+              ? KeyboardToolbar(focusNodes: [_codeFocusNode])
+              : _buildBottomCta(),
     );
   }
 

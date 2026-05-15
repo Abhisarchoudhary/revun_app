@@ -3,23 +3,23 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_information_view.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/offer_action_bottom_bar.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/move_outnote_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/n11_form_view.dart';
-import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/services/tenant_services_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
-import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_information_view.dart';
+import 'package:revun/app_pages/my_stays/give_notice/move_outnote_screen.dart';
+import 'package:revun/app_pages/my_stays/give_notice/n11_form_view.dart';
+import 'package:revun/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
+import 'package:revun/app_pages/my_stays/services/tenant_services_screen.dart';
+import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
+import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 ///Created by Lovepreet Singh on 29/04/26
 
@@ -43,8 +43,17 @@ class CurrentStayView extends StatefulWidget {
 
 class _CurrentStayViewState extends State<CurrentStayView> {
   final List<Map<String, String>> userData = [
-    {"image": "assets/my_stays/profile1.png", "name": "John D"},
-    {"image": "assets/my_stays/name.png", "name": "Emily C"},
+    {
+      "image": "assets/my_stays/profile1.png",
+      "name": "John D",
+      "verified": "1",
+    },
+    {
+      "image": "assets/my_stays/profile5.png",
+      "name": "Monica S",
+      "verified": "1",
+    },
+    {"image": "assets/my_stays/name.png", "name": "Emily C", "verified": "0"},
   ];
 
   @override
@@ -74,12 +83,24 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           },
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(0.r),
-                            child: Image.asset(
-                              ImagePath.propertyTempImage2,
-                              height: 320.h,
-                              width: double.infinity,
-                              fit: BoxFit.fill,
-                            ),
+                            child:
+                                widget.offer.property?.thumbnailImage == null
+                                    ? Image.asset(
+                                      ImagePath.propertyTempImage2,
+                                      height: 320.h,
+                                      width: double.infinity,
+                                      fit: BoxFit.fill,
+                                    )
+                                    : AppCacheImage(
+                                      url:
+                                          widget
+                                              .offer
+                                              .property!
+                                              .thumbnailImage!,
+                                      height: 320.h,
+                                      width: double.infinity,
+                                      fit: BoxFit.fill,
+                                    ),
                           ),
                         ),
                         Positioned(
@@ -142,10 +163,26 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                               onTap: () {
                                 NavigationService.goBack;
                               },
-                              child: SvgPicture.string(
-                                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              child: ClipOval(
+                                child: BackdropFilter(
+                                  filter: ImageFilter.blur(
+                                    sigmaX: 6,
+                                    sigmaY: 6,
+                                  ),
+                                  child: Container(
+                                    height: 48,
+                                    width: 48,
+                                    alignment: Alignment.center,
+                                    color: AppColors.primaryColor.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                    child: SvgPicture.string(
+                                      '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M24.6667 17.3333L18 23.9999L24.6667 30.6666" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -156,12 +193,28 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                           child: SafeArea(
                             child: GestureDetector(
                               onTap: () => _showMenu(context),
-                              child: SvgPicture.string(
-                                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              child: ClipOval(
+                                child: BackdropFilter(
+                                  filter: ImageFilter.blur(
+                                    sigmaX: 6,
+                                    sigmaY: 6,
+                                  ),
+                                  child: Container(
+                                    height: 48,
+                                    width: 48,
+                                    alignment: Alignment.center,
+                                    color: AppColors.primaryColor.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                    child: SvgPicture.string(
+                                      '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M24 25C24.5523 25 25 24.5523 25 24C25 23.4477 24.5523 23 24 23C23.4477 23 23 23.4477 23 24C23 24.5523 23.4477 25 24 25Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M24 18C24.5523 18 25 17.5523 25 17C25 16.4477 24.5523 16 24 16C23.4477 16 23 16.4477 23 17C23 17.5523 23.4477 18 24 18Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M24 32C24.5523 32 25 31.5523 25 31C25 30.4477 24.5523 30 24 30C23.4477 30 23 30.4477 23 31C23 31.5523 23.4477 32 24 32Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -400,10 +453,11 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                             ),
                                           ),
                                         ),
-                                        SvgIcon(
-                                          assetPath:
-                                              ImagePath.blueVerifyTickIcon,
-                                        ),
+                                        if (user["verified"] == "1")
+                                          SvgIcon(
+                                            assetPath:
+                                                ImagePath.blueVerifyTickIcon,
+                                          ),
                                       ],
                                     ),
                                     8.verticalSpace,
@@ -440,7 +494,12 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => OwnerProfileScreen(),
+                                    builder:
+                                        (context) => OwnerProfileScreen(
+                                          ownerName: "Mark A",
+                                          ownerId:
+                                              "41be36a9-4faf-497f-a219-a89e0a78b9d7",
+                                        ),
                                   ),
                                 );
                               },
@@ -473,7 +532,7 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                             ),
                             16.horizontalSpace,
                             Text(
-                              "Tony S",
+                              "Mark A",
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryColor,
                               ),
@@ -496,13 +555,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
   }
 
   _openPropertyPage() {
-    //todo: replace dummy id with actual property id when api is integrated
     NavigationService.navigateTo(
       AppRoutes.propertyDetailsView,
-      arguments: {
-        "id": "bc5960bd-950a-49fe-b638-3dcdcbb7c6b2",
-        "showBottomBar": false,
-      },
+      arguments: {"id": widget.offer.propertyId, "showBottomBar": false},
     );
   }
 
@@ -511,17 +566,45 @@ class _CurrentStayViewState extends State<CurrentStayView> {
       return _buildSendReminderBar();
     } else if (widget.offer.status ==
         OfferStatus.counterNoticeGiven.getFormattedStatus()) {
-      return OfferActionBottomBar(
-        onDecline: () {
-          Navigator.of(context).push(N11FormView.route());
-        },
-        onAccept: () {
-          Navigator.of(context).push(N11FormView.route());
-        },
-      );
+      return _buildViewOfferBar();
     } else {
       return null;
     }
+  }
+
+  Widget _buildViewOfferBar() {
+    return ClipRRect(
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(8.r),
+        topRight: Radius.circular(8.r),
+      ),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+        child: Container(
+          color: AppColors.newSurfaceColor.withValues(alpha: 0.5),
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 42.h),
+          child: SafeArea(
+            top: false,
+            child: GestureDetector(
+              onTap: () => Navigator.of(context).push(N11FormView.route()),
+              child: Container(
+                height: 50.h,
+                width: double.infinity,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.newPrimaryColor,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Text(
+                  "View Notice",
+                  style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildSendReminderBar() {

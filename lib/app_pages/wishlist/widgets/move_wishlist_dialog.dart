@@ -4,21 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_state.dart';
-import 'package:rypm_app/common_widget/app_cache_image.dart';
-import 'package:rypm_app/common_widget/app_common_text_button.dart';
-import 'package:rypm_app/common_widget/create_wishlist_pop_widget.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/common_widget/create_wishlist_pop_widget.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class MoveWishlistDialog extends StatefulWidget {
   final Function(int index) onMovePressed;
   String currentWishlistId; // Add current wishlist index
   bool isFromAdd;
+
   MoveWishlistDialog({
     super.key,
     required this.onMovePressed,
@@ -339,7 +341,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        "Remove from this wishlist? ",
+                        "Remove From This Wishlist? ",
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -358,7 +360,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               ),
                             ),
                             TextSpan(
-                              text: " $wishlistName",
+                              text: " ${wishlistName.capitalize}",
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.textBlackColor,
                                 textHeight: 1.25,

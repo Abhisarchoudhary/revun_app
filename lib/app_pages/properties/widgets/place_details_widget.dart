@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 
 class PlaceDetailsWidget extends StatelessWidget {
   const PlaceDetailsWidget({super.key});

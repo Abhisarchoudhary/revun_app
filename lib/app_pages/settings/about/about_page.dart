@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+<<<<<<< HEAD
 import 'package:rypm_app/common_widget/common_topic_list_page.dart';
 import 'package:rypm_app/routes/app_pages.dart';
 import 'package:rypm_app/theme/app_colors.dart';
 import 'package:rypm_app/utils/app_textstyle_su.dart';
 import 'package:rypm_app/utils/image_path.dart';
 import 'package:rypm_app/utils/navigation.dart';
+=======
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+>>>>>>> 315ac987073f05254ff7614ad9a2027b3352a9df
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -79,9 +88,14 @@ class _AppInfoHeader extends StatelessWidget {
           SvgPicture.asset(ImagePath.logoIcon, width: 64.sp, height: 64.sp),
           16.verticalSpace,
           Text(
+<<<<<<< HEAD
             'Revun',
             style: AppTextStyleSU.regular18(AppColors.primaryColor),
             textAlign: TextAlign.center,
+=======
+            "Revun",
+            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+>>>>>>> 315ac987073f05254ff7614ad9a2027b3352a9df
           ),
           20.verticalSpace,
           Text(

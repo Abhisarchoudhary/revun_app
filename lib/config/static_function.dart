@@ -1,5 +1,5 @@
 // Function to extract text content from HTML
-import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 

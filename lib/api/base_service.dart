@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/custom_pretty_dio_logger.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/custom_pretty_dio_logger.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 
 import '../utils/constants.dart';
 

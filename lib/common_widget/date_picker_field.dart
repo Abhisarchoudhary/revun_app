@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/utils/image_path.dart';
 
 import '../theme/app_colors.dart';
 import '../utils/app_textstyle_su.dart';

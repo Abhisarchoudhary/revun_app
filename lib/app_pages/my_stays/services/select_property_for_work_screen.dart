@@ -3,10 +3,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class SelectPropertyForWorkScreen extends StatelessWidget {
   const SelectPropertyForWorkScreen({super.key});
@@ -118,27 +118,27 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
     // Placeholder property data
     final properties = [
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My stays',
         imagePath: ImagePath.modernHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My stays',
         imagePath: ImagePath.detachedHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My stays',
         imagePath: ImagePath.semiDetachedHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My Investments',
         imagePath: ImagePath.townHouse,
       ),
       _PropertyData(
-        address: '75 Portland St. Mississauga, ON, M5V 2M9, Canada',
+        address: '422 Cherry Street, Toronto, ON M5A 4T3, Canada',
         tag: 'My Investments',
         imagePath: ImagePath.fullHouse,
       ),

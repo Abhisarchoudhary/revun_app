@@ -3,28 +3,28 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/lease_agreements_detail_view.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/occupant_info_detail_view.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_reservation_view.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/pet_info_detail_view.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
-import 'package:rypm_app/app_pages/my_stays/give_notice/legal_notices_view.dart';
-import 'package:rypm_app/app_pages/my_stays/services/utility_document_upload_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/view/lease_agreement_status.dart';
-import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
-import 'package:rypm_app/app_pages/my_stays/view/tenant_insurance_overview_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/view/tenant_profile_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/invite_tenant/pages/lease_agreements_detail_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/occupant_info_detail_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/pet_info_detail_view.dart';
+import 'package:revun/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
+import 'package:revun/app_pages/my_stays/give_notice/legal_notices_view.dart';
+import 'package:revun/app_pages/my_stays/services/utility_document_upload_screen.dart';
+import 'package:revun/app_pages/my_stays/view/lease_agreement_status.dart';
+import 'package:revun/app_pages/my_stays/view/tenant_insurance_onboarding.dart';
+import 'package:revun/app_pages/my_stays/view/tenant_insurance_overview_screen.dart';
+import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/navigation.dart';
 
 import '../../../utils/image_path.dart';
 import '../../../utils/svg_icon.dart';
@@ -557,6 +557,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     MaterialPageRoute(
                                       builder:
                                           (context) => TenantProfileScreen(
+                                            image:
+                                                "assets/my_stays/profile5.png",
                                             profileName: 'Monica S.',
                                             signed: true,
                                           ),
@@ -605,6 +607,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     MaterialPageRoute(
                                       builder:
                                           (context) => TenantProfileScreen(
+                                            image: "assets/my_stays/name.png",
                                             profileName: 'Emily C.',
                                             signed: false,
                                           ),
@@ -619,14 +622,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                     children: [
                                       Image(
                                         image: AssetImage(
-                                          "assets/my_stays/profile2.png",
+                                          "assets/my_stays/name.png",
                                         ),
 
                                         height: 88.h,
                                         width: 88.w,
-                                      ),
-                                      SvgIcon(
-                                        assetPath: ImagePath.blueVerifyTickIcon,
                                       ),
                                     ],
                                   ),
@@ -1307,8 +1307,8 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         24.verticalSpace,
         _buildTenantDocRow(
-          imagePath: "assets/my_stays/profile2.png",
-          name: "Ami T",
+          imagePath: "assets/my_stays/profile5.png",
+          name: "Monica S",
           hasVerifyTick: true,
           actionType: notify,
           onAction: () {
@@ -1322,8 +1322,13 @@ class _OfferInformationViewState extends State<OfferInformationView>
         _buildTenantDocRow(
           name: "Emily C",
           hasVerifyTick: false,
-          actionType: "completed",
-          onAction: () {},
+          actionType: notify,
+          onAction: () {
+            setState(() {
+              notify = "notified";
+            });
+            ShowAppMessage.showToast("Notification sent to Emily C");
+          },
         ),
         widget.buttonshow == true ? 100.verticalSpace : 0.verticalSpace,
       ],
@@ -1362,7 +1367,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                 context,
                                 OfferReservationView.route(
                                   Offer(
-                                    id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                    id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                     createdAt: DateTime.parse(
                                       "2026-01-16T13:06:41.298Z",
                                     ),
@@ -1374,19 +1379,21 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                         OfferStatus.declined
                                             .getFormattedStatus(),
                                     agentId:
-                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                        "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                     propertyId:
-                                        "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                        "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                     offerAmount: 1650,
                                     property: Property(
-                                      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+                                      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
                                       name:
-                                          "Remembrance Road, Brampton, ON L7A 0G1",
-                                      address: "Remembrance Road",
-                                      latitude: "43.6969828",
-                                      longitude: "-79.8499702",
-                                      thumbnailImage: null,
-                                      city: "Brampton",
+                                          "422 Cherry Street, Toronto, ON M5A 4T3",
+                                      address:
+                                          "422 Cherry Street, Toronto, ON M5A 4T3",
+                                      latitude: "43.6494",
+                                      longitude: "-79.3551",
+                                      thumbnailImage:
+                                          "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+                                      city: "Toronto",
                                       isTaskScheduled: false,
                                     ),
                                   ),

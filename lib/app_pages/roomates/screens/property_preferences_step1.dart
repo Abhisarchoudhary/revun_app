@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
-import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_state.dart';
-import 'package:rypm_app/app_pages/roomates/screens/property_preferences_step2.dart';
-import 'package:rypm_app/app_pages/roomates/widgets/location.dart';
-import 'package:rypm_app/app_pages/roomates/widgets/price.dart';
-import 'package:rypm_app/app_pages/roomates/widgets/property_type.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
+import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
+import 'package:revun/app_pages/roomates/screens/property_preferences_step2.dart';
+import 'package:revun/app_pages/roomates/widgets/location.dart';
+import 'package:revun/app_pages/roomates/widgets/price.dart';
+import 'package:revun/app_pages/roomates/widgets/property_type.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class PropertyPreferencesPage extends StatefulWidget {
   final bool? isEdit;
@@ -78,11 +78,8 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
   Widget build(BuildContext context) {
     final allNodes = [..._locationNodes, ..._priceNodes];
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Property Preferences"),
-      body: Stack(
-        children: [
-          BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
+      body: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -105,16 +102,9 @@ class _PropertyPreferencesPageState extends State<PropertyPreferencesPage> {
           );
         },
       ),
-          if (_isKeyboardVisible && allNodes.isNotEmpty)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: allNodes),
-            ),
-        ],
-      ),
-      bottomNavigationBar: BlocBuilder<
+      bottomNavigationBar: _isKeyboardVisible && allNodes.isNotEmpty
+          ? KeyboardToolbar(focusNodes: allNodes)
+          : BlocBuilder<
         RoommateProfileCubit,
         RoommateProfileState
       >(

@@ -1,4 +1,4 @@
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/utils/image_path.dart';
 
 enum EventType {
   inPerson('In Person', ImagePath.personIcon),

@@ -11,12 +11,12 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_cluster_manager_2/google_maps_cluster_manager_2.dart'
     as cluster;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/app_pages/properties/widgets/info_store_details_widget.dart';
-import 'package:rypm_app/app_pages/property_details/cubit/property_detail_state.dart';
-import 'package:rypm_app/config/json_helper.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/similar_properties_model.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/properties/widgets/info_store_details_widget.dart';
+import 'package:revun/app_pages/property_details/cubit/property_detail_state.dart';
+import 'package:revun/config/json_helper.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/similar_properties_model.dart';
+import 'package:revun/utils/image_path.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 import '../../../api/api_service/property_services.dart';
@@ -103,13 +103,15 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
 
   toggleLiked() {
     final currentLiked = state.propertyDetailsModel?.data?.liked ?? false;
-    emit(state.copyWith(
-      propertyDetailsModel: state.propertyDetailsModel?.copyWith(
-        data: state.propertyDetailsModel?.data?.copyWith(
-          liked: !currentLiked,
+    emit(
+      state.copyWith(
+        propertyDetailsModel: state.propertyDetailsModel?.copyWith(
+          data: state.propertyDetailsModel?.data?.copyWith(
+            liked: !currentLiked,
+          ),
         ),
       ),
-    ));
+    );
   }
 
   String buildCategoryStyle(String searchText) {
@@ -149,6 +151,7 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
             ),
           );
         }
+        await addPropertyMarker();
       }
     } catch (e) {
       print("error on details ==> ${e.toString()}");
@@ -411,7 +414,59 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
   // }
 
   Future<void> addPropertyMarker() async {
-    final Uint8List homeMarker = await getMarkerImage(
+    Uint8List? markerBytes;
+
+    final thumbUrl = state.propertyDetailsModel?.data?.thumbnailUrl?.toString();
+
+    if (thumbUrl != null && thumbUrl.isNotEmpty) {
+      try {
+        final response = await Dio().get<List<int>>(
+          thumbUrl,
+          options: Options(responseType: ResponseType.bytes),
+        );
+        final bytes = Uint8List.fromList(response.data ?? const []);
+        if (bytes.isNotEmpty) {
+          const int size = 60;
+          final codec = await ui.instantiateImageCodec(
+            bytes,
+            targetWidth: size,
+            targetHeight: size,
+          );
+          final frame = await codec.getNextFrame();
+          final image = frame.image;
+
+          final recorder = ui.PictureRecorder();
+          final canvas = Canvas(recorder);
+          final rect = Rect.fromLTWH(0, 0, size.toDouble(), size.toDouble());
+          final center = rect.center;
+          final radius = size / 2;
+
+          canvas.clipPath(Path()..addOval(rect));
+          canvas.drawImageRect(
+            image,
+            Rect.fromLTWH(
+              0,
+              0,
+              image.width.toDouble(),
+              image.height.toDouble(),
+            ),
+            rect,
+            Paint()..filterQuality = FilterQuality.high,
+          );
+
+          final picture = recorder.endRecording();
+          final circular = await picture.toImage(size, size);
+          final byteData = await circular.toByteData(
+            format: ui.ImageByteFormat.png,
+          );
+          markerBytes = byteData?.buffer.asUint8List();
+        }
+      } catch (e) {
+        markerBytes = null;
+      }
+    }
+
+    markerBytes ??= await getMarkerImage(
       assetPath: ImagePath.tempHomeIcon,
       targetWidth: 60,
       targetHeight: 50,
@@ -420,8 +475,7 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
     final marker = Marker(
       markerId: const MarkerId('property_marker'),
       position: state.propertyLocation,
-      icon: BitmapDescriptor.bytes(homeMarker),
-      // infoWindow: const InfoWindow(title: 'Property Location'),
+      icon: BitmapDescriptor.bytes(markerBytes),
     );
     emit(state.copyWith(markers: {marker}));
   }
@@ -431,18 +485,23 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
     required String mapPinPath,
     required GoogleMapController googleMapController,
     bool showNearBySheet = true,
-}
-      ) async {
+  }) async {
     final visibleRegion = await googleMapController.getVisibleRegion();
     final double centerLat =
-        (visibleRegion.northeast.latitude +
-            visibleRegion.southwest.latitude) /
-            2;
+        (visibleRegion.northeast.latitude + visibleRegion.southwest.latitude) /
+        2;
     final double centerLng =
         (visibleRegion.northeast.longitude +
             visibleRegion.southwest.longitude) /
-            2;
-    fetchNearbyStores(mapType: mapType, mapPinPath: mapPinPath, googleMapController: googleMapController,latitude: centerLat,longitude: centerLng,showNearBySheet: showNearBySheet);
+        2;
+    fetchNearbyStores(
+      mapType: mapType,
+      mapPinPath: mapPinPath,
+      googleMapController: googleMapController,
+      latitude: centerLat,
+      longitude: centerLng,
+      showNearBySheet: showNearBySheet,
+    );
     return null;
   }
 
@@ -456,12 +515,12 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
     String? pagetoken,
   }) async {
     const int radius = 8000; // 10 kilometers
-     String url =
+    String url =
         'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
         // '?location=${latitude},${longitude}'
         '?location=${latitude ?? state.propertyLocation.latitude},${longitude ?? state.propertyLocation.longitude}'
         '&radius=$radius'
-        '&type=${/*localInfoList[state.selectedIndex]['title'] == "Transit" ? "point_of_interest" : */mapType.toLowerCase()}'
+        '&type=${ /*localInfoList[state.selectedIndex]['title'] == "Transit" ? "point_of_interest" : */ mapType.toLowerCase()}'
         '&key=$googleApiKey';
     if (pagetoken != null) url = '$url&pagetoken=$pagetoken';
     // if (localInfoList[state.selectedIndex]['title'] == "Transit") url = '$url&keyword=${Uri.encodeComponent(localInfoList[state.selectedIndex]['searchText'])}';
@@ -487,48 +546,20 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
           // if (iconCache.containsKey(iconPath)) {
           //   iconBytes = iconCache[iconPath]!;
           // } else {
-            iconBytes = await getMarkerImage(
-              assetPath: mapPinPath,
-              targetWidth: Platform.isIOS ? 90 : 80,
-              targetHeight: Platform.isIOS ? 90 : 80,
-            );
+          iconBytes = await getMarkerImage(
+            assetPath: mapPinPath,
+            targetWidth: Platform.isIOS ? 90 : 80,
+            targetHeight: Platform.isIOS ? 90 : 80,
+          );
           // }
           markers.add(
             Marker(
               onTap: () async {
-                showStepDialog(NavigationService.context, GooglePlaceDetailsModel.fromJson(result),isCloseDial: false);
-                // toggleBottomSheet(false);
-                // print("helllooooo");
-                // final diaLogResult = await showDialog(
-                //   barrierColor: Colors.transparent,
-                //   context: NavigationService.context,
-                //   builder:
-                //       (context) => InfoStoreDetailsWidget(
-                //         googlePlaceDetailsModel:
-                //             GooglePlaceDetailsModel.fromJson(result),
-                //         isCloseDial: false,
-                //       ),
-                //   // builder: (context) => PropertyDetailsWidget(),
-                // );
-                // print("diaLogResult ===> ${diaLogResult}");
-                // if(diaLogResult == "next") {
-                //   final reviews = await getPlaceReviews(
-                //     GooglePlaceDetailsModel.fromJson(result).placeId ?? '',
-                //   );
-                //   print("reviews ===> ${reviews}");
-                //   await showModalBottomSheet(
-                //     context: NavigationService.context,
-                //     isScrollControlled: true,
-                //     backgroundColor: Colors.transparent,
-                //     barrierColor: Colors.transparent,
-                //     builder:
-                //         (c) => ReviewSheetWidget(
-                //       reviews: reviews.result!,
-                //       title: localInfoList[state.selectedIndex]['title'],
-                //       place: GooglePlaceDetailsModel.fromJson(result),
-                //     ),
-                //   );
-                // }
+                showStepDialog(
+                  NavigationService.context,
+                  GooglePlaceDetailsModel.fromJson(result),
+                  isCloseDial: false,
+                );
               },
               markerId: MarkerId(latLng.toString()),
               position: latLng,
@@ -554,10 +585,15 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
             icon: BitmapDescriptor.fromBytes(propertyLocationIcon),
           ),
         );
-        if(pagetoken != null) {
+        if (pagetoken != null) {
           emit(
             state.copyWith(
-              places: [...state.places,...data.map((e) => GooglePlaceDetailsModel.fromJson(e)).toList()],
+              places: [
+                ...state.places,
+                ...data
+                    .map((e) => GooglePlaceDetailsModel.fromJson(e))
+                    .toList(),
+              ],
               markers: markers,
               showNearBySheet: showNearBySheet,
             ),
@@ -565,7 +601,8 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
         } else {
           emit(
             state.copyWith(
-              places: data.map((e) => GooglePlaceDetailsModel.fromJson(e)).toList(),
+              places:
+                  data.map((e) => GooglePlaceDetailsModel.fromJson(e)).toList(),
               markers: markers,
               showNearBySheet: showNearBySheet,
             ),
@@ -592,10 +629,10 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
   }
 
   Future<void> showStepTwoBottomSheet(
-      GooglePlaceDetailsModel googlePlaceDetailsModel,
-      String openOnClose, {
-        String? title,
-      }) async {
+    GooglePlaceDetailsModel googlePlaceDetailsModel,
+    String openOnClose, {
+    String? title,
+  }) async {
     if (openOnClose == 'sheet') {
       toggleBottomSheet(false);
     }
@@ -609,34 +646,34 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
       barrierColor: Colors.transparent,
       builder:
           (c) => ReviewSheetWidget(
-        reviews: reviews.result!,
-        title: title ?? googlePlaceDetailsModel.name,
-        place: googlePlaceDetailsModel,
-        openOnClose: openOnClose,
-      ),
+            reviews: reviews.result!,
+            title: title ?? googlePlaceDetailsModel.name,
+            place: googlePlaceDetailsModel,
+            openOnClose: openOnClose,
+          ),
     );
     print("result ===> ${result}");
     // if (result == "dialog") {
-      // await showStepDialog(NavigationService.context, googlePlaceDetailsModel);
+    // await showStepDialog(NavigationService.context, googlePlaceDetailsModel);
     // } else if (result == "sheet") {
-      toggleBottomSheet(true);
+    toggleBottomSheet(true);
     // }
   }
 
   Future<void> showStepDialog(
-      BuildContext context,
-      GooglePlaceDetailsModel googlePlaceDetailsModel, {
-        bool isCloseDial = false,
-      }) async {
+    BuildContext context,
+    GooglePlaceDetailsModel googlePlaceDetailsModel, {
+    bool isCloseDial = false,
+  }) async {
     Future.microtask(() => toggleBottomSheet(false));
     final result = await showDialog(
       barrierColor: Colors.transparent,
       context: context,
       builder:
           (context) => InfoStoreDetailsWidget(
-        googlePlaceDetailsModel: googlePlaceDetailsModel,
-        isCloseDial: isCloseDial,
-      ),
+            googlePlaceDetailsModel: googlePlaceDetailsModel,
+            isCloseDial: isCloseDial,
+          ),
     );
     if (result == 'next') {
       showStepTwoBottomSheet(googlePlaceDetailsModel, 'dialog');

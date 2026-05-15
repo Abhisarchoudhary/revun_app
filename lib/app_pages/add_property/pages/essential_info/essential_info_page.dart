@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/add_property/pages/parking_storage/parking_storage_page.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/app_toast.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/pages/parking_storage/parking_storage_page.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/app_toast.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 
 class EssentialInfoPage extends StatefulWidget {
   /// When true, passes isEditMode to ParkingStoragePage for Save+pop behavior
@@ -112,37 +112,46 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: "Essential Info"),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Title Section
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        24.verticalSpace,
-                        _buildTitleSection(),
-                        24.verticalSpace,
-                      ],
-                    ),
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Title Section
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            24.verticalSpace,
+                            _buildTitleSection(),
+                            24.verticalSpace,
+                          ],
+                        ),
+                      ),
+                      // Hero Image with overlapping form
+                      _buildHeroWithForm(),
+                    ],
                   ),
-                  // Hero Image with overlapping form
-                  _buildHeroWithForm(),
-                ],
+                ),
               ),
-            ),
+              _buildBottomSection(),
+            ],
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_squareFeetFocusNode])
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_squareFeetFocusNode]),
+            ),
         ],
       ),
     );

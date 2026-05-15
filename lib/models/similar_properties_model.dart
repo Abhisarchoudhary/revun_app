@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:revun/models/properties_list_model.dart';
 
 SimilarPropertiesModel similarPropertiesModelFromJson(String str) => SimilarPropertiesModel.fromJson(json.decode(str));
 

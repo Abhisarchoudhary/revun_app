@@ -4,15 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/add_property/pages/ownership/ownership_page.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/pages/ownership/ownership_page.dart';
 
 class SetMonthlyRentPage extends StatefulWidget {
   /// When true, shows "Save" button and pops back instead of continuing flow
@@ -92,51 +92,60 @@ class _SetMonthlyRentPageState extends State<SetMonthlyRentPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         title: "Set Price",
         onBackPressed: () => Navigator.pop(context),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    24.verticalSpace,
-                    // Title
-                    _buildTitleSection(),
-                    12.verticalSpace,
-                    // Subtitle
-                    _buildSubtitle(),
-                    16.verticalSpace,
-                    // Utilities toggle row
-                    _buildUtilitiesRow(),
-                    32.verticalSpace,
-                    // Price input
-                    _buildPriceInput(),
-                    16.verticalSpace,
-                    // Recommended Rent
-                    _buildRecommendedSection(),
-                    48.verticalSpace,
-                    // Similar rentals title
-                    _buildSimilarListingsTitle(),
-                    16.verticalSpace,
-                    // Similar listings carousel
-                    _buildSimilarListingsCarousel(),
-                    24.verticalSpace,
-                  ],
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        24.verticalSpace,
+                        // Title
+                        _buildTitleSection(),
+                        12.verticalSpace,
+                        // Subtitle
+                        _buildSubtitle(),
+                        16.verticalSpace,
+                        // Utilities toggle row
+                        _buildUtilitiesRow(),
+                        32.verticalSpace,
+                        // Price input
+                        _buildPriceInput(),
+                        16.verticalSpace,
+                        // Recommended Rent
+                        _buildRecommendedSection(),
+                        48.verticalSpace,
+                        // Similar rentals title
+                        _buildSimilarListingsTitle(),
+                        16.verticalSpace,
+                        // Similar listings carousel
+                        _buildSimilarListingsCarousel(),
+                        24.verticalSpace,
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
+              _buildBottomSection(),
+            ],
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_priceFocusNode])
-          else
-            _buildBottomSection(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_priceFocusNode]),
+            ),
         ],
       ),
     );

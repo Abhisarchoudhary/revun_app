@@ -1,7 +1,7 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/utils/image_path.dart';
 
 enum TourAndTaskFilter {
   all('All', ImagePath.filterAll),
@@ -34,6 +34,7 @@ class YourTourState {
   final GoogleMapController? mapController;
   final Set<Marker> mapMarkers;
   final Tour? tour;
+  final Tour? selectedTour;
   const YourTourState({
     this.runningLateSelectedTime,
     this.selectedFilter = TourAndTaskFilter.all,
@@ -45,6 +46,7 @@ class YourTourState {
     this.mapController,
     this.mapMarkers = const {},
     this.tour,
+    this.selectedTour,
   });
 
   factory YourTourState.initial() {
@@ -66,6 +68,7 @@ class YourTourState {
     GoogleMapController? mapController,
     Set<Marker>? mapMarkers,
     Tour? tour,
+    NullableValue<Tour>? selectedTour,
   }) {
     return YourTourState(
       runningLateSelectedTime:
@@ -82,6 +85,8 @@ class YourTourState {
       mapController: mapController ?? this.mapController,
       mapMarkers: mapMarkers ?? this.mapMarkers,
       tour: tour ?? this.tour,
+      selectedTour:
+          selectedTour != null ? selectedTour.value : this.selectedTour,
     );
   }
 }

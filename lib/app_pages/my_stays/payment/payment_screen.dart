@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/my_stays/payment/payment_method_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/payment/payment_models.dart';
-import 'package:rypm_app/app_pages/my_stays/payment/payment_success_screen.dart';
-import 'package:rypm_app/app_pages/my_stays/view/transaction_details.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/my_stays/payment/payment_method_screen.dart';
+import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
+import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
+import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class PaymentScreen extends StatefulWidget {
   final List<PayableItem> items;
@@ -186,7 +186,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     return Scaffold(
       backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         titleWidget: Text(
           "Payment",
@@ -195,22 +195,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ),
       body: Stack(
         children: [
-          Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _topBlock(),
-                      if (widget.isSingle) _singleSummary() else _multiList(),
-                    ],
+          SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _topBlock(),
+                        if (widget.isSingle) _singleSummary() else _multiList(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              if (!keyboardOpen) _bottomCta(),
-              if (keyboardOpen) _keyboardNextBar(),
-            ],
+                _bottomCta(),
+              ],
+            ),
           ),
           if (_showAmountUpdatedToast)
             Positioned(
@@ -221,6 +223,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       ? MediaQuery.of(context).viewInsets.bottom + 60.h
                       : 108.h,
               child: _toast("Amount updated"),
+            ),
+          if (keyboardOpen)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: _keyboardNextBar(),
             ),
         ],
       ),

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetant_sourceIcome_cubit.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/addtetants_sourceincome_state.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/addtetant_sourceIcome_cubit.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/addtetants_sourceincome_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';

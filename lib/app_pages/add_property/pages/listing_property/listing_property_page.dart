@@ -2,16 +2,16 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/app_pages/add_property/pages/listing_property/feature_accordion_item.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/app_pages/add_property/pages/listing_success/listing_success_page.dart';
+import 'package:revun/app_pages/add_property/pages/listing_property/feature_accordion_item.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/app_pages/add_property/pages/listing_success/listing_success_page.dart';
 
 class ListingPropertyPage extends StatefulWidget {
   const ListingPropertyPage({super.key});
@@ -353,7 +353,7 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "704-75 Portland St.",
+                    "422 Cherry Street",
                     style: AppTextStyleSU.semiBold18(
                       AppColors.primaryColor,
                       textHeight: 1.3,
@@ -561,7 +561,7 @@ class _ListingPropertyPageState extends State<ListingPropertyPage> {
         title: "Property Info",
         isExpanded: true,
         children: [
-          FeatureRow(iconPath: ImagePath.addressIcon, title: "Address", subtitle: "75 Portland Street"),
+          FeatureRow(iconPath: ImagePath.addressIcon, title: "Address", subtitle: "422 Cherry Street"),
           FeatureRow(iconPath: ImagePath.cityIcon, title: "City", subtitle: "Toronto"),
           FeatureRow(iconPath: ImagePath.provinceIcon, title: "Province", subtitle: "Ontario"),
           FeatureRow(iconPath: ImagePath.postalCodeZipIcon, title: "Postal/Zip Code", subtitle: "M5V 2M9"),

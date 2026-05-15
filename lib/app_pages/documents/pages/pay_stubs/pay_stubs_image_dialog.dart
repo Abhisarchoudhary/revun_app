@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/utils/image_path.dart';
 
 class PayStubsImageDialog extends StatelessWidget {
   final String imagePath;

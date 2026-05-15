@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/bottom_navigation_bar_view.dart';
-import 'package:rypm_app/app_pages/chat/chat_view.dart';
-import 'package:rypm_app/app_pages/add_property/pages/property_dashboard/property_dashboard_page.dart';
-import 'package:rypm_app/app_pages/properties/properties_view.dart';
-import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/bottom_navigation_bar_view.dart';
+import 'package:revun/app_pages/chat/chat_view.dart';
+import 'package:revun/app_pages/add_property/pages/property_dashboard/property_dashboard_page.dart';
+import 'package:revun/app_pages/properties/properties_view.dart';
+import 'package:revun/app_pages/your_tour/your_tour_view.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class ScheduleSuccessDialog extends StatelessWidget {
   final String callImagePath;

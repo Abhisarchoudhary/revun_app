@@ -2,13 +2,13 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class AccountCreatedDialogWidget extends StatelessWidget {
   const AccountCreatedDialogWidget({super.key});
@@ -45,7 +45,7 @@ class AccountCreatedDialogWidget extends StatelessWidget {
                   20.verticalSpace,
                   Image.asset(ImagePath.splashImage, height: 110, width: 91,color: AppColors.primaryColor,),
                   16.verticalSpace,
-                  Text("Log in to RYPM",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
+                  Text("Log in to Revun",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
                   24.verticalSpace,
                   AppCommonButton(
                     width: double.infinity,

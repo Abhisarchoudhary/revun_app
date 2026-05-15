@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/dispute/dispute_case_model.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/dispute/dispute_case_model.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 /// Screen that shows a single dispute case by ID (from API).
 class LoggedCaseDetailsScreen extends StatefulWidget {
@@ -402,7 +402,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                 ),
                 Expanded(
                   child: Text(
-                    'DPC-RYPM-2025-4789',
+                    'DPC-REVUN-2025-4789',
                     style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                   ),
                 ),
@@ -414,7 +414,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                   ),
                   onPressed: () {
                     Clipboard.setData(
-                      const ClipboardData(text: 'DPC-RYPM-2025-4789'),
+                      const ClipboardData(text: 'DPC-REVUN-2025-4789'),
                     );
                     ScaffoldMessenger.of(
                       context,

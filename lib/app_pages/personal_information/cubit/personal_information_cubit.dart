@@ -2,13 +2,13 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/account_details.dart';
-import 'package:rypm_app/models/account_details/personal_information_step1_model.dart';
-import 'package:rypm_app/models/account_details/personal_information_step2_model.dart';
-import 'package:rypm_app/models/account_details/account_information_model.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/constants.dart' as constants;
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/models/account_details/personal_information_step1_model.dart';
+import 'package:revun/models/account_details/personal_information_step2_model.dart';
+import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/constants.dart' as constants;
+import 'package:revun/utils/navigation.dart';
 import '../../account_details/cubit/account_details_cubit.dart';
 import 'personal_information_state.dart';
 

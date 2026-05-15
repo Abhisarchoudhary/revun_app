@@ -4,18 +4,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/chat/cubit/create_contact/create_contact_cubit.dart';
-import 'package:rypm_app/app_pages/chat/cubit/create_contact/create_contact_state.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart' as constants;
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/chat/cubit/create_contact/create_contact_cubit.dart';
+import 'package:revun/app_pages/chat/cubit/create_contact/create_contact_state.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart' as constants;
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class CreateContactScreen extends StatelessWidget {
   const CreateContactScreen({super.key});
@@ -96,6 +96,7 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: 'New contact',
         actions: [
@@ -112,7 +113,11 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
       ),
       body: BlocBuilder<CreateContactCubit, CreateContactState>(
         builder: (context, state) {
-          return Column(
+          return Stack(
+            children: [
+              SafeArea(
+                top: false,
+                child: Column(
             children: [
               Expanded(
                 child: ListView(
@@ -166,15 +171,21 @@ class _CreateContactBodyState extends State<_CreateContactBody> {
                   ],
                 ),
               ),
+              _buildAddContactButton(state),
+              24.verticalSpace,
+            ],
+                ),
+              ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: [_firstNameFocus, _lastNameFocus, _phoneFocus],
-                  onDone: _handleAddContact,
-                )
-              else ...[
-                _buildAddContactButton(state),
-                24.verticalSpace,
-              ],
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: [_firstNameFocus, _lastNameFocus, _phoneFocus],
+                    onDone: _handleAddContact,
+                  ),
+                ),
             ],
           );
         },

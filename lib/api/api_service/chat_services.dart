@@ -1,7 +1,7 @@
-import 'package:rypm_app/api/api_url.dart';
-import 'package:rypm_app/api/base_service.dart';
-import 'package:rypm_app/app_pages/chat/model/chat_token_response_model.dart';
-import 'package:rypm_app/app_pages/chat/model/channel_response_model.dart';
+import 'package:revun/api/api_url.dart';
+import 'package:revun/api/base_service.dart';
+import 'package:revun/app_pages/chat/model/chat_token_response_model.dart';
+import 'package:revun/app_pages/chat/model/channel_response_model.dart';
 
 class ChatService {
   static Future<ChatTokenResponseModel?> chatToken() async {

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:rypm_app/models/roommate_preferences_model.dart';
+import 'package:revun/models/roommate_preferences_model.dart';
 
 class RoommateProfileState extends Equatable {
   final String firstName;

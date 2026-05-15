@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class BlockUserDialog extends StatelessWidget {
   final String userName;
@@ -25,7 +25,7 @@ class BlockUserDialog extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             Text(
-              'If you block $userName, they will not be able to message or call you through RYPM',
+              'If you block $userName, they will not be able to message or call you through Revun',
               style: AppTextStyleSU.regular16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
-import 'package:rypm_app/app_pages/properties/widgets/feature_category_widget.dart';
-import 'package:rypm_app/models/rental_preferences_model.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/debouncer.dart';
+import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/app_pages/properties/widgets/feature_category_widget.dart';
+import 'package:revun/models/rental_preferences_model.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/debouncer.dart';
 
 class PropertyFeaturesSectionWidget extends StatelessWidget {
   final Map<String, Map<String, String>> propertyFeatures;

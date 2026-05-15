@@ -102,7 +102,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
     try {
       final channelResponse = await ChatService.getOrCreateOneToOneChannel(
-        otherUserId: "41be36a9-4faf-497f-a219-a89e0a78b9d7", // markAgent.id,
+        otherUserId: tourDetailsData?.agent?.id ?? '',
         otherUserType: 'user',
       );
 
@@ -207,8 +207,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         timeDifference.inHours < 24;
 
     final ImageProvider propertyImage =
-        (widget.imagePath != null)
-            ? NetworkImage(widget.imagePath!)
+        (tourDetailsData?.property?.thumbnailUrl != null)
+            ? NetworkImage(tourDetailsData?.property?.thumbnailUrl!)
             : AssetImage(ImagePath.tempHomeIcon) as ImageProvider;
     final ImageProvider agentImage = AssetImage(ImagePath.person3);
     final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
@@ -935,12 +935,20 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    ImagePath.propertyTempImage,
-                    height: 72.h,
-                    width: 116.w,
-                    fit: BoxFit.cover,
-                  ),
+                  child:
+                      tourDetailsData?.property?.thumbnailUrl == null
+                          ? Image.asset(
+                            ImagePath.propertyTempImage,
+                            height: 72.h,
+                            width: 116.w,
+                            fit: BoxFit.cover,
+                          )
+                          : AppCacheImage(
+                            url: tourDetailsData?.property?.thumbnailUrl!,
+                            height: 72.h,
+                            width: 116.w,
+                            fit: BoxFit.cover,
+                          ),
                 ),
                 Expanded(
                   child: Center(
@@ -1022,7 +1030,13 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => AgentProfileScreen()),
+                  MaterialPageRoute(
+                    builder:
+                        (context) => AgentProfileScreen(
+                          agentId: tourDetailsData?.agent?.id,
+                          agentName: tourDetailsData?.agent?.name,
+                        ),
+                  ),
                 );
               },
               child: Stack(
@@ -1056,7 +1070,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               children: [
                 22.verticalSpace,
                 Text(
-                  "Mark A",
+                  tourDetailsData?.agent?.name ?? '',
                   style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                 ),
                 8.verticalSpace,

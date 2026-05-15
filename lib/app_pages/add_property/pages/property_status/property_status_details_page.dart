@@ -4,16 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
 
 class PropertyStatusDetailsPage extends StatefulWidget {
   const PropertyStatusDetailsPage({super.key});
@@ -75,12 +75,15 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Property Status"),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Form(
-            child: Column(
+            child: Stack(
               children: [
+                Column(
+                  children: [
                 Expanded(
                   child: ListView(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -451,77 +454,83 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                     ],
                   ),
                 ),
-                if (_isKeyboardVisible)
-                  KeyboardToolbar(
-                    focusNodes: [
-                      firstNameFocusNode,
-                      lastNameFocusNode,
-                      phoneFocusNode,
-                      emailFocusNode,
-                    ],
-                  )
-                else
-                Padding(
-                  padding: EdgeInsets.only(
-                    left: 16.w,
-                    right: 16.w,
-                    bottom: 24.h,
-                  ),
-                  child: Column(
-                    children: [
-                      AppCommonButtonContainer(
-                        text: "Save",
-                        isDisabled:
-                            state.propertyStatusData?.selectedOccupantType ==
-                                null ||
-                            state.propertyStatusData?.selectedNoticePeriod ==
-                                null ||
-                            (state.propertyStatusData?.selectedOccupantType ==
-                                    OccupantType.tenant &&
-                                (state.propertyStatusData?.tenantFirstName ==
-                                        null ||
-                                    state
-                                            .propertyStatusData
-                                            ?.tenantFirstName
-                                            ?.isEmpty ==
-                                        true ||
-                                    state.propertyStatusData?.tenantLastName ==
-                                        null ||
-                                    state
-                                            .propertyStatusData
-                                            ?.tenantLastName
-                                            ?.isEmpty ==
-                                        true ||
-                                    state
-                                            .propertyStatusData
-                                            ?.tenantPhoneNumber ==
-                                        null ||
-                                    state.propertyStatusData?.tenantEmail ==
-                                        null ||
-                                    state
-                                            .propertyStatusData
-                                            ?.tenantEmail
-                                            ?.isEmpty ==
-                                        true ||
-                                    !isValidEmail(
-                                      state.propertyStatusData!.tenantEmail!,
-                                    ))),
-                        onPressed: () {
-                          context
-                              .read<AddPropertyCubit>()
-                              .propertyStatusDetailsSaveClicked();
-                        },
-                        borderRadius: BorderRadius.circular(16.r),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: 16.w,
+                        right: 16.w,
+                        bottom: 24.h,
                       ),
-                      16.verticalSpace,
-                      PercentageStepIndicator(
-                        totalSteps: 6,
-                        currentStep: 2,
-                        percentageCompleted: 50,
+                      child: Column(
+                        children: [
+                          AppCommonButtonContainer(
+                            text: "Save",
+                            isDisabled:
+                                state.propertyStatusData?.selectedOccupantType ==
+                                    null ||
+                                state.propertyStatusData?.selectedNoticePeriod ==
+                                    null ||
+                                (state.propertyStatusData?.selectedOccupantType ==
+                                        OccupantType.tenant &&
+                                    (state.propertyStatusData?.tenantFirstName ==
+                                            null ||
+                                        state
+                                                .propertyStatusData
+                                                ?.tenantFirstName
+                                                ?.isEmpty ==
+                                            true ||
+                                        state.propertyStatusData?.tenantLastName ==
+                                            null ||
+                                        state
+                                                .propertyStatusData
+                                                ?.tenantLastName
+                                                ?.isEmpty ==
+                                            true ||
+                                        state
+                                                .propertyStatusData
+                                                ?.tenantPhoneNumber ==
+                                            null ||
+                                        state.propertyStatusData?.tenantEmail ==
+                                            null ||
+                                        state
+                                                .propertyStatusData
+                                                ?.tenantEmail
+                                                ?.isEmpty ==
+                                            true ||
+                                        !isValidEmail(
+                                          state.propertyStatusData!.tenantEmail!,
+                                        ))),
+                            onPressed: () {
+                              context
+                                  .read<AddPropertyCubit>()
+                                  .propertyStatusDetailsSaveClicked();
+                            },
+                            borderRadius: BorderRadius.circular(16.r),
+                          ),
+                          16.verticalSpace,
+                          PercentageStepIndicator(
+                            totalSteps: 6,
+                            currentStep: 2,
+                            percentageCompleted: 50,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+                if (_isKeyboardVisible)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                    child: KeyboardToolbar(
+                      focusNodes: [
+                        firstNameFocusNode,
+                        lastNameFocusNode,
+                        phoneFocusNode,
+                        emailFocusNode,
+                      ],
+                    ),
+                  ),
               ],
             ),
           );

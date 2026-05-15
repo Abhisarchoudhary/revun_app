@@ -2,21 +2,21 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/add_property/pages/signature/signature_page.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
-import 'package:rypm_app/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/add_property/pages/signature/signature_page.dart';
+import 'package:revun/app_pages/my_investments/offers/counter_offer/counter_offer_view.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_action_bottom_sheet.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_action_dialogs/offer_decline_confirmation_dialog.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_information/offer_documents_tab.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_information/offer_information_tab.dart';
+import 'package:revun/app_pages/my_investments/offers/offer_information/people_pets_tab.dart';
+import 'package:revun/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
 
 class OfferInformation extends StatefulWidget {
   const OfferInformation({super.key});
@@ -34,22 +34,23 @@ class OfferInformation extends StatefulWidget {
 
 class _OfferInformationState extends State<OfferInformation> {
   final Offer offer = Offer(
-    id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+    id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
     createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
     moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
     expiresIn: "19h 59m",
     status: "Pending",
-    agentId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-    propertyId: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
+    agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+    propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
     offerAmount: 1650,
     property: Property(
-      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      name: "Remembrance Road, Brampton, ON L7A 0G1",
-      address: "Remembrance Road",
-      latitude: "43.6969828",
-      longitude: "-79.8499702",
-      thumbnailImage: null,
-      city: "Brampton",
+      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+      name: "422 Cherry Street, Toronto, ON M5A 4T3",
+      address: "422 Cherry Street, Toronto, ON M5A 4T3",
+      latitude: "43.6494",
+      longitude: "-79.3551",
+      thumbnailImage:
+          "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+      city: "Toronto",
       isTaskScheduled: false,
     ),
   );

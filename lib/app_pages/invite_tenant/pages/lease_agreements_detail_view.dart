@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/signed_document_viewer.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/offer/offer.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
+import 'package:revun/app_pages/invite_tenant/pages/signed_document_viewer.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/offer/offer.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class LeaseAgreementsDetailView extends StatefulWidget {
   final String? status;
@@ -26,6 +26,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
       "name": "John D",
       "image": "assets/my_stays/profile1.png",
       "status": "Signed",
+      "verified": true,
       "details": {
         "Name": "John D",
         "Lease No.": "14851652",
@@ -37,11 +38,12 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
       },
     },
     {
-      "name": "Emily C",
-      "image": "assets/my_stays/profile2.png",
-      "status": "Received",
+      "name": "Monica S",
+      "image": "assets/my_stays/profile5.png",
+      "status": "Viewed",
+      "verified": true,
       "details": {
-        "Name": "Emily C",
+        "Name": "Monica S",
         "Lease No.": "14851652",
         "Device used": "Desktop",
         "Device/IP Address": "18.7.70.93",
@@ -49,9 +51,10 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
       },
     },
     {
-      "name": "Ami T",
-      "image": "assets/my_stays/profile3.png",
-      "status": "Viewed",
+      "name": "Emily C",
+      "image": "assets/my_stays/name.png",
+      "status": "Received",
+      "verified": false,
       "details": {
         "Name": "Emily C",
         "Lease No.": "14851652",
@@ -59,18 +62,6 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
         "Device/IP Address": "18.7.70.93",
         "Received": "Mar 3, 2025 10:29 EST",
         "Viewed": "Mar 3, 2025 10:29 EST",
-      },
-    },
-    {
-      "name": "Mark A",
-      "image": "assets/my_stays/profile1.png",
-      "status": "Received",
-      "details": {
-        "Name": "Mark A",
-        "Lease No.": "14851652",
-        "Device used": "Mobile - Web",
-        "Device/IP Address": "18.7.70.93",
-        "Received": "Mar 3, 2025 10:29 EST",
       },
     },
   ];
@@ -206,7 +197,8 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                                 fit: BoxFit.cover,
                               ),
                             ),
-                            SvgIcon(assetPath: ImagePath.blueVerifyTickIcon),
+                            if (signer["verified"] == true)
+                              SvgIcon(assetPath: ImagePath.blueVerifyTickIcon),
                           ],
                         ),
                         10.horizontalSpace,

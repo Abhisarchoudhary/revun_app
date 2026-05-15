@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class InviteTenantInfo extends StatelessWidget {
   const InviteTenantInfo({super.key});
@@ -149,7 +149,7 @@ class InviteTenantInfo extends StatelessWidget {
                 ),
                 16.verticalSpace,
                 Text(
-                  "If the user is not already registered on the RYPM app, They will receive an email invitation to sign up before they can proceed.",
+                  "If the user is not already registered on the Revun app, They will receive an email invitation to sign up before they can proceed.",
                   style: AppTextStyleSU.semiBold14(
                     AppColors.primaryText,
                     textHeight: 1.25,

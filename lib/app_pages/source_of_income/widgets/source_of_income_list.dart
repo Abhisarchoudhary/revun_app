@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:rypm_app/app_pages/source_of_income/cubit/source_of_income_state.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/source_of_income/cubit/source_of_income_state.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 import '../../../common_widget/app_common_button.dart';
 import '../../../common_widget/app_loader.dart';

@@ -3,18 +3,18 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/invite_tenant_info.dart';
-import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
-import 'package:rypm_app/app_pages/schedule_tour/widgets/credit_report_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/invite_tenant/pages/invite_tenant_info.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/credit_report_widget.dart';
+import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../utils/svg_icon.dart';
@@ -178,6 +178,8 @@ class _InviteTenantViewState extends State<InviteTenantView> {
     );
   }
 
+  //todo: if name contains Mark A A, I want to remove last A
+
   Widget _buildOccupantsSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -294,17 +296,18 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                     ),
                   ),
                 ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      occupants.removeAt(index);
-                    });
-                  },
-                  child: SvgPicture.string(
-                    '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              if (index != 1)
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        occupants.removeAt(index);
+                      });
+                    },
+                    child: SvgPicture.string(
+                      '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-12" y="-12" width="56" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#bgblur_0_27754_108541_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="12">
 <rect width="32" height="32" rx="16" fill="#3D6195" fill-opacity="0.5"/>
 <path d="M13 7H19M7 10H25M23 10L22.2987 20.5193C22.1935 22.0975 22.1409 22.8867 21.8 23.485C21.4999 24.0118 21.0472 24.4353 20.5017 24.6997C19.882 25 19.0911 25 17.5093 25H14.4907C12.9089 25 12.118 25 11.4983 24.6997C10.9528 24.4353 10.5001 24.0118 10.2 23.485C9.85911 22.8867 9.8065 22.0975 9.70129 20.5193L9 10M14 14.5V19.5M18 14.5V19.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -314,9 +317,9 @@ class _InviteTenantViewState extends State<InviteTenantView> {
 </clipPath></defs>
 </svg>
 ''',
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
 

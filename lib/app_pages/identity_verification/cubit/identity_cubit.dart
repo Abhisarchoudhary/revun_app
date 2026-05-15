@@ -4,10 +4,10 @@ import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
-import 'package:rypm_app/app_pages/identity_verification/cubit/identity_state.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/packages/src/show_capture.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/identity_verification/cubit/identity_state.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/packages/src/show_capture.dart';
+import 'package:revun/utils/navigation.dart';
 
 class IdentityCubit extends Cubit<IdentityState> {
   IdentityCubit() : super(IdentityState.initial());

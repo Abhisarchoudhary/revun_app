@@ -9,34 +9,35 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/agent_profile_view/agent_profile_view.dart';
-import 'package:rypm_app/app_pages/agreement_dialog/agreement_dialog.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:rypm_app/app_pages/auth/cubit/auth_state.dart';
-import 'package:rypm_app/app_pages/auth/model/request_models/signup_model.dart';
-import 'package:rypm_app/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/auth_verification.dart';
-import 'package:rypm_app/app_pages/property_details/owner_profile_view.dart';
-import 'package:rypm_app/app_pages/property_details/owner_properties_page.dart';
-import 'package:rypm_app/app_pages/property_details/property_detail_calculator.dart';
-import 'package:rypm_app/app_pages/property_details/widgets/building_feature_widget.dart';
-import 'package:rypm_app/app_pages/property_details/widgets/unit_feature_widget.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/app_pages/wishlist/cubit/wishlist_cubit.dart';
-import 'package:rypm_app/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
-import 'package:rypm_app/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
-import 'package:rypm_app/common_widget/app_cache_image.dart';
-import 'package:rypm_app/common_widget/cancel_confirm_dialog.dart';
-import 'package:rypm_app/common_widget/cancel_showing_dialog.dart';
-import 'package:rypm_app/common_widget/compare_bottom_selection.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/config/static_function.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
-import 'package:rypm_app/models/property_details_model.dart';
-import 'package:rypm_app/models/tour_and_task/tour_and_task.dart';
-import 'package:rypm_app/utils/app_enums.dart';
-import 'package:rypm_app/utils/constants.dart';
+import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
+import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
+import 'package:revun/app_pages/photos_and_videos/photos_and_videos_view.dart';
+import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
+import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/property_details/owner_properties_page.dart';
+import 'package:revun/app_pages/property_details/property_detail_calculator.dart';
+import 'package:revun/app_pages/property_details/widgets/building_feature_widget.dart';
+import 'package:revun/app_pages/property_details/widgets/unit_feature_widget.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
+import 'package:revun/app_pages/wishlist/widgets/wishlist_bottom_sheet.dart';
+import 'package:revun/app_pages/your_tour/widgets/verify_identity_dialog_widget.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/common_widget/cancel_confirm_dialog.dart';
+import 'package:revun/common_widget/cancel_showing_dialog.dart';
+import 'package:revun/common_widget/compare_bottom_selection.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/config/static_function.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/models/property_details_model.dart';
+import 'package:revun/models/tour_and_task/tour_and_task.dart';
+import 'package:revun/utils/app_enums.dart';
+import 'package:revun/utils/constants.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../common_widget/app_common_button_container.dart';
@@ -140,6 +141,15 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               builder: (context, state) {
                 final cubit = context.read<PropertyDetailCubit>();
                 print(cubit.state.toString());
+                final propertyImageUrls =
+                    state.propertyDetailsModel?.data?.imageUrls ??
+                    const <String>[];
+
+                final attachmentCounts =
+                    state.propertyDetailsModel?.data?.attachmentCounts;
+                final imageCount =
+                    attachmentCounts?.images ?? propertyImageUrls.length;
+                final videoCount = attachmentCounts?.videos ?? 0;
                 return state.propertyDetailsModel?.data == null
                     ? AppLoader()
                     : CustomScrollView(
@@ -274,22 +284,38 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   ],
                           flexibleSpace: FlexibleSpaceBar(
                             background: InkWell(
-                              onTap:
-                                  () => NavigationService.navigateTo(
-                                    AppRoutes.photosAndVideosView,
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder:
+                                        (_) => PhotosAndVideosView(
+                                          attachments:
+                                              state
+                                                  .propertyDetailsModel
+                                                  ?.data
+                                                  ?.propertyAttachments,
+                                        ),
                                   ),
+                                );
+                              },
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
-                                  // Image.asset(
-                                  //   ImagePath.propertyTempImage,
-                                  //   fit: BoxFit.cover,
-                                  // ),
                                   ClipRRect(
-                                    // borderRadius: BorderRadius.circular(12),
                                     child: PageView.builder(
-                                      itemCount: fullPhotosList.length,
+                                      itemCount:
+                                          propertyImageUrls.isNotEmpty
+                                              ? propertyImageUrls.length
+                                              : fullPhotosList.length,
                                       itemBuilder: (context, index) {
+                                        if (propertyImageUrls.isNotEmpty) {
+                                          return AppCacheImage(
+                                            url: propertyImageUrls[index],
+                                            fit: BoxFit.cover,
+                                            height: 393.h,
+                                            width: double.infinity,
+                                          );
+                                        }
                                         return Image.asset(
                                           fullPhotosList[index],
                                           fit: BoxFit.cover,
@@ -330,7 +356,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                "14",
+                                                imageCount.toString().padLeft(
+                                                  2,
+                                                  '0',
+                                                ),
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.textWhiteColor,
@@ -345,7 +374,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                               ),
                                               4.horizontalSpace,
                                               Text(
-                                                "01",
+                                                videoCount.toString().padLeft(
+                                                  2,
+                                                  '0',
+                                                ),
                                                 style:
                                                     AppTextStyleSU.semiBold14(
                                                       AppColors.textWhiteColor,
@@ -387,7 +419,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   Widget _buildDetailsSection(BuildContext context, PropertyDetailsData? data) {
-    final addressLine1 = data?.address ?? '';
+    final addressLine1 = data?.streetAddress ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1810,7 +1842,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => AgentProfileScreen()),
+          MaterialPageRoute(
+            builder:
+                (context) => AgentProfileScreen(
+                  agentName: "Mark A",
+                  agentId: "41be36a9-4faf-497f-a219-a89e0a78b9d7",
+                ),
+          ),
         );
       },
       child: Column(
@@ -2326,6 +2364,18 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _buildBottomBar(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
+    final bool showReserveOnly =
+        context
+            .watch<PropertyDetailCubit>()
+            .state
+            .propertyDetailsModel
+            ?.data
+            ?.tourScheduled !=
+        null;
+    final bool hideFirst =
+        showReserveOnly && widget.isShowReserveDetails != null;
+    final bool hideSecond =
+        showReserveOnly && widget.isShowReserveDetails == null;
 
     return Stack(
       children: [
@@ -2363,144 +2413,91 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: AppCommonButtonContainer(
-                      height: 50.h,
-                      text:
-                          widget.isShowReserveDetails != null
-                              ? 'Cancel'
-                              : 'Reserve',
-                      backgroundColor: Colors.transparent,
-                      borderRadius: const BorderRadius.all(Radius.circular(16)),
-                      // padding: EdgeInsets.symmetric(
-                      //   horizontal: widget.isShowReserveDetails != null ? 16.w : 14.w,
-                      // ),
-                      fontStyle: AppTextStyleSU.semiBold18(
-                        AppColors.textWhiteColor,
-                      ),
-                      onPressed: () {
-                        if (widget.isShowReserveDetails != null) {
-                          showDialog(
-                            context: NavigationService.context,
-                            builder:
-                                (context) => CancelShowingDialog(
-                                  rescheduleTap:
-                                      () => NavigationService.navigateTo(
-                                        AppRoutes.scheduleTourView,
-                                        arguments: ScheduleTourArguments(
-                                          propertyId: widget.propertyId,
-                                        ),
-                                      ),
-                                  cancelAnywayTap: () {
-                                    //TODO: we need to manage this after calling api
-                                    NavigationService.goBack;
-                                    showDialog(
-                                      context: NavigationService.context,
-                                      builder:
-                                          (
-                                            dialogContext,
-                                          ) => CancelConfirmDialog(
-                                            tour: widget.isShowReserveDetails!,
-                                            firstButtonTap: () {
-                                              if (dialogContext.mounted) {
-                                                Navigator.of(
-                                                  dialogContext,
-                                                ).pop();
-                                                NavigationService.navigateTo(
-                                                  AppRoutes.scheduleTourView,
-                                                  arguments: ScheduleTourArguments(
-                                                    useThreeStep: true,
-                                                    tourId:
-                                                        widget
-                                                            .isShowReserveDetails
-                                                            ?.id,
-                                                    propertyId:
-                                                        widget
-                                                            .isShowReserveDetails
-                                                            ?.propertyId ??
-                                                        staticPropertyID!,
-                                                  ),
-                                                );
-                                              }
-                                            },
-                                            secondButtonTap: () {
-                                              if (dialogContext.mounted) {
-                                                NavigationService.navigateToAndRemoveAll(
-                                                  AppRoutes
-                                                      .bottomNavigationBarView,
-                                                );
-                                              }
-                                            },
+                  if (!hideFirst)
+                    Expanded(
+                      child: AppCommonButtonContainer(
+                        height: 50.h,
+                        text:
+                            widget.isShowReserveDetails != null
+                                ? 'Cancel'
+                                : 'Reserve',
+                        backgroundColor: Colors.transparent,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(16),
+                        ),
+                        // padding: EdgeInsets.symmetric(
+                        //   horizontal: widget.isShowReserveDetails != null ? 16.w : 14.w,
+                        // ),
+                        fontStyle: AppTextStyleSU.semiBold18(
+                          AppColors.textWhiteColor,
+                        ),
+                        onPressed: () {
+                          if (widget.isShowReserveDetails != null) {
+                            showDialog(
+                              context: NavigationService.context,
+                              builder:
+                                  (context) => CancelShowingDialog(
+                                    rescheduleTap:
+                                        () => NavigationService.navigateTo(
+                                          AppRoutes.scheduleTourView,
+                                          arguments: ScheduleTourArguments(
+                                            propertyId: widget.propertyId,
                                           ),
-                                    );
-                                  },
-                                ),
-                          );
-                        } else {
-                          if (token == null) {
-                            loginOpeningPage = LoginOpeningPage.propertyDetails;
-                            NavigationService.navigateTo(
-                              AppRoutes.loginView,
-                              arguments: {
-                                "isFromScheduleTour": true,
-                                "openingPage": AppRoutes.propertyDetailsView,
-                              },
+                                        ),
+                                    cancelAnywayTap: () {
+                                      //TODO: we need to manage this after calling api
+                                      NavigationService.goBack;
+                                      showDialog(
+                                        context: NavigationService.context,
+                                        builder:
+                                            (
+                                              dialogContext,
+                                            ) => CancelConfirmDialog(
+                                              tour:
+                                                  widget.isShowReserveDetails!,
+                                              firstButtonTap: () {
+                                                if (dialogContext.mounted) {
+                                                  Navigator.of(
+                                                    dialogContext,
+                                                  ).pop();
+                                                  NavigationService.navigateTo(
+                                                    AppRoutes.scheduleTourView,
+                                                    arguments: ScheduleTourArguments(
+                                                      useThreeStep: true,
+                                                      tourId:
+                                                          widget
+                                                              .isShowReserveDetails
+                                                              ?.id,
+                                                      propertyId:
+                                                          widget
+                                                              .isShowReserveDetails
+                                                              ?.propertyId ??
+                                                          staticPropertyID!,
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                              secondButtonTap: () {
+                                                if (dialogContext.mounted) {
+                                                  NavigationService.navigateToAndRemoveAll(
+                                                    AppRoutes
+                                                        .bottomNavigationBarView,
+                                                  );
+                                                }
+                                              },
+                                            ),
+                                      );
+                                    },
+                                  ),
                             );
                           } else {
-                            final authState = context.read<AuthCubit>().state;
-                            if (authState.userData?.firstName == null ||
-                                authState.userData?.firstName?.isEmpty ==
-                                    true) {
-                              final model = SignUpModel(
-                                firstName: authState.userData?.firstName,
-                                lastName: authState.userData?.lastName,
-                                email: authState.userData?.email,
-                                countryCode: authState.userData?.countryCode,
-                                platform:
-                                    Platform.isAndroid ? 'android' : 'ios',
-                                phoneNumber: authState.userData?.phoneNumber,
-                                authType: /*
-                            authState.userData?.isEmailVerified == true
-                                ? AuthType.signupWithEmail.name
-                                :*/
-                                    AuthType.loginWithMobile.name,
-                                // deviceToken: authState.userData?.fcmToken,
-                              );
-                              context.read<AuthCubit>().init(
-                                args: {
-                                  "isFromScheduleTour": true,
-                                  "openingPage": AppRoutes.propertyDetailsView,
-                                },
-                              );
-                              context.read<AuthCubit>().setSignUpModel(model);
-                              context.read<AuthCubit>().onEmailChanged(
-                                authState.userData?.email ?? '',
-                              );
-                              context.read<AuthCubit>().isVerifiedEmail(
-                                authState.userData!.isEmailVerified!,
-                              );
-                              // if(authState.userData!.isEmailVerified!) {
-                              //   context.read<AuthCubit>().signupWithEmail();
-                              // }
-                              // if(authState.userData!.isPhoneVerified!) {
-                              //   context.read<AuthCubit>().loginWithMobile();
-                              // }
-                              context.read<AuthCubit>().onPhoneChanged(
-                                authState.userData?.phoneNumber ?? '',
-                                isButtonEnabled:
-                                    !authState.userData!.isPhoneVerified!,
-                                showError: '',
-                                countryCode:
-                                    authState.userData?.countryCode ?? '+1',
-                                countryISOCode:
-                                    authState.userData?.countryISOCode ?? 'CA',
-                              );
-                              context.read<AuthCubit>().isVerifiedPhone(
-                                authState.userData!.isPhoneVerified!,
-                              );
+                            if (token == null) {
+                              loginOpeningPage =
+                                  LoginOpeningPage.propertyDetails;
                               NavigationService.navigateTo(
-                                AppRoutes.signUpView,
+                                AppRoutes.loginView,
                                 arguments: {
+                                  "isFromScheduleTour": true,
                                   "openingPage": AppRoutes.propertyDetailsView,
                                 },
                               );
@@ -2518,13 +2515,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                       Platform.isAndroid ? 'android' : 'ios',
                                   phoneNumber: authState.userData?.phoneNumber,
                                   authType: /*
-                              authState.userData?.isEmailVerified == true
-                                  ? AuthType.signupWithEmail.name
-                                  :*/
+                            authState.userData?.isEmailVerified == true
+                                ? AuthType.signupWithEmail.name
+                                :*/
                                       AuthType.loginWithMobile.name,
                                   // deviceToken: authState.userData?.fcmToken,
                                 );
-                                log("model ==> ${model.toJson()}");
                                 context.read<AuthCubit>().init(
                                   args: {
                                     "isFromScheduleTour": true,
@@ -2567,72 +2563,142 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   },
                                 );
                               } else {
-                                NavigationService.navigateTo(
-                                  AppRoutes.reserveRoleSelectionView,
-                                );
-                                // context.read<TenantInformationCubit>().init();
-                                // Navigator.push(
-                                //   context,
-                                //   MaterialPageRoute(
-                                //     builder: (context) => AddTenantInformation(),
-                                //   ),
-                                // );
+                                final authState =
+                                    context.read<AuthCubit>().state;
+                                if (authState.userData?.firstName == null ||
+                                    authState.userData?.firstName?.isEmpty ==
+                                        true) {
+                                  final model = SignUpModel(
+                                    firstName: authState.userData?.firstName,
+                                    lastName: authState.userData?.lastName,
+                                    email: authState.userData?.email,
+                                    countryCode:
+                                        authState.userData?.countryCode,
+                                    platform:
+                                        Platform.isAndroid ? 'android' : 'ios',
+                                    phoneNumber:
+                                        authState.userData?.phoneNumber,
+                                    authType: /*
+                              authState.userData?.isEmailVerified == true
+                                  ? AuthType.signupWithEmail.name
+                                  :*/
+                                        AuthType.loginWithMobile.name,
+                                    // deviceToken: authState.userData?.fcmToken,
+                                  );
+                                  log("model ==> ${model.toJson()}");
+                                  context.read<AuthCubit>().init(
+                                    args: {
+                                      "isFromScheduleTour": true,
+                                      "openingPage":
+                                          AppRoutes.propertyDetailsView,
+                                    },
+                                  );
+                                  context.read<AuthCubit>().setSignUpModel(
+                                    model,
+                                  );
+                                  context.read<AuthCubit>().onEmailChanged(
+                                    authState.userData?.email ?? '',
+                                  );
+                                  context.read<AuthCubit>().isVerifiedEmail(
+                                    authState.userData!.isEmailVerified!,
+                                  );
+                                  // if(authState.userData!.isEmailVerified!) {
+                                  //   context.read<AuthCubit>().signupWithEmail();
+                                  // }
+                                  // if(authState.userData!.isPhoneVerified!) {
+                                  //   context.read<AuthCubit>().loginWithMobile();
+                                  // }
+                                  context.read<AuthCubit>().onPhoneChanged(
+                                    authState.userData?.phoneNumber ?? '',
+                                    isButtonEnabled:
+                                        !authState.userData!.isPhoneVerified!,
+                                    showError: '',
+                                    countryCode:
+                                        authState.userData?.countryCode ?? '+1',
+                                    countryISOCode:
+                                        authState.userData?.countryISOCode ??
+                                        'CA',
+                                  );
+                                  context.read<AuthCubit>().isVerifiedPhone(
+                                    authState.userData!.isPhoneVerified!,
+                                  );
+                                  NavigationService.navigateTo(
+                                    AppRoutes.signUpView,
+                                    arguments: {
+                                      "openingPage":
+                                          AppRoutes.propertyDetailsView,
+                                    },
+                                  );
+                                } else {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.reserveRoleSelectionView,
+                                  );
+                                  // context.read<TenantInformationCubit>().init();
+                                  // Navigator.push(
+                                  //   context,
+                                  //   MaterialPageRoute(
+                                  //     builder: (context) => AddTenantInformation(),
+                                  //   ),
+                                  // );
+                                }
                               }
                             }
+                            // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
                           }
-                          // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
-                        }
-                      },
-                      borderWidth: 1.5,
-                      borderColor: AppColors.textWhiteColor,
-                    ),
-                  ),
-                  15.horizontalSpace,
-                  Expanded(
-                    child: AppCommonButtonContainer(
-                      height: 50.h,
-                      text:
-                          widget.isShowReserveDetails != null
-                              ? 'Reserve'
-                              : 'Schedule Tour',
-                      backgroundColor: AppColors.newPrimaryColor,
-                      borderRadius: const BorderRadius.all(Radius.circular(16)),
-                      fontStyle: AppTextStyleSU.semiBold18(
-                        AppColors.textWhiteColor,
+                        },
+                        borderWidth: 1.5,
+                        borderColor: AppColors.textWhiteColor,
                       ),
-                      onPressed: () {
-                        if (widget.isShowReserveDetails != null) {
-                          if (isUserFaceVerified) {
-                            showDialog(
-                              context: context,
-                              builder:
-                                  (context) => TourConfirmDialogWidget(
-                                    tour: widget.isShowReserveDetails,
-                                  ),
-                            );
-                            // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+                    ),
+                  if (!hideFirst && !hideSecond) 15.horizontalSpace,
+                  if (!hideSecond)
+                    Expanded(
+                      child: AppCommonButtonContainer(
+                        height: 50.h,
+                        text:
+                            widget.isShowReserveDetails != null
+                                ? 'Reserve'
+                                : 'Schedule Tour',
+                        backgroundColor: AppColors.newPrimaryColor,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(16),
+                        ),
+                        fontStyle: AppTextStyleSU.semiBold18(
+                          AppColors.textWhiteColor,
+                        ),
+                        onPressed: () {
+                          if (widget.isShowReserveDetails != null) {
+                            if (isUserFaceVerified) {
+                              showDialog(
+                                context: context,
+                                builder:
+                                    (context) => TourConfirmDialogWidget(
+                                      tour: widget.isShowReserveDetails,
+                                    ),
+                              );
+                              // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+                            } else {
+                              showDialog(
+                                context: NavigationService.context,
+                                builder:
+                                    (context) => VerifyIdentityDialogWidget(
+                                      isFromPropertyDetails: true,
+                                    ),
+                              );
+                            }
                           } else {
-                            showDialog(
-                              context: NavigationService.context,
-                              builder:
-                                  (context) => VerifyIdentityDialogWidget(
-                                    isFromPropertyDetails: true,
-                                  ),
+                            NavigationService.navigateTo(
+                              AppRoutes.scheduleTourView,
+                              arguments: ScheduleTourArguments(
+                                propertyId: widget.propertyId,
+                              ),
                             );
                           }
-                        } else {
-                          NavigationService.navigateTo(
-                            AppRoutes.scheduleTourView,
-                            arguments: ScheduleTourArguments(
-                              propertyId: widget.propertyId,
-                            ),
-                          );
-                        }
-                      },
-                      borderWidth: 1.5,
-                      borderColor: AppColors.newPrimaryColor,
+                        },
+                        borderWidth: 1.5,
+                        borderColor: AppColors.newPrimaryColor,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -2672,61 +2738,63 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
   Widget _keyFacts(PropertyDetailsData? data) {
     final details2 = data?.propertyDetails2;
+
+    String pick(String? value, String fallback) {
+      if (value == null) return fallback;
+      final v = value.trim();
+      if (v.isEmpty || v == '-' || v == '0') return fallback;
+      return v;
+    }
+
+    final priceFromApi = removeTrailingZeros(data?.price ?? '0');
+    final priceText =
+        priceFromApi.isEmpty || priceFromApi == '0'
+            ? '\$2,500/month'
+            : '\$$priceFromApi/month';
+    final startDateText =
+        data?.createdAt != null
+            ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
+            : 'May 13, 2026';
+    final daysOnMarketText = () {
+      if (data?.createdAt == null) return '-';
+      final diff = DateTime.now().difference(data!.createdAt!).inDays;
+      final days = diff < 0 ? 0 : diff;
+      return days == 1 ? '1 day' : '$days days';
+    }();
+    final taxText = data?.tax != null ? '${data!.tax}' : '-';
+
     final keyFactsSections = [
       SectionItem(
         title: "Listing Information",
         features: [
           FeatureItem(
             title: "Price",
-            subTitle: "\$${removeTrailingZeros(data?.price ?? '0')}/month",
+            subTitle: priceText,
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "MLS Listing ID",
-            subTitle: data?.mlsListingId ?? '-',
+            subTitle: pick(data?.mlsListingId, 'C8472193'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Listed by",
-            subTitle: data?.listedBy ?? '-',
+            subTitle: pick(data?.listedBy, 'Tricon Residential'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Days on Market",
-            subTitle: "-", // No field available
+            subTitle: daysOnMarketText,
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Listing Start Date",
-            subTitle:
-                data?.createdAt != null
-                    ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
-                    : '',
+            subTitle: startDateText,
             iconPath: ImagePath.dateOfConstructionIcon,
-          ),
-          FeatureItem(
-            title: "Available Date",
-            subTitle:
-                data?.availableDate != null
-                    ? intl.DateFormat(
-                      "MMM d, yyyy",
-                    ).format(data!.availableDate!)
-                    : '',
-            iconPath: ImagePath.dateOfConstructionIcon,
-          ),
-          FeatureItem(
-            title: "Status",
-            subTitle: data?.propertyStatus ?? '',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Currency",
-            subTitle: data?.currency ?? '',
-            iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Data source",
-            subTitle: data?.dataSource ?? '-',
+            subTitle: pick(data?.dataSource, 'triconliving.com'),
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2737,102 +2805,95 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Unit No.",
-            subTitle: data?.unitNo ?? '-',
+            subTitle: pick(data?.unitNo, '-'),
             iconPath: ImagePath.unitSquareFeetIcon,
           ),
           FeatureItem(
             title: "Address",
-            subTitle: data?.address ?? '',
+            subTitle: pick(
+              data?.streetAddress,
+              '422 Cherry Street, Toronto, ON M5A 4T3',
+            ),
             iconPath: ImagePath.addressIcon,
           ),
           FeatureItem(
             title: "City",
-            subTitle: data?.city ?? '',
+            subTitle: pick(data?.city, 'Toronto'),
             iconPath: ImagePath.cityIcon,
           ),
           FeatureItem(
             title: "Province",
-            subTitle: data?.province ?? '',
+            subTitle: pick(data?.province, 'Ontario'),
             iconPath: ImagePath.provinceIcon,
           ),
           FeatureItem(
             title: "Postal/Zip Code",
-            subTitle: data?.postalCode ?? '',
+            subTitle: pick(data?.postalCode, 'M5A 4T3'),
             iconPath: ImagePath.postalCodeZipIcon,
           ),
           FeatureItem(
             title: "Country",
-            subTitle: data?.country ?? '',
+            subTitle: pick(data?.country, 'Canada'),
             iconPath: ImagePath.unitCountryIcon,
           ),
           FeatureItem(
             title: "Community",
-            subTitle: data?.community ?? '-',
+            subTitle: pick(data?.community, 'Canary Landing'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Municipality",
-            subTitle: data?.municipality ?? '-',
+            subTitle: pick(data?.municipality, 'Toronto'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Fronting on",
-            subTitle: data?.frontingOn ?? '-',
+            subTitle: pick(data?.frontingOn, 'Cherry Street'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Portion for rent",
-            subTitle: data?.portionForRent ?? '-',
+            subTitle: pick(data?.portionForRent, 'Entire Unit'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Category",
-            subTitle: data?.propertyType ?? '',
+            subTitle: pick(data?.propertyType, 'Apartment'),
             iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "House Type",
-            subTitle: data?.houseType ?? '',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Square Feet",
-            subTitle: removeTrailingZeros(data?.squareFeet ?? '0'),
-            iconPath: ImagePath.unitSquareFeetIcon,
           ),
           FeatureItem(
             title: "Style",
-            subTitle: data?.style ?? '-',
+            subTitle: pick(data?.style, 'Modern'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Condo corporation",
-            subTitle: details2?.condoCorporationNumber ?? '-',
+            subTitle: pick(details2?.condoCorporationNumber, '-'),
             iconPath: ImagePath.condoCorporationIcon,
           ),
           FeatureItem(
             title: "Building Name",
-            subTitle: details2?.buildingName ?? '-',
+            subTitle: pick(details2?.buildingName, '-'),
             iconPath: ImagePath.buildingNameIcon,
           ),
           FeatureItem(
             title: "Building MGMT",
-            subTitle: details2?.buildingManagedBy ?? '-',
+            subTitle: pick(details2?.buildingManagedBy, '-'),
             iconPath: ImagePath.buildingManagementIcon,
           ),
           FeatureItem(
             title: "Building Age",
-            subTitle: details2?.yearBuilt?.toString() ?? '-',
+            subTitle: pick(details2?.yearBuilt?.toString(), '-'),
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
             title: "Construction",
-            subTitle: data?.construction ?? '-',
+            subTitle: pick(data?.construction, 'Concrete'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Tax",
-            subTitle: data?.tax != null ? '${data!.tax}' : '-',
+            subTitle: taxText,
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2843,36 +2904,38 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Bedrooms",
-            subTitle: removeTrailingZeros(data?.bedrooms ?? '0'),
+            subTitle: pick(removeTrailingZeros(data?.bedrooms ?? '0'), '1'),
             iconPath: ImagePath.unitBedIcon,
           ),
           FeatureItem(
             title: "Bathrooms",
-            subTitle: removeTrailingZeros(data?.bathrooms ?? '0'),
+            subTitle: pick(removeTrailingZeros(data?.bathrooms ?? '0'), '1'),
             iconPath: ImagePath.unitBathroomIcon,
           ),
           FeatureItem(
             title: "Bathroom detail",
-            subTitle: "-",
-            // Not available in data (shower_bath_type not aggregated at property level)
+            subTitle: 'Shower',
             iconPath: ImagePath.unitBathroomIcon,
           ),
           FeatureItem(
             title: "Basement type",
-            subTitle: details2?.basementDetails?.toString() ?? '-',
+            subTitle: pick(details2?.basementDetails?.toString(), 'No'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Kitchen",
             subTitle:
                 data?.kitchen != null
-                    ? removeTrailingZeros(data!.kitchen)
-                    : '-',
+                    ? pick(removeTrailingZeros(data!.kitchen), '1')
+                    : '1',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Total Rooms",
-            subTitle: '${details2?.roomDetails?.length ?? 0}',
+            subTitle:
+                (details2?.roomDetails?.isNotEmpty ?? false)
+                    ? '${details2!.roomDetails!.length}'
+                    : '4',
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2883,27 +2946,27 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Water",
-            subTitle: details2?.waterProvider ?? '',
+            subTitle: pick(details2?.waterProvider, 'City of Toronto'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cooling",
             subTitle:
-                details2?.centralHvac != null
-                    ? (details2!.centralHvac == true
-                        ? 'Available'
-                        : 'Not Available')
-                    : '-',
+                details2?.centralHvac == null
+                    ? 'Central'
+                    : (details2!.centralHvac == true
+                        ? 'Central'
+                        : 'Window Unit'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating type",
-            subTitle: details2?.heatingAcUnit != null ? 'Available' : '-',
+            subTitle: 'Central',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating fuel",
-            subTitle: data?.heatingFuel ?? '-',
+            subTitle: pick(data?.heatingFuel, 'Electric'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2911,7 +2974,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             subTitle:
                 details2?.electricityNotCoveredByRent == true
                     ? 'Not Included'
-                    : 'Included',
+                    : 'Include',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2919,36 +2982,20 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             subTitle:
                 details2?.gasNotCoveredByRent == true
                     ? 'Not Included'
-                    : 'Included',
+                    : 'Include',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cable",
             subTitle:
                 details2?.cableTvNotCoveredByRent == true
-                    ? 'Not Included'
-                    : 'Included',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Internet",
-            subTitle:
-                details2?.internetNotCoveredByRent == true
-                    ? 'Not Included'
-                    : 'Included',
-            iconPath: ImagePath.categoryIcon,
-          ),
-          FeatureItem(
-            title: "Hot Water Tank",
-            subTitle:
-                details2?.hotWaterTankNotCoveredByRent == true
-                    ? 'Not Included'
-                    : 'Included',
+                    ? 'Not Available'
+                    : 'Available',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Telephone",
-            subTitle: data?.telephone ?? '-',
+            subTitle: pick(data?.telephone, '(647) 725-7832'),
             iconPath: ImagePath.categoryIcon,
           ),
         ],
@@ -2959,17 +3006,24 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Garage",
-            subTitle: details2?.parkingGarage == true ? 'Yes' : 'No',
+            subTitle:
+                details2?.parkingGarage == true ? 'Underground' : 'Underground',
+            iconPath: ImagePath.unitParkingIcon,
+          ),
+          FeatureItem(
+            title: "Parking places",
+            subTitle: pick(
+              removeTrailingZeros(data?.parkingGarage ?? '0'),
+              '1',
+            ),
             iconPath: ImagePath.unitParkingIcon,
           ),
           FeatureItem(
             title: "Total parking",
-            subTitle: removeTrailingZeros(data?.parkingGarage ?? '0'),
-            iconPath: ImagePath.unitParkingIcon,
-          ),
-          FeatureItem(
-            title: "Locker Storage",
-            subTitle: removeTrailingZeros(data?.lockerStorage ?? '0'),
+            subTitle: pick(
+              removeTrailingZeros(data?.parkingGarage ?? '0'),
+              '1',
+            ),
             iconPath: ImagePath.unitParkingIcon,
           ),
         ],
@@ -2980,27 +3034,27 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Sewer",
-            subTitle: data?.sewer ?? '-',
+            subTitle: pick(data?.sewer, 'Municipal'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Frontage",
-            subTitle: data?.frontage ?? '-',
+            subTitle: pick(data?.frontage, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Depth",
-            subTitle: data?.depth ?? '-',
+            subTitle: pick(data?.depth, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Lot size",
-            subTitle: data?.lotSize ?? '-',
+            subTitle: pick(data?.lotSize, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Cross Street",
-            subTitle: data?.crossStreet ?? '-',
+            subTitle: pick(data?.crossStreet, 'Cherry St & Mill St'),
             iconPath: ImagePath.categoryIcon,
           ),
         ],

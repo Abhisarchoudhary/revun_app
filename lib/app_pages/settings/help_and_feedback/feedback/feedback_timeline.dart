@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class FeedbackHistoryScreen extends StatelessWidget {
   const FeedbackHistoryScreen({super.key});

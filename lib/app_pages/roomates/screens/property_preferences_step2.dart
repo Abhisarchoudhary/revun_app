@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/date_picker_field.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/roomates/screens/skiable_pages/skiable_pages/property_preferences_step3.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/date_picker_field.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/property_preferences_step3.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_cubit.dart';
-import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_state.dart';
+import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
+import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
 
 class PropertyPreferencesStep2Page extends StatefulWidget {
   final bool? isPropertyPreferences;

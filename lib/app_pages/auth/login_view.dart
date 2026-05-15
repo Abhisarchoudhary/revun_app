@@ -7,13 +7,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/auth/services/social_services.dart';
-import 'package:rypm_app/app_pages/onboarding/choose_user_type.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/auth/services/social_services.dart';
+import 'package:revun/app_pages/onboarding/choose_user_type.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_underline_text.dart';
 import '../../routes/app_pages.dart';
@@ -82,7 +82,7 @@ class _LoginViewState extends State<LoginView> {
     );
 
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           SafeArea(
@@ -101,11 +101,45 @@ class _LoginViewState extends State<LoginView> {
               left: 0,
               right: 0,
               bottom: MediaQuery.of(context).viewInsets.bottom,
-              child: KeyboardToolbar(focusNodes: [phoneFocusNode]),
+              child: BlocBuilder<AuthCubit, AuthState>(
+                builder: (context, state) {
+                  return KeyboardToolbar(
+                    focusNodes: [phoneFocusNode],
+                    doneLabel: "Continue",
+                    onDone: () {
+                      _continue(state.isButtonEnabled, state.isLoading);
+                    },
+                  );
+                },
+              ),
             ),
         ],
       ),
     );
+  }
+
+  void _continue(bool isActive, bool isLoading) async {
+    if (isActive && !isLoading) {
+      FocusScope.of(context).unfocus();
+      final cubit = context.read<AuthCubit>();
+      cubit
+        ..setPhoneNumber(phoneController.text)
+        ..setIsFromScheduleTour(widget.args?['isFromScheduleTour'] == true);
+
+      final result = await cubit.sendOtpApiCall(type: 'phone');
+      if (result.success) {
+        final st = cubit.state;
+        NavigationService.navigateTo(
+          AppRoutes.otpView,
+          arguments: {
+            'phoneNumber': st.phoneNumber,
+            'countryCode': st.countryCode,
+            'email': '',
+            'comingFrom': AuthType.loginWithMobile.name,
+          },
+        );
+      }
+    }
   }
 
   Widget _realtorLogin() {
@@ -156,8 +190,8 @@ class _LoginViewState extends State<LoginView> {
                 ),
               ),
             24.verticalSpace,
-            SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
-            16.verticalSpace,
+            SvgIcon(assetPath: ImagePath.logoIcon, width: 60.w, height: 60.h),
+            22.verticalSpace,
             RichText(
               text: TextSpan(
                 text: 'Sign in to ',
@@ -384,47 +418,17 @@ class _LoginViewState extends State<LoginView> {
                 32.verticalSpace,
                 BlocBuilder<AuthCubit, AuthState>(
                   builder: (context, state) {
-                    final isActive = state.isButtonEnabled;
                     return SizedBox(
                       width: double.infinity,
                       height: 50.h,
                       child: AppCommonButton(
                         text: 'Continue',
                         elevation: 0,
-                        onPressed: () async {
-                          if (isActive && !state.isLoading) {
-                            // prevent double clicks during loading
-                            print('clicked');
-                            FocusScope.of(context).unfocus();
-                            context.read<AuthCubit>()
-                              ..setPhoneNumber(phoneController.text)
-                              ..setIsFromScheduleTour(
-                                widget.args?['isFromScheduleTour'] == true,
-                              );
-
-                            final result = await context
-                                .read<AuthCubit>()
-                                .sendOtpApiCall(type: 'phone');
-                            if (result.success) {
-                              NavigationService.navigateTo(
-                                AppRoutes.otpView,
-                                arguments: {
-                                  'phoneNumber': state.phoneNumber,
-                                  'countryCode': state.countryCode,
-                                  'email': '',
-                                  'comingFrom': AuthType.loginWithMobile.name,
-                                },
-                              );
-                            } else {
-                              // handle failure if needed
-                            }
-                          }
+                        onPressed: () {
+                          _continue(state.isButtonEnabled, state.isLoading);
                         },
-                        isDisabled: !isActive,
+                        isDisabled: !state.isButtonEnabled,
                         backgroundColor: AppColors.newPrimaryColor,
-                        // isActive
-                        //     ? AppColors.primaryColor
-                        //     : AppColors.disableButtonColor,
                         disabledBackgroundColor: AppColors.disableButtonColor,
                         borderRadius: BorderRadius.circular(16),
                         borderColor: AppColors.lightGrayBorderColor,
@@ -732,8 +736,8 @@ class _LoginViewState extends State<LoginView> {
                 ),
               ),
             33.verticalSpace,
-            SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
-            16.verticalSpace,
+            SvgIcon(assetPath: ImagePath.logoIcon, width: 60.w, height: 60.h),
+            22.verticalSpace,
             RichText(
               text: TextSpan(
                 text: 'Sign in to ',
@@ -995,29 +999,10 @@ class _LoginViewState extends State<LoginView> {
                         },
                         isDisabled: !isActive,
                         backgroundColor: AppColors.newPrimaryColor,
-                        // isActive
-                        //     ? AppColors.primaryColor
-                        //     : AppColors.disableButtonColor,
                         disabledBackgroundColor: AppColors.disableButtonColor,
                         borderRadius: BorderRadius.circular(16),
                         borderColor: AppColors.lightGrayBorderColor,
                         isLoading: state.isLoading,
-                        // child:
-                        //     state.isLoading
-                        //         ? SizedBox(
-                        //           width: 24,
-                        //           height: 24,
-                        //           child: CircularProgressIndicator(
-                        //             color: AppColors.textWhiteColor,
-                        //             strokeWidth: 2,
-                        //           ),
-                        //         )
-                        //         : Text(
-                        //           'Continue',
-                        //           style: AppTextStyleSU.semiBold18(
-                        //             AppColors.textWhiteColor,
-                        //           ),
-                        //         ),
                       ),
                     );
                   },

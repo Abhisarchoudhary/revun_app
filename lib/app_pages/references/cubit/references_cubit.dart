@@ -2,9 +2,9 @@ import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/references/cubit/references_state.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/references/cubit/references_state.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/navigation.dart';
 
 import '../../../api/api_service/account_details.dart';
 import '../../../models/account_details/account_information_model.dart';

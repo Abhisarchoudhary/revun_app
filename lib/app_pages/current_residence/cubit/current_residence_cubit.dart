@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:rypm_app/api/api_service/account_details.dart';
-import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_state.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:rypm_app/models/account_details/current_residence_model.dart';
-import 'package:rypm_app/models/account_details/account_information_model.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/constants.dart' as constants;
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/models/account_details/current_residence_model.dart';
+import 'package:revun/models/account_details/account_information_model.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/constants.dart' as constants;
 
 import '../../account_details/cubit/account_details_cubit.dart';
 

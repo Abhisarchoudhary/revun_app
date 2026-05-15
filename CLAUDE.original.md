@@ -5,8 +5,8 @@ repository.
 
 ## Project Overview
 
-RYPM (Royal York Property Management) is a Flutter mobile app for property management and rental.
-Package name: `rypm_app`. It supports property browsing, listing, tenant management, chat, video
+Revun is a Flutter mobile app for property management and rental.
+Package name: `revun`. It supports property browsing, listing, tenant management, chat, video
 calls, tours, and identity verification.
 
 ## Build & Run Commands

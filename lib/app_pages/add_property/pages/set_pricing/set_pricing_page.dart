@@ -3,16 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_cubit.dart';
-import 'package:rypm_app/app_pages/add_property/add_property_state.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/add_property/add_property_cubit.dart';
+import 'package:revun/app_pages/add_property/add_property_state.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class SetPricingPage extends StatefulWidget {
   final bool isEditMode;
@@ -51,14 +51,17 @@ class _SetPricingPageState extends State<SetPricingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: "Set Pricing"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      body: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: GestureDetector(
+              onTap: () => FocusScope.of(context).unfocus(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
               8.verticalSpace,
               Text(
                 "Now, Let's set your\nproperty price",
@@ -210,37 +213,42 @@ class _SetPricingPageState extends State<SetPricingPage> {
               ),
               Spacer(),
               16.verticalSpace,
-              if (_isKeyboardVisible)
-                KeyboardToolbar(focusNodes: [_priceFocusNode])
-              else ...[
-                BlocBuilder<AddPropertyCubit, AddPropertyState>(
-                  builder: (context, state) {
-                    return AppCommonButtonContainer(
-                      height: 50.h,
-                      text: "Save",
-                      isDisabled: state.pricingInfoState?.price == null,
-                      onPressed: () {
-                        context
-                            .read<AddPropertyCubit>()
-                            .setPricingPageSaveClicked(
-                              isEditMode: widget.isEditMode,
-                            );
-                      },
-                      borderRadius: BorderRadius.circular(16.r),
-                    );
-                  },
-                ),
-                16.verticalSpace,
-                PercentageStepIndicator(
-                  totalSteps: 6,
-                  currentStep: 5,
-                  percentageCompleted: 100,
-                ),
-                24.verticalSpace,
-              ],
-            ],
+              BlocBuilder<AddPropertyCubit, AddPropertyState>(
+                builder: (context, state) {
+                  return AppCommonButtonContainer(
+                    height: 50.h,
+                    text: "Save",
+                    isDisabled: state.pricingInfoState?.price == null,
+                    onPressed: () {
+                      context
+                          .read<AddPropertyCubit>()
+                          .setPricingPageSaveClicked(
+                            isEditMode: widget.isEditMode,
+                          );
+                    },
+                    borderRadius: BorderRadius.circular(16.r),
+                  );
+                },
+              ),
+              16.verticalSpace,
+              PercentageStepIndicator(
+                totalSteps: 6,
+                currentStep: 5,
+                percentageCompleted: 100,
+              ),
+              24.verticalSpace,
+                ],
+              ),
+            ),
           ),
-        ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_priceFocusNode]),
+            ),
+        ],
       ),
     );
   }

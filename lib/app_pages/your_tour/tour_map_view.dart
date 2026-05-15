@@ -4,22 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/app_pages/properties/widgets/location_permission_widget.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_cubit.dart';
-import 'package:rypm_app/app_pages/your_tour/cubit/your_tour_state.dart';
-import 'package:rypm_app/app_pages/your_tour/your_tour_view.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:revun/app_pages/your_tour/cubit/your_tour_state.dart';
+import 'package:revun/app_pages/your_tour/widgets/tour_list_widget.dart';
+import 'package:revun/app_pages/your_tour/your_tour_view.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class TourMapView extends StatefulWidget {
   const TourMapView({super.key});
@@ -29,7 +27,6 @@ class TourMapView extends StatefulWidget {
 }
 
 class _TourMapViewState extends State<TourMapView> {
-  GoogleMapController? googleMapController;
   TextEditingController fromDateController = TextEditingController();
   TextEditingController toDateController = TextEditingController();
   bool isShowFilter = false;
@@ -113,7 +110,9 @@ class _TourMapViewState extends State<TourMapView> {
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: InkResponse(
                         onTap: () {
-                          onCurrentLocationSelected();
+                          context
+                              .read<YourTourCubit>()
+                              .onCurrentLocationSelected();
                         },
                         child: Container(
                           height: 48.h,
@@ -494,59 +493,42 @@ class _TourMapViewState extends State<TourMapView> {
                     ),
                   ),
                 ),
+              if (state.selectedTour != null)
+                Positioned(
+                  bottom: 16.h,
+                  left: 16.w,
+                  right: 16.w,
+                  child: SafeArea(
+                    child: GestureDetector(
+                      onTap: () {
+                        final selected = state.selectedTour!;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => TourDetailsView(
+                                  tourId: selected.id!,
+                                  tourStatus:
+                                      selected.propertyScheduleStatus.name,
+                                  propertyId: selected.propertyId,
+                                  imagePath: selected.property?.thumbnailImage,
+                                ),
+                          ),
+                        );
+                      },
+                      child: TourListWidget(
+                        tour: state.selectedTour!,
+                        onGoogleMap: true,
+                        onCloseTapped: () {
+                          context.read<YourTourCubit>().selectTourMarker(null);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
             ],
           );
         },
-      ),
-    );
-  }
-
-  Future<void> onCurrentLocationSelected() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-
-    // Check if location services are enabled
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      await Geolocator.openLocationSettings();
-      // return null;
-    }
-
-    // Check location permission
-    permission = await Geolocator.checkPermission();
-    print("permission ==> ${permission}");
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        ShowAppMessage.showToast(
-          "Location permission is denied",
-          type: ToastType.error,
-        );
-        // loadInitialLocation();
-        return; // Permission denied
-      }
-    } else if (permission == LocationPermission.deniedForever) {
-      showDialog(
-        context: NavigationService.context,
-        builder: (context) => LocationPermissionWidget(),
-      ).then((value) async {
-        LocationPermission newPermission = await Geolocator.checkPermission();
-        if (newPermission == LocationPermission.whileInUse ||
-            newPermission == LocationPermission.always) {
-          onCurrentLocationSelected();
-        }
-      });
-      // loadInitialLocation();
-      return; // Permission permanently denied
-    }
-    // Get current position
-    Position position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-    );
-    googleMapController?.animateCamera(
-      CameraUpdate.newLatLngZoom(
-        LatLng(position.latitude, position.longitude),
-        16,
       ),
     );
   }

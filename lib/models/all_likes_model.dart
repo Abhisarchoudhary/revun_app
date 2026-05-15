@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:revun/models/properties_list_model.dart';
 
 GetAllLikedModel getAllLikedModelFromJson(String str) => GetAllLikedModel.fromJson(json.decode(str));
 

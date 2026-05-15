@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class CommonOverlayIcon extends StatelessWidget {
   final String iconPath;

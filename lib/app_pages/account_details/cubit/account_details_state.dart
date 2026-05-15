@@ -1,4 +1,4 @@
-import 'package:rypm_app/models/account_details/account_information_model.dart';
+import 'package:revun/models/account_details/account_information_model.dart';
 
 class AccountDetailsState {
   double personalInfoProgress;

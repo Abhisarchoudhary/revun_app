@@ -4,18 +4,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/common_otp_page.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
-import 'package:rypm_app/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/constants.dart' as constants;
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/settings/accounts_detail/common_otp_page.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_cubit.dart';
+import 'package:revun/app_pages/settings/accounts_detail/cubit/account_detail_state.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/constants.dart' as constants;
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 class UpdatePhoneNumber extends StatefulWidget {
   const UpdatePhoneNumber({
@@ -143,10 +143,13 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
   Widget build(BuildContext context) {
     final isRecovery = widget.isRecoveryPhone;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: isRecovery ? 'Change recovery number' : 'Change number',
       ),
-      body: Padding(
+      body: Stack(
+        children: [
+          Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -403,6 +406,18 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
               ),
           ],
         ),
+          ),
+          if (_isKeyboardVisible)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(
+                focusNodes: [phoneFocusNode],
+                onDone: _onContinuePressed,
+              ),
+            ),
+        ],
       ),
     );
   }

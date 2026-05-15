@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:rypm_app/models/me_model.dart';
+import 'package:revun/models/me_model.dart';
 
 import '../../app_pages/auth/model/auth_data_response_model.dart';
 import '../../app_pages/auth/model/request_models/create_password_model.dart';

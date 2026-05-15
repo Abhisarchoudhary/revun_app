@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/chat/model/call_log_entry.dart';
+import 'package:revun/app_pages/chat/model/call_log_entry.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 import 'call_history_state.dart';

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:rypm_app/app_pages/identity_verification/id_verification_view.dart';
+import 'package:revun/app_pages/identity_verification/id_verification_view.dart';
 
 /// The `showCapture` function displays a capture screen using the device's camera
 /// to allow users to capture images. It returns a [Future<XFile?>] representing

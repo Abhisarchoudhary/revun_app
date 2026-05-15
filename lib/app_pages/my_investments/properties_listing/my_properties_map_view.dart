@@ -8,18 +8,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:rypm_app/app_pages/my_investments/properties_listing/property_listing_detail.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_state.dart';
-import 'package:rypm_app/app_pages/properties/widgets/nearby_list_widget.dart';
-import 'package:rypm_app/common_widget/app_loader.dart';
-import 'package:rypm_app/config/preferences_manager.dart';
-import 'package:rypm_app/extensions/screen_dimensions.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/my_investments/properties_listing/property_listing_detail.dart';
+import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/map_state.dart';
+import 'package:revun/app_pages/properties/widgets/nearby_list_widget.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/properties_list_model.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class MyPropertiesMapView extends StatefulWidget {
   const MyPropertiesMapView({super.key});
@@ -39,25 +39,25 @@ class _MyPropertiesMapViewState extends State<MyPropertiesMapView> {
 
   List<PropertiesListData> properties = [
     PropertiesListData(
-      id: "4c7d8a2c-d062-4c9e-8b20-3be8e7683bbf",
-      address: "Remembrance Road",
-      bedrooms: "3",
-      bathrooms:
-          "2.5", // converted to string because your model does .toString()
-      updatedAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
-      latitude: "43.6969828",
-      longitude: "-79.8499702",
-      price: 2300,
-      thumbnailUrl: null,
-      propertyType: "Single Unit - House",
-      city: "Brampton",
-      province: "ON",
-      postalCode: "L7A 0G1",
-      parkingGarage: 2,
-      squareFeet: null,
-      propertyCondition: null,
-      availableDate: DateTime.parse("2020-02-06T00:00:00.000Z"),
-      propertyStatus: "Available",
+      id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+      address: "422 Cherry Street, Toronto, ON M5A 4T3",
+      bedrooms: "1",
+      bathrooms: "1",
+      updatedAt: DateTime.parse("2026-05-13T10:01:08.173Z"),
+      latitude: "43.6494",
+      longitude: "-79.3551",
+      price: 2500,
+      thumbnailUrl:
+          "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+      propertyType: "Apartment",
+      city: "Toronto",
+      province: "Ontario",
+      postalCode: "M5A 4T3",
+      parkingGarage: 1,
+      squareFeet: 650,
+      propertyCondition: "New",
+      availableDate: DateTime.parse("2026-06-01T00:00:00.000Z"),
+      propertyStatus: "Vacant",
       liked: false,
       isNewProperty: false,
     ),

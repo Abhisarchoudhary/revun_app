@@ -1,6 +1,6 @@
-import 'package:rypm_app/models/dispute/dispute_case_model.dart';
-import 'package:rypm_app/models/dispute/tenant_list_model.dart';
-import 'package:rypm_app/models/properties_list_model.dart';
+import 'package:revun/models/dispute/dispute_case_model.dart';
+import 'package:revun/models/dispute/tenant_list_model.dart';
+import 'package:revun/models/properties_list_model.dart';
 
 class CreateDisputeState {
   // Cases list (intro page)

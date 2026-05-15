@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/app_textfield.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_textfield.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 class ChooseLanguageView extends StatefulWidget {
   ChooseLanguageView({super.key});
@@ -80,7 +80,7 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
             ),),
 
             16.verticalSpace,
-            Text("Select your language and RYPM will update chat, help, and listings so it feels just like home.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.5),),
+            Text("Select your language and Revun will update chat, help, and listings so it feels just like home.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 1.5),),
             Visibility(visible: selectedLanguageIndex != null,replacement: 24.verticalSpace,child:12.verticalSpace),
             Visibility(visible: selectedLanguageIndex != null,child: Text("Your Selection",style: AppTextStyleSU.semiBold18(AppColors.primaryText),)),
             Visibility(visible: selectedLanguageIndex != null,child: 12.verticalSpace),

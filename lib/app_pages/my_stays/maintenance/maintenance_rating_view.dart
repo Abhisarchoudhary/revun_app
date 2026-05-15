@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 ///Created by Lovepreet Singh on 01/05/26
 
@@ -77,7 +77,7 @@ class _MaintenanceRatingViewState extends State<MaintenanceRatingView> {
         children: [
           const Spacer(),
           Text(
-            'Rate Your Tour',
+            'Rate This Service',
             style: AppTextStyleSU.bold16(AppColors.primaryText),
           ),
           Expanded(
@@ -114,7 +114,7 @@ class _MaintenanceRatingViewState extends State<MaintenanceRatingView> {
                 CircleAvatar(
                   radius: 54.r,
                   backgroundImage:
-                      AssetImage(ImagePath.person3) as ImageProvider,
+                      AssetImage(ImagePath.person7) as ImageProvider,
                 ),
                 Positioned(
                   bottom: 0,

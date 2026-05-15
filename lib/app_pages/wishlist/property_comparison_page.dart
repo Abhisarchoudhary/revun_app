@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:rypm_app/api/api_service/wishlist_services.dart';
-import 'package:rypm_app/common_widget/app_cache_image.dart';
-import 'package:rypm_app/common_widget/app_loader.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/models/compare_properties_model.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/api/api_service/wishlist_services.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/compare_properties_model.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class PropertyComparisonPage extends StatefulWidget {
   final List<String> comparePropertyIds;
+
   const PropertyComparisonPage({super.key, required this.comparePropertyIds});
 
   @override
@@ -43,6 +44,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
     "Outdoor Amenities",
     "Recreational Amenities",
   ];
+
   @override
   void initState() {
     super.initState();
@@ -1309,9 +1311,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                           children: [
                                             if (e.name.isNotEmpty &&
                                                 (e.name != activeTitle))
-                                              Container(
-                                                height: 70.h,
-                                              ),
+                                              Container(height: 70.h),
                                             if (e.icon != null &&
                                                 (e.name != activeTitle))
                                               SizedBox(height: 160.h),
@@ -1319,55 +1319,50 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                               return Container(
                                                 height: 66.h,
                                                 alignment: Alignment.bottomLeft,
-                                                margin: EdgeInsets.only(left: 16.w),
+                                                margin: EdgeInsets.only(
+                                                  left: 16.w,
+                                                ),
                                                 child: IntrinsicHeight(
                                                   child: Row(
                                                     mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .start,
+                                                        MainAxisAlignment.start,
                                                     children:
-                                                    (feature.value ?? []).map((
-                                                        prop,
+                                                        (feature.value ?? []).map((
+                                                          prop,
                                                         ) {
-                                                      var textValue = "-";
-                                                      if (prop
-                                                      is bool) {
-                                                        textValue =
-                                                        prop
-                                                            ? "Included"
-                                                            : "Not Included";
-                                                      } else if (prop
-                                                      is String) {
-                                                        textValue =
-                                                            prop;
-                                                      } else if (prop
-                                                      is int) {
-                                                        textValue =
-                                                        "$prop";
-                                                      } else if (prop
-                                                      is double) {
-                                                        textValue =
-                                                        "$prop";
-                                                      } else if (prop
-                                                      is num) {
-                                                        textValue =
-                                                        "${prop.toInt()}";
-                                                      } else {
-                                                        textValue =
-                                                        "-";
-                                                      }
-                                                      return SizedBox(
-                                                        width:
-                                                        180.w,
-                                                        child: Text(
-                                                          textValue,
-                                                          style: AppTextStyleSU.regular16(
-                                                            AppColors
-                                                                .subTextColor,
-                                                          ),
-                                                        ),
-                                                      );
-                                                    }).toList(),
+                                                          var textValue = "-";
+                                                          if (prop is bool) {
+                                                            textValue =
+                                                                prop
+                                                                    ? "Included"
+                                                                    : "Not Included";
+                                                          } else if (prop
+                                                              is String) {
+                                                            textValue = prop;
+                                                          } else if (prop
+                                                              is int) {
+                                                            textValue = "$prop";
+                                                          } else if (prop
+                                                              is double) {
+                                                            textValue = "$prop";
+                                                          } else if (prop
+                                                              is num) {
+                                                            textValue =
+                                                                "${prop.toInt()}";
+                                                          } else {
+                                                            textValue = "-";
+                                                          }
+                                                          return SizedBox(
+                                                            width: 180.w,
+                                                            child: Text(
+                                                              textValue,
+                                                              style: AppTextStyleSU.regular16(
+                                                                AppColors
+                                                                    .subTextColor,
+                                                              ),
+                                                            ),
+                                                          );
+                                                        }).toList(),
                                                   ),
                                                 ),
                                               );
@@ -1384,10 +1379,8 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                               Padding(
                                 padding: const EdgeInsets.only(left: 20.0),
                                 child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
-                                  mainAxisAlignment:
-                                  MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     ..._featureCategories.map((e) {
                                       return Column(
@@ -1420,15 +1413,15 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                                     Text(
                                                       " - ",
                                                       style:
-                                                      AppTextStyleSU.semiBold18(
-                                                        AppColors
-                                                            .primaryText,
-                                                      ),
+                                                          AppTextStyleSU.semiBold18(
+                                                            AppColors
+                                                                .primaryText,
+                                                          ),
                                                     ),
                                                     Text(
                                                       e.name.split(" - ")[1],
                                                       style:
-                                                          AppTextStyleSU.regular18(
+                                                          AppTextStyleSU.semiBold18(
                                                             AppColors
                                                                 .primaryText,
                                                           ),
@@ -1470,29 +1463,25 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                               child: ListView.separated(
                                                 shrinkWrap: true,
                                                 scrollDirection:
-                                                Axis.horizontal,
+                                                    Axis.horizontal,
                                                 itemCount:
-                                                widget
-                                                    .comparePropertyIds
-                                                    .length,
+                                                    widget
+                                                        .comparePropertyIds
+                                                        .length,
                                                 separatorBuilder:
                                                     (context, index) =>
-                                                15.horizontalSpace,
-                                                itemBuilder: (
-                                                    context,
-                                                    index,
-                                                    ) {
+                                                        15.horizontalSpace,
+                                                itemBuilder: (context, index) {
                                                   return SizedBox(
                                                     height: 160.h,
                                                     width: 172.w,
                                                     child: ClipRRect(
                                                       borderRadius:
-                                                      BorderRadius.circular(
-                                                        16,
-                                                      ),
+                                                          BorderRadius.circular(
+                                                            16,
+                                                          ),
                                                       child: Image.asset(
-                                                        e.icon?[index] ??
-                                                            '',
+                                                        e.icon?[index] ?? '',
                                                         fit: BoxFit.cover,
                                                       ),
                                                     ),
@@ -1510,8 +1499,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
                                               child: IntrinsicHeight(
                                                 child: Row(
                                                   crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .start,
+                                                      CrossAxisAlignment.start,
                                                   mainAxisAlignment:
                                                       MainAxisAlignment.start,
                                                   children: [
@@ -1573,7 +1561,7 @@ class _PropertyComparisonPageState extends State<PropertyComparisonPage> {
               children:
                   dummyProperties.map((p) {
                     return Padding(
-                      padding: EdgeInsets.only(right: 8.w),
+                      padding: EdgeInsets.only(right: 14.w),
                       child: SizedBox(
                         width: 173.w,
                         child: Column(
@@ -1684,6 +1672,7 @@ class FeatureColumnWithLabels extends StatelessWidget {
   final ComparePropertiesData property;
   final String? imagePath;
   final bool isRequestMedia;
+
   const FeatureColumnWithLabels({
     super.key,
     required this.property,

@@ -1,25 +1,38 @@
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 class PhotosAndVideosView extends StatefulWidget {
-  const PhotosAndVideosView({super.key});
+  final List<String> imageUrls;
+  final List<dynamic>? attachments;
+
+  const PhotosAndVideosView({
+    super.key,
+    this.imageUrls = const [],
+    this.attachments,
+  });
 
   @override
   State<PhotosAndVideosView> createState() => _PhotosAndVideosViewState();
 }
 
 class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
-  final List<Map<String, dynamic>> sections = [
+  late final List<Map<String, dynamic>> sections =
+      (widget.attachments == null || widget.attachments!.isEmpty)
+          ? _defaultSections
+          : _buildSections();
+
+  final List<Map<String, dynamic>> _defaultSections = [
     {
       "title": "Video",
       "images": [ImagePath.tempPropertyKitchenImage],
@@ -200,11 +213,98 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
     // },
   ];
 
+  List<Map<String, dynamic>> _buildSections() {
+    final raw = widget.attachments ?? const [];
+    final sorted = [...raw]..sort(
+      (a, b) => (((a as Map)['index'] ?? 0) as num).compareTo(
+        (((b as Map)['index'] ?? 0) as num),
+      ),
+    );
+
+    final videoUrls = <String>[];
+    final grouped = <String, List<String>>{};
+    final order = <String>[];
+
+    for (final item in sorted) {
+      if (item is! Map) continue;
+      final url = item['url']?.toString();
+      if (url == null || url.isEmpty) continue;
+      final category =
+          (item['category']?.toString() ?? 'other').toLowerCase();
+      if (category == 'hero') continue;
+      final type = (item['type']?.toString() ?? 'IMAGE').toUpperCase();
+      if (type == 'VIDEO') {
+        videoUrls.add(url);
+        continue;
+      }
+      if (!grouped.containsKey(category)) {
+        grouped[category] = [];
+        order.add(category);
+      }
+      grouped[category]!.add(url);
+    }
+
+    String prettify(String key) => key
+        .split('_')
+        .where((p) => p.isNotEmpty)
+        .map((p) => p[0].toUpperCase() + p.substring(1))
+        .join(' ');
+
+    final result = <Map<String, dynamic>>[];
+    final firstImage =
+        grouped.values.isNotEmpty ? grouped.values.first.first : null;
+    result.add({
+      'title': 'Video',
+      'images':
+          videoUrls.isNotEmpty
+              ? videoUrls
+              : [firstImage ?? ImagePath.tempPropertyKitchenImage],
+    });
+
+    for (final cat in order) {
+      result.add({'title': prettify(cat), 'images': grouped[cat]!});
+    }
+
+    return result;
+  }
+
   final Map<String, GlobalKey> sectionKeys = {};
   final ScrollController verticalScrollController = ScrollController();
   final ItemScrollController horizontalScrollController =
       ItemScrollController();
-  String activeTitle = 'Video';
+  late String activeTitle = sections.first['title'];
+
+  bool _isNetworkUrl(String src) =>
+      src.startsWith('http://') || src.startsWith('https://');
+
+  Widget _buildThumbImage(
+    String src, {
+    double? height,
+    double? width,
+    BoxFit fit = BoxFit.cover,
+  }) {
+    if (_isNetworkUrl(src)) {
+      return CachedNetworkImage(
+        imageUrl: src,
+        height: height,
+        width: width,
+        fit: fit,
+        placeholder:
+            (_, __) => Container(
+              height: height,
+              width: width,
+              color: AppColors.newSurfaceColor,
+            ),
+        errorWidget:
+            (_, __, ___) => Container(
+              height: height,
+              width: width,
+              color: AppColors.newSurfaceColor,
+            ),
+      );
+    }
+    return Image.asset(src, height: height, width: width, fit: fit);
+  }
 
   @override
   void initState() {
@@ -326,67 +426,156 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                   }).toList(),
             ),
           ),
-          Stack(
-            alignment: Alignment.bottomLeft,
-            children: [
-              ClipRRect(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                  child: Container(
-                    height: 160.h,
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.newSurfaceColor.withValues(alpha: 0.3),
-                    ),
-                    child: ScrollablePositionedList.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemScrollController: horizontalScrollController,
-                      padding: EdgeInsets.only(
-                        right: 8.w,
-                        left: 145.w,
-                        bottom: 24.h,
+          if (sections.length > 1)
+            Stack(
+              alignment: Alignment.bottomLeft,
+              children: [
+                ClipRRect(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                    child: Container(
+                      height: 160.h,
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.newSurfaceColor.withValues(alpha: 0.3),
                       ),
-                      itemCount: sections.length - 1,
-                      separatorBuilder: (context, index) => 10.horizontalSpace,
-                      itemBuilder: (context, index) {
-                        final titleIndex = index + 1;
-                        final section = sections[titleIndex];
-                        final title = section['title'];
-                        final thumb = section['images'].first;
-                        final isActive = activeTitle == title;
+                      child: ScrollablePositionedList.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemScrollController: horizontalScrollController,
+                        padding: EdgeInsets.only(
+                          right: 8.w,
+                          left: 145.w,
+                          bottom: 24.h,
+                        ),
+                        itemCount: sections.length - 1,
+                        separatorBuilder:
+                            (context, index) => 10.horizontalSpace,
+                        itemBuilder: (context, index) {
+                          final titleIndex = index + 1;
+                          final section = sections[titleIndex];
+                          final title = section['title'];
+                          final thumb = section['images'].first;
+                          final isActive = activeTitle == title;
 
-                        return GestureDetector(
-                          onTap: () => scrollToTitle(title),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8.r),
-                              border: Border.all(
-                                color:
-                                    isActive
-                                        ? Colors.white
-                                        : Colors.transparent,
+                          return GestureDetector(
+                            onTap: () => scrollToTitle(title),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.r),
+                                border: Border.all(
+                                  color:
+                                      isActive
+                                          ? Colors.white
+                                          : Colors.transparent,
+                                ),
+                              ),
+                              child: Stack(
+                                alignment: Alignment.bottomCenter,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                    child: _buildThumbImage(
+                                      thumb,
+                                      height: 116.h,
+                                      width: 116.w,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.vertical(
+                                      bottom: Radius.circular(8.r),
+                                    ),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                        sigmaX: 15,
+                                        sigmaY: 15,
+                                      ),
+                                      child: Container(
+                                        width: 116.w,
+                                        height: 24.h,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.iconOverlayColor,
+                                        ),
+                                        child: Text(
+                                          title,
+                                          style: AppTextStyleSU.semiBold14(
+                                            AppColors.textWhiteColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            child: Stack(
-                              alignment: Alignment.bottomCenter,
-                              children: [
-                                ClipRRect(
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.only(bottom: 24.h),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.horizontal(
+                          right: Radius.circular(16.r),
+                        ),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                          child: Container(
+                            width: 142.w,
+                            height: 136.h,
+                            decoration: BoxDecoration(
+                              color: AppColors.newPrimaryColor.withValues(
+                                alpha: 0.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => scrollToTitle(sections[0]['title']),
+                        child: Container(
+                          width: 142.w,
+                          height: 136.h,
+                          padding: EdgeInsets.fromLTRB(16.w, 10.h, 10.w, 10.h),
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                child: ClipRRect(
                                   borderRadius: BorderRadius.circular(8.r),
-                                  child: Image.asset(
-                                    thumb,
-                                    height: 116.h,
-                                    width: 116.w,
-                                    fit: BoxFit.cover,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Colors.transparent,
+                                      border: Border.all(
+                                        color:
+                                            activeTitle == sections[0]['title']
+                                                ? Colors.white
+                                                : Colors.transparent,
+                                      ),
+                                    ),
+                                    child: _buildThumbImage(
+                                      sections[0]['images'].first,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
-                                ClipRRect(
+                              ),
+                              Align(
+                                alignment: Alignment.bottomCenter,
+                                child: ClipRRect(
                                   borderRadius: BorderRadius.vertical(
                                     bottom: Radius.circular(8.r),
                                   ),
                                   child: BackdropFilter(
                                     filter: ImageFilter.blur(
-                                      sigmaX: 15,
-                                      sigmaY: 15,
+                                      sigmaX: 7.1,
+                                      sigmaY: 7.1,
                                     ),
                                     child: Container(
                                       width: 116.w,
@@ -396,118 +585,31 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                         color: AppColors.iconOverlayColor,
                                       ),
                                       child: Text(
-                                        title,
+                                        sections[0]['title'],
                                         style: AppTextStyleSU.semiBold14(
                                           AppColors.textWhiteColor,
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                   ),
                                 ),
-                              ],
-                            ),
+                              ),
+                              Center(
+                                child: Icon(
+                                  Icons.play_circle_outline,
+                                  size: 28,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              Padding(
-                padding: EdgeInsets.only(bottom: 24.h),
-                child: Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.horizontal(
-                        right: Radius.circular(16.r),
-                      ),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                        child: Container(
-                          width: 142.w,
-                          height: 136.h,
-                          decoration: BoxDecoration(
-                            color: AppColors.newPrimaryColor.withValues(
-                              alpha: 0.5,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => scrollToTitle(sections[0]['title']),
-                      child: Container(
-                        width: 142.w,
-                        height: 136.h,
-                        padding: EdgeInsets.fromLTRB(16.w, 10.h, 10.w, 10.h),
-                        child: Stack(
-                          children: [
-                            Positioned.fill(
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.transparent,
-                                    border: Border.all(
-                                      color:
-                                          activeTitle == sections[0]['title']
-                                              ? Colors.white
-                                              : Colors.transparent,
-                                    ),
-                                  ),
-                                  child: Image.asset(
-                                    sections[0]['images'].first,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Align(
-                              alignment: Alignment.bottomCenter,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.vertical(
-                                  bottom: Radius.circular(8.r),
-                                ),
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(
-                                    sigmaX: 7.1,
-                                    sigmaY: 7.1,
-                                  ),
-                                  child: Container(
-                                    width: 116.w,
-                                    height: 24.h,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.iconOverlayColor,
-                                    ),
-                                    child: Text(
-                                      sections[0]['title'],
-                                      style: AppTextStyleSU.semiBold14(
-                                        AppColors.textWhiteColor,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Center(
-                              child: Icon(
-                                Icons.play_circle_outline,
-                                size: 28,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
     );
@@ -540,7 +642,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
+                      child: _buildThumbImage(
                         singleImage,
                         fit: BoxFit.cover,
                         width: double.infinity,
@@ -588,7 +690,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                       ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
+                    child: _buildThumbImage(
                       currentImage,
                       fit: BoxFit.cover,
                       width: double.infinity,

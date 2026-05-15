@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/how_to_report_harassment_page.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/help_center_pages/stay_safe_meeting_roommate_page.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/how_to_report_harassment_page.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/stay_safe_meeting_roommate_page.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/navigation.dart';
 
 class EmergencyInHomePage extends StatelessWidget {
   const EmergencyInHomePage({super.key});
@@ -225,7 +225,7 @@ class EmergencyInHomePage extends StatelessWidget {
         GestureDetector(
           onTap: () {},
           child: Text(
-            "support@rypm.com",
+            "support@revun.com",
             style: AppTextStyleSU.regular14(
               AppColors.primaryColor,
             ).copyWith(fontWeight: FontWeight.w500),

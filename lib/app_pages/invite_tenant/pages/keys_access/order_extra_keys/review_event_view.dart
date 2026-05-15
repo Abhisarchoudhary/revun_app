@@ -5,17 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/event_scheduled_dialog.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/payment_view.dart';
-import 'package:rypm_app/app_pages/schedule_tour/schedule_tour_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/event_scheduled_dialog.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/payment_view.dart';
+import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
 
 class ReviewEventView extends StatelessWidget {
   const ReviewEventView({super.key, required this.data});

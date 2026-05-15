@@ -3,20 +3,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_cubit.dart';
-import 'package:rypm_app/app_pages/current_residence/cubit/current_residence_state.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
-import 'package:rypm_app/app_pages/account_details/cubit/account_details_cubit.dart';
+import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
+import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 
 class CurrentResidenceView2 extends StatefulWidget {
   const CurrentResidenceView2({super.key});
@@ -221,6 +221,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
     return BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
       builder: (context, state) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(
             title: "Current Residence",
             leading: InkWell(
@@ -241,7 +242,9 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
               ),
             ),
           ),
-          body: Column(
+          body: Stack(
+            children: [
+              Column(
             children: [
               BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
                 builder: (context, state) {
@@ -453,17 +456,6 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                   );
                 },
               ),
-              if (_isKeyboardVisible)
-                KeyboardToolbar(
-                  focusNodes: [
-                    firstNameFocusNode,
-                    lastNameFocusNode,
-                    phoneFocusNode,
-                    emailFocusNode,
-                  ],
-                  onDone: _handleFormSubmit,
-                )
-              else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: Column(
@@ -534,6 +526,23 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                   ],
                 ),
               ),
+            ],
+          ),
+              if (_isKeyboardVisible)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(
+                    focusNodes: [
+                      firstNameFocusNode,
+                      lastNameFocusNode,
+                      phoneFocusNode,
+                      emailFocusNode,
+                    ],
+                    onDone: _handleFormSubmit,
+                  ),
+                ),
             ],
           ),
         );

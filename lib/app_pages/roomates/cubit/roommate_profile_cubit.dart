@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/app_pages/roomates/cubit/roommate_profile_state.dart';
-import 'package:rypm_app/api/api_service/property_services.dart';
-import 'package:rypm_app/api/api_service/auth_services.dart';
+import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
+import 'package:revun/api/api_service/property_services.dart';
+import 'package:revun/api/api_service/auth_services.dart';
 
 class RoommateProfileCubit extends Cubit<RoommateProfileState> {
   RoommateProfileCubit() : super(RoommateProfileState());

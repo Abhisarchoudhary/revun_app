@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rypm_app/theme/app_colors.dart';
+import 'package:revun/theme/app_colors.dart';
 
 class SegmentedProgressBar extends StatelessWidget {
   final List<SegmentData> segments = [

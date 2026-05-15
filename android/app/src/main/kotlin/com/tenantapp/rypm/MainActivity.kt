@@ -12,7 +12,7 @@ import java.io.File
 import java.io.FileInputStream
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "rypm_app/intro_video"
+    private val CHANNEL = "revun/intro_video"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

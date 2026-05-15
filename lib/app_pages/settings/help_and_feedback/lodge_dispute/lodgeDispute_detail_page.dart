@@ -4,14 +4,14 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
-import 'package:rypm_app/app_pages/settings/help_and_feedback/lodge_dispute/log_dispute_page.dart';
-import 'package:rypm_app/common_widget/app_common_button_container.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
+import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/log_dispute_page.dart';
+import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class LodgeDisputeDetailsScreen extends StatefulWidget {
   const LodgeDisputeDetailsScreen({super.key});
@@ -119,6 +119,7 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(title: 'Dispute case'),
       body: BlocConsumer<CreateDisputeCubit, CreateDisputeState>(
         listener: (context, state) {
@@ -133,7 +134,9 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
           }
         },
         builder: (context, state) {
-          return Column(
+          return Stack(
+            children: [
+              Column(
             children: [
               Expanded(
                 child: SingleChildScrollView(
@@ -315,32 +318,38 @@ class _LodgeDisputeDetailsScreenState extends State<LodgeDisputeDetailsScreen> {
                   ),
                 ),
               ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
+                child: AppCommonButtonContainer(
+                  text: "Continue",
+                  onPressed: () {
+                    if (_isFormValid) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) => DisputeTimelineScreen(
+                                coreIssue: _selectedCoreIssue!,
+                                propertyId: _selectedPropertyId!,
+                                disputedAgainstId: _selectedUserId!,
+                              ),
+                        ),
+                      );
+                    }
+                  },
+                  isDisabled: !_isFormValid,
+                  height: 50.h,
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+              ),
+            ],
+          ),
               if (_isKeyboardVisible)
-                KeyboardToolbar(focusNodes: [_searchFocusNode])
-              else
-                Padding(
-                  padding: EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  child: AppCommonButtonContainer(
-                    text: "Continue",
-                    onPressed: () {
-                      if (_isFormValid) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder:
-                                (context) => DisputeTimelineScreen(
-                                  coreIssue: _selectedCoreIssue!,
-                                  propertyId: _selectedPropertyId!,
-                                  disputedAgainstId: _selectedUserId!,
-                                ),
-                          ),
-                        );
-                      }
-                    },
-                    isDisabled: !_isFormValid,
-                    height: 50.h,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: [_searchFocusNode]),
                 ),
             ],
           );

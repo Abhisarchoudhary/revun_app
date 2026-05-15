@@ -2,14 +2,14 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:rypm_app/api/api_service/tour_and_task_services.dart';
-import 'package:rypm_app/app_pages/documents/cubit/documents_state.dart';
-import 'package:rypm_app/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_state.dart';
-import 'package:rypm_app/routes/app_pages.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
-import 'package:rypm_app/utils/stack_dialog_loader.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/stack_dialog_loader.dart';
 
 final List<RYPMOfficeLocation> rypmOfficeLocations = [
   RYPMOfficeLocation(

@@ -16,7 +16,7 @@ import Photos
     
     let controller = window?.rootViewController as! FlutterViewController
     let introVideoChannel = FlutterMethodChannel(
-      name: "rypm_app/intro_video",
+      name: "revun/intro_video",
       binaryMessenger: controller.binaryMessenger
     )
     

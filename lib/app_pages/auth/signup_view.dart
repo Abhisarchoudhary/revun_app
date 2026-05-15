@@ -7,18 +7,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/auth/services/social_services.dart';
-import 'package:rypm_app/app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/add_tenants/personal_information_tetants.dart';
-import 'package:rypm_app/app_pages/personal_information/cubit/personal_information_cubit.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/show_app_message.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/svg_icon.dart';
+import 'package:revun/app_pages/auth/services/social_services.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/add_tentants_cubit.dart';
+import 'package:revun/app_pages/invite_tenant/pages/add_tenants/personal_information_tetants.dart';
+import 'package:revun/app_pages/personal_information/cubit/personal_information_cubit.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_bar_common.dart';
 import '../../common_widget/app_textfield.dart';
@@ -283,7 +283,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 ),
                               ),
                               TextSpan(
-                                text: ", I agree to RYPM's ",
+                                text: ", I agree to Revun's ",
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                   textHeight: 1.6,

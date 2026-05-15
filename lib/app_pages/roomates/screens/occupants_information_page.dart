@@ -4,19 +4,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:rypm_app/app_pages/personal_information/personal_information_view.dart';
-import 'package:rypm_app/common_widget/app_common_button.dart';
-import 'package:rypm_app/common_widget/app_bar_common.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/common_widget/step_indicator.dart';
-import 'package:rypm_app/common_widget/loading_indicator.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/constants.dart';
-import 'package:rypm_app/api/api_service/property_services.dart';
-import 'package:rypm_app/models/occupants_model.dart';
-import 'package:rypm_app/models/occupants_list_model.dart';
+import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_bar_common.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/constants.dart';
+import 'package:revun/api/api_service/property_services.dart';
+import 'package:revun/models/occupants_model.dart';
+import 'package:revun/models/occupants_list_model.dart';
 
 import '../cubit/roommate_profile_cubit.dart';
 import '../cubit/roommate_profile_state.dart';
@@ -618,14 +618,8 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
           );
         },
       ),
-      bottomNavigationBar: Builder(
-        builder: (context) {
-          final isFormValid = _isFormValid(
-            context.read<RoommateProfileCubit>().state,
-          );
-
-          if (_isKeyboardVisible) {
-            return KeyboardToolbar(
+      bottomNavigationBar: _isKeyboardVisible
+          ? KeyboardToolbar(
               focusNodes: [
                 _firstNameFocusNode,
                 _middleNameFocusNode,
@@ -633,8 +627,12 @@ class _OccupantsInformationPageState extends State<OccupantsInformationPage> {
                 _emailFocusNode,
                 _phoneFocusNode,
               ],
-            );
-          }
+            )
+          : Builder(
+        builder: (context) {
+          final isFormValid = _isFormValid(
+            context.read<RoommateProfileCubit>().state,
+          );
 
           return Padding(
             padding: EdgeInsets.all(16.w),

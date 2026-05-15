@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:rypm_app/api/api_service/chat_services.dart';
-import 'package:rypm_app/app_pages/chat/model/contact_model.dart';
+import 'package:revun/api/api_service/chat_services.dart';
+import 'package:revun/app_pages/chat/model/contact_model.dart';
 
 import 'contact_list_state.dart';
 

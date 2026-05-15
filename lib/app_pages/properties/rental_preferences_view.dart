@@ -2,22 +2,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:rypm_app/api/api_service/property_services.dart';
-import 'package:rypm_app/app_pages/properties/cubit/map_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_cubit.dart';
-import 'package:rypm_app/app_pages/properties/cubit/rental_preferences_state.dart';
-import 'package:rypm_app/app_pages/properties/widgets/bottom_buttons_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/counter_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/furnished_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/location_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/move_in_date_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/price_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/property_features_section_widget.dart';
-import 'package:rypm_app/app_pages/properties/widgets/property_type_section_widget.dart';
-import 'package:rypm_app/models/rental_preferences_model.dart';
-import 'package:rypm_app/utils/debouncer.dart';
-import 'package:rypm_app/utils/image_path.dart';
-import 'package:rypm_app/utils/navigation.dart';
+import 'package:revun/api/api_service/property_services.dart';
+import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
+import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/app_pages/properties/widgets/bottom_buttons_widget.dart';
+import 'package:revun/app_pages/properties/widgets/counter_section_widget.dart';
+import 'package:revun/app_pages/properties/widgets/furnished_section_widget.dart';
+import 'package:revun/app_pages/properties/widgets/location_section_widget.dart';
+import 'package:revun/app_pages/properties/widgets/move_in_date_section_widget.dart';
+import 'package:revun/app_pages/properties/widgets/price_section_widget.dart';
+import 'package:revun/app_pages/properties/widgets/property_features_section_widget.dart';
+import 'package:revun/app_pages/properties/widgets/property_type_section_widget.dart';
+import 'package:revun/models/rental_preferences_model.dart';
+import 'package:revun/utils/debouncer.dart';
+import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/navigation.dart';
 
 import '../../common_widget/app_bar_common.dart';
 import '../../common_widget/keyboard_toolbar.dart';
@@ -337,7 +337,6 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
       child: BlocBuilder<RentalPreferencesCubit, RentalPreferencesState>(
         builder: (context, state) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
             appBar: AppBarCommon(
               assetPath: ImagePath.backThemeIcon,
               iconHeight: 40,
@@ -369,18 +368,18 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
               },
               titleText: Strings.rentalPreferences,
             ),
-            bottomNavigationBar: Padding(
-              // padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
-              child: BottomButtonsWidget(
-                onSaveValues: () {
-                  _locationSectionKey.currentState?.saveCurrentValues();
-                },
-              ),
-            ),
-            body: Stack(
-              children: [
-                SingleChildScrollView(
+            bottomNavigationBar: _isKeyboardVisible && _priceFocusNodes.isNotEmpty
+                ? KeyboardToolbar(focusNodes: _priceFocusNodes)
+                : Padding(
+                    // padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+                    child: BottomButtonsWidget(
+                      onSaveValues: () {
+                        _locationSectionKey.currentState?.saveCurrentValues();
+                      },
+                    ),
+                  ),
+            body: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -437,15 +436,6 @@ class _RentalPreferencesViewState extends State<RentalPreferencesView> {
                   32.verticalSpace,
                 ],
               ),
-            ),
-                if (_isKeyboardVisible && _priceFocusNodes.isNotEmpty)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: MediaQuery.of(context).viewInsets.bottom,
-                    child: KeyboardToolbar(focusNodes: _priceFocusNodes),
-                  ),
-              ],
             ),
           );
         },

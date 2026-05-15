@@ -3,12 +3,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
-import 'package:rypm_app/app_pages/invite_tenant/pages/keys_access/order_extra_keys/schedule_view.dart';
-import 'package:rypm_app/common_widget/common_appbar.dart';
-import 'package:rypm_app/common_widget/keyboard_toolbar.dart';
-import 'package:rypm_app/theme/app_colors.dart';
-import 'package:rypm_app/utils/app_textstyle_su.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
+import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/schedule_view.dart';
+import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
 
 class KeyLocationView extends StatefulWidget {
   const KeyLocationView({super.key, required this.data});
@@ -64,6 +64,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
@@ -71,42 +72,46 @@ class _KeyLocationViewState extends State<KeyLocationView> {
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(
-                        fontFamily: 'Helvetica',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 24.sp,
-                        height: 32 / 24,
-                      ),
+          SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TextSpan(
-                          text: "Please tell us the key ",
-                          style: TextStyle(color: _primary),
+                        RichText(
+                          text: TextSpan(
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontWeight: FontWeight.w700,
+                              fontSize: 24.sp,
+                              height: 32 / 24,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: "Please tell us the key ",
+                                style: TextStyle(color: _primary),
+                              ),
+                              TextSpan(
+                                text: "location",
+                                style: TextStyle(color: _blue),
+                              ),
+                            ],
+                          ),
                         ),
-                        TextSpan(
-                          text: "location",
-                          style: TextStyle(color: _blue),
+                        16.verticalSpace,
+                        Text(
+                          "Please select where the key is located for this property.",
+                          style: AppTextStyleSU.regular16(
+                            _subtext,
+                          ).copyWith(height: 20 / 16),
                         ),
-                      ],
-                    ),
-                  ),
-                  16.verticalSpace,
-                  Text(
-                    "Please select where the key is located for this property.",
-                    style: AppTextStyleSU.regular16(
-                      _subtext,
-                    ).copyWith(height: 20 / 16),
-                  ),
-                  24.verticalSpace,
+                        24.verticalSpace,
                   _row(
                     icon:
                         '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -130,16 +135,23 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                       trailing: _codeField(),
                     ),
                   ],
-                  const Spacer(),
-                  _needLockboxCard(),
-                ],
-              ),
+                        const Spacer(),
+                        _needLockboxCard(),
+                      ],
+                    ),
+                  ),
+                ),
+                _bottom(),
+              ],
             ),
           ),
           if (_isKeyboardVisible)
-            KeyboardToolbar(focusNodes: [_codeFocusNode])
-          else
-            _bottom(),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: [_codeFocusNode]),
+            ),
         ],
       ),
     );
