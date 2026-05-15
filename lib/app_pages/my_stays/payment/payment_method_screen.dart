@@ -71,7 +71,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                       ],
                     ),
                   ),
-                  24.verticalSpace,
+                  32.verticalSpace,
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
@@ -137,6 +137,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
     return InkWell(
       onTap: () => setState(() => _selected = type),
       child: Container(
+        height: 74,
         color: isSelected ? const Color(0xFFF6F7F8) : Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Row(
@@ -208,12 +209,13 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               context,
               MaterialPageRoute(
                 settings: const RouteSettings(name: 'payment_flow'),
-                builder: (_) => PaymentSuccessScreen(
-                  paidAmount: widget.payableAmount,
-                  breakdown: widget.breakdown,
-                  paymentMethod: _methodLabel(_selected),
-                  onDone: widget.onComplete,
-                ),
+                builder:
+                    (_) => PaymentSuccessScreen(
+                      paidAmount: widget.payableAmount,
+                      breakdown: widget.breakdown,
+                      paymentMethod: _methodLabel(_selected),
+                      onDone: widget.onComplete,
+                    ),
               ),
             );
           },

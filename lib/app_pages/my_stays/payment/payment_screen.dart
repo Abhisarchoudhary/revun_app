@@ -119,8 +119,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final raw = _controllers[item.id]!.text.replaceAll(',', '').trim();
     final parsed = double.tryParse(raw);
     if (parsed != null && parsed >= 0) {
+      final coerced = parsed == 0 ? 1.0 : parsed;
       setState(() {
-        item.amount = parsed;
+        item.amount = coerced;
+        _controllers[item.id]!.text = _formatRaw(coerced);
         _editingId = null;
         _showAmountUpdatedToast = true;
       });
@@ -131,6 +133,17 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() => _editingId = null);
     }
     FocusManager.instance.primaryFocus?.unfocus();
+  }
+
+  void _toggleSelected(PayableItem item) {
+    if (item.selected) {
+      final selectedCount = _items.where((i) => i.selected).length;
+      if (selectedCount <= 1) {
+        ShowAppMessage.showToast('You need at least one charge selected');
+        return;
+      }
+    }
+    setState(() => item.selected = !item.selected);
   }
 
   void _resetAmounts() {
@@ -614,7 +627,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           GestureDetector(
-            onTap: () => setState(() => item.selected = !item.selected),
+            onTap: () => _toggleSelected(item),
             child: _checkbox(item.selected),
           ),
           16.horizontalSpace,
@@ -768,7 +781,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final raw = _controllers[item.id]!.text.replaceAll(',', '').trim();
     final parsed = double.tryParse(raw);
     if (parsed != null && parsed >= 0) {
-      item.amount = parsed;
+      final coerced = parsed == 0 ? 1.0 : parsed;
+      item.amount = coerced;
+      _controllers[item.id]!.text = _formatRaw(coerced);
       _showAmountUpdatedToast = true;
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _showAmountUpdatedToast = false);
@@ -781,8 +796,36 @@ class _PaymentScreenState extends State<PaymentScreen> {
       for (final item in _items)
         if (_focusNodes[item.id] != null) _focusNodes[item.id]!,
     ];
+    final editingIdx =
+        _editingId == null
+            ? null
+            : _items.indexWhere((i) => i.id == _editingId);
     return KeyboardToolbar(
       focusNodes: orderedNodes,
+      currentIndex: (editingIdx != null && editingIdx >= 0) ? editingIdx : null,
+      onAdvance: (_) {
+        final currentId = _editingId;
+        if (currentId == null) return;
+        final currentIdx = _items.indexWhere((i) => i.id == currentId);
+        if (currentIdx < 0 || currentIdx >= _items.length - 1) return;
+        final current = _items[currentIdx];
+        final next = _items[currentIdx + 1];
+        _saveEdit(current);
+        _controllers[next.id]!.text = _formatRaw(next.amount);
+        setState(() {
+          _editingId = next.id;
+        });
+        Future.delayed(const Duration(milliseconds: 50), () {
+          if (!mounted) return;
+          final nextNode = _focusNodes[next.id];
+          if (nextNode != null) {
+            FocusScope.of(context).requestFocus(nextNode);
+            _controllers[next.id]!.selection = TextSelection.fromPosition(
+              TextPosition(offset: _controllers[next.id]!.text.length),
+            );
+          }
+        });
+      },
       onDone: () {
         final id = _editingId;
         if (id != null) {
