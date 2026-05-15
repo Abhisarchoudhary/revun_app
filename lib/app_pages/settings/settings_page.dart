@@ -34,7 +34,7 @@ class SettingsPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _menuItem(
-              "Account Details",
+              "Account",
               ImagePath.settingsAccountIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.accountDetailPage);

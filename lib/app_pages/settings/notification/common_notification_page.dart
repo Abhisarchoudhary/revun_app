@@ -34,7 +34,7 @@ class _CommonNotificationPageState extends State<CommonNotificationPage> {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 30.h),
         child: ListView.separated(
           itemCount: widget.options.length,
-          separatorBuilder: (context, index) =>  SizedBox(height: 30.h),
+          separatorBuilder: (context, index) => SizedBox(height: 30.h),
           itemBuilder: (context, index) {
             final option = widget.options[index];
             return Row(
@@ -65,8 +65,8 @@ class _CommonNotificationPageState extends State<CommonNotificationPage> {
                   width: 50,
                   child: Switch(
                     value: option.value,
-                    activeThumbColor: Colors.white,
-                    activeTrackColor: _navyBlue,
+                    activeThumbColor: AppColors.newPrimaryColor,
+                    activeTrackColor: AppColors.primaryBlurColor,
                     inactiveThumbColor: Colors.white,
                     inactiveTrackColor: Colors.grey.shade300,
                     trackOutlineColor: WidgetStateProperty.all(
@@ -74,9 +74,17 @@ class _CommonNotificationPageState extends State<CommonNotificationPage> {
                     ),
                     thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
                       if (states.contains(WidgetState.selected)) {
-                        return Icon(Icons.check, color: _navyBlue, size: 16);
+                        return Icon(
+                          Icons.check,
+                          color: AppColors.textWhiteColor,
+                          size: 16,
+                        );
                       }
-                      return const Icon(Icons.circle, color: Colors.transparent, size: 16);
+                      return const Icon(
+                        Icons.circle,
+                        color: Colors.transparent,
+                        size: 16,
+                      );
                     }),
                     onChanged: (val) {
                       setState(() {

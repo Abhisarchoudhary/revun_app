@@ -172,7 +172,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     focusNode: _newPassFocusNode,
                     textInputAction: TextInputAction.next,
                     onSubmitted: (_) {
-                      FocusScope.of(context).requestFocus(_confirmPassFocusNode);
+                      FocusScope.of(
+                        context,
+                      ).requestFocus(_confirmPassFocusNode);
                     },
                   ),
 
@@ -232,7 +234,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 child: ElevatedButton(
                   onPressed: _isFormValid && !_isSubmitting ? _submit : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryColor,
+                    backgroundColor: AppColors.newPrimaryColor,
                     disabledBackgroundColor: AppColors.lightGrayBorderColor,
                     elevation: 0,
                     shape: RoundedRectangleBorder(

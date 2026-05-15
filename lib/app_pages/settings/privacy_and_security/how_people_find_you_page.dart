@@ -80,8 +80,8 @@ class HowPeopleFindYouPage extends StatelessWidget {
                           child: Switch(
                             value: value,
                             onChanged: (v) => _onToggle(context, key, v, hpfu),
-                            activeThumbColor: Colors.white,
-                            activeTrackColor: AppColors.primaryColor,
+                            activeThumbColor: AppColors.newPrimaryColor,
+                            activeTrackColor: AppColors.primaryBlurColor,
                             inactiveThumbColor: Colors.white,
                             inactiveTrackColor: Colors.grey.shade300,
                             trackOutlineColor: WidgetStateProperty.all(
@@ -93,11 +93,15 @@ class HowPeopleFindYouPage extends StatelessWidget {
                               if (s.contains(WidgetState.selected)) {
                                 return const Icon(
                                   Icons.check,
-                                  color: AppColors.primaryColor,
+                                  color: AppColors.textWhiteColor,
                                   size: 16,
                                 );
                               }
-                              return const Icon(Icons.circle, color: Colors.transparent, size: 16);
+                              return const Icon(
+                                Icons.circle,
+                                color: Colors.transparent,
+                                size: 16,
+                              );
                             }),
                           ),
                         ),

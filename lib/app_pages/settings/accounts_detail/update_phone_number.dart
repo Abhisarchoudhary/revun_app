@@ -392,7 +392,7 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                       elevation: 0,
                       onPressed: _onContinuePressed,
                       isDisabled: !canContinue,
-                      backgroundColor: AppColors.primaryColor,
+                      backgroundColor: AppColors.newPrimaryColor,
                       disabledBackgroundColor: AppColors.disableButtonColor,
                       borderRadius: BorderRadius.circular(16),
                       borderColor: AppColors.lightGrayBorderColor,

@@ -23,6 +23,17 @@ class HelpFeedbackPage extends StatelessWidget {
             _buildNavItem2(
               title: 'Help center',
               onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const FeatureGuidesPage(),
+                  ),
+                );
+              },
+            ),
+            _buildNavItem2(
+              title: 'FAQs',
+              onTap: () {
                 NavigationService.navigateTo(AppRoutes.helpSectionHomePage);
               },
             ),
@@ -49,18 +60,18 @@ class HelpFeedbackPage extends StatelessWidget {
                 NavigationService.navigateTo(AppRoutes.supportRequestsPage);
               },
             ),
-            _buildNavItem2(
-              title: 'Feature guides',
-              subtitle: 'Learn how to use app features',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const FeatureGuidesPage(),
-                  ),
-                );
-              },
-            ),
+            // _buildNavItem2(
+            //   title: 'Feature guides',
+            //   subtitle: 'Learn how to use app features',
+            //   onTap: () {
+            //     Navigator.push(
+            //       context,
+            //       MaterialPageRoute(
+            //         builder: (context) => const FeatureGuidesPage(),
+            //       ),
+            //     );
+            //   },
+            // ),
           ],
         ),
       ),

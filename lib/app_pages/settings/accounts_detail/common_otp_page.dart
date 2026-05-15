@@ -121,7 +121,7 @@ class _CommonOtpPageState extends State<CommonOtpPage> {
                 borderColor: AppColors.fieldBorderColor,
                 disabledBorderColor: AppColors.fieldBorderColor,
                 enabledBorderColor:
-                    hasError ? Colors.red : AppColors.fieldBorderColor,
+                    hasError ? Colors.red : AppColors.newPrimaryColor,
                 focusedBorderColor:
                     hasError ? AppColors.fieldBorderColor : AppColors.lightText,
                 borderRadius: BorderRadius.circular(8.w),
