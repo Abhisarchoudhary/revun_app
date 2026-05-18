@@ -1,8 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/app_pages/wallet/request_funds/view/request_fund_transaction_details_screen.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/cancel_fund_request_dialog.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/request_fund_message_card.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -88,6 +91,7 @@ class CustomMessageWidget extends StatelessWidget {
     CustomAttachmentTypes.payment,
     CustomAttachmentTypes.location,
     CustomAttachmentTypes.documents,
+    CustomAttachmentTypes.fundRequest,
   };
 
   /// Whether this message is a call history message (data stored in extraData)
@@ -593,8 +597,79 @@ class CustomMessageWidget extends StatelessWidget {
         attachment: attachment,
         onTap: onTap,
       ),
+      CustomAttachmentTypes.fundRequest => _buildFundRequestWidget(attachment),
       _ => const SizedBox.shrink(),
     };
+  }
+
+  Widget _buildFundRequestWidget(Attachment attachment) {
+    final data = attachment.extraData;
+    final amount = (data['amount'] as num?)?.toDouble() ?? 0;
+    final reason = data['reason'] as String?;
+    final statusKey = (data['status'] as String?) ?? 'pending';
+    final status = RequestFundStatus.values.firstWhere(
+      (s) => s.name == statusKey,
+      orElse: () => RequestFundStatus.pending,
+    );
+    final postedAt =
+        DateTime.tryParse(data['posted_at'] as String? ?? '') ??
+        message.createdAt;
+    final payload = RequestFundPayload(
+      amount: amount,
+      reason: reason,
+      status: status,
+      postedAt: postedAt,
+      recipientName: (data['recipient_name'] as String?) ?? '',
+      recipientAvatarUrl: data['recipient_avatar_url'] as String?,
+    );
+    return Builder(
+      builder: (ctx) {
+        return SizedBox(
+          width: 296.w,
+          child: RequestFundMessageCard(
+            payload: payload,
+            onView:
+                () => Navigator.of(ctx).push(
+                  MaterialPageRoute(
+                    builder:
+                        (_) => RequestFundTransactionDetailsScreen(
+                          payload: payload,
+                          note: payload.reason,
+                        ),
+                  ),
+                ),
+            onCancel: () => _cancelFundRequest(ctx, attachment),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _cancelFundRequest(
+    BuildContext context,
+    Attachment attachment,
+  ) async {
+    final confirmed = await CancelFundRequestDialog.show(context);
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+    final client = StreamChat.of(context).client;
+    final updated = Attachment(
+      type: CustomAttachmentTypes.fundRequest,
+      uploadState: const UploadState.success(),
+      extraData: {
+        ...attachment.extraData,
+        'status': RequestFundStatus.cancelled.name,
+      },
+    );
+    final newAttachments =
+        message.attachments
+            .map((a) => identical(a, attachment) ? updated : a)
+            .toList();
+    try {
+      await client.updateMessage(message.copyWith(attachments: newAttachments));
+    } catch (e) {
+      debugPrint('Failed to cancel fund request: $e');
+    }
   }
 
   Widget _buildImageAttachment(Attachment attachment) {

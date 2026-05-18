@@ -9,6 +9,7 @@ class CustomAttachmentTypes {
       'location'; // Standard location type as per Stream docs
   static const String media = 'custom_media';
   static const String documents = 'custom_documents';
+  static const String fundRequest = 'custom_fund_request';
 }
 
 /// Helper class to create custom attachments
@@ -128,6 +129,30 @@ class CustomAttachmentBuilder {
         if (documentUrl != null) 'document_url': documentUrl,
         if (fileSizeBytes != null) 'file_size_bytes': fileSizeBytes,
         if (previewUrl != null) 'preview_url': previewUrl,
+      },
+    );
+  }
+
+  /// Create a fund-request attachment
+  static Attachment createFundRequestAttachment({
+    required double amount,
+    required String status,
+    required String recipientName,
+    String? reason,
+    String? recipientAvatarUrl,
+    DateTime? postedAt,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.fundRequest,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'amount': amount,
+        'status': status,
+        'recipient_name': recipientName,
+        if (reason != null) 'reason': reason,
+        if (recipientAvatarUrl != null)
+          'recipient_avatar_url': recipientAvatarUrl,
+        'posted_at': (postedAt ?? DateTime.now()).toIso8601String(),
       },
     );
   }

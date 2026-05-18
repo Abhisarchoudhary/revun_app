@@ -1,0 +1,275 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/theme/app_colors.dart';
+import 'package:revun/utils/app_textstyle_su.dart';
+
+class RequestFundMessageCard extends StatelessWidget {
+  final RequestFundPayload payload;
+  final VoidCallback? onView;
+  final VoidCallback? onCancel;
+  final String deliveryStatus;
+
+  const RequestFundMessageCard({
+    super.key,
+    required this.payload,
+    this.onView,
+    this.onCancel,
+    this.deliveryStatus = 'Delivered',
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isCancelled = payload.status == RequestFundStatus.cancelled;
+    final isTerminal =
+        payload.status == RequestFundStatus.cancelled ||
+        payload.status == RequestFundStatus.declined ||
+        payload.status == RequestFundStatus.paid;
+    final amountColor =
+        isCancelled ? AppColors.secondaryText : AppColors.primaryText;
+    return Padding(
+      padding: EdgeInsets.only(left: 8, right: 8, top: 4),
+      child: Container(
+        decoration: BoxDecoration(
+          color: isCancelled ? Colors.white : AppColors.selectedBGColor,
+          borderRadius: BorderRadius.circular(8.r),
+          border:
+              isCancelled
+                  ? Border.all(color: AppColors.lightGrayBorderColor)
+                  : null,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: EdgeInsets.all(16.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _formatAmount(payload.amount),
+                          style: AppTextStyleSU.regular24(amountColor),
+                        ),
+                      ),
+                      8.horizontalSpace,
+                      _StatusPill(status: payload.status),
+                    ],
+                  ),
+                  if ((payload.reason ?? '').trim().isNotEmpty) ...[
+                    8.verticalSpace,
+                    Text(
+                      '"${payload.reason!.trim()}"',
+                      style: TextStyle(
+                        fontFamily: AppTextStyleSU.fontFamily,
+                        fontStyle: FontStyle.italic,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16.sp.toInt().toDouble(),
+                        height: 1.2,
+                        color: AppColors.secondaryText,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (!isTerminal)
+              Padding(
+                padding: EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 8.h),
+                child: Row(children: _buildActions()),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildActions() {
+    final actions = <Widget>[];
+    final viewBtn = Expanded(
+      child: _CardButton(
+        label: 'View',
+        color: AppColors.newPrimaryColor,
+        onTap: onView,
+      ),
+    );
+    final cancelBtn = Expanded(
+      child: _CardButton(
+        label: 'Cancel',
+        color: const Color(0xFFFB2C36),
+        onTap: onCancel,
+      ),
+    );
+    switch (payload.status) {
+      case RequestFundStatus.pending:
+        actions.addAll([viewBtn, 8.horizontalSpace, cancelBtn]);
+      case RequestFundStatus.accepted:
+      case RequestFundStatus.paid:
+      case RequestFundStatus.declined:
+      case RequestFundStatus.cancelled:
+        actions.add(viewBtn);
+    }
+    return actions;
+  }
+
+  String _formatAmount(double v) {
+    final s = v.toStringAsFixed(2);
+    final parts = s.split('.');
+    final intPart = parts[0];
+    final reversed = intPart.split('').reversed.toList();
+    final buf = StringBuffer();
+    for (var i = 0; i < reversed.length; i++) {
+      if (i > 0 && i % 3 == 0) buf.write(',');
+      buf.write(reversed[i]);
+    }
+    final intGrouped = buf.toString().split('').reversed.join('');
+    return '\$$intGrouped.${parts[1]}';
+  }
+
+}
+
+class _StatusPill extends StatelessWidget {
+  final RequestFundStatus status;
+
+  const _StatusPill({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final spec = _specFor(status);
+    return Container(
+      height: 32.h,
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
+      decoration: BoxDecoration(
+        color: spec.bg,
+        border: Border.all(color: spec.border),
+        borderRadius: BorderRadius.circular(100.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 16.w,
+            height: 16.w,
+            child: SvgPicture.string(spec.buildIconSvg()),
+          ),
+          4.horizontalSpace,
+          Text(spec.label, style: AppTextStyleSU.regular14(spec.text)),
+        ],
+      ),
+    );
+  }
+
+  _PillSpec _specFor(RequestFundStatus status) {
+    switch (status) {
+      case RequestFundStatus.pending:
+        return const _PillSpec(
+          label: 'Pending',
+          bg: Color(0x1AE8B931),
+          border: Color(0xFFFF7B43),
+          text: Color(0xFFFF7B43),
+          iconHex: '#FF7B43',
+        );
+      case RequestFundStatus.accepted:
+        return const _PillSpec(
+          label: 'Accepted',
+          bg: Color(0x1A3A9A76),
+          border: Color(0xFF3A9A76),
+          text: Color(0xFF3A9A76),
+          iconHex: '#3A9A76',
+        );
+      case RequestFundStatus.paid:
+        return const _PillSpec(
+          label: 'Paid',
+          bg: Color(0x1A3A9A76),
+          border: Color(0xFF3A9A76),
+          text: Color(0xFF3A9A76),
+          iconHex: '#3A9A76',
+        );
+      case RequestFundStatus.declined:
+        return const _PillSpec(
+          label: 'Declined',
+          bg: Color(0x1AFB2C36),
+          border: Color(0xFFFB2C36),
+          text: Color(0xFFFB2C36),
+          iconHex: '#FB2C36',
+        );
+      case RequestFundStatus.cancelled:
+        return const _PillSpec(
+          label: 'Cancelled',
+          bg: Color(0xFFFFFFFF),
+          border: Color(0xFF6A7282),
+          text: Color(0xFF6A7282),
+          iconHex: '#6A7282',
+          iconShape: _IconShape.cross,
+        );
+    }
+  }
+}
+
+enum _IconShape { info, cross }
+
+class _PillSpec {
+  final String label;
+  final Color bg;
+  final Color border;
+  final Color text;
+  final String iconHex;
+  final _IconShape iconShape;
+
+  String buildIconSvg() {
+    switch (iconShape) {
+      case _IconShape.cross:
+        return '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 5L11 11M11 5L5 11" stroke="$iconHex" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+''';
+      case _IconShape.info:
+        return '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 5.33V8M8 10.67H8.007M14.67 8C14.67 11.68 11.68 14.67 8 14.67C4.32 14.67 1.33 11.68 1.33 8C1.33 4.32 4.32 1.33 8 1.33C11.68 1.33 14.67 4.32 14.67 8Z" stroke="$iconHex" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+    }
+  }
+
+  const _PillSpec({
+    required this.label,
+    required this.bg,
+    required this.border,
+    required this.text,
+    required this.iconHex,
+    this.iconShape = _IconShape.info,
+  });
+}
+
+class _CardButton extends StatelessWidget {
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+
+  const _CardButton({
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8.r),
+      child: SizedBox(
+        height: 36.h,
+        child: Center(
+          child: Text(label, style: AppTextStyleSU.semiBold16(color)),
+        ),
+      ),
+    );
+  }
+}
