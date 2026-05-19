@@ -614,7 +614,10 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                               bool? isShowSuccess =
                                   await NavigationService.navigateTo(
                                     AppRoutes.creditReportWidget,
-                                    arguments: {"isRoommate": false},
+                                    arguments: {
+                                      "isRoommate": false,
+                                      "creditReportFor": "tours",
+                                    },
                                   );
                               if (isShowSuccess == true) {
                                 CreditGeneratingDialog.show(

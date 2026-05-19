@@ -141,6 +141,12 @@ class CustomAttachmentBuilder {
     String? reason,
     String? recipientAvatarUrl,
     DateTime? postedAt,
+    DateTime? repayBy,
+    DateTime? declinedAt,
+    double? repaidAmount,
+    String? referenceId,
+    String? requestedByName,
+    String? requestedByAvatarUrl,
   }) {
     return Attachment(
       type: CustomAttachmentTypes.fundRequest,
@@ -153,6 +159,13 @@ class CustomAttachmentBuilder {
         if (recipientAvatarUrl != null)
           'recipient_avatar_url': recipientAvatarUrl,
         'posted_at': (postedAt ?? DateTime.now()).toIso8601String(),
+        if (repayBy != null) 'repay_by': repayBy.toIso8601String(),
+        if (declinedAt != null) 'declined_at': declinedAt.toIso8601String(),
+        if (repaidAmount != null) 'repaid_amount': repaidAmount,
+        if (referenceId != null) 'reference_id': referenceId,
+        if (requestedByName != null) 'requested_by_name': requestedByName,
+        if (requestedByAvatarUrl != null)
+          'requested_by_avatar_url': requestedByAvatarUrl,
       },
     );
   }

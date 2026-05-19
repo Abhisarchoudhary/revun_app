@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/flex_loan_promo_card.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
-class RequestFundMessageCard extends StatelessWidget {
+class RequestFundMessageCard extends StatefulWidget {
   final RequestFundPayload payload;
   final VoidCallback? onView;
   final VoidCallback? onCancel;
+  final VoidCallback? onDecline;
+  final VoidCallback? onSendFunds;
+  final VoidCallback? onRepay;
+  final VoidCallback? onGetFlexLoan;
+  final bool incoming;
   final String deliveryStatus;
 
   const RequestFundMessageCard({
@@ -16,8 +22,36 @@ class RequestFundMessageCard extends StatelessWidget {
     required this.payload,
     this.onView,
     this.onCancel,
+    this.onDecline,
+    this.onSendFunds,
+    this.onRepay,
+    this.onGetFlexLoan,
+    this.incoming = false,
     this.deliveryStatus = 'Delivered',
   });
+
+  @override
+  State<RequestFundMessageCard> createState() => _RequestFundMessageCardState();
+}
+
+class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
+  bool _flexLoanDismissed = false;
+
+  RequestFundPayload get payload => widget.payload;
+
+  VoidCallback? get onView => widget.onView;
+
+  VoidCallback? get onCancel => widget.onCancel;
+
+  VoidCallback? get onDecline => widget.onDecline;
+
+  VoidCallback? get onSendFunds => widget.onSendFunds;
+
+  VoidCallback? get onRepay => widget.onRepay;
+
+  VoidCallback? get onGetFlexLoan => widget.onGetFlexLoan;
+
+  bool get incoming => widget.incoming;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +77,7 @@ class RequestFundMessageCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
+              margin: const EdgeInsets.only(bottom: 8),
               padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -63,6 +98,52 @@ class RequestFundMessageCard extends StatelessWidget {
                       _StatusPill(status: payload.status),
                     ],
                   ),
+                  if (payload.repayBy != null) ...[
+                    16.verticalSpace,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Repay by',
+                            style: AppTextStyleSU.regular16(
+                              AppColors.secondaryText,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          _formatRepayBy(payload.repayBy!),
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                    8.verticalSpace,
+                    Container(height: 1, color: AppColors.fieldBorderColor),
+                  ],
+                  if (payload.declinedAt != null) ...[
+                    16.verticalSpace,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Declined',
+                            style: AppTextStyleSU.regular16(
+                              AppColors.secondaryText,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          _formatRelativeDate(payload.declinedAt!),
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                    8.verticalSpace,
+                    Container(height: 1, color: AppColors.fieldBorderColor),
+                  ],
                   if ((payload.reason ?? '').trim().isNotEmpty) ...[
                     8.verticalSpace,
                     Text(
@@ -82,14 +163,46 @@ class RequestFundMessageCard extends StatelessWidget {
             ),
             if (!isTerminal)
               Padding(
-                padding: EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 8.h),
+                padding: EdgeInsets.fromLTRB(8.w, 0.h, 8.w, 8.h),
                 child: Row(children: _buildActions()),
               ),
+            if (_showRepayLink)
+              Padding(
+                padding: EdgeInsets.fromLTRB(8.w, 4.h, 8.w, 8.h),
+                child: InkWell(
+                  onTap: onRepay,
+                  child: SizedBox(
+                    height: 32.h,
+                    child: Center(
+                      child: Text(
+                        'Repay',
+                        style: AppTextStyleSU.semiBold16(
+                          AppColors.newPrimaryColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            if (_showFlexLoan)
+              FlexLoanPromoCard(
+                onDismiss: () => setState(() => _flexLoanDismissed = true),
+                onGetLoan: onGetFlexLoan,
+              ),
+            if (_showFlexLoan) 8.verticalSpace,
           ],
         ),
       ),
     );
   }
+
+  bool get _showRepayLink =>
+      payload.status == RequestFundStatus.paid &&
+      payload.repayBy != null &&
+      onRepay != null;
+
+  bool get _showFlexLoan =>
+      _showRepayLink && !_flexLoanDismissed && onGetFlexLoan != null;
 
   List<Widget> _buildActions() {
     final actions = <Widget>[];
@@ -107,16 +220,74 @@ class RequestFundMessageCard extends StatelessWidget {
         onTap: onCancel,
       ),
     );
+    final declineBtn = Expanded(
+      flex: 2,
+      child: _CardButton(
+        label: 'Decline',
+        color: const Color(0xFFFB2C36),
+        onTap: onDecline,
+      ),
+    );
+    final sendFundsBtn = Expanded(
+      flex: 3,
+      child: _CardButton(
+        label: 'Send funds',
+        bg: AppColors.newPrimaryColor,
+        color: AppColors.textWhiteColor,
+        onTap: onSendFunds,
+      ),
+    );
     switch (payload.status) {
       case RequestFundStatus.pending:
-        actions.addAll([viewBtn, 8.horizontalSpace, cancelBtn]);
+        if (incoming) {
+          actions.addAll([declineBtn, 8.horizontalSpace, sendFundsBtn]);
+        } else {
+          actions.addAll([viewBtn, 8.horizontalSpace, cancelBtn]);
+        }
       case RequestFundStatus.accepted:
       case RequestFundStatus.paid:
+      case RequestFundStatus.repaid:
       case RequestFundStatus.declined:
       case RequestFundStatus.cancelled:
         actions.add(viewBtn);
     }
     return actions;
+  }
+
+  String _formatRepayBy(DateTime d) {
+    final dd = d.day.toString().padLeft(2, '0');
+    final mm = d.month.toString().padLeft(2, '0');
+    final base = '$dd/$mm/${d.year}';
+    final today = DateTime.now();
+    final start = DateTime(today.year, today.month, today.day);
+    final end = DateTime(d.year, d.month, d.day);
+    final diff = end.difference(start).inDays;
+    final suffix = diff >= 0 ? '(+${diff}d)' : '(${diff}d)';
+    return '$base $suffix';
+  }
+
+  String _formatRelativeDate(DateTime d) {
+    final today = DateTime.now();
+    final start = DateTime(today.year, today.month, today.day);
+    final end = DateTime(d.year, d.month, d.day);
+    final diff = end.difference(start).inDays;
+    if (diff == 0) return 'Today';
+    if (diff == -1) return 'Yesterday';
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return '${months[d.month - 1]} ${d.day}';
   }
 
   String _formatAmount(double v) {
@@ -132,7 +303,6 @@ class RequestFundMessageCard extends StatelessWidget {
     final intGrouped = buf.toString().split('').reversed.join('');
     return '\$$intGrouped.${parts[1]}';
   }
-
 }
 
 class _StatusPill extends StatelessWidget {
@@ -187,10 +357,11 @@ class _StatusPill extends StatelessWidget {
       case RequestFundStatus.paid:
         return const _PillSpec(
           label: 'Paid',
-          bg: Color(0x1A3A9A76),
-          border: Color(0xFF3A9A76),
-          text: Color(0xFF3A9A76),
-          iconHex: '#3A9A76',
+          bg: Color(0x1A82E600),
+          border: Color(0xFF5EA500),
+          text: Color(0xFF5EA500),
+          iconHex: '#5EA500',
+          iconShape: _IconShape.check,
         );
       case RequestFundStatus.declined:
         return const _PillSpec(
@@ -199,6 +370,16 @@ class _StatusPill extends StatelessWidget {
           border: Color(0xFFFB2C36),
           text: Color(0xFFFB2C36),
           iconHex: '#FB2C36',
+          iconShape: _IconShape.cross,
+        );
+      case RequestFundStatus.repaid:
+        return const _PillSpec(
+          label: 'Repaid',
+          bg: Color(0x1A82E600),
+          border: Color(0xFF5EA500),
+          text: Color(0xFF5EA500),
+          iconHex: '#5EA500',
+          iconShape: _IconShape.check,
         );
       case RequestFundStatus.cancelled:
         return const _PillSpec(
@@ -213,7 +394,7 @@ class _StatusPill extends StatelessWidget {
   }
 }
 
-enum _IconShape { info, cross }
+enum _IconShape { info, cross, check }
 
 class _PillSpec {
   final String label;
@@ -235,6 +416,11 @@ class _PillSpec {
 <path d="M8 5.33V8M8 10.67H8.007M14.67 8C14.67 11.68 11.68 14.67 8 14.67C4.32 14.67 1.33 11.68 1.33 8C1.33 4.32 4.32 1.33 8 1.33C11.68 1.33 14.67 4.32 14.67 8Z" stroke="$iconHex" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''';
+      case _IconShape.check:
+        return '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.33 8.33L6.33 11.33L12.67 5" stroke="$iconHex" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
     }
   }
 
@@ -251,11 +437,13 @@ class _PillSpec {
 class _CardButton extends StatelessWidget {
   final String label;
   final Color color;
+  final Color? bg;
   final VoidCallback? onTap;
 
   const _CardButton({
     required this.label,
     required this.color,
+    this.bg,
     required this.onTap,
   });
 
@@ -264,8 +452,15 @@ class _CardButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8.r),
-      child: SizedBox(
+      child: Container(
         height: 36.h,
+        decoration:
+            bg == null
+                ? null
+                : BoxDecoration(
+                  color: bg,
+                  borderRadius: BorderRadius.circular(8),
+                ),
         child: Center(
           child: Text(label, style: AppTextStyleSU.semiBold16(color)),
         ),

@@ -173,6 +173,17 @@ class _WalletPageState extends State<WalletPage>
     );
   }
 
+  void _onSendFunds() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) =>
+                const SelectRecipientScreen(mode: RecipientFlowMode.send),
+      ),
+    );
+  }
+
   void _onPayNow() {
     if (_dues.isEmpty) return;
     final due = _dues.first;
@@ -606,13 +617,16 @@ class _WalletPageState extends State<WalletPage>
                       'Request',
                     ),
                   ),
-                  _actionIcon(
-                    '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  GestureDetector(
+                    onTap: _onSendFunds,
+                    child: _actionIcon(
+                      '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M16.0002 12.0033C14.5268 12.0033 13.3335 12.8993 13.3335 14.0033C13.3335 15.1073 14.5268 16.0033 16.0002 16.0033C17.4735 16.0033 18.6668 16.8993 18.6668 18.0033C18.6668 19.1073 17.4722 20.0033 16.0002 20.0033M16.0002 12.0033C17.1602 12.0033 18.1495 12.5593 18.5148 13.3366M16.0002 12.0033V10.6699M16.0002 20.0033C14.8402 20.0033 13.8508 19.4473 13.4855 18.6699M16.0002 20.0033V21.3366" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M18.0002 3.3347H16.0002C10.0295 3.3347 7.04283 3.3347 5.18816 5.18936C3.3335 7.04403 3.3335 10.0294 3.3335 16.0014C3.3335 21.972 3.3335 24.9574 5.18816 26.8134C7.04283 28.6667 10.0282 28.6667 16.0002 28.6667C21.9708 28.6667 24.9575 28.6667 26.8122 26.812C28.6668 24.9574 28.6668 21.9734 28.6668 16V14M22.0002 9.9987L27.5682 4.42803M28.6668 9.3027L28.5095 5.18136C28.5095 4.20936 27.9295 3.60403 26.8722 3.52803L22.7068 3.33203" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    'Send',
+                      'Send',
+                    ),
                   ),
                   _actionIcon(
                     '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">

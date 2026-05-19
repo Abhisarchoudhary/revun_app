@@ -7,8 +7,15 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
+enum RecipientFlowMode { request, send }
+
 class SelectRecipientScreen extends StatefulWidget {
-  const SelectRecipientScreen({super.key});
+  final RecipientFlowMode mode;
+
+  const SelectRecipientScreen({
+    super.key,
+    this.mode = RecipientFlowMode.request,
+  });
 
   @override
   State<SelectRecipientScreen> createState() => _SelectRecipientScreenState();
@@ -112,7 +119,9 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
   void _pick(RequestRecipient r) {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => RequestFundsScreen(recipient: r)),
+      MaterialPageRoute(
+        builder: (_) => RequestFundsScreen(recipient: r, mode: widget.mode),
+      ),
     );
   }
 
@@ -148,7 +157,9 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
           ),
           8.verticalSpace,
           Text(
-            'Choose who you want to request money from.',
+            widget.mode == RecipientFlowMode.send
+                ? 'Choose who you want to send money to.'
+                : 'Choose who you want to request money from.',
             style: AppTextStyleSU.regular16(AppColors.secondaryText),
           ),
           12.verticalSpace,

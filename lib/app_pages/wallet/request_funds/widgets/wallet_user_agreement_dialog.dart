@@ -2,19 +2,30 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class WalletUserAgreementDialog extends StatefulWidget {
   const WalletUserAgreementDialog({super.key});
 
-  static Future<bool?> show(BuildContext context) {
-    return showDialog<bool>(
+  static Future<bool?> show(BuildContext context) async {
+    if (PreferencesManager.getBool(PreferencesKeys.walletAgreementAccepted)) {
+      return true;
+    }
+    final result = await showDialog<bool>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.45),
       barrierDismissible: false,
       builder: (_) => const WalletUserAgreementDialog(),
     );
+    if (result == true) {
+      await PreferencesManager.setBool(
+        PreferencesKeys.walletAgreementAccepted,
+        true,
+      );
+    }
+    return result;
   }
 
   @override

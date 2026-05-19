@@ -1,4 +1,4 @@
-enum RequestFundStatus { pending, accepted, declined, cancelled, paid }
+enum RequestFundStatus { pending, accepted, declined, cancelled, paid, repaid }
 
 class RequestFundPayload {
   final double amount;
@@ -7,6 +7,12 @@ class RequestFundPayload {
   final DateTime postedAt;
   final String recipientName;
   final String? recipientAvatarUrl;
+  final DateTime? repayBy;
+  final DateTime? declinedAt;
+  final double? repaidAmount;
+  final String? referenceId;
+  final String? requestedByName;
+  final String? requestedByAvatarUrl;
 
   const RequestFundPayload({
     required this.amount,
@@ -15,6 +21,12 @@ class RequestFundPayload {
     required this.postedAt,
     required this.recipientName,
     this.recipientAvatarUrl,
+    this.repayBy,
+    this.declinedAt,
+    this.repaidAmount,
+    this.referenceId,
+    this.requestedByName,
+    this.requestedByAvatarUrl,
   });
 
   RequestFundPayload copyWith({
@@ -24,6 +36,12 @@ class RequestFundPayload {
     DateTime? postedAt,
     String? recipientName,
     String? recipientAvatarUrl,
+    DateTime? repayBy,
+    DateTime? declinedAt,
+    double? repaidAmount,
+    String? referenceId,
+    String? requestedByName,
+    String? requestedByAvatarUrl,
   }) {
     return RequestFundPayload(
       amount: amount ?? this.amount,
@@ -32,6 +50,12 @@ class RequestFundPayload {
       postedAt: postedAt ?? this.postedAt,
       recipientName: recipientName ?? this.recipientName,
       recipientAvatarUrl: recipientAvatarUrl ?? this.recipientAvatarUrl,
+      repayBy: repayBy ?? this.repayBy,
+      declinedAt: declinedAt ?? this.declinedAt,
+      repaidAmount: repaidAmount ?? this.repaidAmount,
+      referenceId: referenceId ?? this.referenceId,
+      requestedByName: requestedByName ?? this.requestedByName,
+      requestedByAvatarUrl: requestedByAvatarUrl ?? this.requestedByAvatarUrl,
     );
   }
 }

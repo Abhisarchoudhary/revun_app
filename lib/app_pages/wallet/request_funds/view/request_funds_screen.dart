@@ -8,6 +8,8 @@ import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:revun/app_pages/chat/widgets/chat/custom_attachments/custom_attachment_types.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_recipient.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/app_pages/wallet/request_funds/view/select_payment_method_screen.dart';
+import 'package:revun/app_pages/wallet/request_funds/view/select_recipient_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/amount_numpad.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/quit_fund_request_dialog.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/wallet_user_agreement_dialog.dart';
@@ -26,13 +28,17 @@ class RequestFundsScreen extends StatefulWidget {
   final RequestRecipient recipient;
   final double? initialAmount;
   final String? initialReason;
+  final RecipientFlowMode mode;
 
   const RequestFundsScreen({
     super.key,
     required this.recipient,
     this.initialAmount,
     this.initialReason,
+    this.mode = RecipientFlowMode.request,
   });
+
+  bool get _isSend => mode == RecipientFlowMode.send;
 
   @override
   State<RequestFundsScreen> createState() => _RequestFundsScreenState();
@@ -138,11 +144,15 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     return parts.length > 1 ? '$intGrouped.${parts[1]}' : intGrouped;
   }
 
-  Future<void> _onRequest() async {
+  Future<void> _onSubmit() async {
     if (!_canSubmit) return;
     _dismissAll();
     final agreed = await WalletUserAgreementDialog.show(context);
     if (agreed != true || !mounted) return;
+    if (widget._isSend) {
+      final method = await SelectPaymentMethodScreen.show(context);
+      if (method == null || !mounted) return;
+    }
     await _openChat();
   }
 
@@ -171,12 +181,16 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
       await channel.watch();
       if (!mounted) return;
       final reason = _reasonController.text.trim();
+      final isSend = widget.mode == RecipientFlowMode.send;
       await channel.sendMessage(
         Message(
           attachments: [
             CustomAttachmentBuilder.createFundRequestAttachment(
               amount: _amount,
-              status: RequestFundStatus.pending.name,
+              status:
+                  isSend
+                      ? RequestFundStatus.paid.name
+                      : RequestFundStatus.pending.name,
               recipientName: widget.recipient.name,
               reason: reason.isEmpty ? null : reason,
               recipientAvatarUrl: widget.recipient.avatarUrl,
@@ -231,7 +245,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
         appBar: CommonAppbar(
-          title: 'Request Funds',
+          title: widget._isSend ? 'Send Funds' : 'Request Funds',
           onBackPressed: () async {
             final shouldQuit = await _confirmQuit();
             if (shouldQuit && mounted) Navigator.of(context).pop();
@@ -267,7 +281,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     child: Row(
       children: [
         Text(
-          'Request from',
+          widget._isSend ? 'Send to' : 'Request from',
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         const Spacer(),
@@ -337,11 +351,12 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
         ),
       ),
       12.verticalSpace,
-      Text(
-        'Once paid, the amount will be added to your Wallet.',
-        textAlign: TextAlign.center,
-        style: AppTextStyleSU.regular14(AppColors.secondaryText),
-      ),
+      if (!widget._isSend)
+        Text(
+          'Once paid, the amount will be added to your Wallet.',
+          textAlign: TextAlign.center,
+          style: AppTextStyleSU.regular14(AppColors.secondaryText),
+        ),
     ],
   );
 
@@ -402,10 +417,10 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
           padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
           child: AppCommonButton(
             width: double.infinity,
-            text: 'Request',
+            text: widget._isSend ? 'Pay' : 'Request',
             isDisabled: !_canSubmit,
             isLoading: _submitting,
-            onPressed: _onRequest,
+            onPressed: _onSubmit,
           ),
         );
     }

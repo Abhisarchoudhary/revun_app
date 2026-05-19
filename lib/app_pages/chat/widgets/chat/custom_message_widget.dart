@@ -3,8 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/chat/utils.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/app_pages/wallet/request_funds/view/repay_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_fund_transaction_details_screen.dart';
+import 'package:revun/app_pages/wallet/request_funds/view/send_funds_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/cancel_fund_request_dialog.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/decline_fund_request_dialog.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/decline_note_dialog.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/lacking_funds_dialog.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/request_fund_message_card.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -614,6 +619,9 @@ class CustomMessageWidget extends StatelessWidget {
     final postedAt =
         DateTime.tryParse(data['posted_at'] as String? ?? '') ??
         message.createdAt;
+    final repayBy = DateTime.tryParse(data['repay_by'] as String? ?? '');
+    final declinedAt = DateTime.tryParse(data['declined_at'] as String? ?? '');
+    final repaidAmount = (data['repaid_amount'] as num?)?.toDouble();
     final payload = RequestFundPayload(
       amount: amount,
       reason: reason,
@@ -621,6 +629,12 @@ class CustomMessageWidget extends StatelessWidget {
       postedAt: postedAt,
       recipientName: (data['recipient_name'] as String?) ?? '',
       recipientAvatarUrl: data['recipient_avatar_url'] as String?,
+      repayBy: repayBy,
+      declinedAt: declinedAt,
+      repaidAmount: repaidAmount,
+      referenceId: data['reference_id'] as String?,
+      requestedByName: data['requested_by_name'] as String?,
+      requestedByAvatarUrl: data['requested_by_avatar_url'] as String?,
     );
     return Builder(
       builder: (ctx) {
@@ -628,6 +642,7 @@ class CustomMessageWidget extends StatelessWidget {
           width: 296.w,
           child: RequestFundMessageCard(
             payload: payload,
+            incoming: !isMyMessage,
             onView:
                 () => Navigator.of(ctx).push(
                   MaterialPageRoute(
@@ -635,14 +650,236 @@ class CustomMessageWidget extends StatelessWidget {
                         (_) => RequestFundTransactionDetailsScreen(
                           payload: payload,
                           note: payload.reason,
+                          onRepay:
+                              () => _repayFundRequest(ctx, attachment, payload),
                         ),
                   ),
                 ),
             onCancel: () => _cancelFundRequest(ctx, attachment),
+            onDecline: () => _declineFundRequest(ctx, attachment, payload),
+            onSendFunds: () => _sendFundsForRequest(ctx, attachment, payload),
+            onRepay: () => _repayFundRequest(ctx, attachment, payload),
+            onGetFlexLoan: () => LackingFundsDialog.show(ctx),
           ),
         );
       },
     );
+  }
+
+  Future<void> _declineFundRequest(
+    BuildContext context,
+    Attachment attachment,
+    RequestFundPayload payload,
+  ) async {
+    final confirmed = await DeclineFundRequestDialog.show(context);
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+    final note = await DeclineNoteDialog.show(context);
+    if (note == null) return;
+    if (!context.mounted) return;
+    await _updateFundRequestStatus(
+      context,
+      attachment,
+      RequestFundStatus.declined,
+    );
+    if (!context.mounted) return;
+    await _sendDeclinedMessage(
+      context,
+      payload: payload,
+      note: note.isEmpty ? null : note,
+    );
+  }
+
+  Future<void> _sendDeclinedMessage(
+    BuildContext context, {
+    required RequestFundPayload payload,
+    String? note,
+  }) async {
+    try {
+      final channel = StreamChannel.of(context).channel;
+      await channel.sendMessage(
+        Message(
+          attachments: [
+            CustomAttachmentBuilder.createFundRequestAttachment(
+              amount: payload.amount,
+              status: RequestFundStatus.declined.name,
+              recipientName: payload.recipientName,
+              reason: note,
+              recipientAvatarUrl: payload.recipientAvatarUrl,
+              postedAt: DateTime.now(),
+              declinedAt: DateTime.now(),
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Failed to send declined message: $e');
+    }
+  }
+
+  Future<void> _sendFundsForRequest(
+    BuildContext context,
+    Attachment attachment,
+    RequestFundPayload payload,
+  ) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => SendFundsScreen(
+              payload: payload,
+              onPaid: ({
+                required double amount,
+                required String paymentMethod,
+                DateTime? repayDate,
+                String? note,
+              }) {
+                _updateFundRequestStatus(
+                  context,
+                  attachment,
+                  RequestFundStatus.paid,
+                );
+                if (repayDate != null) {
+                  _sendRepayMessage(
+                    context,
+                    payload: payload,
+                    amount: amount,
+                    repayBy: repayDate,
+                    note: note,
+                  );
+                }
+              },
+            ),
+      ),
+    );
+  }
+
+  Future<void> _repayFundRequest(
+    BuildContext context,
+    Attachment attachment,
+    RequestFundPayload payload,
+  ) async {
+    double? paidAmount;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => RepayScreen(
+              payload: payload,
+              onPaid: ({
+                required double amount,
+                required String paymentMethod,
+              }) {
+                paidAmount = amount;
+                final prevRepaid = payload.repaidAmount ?? 0;
+                final newRepaid = prevRepaid + amount;
+                final fullyRepaid = newRepaid >= payload.amount;
+                final updated = Attachment(
+                  type: CustomAttachmentTypes.fundRequest,
+                  uploadState: const UploadState.success(),
+                  extraData: {
+                    ...attachment.extraData,
+                    'status':
+                        fullyRepaid
+                            ? RequestFundStatus.repaid.name
+                            : RequestFundStatus.paid.name,
+                    'repaid_amount': newRepaid,
+                  },
+                );
+                _replaceAttachment(context, attachment, updated);
+              },
+            ),
+      ),
+    );
+    if (paidAmount == null || !context.mounted) return;
+    final prevRepaid = payload.repaidAmount ?? 0;
+    final newRepaid = prevRepaid + paidAmount!;
+    final fullyRepaid = newRepaid >= payload.amount;
+    final updatedPayload = payload.copyWith(
+      repaidAmount: newRepaid,
+      status:
+          fullyRepaid ? RequestFundStatus.repaid : RequestFundStatus.paid,
+    );
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => RequestFundTransactionDetailsScreen(
+              payload: updatedPayload,
+              note: updatedPayload.reason,
+              showLoanPromoOnOpen: !fullyRepaid,
+              onRepay:
+                  fullyRepaid
+                      ? null
+                      : () => _repayFundRequest(context, attachment, payload),
+            ),
+      ),
+    );
+  }
+
+  Future<void> _replaceAttachment(
+    BuildContext context,
+    Attachment original,
+    Attachment updated,
+  ) async {
+    final client = StreamChat.of(context).client;
+    final newAttachments =
+        message.attachments
+            .map((a) => identical(a, original) ? updated : a)
+            .toList();
+    try {
+      await client.updateMessage(message.copyWith(attachments: newAttachments));
+    } catch (e) {
+      debugPrint('Failed to update fund request attachment: $e');
+    }
+  }
+
+  Future<void> _sendRepayMessage(
+    BuildContext context, {
+    required RequestFundPayload payload,
+    required double amount,
+    required DateTime repayBy,
+    String? note,
+  }) async {
+    try {
+      final channel = StreamChannel.of(context).channel;
+      await channel.sendMessage(
+        Message(
+          attachments: [
+            CustomAttachmentBuilder.createFundRequestAttachment(
+              amount: amount,
+              status: RequestFundStatus.paid.name,
+              recipientName: payload.recipientName,
+              reason: note ?? payload.reason,
+              recipientAvatarUrl: payload.recipientAvatarUrl,
+              postedAt: DateTime.now(),
+              repayBy: repayBy,
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Failed to send repay message: $e');
+    }
+  }
+
+  Future<void> _updateFundRequestStatus(
+    BuildContext context,
+    Attachment attachment,
+    RequestFundStatus status,
+  ) async {
+    final client = StreamChat.of(context).client;
+    final updated = Attachment(
+      type: CustomAttachmentTypes.fundRequest,
+      uploadState: const UploadState.success(),
+      extraData: {...attachment.extraData, 'status': status.name},
+    );
+    final newAttachments =
+        message.attachments
+            .map((a) => identical(a, attachment) ? updated : a)
+            .toList();
+    try {
+      await client.updateMessage(message.copyWith(attachments: newAttachments));
+    } catch (e) {
+      debugPrint('Failed to update fund request status: $e');
+    }
   }
 
   Future<void> _cancelFundRequest(
