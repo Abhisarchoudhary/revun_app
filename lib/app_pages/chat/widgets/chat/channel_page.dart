@@ -1393,9 +1393,7 @@ class _ChannelPageState extends State<ChannelPage> {
 
     if (otherMembers.length == 1) {
       final user = otherMembers.first.user;
-      return _trimRepeatedTrailingInitial(
-        user?.name ?? user?.id ?? 'Unknown',
-      );
+      return _trimRepeatedTrailingInitial(user?.name ?? user?.id ?? 'Unknown');
     }
 
     if (otherMembers.isNotEmpty) {
