@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/invite_to_tour/scan_qr_view.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_recipient.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_funds_screen.dart';
+import 'package:revun/app_pages/wallet/request_funds/widgets/invite_and_send_funds_dialog.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
-
-enum RecipientFlowMode { request, send }
 
 class SelectRecipientScreen extends StatefulWidget {
   final RecipientFlowMode mode;
@@ -83,6 +83,29 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
     ),
   ];
 
+  static const List<RequestRecipient> _inviteContacts = [
+    RequestRecipient(
+      id: '41be36a9-4faf-497f-a219-a89e0a78b9d7',
+      name: 'Carter G',
+      isInviteContact: true,
+    ),
+    RequestRecipient(
+      id: 'invite_chloe_m',
+      name: 'Chloe M',
+      isInviteContact: true,
+    ),
+    RequestRecipient(
+      id: 'invite_caleb_h',
+      name: 'Caleb H',
+      isInviteContact: true,
+    ),
+    RequestRecipient(
+      id: 'invite_cohen_z',
+      name: 'Cohen Z',
+      isInviteContact: true,
+    ),
+  ];
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -121,6 +144,52 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
       context,
       MaterialPageRoute(
         builder: (_) => RequestFundsScreen(recipient: r, mode: widget.mode),
+      ),
+    );
+  }
+
+  List<RequestRecipient> get _filteredInviteContacts {
+    if (_query.isEmpty) return _inviteContacts;
+    final q = _query.toLowerCase();
+    return _inviteContacts
+        .where((c) => c.name.toLowerCase().contains(q))
+        .toList();
+  }
+
+  Future<void> _onInviteTap(RequestRecipient r) async {
+    final result = await InviteAndSendFundsDialog.show(
+      context,
+      contactName: r.name,
+    );
+    if (result == null || !mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => RequestFundsScreen(
+              recipient: r,
+              mode: RecipientFlowMode.send,
+              isInvitee: true,
+              autoPay: result.autoPay,
+            ),
+      ),
+    );
+  }
+
+  void _openScanQr() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => ScanQrView(
+              onDetected: (scannerContext, _) {
+                final scanned =
+                    _allContacts.isNotEmpty ? _allContacts.first : null;
+                Navigator.of(scannerContext).pop();
+                if (scanned == null || !mounted) return;
+                _pick(scanned);
+              },
+            ),
       ),
     );
   }
@@ -178,7 +247,7 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
 <path d="M7 12H12V17M3.01 12H3M8.01 17H8M12.01 21H12M21.01 12H21M3 17H4.5M15.5 12H17.5M3 21H8M12 2V8M17.6 21H19.4C19.9601 21 20.2401 21 20.454 20.891C20.6422 20.7951 20.7951 20.6422 20.891 20.454C21 20.2401 21 19.9601 21 19.4V17.6C21 17.0399 21 16.7599 20.891 16.546C20.7951 16.3578 20.6422 16.2049 20.454 16.109C20.2401 16 19.9601 16 19.4 16H17.6C17.0399 16 16.7599 16 16.546 16.109C16.3578 16.2049 16.2049 16.3578 16.109 16.546C16 16.7599 16 17.0399 16 17.6V19.4C16 19.9601 16 20.2401 16.109 20.454C16.2049 20.6422 16.3578 20.7951 16.546 20.891C16.7599 21 17.0399 21 17.6 21ZM17.6 8H19.4C19.9601 8 20.2401 8 20.454 7.89101C20.6422 7.79513 20.7951 7.64215 20.891 7.45399C21 7.24008 21 6.96005 21 6.4V4.6C21 4.03995 21 3.75992 20.891 3.54601C20.7951 3.35785 20.6422 3.20487 20.454 3.10899C20.2401 3 19.9601 3 19.4 3H17.6C17.0399 3 16.7599 3 16.546 3.10899C16.3578 3.20487 16.2049 3.35785 16.109 3.54601C16 3.75992 16 4.03995 16 4.6V6.4C16 6.96005 16 7.24008 16.109 7.45399C16.2049 7.64215 16.3578 7.79513 16.546 7.89101C16.7599 8 17.0399 8 17.6 8ZM4.6 8H6.4C6.96005 8 7.24008 8 7.45399 7.89101C7.64215 7.79513 7.79513 7.64215 7.89101 7.45399C8 7.24008 8 6.96005 8 6.4V4.6C8 4.03995 8 3.75992 7.89101 3.54601C7.79513 3.35785 7.64215 3.20487 7.45399 3.10899C7.24008 3 6.96005 3 6.4 3H4.6C4.03995 3 3.75992 3 3.54601 3.10899C3.35785 3.20487 3.20487 3.35785 3.10899 3.54601C3 3.75992 3 4.03995 3 4.6V6.4C3 6.96005 3 7.24008 3.10899 7.45399C3.20487 7.64215 3.35785 7.79513 3.54601 7.89101C3.75992 8 4.03995 8 4.6 8Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
             label: 'Scan a QR code',
-            onTap: () {},
+            onTap: _openScanQr,
           ),
           24.verticalSpace,
           if (_roommates.isNotEmpty) ...[
@@ -215,6 +284,16 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
               ...e.value.map(_contactTile),
             ],
           ),
+          if (_filteredInviteContacts.isNotEmpty) ...[
+            Padding(
+              padding: EdgeInsets.only(top: 20.h, bottom: 4.h),
+              child: Text(
+                'Invite contacts',
+                style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
+              ),
+            ),
+            ..._filteredInviteContacts.map(_inviteContactTile),
+          ],
         ],
       ),
     );
@@ -296,6 +375,45 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
           Text(r.name, style: AppTextStyleSU.regular18(AppColors.primaryText)),
         ],
       ),
+    ),
+  );
+
+  Widget _inviteContactTile(RequestRecipient r) => Padding(
+    padding: EdgeInsets.symmetric(vertical: 8.h),
+    child: Row(
+      children: [
+        Container(
+          width: 40.w,
+          height: 40.w,
+          decoration: BoxDecoration(
+            color: AppColors.selectedBGColor,
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Icon(
+            Icons.person_outline,
+            color: AppColors.subTextColor,
+            size: 24.r,
+          ),
+        ),
+        12.horizontalSpace,
+        Expanded(
+          child: Text(
+            r.name,
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          ),
+        ),
+        InkWell(
+          onTap: () => _onInviteTap(r),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 8.h),
+            child: Text(
+              'Invite',
+              style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 

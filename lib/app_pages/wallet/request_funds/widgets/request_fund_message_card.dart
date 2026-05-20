@@ -14,6 +14,8 @@ class RequestFundMessageCard extends StatefulWidget {
   final VoidCallback? onSendFunds;
   final VoidCallback? onRepay;
   final VoidCallback? onGetFlexLoan;
+  final VoidCallback? onMakePayment;
+  final VoidCallback? onCancelPayment;
   final bool incoming;
   final String deliveryStatus;
 
@@ -26,6 +28,8 @@ class RequestFundMessageCard extends StatefulWidget {
     this.onSendFunds,
     this.onRepay,
     this.onGetFlexLoan,
+    this.onMakePayment,
+    this.onCancelPayment,
     this.incoming = false,
     this.deliveryStatus = 'Delivered',
   });
@@ -51,17 +55,25 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
 
   VoidCallback? get onGetFlexLoan => widget.onGetFlexLoan;
 
+  VoidCallback? get onMakePayment => widget.onMakePayment;
+
+  VoidCallback? get onCancelPayment => widget.onCancelPayment;
+
   bool get incoming => widget.incoming;
 
   @override
   Widget build(BuildContext context) {
     final isCancelled = payload.status == RequestFundStatus.cancelled;
+    final isInProcess = payload.status == RequestFundStatus.inProcess;
     final isTerminal =
         payload.status == RequestFundStatus.cancelled ||
         payload.status == RequestFundStatus.declined ||
-        payload.status == RequestFundStatus.paid;
+        payload.status == RequestFundStatus.paid ||
+        payload.status == RequestFundStatus.inProcess;
     final amountColor =
         isCancelled ? AppColors.secondaryText : AppColors.primaryText;
+    final showInProcessActions =
+        isInProcess && !payload.autoPay && !incoming;
     return Padding(
       padding: EdgeInsets.only(left: 8, right: 8, top: 4),
       child: Container(
@@ -158,9 +170,61 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
                       ),
                     ),
                   ],
+                  if (isInProcess) ...[
+                    16.verticalSpace,
+                    Text(
+                      payload.autoPay
+                          ? 'Your funds will be transferred to ${payload.recipientName} as soon as they sign up on Revun'
+                          : 'You will be reminded about this payment as soon as ${payload.recipientName} signs up on Revun. Till then, this payment will not be processed',
+                      style: AppTextStyleSU.regular16(AppColors.secondaryText),
+                    ),
+                  ],
                 ],
               ),
             ),
+            if (showInProcessActions)
+              Padding(
+                padding: EdgeInsets.fromLTRB(4.w, 4.h, 4.w, 8.h),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 36.h,
+                      child: InkWell(
+                        onTap: onMakePayment,
+                        borderRadius: BorderRadius.circular(16.r),
+                        child: Center(
+                          child: Text(
+                            'Make payment',
+                            style: AppTextStyleSU.semiBold16(
+                              const Color(0xFFFB2C36),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    8.verticalSpace,
+                    InkWell(
+                      onTap: onCancelPayment,
+                      borderRadius: BorderRadius.circular(16.r),
+                      child: Container(
+                        height: 36.h,
+                        decoration: BoxDecoration(
+                          color: AppColors.newPrimaryColor,
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'Cancel payment',
+                          style: AppTextStyleSU.semiBold(
+                            AppColors.textWhiteColor,
+                            18,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (!isTerminal)
               Padding(
                 padding: EdgeInsets.fromLTRB(8.w, 0.h, 8.w, 8.h),
@@ -249,6 +313,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
       case RequestFundStatus.repaid:
       case RequestFundStatus.declined:
       case RequestFundStatus.cancelled:
+      case RequestFundStatus.inProcess:
         actions.add(viewBtn);
     }
     return actions;
@@ -390,11 +455,20 @@ class _StatusPill extends StatelessWidget {
           iconHex: '#6A7282',
           iconShape: _IconShape.cross,
         );
+      case RequestFundStatus.inProcess:
+        return const _PillSpec(
+          label: 'In process',
+          bg: Color(0x14E6AC00),
+          border: Color(0xFFF59E0B),
+          text: Color(0xFFA38904),
+          iconHex: '#A38904',
+          iconShape: _IconShape.clock,
+        );
     }
   }
 }
 
-enum _IconShape { info, cross, check }
+enum _IconShape { info, cross, check, clock }
 
 class _PillSpec {
   final String label;
@@ -419,6 +493,12 @@ class _PillSpec {
       case _IconShape.check:
         return '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.33 8.33L6.33 11.33L12.67 5" stroke="$iconHex" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''';
+      case _IconShape.clock:
+        return '''<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="8" cy="8" r="6" stroke="$iconHex" stroke-width="1.5"/>
+<path d="M8 5V8L10 9.5" stroke="$iconHex" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''';
     }

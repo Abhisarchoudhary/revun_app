@@ -6,10 +6,9 @@ import 'package:revun/api/api_service/chat_services.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:revun/app_pages/chat/widgets/chat/custom_attachments/custom_attachment_types.dart';
-import 'package:revun/app_pages/wallet/request_funds/models/request_recipient.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/app_pages/wallet/request_funds/models/request_recipient.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/select_payment_method_screen.dart';
-import 'package:revun/app_pages/wallet/request_funds/view/select_recipient_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/amount_numpad.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/quit_fund_request_dialog.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/wallet_user_agreement_dialog.dart';
@@ -22,6 +21,8 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
+enum RecipientFlowMode { request, send }
+
 enum _InputMode { idle, numpad, keyboard }
 
 class RequestFundsScreen extends StatefulWidget {
@@ -29,6 +30,8 @@ class RequestFundsScreen extends StatefulWidget {
   final double? initialAmount;
   final String? initialReason;
   final RecipientFlowMode mode;
+  final bool isInvitee;
+  final bool autoPay;
 
   const RequestFundsScreen({
     super.key,
@@ -36,6 +39,8 @@ class RequestFundsScreen extends StatefulWidget {
     this.initialAmount,
     this.initialReason,
     this.mode = RecipientFlowMode.request,
+    this.isInvitee = false,
+    this.autoPay = false,
   });
 
   bool get _isSend => mode == RecipientFlowMode.send;
@@ -62,7 +67,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     if (widget.initialAmount != null && widget.initialAmount! > 0) {
       final v = widget.initialAmount!;
       _amountRaw =
-          v == v.truncateToDouble() ? v.toInt().toString() : v.toString();
+      v == v.truncateToDouble() ? v.toInt().toString() : v.toString();
       _mode = _InputMode.idle;
     }
     if (widget.initialReason != null && widget.initialReason!.isNotEmpty) {
@@ -134,13 +139,20 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     if (_amountRaw.isEmpty) return '0';
     final parts = _amountRaw.split('.');
     final intPart = parts[0];
-    final reversed = intPart.split('').reversed.toList();
+    final reversed = intPart
+        .split('')
+        .reversed
+        .toList();
     final buf = StringBuffer();
     for (var i = 0; i < reversed.length; i++) {
       if (i > 0 && i % 3 == 0) buf.write(',');
       buf.write(reversed[i]);
     }
-    final intGrouped = buf.toString().split('').reversed.join('');
+    final intGrouped = buf
+        .toString()
+        .split('')
+        .reversed
+        .join('');
     return parts.length > 1 ? '$intGrouped.${parts[1]}' : intGrouped;
   }
 
@@ -159,7 +171,9 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
   Future<void> _openChat() async {
     setState(() => _submitting = true);
     try {
-      final chatState = context.read<ChatCubit>().state;
+      final chatState = context
+          .read<ChatCubit>()
+          .state;
       if (!chatState.isConnected || chatState.client == null) {
         Fluttertoast.showToast(msg: 'Chat is not connected');
         return;
@@ -182,19 +196,25 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
       if (!mounted) return;
       final reason = _reasonController.text.trim();
       final isSend = widget.mode == RecipientFlowMode.send;
+      final String statusName;
+      if (widget.isInvitee) {
+        statusName = RequestFundStatus.inProcess.name;
+      } else if (isSend) {
+        statusName = RequestFundStatus.paid.name;
+      } else {
+        statusName = RequestFundStatus.pending.name;
+      }
       await channel.sendMessage(
         Message(
           attachments: [
             CustomAttachmentBuilder.createFundRequestAttachment(
               amount: _amount,
-              status:
-                  isSend
-                      ? RequestFundStatus.paid.name
-                      : RequestFundStatus.pending.name,
+              status: statusName,
               recipientName: widget.recipient.name,
               reason: reason.isEmpty ? null : reason,
               recipientAvatarUrl: widget.recipient.avatarUrl,
               postedAt: DateTime.now(),
+              autoPay: widget.isInvitee && widget.autoPay,
             ),
           ],
         ),
@@ -204,7 +224,8 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
         context,
         MaterialPageRoute(
           builder:
-              (_) => StreamChat(
+              (_) =>
+              StreamChat(
                 client: client,
                 child: StreamChannel(
                   channel: channel,
@@ -223,6 +244,10 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
 
   Future<bool> _confirmQuit() async {
     _dismissAll();
+
+    ///don't show save request dialog for send fund flow
+    if (widget.mode == RecipientFlowMode.send) return true;
+
     final result = await QuitFundRequestDialog.show(context);
     if (result == null || !result.quit) return false;
     if (result.saveDraft) {
@@ -276,89 +301,91 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     );
   }
 
-  Widget _recipientRow() => Padding(
-    padding: EdgeInsets.symmetric(vertical: 4.h),
-    child: Row(
-      children: [
-        Text(
-          widget._isSend ? 'Send to' : 'Request from',
-          style: AppTextStyleSU.regular16(AppColors.secondaryText),
-        ),
-        const Spacer(),
-        _avatar(widget.recipient, size: 32),
-        8.horizontalSpace,
-        Text(
-          widget.recipient.name,
-          style: AppTextStyleSU.regular16(AppColors.primaryText),
-        ),
-      ],
-    ),
-  );
-
-  Widget _amountSection() => Column(
-    children: [
-      Center(
-        child: Text(
-          'Enter Amount',
-          style: AppTextStyleSU.regular16(AppColors.secondaryText),
-        ),
-      ),
-      12.verticalSpace,
-      GestureDetector(
-        onTap: _openNumpad,
-        behavior: HitTestBehavior.opaque,
-        child: Column(
+  Widget _recipientRow() =>
+      Padding(
+        padding: EdgeInsets.symmetric(vertical: 4.h),
+        child: Row(
           children: [
-            Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    width: 2,
-                    color: AppColors.lightGrayBorderColor,
-                  ),
-                ),
-              ),
-              padding: const EdgeInsets.fromLTRB(8, 32, 30, 16),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    '\$',
-                    style: AppTextStyleSU.regular24(AppColors.lightText),
-                  ),
-                  8.horizontalSpace,
-                  Text(
-                    _formatAmount(),
-                    style: AppTextStyleSU.semiBold(
-                      AppColors.newPrimaryColor,
-                      40,
-                    ),
-                  ),
-                  if (_mode == _InputMode.numpad)
-                    Container(
-                      margin: EdgeInsets.only(left: 2.w),
-                      width: 2.w,
-                      height: 32.h,
-                      color: AppColors.primaryColor,
-                    ),
-                ],
-              ),
+            Text(
+              widget._isSend ? 'Send to' : 'Request from',
+              style: AppTextStyleSU.regular16(AppColors.secondaryText),
             ),
-            12.verticalSpace,
+            const Spacer(),
+            _avatar(widget.recipient, size: 32),
+            8.horizontalSpace,
+            Text(
+              widget.recipient.name,
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ],
         ),
-      ),
-      12.verticalSpace,
-      if (!widget._isSend)
-        Text(
-          'Once paid, the amount will be added to your Wallet.',
-          textAlign: TextAlign.center,
-          style: AppTextStyleSU.regular14(AppColors.secondaryText),
-        ),
-    ],
-  );
+      );
+
+  Widget _amountSection() =>
+      Column(
+        children: [
+          Center(
+            child: Text(
+              'Enter Amount',
+              style: AppTextStyleSU.regular16(AppColors.secondaryText),
+            ),
+          ),
+          12.verticalSpace,
+          GestureDetector(
+            onTap: _openNumpad,
+            behavior: HitTestBehavior.opaque,
+            child: Column(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        width: 2,
+                        color: AppColors.lightGrayBorderColor,
+                      ),
+                    ),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(8, 32, 30, 16),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '\$',
+                        style: AppTextStyleSU.regular24(AppColors.lightText),
+                      ),
+                      8.horizontalSpace,
+                      Text(
+                        _formatAmount(),
+                        style: AppTextStyleSU.semiBold(
+                          AppColors.newPrimaryColor,
+                          40,
+                        ),
+                      ),
+                      if (_mode == _InputMode.numpad)
+                        Container(
+                          margin: EdgeInsets.only(left: 2.w),
+                          width: 2.w,
+                          height: 32.h,
+                          color: AppColors.primaryColor,
+                        ),
+                    ],
+                  ),
+                ),
+                12.verticalSpace,
+              ],
+            ),
+          ),
+          12.verticalSpace,
+          if (!widget._isSend)
+            Text(
+              'Once paid, the amount will be added to your Wallet.',
+              textAlign: TextAlign.center,
+              style: AppTextStyleSU.regular14(AppColors.secondaryText),
+            ),
+        ],
+      );
 
   Widget _reasonSection() {
     final length = _reasonController.text.length;
@@ -426,42 +453,44 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     }
   }
 
-  Widget _avatar(RequestRecipient r, {required double size}) => Container(
-    width: size.w,
-    height: size.w,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: AppColors.backButtonBGColor,
-    ),
-    clipBehavior: Clip.antiAlias,
-    child:
+  Widget _avatar(RequestRecipient r, {required double size}) =>
+      Container(
+        width: size.w,
+        height: size.w,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.backButtonBGColor,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child:
         r.avatarUrl != null
             ? r.avatarUrl?.contains("http") == true
-                ? Image.network(
-                  r.avatarUrl!,
-                  fit: BoxFit.cover,
-                  errorBuilder:
-                      (_, __, ___) => Icon(
-                        Icons.person,
-                        color: AppColors.subTextColor,
-                        size: (size * 0.55).r,
-                      ),
-                )
-                : Container(
-                  height: 120.h,
-                  width: 120.w,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: AssetImage(ImagePath.profileImage1),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                )
-            : Icon(
-              Icons.person,
-              color: AppColors.subTextColor,
-              size: (size * 0.55).r,
+            ? Image.network(
+          r.avatarUrl!,
+          fit: BoxFit.cover,
+          errorBuilder:
+              (_, __, ___) =>
+              Icon(
+                Icons.person,
+                color: AppColors.subTextColor,
+                size: (size * 0.55).r,
+              ),
+        )
+            : Container(
+          height: 120.h,
+          width: 120.w,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            image: DecorationImage(
+              image: AssetImage(ImagePath.profileImage1),
+              fit: BoxFit.cover,
             ),
-  );
+          ),
+        )
+            : Icon(
+          Icons.person,
+          color: AppColors.subTextColor,
+          size: (size * 0.55).r,
+        ),
+      );
 }

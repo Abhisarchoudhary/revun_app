@@ -619,6 +619,8 @@ class _RequestFundTransactionDetailsScreenState
         return 'Declined';
       case RequestFundStatus.cancelled:
         return 'Cancelled';
+      case RequestFundStatus.inProcess:
+        return 'In process';
     }
   }
 
@@ -722,6 +724,29 @@ class _RequestFundTransactionDetailsScreenState
             icon: _crossIcon,
             isCurrent: true,
             isActive: true,
+          ),
+        ];
+      case RequestFundStatus.inProcess:
+        return [
+          _TimelineStep(
+            title: 'Requested',
+            icon: _editIcon,
+            isCurrent: false,
+            isActive: true,
+            time: time,
+            date: date,
+          ),
+          _TimelineStep(
+            title: 'In process',
+            icon: _clockIcon,
+            isCurrent: true,
+            isActive: true,
+          ),
+          _TimelineStep(
+            title: 'Completed',
+            icon: _billIcon,
+            isCurrent: false,
+            isActive: false,
           ),
         ];
     }

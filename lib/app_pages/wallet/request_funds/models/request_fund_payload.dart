@@ -1,4 +1,12 @@
-enum RequestFundStatus { pending, accepted, declined, cancelled, paid, repaid }
+enum RequestFundStatus {
+  pending,
+  accepted,
+  declined,
+  cancelled,
+  paid,
+  repaid,
+  inProcess,
+}
 
 class RequestFundPayload {
   final double amount;
@@ -13,6 +21,7 @@ class RequestFundPayload {
   final String? referenceId;
   final String? requestedByName;
   final String? requestedByAvatarUrl;
+  final bool autoPay;
 
   const RequestFundPayload({
     required this.amount,
@@ -27,6 +36,7 @@ class RequestFundPayload {
     this.referenceId,
     this.requestedByName,
     this.requestedByAvatarUrl,
+    this.autoPay = false,
   });
 
   RequestFundPayload copyWith({
@@ -42,6 +52,7 @@ class RequestFundPayload {
     String? referenceId,
     String? requestedByName,
     String? requestedByAvatarUrl,
+    bool? autoPay,
   }) {
     return RequestFundPayload(
       amount: amount ?? this.amount,
@@ -56,6 +67,7 @@ class RequestFundPayload {
       referenceId: referenceId ?? this.referenceId,
       requestedByName: requestedByName ?? this.requestedByName,
       requestedByAvatarUrl: requestedByAvatarUrl ?? this.requestedByAvatarUrl,
+      autoPay: autoPay ?? this.autoPay,
     );
   }
 }

@@ -147,6 +147,7 @@ class CustomAttachmentBuilder {
     String? referenceId,
     String? requestedByName,
     String? requestedByAvatarUrl,
+    bool autoPay = false,
   }) {
     return Attachment(
       type: CustomAttachmentTypes.fundRequest,
@@ -166,6 +167,7 @@ class CustomAttachmentBuilder {
         if (requestedByName != null) 'requested_by_name': requestedByName,
         if (requestedByAvatarUrl != null)
           'requested_by_avatar_url': requestedByAvatarUrl,
+        'auto_pay': autoPay,
       },
     );
   }

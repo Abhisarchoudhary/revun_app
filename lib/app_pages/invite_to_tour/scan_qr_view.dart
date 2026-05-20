@@ -10,7 +10,9 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class ScanQrView extends StatefulWidget {
-  const ScanQrView({super.key});
+  final void Function(BuildContext context, String code)? onDetected;
+
+  const ScanQrView({super.key, this.onDetected});
 
   @override
   State<ScanQrView> createState() => _ScanQrViewState();
@@ -18,6 +20,7 @@ class ScanQrView extends StatefulWidget {
 
 class _ScanQrViewState extends State<ScanQrView> {
   bool _showDialog = true;
+  bool _detectionHandled = false;
   MobileScannerController cameraController = MobileScannerController();
 
   @override
@@ -122,7 +125,13 @@ class _ScanQrViewState extends State<ScanQrView> {
         MobileScanner(
           controller: cameraController,
           onDetect: (BarcodeCapture data) {
-            /// TODO: do something with barcode
+            if (_detectionHandled || widget.onDetected == null) return;
+            final code = data.barcodes.isNotEmpty
+                ? (data.barcodes.first.rawValue ?? '')
+                : '';
+            _detectionHandled = true;
+            cameraController.stop();
+            widget.onDetected!(context, code);
           },
           overlayBuilder: (ctx, constraints) {
             return ClipPath(

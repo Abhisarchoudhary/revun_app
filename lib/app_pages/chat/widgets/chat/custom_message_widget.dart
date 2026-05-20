@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -622,6 +624,7 @@ class CustomMessageWidget extends StatelessWidget {
     final repayBy = DateTime.tryParse(data['repay_by'] as String? ?? '');
     final declinedAt = DateTime.tryParse(data['declined_at'] as String? ?? '');
     final repaidAmount = (data['repaid_amount'] as num?)?.toDouble();
+    final autoPay = data['auto_pay'] == true;
     final payload = RequestFundPayload(
       amount: amount,
       reason: reason,
@@ -635,6 +638,7 @@ class CustomMessageWidget extends StatelessWidget {
       referenceId: data['reference_id'] as String?,
       requestedByName: data['requested_by_name'] as String?,
       requestedByAvatarUrl: data['requested_by_avatar_url'] as String?,
+      autoPay: autoPay,
     );
     return Builder(
       builder: (ctx) {
@@ -660,6 +664,8 @@ class CustomMessageWidget extends StatelessWidget {
             onSendFunds: () => _sendFundsForRequest(ctx, attachment, payload),
             onRepay: () => _repayFundRequest(ctx, attachment, payload),
             onGetFlexLoan: () => LackingFundsDialog.show(ctx),
+            onMakePayment: () => _completeInviteePayment(ctx, attachment, payload),
+            onCancelPayment: () => _cancelInviteePayment(ctx, attachment, payload),
           ),
         );
       },
@@ -907,6 +913,159 @@ class CustomMessageWidget extends StatelessWidget {
     } catch (e) {
       debugPrint('Failed to cancel fund request: $e');
     }
+  }
+
+  Future<void> _completeInviteePayment(
+    BuildContext context,
+    Attachment attachment,
+    RequestFundPayload payload,
+  ) async {
+    final amountText = _formatAmountForDialog(payload.amount);
+    final confirmed = await _showFundActionDialog(
+      context,
+      title: 'Complete payment?',
+      message:
+          'Tapping on "Yes" will make the payment of $amountText to ${payload.recipientName}.',
+      cancelLabel: 'No',
+      confirmLabel: 'Yes',
+      confirmColor: AppColors.primaryText,
+    );
+    if (confirmed != true || !context.mounted) return;
+    await _updateFundRequestStatus(
+      context,
+      attachment,
+      RequestFundStatus.paid,
+    );
+  }
+
+  Future<void> _cancelInviteePayment(
+    BuildContext context,
+    Attachment attachment,
+    RequestFundPayload payload,
+  ) async {
+    final confirmed = await _showFundActionDialog(
+      context,
+      title: 'Cancel payment?',
+      cancelLabel: 'No',
+      confirmLabel: 'Yes, cancel',
+      confirmColor: const Color(0xFFFB2C36),
+    );
+    if (confirmed != true || !context.mounted) return;
+    await _updateFundRequestStatus(
+      context,
+      attachment,
+      RequestFundStatus.cancelled,
+    );
+  }
+
+  String _formatAmountForDialog(double v) {
+    final s = v.toStringAsFixed(2);
+    final parts = s.split('.');
+    final intPart = parts[0];
+    final reversed = intPart.split('').reversed.toList();
+    final buf = StringBuffer();
+    for (var i = 0; i < reversed.length; i++) {
+      if (i > 0 && i % 3 == 0) buf.write(',');
+      buf.write(reversed[i]);
+    }
+    final intGrouped = buf.toString().split('').reversed.join('');
+    return '\$$intGrouped.${parts[1]}';
+  }
+
+  Future<bool?> _showFundActionDialog(
+    BuildContext context, {
+    required String title,
+    String? message,
+    required String cancelLabel,
+    required String confirmLabel,
+    required Color confirmColor,
+  }) {
+    return showGeneralDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: title,
+      barrierColor: AppColors.primaryColor.withOpacity(0.5),
+      pageBuilder: (ctx, _, __) => Dialog(
+        backgroundColor: Colors.white,
+        insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: 24.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Column(
+                  children: [
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyleSU.bold20(AppColors.primaryText),
+                    ),
+                    if (message != null) ...[
+                      16.verticalSpace,
+                      Text(
+                        message,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              20.verticalSpace,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => Navigator.of(ctx).pop(false),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 14.h),
+                          child: Text(
+                            cancelLabel,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyleSU.regular16(
+                              AppColors.primaryText,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => Navigator.of(ctx).pop(true),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 14.h),
+                          child: Text(
+                            confirmLabel,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyleSU.semiBold16(confirmColor),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      transitionBuilder: (_, animation, __, child) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: 4 * animation.value,
+            sigmaY: 4 * animation.value,
+          ),
+          child: FadeTransition(opacity: animation, child: child),
+        );
+      },
+    );
   }
 
   Widget _buildImageAttachment(Attachment attachment) {

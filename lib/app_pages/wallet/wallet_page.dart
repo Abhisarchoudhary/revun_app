@@ -6,6 +6,7 @@ import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/fund_requests_list_screen.dart';
+import 'package:revun/app_pages/wallet/request_funds/view/request_funds_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/select_recipient_screen.dart';
 import 'package:revun/app_pages/wallet/widgets/due_breakdown_dialog.dart';
 import 'package:revun/common_widget/app_common_button.dart';
@@ -169,7 +170,10 @@ class _WalletPageState extends State<WalletPage>
   void _onRequestFunds() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const SelectRecipientScreen()),
+      MaterialPageRoute(
+        builder:
+            (_) => const SelectRecipientScreen(mode: RecipientFlowMode.request),
+      ),
     );
   }
 
@@ -178,8 +182,7 @@ class _WalletPageState extends State<WalletPage>
       context,
       MaterialPageRoute(
         builder:
-            (_) =>
-                const SelectRecipientScreen(mode: RecipientFlowMode.send),
+            (_) => const SelectRecipientScreen(mode: RecipientFlowMode.send),
       ),
     );
   }
