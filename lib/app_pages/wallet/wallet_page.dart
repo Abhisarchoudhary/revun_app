@@ -5,6 +5,8 @@ import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
+import 'package:revun/app_pages/wallet/autopay/view/autopay_active_screen.dart';
+import 'package:revun/app_pages/wallet/autopay/view/autopay_intro_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/fund_requests_list_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_funds_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/select_recipient_screen.dart';
@@ -13,6 +15,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/common_widget/wallet_tutorial_coach.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -175,6 +178,29 @@ class _WalletPageState extends State<WalletPage>
             (_) => const SelectRecipientScreen(mode: RecipientFlowMode.request),
       ),
     );
+  }
+
+  bool get _autoPayEnabled =>
+      PreferencesManager.getBool(PreferencesKeys.autoPayEnabled);
+
+  Future<void> _onAutoPayTap() async {
+    final wasEnabled = _autoPayEnabled;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) =>
+                wasEnabled
+                    ? const AutoPayActiveScreen()
+                    : const AutoPayIntroScreen(),
+      ),
+    );
+    if (!mounted) return;
+    final isEnabled = _autoPayEnabled;
+    if (wasEnabled && !isEnabled) {
+      ShowAppMessage.showToast('AutoPay disabled');
+    }
+    setState(() {});
   }
 
   void _onSendFunds() {
@@ -413,7 +439,6 @@ class _WalletPageState extends State<WalletPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: _duesBlocks(),
             ),
-        16.verticalSpace,
         KeyedSubtree(key: _bannerKey, child: _bannerCarousel()),
         12.verticalSpace,
         _dotIndicator(),
@@ -526,8 +551,26 @@ class _WalletPageState extends State<WalletPage>
         due.dueDateText,
         style: AppTextStyleSU.regular13(AppColors.subTextColor),
       ),
-      24.verticalSpace,
-      _payNowButton(),
+      if (_autoPayEnabled) ...[
+        12.verticalSpace,
+        Row(
+          children: [
+            Icon(
+              Icons.check_circle,
+              size: 16.r,
+              color: const Color(0xFF5EA500),
+            ),
+            8.horizontalSpace,
+            Text(
+              'AutoPay is enabled',
+              style: AppTextStyleSU.regular14(AppColors.secondaryText),
+            ),
+          ],
+        ),
+      ] else ...[
+        24.verticalSpace,
+        _payNowButton(),
+      ],
       32.verticalSpace,
     ],
   );
@@ -653,7 +696,7 @@ class _WalletPageState extends State<WalletPage>
         ),
         24.verticalSpace,
         InkWell(
-          onTap: () {},
+          onTap: _onAutoPayTap,
           borderRadius: BorderRadius.circular(8.r),
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 16.h),

@@ -29,6 +29,7 @@ class PreferencesKeys {
   static const String showSimilarListingsBanner = 'showSimilarListingsBanner';
 
   static const String walletAgreementAccepted = 'walletAgreementAccepted';
+  static const String autoPayEnabled = 'autoPayEnabled';
 }
 
 class PreferencesManager {
