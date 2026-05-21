@@ -228,7 +228,7 @@ class _SignUpViewState extends State<SignUpView> {
 
         bool isVerified = hasAgreement && hasVerification && hasName;
 
-        return Scaffold(
+        return  SafeArea(child: Scaffold(
           appBar: AppBarCommon(
             assetPath: ImagePath.backThemeIcon,
             iconHeight: 40,
@@ -1011,7 +1011,7 @@ class _SignUpViewState extends State<SignUpView> {
                 ),
             ],
           ),
-        );
+         ) );
       },
     );
   }

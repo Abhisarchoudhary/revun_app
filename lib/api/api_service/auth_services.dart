@@ -75,7 +75,8 @@ class AuthServices {
   static Future<AuthDataResponseModel?> socialLogin(
     SocialLoginModel model,
   ) async {
-    var data = await BaseService().post(ApiUrl.socialLoginUrl, data: model);
+    var data =
+        await BaseService().post(ApiUrl.socialLoginUrl, data: model.toJson());
     if (data != null) {
       return AuthDataResponseModel.fromJson(data);
     }

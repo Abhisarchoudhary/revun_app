@@ -30,6 +30,10 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(socialSelectionIndex: index));
   }
 
+  void setLoading(bool value) {
+    emit(state.copyWith(isLoading: value));
+  }
+
   void setSignUpModel(SignUpModel model) {
     emit(state.copyWith(signUpModel: model));
   }
@@ -248,14 +252,23 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<AuthDataResponseModel?> socialLoginApiCall(
-    BuildContext context,
-  ) async {
+    BuildContext context, {
+    String? idToken,
+    String? accessToken,
+  }) async {
     emit(state.copyWith(isLoading: true, errorText: null));
 
     try {
+      final device = await getDeviceInfo();
       final model = SocialLoginModel(
         provider: state.provider,
         providerId: state.providerId,
+        idToken: idToken,
+        accessToken: accessToken,
+        deviceId: device.deviceId,
+        deviceName: device.deviceName,
+        deviceType: device.deviceType,
+        role: 'TENANT',
       );
 
       AuthDataResponseModel? property = await AuthServices.socialLogin(model);

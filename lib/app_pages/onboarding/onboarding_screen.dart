@@ -81,7 +81,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return  SafeArea(top:false,bottom:true, child:Scaffold(
       backgroundColor: Colors.white,
       body: Column(
         children: [
@@ -99,12 +99,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           _buildBottomSection(),
         ],
       ),
-    );
+     ) );
   }
 
   Widget _buildBottomSection() {
     return Padding(
-      padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 42.h),
+      padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 24.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
