@@ -4,13 +4,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
+import 'package:revun/app_pages/my_stays/transaction.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
+import 'package:revun/app_pages/wallet/add_funds/view/add_funds_amount_screen.dart';
 import 'package:revun/app_pages/wallet/autopay/view/autopay_active_screen.dart';
 import 'package:revun/app_pages/wallet/autopay/view/autopay_intro_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/fund_requests_list_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_funds_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/select_recipient_screen.dart';
 import 'package:revun/app_pages/wallet/widgets/due_breakdown_dialog.dart';
+import 'package:revun/app_pages/wallet/withdraw_funds/view/withdraw_amount_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
@@ -169,6 +172,26 @@ class _WalletPageState extends State<WalletPage>
       ),
     );
   };
+
+  void _onAddFunds() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'add_funds_flow'),
+        builder: (_) => const AddFundsAmountScreen(),
+      ),
+    );
+  }
+
+  void _onWithdraw() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'withdraw_flow'),
+        builder: (_) => WithdrawAmountScreen(walletBalance: _walletBalance),
+      ),
+    );
+  }
 
   void _onRequestFunds() {
     Navigator.push(
@@ -379,7 +402,10 @@ class _WalletPageState extends State<WalletPage>
               physics: const NeverScrollableScrollPhysics(),
               children: [
                 _buildWalletDuesTab(),
-                _placeholderTab('My Stays'),
+                Padding(
+                  padding: const EdgeInsets.only(top: 24.0),
+                  child: const TransactionView(embedded: true),
+                ),
                 _placeholderTab('My Investments'),
               ],
             ),
@@ -674,20 +700,26 @@ class _WalletPageState extends State<WalletPage>
                       'Send',
                     ),
                   ),
-                  _actionIcon(
-                    '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  GestureDetector(
+                    onTap: _onWithdraw,
+                    child: _actionIcon(
+                      '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M18.0392 11.1356C17.2759 11.6798 16.3419 11.9998 15.3332 11.9998C12.7558 11.9998 10.6665 9.9105 10.6665 7.33317C10.6665 4.75584 12.7558 2.6665 15.3332 2.6665C17.0038 2.6665 18.4694 3.54439 19.2938 4.86403M7.99984 26.7827H11.4802C11.934 26.7827 12.385 26.8367 12.8249 26.9447L16.5024 27.8383C17.3003 28.0327 18.1315 28.0516 18.9378 27.895L23.0038 27.104C24.0779 26.8947 25.0659 26.3804 25.8403 25.6272L28.717 22.8288C29.5385 22.031 29.5385 20.7364 28.717 19.9373C27.9774 19.2177 26.8061 19.1368 25.9693 19.7469L22.6166 22.193C22.1365 22.544 21.5523 22.7329 20.9514 22.7329H17.7138L19.7746 22.7329C20.9361 22.7329 21.877 21.8176 21.877 20.6877V20.2787C21.877 19.3405 21.2206 18.5225 20.2853 18.2957L17.1046 17.5222C16.587 17.3966 16.0569 17.3332 15.524 17.3332C14.2376 17.3332 11.909 18.3983 11.909 18.3983L7.99984 20.033M26.6665 8.6665C26.6665 11.2438 24.5772 13.3332 21.9998 13.3332C19.4225 13.3332 17.3332 11.2438 17.3332 8.6665C17.3332 6.08917 19.4225 3.99984 21.9998 3.99984C24.5772 3.99984 26.6665 6.08917 26.6665 8.6665ZM2.6665 19.4665L2.6665 27.1998C2.6665 27.9466 2.6665 28.3199 2.81183 28.6052C2.93966 28.856 3.14363 29.06 3.39452 29.1878C3.67973 29.3332 4.0531 29.3332 4.79984 29.3332H5.8665C6.61324 29.3332 6.98661 29.3332 7.27182 29.1878C7.52271 29.06 7.72668 28.856 7.85451 28.6052C7.99984 28.3199 7.99984 27.9466 7.99984 27.1998V19.4665C7.99984 18.7198 7.99984 18.3464 7.85451 18.0612C7.72668 17.8103 7.52271 17.6063 7.27182 17.4785C6.98661 17.3332 6.61324 17.3332 5.8665 17.3332L4.79984 17.3332C4.0531 17.3332 3.67973 17.3332 3.39452 17.4785C3.14363 17.6063 2.93966 17.8103 2.81183 18.0612C2.6665 18.3464 2.6665 18.7198 2.6665 19.4665Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    'Withdraw',
+                      'Withdraw',
+                    ),
                   ),
-                  _actionIcon(
-                    '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  GestureDetector(
+                    onTap: _onAddFunds,
+                    child: _actionIcon(
+                      '''<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M26.6667 11.6434H4M4 16.0508H8.01957C8.63178 16.0508 8.93789 16.0508 9.23389 16.1021C9.49661 16.1476 9.75291 16.2231 9.99749 16.3269C10.273 16.4438 10.5277 16.6089 11.0371 16.9391L11.6962 17.3662C12.2056 17.6964 12.4603 17.8615 12.7358 17.9784C12.9804 18.0822 13.2367 18.1577 13.4994 18.2032C13.7954 18.2545 14.1015 18.2545 14.7138 18.2545H15.9529C16.5651 18.2545 16.8712 18.2545 17.1672 18.2032C17.4299 18.1577 17.6862 18.0822 17.9308 17.9784C18.2064 17.8615 18.4611 17.6964 18.9705 17.3662L19.6295 16.9391C20.1389 16.6089 20.3936 16.4438 20.6692 16.3269C20.9138 16.2231 21.1701 16.1476 21.4328 16.1021C21.7288 16.0508 22.0349 16.0508 22.6471 16.0508H26.6667V10.211C26.6667 8.9768 26.6667 8.3597 26.4196 7.8883C26.2023 7.47365 25.8555 7.13653 25.429 6.92525C24.9442 6.68506 24.3095 6.68506 23.04 6.68506L7.62667 6.68506C6.35721 6.68506 5.72249 6.68506 5.23762 6.92525C4.81112 7.13652 4.46437 7.47365 4.24705 7.8883C4 8.3597 4 8.97679 4 10.211L4 20.7888C4 22.0229 4 22.64 4.24705 23.1114C4.46436 23.5261 4.81112 23.8632 5.23762 24.0745C5.72249 24.3147 6.35721 24.3147 7.62667 24.3147H18.1411" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M26.6665 20V28M22.6665 24H30.6665" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                    'Add',
+                      'Add',
+                    ),
                   ),
                 ],
               ),

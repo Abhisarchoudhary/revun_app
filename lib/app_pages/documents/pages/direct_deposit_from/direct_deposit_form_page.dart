@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -350,6 +351,31 @@ class _DirectDepositFormSection extends StatelessWidget {
     );
   }
 
+  bool get _isPdfDoc {
+    final url = documentUrl?.toLowerCase() ?? '';
+    return url.endsWith('.pdf') || url.contains('.pdf?');
+  }
+
+  Widget _buildPdfPreview() {
+    final url = documentUrl!;
+    final isNetwork = url.startsWith('http://') || url.startsWith('https://');
+    return AbsorbPointer(
+      child: isNetwork
+          ? SfPdfViewer.network(
+              url,
+              canShowScrollHead: false,
+              canShowPaginationDialog: false,
+              enableDoubleTapZooming: false,
+            )
+          : SfPdfViewer.file(
+              File(url),
+              canShowScrollHead: false,
+              canShowPaginationDialog: false,
+              enableDoubleTapZooming: false,
+            ),
+    );
+  }
+
   Widget _buildDocumentPreview(BuildContext context) {
     return GestureDetector(
       onTap: onReplace,
@@ -365,12 +391,14 @@ class _DirectDepositFormSection extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.r),
           child: Stack(
             children: [
-              // Image
-              Center(
-                child: FlexibleImageWidget(
-                  imagePath: documentUrl,
-                  fit: BoxFit.cover,
-                ),
+              // Document preview (image or PDF first page)
+              Positioned.fill(
+                child: _isPdfDoc
+                    ? _buildPdfPreview()
+                    : FlexibleImageWidget(
+                        imagePath: documentUrl,
+                        fit: BoxFit.cover,
+                      ),
               ),
               // Bottom blur + text
               Positioned(

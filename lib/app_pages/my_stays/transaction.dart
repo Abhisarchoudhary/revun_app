@@ -35,7 +35,9 @@ class TransactionItem {
 }
 
 class TransactionView extends StatefulWidget {
-  const TransactionView({super.key});
+  final bool embedded;
+
+  const TransactionView({super.key, this.embedded = false});
 
   @override
   State<TransactionView> createState() => _TransactionViewState();
@@ -300,7 +302,31 @@ class _TransactionViewState extends State<TransactionView> {
 
   @override
   Widget build(BuildContext context) {
-    final showPayBar = _unpaid > 0;
+    final showPayBar = _unpaid > 0 && !widget.embedded;
+    final body = Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.only(bottom: 24.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (!widget.embedded) 24.verticalSpace,
+                _financialOverview(),
+                16.verticalSpace,
+                _unpaidItemsRow(),
+                16.verticalSpace,
+                _searchAndFilter(),
+                4.verticalSpace,
+                ..._grouped.entries.map(_buildGroup),
+              ],
+            ),
+          ),
+        ),
+        if (showPayBar) _payNowBar(),
+      ],
+    );
+    if (widget.embedded) return body;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
@@ -308,43 +334,8 @@ class _TransactionViewState extends State<TransactionView> {
           "Transactions",
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
-        // actions: [
-        //   Padding(
-        //     padding: EdgeInsets.only(right: 12.w),
-        //     child: IconButton(
-        //       onPressed: () {},
-        //       icon: Icon(
-        //         Icons.more_vert,
-        //         color: AppColors.primaryText,
-        //         size: 24.w,
-        //       ),
-        //     ),
-        //   ),
-        // ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.only(bottom: showPayBar ? 24.h : 24.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  24.verticalSpace,
-                  _financialOverview(),
-                  16.verticalSpace,
-                  _unpaidItemsRow(),
-                  16.verticalSpace,
-                  _searchAndFilter(),
-                  4.verticalSpace,
-                  ..._grouped.entries.map(_buildGroup),
-                ],
-              ),
-            ),
-          ),
-          if (showPayBar) _payNowBar(),
-        ],
-      ),
+      body: body,
     );
   }
 

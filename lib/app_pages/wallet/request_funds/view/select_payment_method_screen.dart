@@ -10,7 +10,16 @@ import 'package:revun/utils/app_textstyle_su.dart';
 enum WalletPaymentMethod { applePay, stripe, bankDeposit, billPayment }
 
 class SelectPaymentMethodScreen extends StatefulWidget {
-  const SelectPaymentMethodScreen({super.key});
+  final String appBarTitle;
+  final String heading;
+  final String ctaText;
+
+  const SelectPaymentMethodScreen({
+    super.key,
+    this.appBarTitle = 'Pay Due',
+    this.heading = 'Payment Methods',
+    this.ctaText = 'Pay',
+  });
 
   static Future<String?> show(BuildContext context) {
     return Navigator.of(context).push<String>(
@@ -43,7 +52,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Pay Due'),
+      appBar: CommonAppbar(title: widget.appBarTitle),
       body: Column(
         children: [
           Expanded(
@@ -51,7 +60,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
               padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 16.h),
               children: [
                 Text(
-                  'Payment Methods',
+                  widget.heading,
                   style: AppTextStyleSU.semiBold(AppColors.primaryText, 20),
                 ),
                 12.verticalSpace,
@@ -102,7 +111,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Pay',
+              text: widget.ctaText,
               onPressed: () => Navigator.of(context).pop(_label(_selected)),
             ),
           ),

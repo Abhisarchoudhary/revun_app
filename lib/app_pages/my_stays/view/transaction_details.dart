@@ -29,6 +29,14 @@ class TransactionDetails extends StatelessWidget {
   final String referenceId;
   final String paymentMethod;
   final List<BreakdownItem> breakdown;
+  final String? badgeLabel;
+  final String? typeLabel;
+  final bool showLeaseInfo;
+  final bool showBreakdown;
+  final bool showPaymentMethod;
+  final Widget? paidToWidget;
+  final Widget? receivedByWidget;
+  final Widget? paidByWidget;
 
   const TransactionDetails({
     super.key,
@@ -46,6 +54,14 @@ class TransactionDetails extends StatelessWidget {
     this.breakdown = const [
       BreakdownItem(label: "Last month's rent", amount: 1650),
     ],
+    this.badgeLabel,
+    this.typeLabel,
+    this.showLeaseInfo = true,
+    this.showBreakdown = true,
+    this.showPaymentMethod = true,
+    this.paidToWidget,
+    this.receivedByWidget,
+    this.paidByWidget,
   });
 
   static const Color _success = Color(0xFF5EA500);
@@ -159,7 +175,7 @@ class TransactionDetails extends StatelessWidget {
           children: [
             _statusBlock(),
             _summarySection(),
-            _breakdownSection(),
+            if (showBreakdown) _breakdownSection(),
             _timelineSection(),
             42.verticalSpace,
           ],
@@ -174,15 +190,19 @@ class TransactionDetails extends StatelessWidget {
     switch (status) {
       case TxnDetailStatus.paid:
         bg = _paidBlock;
-        badge = _badge("Paid", _success, _success.withValues(alpha: 0.1));
+        badge = _badge(
+          badgeLabel ?? "Paid",
+          _success,
+          _success.withValues(alpha: 0.1),
+        );
         break;
       case TxnDetailStatus.pending:
         bg = _pendingBlock;
-        badge = _badge("Pending", _pendingFg, _pendingBg);
+        badge = _badge(badgeLabel ?? "Pending", _pendingFg, _pendingBg);
         break;
       case TxnDetailStatus.unpaid:
         bg = const Color(0xFFFEF6F6);
-        badge = _badge("Unpaid", _errorRed, _errorBg);
+        badge = _badge(badgeLabel ?? "Unpaid", _errorRed, _errorBg);
         break;
     }
 
@@ -243,94 +263,95 @@ class TransactionDetails extends StatelessWidget {
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
-        _summaryAvatarRow(
-          label: "Paid by",
-          value: paidBy,
-          avatar: paidByAvatar,
-        ),
+        if (typeLabel != null) _summaryRow(label: "Type", value: typeLabel),
+        if (paidByWidget != null)
+          _summaryRow(label: "Paid by", valueWidget: paidByWidget!)
+        else
+          _summaryAvatarRow(
+            label: "Paid by",
+            value: paidBy,
+            avatar: paidByAvatar,
+          ),
         _summaryRow(
           label: "Received by",
-          valueWidget: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 32.w,
-                height: 32.w,
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF9FAFB),
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                alignment: Alignment.center,
-                child:
-                    receivedByLogo?.contains("svg") == true
-                        ? SvgPicture.asset(receivedByLogo ?? "")
-                        : Image.asset(
-                          receivedByLogo ?? "assets/images/ms_rentals.png",
-                        ),
+          valueWidget:
+              receivedByWidget ??
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 32.w,
+                    height: 32.w,
+                    padding: const EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF9FAFB),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    alignment: Alignment.center,
+                    child:
+                        receivedByLogo?.contains("svg") == true
+                            ? SvgPicture.asset(receivedByLogo ?? "")
+                            : Image.asset(
+                              receivedByLogo ?? "assets/images/ms_rentals.png",
+                            ),
+                  ),
+                  8.horizontalSpace,
+                  Text(
+                    receivedBy,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                ],
               ),
-              8.horizontalSpace,
-              Text(
-                receivedBy,
-                style: AppTextStyleSU.regular16(AppColors.primaryText),
-              ),
-            ],
+        ),
+        if (paidToWidget != null)
+          _summaryRow(label: "Paid to", valueWidget: paidToWidget!)
+        else
+          _summaryAvatarRow(
+            label: "Paid to",
+            value: paidTo,
+            avatar: paidToAvatar,
           ),
-        ),
-        _summaryAvatarRow(
-          label: "Paid to",
-          value: paidTo,
-          avatar: paidToAvatar,
-        ),
-        _summaryRow(label: "Lease no.", value: leaseNo),
-        _summaryRow(
-          label: "Reference ID",
-          valueWidget: GestureDetector(
-            onTap: () async {
-              await Clipboard.setData(ClipboardData(text: referenceId));
-              ShowAppMessage.showToast("Copied to clipboard");
-            },
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  referenceId,
-                  style: AppTextStyleSU.regular16(AppColors.primaryText),
-                ),
-                8.horizontalSpace,
-                Icon(
-                  Icons.copy_outlined,
-                  size: 18.w,
-                  color: AppColors.primaryText,
-                ),
-              ],
+        if (showLeaseInfo) _summaryRow(label: "Lease no.", value: leaseNo),
+        if (showLeaseInfo)
+          _summaryRow(
+            label: "Reference ID",
+            valueWidget: GestureDetector(
+              onTap: () async {
+                await Clipboard.setData(ClipboardData(text: referenceId));
+                ShowAppMessage.showToast("Copied to clipboard");
+              },
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    referenceId,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                  8.horizontalSpace,
+                  Icon(
+                    Icons.copy_outlined,
+                    size: 18.w,
+                    color: AppColors.primaryText,
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        _summaryRow(
-          label: "Payment method",
-          valueWidget:
-              paymentMethod.toLowerCase().contains("apple")
-                  ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.apple,
-                        size: 18.w,
-                        color: AppColors.primaryText,
-                      ),
-                      2.horizontalSpace,
-                      Text(
-                        "Pay",
-                        style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                      ),
-                    ],
-                  )
-                  : Text(
-                    paymentMethod,
-                    style: AppTextStyleSU.regular18(AppColors.primaryText),
-                  ),
-        ),
+        if (showPaymentMethod)
+          _summaryRow(
+            label: "Payment method",
+            valueWidget:
+                paymentMethod.toLowerCase().contains("apple")
+                    ? Image.asset(
+                      "assets/image_icons/apple_pay.png",
+                      width: 43,
+                      height: 18,
+                    )
+                    : Text(
+                      paymentMethod,
+                      style: AppTextStyleSU.regular18(AppColors.primaryText),
+                    ),
+          ),
       ],
     );
   }
@@ -447,49 +468,75 @@ class TransactionDetails extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _timelineStep(
-                  icon:
-                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                Stack(
+                  children: [
+                    Positioned(
+                      left: 21.w,
+                      top: 22.h,
+                      bottom: 22.h,
+                      child: Container(
+                        width: 2,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              AppColors.newPrimaryColor.withValues(alpha: 0.15),
+                              AppColors.newPrimaryColor,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Column(
+                      children: [
+                        _timelineStep(
+                          icon:
+                              '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.3457 16.1972L16.1747 3.36719M18.6317 11.0552L16.4317 13.2552M14.5547 15.1092L13.5757 16.0882" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
 <path d="M3.175 16.141C2.80249 15.7686 2.50699 15.3265 2.30538 14.8399C2.10377 14.3533 2 13.8317 2 13.305C2 12.7783 2.10377 12.2567 2.30538 11.7701C2.50699 11.2835 2.80249 10.8414 3.175 10.469L10.469 3.175C10.8414 2.80249 11.2835 2.50699 11.7701 2.30538C12.2567 2.10377 12.7783 2 13.305 2C13.8317 2 14.3533 2.10377 14.8399 2.30538C15.3265 2.50699 15.7686 2.80249 16.141 3.175L20.825 7.859C21.1975 8.23139 21.493 8.67351 21.6946 9.16012C21.8962 9.64672 22 10.1683 22 10.695C22 11.2217 21.8962 11.7433 21.6946 12.2299C21.493 12.7165 21.1975 13.1586 20.825 13.531L13.531 20.825C13.1586 21.1975 12.7165 21.493 12.2299 21.6946C11.7433 21.8962 11.2217 22 10.695 22C10.1683 22 9.64672 21.8962 9.16012 21.6946C8.67351 21.493 8.23139 21.1975 7.859 20.825L3.175 16.141Z" stroke="#001D3D" stroke-width="2"/>
 <path d="M4 22H20" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
 </svg>
 ''',
-                  title: "Paid",
-                  time: "9:15 AM",
-                  date: "Jan 18, 2026",
-                  active: pending || paid,
-                  isCurrentlyActive: false,
-                  isLast: false,
-                ),
-                _timelineStep(
-                  icon:
-                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          title: "Paid",
+                          time: "9:15 AM",
+                          date: "Jan 18, 2026",
+                          active: pending || paid,
+                          isCurrentlyActive: false,
+                          isLast: false,
+                        ),
+                        _timelineStep(
+                          icon:
+                              '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2C16.478 2 20.226 4.943 21.5 9H19" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M12 8V12L14 14M21.955 13C21.985 12.67 22 12.3367 22 12M15 22C15.3401 21.8873 15.6739 21.7565 16 21.608M20.79 17C20.984 16.628 21.1557 16.2433 21.305 15.846M18.192 20.229C18.5373 19.9437 18.863 19.6363 19.169 19.307" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                  title: "In process",
-                  time: "10:24 AM",
-                  date: "Jan 18, 2026",
-                  active: pending || paid,
-                  isCurrentlyActive: pending,
-                  isLast: false,
-                ),
-                _timelineStep(
-                  icon:
-                      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          title: "In process",
+                          time: "10:24 AM",
+                          date: "Jan 18, 2026",
+                          active: pending || paid,
+                          isCurrentlyActive: pending,
+                          isLast: false,
+                        ),
+                        _timelineStep(
+                          icon:
+                              '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M16.755 2H7.245C6.086 2 5.507 2 5.039 2.163C4.59793 2.31972 4.19885 2.57586 3.87267 2.91158C3.54649 3.24731 3.30195 3.6536 3.158 4.099C3 4.581 3 5.177 3 6.37V20.374C3 21.232 3.985 21.688 4.608 21.118C4.78279 20.9565 5.01202 20.8668 5.25 20.8668C5.48798 20.8668 5.71721 20.9565 5.892 21.118L6.375 21.56C6.68121 21.8432 7.08293 22.0004 7.5 22.0004C7.91707 22.0004 8.31879 21.8432 8.625 21.56C8.93121 21.2768 9.33293 21.1196 9.75 21.1196C10.1671 21.1196 10.5688 21.2768 10.875 21.56C11.1812 21.8432 11.5829 22.0004 12 22.0004C12.4171 22.0004 12.8188 21.8432 13.125 21.56C13.4312 21.2768 13.8329 21.1196 14.25 21.1196C14.6671 21.1196 15.0688 21.2768 15.375 21.56C15.6812 21.8432 16.0829 22.0004 16.5 22.0004C16.9171 22.0004 17.3188 21.8432 17.625 21.56L18.108 21.118C18.2828 20.9565 18.512 20.8668 18.75 20.8668C18.988 20.8668 19.2172 20.9565 19.392 21.118C20.015 21.688 21 21.232 21 20.374V6.37C21 5.177 21 4.58 20.842 4.1C20.6982 3.65441 20.4537 3.24792 20.1275 2.91202C19.8013 2.57612 19.4022 2.31982 18.961 2.163C18.493 2 17.914 2 16.755 2Z" stroke="white" stroke-width="1.5"/>
 <path d="M9.5 10.4L10.929 12L14.5 8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M7.5 15.5H16.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
 </svg>
 ''',
-                  title: "Completed",
-                  time: paid ? "11:47 AM" : null,
-                  date: paid ? "Jan 19, 2026" : null,
-                  active: paid,
-                  isCurrentlyActive: paid,
-                  isLast: true,
+                          title: "Completed",
+                          time: paid ? "11:47 AM" : null,
+                          date: paid ? "Jan 19, 2026" : null,
+                          active: paid,
+                          isCurrentlyActive: paid,
+                          isLast: true,
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
                 12.verticalSpace,
                 SizedBox(
@@ -523,90 +570,71 @@ class TransactionDetails extends StatelessWidget {
   }) {
     final iconBg =
         isCurrentlyActive ? AppColors.newPrimaryColor : const Color(0xFFF6F7F8);
-    final iconColor = isCurrentlyActive ? Colors.white : AppColors.primaryText;
     final titleColor = active ? AppColors.primaryText : const Color(0xFF9AA2B0);
 
-    return Stack(
-      children: [
-        if (!isLast)
-          Positioned(
-            left: 21.w,
-            top: 44.h,
-            bottom: 0,
-            child: Container(width: 2, color: AppColors.primaryText),
+    return Padding(
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 24.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 44.w,
+            height: 44.w,
+            decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(10),
+            child: SvgPicture.string(icon),
           ),
-        Padding(
-          padding: EdgeInsets.only(bottom: isLast ? 0 : 24.h),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 44.w,
-                height: 44.w,
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.all(10),
-                child: SvgPicture.string(icon),
-              ),
-              8.horizontalSpace,
-              Expanded(
-                child: Text(
-                  title,
-                  style:
-                      isCurrentlyActive
-                          ? AppTextStyleSU.semiBold16(titleColor)
-                          : AppTextStyleSU.regular16(titleColor),
-                ),
-              ),
-              if (time != null && date != null)
-                SizedBox(
-                  width: 108.w,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          8.horizontalSpace,
+          Expanded(
+            child: Text(
+              title,
+              style:
+                  isCurrentlyActive
+                      ? AppTextStyleSU.semiBold16(titleColor)
+                      : AppTextStyleSU.regular16(titleColor),
+            ),
+          ),
+          if (time != null && date != null)
+            SizedBox(
+              width: 108.w,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.access_time,
-                            size: 16.w,
-                            color: AppColors.subTextColor,
-                          ),
-                          4.horizontalSpace,
-                          Text(
-                            time,
-                            style: AppTextStyleSU.regular14(
-                              AppColors.subTextColor,
-                            ),
-                          ),
-                        ],
+                      Icon(
+                        Icons.access_time,
+                        size: 16.w,
+                        color: AppColors.subTextColor,
                       ),
-                      8.verticalSpace,
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.calendar_today_outlined,
-                            size: 16.w,
-                            color: AppColors.subTextColor,
-                          ),
-                          4.horizontalSpace,
-                          Text(
-                            date,
-                            style: AppTextStyleSU.regular14(
-                              AppColors.subTextColor,
-                            ),
-                          ),
-                        ],
+                      4.horizontalSpace,
+                      Text(
+                        time,
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
                       ),
                     ],
                   ),
-                ),
-            ],
-          ),
-        ),
-      ],
+                  8.verticalSpace,
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.calendar_today_outlined,
+                        size: 16.w,
+                        color: AppColors.subTextColor,
+                      ),
+                      4.horizontalSpace,
+                      Text(
+                        date,
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
