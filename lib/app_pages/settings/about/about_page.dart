@@ -79,13 +79,13 @@ class _AppInfoHeader extends StatelessWidget {
           SvgPicture.asset(ImagePath.logoIcon, width: 64.sp, height: 64.sp),
           16.verticalSpace,
           Text(
-            'Revun',
-            style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
-            textAlign: TextAlign.center,
+            "Revun",
+            style: AppTextStyleSU.regular18(AppColors.primaryColor),
           ),
           20.verticalSpace,
           Text(
             'Version: 1.1.0',
+
             style: AppTextStyleSU.regular14(AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),

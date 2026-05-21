@@ -327,7 +327,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Text(
-                          'Close',
+                          'Skip',
                           style: AppTextStyleSU.regular16(Colors.grey),
                         ),
                       ),
@@ -349,12 +349,12 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                         child: Column(
                           children: [
                             page.title,
-                            SizedBox(height: 8.h),
+                            SizedBox(height: 16.h),
                             Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
+                              padding: EdgeInsets.symmetric(horizontal: 12.w),
                               child: Text(
                                 page.description,
-                                style: AppTextStyleSU.regular14(
+                                style: AppTextStyleSU.regular16(
                                   AppColors.secondaryText,
                                 ),
                                 textAlign: TextAlign.center,
@@ -412,7 +412,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                         ),
                       ),
                       child: Text(
-                        'Done',
+                        'Get Started',
                         style: AppTextStyleSU.semiBold18(Colors.white),
                       ),
                     ),
@@ -434,10 +434,13 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           margin: EdgeInsets.symmetric(horizontal: 4.w),
-          width: isActive ? 24.w : 8.w,
-          height: 8.h,
+          width: isActive ? 20.w : 5.w,
+          height: 5.h,
           decoration: BoxDecoration(
-            color: isActive ? AppColors.primaryColor : AppColors.lightText,
+            color:
+                isActive
+                    ? AppColors.primaryColor
+                    : AppColors.lightGrayBorderColor,
             borderRadius: BorderRadius.circular(4.r),
           ),
         );
