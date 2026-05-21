@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/app_pages/documents/pages/government/government_image_editor_view.dart'
     show ImageEditAction;
 import 'package:revun/common_widget/delete_dialog.dart';
@@ -21,28 +22,30 @@ import 'package:revun/utils/svg_icon.dart';
 
 import '../../../../common_widget/loading_indicator.dart';
 
-class ImmigrationImageEditorView extends StatefulWidget {
-  const ImmigrationImageEditorView({
+/// Shared crop / rotate image editor shown after an image is captured or
+/// picked. The [config] decides the upload type and where the cropped file
+/// is persisted. Replaces the per-type immigration / income editor copies.
+class DocumentImageEditorView extends StatefulWidget {
+  const DocumentImageEditorView({
     super.key,
     this.imagePath,
     this.height,
     this.width,
     this.image,
-    required this.immigrationDocument,
+    required this.config,
   });
   final String? imagePath;
   final Image? image;
   final int? height;
   final int? width;
-  final ImmigrationDocument immigrationDocument;
+  final DocumentCaptureConfig config;
 
   @override
-  State<ImmigrationImageEditorView> createState() =>
-      _ImmigrationImageEditorViewState();
+  State<DocumentImageEditorView> createState() =>
+      _DocumentImageEditorViewState();
 }
 
-class _ImmigrationImageEditorViewState
-    extends State<ImmigrationImageEditorView> {
+class _DocumentImageEditorViewState extends State<DocumentImageEditorView> {
   late CropController controller;
   ImageEditAction selectedAction = ImageEditAction.crop;
   late String imagePath;
@@ -80,25 +83,21 @@ class _ImmigrationImageEditorViewState
         file.writeAsBytesSync(byteData.buffer.asUint8List());
       }
 
-      context.read<DocumentsCubit>().setImmigrationDocument(
-        file.path,
-        widget.immigrationDocument.id,
-      );
+      final cubit = context.read<DocumentsCubit>();
+      widget.config.saveToState(cubit, file.path);
 
-      bool uploadSuccess = await context
-          .read<DocumentsCubit>()
-          .uploadSingleDocument(
-            context: context,
-            filePath: file.path,
-            type: 'Immigration',
-            subType: 'immigration_document',
-            showDialog: false,
-          );
+      bool uploadSuccess = await cubit.uploadSingleDocument(
+        context: context,
+        filePath: file.path,
+        type: widget.config.uploadType,
+        subType: widget.config.subType,
+        showDialog: false,
+      );
 
       if (uploadSuccess) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Immigration document uploaded successfully!'),
+            content: Text(widget.config.successMessage),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
@@ -136,7 +135,7 @@ class _ImmigrationImageEditorViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Immigration",
+        title: widget.config.title,
         leading: InkWell(
           onTap: () {
             NavigationService.goBack;
@@ -163,34 +162,28 @@ class _ImmigrationImageEditorViewState
               children: [
                 20.verticalSpace,
                 ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: MediaQuery.of(context).size.height * 0.6,
-                  ),
-                  child: Builder(
-                    builder: (context) {
-                      return AspectRatio(
-                        aspectRatio:
-                            widget.width != null && widget.height != null
-                                ? widget.width! / widget.height!
-                                : 4 / 3,
-                        child: Container(
-                          clipBehavior: Clip.hardEdge,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              width: 1.5.w,
-                              color: AppColors.lightText,
-                            ),
-                          ),
-                          child: CropImage(
-                            controller: controller,
-                            image: widget.image ?? image,
-                            alwaysMove: true,
-                            touchSize: 100,
-                          ),
+                  constraints: BoxConstraints(maxHeight: 488.h),
+                  child: AspectRatio(
+                    aspectRatio:
+                        widget.width != null && widget.height != null
+                            ? widget.width! / widget.height!
+                            : 4 / 3,
+                    child: Container(
+                      clipBehavior: Clip.hardEdge,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          width: 1.5.w,
+                          color: AppColors.lightText,
                         ),
-                      );
-                    },
+                      ),
+                      child: CropImage(
+                        controller: controller,
+                        image: widget.image ?? image,
+                        alwaysMove: true,
+                        touchSize: 100,
+                      ),
+                    ),
                   ),
                 ),
                 30.verticalSpace,

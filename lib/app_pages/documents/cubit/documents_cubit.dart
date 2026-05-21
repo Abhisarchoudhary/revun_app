@@ -4,15 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/documents_view.dart';
-import 'package:revun/app_pages/documents/pages/bank_statements/bank_statements_camera_view.dart';
-import 'package:revun/app_pages/documents/pages/direct_deposit_from/direct_deposit_form_camera_view.dart';
 import 'package:revun/app_pages/documents/pages/government/government_camera_view.dart';
 import 'package:revun/app_pages/documents/pages/income_verification/income_newPage.dart';
-import 'package:revun/app_pages/documents/pages/income_verification/income_verification_camera_view.dart';
-import 'package:revun/app_pages/documents/pages/immigration/immigration_camera_view.dart';
-import 'package:revun/app_pages/documents/pages/pay_stubs/pay_stubs_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/app_pages/documents/pages/pay_stubs/pay_stubs_info_dialog.dart';
-import 'package:revun/app_pages/documents/pages/vehicle/vehicle_camera_view.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/packages/src/show_capture.dart';
@@ -150,6 +146,7 @@ class DocumentsCubit extends Cubit<DocumentsState> {
         Map<String, String> vehicleUrls = {};
         Map<String, String> incomeVerificationUrls = {};
         Map<String, String> bankStatementUrls = {};
+        Map<String, String> immigrationUrls = {};
 
         // Parse documents from API and organize by type
         for (var doc in documents) {
@@ -176,6 +173,9 @@ class DocumentsCubit extends Cubit<DocumentsState> {
               break;
             case 'Bank_Statements':
               if (subType != null) bankStatementUrls[subType] = url;
+              break;
+            case 'Immigration':
+              if (subType != null) immigrationUrls[subType] = url;
               break;
           }
         }
@@ -367,6 +367,18 @@ class DocumentsCubit extends Cubit<DocumentsState> {
           }
         }
 
+        // Update Immigration document
+        ImmigrationDocument? updatedImmigrationDocument =
+            state.immigrationDocument;
+        final immigrationUrl = immigrationUrls['immigration_document'];
+        if (immigrationUrl != null) {
+          updatedImmigrationDocument =
+              (state.immigrationDocument ?? ImmigrationDocument(id: 1))
+                  .copyWith(
+                    immigrationDoc: NullableValue<String>(immigrationUrl),
+                  );
+        }
+
         // Emit the updated state
         emit(
           state.copyWith(
@@ -375,6 +387,7 @@ class DocumentsCubit extends Cubit<DocumentsState> {
             vehicleDocsList: updatedVehicleDocs,
             incomeVerificationList: updatedIncomeVerification,
             bankStatementsList: updatedBankStatements,
+            immigrationDocument: updatedImmigrationDocument,
           ),
         );
 
@@ -1153,7 +1166,9 @@ class DocumentsCubit extends Cubit<DocumentsState> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return PayStubsCameraView(payStubsDocs: payStubsDocs, index: index);
+          return DocumentCameraView(
+            config: DocumentCaptureConfig.payStub(payStubsDocs, index),
+          );
         },
       ),
     );
@@ -1220,7 +1235,9 @@ class DocumentsCubit extends Cubit<DocumentsState> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return VehicleCameraView(vehicleDocs: vehicleDoc);
+          return DocumentCameraView(
+            config: DocumentCaptureConfig.vehicle(vehicleDoc),
+          );
         },
       ),
     );
@@ -1466,8 +1483,10 @@ class DocumentsCubit extends Cubit<DocumentsState> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return IncomeVerificationCameraView(
-            incomeVerification: incomeVerification,
+          return DocumentCameraView(
+            config: DocumentCaptureConfig.incomeVerification(
+              incomeVerification,
+            ),
           );
         },
       ),
@@ -1504,7 +1523,9 @@ class DocumentsCubit extends Cubit<DocumentsState> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return BankStatementsCameraView(bankStatements: bankStatements);
+          return DocumentCameraView(
+            config: DocumentCaptureConfig.bankStatement(bankStatements),
+          );
         },
       ),
     );
@@ -1517,8 +1538,8 @@ class DocumentsCubit extends Cubit<DocumentsState> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return DirectDepositFormCameraView(
-            directDepositForm: directDepositForm,
+          return DocumentCameraView(
+            config: DocumentCaptureConfig.directDepositForm(directDepositForm),
           );
         },
       ),
@@ -1542,8 +1563,8 @@ class DocumentsCubit extends Cubit<DocumentsState> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) {
-          return ImmigrationCameraView(
-            immigrationDocument: immigrationDocument,
+          return DocumentCameraView(
+            config: DocumentCaptureConfig.immigration(immigrationDocument),
           );
         },
       ),

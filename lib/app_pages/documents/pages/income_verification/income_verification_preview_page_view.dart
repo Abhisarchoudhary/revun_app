@@ -7,7 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/government/government_image_editor_view.dart';
-import 'package:revun/app_pages/documents/pages/income_verification/income_verification_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
@@ -47,8 +48,10 @@ class _IncomeVerificationPreviewPageViewState
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return IncomeVerificationCameraView(
-                    incomeVerification: incomeVerification,
+                  return DocumentCameraView(
+                    config: DocumentCaptureConfig.incomeVerification(
+                      incomeVerification,
+                    ),
                   );
                 },
               ),

@@ -111,6 +111,7 @@ dependencies:
   syncfusion_flutter_pdfviewer: ^32.2.3
   syncfusion_flutter_signaturepad: ^32.2.3
   syncfusion_flutter_pdf: ^32.2.3
+  syncfusion_flutter_core: ^32.2.3
   flutter_markdown_plus: ^1.0.7
   twilio_voice: ^0.3.2+2
   mobile_scanner: ^7.2.0

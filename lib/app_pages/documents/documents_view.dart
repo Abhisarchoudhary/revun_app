@@ -32,7 +32,6 @@ import 'package:revun/utils/svg_icon.dart';
 
 import '../../common_widget/app_loader.dart';
 import '../source_of_income/cubit/source_of_icome_cubit.dart';
-import '../source_of_income/cubit/source_of_income_state.dart';
 
 part 'pages/government/canadian_id_info_dialog.dart';
 part 'pages/government/government_ids_dialog.dart';
@@ -67,22 +66,6 @@ class _DocumentsViewState extends State<DocumentsView> {
     setState(() {
       _isLoading = false;
     });
-  }
-
-  bool _hasSelfEmployedIncome() {
-    try {
-      final sourceOfIncomeCubit = context.read<SourceOfIncomeCubit>();
-      final incomeList = sourceOfIncomeCubit.state.sourceOfIncomeList ?? [];
-
-      print("-----${incomeList}");
-      return incomeList.any(
-        (income) =>
-            income.sourceOfIncomeType == SourceOfIncomeType.selfEmployed,
-      );
-    } catch (e) {
-      print('Error checking self-employed income: $e');
-      return false;
-    }
   }
 
   @override
@@ -152,7 +135,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                             showDownloadOption = true;
                             isGovernmentIdTileTapped = true;
                             NavigationService.navigateTo(
-                              AppRoutes.govtIdIntroView,
+                              AppRoutes.verificationOnboardView,
                             );
                           },
                           onIconTap: () {},
@@ -576,6 +559,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               //     :
                               AppColors.activeBorderColor,
                           status: DocumentStatus.required,
+                          showEditWhenFilled: false,
                           title: " Articles of Incorporation",
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -625,6 +609,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 0,
                           totalSteps: 1,
                           status: DocumentStatus.required,
+                          showEditWhenFilled: false,
                           title: " HST/Tax Number",
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -674,6 +659,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 1,
                           totalSteps: 2,
                           status: DocumentStatus.required,
+                          showEditWhenFilled: false,
                           title: "Financial Statements",
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -723,6 +709,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                           currentStep: 1,
                           totalSteps: 3,
                           status: DocumentStatus.required,
+                          showEditWhenFilled: false,
                           title: " Bank Statements",
                           onIconTap: () {},
                           onTileTap: () {
