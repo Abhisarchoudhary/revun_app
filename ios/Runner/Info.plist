@@ -40,6 +40,16 @@
 				<string>com.googleusercontent.apps.27768180970-tm94ng25en02o7jh4bb39dt4jhvodcbo</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.tenantapp.rypm.magiclink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>revun</string>
+			</array>
+		</dict>
 	</array>
 	<key>FacebookAppID</key>
 	<string>702033506069145</string>
@@ -49,6 +59,8 @@
 	<array>
 		<string>http</string>
 		<string>https</string>
+		<string>mailto</string>
+		<string>message</string>
 	</array>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>This identifier will be used to sign in with Apple.</string>

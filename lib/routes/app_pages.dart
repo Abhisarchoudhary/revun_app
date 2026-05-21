@@ -51,6 +51,9 @@ import 'package:revun/app_pages/add_property/pages/utilities_info/utilities_info
 import 'package:revun/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
 import 'package:revun/app_pages/agent_profile_view/report_user_view.dart';
 import 'package:revun/app_pages/auth/check_your_email_view.dart';
+import 'package:revun/app_pages/auth/forgot_password/forgot_password_email_view.dart';
+import 'package:revun/app_pages/auth/forgot_password/forgot_password_new_password_view.dart';
+import 'package:revun/app_pages/auth/forgot_password/forgot_password_otp_view.dart';
 import 'package:revun/app_pages/auth/choose_language_view.dart';
 import 'package:revun/app_pages/auth/create_password_view.dart';
 import 'package:revun/app_pages/auth/login_with_email_view.dart';
@@ -274,6 +277,27 @@ abstract class AppPages {
       case AppRoutes.checkYourEmail:
         return MaterialPageRoute(
           builder: (_) => CheckYourEmailView(),
+          settings: settings,
+        );
+      case AppRoutes.forgotPasswordEmailView:
+        return MaterialPageRoute(
+          builder: (_) => const ForgotPasswordEmailView(),
+          settings: settings,
+        );
+      case AppRoutes.forgotPasswordOtpView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ForgotPasswordOtpView(
+            email: args['email'] as String? ?? '',
+          ),
+          settings: settings,
+        );
+      case AppRoutes.forgotPasswordNewPasswordView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        return MaterialPageRoute(
+          builder: (_) => ForgotPasswordNewPasswordView(
+            resetToken: args['resetToken'] as String? ?? '',
+          ),
           settings: settings,
         );
       case AppRoutes.createPasswardView:
@@ -1577,6 +1601,15 @@ abstract class AppPages {
           settings: settings,
         );
       default:
+        final name = settings.name ?? '';
+        if (name.startsWith('http://') ||
+            name.startsWith('https://') ||
+            name.startsWith('revun:')) {
+          return MaterialPageRoute(
+            builder: (_) => SplashView(),
+            settings: const RouteSettings(name: AppRoutes.splash),
+          );
+        }
         return MaterialPageRoute(
           builder:
               (_) => Scaffold(

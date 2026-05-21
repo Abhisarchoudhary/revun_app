@@ -6,6 +6,8 @@ import 'package:revun/models/me_model.dart';
 import '../../app_pages/auth/model/auth_data_response_model.dart';
 import '../../app_pages/auth/model/request_models/create_password_model.dart';
 import '../../app_pages/auth/model/request_models/email_password_model.dart';
+import '../../app_pages/auth/model/request_models/magic_link_request_model.dart';
+import '../../app_pages/auth/model/request_models/magic_link_verify_model.dart';
 import '../../app_pages/auth/model/request_models/send_otp_model.dart';
 import '../../app_pages/auth/model/request_models/signup_model.dart';
 import '../../app_pages/auth/model/request_models/social_login_model.dart';
@@ -106,7 +108,43 @@ class AuthServices {
     try {
       var data = await BaseService().post(
         ApiUrl.emailPasswordLoginUrl,
-        data: model,
+        data: model.toJson(),
+        isShowMessage: false,
+      );
+      if (data != null) {
+        return AuthDataResponseModel.fromJson(data);
+      }
+      return null;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  static Future<AuthDataResponseModel?> magicLinkRequest(
+    MagicLinkRequestModel model,
+  ) async {
+    try {
+      var data = await BaseService().post(
+        ApiUrl.magicLinkRequestUrl,
+        data: model.toJson(),
+        isShowMessage: false,
+      );
+      if (data != null) {
+        return AuthDataResponseModel.fromJson(data);
+      }
+      return null;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  static Future<AuthDataResponseModel?> magicLinkVerify(
+    MagicLinkVerifyModel model,
+  ) async {
+    try {
+      var data = await BaseService().post(
+        ApiUrl.magicLinkVerifyUrl,
+        data: model.toJson(),
         isShowMessage: false,
       );
       if (data != null) {
