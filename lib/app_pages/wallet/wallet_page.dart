@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/my_investments/transactions/my_investments_tab.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
@@ -406,7 +407,10 @@ class _WalletPageState extends State<WalletPage>
                   padding: const EdgeInsets.only(top: 24.0),
                   child: const TransactionView(embedded: true),
                 ),
-                _placeholderTab('My Investments'),
+                Padding(
+                  padding: const EdgeInsets.only(top: 24.0),
+                  child: const MyInvestmentsTab(),
+                ),
               ],
             ),
           ),
@@ -447,13 +451,6 @@ class _WalletPageState extends State<WalletPage>
       ),
     );
   }
-
-  Widget _placeholderTab(String label) => Center(
-    child: Text(
-      label,
-      style: AppTextStyleSU.regular16(AppColors.secondaryText),
-    ),
-  );
 
   Widget _buildWalletDuesTab() {
     return ListView(
