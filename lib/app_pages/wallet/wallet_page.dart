@@ -4,15 +4,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
+import 'package:revun/app_pages/my_stays/transaction.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/app_pages/wallet/add_funds/view/add_funds_amount_screen.dart';
-import 'package:revun/app_pages/wallet/withdraw_funds/view/withdraw_amount_screen.dart';
 import 'package:revun/app_pages/wallet/autopay/view/autopay_active_screen.dart';
 import 'package:revun/app_pages/wallet/autopay/view/autopay_intro_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/fund_requests_list_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/request_funds_screen.dart';
 import 'package:revun/app_pages/wallet/request_funds/view/select_recipient_screen.dart';
 import 'package:revun/app_pages/wallet/widgets/due_breakdown_dialog.dart';
+import 'package:revun/app_pages/wallet/withdraw_funds/view/withdraw_amount_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
@@ -401,7 +402,10 @@ class _WalletPageState extends State<WalletPage>
               physics: const NeverScrollableScrollPhysics(),
               children: [
                 _buildWalletDuesTab(),
-                _placeholderTab('My Stays'),
+                Padding(
+                  padding: const EdgeInsets.only(top: 24.0),
+                  child: const TransactionView(embedded: true),
+                ),
                 _placeholderTab('My Investments'),
               ],
             ),
