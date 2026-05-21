@@ -21,8 +21,12 @@ class DirectDepositFormCameraView extends StatefulWidget {
   const DirectDepositFormCameraView({
     super.key,
     required this.directDepositForm,
+    this.appBarTitle = 'Direct Deposit Form',
+    this.onComplete,
   });
   final DirectDepositForm directDepositForm;
+  final String appBarTitle;
+  final void Function(String path)? onComplete;
 
   @override
   State<DirectDepositFormCameraView> createState() =>
@@ -261,6 +265,8 @@ class _DirectDepositFormCameraViewState
                   height: decodedImage.height,
                   width: decodedImage.width,
                   directDepositForm: widget.directDepositForm,
+                  appBarTitle: widget.appBarTitle,
+                  onComplete: widget.onComplete,
                 ),
           ),
         );
@@ -299,6 +305,8 @@ class _DirectDepositFormCameraViewState
                     height: decodedImage.height,
                     width: decodedImage.width,
                     directDepositForm: widget.directDepositForm,
+                    appBarTitle: widget.appBarTitle,
+                    onComplete: widget.onComplete,
                   ),
             ),
           );
@@ -345,6 +353,8 @@ class _DirectDepositFormCameraViewState
                       height: decodedImage.height,
                       width: decodedImage.width,
                       directDepositForm: widget.directDepositForm,
+                      appBarTitle: widget.appBarTitle,
+                      onComplete: widget.onComplete,
                     ),
               ),
             );
@@ -380,10 +390,14 @@ class _DirectDepositFormCameraViewState
     );
 
     try {
-      context.read<DocumentsCubit>().setDirectDepositForm(
-        pdfPath,
-        widget.directDepositForm.id,
-      );
+      if (widget.onComplete != null) {
+        widget.onComplete!(pdfPath);
+      } else {
+        context.read<DocumentsCubit>().setDirectDepositForm(
+          pdfPath,
+          widget.directDepositForm.id,
+        );
+      }
 
       if (mounted) {
         Navigator.pop(context);
@@ -543,7 +557,7 @@ class _DirectDepositFormCameraViewState
                     ),
                     const Spacer(),
                     Text(
-                      'Direct deposit form',
+                      widget.appBarTitle,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+import 'package:revun/app_pages/my_stays/payment/bank_deposit/extra_payment_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -37,6 +39,9 @@ class TransactionDetails extends StatelessWidget {
   final Widget? paidToWidget;
   final Widget? receivedByWidget;
   final Widget? paidByWidget;
+  final String? bankReceiptId;
+  final DateTime? postedAt;
+  final double? extraPaymentAmount;
 
   const TransactionDetails({
     super.key,
@@ -62,6 +67,9 @@ class TransactionDetails extends StatelessWidget {
     this.paidToWidget,
     this.receivedByWidget,
     this.paidByWidget,
+    this.bankReceiptId,
+    this.postedAt,
+    this.extraPaymentAmount,
   });
 
   static const Color _success = Color(0xFF5EA500);
@@ -169,16 +177,19 @@ class TransactionDetails extends StatelessWidget {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _statusBlock(),
-            _summarySection(),
-            if (showBreakdown) _breakdownSection(),
-            _timelineSection(),
-            42.verticalSpace,
-          ],
+      body: _ExtraPaymentTrigger(
+        extra: extraPaymentAmount,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _statusBlock(),
+              _summarySection(),
+              if (showBreakdown) _breakdownSection(),
+              _timelineSection(),
+              42.verticalSpace,
+            ],
+          ),
         ),
       ),
     );
@@ -336,6 +347,13 @@ class TransactionDetails extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        if (bankReceiptId != null)
+          _summaryRow(label: 'Bank receipt ID', value: bankReceiptId),
+        if (postedAt != null)
+          _summaryRow(
+            label: 'Posted',
+            value: DateFormat('MMM d, yyyy | hh:mm a').format(postedAt!),
           ),
         if (showPaymentMethod)
           _summaryRow(
@@ -637,4 +655,34 @@ class TransactionDetails extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ExtraPaymentTrigger extends StatefulWidget {
+  final double? extra;
+  final Widget child;
+
+  const _ExtraPaymentTrigger({required this.extra, required this.child});
+
+  @override
+  State<_ExtraPaymentTrigger> createState() => _ExtraPaymentTriggerState();
+}
+
+class _ExtraPaymentTriggerState extends State<_ExtraPaymentTrigger> {
+  bool _fired = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final extra = widget.extra;
+    if (extra != null && extra > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _fired) return;
+        _fired = true;
+        ExtraPaymentDialog.show(context, extra);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
