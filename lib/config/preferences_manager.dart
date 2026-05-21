@@ -27,6 +27,9 @@ class PreferencesKeys {
   // Shown on properties screen the first time it opens after a successful
   // tour scheduling, then cleared.
   static const String showSimilarListingsBanner = 'showSimilarListingsBanner';
+
+  static const String walletAgreementAccepted = 'walletAgreementAccepted';
+  static const String autoPayEnabled = 'autoPayEnabled';
 }
 
 class PreferencesManager {
