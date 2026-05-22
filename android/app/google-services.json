@@ -1,65 +1,42 @@
 {
   "project_info": {
-    "project_number": "1056605900496",
-    "project_id": "rypm-5225e",
-    "storage_bucket": "rypm-5225e.firebasestorage.app"
+    "project_number": "27768180970",
+    "project_id": "revun-ca043",
+    "storage_bucket": "revun-ca043.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1056605900496:android:8fab63edebce07abc618d5",
+        "mobilesdk_app_id": "1:27768180970:android:8b551b934232e37f0e0793",
         "android_client_info": {
           "package_name": "com.tenantapp.rypm"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1056605900496-70vdu9e894pv0nriqqru1mgpnpsgr1q3.apps.googleusercontent.com",
+          "client_id": "27768180970-j9helpdtcmpu5c7t8vhp7dgjkgpo0g6b.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.tenantapp.rypm",
-            "certificate_hash": "4a04f483a8386b7bd579f4a062f6f06466e3f6d5"
+            "certificate_hash": "96b15b5d891bf82a0ff902d2783a4e97ecef535a"
           }
         },
         {
-          "client_id": "1056605900496-e38hfrtno7epdprjk8qvvbdlurlgt3na.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.tenantapp.rypm",
-            "certificate_hash": "17ca97f4c61056ffa47f138f57a981f11f3936a2"
-          }
-        },
-        {
-          "client_id": "1056605900496-tf01sha6ngtsblfmvsud2o9ru5rusiqq.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.tenantapp.rypm",
-            "certificate_hash": "e498aeb49765d201ad7c6b331965ee1a1dbfda10"
-          }
-        },
-        {
-          "client_id": "1056605900496-ltt9jj9m22ks4lf019vcka0gheij0frs.apps.googleusercontent.com",
+          "client_id": "27768180970-kitf6saj7op41jp8od1mq28fjqjdtb1s.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCh1S-9uViVdIDmhoHbzO3QomdMhqhPBMs"
+          "current_key": "AIzaSyBcvuZBF63rSttBTkWu8yLa6jGw7-kHWyI"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "1056605900496-ltt9jj9m22ks4lf019vcka0gheij0frs.apps.googleusercontent.com",
+              "client_id": "27768180970-kitf6saj7op41jp8od1mq28fjqjdtb1s.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "1056605900496-9o7jvs5t4cf6ed0meqc453egtkuv5637.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.tenantapp.rypm"
-              }
             }
           ]
         }

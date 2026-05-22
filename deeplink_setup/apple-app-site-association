@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "8B3B7D36J6.com.tenantapp.rypm",
+        "paths": [
+          "/auth/magic-verify",
+          "/auth/magic-verify/*",
+          "/auth/magic-verify?*"
+        ]
+      }
+    ]
+  }
+}

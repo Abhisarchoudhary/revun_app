@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class PreferencesKeys {
   static const String accessToken = 'accessToken';
+  static const String preferredLanguage = 'preferredLanguage';
   static const String isUserFaceVerified = 'isUserFaceVerified';
   static const String recentSearch = 'recentSearch';
   static const String recentSearchPlaceId = 'recentSearchPlaceId';
@@ -77,4 +78,10 @@ class PreferencesManager {
 
   static String? getAccessToken() =>
       _preferences.getString(PreferencesKeys.accessToken);
+
+  static Future<bool> savePreferredLanguage(String code) =>
+      _preferences.setString(PreferencesKeys.preferredLanguage, code);
+
+  static String? getPreferredLanguage() =>
+      _preferences.getString(PreferencesKeys.preferredLanguage);
 }
