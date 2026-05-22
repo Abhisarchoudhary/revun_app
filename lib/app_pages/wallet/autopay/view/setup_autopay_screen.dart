@@ -18,7 +18,9 @@ class _PayItem {
 }
 
 class SetupAutoPayScreen extends StatefulWidget {
-  const SetupAutoPayScreen({super.key});
+  final VoidCallback? onComplete;
+
+  const SetupAutoPayScreen({super.key, this.onComplete});
 
   @override
   State<SetupAutoPayScreen> createState() => _SetupAutoPayScreenState();
@@ -202,6 +204,7 @@ class _SetupAutoPayScreenState extends State<SetupAutoPayScreen> {
                           type: _type,
                           selectedItemIds: _selected.toList(),
                           allSelected: _allSelected,
+                          onComplete: widget.onComplete,
                         ),
                   ),
                 );

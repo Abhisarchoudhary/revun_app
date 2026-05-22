@@ -768,20 +768,39 @@ class _TransactionViewState extends State<TransactionView> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          settings: const RouteSettings(name: _paymentFlowRoute),
-          builder:
-              (_) => PaymentScreen(
-                items: [
-                  PayableItem(
-                    id:
-                        "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
-                    label: tx.subtitle,
-                    originalAmount: tx.amount,
+          builder: (_) => TransactionDetails(
+            status: TxnDetailStatus.unpaid,
+            amount: tx.amount,
+            typeLabel: tx.subtitle,
+            postedAt: tx.time,
+            dueDate: tx.time.add(const Duration(days: 16)),
+            breakdown: [
+              BreakdownItem(label: tx.subtitle, amount: tx.amount * 0.72),
+            ],
+            payNowAmount: tx.amount,
+            billImagePath: 'assets/images/water_bill.png',
+            showPaymentMethod: false,
+            onPay: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  settings: const RouteSettings(name: _paymentFlowRoute),
+                  builder: (_) => PaymentScreen(
+                    items: [
+                      PayableItem(
+                        id:
+                            "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
+                        label: tx.subtitle,
+                        originalAmount: tx.amount,
+                      ),
+                    ],
+                    postedAt: tx.time,
+                    onComplete: _exitPaymentFlow,
                   ),
-                ],
-                postedAt: tx.time,
-                onComplete: _exitPaymentFlow,
-              ),
+                ),
+              );
+            },
+          ),
         ),
       );
       return;

@@ -8,7 +8,9 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class AutoPayIntroScreen extends StatelessWidget {
-  const AutoPayIntroScreen({super.key});
+  final VoidCallback? onComplete;
+
+  const AutoPayIntroScreen({super.key, this.onComplete});
 
   static const _zapIcon =
       '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -140,7 +142,9 @@ class AutoPayIntroScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const SetupAutoPayScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => SetupAutoPayScreen(onComplete: onComplete),
+                  ),
                 );
               },
             ),

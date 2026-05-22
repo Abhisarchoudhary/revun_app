@@ -1,20 +1,47 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
-class AutoPaySuccessScreen extends StatelessWidget {
+class AutoPaySuccessScreen extends StatefulWidget {
   final String message;
   final String submessage;
   final bool paidCurrentDues;
+  final VoidCallback? onComplete;
 
   const AutoPaySuccessScreen({
     super.key,
     required this.message,
     required this.submessage,
     this.paidCurrentDues = false,
+    this.onComplete,
   });
+
+  @override
+  State<AutoPaySuccessScreen> createState() => _AutoPaySuccessScreenState();
+}
+
+class _AutoPaySuccessScreenState extends State<AutoPaySuccessScreen> {
+  Timer? _redirectTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.onComplete != null) {
+      _redirectTimer = Timer(const Duration(milliseconds: 1800), () {
+        if (mounted) widget.onComplete!();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _redirectTimer?.cancel();
+    super.dispose();
+  }
 
   static const _checkIcon =
       '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +63,7 @@ class AutoPaySuccessScreen extends StatelessWidget {
               SvgPicture.string(_checkIcon, width: 48.w, height: 48.w),
               20.verticalSpace,
               Text(
-                message,
+                widget.message,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.bold(
                   const Color(0xFF5EA500),
@@ -45,7 +72,7 @@ class AutoPaySuccessScreen extends StatelessWidget {
               ),
               12.verticalSpace,
               Text(
-                submessage,
+                widget.submessage,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.regular16(const Color(0xFF5EA500)),
               ),

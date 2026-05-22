@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/loan/loan_dashboard_screen.dart';
 import 'package:revun/app_pages/my_investments/transactions/my_investments_tab.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_models.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
@@ -44,7 +45,7 @@ class _WalletPageState extends State<WalletPage>
 
   static const List<String> _bannerImages = [
     'assets/images/coming_soon_1.png',
-    'assets/images/coming_soon_2.png',
+    'assets/images/flex_loan.png',
   ];
 
   final List<_Due> _dues = const [
@@ -611,12 +612,29 @@ class _WalletPageState extends State<WalletPage>
       itemCount: _bannerImages.length,
       onPageChanged: (i) => setState(() => _bannerIndex = i),
       itemBuilder:
-          (_, i) => ClipRRect(
-            borderRadius: BorderRadius.circular(16.r),
-            child: Image.asset(
-              _bannerImages[i],
-              fit: BoxFit.cover,
-              width: double.infinity,
+          (_, i) => GestureDetector(
+            onTap: () {
+              if (i == 1) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:
+                        (_) => LoanDashboardScreen(
+                          leaseEndDate: DateTime.now().add(
+                            const Duration(days: 90),
+                          ),
+                        ),
+                  ),
+                );
+              }
+            },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16.r),
+              child: Image.asset(
+                _bannerImages[i],
+                fit: BoxFit.cover,
+                width: double.infinity,
+              ),
             ),
           ),
     ),
