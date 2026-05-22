@@ -3,13 +3,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/app_pages/loan/loan_dashboard_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/bank_deposit/extra_payment_dialog.dart';
+import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 enum TxnDetailStatus { paid, pending, unpaid }
+
+enum TxnTimelineVariant { standard, billPayment }
 
 class BreakdownItem {
   final String label;
@@ -42,6 +47,13 @@ class TransactionDetails extends StatelessWidget {
   final String? bankReceiptId;
   final DateTime? postedAt;
   final double? extraPaymentAmount;
+  final TxnTimelineVariant timelineVariant;
+  final DateTime? dueDate;
+  final double? payNowAmount;
+  final String? billImagePath;
+  final VoidCallback? onPay;
+  final double loanPromoMax;
+  final VoidCallback? onGetInstantLoan;
 
   const TransactionDetails({
     super.key,
@@ -70,6 +82,13 @@ class TransactionDetails extends StatelessWidget {
     this.bankReceiptId,
     this.postedAt,
     this.extraPaymentAmount,
+    this.timelineVariant = TxnTimelineVariant.standard,
+    this.dueDate,
+    this.payNowAmount,
+    this.billImagePath,
+    this.onPay,
+    this.loanPromoMax = 1750,
+    this.onGetInstantLoan,
   });
 
   static const Color _success = Color(0xFF5EA500);
@@ -179,17 +198,220 @@ class TransactionDetails extends StatelessWidget {
       ),
       body: _ExtraPaymentTrigger(
         extra: extraPaymentAmount,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        child:
+            status == TxnDetailStatus.unpaid
+                ? _unpaidBody(context)
+                : SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _statusBlock(),
+                      _summarySection(),
+                      if (showBreakdown) _breakdownSection(),
+                      _timelineSection(),
+                      42.verticalSpace,
+                    ],
+                  ),
+                ),
+      ),
+    );
+  }
+
+  Widget _unpaidBody(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _statusBlock(),
+                _unpaidSummary(),
+                _instantLoanPromo(context),
+                if (showBreakdown) _unpaidBreakdown(),
+                if (billImagePath != null) _billPreview(),
+                24.verticalSpace,
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
+          child: SafeArea(
+            top: false,
+            child: AppCommonButton(
+              width: double.infinity,
+              text: 'Pay',
+              onPressed: onPay ?? () {},
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _unpaidSummary() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
+          child: Text(
+            'Summary',
+            style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+          ),
+        ),
+        if (typeLabel != null)
+          _summaryRow(
+            label: 'Type',
+            valueWidget: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  typeLabel!,
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+                6.horizontalSpace,
+                Icon(
+                  Icons.info_outline,
+                  size: 18.w,
+                  color: AppColors.subTextColor,
+                ),
+              ],
+            ),
+          ),
+        if (showLeaseInfo) _summaryRow(label: 'Lease no.', value: leaseNo),
+        if (showLeaseInfo)
+          _summaryRow(
+            label: 'Reference ID',
+            valueWidget: GestureDetector(
+              onTap: () async {
+                await Clipboard.setData(ClipboardData(text: referenceId));
+                ShowAppMessage.showToast('Copied to clipboard');
+              },
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    referenceId,
+                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                  ),
+                  8.horizontalSpace,
+                  Icon(
+                    Icons.copy_outlined,
+                    size: 18.w,
+                    color: AppColors.primaryText,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        if (postedAt != null)
+          _summaryRow(
+            label: 'Posted',
+            value: DateFormat('MMM d, yyyy | hh:mm a').format(postedAt!),
+          ),
+        if (dueDate != null)
+          _summaryRow(
+            label: 'Due',
+            value: DateFormat('MMM d, yyyy | hh:mm a').format(dueDate!),
+          ),
+      ],
+    );
+  }
+
+  Widget _instantLoanPromo(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
+      child: GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder:
+                  (_) => LoanDashboardScreen(
+                    leaseEndDate: DateTime.now().add(const Duration(days: 90)),
+                  ),
+            ),
+          );
+        },
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16.r),
+          child: Image.asset(
+            'assets/images/flex_loan.png',
+            fit: BoxFit.cover,
+            width: getScreenWidth() - 32,
+            height: 177,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _unpaidBreakdown() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 12.h),
+          child: Text(
+            'Breakdown',
+            style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+          ),
+        ),
+        ...breakdown.map(
+          (b) => Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    b.label,
+                    style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                  ),
+                ),
+                Text(
+                  _money(b.amount),
+                  style: AppTextStyleSU.regular16(AppColors.primaryText),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Divider(height: 1, color: AppColors.fieldBorderColor),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+          child: Row(
             children: [
-              _statusBlock(),
-              _summarySection(),
-              if (showBreakdown) _breakdownSection(),
-              _timelineSection(),
-              42.verticalSpace,
+              Expanded(
+                child: Text(
+                  'Pay now',
+                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                ),
+              ),
+              Text(
+                _money(payNowAmount ?? amount),
+                style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+              ),
             ],
           ),
+        ),
+      ],
+    );
+  }
+
+  Widget _billPreview() {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12.r),
+        child: Image.asset(
+          billImagePath!,
+          width: double.infinity,
+          fit: BoxFit.cover,
         ),
       ),
     );
@@ -463,6 +685,9 @@ class TransactionDetails extends StatelessWidget {
   }
 
   Widget _timelineSection() {
+    if (timelineVariant == TxnTimelineVariant.billPayment) {
+      return _billPaymentTimelineSection();
+    }
     final paid = status == TxnDetailStatus.paid;
     final pending = status == TxnDetailStatus.pending;
     return Column(
@@ -655,6 +880,100 @@ class TransactionDetails extends StatelessWidget {
       ),
     );
   }
+
+  Widget _billPaymentTimelineSection() {
+    final initiated = postedAt ?? DateTime.now();
+    final initiatedTime = DateFormat('HH:mm').format(initiated);
+    final initiatedDate = DateFormat('MMM d').format(initiated);
+    final verifyTime = DateFormat(
+      'HH:mm',
+    ).format(initiated.add(const Duration(minutes: 12)));
+    final verifyDate = DateFormat('MMM d').format(initiated);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+          child: Text(
+            'Timeline',
+            style: AppTextStyleSU.semiBold20(AppColors.primaryText),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Container(
+            padding: EdgeInsets.all(12.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  left: 21.w,
+                  top: 22.h,
+                  bottom: 22.h,
+                  child: Container(width: 2, color: AppColors.primaryText),
+                ),
+                Column(
+                  children: [
+                    _timelineStep(
+                      icon: _billPaymentIconCard,
+                      title: 'Payment initiated',
+                      time: initiatedTime,
+                      date: initiatedDate,
+                      active: true,
+                      isCurrentlyActive: false,
+                      isLast: false,
+                    ),
+                    _timelineStep(
+                      icon: _billPaymentIconClock,
+                      title: 'Verifying',
+                      time: verifyTime,
+                      date: verifyDate,
+                      active: true,
+                      isCurrentlyActive: true,
+                      isLast: false,
+                    ),
+                    _timelineStep(
+                      icon: _billPaymentIconBill,
+                      title: 'Payment complete',
+                      time: 'TBD',
+                      date: 'TBD',
+                      active: false,
+                      isCurrentlyActive: false,
+                      isLast: true,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  static const String _billPaymentIconCard =
+      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="6" width="20" height="14" rx="2" stroke="#001D3D" stroke-width="2"/>
+<path d="M2 10H22" stroke="#001D3D" stroke-width="2"/>
+<path d="M6 16H10" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
+</svg>''';
+
+  static const String _billPaymentIconClock =
+      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/>
+<path d="M12 7V12L15 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg>''';
+
+  static const String _billPaymentIconBill =
+      '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 3 H17 A2 2 0 0 1 19 5 V21 L16 19 L13 21 L10 19 L7 21 L5 19 V5 A2 2 0 0 1 5 3 Z" stroke="#001D3D" stroke-width="1.5" fill="none"/>
+<path d="M9 10 L11 12 L15 8" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>''';
 }
 
 class _ExtraPaymentTrigger extends StatefulWidget {

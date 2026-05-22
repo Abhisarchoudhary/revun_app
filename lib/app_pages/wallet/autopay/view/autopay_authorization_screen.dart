@@ -14,12 +14,14 @@ class AutoPayAuthorizationScreen extends StatefulWidget {
   final AutoPayType type;
   final List<String> selectedItemIds;
   final bool allSelected;
+  final VoidCallback? onComplete;
 
   const AutoPayAuthorizationScreen({
     super.key,
     required this.type,
     required this.selectedItemIds,
     required this.allSelected,
+    this.onComplete,
   });
 
   @override
@@ -50,6 +52,20 @@ class _AutoPayAuthorizationScreenState
     if (!mounted) return;
     await PreferencesManager.setBool(PreferencesKeys.autoPayEnabled, true);
     if (!mounted) return;
+    if (widget.onComplete != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => AutoPaySuccessScreen(
+            message: 'AutoPay is set up',
+            submessage: 'Now sit back, and relax!',
+            paidCurrentDues: shouldPay == true,
+            onComplete: widget.onComplete,
+          ),
+        ),
+      );
+      return;
+    }
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
