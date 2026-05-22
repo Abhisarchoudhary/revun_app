@@ -1602,11 +1602,21 @@ abstract class AppPages {
         );
       default:
         final name = settings.name ?? '';
+        // On warm-start, Flutter's framework auto-pushes deep links through
+        // `onGenerateRoute` after stripping the scheme + host, so the name
+        // arrives as `/?token=...` or `/auth/magic-verify?token=...`.
+        // DeepLinkListener performs the real verification + navigation;
+        // here we just need to avoid the "under development" fallback so the
+        // user sees the splash UI for the brief moment before redirect.
+        final looksLikeStrippedDeepLink =
+            name.startsWith('/auth/magic-verify') ||
+                (name.startsWith('/?') && name.contains('token='));
         if (name.startsWith('http://') ||
             name.startsWith('https://') ||
-            name.startsWith('revun:')) {
+            name.startsWith('revun:') ||
+            looksLikeStrippedDeepLink) {
           return MaterialPageRoute(
-            builder: (_) => SplashView(),
+            builder: (_) => const SplashView(skipAuthCheck: true),
             settings: const RouteSettings(name: AppRoutes.splash),
           );
         }

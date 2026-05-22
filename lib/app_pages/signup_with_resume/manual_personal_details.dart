@@ -117,9 +117,18 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
         _agreementChecked.value;
   }
 
-  void _onAgreeAndContinue() {
+  Future<void> _onAgreeAndContinue() async {
     if (!_isFormValid()) return;
-    Navigator.pushNamed(context, AppRoutes.resumePersonalInfo);
+    final cubit = context.read<AuthCubit>();
+    cubit.onFirstNameChanged(_firstName.value.trim());
+    cubit.onLastNameChanged(_lastName.value.trim());
+    final result = await cubit.signUpApiCall();
+    if (!mounted) return;
+    if (result.success) {
+      Navigator.pushNamed(context, AppRoutes.resumePersonalInfo);
+    } else {
+      ShowAppMessage.showToast(result.message, type: ToastType.error);
+    }
   }
 
   Future<void> _onSendOtp() async {

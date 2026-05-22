@@ -36,6 +36,7 @@ Future<void> openEmailApp() async {
 Future<bool> _launchPackage(String packageName) async {
   final intent = AndroidIntent(
     action: 'android.intent.action.MAIN',
+    category: 'android.intent.category.LAUNCHER',
     package: packageName,
     flags: const <int>[_Flag.flagActivityNewTask],
   );

@@ -9,7 +9,12 @@ import 'package:revun/utils/navigation.dart';
 import '../../config/preferences_manager.dart';
 
 class SplashView extends StatefulWidget {
-  const SplashView({super.key});
+  const SplashView({super.key, this.skipAuthCheck = false});
+
+  /// When true, render the splash UI without running the auth check / auto
+  /// navigation. Used as a placeholder while a deep link is being verified,
+  /// so the splash auth flow doesn't race against [DeepLinkListener].
+  final bool skipAuthCheck;
 
   @override
   State<SplashView> createState() => _SplashViewState();
@@ -19,7 +24,9 @@ class _SplashViewState extends State<SplashView> {
   @override
   void initState() {
     super.initState();
-    _checkAuthAndNavigate();
+    if (!widget.skipAuthCheck) {
+      _checkAuthAndNavigate();
+    }
   }
 
   Future<void> _checkAuthAndNavigate() async {

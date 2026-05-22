@@ -49,9 +49,12 @@ class AuthCubit extends Cubit<AuthState> {
         lastName: state.lastName,
         email: state.email,
         countryCode: state.countryCode,
+        countryISOCode: state.countryISOCode,
         platform: Platform.isAndroid ? 'android' : 'ios',
         phoneNumber: formatPhoneNumber(state.phoneNumber),
         deviceToken: state.fcmToken,
+        termsAccepted: true,
+        preferredLanguage: PreferencesManager.getPreferredLanguage() ?? 'en',
       );
 
       debugPrint("Response state.firstName----- ${state.firstName}");
