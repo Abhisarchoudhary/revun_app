@@ -41,7 +41,7 @@ class BaseService {
       final Response response = await dio.get(url, queryParameters: queryParameters);
       return _handleResponse(response,isShowMessage: false);
     } on DioException catch(ex) {
-      return _handleError(ex, isShowMessage: false);
+      return _handleError(ex);
     }
   }
 
@@ -51,7 +51,7 @@ class BaseService {
       final Response response = await dio.post(url, data: data);
       return _handleResponse(response, isShowMessage: isShowMessage);
     } on DioException catch(ex) {
-      return _handleError(ex, isShowMessage: isShowMessage);
+      return _handleError(ex);
     }
   }
 
@@ -61,7 +61,7 @@ class BaseService {
       final Response response = await dio.patch(url, data: data);
       return _handleResponse(response, isShowMessage: isShowMessage);
     } on DioException catch(ex) {
-      return _handleError(ex, isShowMessage: isShowMessage);
+      return _handleError(ex);
     }
   }
 
@@ -86,7 +86,7 @@ class BaseService {
       );
       return _handleResponse(response, isShowMessage: isShowMessage);
     } on DioException catch (ex) {
-      return _handleError(ex, isShowMessage: isShowMessage);
+      return _handleError(ex);
     }
   }
 
@@ -110,7 +110,7 @@ class BaseService {
       );
       return _handleResponse(response, isShowMessage: isShowMessage);
     } on DioException catch (ex) {
-      return _handleError(ex, isShowMessage: isShowMessage);
+      return _handleError(ex);
     }
   }
 
@@ -121,7 +121,7 @@ class BaseService {
       final Response response = await dio.put(url, data: data);
       return _handleResponse(response, isShowMessage: isShowMessage);
     } on DioException catch(ex) {
-      return _handleError(ex, isShowMessage: isShowMessage);
+      return _handleError(ex);
     }
   }
 
@@ -144,31 +144,25 @@ class BaseService {
       }
       return responseData;
     } else {
-      if (isShowMessage) {
-        final errorMessage = responseData['message']?.toString() ?? 'Operation failed';
-        ShowAppMessage.showToast(errorMessage, type: ToastType.error);
-      }
+      final errorMessage = responseData['message']?.toString() ?? 'Operation failed';
+      ShowAppMessage.showToast(errorMessage, type: ToastType.error);
       return null;
     }
   }
 
-  Map<String, dynamic>? _handleError(DioException ex, {bool isShowMessage = true}) {
+  Map<String, dynamic>? _handleError(DioException ex) {
     if (ex.response != null) {
       final responseData = ex.response!.data;
-      if (isShowMessage) {
-        if (responseData is Map<String, dynamic> && responseData['message'] != null) {
-          ShowAppMessage.showToast(responseData['message'].toString(), type: ToastType.error);
-        } else {
-          ShowAppMessage.showToast('An error occurred', type: ToastType.error);
-        }
+      if (responseData is Map<String, dynamic> && responseData['message'] != null) {
+        ShowAppMessage.showToast(responseData['message'].toString(), type: ToastType.error);
+      } else {
+        ShowAppMessage.showToast('An error occurred', type: ToastType.error);
       }
-      return responseData is Map<String, dynamic> ? responseData : null;
+      return responseData;
     }
 
-    if (isShowMessage) {
-      String errorMessage = DioExceptionHandler.handleError(ex);
-      ShowAppMessage.showToast(errorMessage, type: ToastType.error);
-    }
+    String errorMessage = DioExceptionHandler.handleError(ex);
+    ShowAppMessage.showToast(errorMessage, type: ToastType.error);
     return null;
   }
 }
