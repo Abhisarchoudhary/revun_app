@@ -37,17 +37,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.27768180970-tm94ng25en02o7jh4bb39dt4jhvodcbo</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>com.tenantapp.rypm.magiclink</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>revun</string>
+				<string>com.googleusercontent.apps.1056605900496-9o7jvs5t4cf6ed0meqc453egtkuv5637</string>
 			</array>
 		</dict>
 	</array>
@@ -59,8 +49,6 @@
 	<array>
 		<string>http</string>
 		<string>https</string>
-		<string>mailto</string>
-		<string>message</string>
 	</array>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>This identifier will be used to sign in with Apple.</string>
