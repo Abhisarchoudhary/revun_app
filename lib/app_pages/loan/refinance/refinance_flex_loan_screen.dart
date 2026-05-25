@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:revun/app_pages/loan/loan_models.dart';
 import 'package:revun/app_pages/loan/refinance/refinance_success_screen.dart';
 import 'package:revun/app_pages/loan/refinance/widgets/swipe_to_refinance.dart';
+import 'package:revun/app_pages/loan/widgets/stop_marker_track_shape.dart';
 import 'package:revun/common_widget/common_appbar.dart';
-import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -150,6 +150,9 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
   }
 
   Widget _sliderRow() {
+    final stopFrac = ((widget.stopAmount - widget.minAmount) /
+            (widget.maxAmount - widget.minAmount))
+        .clamp(0.0, 1.0);
     return SliderTheme(
       data: SliderTheme.of(context).copyWith(
         activeTrackColor: AppColors.primaryText,
@@ -157,67 +160,39 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
         thumbColor: AppColors.primaryText,
         overlayColor: AppColors.primaryText.withValues(alpha: 0.12),
         trackHeight: 2,
+        trackShape: StopMarkerTrackShape(
+          stopFraction: stopFrac,
+          stopColor: const Color(0xFFEB1C26),
+          stopHeight: 10.h,
+          stopWidth: 2,
+        ),
       ),
-      child: LayoutBuilder(
-        builder: (ctx, c) {
-          const horizPad = 12.0;
-          final trackW = c.maxWidth - 130.w - horizPad * 2;
-          final range = widget.maxAmount - widget.minAmount;
-          final stopFrac =
-              range <= 0
-                  ? 0.0
-                  : ((widget.stopAmount - widget.minAmount) / range).clamp(
-                    0.0,
-                    1.0,
-                  );
-          final stopLeft = horizPad + trackW * stopFrac - 1;
-          return Row(
-            children: [
-              Expanded(
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Slider(
-                      padding: const EdgeInsets.symmetric(horizontal: 0),
-                      value: _amount,
-                      min: widget.minAmount,
-                      max: widget.maxAmount,
-                      onChanged: (v) => setState(() => _amount = v),
-                    ),
-                    Positioned(
-                      left: stopLeft,
-                      top: 0,
-                      bottom: 0,
-                      child: IgnorePointer(
-                        child: Center(
-                          child: Container(
-                            width: 2,
-                            height: 10.h,
-                            color: const Color(0xFFEB1C26),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              12.horizontalSpace,
-              Container(
-                width: 110.w,
-                height: 44.h,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF1F4F8),
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                child: Text(
-                  '\$ ${_amount.toStringAsFixed(0)}',
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                ),
-              ),
-            ],
-          );
-        },
+      child: Row(
+        children: [
+          Expanded(
+            child: Slider(
+              padding: const EdgeInsets.symmetric(horizontal: 0),
+              value: _amount,
+              min: widget.minAmount,
+              max: widget.maxAmount,
+              onChanged: (v) => setState(() => _amount = v),
+            ),
+          ),
+          12.horizontalSpace,
+          Container(
+            width: 110.w,
+            height: 44.h,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F4F8),
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Text(
+              '\$ ${_amount.toStringAsFixed(0)}',
+              style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+            ),
+          ),
+        ],
       ),
     );
   }
