@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/loan/loan_models.dart';
+import 'package:revun/app_pages/loan/refinance/refinance_flex_loan_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -265,7 +266,7 @@ class _ActiveLoanView extends StatelessWidget {
                   ),
                 ),
                 16.verticalSpace,
-                _refinanceButton(),
+                _refinanceButton(context),
                 24.verticalSpace,
                 _knowMoreLink(),
               ],
@@ -525,19 +526,31 @@ class _ActiveLoanView extends StatelessWidget {
     );
   }
 
-  Widget _refinanceButton() {
-    return Container(
-      width: double.infinity,
-      height: 50.h,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: const Color(0xFF9AA2B0), width: 1.5),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Text(
-        'Refinance',
-        style: AppTextStyleSU.semiBold18(const Color(0xFF9AA2B0)),
+  Widget _refinanceButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder:
+                (_) => RefinanceFlexLoanScreen(
+                  snapshot: CurrentLoanSnapshot.sample(),
+                ),
+          ),
+        );
+      },
+      child: Container(
+        width: double.infinity,
+        height: 50.h,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: AppColors.newPrimaryColor, width: 1.5),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Text(
+          'Refinance',
+          style: AppTextStyleSU.semiBold18(AppColors.newPrimaryColor),
+        ),
       ),
     );
   }
