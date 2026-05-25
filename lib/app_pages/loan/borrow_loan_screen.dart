@@ -8,6 +8,7 @@ import 'package:revun/app_pages/loan/active_loan_screen.dart';
 import 'package:revun/app_pages/loan/loan_dashboard_screen.dart';
 import 'package:revun/app_pages/loan/loan_learn_more_screen.dart';
 import 'package:revun/app_pages/loan/loan_models.dart';
+import 'package:revun/app_pages/loan/widgets/stop_marker_track_shape.dart';
 import 'package:revun/app_pages/wallet/autopay/view/autopay_intro_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
@@ -209,47 +210,24 @@ class _BorrowLoanScreenState extends State<BorrowLoanScreen> {
                     thumbColor: AppColors.primaryText,
                     overlayColor: AppColors.primaryText.withValues(alpha: 0.12),
                     trackHeight: 2,
-                  ),
-                  child: LayoutBuilder(
-                    builder: (ctx, c) {
-                      const horizPad = 64.0;
-                      final trackW = c.maxWidth - horizPad * 2;
-                      final range = _maxAmount - _minAmount;
-                      final stopFrac =
-                          range <= 0
+                    trackShape: StopMarkerTrackShape(
+                      stopFraction:
+                          (_maxAmount - _minAmount) <= 0
                               ? 0.0
-                              : ((_stopValue - _minAmount) / range).clamp(
-                                0.0,
-                                1.0,
-                              );
-                      final stopLeft = horizPad + trackW * stopFrac - 1;
-                      return Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Slider(
-                            padding: const EdgeInsets.symmetric(horizontal: 0),
-                            value: _amount,
-                            min: _minAmount,
-                            max: _maxAmount,
-                            onChanged: (v) => setState(() => _amount = v),
-                          ),
-                          Positioned(
-                            left: stopLeft,
-                            top: 0,
-                            bottom: 0,
-                            child: IgnorePointer(
-                              child: Center(
-                                child: Container(
-                                  width: 2,
-                                  height: 10.h,
-                                  color: const Color(0xFFEB1C26),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
+                              : ((_stopValue - _minAmount) /
+                                      (_maxAmount - _minAmount))
+                                  .clamp(0.0, 1.0),
+                      stopColor: const Color(0xFFEB1C26),
+                      stopHeight: 10.h,
+                      stopWidth: 2,
+                    ),
+                  ),
+                  child: Slider(
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    value: _amount,
+                    min: _minAmount,
+                    max: _maxAmount,
+                    onChanged: (v) => setState(() => _amount = v),
                   ),
                 ),
               ),
