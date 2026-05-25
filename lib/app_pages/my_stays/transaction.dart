@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/payment/payment_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -747,7 +748,8 @@ class _TransactionViewState extends State<TransactionView> {
     Navigator.of(context).popUntil(
       (route) =>
           route.settings.name == OfferReservationView.name ||
-          route.settings.name == CurrentStayView.name,
+          route.settings.name == CurrentStayView.name ||
+          route.settings.name == AppRoutes.walletPage,
     );
     Navigator.push(
       context,
@@ -768,39 +770,41 @@ class _TransactionViewState extends State<TransactionView> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => TransactionDetails(
-            status: TxnDetailStatus.unpaid,
-            amount: tx.amount,
-            typeLabel: tx.subtitle,
-            postedAt: tx.time,
-            dueDate: tx.time.add(const Duration(days: 16)),
-            breakdown: [
-              BreakdownItem(label: tx.subtitle, amount: tx.amount * 0.72),
-            ],
-            payNowAmount: tx.amount,
-            billImagePath: 'assets/images/water_bill.png',
-            showPaymentMethod: false,
-            onPay: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  settings: const RouteSettings(name: _paymentFlowRoute),
-                  builder: (_) => PaymentScreen(
-                    items: [
-                      PayableItem(
-                        id:
-                            "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
-                        label: tx.subtitle,
-                        originalAmount: tx.amount,
-                      ),
-                    ],
-                    postedAt: tx.time,
-                    onComplete: _exitPaymentFlow,
-                  ),
-                ),
-              );
-            },
-          ),
+          builder:
+              (_) => TransactionDetails(
+                status: TxnDetailStatus.unpaid,
+                amount: tx.amount,
+                typeLabel: tx.subtitle,
+                postedAt: tx.time,
+                dueDate: tx.time.add(const Duration(days: 16)),
+                breakdown: [
+                  BreakdownItem(label: tx.subtitle, amount: tx.amount * 0.72),
+                ],
+                payNowAmount: tx.amount,
+                billImagePath: 'assets/images/water_bill.png',
+                showPaymentMethod: false,
+                onPay: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      settings: const RouteSettings(name: _paymentFlowRoute),
+                      builder:
+                          (_) => PaymentScreen(
+                            items: [
+                              PayableItem(
+                                id:
+                                    "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
+                                label: tx.subtitle,
+                                originalAmount: tx.amount,
+                              ),
+                            ],
+                            postedAt: tx.time,
+                            onComplete: _exitPaymentFlow,
+                          ),
+                    ),
+                  );
+                },
+              ),
         ),
       );
       return;
@@ -901,14 +905,12 @@ class TxFilterDialogState extends State<TxFilterDialog> {
     _from = widget.initial.from;
     _till = widget.initial.till;
     _minController = TextEditingController(
-      text: widget.initial.min == null
-          ? ''
-          : _formatAmount(widget.initial.min!),
+      text:
+          widget.initial.min == null ? '' : _formatAmount(widget.initial.min!),
     );
     _maxController = TextEditingController(
-      text: widget.initial.max == null
-          ? ''
-          : _formatAmount(widget.initial.max!),
+      text:
+          widget.initial.max == null ? '' : _formatAmount(widget.initial.max!),
     );
     _hideAutoPay = widget.initial.hideAutoPay;
   }
@@ -1046,11 +1048,17 @@ class TxFilterDialogState extends State<TxFilterDialog> {
               child: Row(
                 children: [
                   Expanded(
-                    child: _amountField(label: 'Min', controller: _minController),
+                    child: _amountField(
+                      label: 'Min',
+                      controller: _minController,
+                    ),
                   ),
                   15.horizontalSpace,
                   Expanded(
-                    child: _amountField(label: 'Max', controller: _maxController),
+                    child: _amountField(
+                      label: 'Max',
+                      controller: _maxController,
+                    ),
                   ),
                 ],
               ),
@@ -1098,24 +1106,27 @@ class TxFilterDialogState extends State<TxFilterDialog> {
                         width: 20.w,
                         height: 20.w,
                         decoration: BoxDecoration(
-                          color: _hideAutoPay
-                              ? AppColors.primaryText
-                              : Colors.white,
+                          color:
+                              _hideAutoPay
+                                  ? AppColors.primaryText
+                                  : Colors.white,
                           border: Border.all(
-                            color: _hideAutoPay
-                                ? AppColors.primaryText
-                                : AppColors.fieldBorderColor,
+                            color:
+                                _hideAutoPay
+                                    ? AppColors.primaryText
+                                    : AppColors.fieldBorderColor,
                             width: 1.5,
                           ),
                           borderRadius: BorderRadius.circular(3.r),
                         ),
-                        child: _hideAutoPay
-                            ? Icon(
-                                Icons.check,
-                                size: 14.w,
-                                color: Colors.white,
-                              )
-                            : null,
+                        child:
+                            _hideAutoPay
+                                ? Icon(
+                                  Icons.check,
+                                  size: 14.w,
+                                  color: Colors.white,
+                                )
+                                : null,
                       ),
                       8.horizontalSpace,
                       Expanded(

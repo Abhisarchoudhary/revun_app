@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:revun/app_pages/chat/widgets/video_call/video_call_screen.dart';
 import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/platform_helper.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
 import 'incoming_call_state.dart';
@@ -19,6 +20,13 @@ class IncomingCallCubit extends Cubit<IncomingCallState> {
 
   /// Start listening for incoming calls from StreamVideo
   void startListening(StreamVideo videoClient) {
+    if (isIosSimulator) {
+      log(
+        'IncomingCallCubit: Skipped on iOS simulator '
+        '(StreamWebRTC framework incompatible with x86_64 Rosetta sim).',
+      );
+      return;
+    }
     _incomingCallSubscription?.cancel();
     _incomingCallSubscription = videoClient.state.incomingCall.listen(
       _handleIncomingCall,
