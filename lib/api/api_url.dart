@@ -52,6 +52,7 @@ class ApiUrl {
   static var magicLinkVerifyUrl = "/auth/magic-link/verify";
   static var me = "/auth/me";
   static var profilePhotoUrl = "/auth/profile-photo";
+  static var jobseekerResumeUrl = "/auth/jobseeker/resume";
 
   /// -------------------------  Authentication -------------------------
 

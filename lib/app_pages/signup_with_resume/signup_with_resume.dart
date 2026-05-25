@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -23,6 +27,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
   final ValueNotifier<_ResumeState> _state = ValueNotifier(_ResumeState.idle);
   final ValueNotifier<double> _progress = ValueNotifier(0.0);
   final ValueNotifier<bool> _termsAccepted = ValueNotifier(false);
+  final ValueNotifier<bool> _isUploading = ValueNotifier(false);
 
   String _fileName = '';
 
@@ -31,6 +36,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     _state.dispose();
     _progress.dispose();
     _termsAccepted.dispose();
+    _isUploading.dispose();
     super.dispose();
   }
 
@@ -40,9 +46,28 @@ class _SignupWithResumeState extends State<SignupWithResume> {
       allowedExtensions: ['pdf', 'docx', 'doc'],
     );
 
-    if (result != null && result.files.isNotEmpty) {
-      _fileName = result.files.first.name;
-      _state.value = _ResumeState.uploaded;
+    if (result == null || result.files.isEmpty) return;
+
+    final picked = result.files.first;
+    final path = picked.path;
+    if (path == null) {
+      ShowAppMessage.showToast(
+        'Could not read the selected file.',
+        type: ToastType.error,
+      );
+      return;
+    }
+
+    _isUploading.value = true;
+    try {
+      final response = await AuthServices.uploadJobseekerResume(File(path));
+      if (response != null &&
+          (response['status'] == true || response['success'] == true)) {
+        _fileName = picked.name;
+        _state.value = _ResumeState.uploaded;
+      }
+    } finally {
+      _isUploading.value = false;
     }
   }
 
@@ -222,27 +247,42 @@ class _SignupWithResumeState extends State<SignupWithResume> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(title: ""),
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      20.verticalSpace,
-                      _buildTitle(),
-                      32.verticalSpace,
-                      _buildProgressSection(),
-                      32.verticalSpace,
-                      _buildCardSection(),
-                    ],
+            Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          20.verticalSpace,
+                          _buildTitle(),
+                          32.verticalSpace,
+                          _buildProgressSection(),
+                          32.verticalSpace,
+                          _buildCardSection(),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                _buildBottomCTA(),
+              ],
             ),
-            _buildBottomCTA(),
+            ValueListenableBuilder<bool>(
+              valueListenable: _isUploading,
+              builder: (_, uploading, __) {
+                if (!uploading) return const SizedBox.shrink();
+                return Container(
+                  color: Colors.black.withValues(alpha: 0.2),
+                  alignment: Alignment.center,
+                  child: const CircularProgressIndicator(),
+                );
+              },
+            ),
           ],
         ),
       ),

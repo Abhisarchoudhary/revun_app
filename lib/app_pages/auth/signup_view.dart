@@ -228,7 +228,7 @@ class _SignUpViewState extends State<SignUpView> {
 
         bool isVerified = hasAgreement && hasVerification && hasName;
 
-        return  SafeArea(child: Scaffold(
+        return  Scaffold(
           appBar: AppBarCommon(
             assetPath: ImagePath.backThemeIcon,
             iconHeight: 40,
@@ -359,11 +359,11 @@ class _SignUpViewState extends State<SignUpView> {
                       );
                       return;
                     }
-
+        
                     final authService = SocialAuthService();
                     await FirebaseMessaging.instance.getAPNSToken();
                     final fcmToken = await authService.getFCMToken();
-
+        
                     context.read<AuthCubit>().setFCMToken(fcmToken ?? '');
                     final result =
                         await context.read<AuthCubit>().signUpApiCall();
@@ -526,7 +526,7 @@ class _SignUpViewState extends State<SignUpView> {
                           },
                         ),
                       ),
-
+        
                       16.verticalSpace,
                       Text(
                         'Last name (as per ID)',
@@ -583,7 +583,7 @@ class _SignUpViewState extends State<SignUpView> {
                         ).copyWith(letterSpacing: 0.32),
                       ),
                       8.verticalSpace,
-
+        
                       Builder(
                         builder: (context) {
                           bool checkIgnorePointer() {
@@ -611,7 +611,7 @@ class _SignUpViewState extends State<SignUpView> {
                             }
                             return false;
                           }
-
+        
                           // <<<<<<< auth_ui
                           return IgnorePointer(
                             ignoring: checkIgnorePointer(),
@@ -818,7 +818,7 @@ class _SignUpViewState extends State<SignUpView> {
                                                   TextEditingController(
                                                     text: '',
                                                   );
-
+        
                                               final result = await context
                                                   .read<AuthCubit>()
                                                   .sendOtpApiCall(
@@ -881,9 +881,9 @@ class _SignUpViewState extends State<SignUpView> {
                           );
                         },
                       ),
-
+        
                       4.verticalSpace,
-
+        
                       Visibility(
                         visible:
                             !state.isSendOtpClickedMobile &&
@@ -897,7 +897,7 @@ class _SignUpViewState extends State<SignUpView> {
                           ).copyWith(letterSpacing: 0.38),
                         ),
                       ),
-
+        
                       Visibility(
                         visible:
                             (state
@@ -907,7 +907,7 @@ class _SignUpViewState extends State<SignUpView> {
                             (state.isSendOtpClickedMobile &&
                                 signUpModel?.authType ==
                                     AuthType.googleSignup.name),
-
+        
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -939,7 +939,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 hintStyle: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                 ),
-
+        
                                 onChanged: (value) {
                                   // backend should receive digits only
                                   final otp = value.replaceAll(" ", "");
@@ -1011,7 +1011,7 @@ class _SignUpViewState extends State<SignUpView> {
                 ),
             ],
           ),
-         ) );
+         );
       },
     );
   }
