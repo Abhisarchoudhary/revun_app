@@ -48,8 +48,6 @@ class ApiUrl {
   static var socialLoginUrl = "/auth/social-login";
   static var createPasswordUrl = "/auth/create-password";
   static var emailPasswordLoginUrl = "/auth/login/email-password";
-  static var magicLinkRequestUrl = "/auth/magic-link/request";
-  static var magicLinkVerifyUrl = "/auth/magic-link/verify";
   static var me = "/auth/me";
   static var profilePhotoUrl = "/auth/profile-photo";
   static var jobseekerResumeUrl = "/auth/jobseeker/resume";
@@ -133,14 +131,6 @@ class ApiUrl {
 
   /// Change password
   static String get changePasswordUrl => '/tenant-account/change-password';
-
-  /// Forgot password
-  static String get forgotPasswordSendOtpUrl =>
-      '/tenant-account/forgot-password/send-otp';
-  static String get forgotPasswordVerifyOtpUrl =>
-      '/tenant-account/forgot-password/verify-otp';
-  static String get forgotPasswordResetUrl =>
-      '/tenant-account/forgot-password/reset';
 
   /// Export my data (date range + include profile, documents, etc.)
   static String get myDataExportUrl => '/tenants/my-data/export';

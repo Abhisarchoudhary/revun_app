@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
-import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -21,47 +20,31 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
   final List languageList = [
     {
       "language": "English",
-      "code": "en",
       "icon": ImagePath.englishLanguageIcon,
     },
     {
       "language": "Spanish",
-      "code": "es",
       "icon": ImagePath.spanishLanguageIcon,
     },
     {
       "language": "French",
-      "code": "fr",
       "icon": ImagePath.frenchLanguageIcon,
     },
     {
       "language": "German",
-      "code": "de",
       "icon": ImagePath.germanLanguageIcon,
     },
     {
       "language": "Chinese",
-      "code": "zh",
       "icon": ImagePath.chineseLanguageIcon,
     },
     {
       "language": "Japanese",
-      "code": "ja",
       "icon": ImagePath.japaneseLanguageIcon,
     },
   ];
 
   int? selectedLanguageIndex;
-
-  @override
-  void initState() {
-    super.initState();
-    final saved = PreferencesManager.getPreferredLanguage();
-    if (saved != null) {
-      final idx = languageList.indexWhere((e) => e['code'] == saved);
-      if (idx != -1) selectedLanguageIndex = idx;
-    }
-  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -73,14 +56,7 @@ class _ChooseLanguageViewState extends State<ChooseLanguageView> {
             child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.h),
           child: AppCommonButton(text: "Save",
-              onPressed: () async {
-                if (selectedLanguageIndex != null) {
-                  await PreferencesManager.savePreferredLanguage(
-                    languageList[selectedLanguageIndex!]['code'],
-                  );
-                }
-                NavigationService.goBack();
-              },
+              onPressed: () => NavigationService.goBack,
           backgroundColor: AppColors.newPrimaryColor,),
           ),
         ),

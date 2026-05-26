@@ -50,16 +50,16 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-      apiKey: "AIzaSyBcvuZBF63rSttBTkWu8yLa6jGw7-kHWyI",
-      appId: "1:27768180970:android:8b551b934232e37f0e0793",
-      messagingSenderId: "27768180970",
-      projectId: "revun-ca043",
-      storageBucket: "revun-ca043.firebasestorage.app");
+      apiKey: "AIzaSyCh1S-9uViVdIDmhoHbzO3QomdMhqhPBMs",
+      appId: "1:1056605900496:android:8fab63edebce07abc618d5",
+      messagingSenderId: "1056605900496",
+      projectId: "rypm-5225e",
+      storageBucket: "rypm-5225e.firebasestorage.app");
 
   static const FirebaseOptions ios = FirebaseOptions(
-      apiKey: "AIzaSyAQQsJEFek_AdyQKc-A1LzpWnaoCe2fkLw",
-      appId: "1:27768180970:ios:8a3f06fd397ef75b0e0793",
-      messagingSenderId: "27768180970",
-      projectId: "revun-ca043",
-      storageBucket: "revun-ca043.firebasestorage.app",);
+      apiKey: "AIzaSyA9efJ2Q3a9A21tbB_WOYwglWaxOq7vJJQ",
+      appId: "1:1056605900496:ios:05e71a281143c125c618d5",
+      messagingSenderId: "1056605900496",
+      projectId: "rypm-5225e",
+      storageBucket: "rypm-5225e.firebasestorage.app",);
 }

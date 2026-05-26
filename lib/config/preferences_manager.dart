@@ -2,7 +2,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class PreferencesKeys {
   static const String accessToken = 'accessToken';
-  static const String preferredLanguage = 'preferredLanguage';
   static const String isUserFaceVerified = 'isUserFaceVerified';
   static const String recentSearch = 'recentSearch';
   static const String recentSearchPlaceId = 'recentSearchPlaceId';
@@ -28,6 +27,9 @@ class PreferencesKeys {
   // Shown on properties screen the first time it opens after a successful
   // tour scheduling, then cleared.
   static const String showSimilarListingsBanner = 'showSimilarListingsBanner';
+
+  static const String walletAgreementAccepted = 'walletAgreementAccepted';
+  static const String autoPayEnabled = 'autoPayEnabled';
 }
 
 class PreferencesManager {
@@ -75,10 +77,4 @@ class PreferencesManager {
 
   static String? getAccessToken() =>
       _preferences.getString(PreferencesKeys.accessToken);
-
-  static Future<bool> savePreferredLanguage(String code) =>
-      _preferences.setString(PreferencesKeys.preferredLanguage, code);
-
-  static String? getPreferredLanguage() =>
-      _preferences.getString(PreferencesKeys.preferredLanguage);
 }

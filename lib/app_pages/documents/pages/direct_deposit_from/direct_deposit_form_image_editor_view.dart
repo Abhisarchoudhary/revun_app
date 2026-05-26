@@ -29,12 +29,16 @@ class DirectDepositFormImageEditorView extends StatefulWidget {
     this.width,
     this.image,
     required this.directDepositForm,
+    this.appBarTitle = 'Direct deposit form',
+    this.onComplete,
   });
   final String? imagePath;
   final Image? image;
   final int? height;
   final int? width;
   final DirectDepositForm directDepositForm;
+  final String appBarTitle;
+  final void Function(String path)? onComplete;
 
   @override
   State<DirectDepositFormImageEditorView> createState() =>
@@ -82,37 +86,45 @@ class _DirectDepositFormImageEditorViewState
         file.writeAsBytesSync(byteData.buffer.asUint8List());
       }
 
-      // Save to state first
-      context.read<DocumentsCubit>().setDirectDepositForm(
-        file.path,
-        widget.directDepositForm.id,
-      );
-
-      // Determine the subType for direct deposit form
-      String subType = 'direct_deposit_form';
-
-      // Upload the image immediately without showing dialog
-      bool uploadSuccess = await context
-          .read<DocumentsCubit>()
-          .uploadSingleDocument(
-            context: context,
-            filePath: file.path,
-            type: 'Direct_Deposit_Form',
-            subType: subType,
-            showDialog: false, // Don't show dialog
-          );
-
-      if (uploadSuccess) {
-        // Show success message
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Direct deposit form uploaded successfully!'),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 2),
-          ),
+      if (widget.onComplete != null) {
+        widget.onComplete!(file.path);
+        if (mounted) {
+          Navigator.pop(context);
+          Navigator.pop(context);
+        }
+      } else {
+        // Save to state first
+        context.read<DocumentsCubit>().setDirectDepositForm(
+          file.path,
+          widget.directDepositForm.id,
         );
-        Navigator.pop(context);
-        Navigator.pop(context);
+
+        // Determine the subType for direct deposit form
+        String subType = 'direct_deposit_form';
+
+        // Upload the image immediately without showing dialog
+        bool uploadSuccess = await context
+            .read<DocumentsCubit>()
+            .uploadSingleDocument(
+              context: context,
+              filePath: file.path,
+              type: 'Direct_Deposit_Form',
+              subType: subType,
+              showDialog: false, // Don't show dialog
+            );
+
+        if (uploadSuccess) {
+          // Show success message
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Direct deposit form uploaded successfully!'),
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 2),
+            ),
+          );
+          Navigator.pop(context);
+          Navigator.pop(context);
+        }
       }
     } catch (e) {
       // Show error dialog
@@ -146,7 +158,7 @@ class _DirectDepositFormImageEditorViewState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Direct deposit form",
+        title: widget.appBarTitle,
         leading: InkWell(
           onTap: () {
             NavigationService.goBack;

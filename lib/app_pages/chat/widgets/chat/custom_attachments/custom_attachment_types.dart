@@ -9,6 +9,7 @@ class CustomAttachmentTypes {
       'location'; // Standard location type as per Stream docs
   static const String media = 'custom_media';
   static const String documents = 'custom_documents';
+  static const String fundRequest = 'custom_fund_request';
 }
 
 /// Helper class to create custom attachments
@@ -128,6 +129,45 @@ class CustomAttachmentBuilder {
         if (documentUrl != null) 'document_url': documentUrl,
         if (fileSizeBytes != null) 'file_size_bytes': fileSizeBytes,
         if (previewUrl != null) 'preview_url': previewUrl,
+      },
+    );
+  }
+
+  /// Create a fund-request attachment
+  static Attachment createFundRequestAttachment({
+    required double amount,
+    required String status,
+    required String recipientName,
+    String? reason,
+    String? recipientAvatarUrl,
+    DateTime? postedAt,
+    DateTime? repayBy,
+    DateTime? declinedAt,
+    double? repaidAmount,
+    String? referenceId,
+    String? requestedByName,
+    String? requestedByAvatarUrl,
+    bool autoPay = false,
+  }) {
+    return Attachment(
+      type: CustomAttachmentTypes.fundRequest,
+      uploadState: const UploadState.success(),
+      extraData: {
+        'amount': amount,
+        'status': status,
+        'recipient_name': recipientName,
+        if (reason != null) 'reason': reason,
+        if (recipientAvatarUrl != null)
+          'recipient_avatar_url': recipientAvatarUrl,
+        'posted_at': (postedAt ?? DateTime.now()).toIso8601String(),
+        if (repayBy != null) 'repay_by': repayBy.toIso8601String(),
+        if (declinedAt != null) 'declined_at': declinedAt.toIso8601String(),
+        if (repaidAmount != null) 'repaid_amount': repaidAmount,
+        if (referenceId != null) 'reference_id': referenceId,
+        if (requestedByName != null) 'requested_by_name': requestedByName,
+        if (requestedByAvatarUrl != null)
+          'requested_by_avatar_url': requestedByAvatarUrl,
+        'auto_pay': autoPay,
       },
     );
   }

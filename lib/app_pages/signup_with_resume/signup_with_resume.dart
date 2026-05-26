@@ -10,7 +10,6 @@ import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 ///Created by Lovepreet Singh on 14/04/26
 
@@ -69,120 +68,6 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     } finally {
       _isUploading.value = false;
     }
-  }
-
-  Future<void> _openExternalDrive({
-    required String appUri,
-    required String webUri,
-  }) async {
-    final appUrl = Uri.parse(appUri);
-    if (await canLaunchUrl(appUrl)) {
-      await launchUrl(appUrl, mode: LaunchMode.externalApplication);
-      return;
-    }
-    await launchUrl(
-      Uri.parse(webUri),
-      mode: LaunchMode.externalApplication,
-    );
-  }
-
-  Future<void> _showChooseFileSheet() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.white,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          top: false,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40.w,
-                    height: 4.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.disableButtonColor,
-                      borderRadius: BorderRadius.circular(4.r),
-                    ),
-                  ),
-                ),
-                24.verticalSpace,
-                Text(
-                  'Choose a file',
-                  style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
-                ),
-                20.verticalSpace,
-                Row(
-                  children: [
-                    _buildFileSourceOption(
-                      assetPath: 'assets/svg_icons/one_drive.svg',
-                      label: 'One Drive',
-                      onTap: () {
-                        Navigator.of(sheetContext).pop();
-                        _openExternalDrive(
-                          appUri: 'ms-onedrive://',
-                          webUri: 'https://onedrive.live.com/',
-                        );
-                      },
-                    ),
-                    24.horizontalSpace,
-                    _buildFileSourceOption(
-                      assetPath: 'assets/svg_icons/google_drive.svg',
-                      label: 'Google Drive',
-                      onTap: () {
-                        Navigator.of(sheetContext).pop();
-                        _openExternalDrive(
-                          appUri: 'googledrive://',
-                          webUri: 'https://drive.google.com/',
-                        );
-                      },
-                    ),
-                    24.horizontalSpace,
-                    _buildFileSourceOption(
-                      assetPath: 'assets/svg_icons/my_files.svg',
-                      label: 'My Files',
-                      onTap: () {
-                        Navigator.of(sheetContext).pop();
-                        _pickFile();
-                      },
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildFileSourceOption({
-    required String assetPath,
-    required String label,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SvgPicture.asset(assetPath, width: 50.w, height: 50.w),
-          8.verticalSpace,
-          Text(
-            label,
-            style: AppTextStyleSU.regular14(AppColors.primaryColor),
-          ),
-        ],
-      ),
-    );
   }
 
   void _removeFile() {
@@ -499,7 +384,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
 
   Widget _buildUploadCard() {
     return GestureDetector(
-      onTap: _showChooseFileSheet,
+      onTap: _pickFile,
       child: Container(
         width: double.infinity,
         height: 204.h,
