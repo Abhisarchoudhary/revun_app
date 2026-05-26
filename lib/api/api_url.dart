@@ -68,6 +68,8 @@ class ApiUrl {
 
   static String updateTour(String propertyId) =>
       '/tour-scheduling/scheduled/$propertyId';
+  static String tourInvitesUrl(String tourId) =>
+      '/tour-scheduling/scheduled/$tourId/invites';
   static var getIntroductoryDetails = "/account-information/";
 
   static var introductoryVideo = "/account-information/introductory-video";
@@ -140,4 +142,7 @@ class ApiUrl {
 
   /// -------------------------  Public Tenants (for dispute "disputed against") -------------------------
   static String get publicTenantsUrl => '/auth/public/tenants';
+
+  /// -------------------------  Tenants (search) -------------------------
+  static String get tenantsUrl => '/tenants';
 }

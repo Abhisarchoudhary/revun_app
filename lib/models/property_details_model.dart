@@ -116,6 +116,18 @@ class PropertyDetailsData {
   bool? liked;
   AttachmentCounts? attachmentCounts;
   dynamic tourScheduled;
+  String? description;
+  String? bathroomDetail;
+  num? daysOnMarket;
+  DateTime? listingStartDate;
+  String? buildingMgmt;
+  String? buildingAge;
+  num? totalRooms;
+  String? cooling;
+  String? heatingType;
+  String? garage;
+  num? totalParking;
+  String? buildingId;
 
   PropertyDetailsData({
     this.id,
@@ -182,6 +194,18 @@ class PropertyDetailsData {
     this.liked,
     this.attachmentCounts,
     this.tourScheduled,
+    this.description,
+    this.bathroomDetail,
+    this.daysOnMarket,
+    this.listingStartDate,
+    this.buildingMgmt,
+    this.buildingAge,
+    this.totalRooms,
+    this.cooling,
+    this.heatingType,
+    this.garage,
+    this.totalParking,
+    this.buildingId,
   });
 
   factory PropertyDetailsData.fromJson(Map<String, dynamic> json) => PropertyDetailsData(
@@ -249,6 +273,18 @@ class PropertyDetailsData {
     liked: json["liked"],
     attachmentCounts: json["attachment_counts"] == null ? null : AttachmentCounts.fromJson(json["attachment_counts"]),
     tourScheduled: json["tour_scheduled"],
+    description: json["description"]?.toString(),
+    bathroomDetail: json["bathroom_detail"]?.toString(),
+    daysOnMarket: json["days_on_market"] is num ? json["days_on_market"] as num : null,
+    listingStartDate: json["listing_start_date"] == null ? null : DateTime.tryParse(json["listing_start_date"].toString()),
+    buildingMgmt: json["building_mgmt"]?.toString(),
+    buildingAge: json["building_age"]?.toString(),
+    totalRooms: json["total_rooms"] is num ? json["total_rooms"] as num : null,
+    cooling: json["cooling"]?.toString(),
+    heatingType: json["heating_type"]?.toString(),
+    garage: json["garage"]?.toString(),
+    totalParking: json["total_parking"] is num ? json["total_parking"] as num : null,
+    buildingId: json["building_id"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -316,6 +352,18 @@ class PropertyDetailsData {
     "liked": liked,
     "attachment_counts": attachmentCounts?.toJson(),
     "tour_scheduled": tourScheduled,
+    "description": description,
+    "bathroom_detail": bathroomDetail,
+    "days_on_market": daysOnMarket,
+    "listing_start_date": listingStartDate?.toIso8601String(),
+    "building_mgmt": buildingMgmt,
+    "building_age": buildingAge,
+    "total_rooms": totalRooms,
+    "cooling": cooling,
+    "heating_type": heatingType,
+    "garage": garage,
+    "total_parking": totalParking,
+    "building_id": buildingId,
   };
 
   // PropertyDetailsData copyWith method
@@ -543,8 +591,8 @@ class PropertyDetails2 {
   String? buildingName;
   String? buildingManagedBy;
   String? yearBuilt;
-  String? centralHvac;
-  String? heatingAcUnit;
+  dynamic centralHvac;
+  dynamic heatingAcUnit;
   bool? cabanas;
   bool? firePit;
   bool? jacuzzi;
