@@ -179,7 +179,6 @@ abstract class AppRoutes {
   static const propertyStepTwo = '/property_step_two';
   static const addLocationView = '/add_location_view';
 
-  static const govtIdIntroView = '/govt_id_intro_view';
   static const govtIdSelectionView = '/govt_id_selection_view';
   static const tourDetailsView = '/tour_details_view';
   static const immigrationPage = '/immigration_page';

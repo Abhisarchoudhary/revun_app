@@ -295,17 +295,22 @@ class BankDetailsCubit extends Cubit<BankDetailsState> {
       String? directDepositFormValue;
 
       if (file != null) {
-        // Compress and convert new file to base64
-        final compressedBytes = await FlutterImageCompress.compressWithFile(
-          file.path,
-          quality: 25,
-          minWidth: 600,
-          minHeight: 600,
-        );
-
-        if (compressedBytes != null) {
-          final base64String = base64Encode(compressedBytes);
-          directDepositFormValue = "data:image/jpeg;base64,$base64String";
+        final isPdf = file.path.toLowerCase().endsWith('.pdf');
+        if (isPdf) {
+          final bytes = await file.readAsBytes();
+          final base64String = base64Encode(bytes);
+          directDepositFormValue = "data:application/pdf;base64,$base64String";
+        } else {
+          final compressedBytes = await FlutterImageCompress.compressWithFile(
+            file.path,
+            quality: 25,
+            minWidth: 600,
+            minHeight: 600,
+          );
+          if (compressedBytes != null) {
+            final base64String = base64Encode(compressedBytes);
+            directDepositFormValue = "data:image/jpeg;base64,$base64String";
+          }
         }
       } else if (depositSlipBase64 != null &&
           depositSlipBase64.startsWith("http")) {

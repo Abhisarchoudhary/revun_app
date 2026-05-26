@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
@@ -21,7 +22,6 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/storage.dart';
-import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 import '../flexible_image_widget.dart';
@@ -351,28 +351,119 @@ class _DirectDepositFormSection extends StatelessWidget {
     );
   }
 
-  bool get _isPdfDoc {
-    final url = documentUrl?.toLowerCase() ?? '';
-    return url.endsWith('.pdf') || url.contains('.pdf?');
+  bool get _isPdf {
+    final url = documentUrl;
+    if (url == null || url.isEmpty) return false;
+    return url.toLowerCase().split('?').first.endsWith('.pdf');
   }
 
-  Widget _buildPdfPreview() {
+  /// PDF file name from the document URL.
+  String get _pdfFileName {
+    final raw = (documentUrl ?? '').split('/').last.split('?').first;
+    try {
+      return Uri.decodeComponent(raw);
+    } catch (_) {
+      return raw;
+    }
+  }
+
+  /// Renders the uploaded document: an image via [FlexibleImageWidget], or the
+  /// actual PDF page via [SfPdfViewer] when the document is a PDF.
+  Widget _buildPreviewContent() {
+    if (!_isPdf) {
+      return FlexibleImageWidget(imagePath: documentUrl, fit: BoxFit.cover);
+    }
+
     final url = documentUrl!;
-    final isNetwork = url.startsWith('http://') || url.startsWith('https://');
+    final isNetwork = url.startsWith('http');
+
+    // SfPdfViewer is interactive; AbsorbPointer lets the outer "replace"
+    // GestureDetector still receive taps on the preview.
+    // Transform.scale overscans the viewer so the page-card's light frame
+    // falls outside the rounded box instead of showing as white at corners.
     return AbsorbPointer(
-      child: isNetwork
-          ? SfPdfViewer.network(
-              url,
-              canShowScrollHead: false,
-              canShowPaginationDialog: false,
-              enableDoubleTapZooming: false,
-            )
-          : SfPdfViewer.file(
-              File(url),
-              canShowScrollHead: false,
-              canShowPaginationDialog: false,
-              enableDoubleTapZooming: false,
-            ),
+      child: Transform.scale(
+        scale: 1.06,
+        child:
+            isNetwork
+                ? SfPdfViewer.network(
+                  url,
+                  pageSpacing: 0,
+                  canShowScrollHead: false,
+                  canShowScrollStatus: false,
+                  canShowPaginationDialog: false,
+                )
+                : SfPdfViewer.file(
+                  File(url),
+                  pageSpacing: 0,
+                  canShowScrollHead: false,
+                  canShowScrollStatus: false,
+                  canShowPaginationDialog: false,
+                ),
+      ),
+    );
+  }
+
+  /// Opens the uploaded document full-screen — a PDF viewer for PDFs,
+  /// a zoomable PhotoView for images.
+  void _openFullscreenPreview(BuildContext context) {
+    final url = documentUrl;
+    if (url == null || url.isEmpty) return;
+    final isNetwork = url.startsWith('http');
+
+    showDialog(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.zero,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child:
+                    _isPdf
+                        ? SfPdfViewerTheme(
+                          data: const SfPdfViewerThemeData(
+                            backgroundColor: Colors.black,
+                          ),
+                          child:
+                              isNetwork
+                                  ? SfPdfViewer.network(url)
+                                  : SfPdfViewer.file(File(url)),
+                        )
+                        : PhotoView(
+                          imageProvider:
+                              isNetwork
+                                  ? NetworkImage(url) as ImageProvider
+                                  : FileImage(File(url)),
+                          backgroundDecoration: const BoxDecoration(
+                            color: Colors.black,
+                          ),
+                          minScale: PhotoViewComputedScale.contained,
+                          maxScale: PhotoViewComputedScale.covered * 3,
+                        ),
+              ),
+              Positioned(
+                top: MediaQuery.of(context).padding.top + 8.h,
+                right: 8.w,
+                child: InkWell(
+                  onTap: () => Navigator.pop(context),
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: const BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.close, color: Colors.white, size: 24.w),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -384,22 +475,19 @@ class _DirectDepositFormSection extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: AppColors.textWhiteColor,
+          borderRadius: BorderRadius.circular(15.r),
+        ),
+        // Border drawn in front so the overscanned PDF cannot paint over it.
+        foregroundDecoration: BoxDecoration(
           border: Border.all(color: AppColors.activeBorderColor, width: 1.w),
           borderRadius: BorderRadius.circular(15.r),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(15.r),
           child: Stack(
             children: [
-              // Document preview (image or PDF first page)
-              Positioned.fill(
-                child: _isPdfDoc
-                    ? _buildPdfPreview()
-                    : FlexibleImageWidget(
-                        imagePath: documentUrl,
-                        fit: BoxFit.cover,
-                      ),
-              ),
+              // Image or PDF page
+              Positioned.fill(child: _buildPreviewContent()),
               // Bottom blur + text
               Positioned(
                 left: 0,
@@ -417,13 +505,33 @@ class _DirectDepositFormSection extends StatelessWidget {
                         child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           child: Text(
-                            "Direct Deposit Form",
+                            // Show the PDF file name for PDFs, the
+                            // document title otherwise.
+                            _isPdf ? _pdfFileName : "Direct Deposit Form",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.textWhiteColor,
                             ),
                           ),
                         ),
                       ),
+                    ),
+                  ),
+                ),
+              ),
+              // Expand icon to open the document full-screen.
+              Positioned(
+                top: 8.h,
+                right: 8.w,
+                child: InkWell(
+                  onTap: () => _openFullscreenPreview(context),
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    child: SvgIcon(
+                      assetPath: ImagePath.expanded1,
+                      height: 20.h,
+                      width: 20.w,
                     ),
                   ),
                 ),

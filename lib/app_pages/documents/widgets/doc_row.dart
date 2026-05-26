@@ -11,6 +11,11 @@ class DocRow extends StatelessWidget {
   final double iconHeight;
   final double iconWidth;
   final Color color;
+
+  /// When true, a filled row (currentStep > 0) shows an edit icon + "Edit"
+  /// instead of the forward chevron. The Corporate section opts out of this.
+  final bool showEditWhenFilled;
+
   const DocRow({
     super.key,
     this.onIconTap,
@@ -23,6 +28,7 @@ class DocRow extends StatelessWidget {
     required this.iconHeight,
     required this.iconWidth,
     required this.color,
+    this.showEditWhenFilled = true,
   });
 
   @override
@@ -55,24 +61,28 @@ class DocRow extends StatelessWidget {
               ],
             ),
 
-            Container(
-              // height: 40.h,
-              // width: 40.w,
-              // decoration: BoxDecoration(
-              //   color: AppColors.backButtonBGColor,
-              //   border: Border.all(
-              //     color: AppColors.fieldBorderColor,
-              //     width: 1.5.w,
-              //   ),
-              //   shape: BoxShape.circle,
-              // ),
-              child: Center(
-                child: Icon(
+            // When the document already has data show an edit icon + "Edit";
+            // when it's empty show the forward chevron.
+            currentStep > 0 && showEditWhenFilled
+                ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.edit_outlined,
+                      size: 14.sp,
+                      color: AppColors.subTextColor,
+                    ),
+                    4.horizontalSpace,
+                    Text(
+                      "Edit",
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    ),
+                  ],
+                )
+                : Icon(
                   Icons.chevron_right_rounded,
                   color: AppColors.primaryColor,
                 ),
-              ),
-            ),
             // 4.horizontalSpace,
             // Text(
             //   status.name,

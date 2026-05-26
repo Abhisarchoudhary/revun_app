@@ -64,7 +64,7 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Income verification letter"),
+        appBar: CommonAppbar(title: "Income verification Letter"),
         body: Center(child: AppLoader()),
       );
     }

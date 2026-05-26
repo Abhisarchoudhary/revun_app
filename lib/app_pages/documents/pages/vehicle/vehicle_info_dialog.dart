@@ -43,11 +43,14 @@ class VehicleInfoDialog extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const SizedBox(width: 24), // placeholder to balance the close icon
+                        const SizedBox(
+                          width: 24,
+                        ), // placeholder to balance the close icon
                         Expanded(
                           child: Text(
                             "Ownership of Vehicle",
-                            textAlign: TextAlign.center, // ensures text stays centered
+                            textAlign:
+                                TextAlign.center, // ensures text stays centered
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -83,21 +86,20 @@ class VehicleInfoDialog extends StatelessWidget {
                             ),
                           ),
                           TextSpan(
-                            text:
-                            "such as a ",
+                            text: "such as a ",
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: "registration certificate or title certificate.",
+                            text:
+                                "registration certificate or title certificate.",
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
-
                         ],
                       ),
                     ),
