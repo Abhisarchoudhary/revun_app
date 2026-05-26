@@ -6,8 +6,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
-import 'package:revun/app_pages/documents/pages/direct_deposit_from/direct_deposit_form_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/app_pages/my_stays/payment/bank_deposit/bank_deposit_payload.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -107,20 +110,30 @@ class _BankDepositDetailsScreenState extends State<BankDepositDetailsScreen> {
     setState(() => _date = picked);
   }
 
-  void _openReceiptPicker() {
+  void _openReceiptPicker() async {
     FocusManager.instance.primaryFocus?.unfocus();
-    Navigator.of(context).push(
+    await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => DirectDepositFormCameraView(
-          directDepositForm: DirectDepositForm(id: 0),
-          appBarTitle: 'Payment receipt',
-          onComplete: (path) {
-            if (!mounted) return;
-            setState(() => _receiptPath = path);
-          },
-        ),
+        builder:
+            (_) => DocumentCameraView(
+              config: DocumentCaptureConfig.directDepositForm(
+                DirectDepositForm(id: 0),
+              ),
+            ),
       ),
     );
+    if (!mounted) return;
+    // DocumentCameraView's flow uploads via DocumentsCubit and saves the
+    // file path into state; read it back as the picked receipt path.
+    final path =
+        context
+            .read<DocumentsCubit>()
+            .state
+            .directDepositForm
+            ?.directDepositFormDoc;
+    if (path != null && path.isNotEmpty) {
+      setState(() => _receiptPath = path);
+    }
   }
 
   void _onContinue() {
