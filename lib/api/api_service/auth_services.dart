@@ -207,6 +207,47 @@ class AuthServices {
     }
   }
 
+  /// Upload jobseeker resume (PDF/DOC/DOCX)
+  static Future<Map<String, dynamic>?> uploadJobseekerResume(
+    File resumeFile,
+  ) async {
+    try {
+      final fileName = resumeFile.path.split(Platform.pathSeparator).last;
+      final lowerName = fileName.toLowerCase();
+
+      String mimeType = 'application/pdf';
+      String subType = 'pdf';
+      if (lowerName.endsWith('.docx')) {
+        mimeType = 'application';
+        subType =
+            'vnd.openxmlformats-officedocument.wordprocessingml.document';
+      } else if (lowerName.endsWith('.doc')) {
+        mimeType = 'application';
+        subType = 'msword';
+      } else {
+        mimeType = 'application';
+        subType = 'pdf';
+      }
+
+      final formData = {
+        'file': await MultipartFile.fromFile(
+          resumeFile.path,
+          filename: fileName,
+          contentType: DioMediaType(mimeType, subType),
+        ),
+      };
+
+      return await BaseService().postWithFormData(
+        ApiUrl.jobseekerResumeUrl,
+        data: formData,
+        isShowMessage: true,
+      );
+    } catch (e) {
+      print('Error uploading resume: $e');
+      return null;
+    }
+  }
+
   /// Upload profile photo
   static Future<Map<String, dynamic>?> uploadProfilePhoto(
     File imageFile,

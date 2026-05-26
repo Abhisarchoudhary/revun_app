@@ -50,6 +50,7 @@ class ApiUrl {
   static var emailPasswordLoginUrl = "/auth/login/email-password";
   static var me = "/auth/me";
   static var profilePhotoUrl = "/auth/profile-photo";
+  static var jobseekerResumeUrl = "/auth/jobseeker/resume";
 
   /// -------------------------  Authentication -------------------------
 
