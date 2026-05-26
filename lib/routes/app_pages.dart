@@ -1562,8 +1562,11 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.inviteGuestView:
+        final args = settings.arguments;
+        final tourId =
+            args is Map<String, dynamic> ? args['tourId'] as String? : null;
         return MaterialPageRoute(
-          builder: (_) => const InviteGuestView(),
+          builder: (_) => InviteGuestView(tourId: tourId),
           settings: settings,
         );
       case AppRoutes.viewProfileAsUserView:

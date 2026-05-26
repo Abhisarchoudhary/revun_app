@@ -142,6 +142,17 @@ class TourAndTaskServices {
     return null;
   }
 
+  static Future<bool> inviteGuestToTour({
+    required String tourId,
+    required String guestId,
+  }) async {
+    var data = await BaseService().post(
+      ApiUrl.tourInvitesUrl(tourId),
+      data: {"guest_id": guestId},
+    );
+    return data != null;
+  }
+
   static Future<String?> createTask({postData}) async {
     var data = await BaseService().post(ApiUrl.taskScheduling, data: postData);
     log("create event data ==> ${data}");

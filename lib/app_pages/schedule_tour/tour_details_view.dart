@@ -716,7 +716,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const InviteGuestView(),
+                        builder: (_) => InviteGuestView(tourId: widget.tourId),
                       ),
                     );
                   },
@@ -786,7 +786,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const InviteGuestView()),
+                MaterialPageRoute(
+                  builder: (_) => InviteGuestView(tourId: widget.tourId),
+                ),
               );
             },
             child: SvgPicture.string(
