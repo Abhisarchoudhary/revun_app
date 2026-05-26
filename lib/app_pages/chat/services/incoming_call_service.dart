@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:revun/app_pages/chat/cubit/audio_call/audio_call_state.dart';
 import 'package:revun/app_pages/chat/widgets/video_call/video_call_screen.dart';
 import 'package:revun/utils/navigation.dart';
+import 'package:revun/utils/platform_helper.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart' as chat;
 import 'package:stream_video_flutter/stream_video_flutter.dart';
 
@@ -34,6 +35,13 @@ class IncomingCallService {
     StreamVideo videoClient, {
     chat.StreamChatClient? chatClient,
   }) {
+    if (isIosSimulator) {
+      log(
+        'IncomingCallService: Skipped on iOS simulator '
+        '(StreamWebRTC framework incompatible with x86_64 Rosetta sim).',
+      );
+      return;
+    }
     _videoClient = videoClient;
     _chatClient = chatClient;
     _startListening();
@@ -42,6 +50,7 @@ class IncomingCallService {
 
   /// Start listening for incoming calls and custom events
   void _startListening() {
+    if (isIosSimulator) return;
     _incomingCallSubscription?.cancel();
     _customEventSubscription?.cancel();
 

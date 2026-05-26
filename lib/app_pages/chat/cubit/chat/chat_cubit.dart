@@ -6,6 +6,7 @@ import 'package:revun/api/api_service/chat_services.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/incoming_call/incoming_call_cubit.dart';
 import 'package:revun/app_pages/chat/services/incoming_call_service.dart';
+import 'package:revun/utils/platform_helper.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 import 'package:stream_video_flutter/stream_video_flutter_background.dart';
@@ -55,45 +56,62 @@ class ChatCubit extends Cubit<ChatState> {
       // Reset any existing instance first to avoid "already initialized" error
       // await stream_video.StreamVideo.reset(disconnect: true);
 
-      final videoClient = stream_video.StreamVideo(
-        tokenData.apiKey,
-        user: stream_video.User(
-          info: stream_video.UserInfo(id: tokenData.userId, name: displayName),
-        ),
-        userToken: tokenData.token,
-        options: stream_video.StreamVideoOptions(
-          keepConnectionsAliveWhenInBackground: true,
-        ),
-      );
+      stream_video.StreamVideo? videoClient;
 
-      // TODO: Initialize background service for handling calls in background
-      stream_video.StreamBackgroundService.init(
-        videoClient,
-        onNotificationClick: (call) async {
-          // Handle notification tap - navigation should be handled by the app
-          log('Call notification tapped: ${call.id}');
-        },
-        onButtonClick: (call, type, serviceType) async {
-          // Handle notification button actions
-          if (serviceType == stream_video.ServiceType.call) {
-            if (type == 'hangup' || type == 'decline') {
-              await call.leave();
-              await call.reject(reason: stream_video.CallRejectReason.cancel());
+      if (isIosSimulator) {
+        log(
+          'ChatCubit: Skipping StreamVideo init on iOS simulator '
+          '(framework crashes during codec enumeration). Video calls disabled.',
+        );
+      } else {
+        videoClient = stream_video.StreamVideo(
+          tokenData.apiKey,
+          user: stream_video.User(
+            info: stream_video.UserInfo(
+              id: tokenData.userId,
+              name: displayName,
+            ),
+          ),
+          userToken: tokenData.token,
+          options: stream_video.StreamVideoOptions(
+            keepConnectionsAliveWhenInBackground: true,
+          ),
+        );
+
+        // TODO: Initialize background service for handling calls in background
+        stream_video.StreamBackgroundService.init(
+          videoClient,
+          onNotificationClick: (call) async {
+            // Handle notification tap - navigation should be handled by the app
+            log('Call notification tapped: ${call.id}');
+          },
+          onButtonClick: (call, type, serviceType) async {
+            // Handle notification button actions
+            if (serviceType == stream_video.ServiceType.call) {
+              if (type == 'hangup' || type == 'decline') {
+                await call.leave();
+                await call.reject(
+                  reason: stream_video.CallRejectReason.cancel(),
+                );
+              }
+            } else if (serviceType == stream_video.ServiceType.screenSharing) {
+              StreamVideoFlutterBackground.stopService(
+                stream_video.ServiceType.screenSharing,
+              );
+              call.setScreenShareEnabled(enabled: false);
             }
-          } else if (serviceType == stream_video.ServiceType.screenSharing) {
-            StreamVideoFlutterBackground.stopService(
-              stream_video.ServiceType.screenSharing,
-            );
-            call.setScreenShareEnabled(enabled: false);
-          }
-        },
-      );
+          },
+        );
 
-      // Initialize incoming call service to listen for incoming calls
-      IncomingCallService.instance.initialize(videoClient, chatClient: client);
+        // Initialize incoming call service to listen for incoming calls
+        IncomingCallService.instance.initialize(
+          videoClient,
+          chatClient: client,
+        );
 
-      // Start incoming call cubit listener
-      context.read<IncomingCallCubit>().startListening(videoClient);
+        // Start incoming call cubit listener
+        context.read<IncomingCallCubit>().startListening(videoClient);
+      }
 
       emit(
         state.copyWith(
@@ -117,8 +135,10 @@ class ChatCubit extends Cubit<ChatState> {
     try {
       // Clean up incoming call service
       IncomingCallService.instance.dispose();
-      // Reset video client
-      await stream_video.StreamVideo.reset(disconnect: true);
+      // Reset video client (skip on iOS simulator — StreamVideo never initialized)
+      if (!isIosSimulator) {
+        await stream_video.StreamVideo.reset(disconnect: true);
+      }
       // Disconnect chat client
       await state.client?.disconnectUser();
       emit(ChatState());
@@ -130,7 +150,9 @@ class ChatCubit extends Cubit<ChatState> {
   @override
   Future<void> close() async {
     IncomingCallService.instance.dispose();
-    await stream_video.StreamVideo.reset(disconnect: true);
+    if (!isIosSimulator) {
+      await stream_video.StreamVideo.reset(disconnect: true);
+    }
     await state.client?.disconnectUser();
     return super.close();
   }
