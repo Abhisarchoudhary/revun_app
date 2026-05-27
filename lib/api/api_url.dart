@@ -45,12 +45,23 @@ class ApiUrl {
   static var sendOtpUrl = "/auth/send-otp";
   static var verifyOtpUrl = "/auth/verify-otp";
   static var signUpUrl = "/auth/complete-onboarding";
+  static var createUserUrl = "/auth/signup";
   static var socialLoginUrl = "/auth/social-login";
   static var createPasswordUrl = "/auth/create-password";
   static var emailPasswordLoginUrl = "/auth/login/email-password";
   static var me = "/auth/me";
   static var profilePhotoUrl = "/auth/profile-photo";
   static var jobseekerResumeUrl = "/auth/jobseeker/resume";
+  static var magicLinkRequestUrl = "/auth/magic-link/request";
+  static var magicLinkVerifyUrl = "/auth/magic-link/verify";
+
+  /// Forgot password
+  static String get forgotPasswordSendOtpUrl =>
+      '/tenant-account/forgot-password/send-otp';
+  static String get forgotPasswordVerifyOtpUrl =>
+      '/tenant-account/forgot-password/verify-otp';
+  static String get forgotPasswordResetUrl =>
+      '/tenant-account/forgot-password/reset';
 
   /// -------------------------  Authentication -------------------------
 

@@ -30,6 +30,8 @@ class PreferencesKeys {
 
   static const String walletAgreementAccepted = 'walletAgreementAccepted';
   static const String autoPayEnabled = 'autoPayEnabled';
+
+  static const String preferredLanguage = 'preferredLanguage';
 }
 
 class PreferencesManager {
@@ -77,4 +79,10 @@ class PreferencesManager {
 
   static String? getAccessToken() =>
       _preferences.getString(PreferencesKeys.accessToken);
+
+  static Future<bool> savePreferredLanguage(String code) =>
+      _preferences.setString(PreferencesKeys.preferredLanguage, code);
+
+  static String? getPreferredLanguage() =>
+      _preferences.getString(PreferencesKeys.preferredLanguage);
 }

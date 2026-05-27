@@ -239,7 +239,7 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
       return match.id;
     }
 
-    final response = await AuthServices.signUp(
+    final response = await AuthServices.createUser(
       SignUpModel(
         firstName: contact.firstName,
         lastName: contact.lastName,
@@ -248,10 +248,12 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
         countryISOCode: contact.countryISOCode,
         phoneNumber: phoneKey,
         platform: Platform.isAndroid ? 'android' : 'ios',
+        termsAccepted: true,
+        preferredLanguage: 'en',
       ),
     );
-    if (response?.status == true) {
-      return response?.data?.id;
+    if (response?.status == true || response?.success == true) {
+      return response?.data?.tenant?.id;
     }
     return null;
   }

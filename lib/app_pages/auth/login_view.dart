@@ -58,6 +58,29 @@ class _LoginViewState extends State<LoginView> {
     }
   }
 
+  ({String label, String icon}) _currentLanguage() {
+    switch (PreferencesManager.getPreferredLanguage()) {
+      case 'es':
+        return (label: 'Spanish', icon: ImagePath.spanishLanguageIcon);
+      case 'fr':
+        return (label: 'French', icon: ImagePath.frenchLanguageIcon);
+      case 'de':
+        return (label: 'German', icon: ImagePath.germanLanguageIcon);
+      case 'zh':
+        return (label: 'Chinese', icon: ImagePath.chineseLanguageIcon);
+      case 'ja':
+        return (label: 'Japanese', icon: ImagePath.japaneseLanguageIcon);
+      default:
+        return (label: 'English', icon: ImagePath.englishLanguageIcon);
+    }
+  }
+
+  void _openLanguagePicker() {
+    NavigationService.navigateTo(AppRoutes.chooseLanguageView).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -529,16 +552,24 @@ class _LoginViewState extends State<LoginView> {
                         children: [
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(0);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithGoogle();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.google.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithGoogle();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.google.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -552,16 +583,24 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(1);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithApple();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.apple.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithApple();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.apple.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -575,6 +614,7 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(2);
                               if (Platform.isIOS) {
                                 showDialog(
@@ -600,15 +640,22 @@ class _LoginViewState extends State<LoginView> {
                                 );
                                 return;
                               }
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithFacebook();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.facebook.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithFacebook();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.facebook.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -652,36 +699,34 @@ class _LoginViewState extends State<LoginView> {
               ],
             ),
             24.verticalSpace,
-            InkWell(
-              onTap: () {
-                NavigationService.navigateTo(AppRoutes.chooseLanguageView);
-              },
-              child: Container(
-                height: 40.h,
-                // width: 165.w,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.fieldBorderColor),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(
-                      ImagePath.englishLanguageIcon,
-                      height: 24.h,
-                      width: 24.w,
-                    ),
-                    8.horizontalSpace,
-                    Text(
-                      'English',
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            _languageChip(),
             42.verticalSpace,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _languageChip() {
+    final lang = _currentLanguage();
+    return InkWell(
+      onTap: _openLanguagePicker,
+      child: Container(
+        height: 40.h,
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(color: AppColors.fieldBorderColor),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(lang.icon, height: 24.h, width: 24.w),
+            8.horizontalSpace,
+            Text(
+              lang.label,
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ],
         ),
       ),
@@ -1041,16 +1086,24 @@ class _LoginViewState extends State<LoginView> {
                         children: [
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(0);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithGoogle();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.google.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithGoogle();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.google.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1064,16 +1117,24 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(1);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithApple();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.apple.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithApple();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.apple.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1087,6 +1148,7 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(2);
                               if (Platform.isIOS) {
                                 showDialog(
@@ -1112,15 +1174,22 @@ class _LoginViewState extends State<LoginView> {
                                 );
                                 return;
                               }
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithFacebook();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.facebook.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithFacebook();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.facebook.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1196,35 +1265,7 @@ class _LoginViewState extends State<LoginView> {
             ),
             32.verticalSpace,
             Spacer(),
-            InkWell(
-              onTap: () {
-                NavigationService.navigateTo(AppRoutes.chooseLanguageView);
-              },
-              child: Container(
-                height: 40.h,
-                // width: 165.w,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.fieldBorderColor),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(
-                      ImagePath.englishLanguageIcon,
-                      height: 24.h,
-                      width: 24.w,
-                    ),
-                    8.horizontalSpace,
-                    Text(
-                      'English',
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            _languageChip(),
             42.verticalSpace,
           ],
         ),
@@ -1233,10 +1274,11 @@ class _LoginViewState extends State<LoginView> {
   }
 
   Future<void> apiCalls(
-    UserCredential userCredential,
+    SocialAuthResult result,
     SocialAuthService authService,
     String provider,
   ) async {
+    final userCredential = result.userCredential;
     print('User email: ${userCredential.user!.email}');
     print('Display name: ${userCredential.user!.displayName}');
     await authService.requestNotificationPermission();
@@ -1260,6 +1302,10 @@ class _LoginViewState extends State<LoginView> {
 
     context.read<AuthCubit>().setSignUpModel(model);
 
-    await context.read<AuthCubit>().socialLoginApiCall(context);
+    await context.read<AuthCubit>().socialLoginApiCall(
+      context,
+      idToken: result.idToken,
+      accessToken: result.accessToken,
+    );
   }
 }

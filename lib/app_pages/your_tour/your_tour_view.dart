@@ -509,7 +509,7 @@ class _YourTourViewState extends State<YourTourView> {
                                   ),
                                 Expanded(
                                   child: ListView.builder(
-                                    reverse: totalCount > 1,
+                                    reverse: true,
                                     key: const PageStorageKey<String>(
                                       'my_unique_list_id',
                                     ),
