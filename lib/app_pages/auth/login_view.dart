@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -529,16 +528,24 @@ class _LoginViewState extends State<LoginView> {
                         children: [
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(0);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithGoogle();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.google.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithGoogle();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.google.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -552,16 +559,24 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(1);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithApple();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.apple.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithApple();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.apple.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -600,15 +615,23 @@ class _LoginViewState extends State<LoginView> {
                                 );
                                 return;
                               }
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithFacebook();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.facebook.name,
-                                );
+                              if (state.isLoading) return;
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithFacebook();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.facebook.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1041,16 +1064,24 @@ class _LoginViewState extends State<LoginView> {
                         children: [
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(0);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithGoogle();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.google.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithGoogle();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.google.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1064,16 +1095,24 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(1);
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithApple();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.apple.name,
-                                );
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithApple();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.apple.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1112,15 +1151,23 @@ class _LoginViewState extends State<LoginView> {
                                 );
                                 return;
                               }
-                              final authService = SocialAuthService();
-                              final userCredential =
-                                  await authService.signInWithFacebook();
-                              if (userCredential != null) {
-                                apiCalls(
-                                  userCredential,
-                                  authService,
-                                  AuthProviderType.facebook.name,
-                                );
+                              if (state.isLoading) return;
+                              context.read<AuthCubit>().setLoading(true);
+                              try {
+                                final authService = SocialAuthService();
+                                final result =
+                                    await authService.signInWithFacebook();
+                                if (result != null) {
+                                  await apiCalls(
+                                    result,
+                                    authService,
+                                    AuthProviderType.facebook.name,
+                                  );
+                                } else {
+                                  context.read<AuthCubit>().setLoading(false);
+                                }
+                              } catch (_) {
+                                context.read<AuthCubit>().setLoading(false);
                               }
                             },
                             child: SizedBox(
@@ -1233,10 +1280,11 @@ class _LoginViewState extends State<LoginView> {
   }
 
   Future<void> apiCalls(
-    UserCredential userCredential,
+    SocialAuthResult result,
     SocialAuthService authService,
     String provider,
   ) async {
+    final userCredential = result.userCredential;
     print('User email: ${userCredential.user!.email}');
     print('Display name: ${userCredential.user!.displayName}');
     await authService.requestNotificationPermission();
@@ -1260,6 +1308,10 @@ class _LoginViewState extends State<LoginView> {
 
     context.read<AuthCubit>().setSignUpModel(model);
 
-    await context.read<AuthCubit>().socialLoginApiCall(context);
+    await context.read<AuthCubit>().socialLoginApiCall(
+      context,
+      idToken: result.idToken,
+      accessToken: result.accessToken,
+    );
   }
 }

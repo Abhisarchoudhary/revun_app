@@ -6,13 +6,28 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+class SocialAuthResult {
+  final UserCredential userCredential;
+  final String? idToken;
+  final String? accessToken;
+
+  SocialAuthResult({
+    required this.userCredential,
+    this.idToken,
+    this.accessToken,
+  });
+}
+
 class SocialAuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
+  static const String _googleServerClientId =
+      '27768180970-kitf6saj7op41jp8od1mq28fjqjdtb1s.apps.googleusercontent.com';
+
   // Google Sign-In
-  Future<UserCredential?> signInWithGoogle() async {
+  Future<SocialAuthResult?> signInWithGoogle() async {
     try {
-      final googleSignIn = GoogleSignIn();
+      final googleSignIn = GoogleSignIn(serverClientId: _googleServerClientId);
       await googleSignIn.signOut();
 
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
@@ -28,7 +43,13 @@ class SocialAuthService {
         idToken: googleAuth.idToken,
       );
 
-      return await _auth.signInWithCredential(credential);
+      final userCredential = await _auth.signInWithCredential(credential);
+
+      return SocialAuthResult(
+        userCredential: userCredential,
+        idToken: googleAuth.idToken,
+        accessToken: googleAuth.accessToken,
+      );
     } on FirebaseAuthException catch (e) {
       _showErrorToast(e.message ?? "Google sign-in failed");
       debugPrint(e.message ?? "Google sign-in failed");
@@ -72,15 +93,19 @@ class SocialAuthService {
 
 
   // Apple Sign-In
-  Future<UserCredential?> signInWithApple() async {
+  Future<SocialAuthResult?> signInWithApple() async {
     try {
       final appleProvider = AppleAuthProvider();
 
-      if (kIsWeb) {
-        return await _auth.signInWithPopup(appleProvider);
-      } else {
-        return await _auth.signInWithProvider(appleProvider);
-      }
+      final UserCredential userCredential = kIsWeb
+          ? await _auth.signInWithPopup(appleProvider)
+          : await _auth.signInWithProvider(appleProvider);
+
+      final idToken = await userCredential.user?.getIdToken();
+      return SocialAuthResult(
+        userCredential: userCredential,
+        idToken: idToken,
+      );
     } on FirebaseAuthException catch (e) {
       _showErrorToast(e.message ?? "Apple sign-in failed");
       return null;
@@ -91,14 +116,18 @@ class SocialAuthService {
   }
 
   // Facebook Sign-In
-  Future<UserCredential?> signInWithFacebook() async {
+  Future<SocialAuthResult?> signInWithFacebook() async {
     try {
       final LoginResult result = await FacebookAuth.instance.login();
       print('signInWithFacebook ${result.status}');
 
       if (result.status == LoginStatus.success) {
         final OAuthCredential credential = FacebookAuthProvider.credential(result.accessToken!.tokenString);
-        return await _auth.signInWithCredential(credential);
+        final userCredential = await _auth.signInWithCredential(credential);
+        return SocialAuthResult(
+          userCredential: userCredential,
+          accessToken: result.accessToken?.tokenString,
+        );
       } else if (result.status == LoginStatus.cancelled) {
         _showErrorToast("Facebook sign-in cancelled");
       } else {
