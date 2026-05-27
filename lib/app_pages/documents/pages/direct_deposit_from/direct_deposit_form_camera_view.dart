@@ -4,10 +4,12 @@ import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/direct_deposit_from/direct_deposit_form_image_editor_view.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -19,8 +21,12 @@ class DirectDepositFormCameraView extends StatefulWidget {
   const DirectDepositFormCameraView({
     super.key,
     required this.directDepositForm,
+    this.appBarTitle = 'Direct Deposit Form',
+    this.onComplete,
   });
   final DirectDepositForm directDepositForm;
+  final String appBarTitle;
+  final void Function(String path)? onComplete;
 
   @override
   State<DirectDepositFormCameraView> createState() =>
@@ -259,6 +265,8 @@ class _DirectDepositFormCameraViewState
                   height: decodedImage.height,
                   width: decodedImage.width,
                   directDepositForm: widget.directDepositForm,
+                  appBarTitle: widget.appBarTitle,
+                  onComplete: widget.onComplete,
                 ),
           ),
         );
@@ -297,6 +305,8 @@ class _DirectDepositFormCameraViewState
                     height: decodedImage.height,
                     width: decodedImage.width,
                     directDepositForm: widget.directDepositForm,
+                    appBarTitle: widget.appBarTitle,
+                    onComplete: widget.onComplete,
                   ),
             ),
           );
@@ -343,6 +353,8 @@ class _DirectDepositFormCameraViewState
                       height: decodedImage.height,
                       width: decodedImage.width,
                       directDepositForm: widget.directDepositForm,
+                      appBarTitle: widget.appBarTitle,
+                      onComplete: widget.onComplete,
                     ),
               ),
             );
@@ -378,16 +390,17 @@ class _DirectDepositFormCameraViewState
     );
 
     try {
-      // TODO: Implement backend upload logic here for PDF
+      if (widget.onComplete != null) {
+        widget.onComplete!(pdfPath);
+      } else {
+        context.read<DocumentsCubit>().setDirectDepositForm(
+          pdfPath,
+          widget.directDepositForm.id,
+        );
+      }
 
       if (mounted) {
         Navigator.pop(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('PDF uploaded successfully'),
-            backgroundColor: Colors.green,
-          ),
-        );
         Navigator.pop(context);
       }
     } catch (e) {
@@ -544,7 +557,7 @@ class _DirectDepositFormCameraViewState
                     ),
                     const Spacer(),
                     Text(
-                      'Direct deposit form',
+                      widget.appBarTitle,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,

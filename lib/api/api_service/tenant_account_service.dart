@@ -159,45 +159,6 @@ class TenantAccountService {
     return data;
   }
 
-  /// --- Forgot password ---
-  /// Step 1: Send OTP to email
-  static Future<Map<String, dynamic>?> forgotPasswordSendOtp({
-    required String email,
-  }) async {
-    final data = await BaseService().post(
-      ApiUrl.forgotPasswordSendOtpUrl,
-      data: {'email': email},
-      isShowMessage: false,
-    );
-    return data;
-  }
-
-  /// Step 2: Verify OTP, returns reset_token in response data
-  static Future<Map<String, dynamic>?> forgotPasswordVerifyOtp({
-    required String email,
-    required String otp,
-  }) async {
-    final data = await BaseService().post(
-      ApiUrl.forgotPasswordVerifyOtpUrl,
-      data: {'email': email, 'otp': otp},
-      isShowMessage: false,
-    );
-    return data;
-  }
-
-  /// Step 3: Reset password with reset_token
-  static Future<Map<String, dynamic>?> forgotPasswordReset({
-    required String resetToken,
-    required String newPassword,
-  }) async {
-    final data = await BaseService().post(
-      ApiUrl.forgotPasswordResetUrl,
-      data: {'reset_token': resetToken, 'new_password': newPassword},
-      isShowMessage: false,
-    );
-    return data;
-  }
-
   /// Request export of my data. Returns success/error; download link sent to user email.
   static Future<Map<String, dynamic>?> exportMyData({
     required String from,

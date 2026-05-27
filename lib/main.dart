@@ -36,7 +36,6 @@ import 'package:revun/common_widget/voice_search_button.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/firebase_options.dart';
 import 'package:revun/routes/app_pages.dart';
-import 'package:revun/services/deep_link_service.dart';
 import 'package:revun/services/secure_storage_service.dart';
 import 'package:revun/theme/app_theme.dart';
 import 'package:revun/utils/constants.dart';
@@ -273,8 +272,7 @@ class MyApp extends StatelessWidget {
           BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
           BlocProvider<ChatCubit>(create: (_) => ChatCubit()),
         ],
-        child: DeepLinkListener(
-          child: ScreenUtilInit(
+        child: ScreenUtilInit(
           // designSize: const Size(360, 690),
           designSize: const Size(393, 852),
           minTextAdapt: true,
@@ -304,7 +302,6 @@ class MyApp extends StatelessWidget {
               ),
             );
           },
-          ),
         ),
       ),
     );

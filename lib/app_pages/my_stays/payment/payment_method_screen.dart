@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/my_stays/payment/bank_deposit/bank_deposit_info_screen.dart';
+import 'package:revun/app_pages/my_stays/payment/bank_deposit/bank_deposit_payload.dart';
+import 'package:revun/app_pages/my_stays/payment/bank_deposit/partial_payment_screen.dart';
+import 'package:revun/app_pages/my_stays/payment/bill_payment/bill_payment_bank_select_screen.dart';
+import 'package:revun/app_pages/my_stays/payment/bill_payment/bill_payment_models.dart';
+import 'package:revun/app_pages/wallet/add_funds/widgets/topup_summary_icons.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_method_svgs.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
@@ -204,21 +210,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
       child: SafeArea(
         top: false,
         child: GestureDetector(
-          onTap: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                settings: const RouteSettings(name: 'payment_flow'),
-                builder:
-                    (_) => PaymentSuccessScreen(
-                      paidAmount: widget.payableAmount,
-                      breakdown: widget.breakdown,
-                      paymentMethod: _methodLabel(_selected),
-                      onDone: widget.onComplete,
-                    ),
-              ),
-            );
-          },
+          onTap: _onPayNow,
           child: Container(
             height: 50.h,
             alignment: Alignment.center,
@@ -231,6 +223,145 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               style: AppTextStyleSU.semiBold18(Colors.white),
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onPayNow() async {
+    if (_selected == PaymentMethod.bankDeposit) {
+      await _runBankDepositFlow();
+      return;
+    }
+    if (_selected == PaymentMethod.billPayment) {
+      await _runBillPaymentFlow();
+      return;
+    }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'payment_flow'),
+        builder: (_) => PaymentSuccessScreen(
+          paidAmount: widget.payableAmount,
+          breakdown: widget.breakdown,
+          paymentMethod: _methodLabel(_selected),
+          onDone: widget.onComplete,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _runBillPaymentFlow() async {
+    final payload = await Navigator.of(context).push<BillPaymentPayload>(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'bill_payment_flow'),
+        builder: (_) => BillPaymentBankSelectScreen(
+          payableAmount: widget.payableAmount,
+        ),
+      ),
+    );
+    if (!mounted || payload == null) return;
+    Navigator.of(context).popUntil((route) {
+      final name = route.settings.name;
+      return name != 'payment_flow' && name != 'bill_payment_flow';
+    });
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TransactionDetails(
+          status: TxnDetailStatus.paid,
+          amount: widget.payableAmount,
+          breakdown: widget.breakdown,
+          paymentMethod: 'Bill payment - ${payload.bank.name}',
+          bankReceiptId: payload.referenceId,
+          postedAt: payload.paidAt,
+          receivedByWidget: const TopUpReceivedByRevunRow(),
+          timelineVariant: TxnTimelineVariant.billPayment,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _runBankDepositFlow() async {
+    final deposits = <BankDepositPayload>[];
+    double remaining = widget.payableAmount;
+
+    Future<BankDepositPayload?> openDeposit(double amount) async {
+      return Navigator.of(context).push<BankDepositPayload>(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'bank_deposit_flow'),
+          builder: (_) => BankDepositInfoScreen(payableAmount: amount),
+        ),
+      );
+    }
+
+    final first = await openDeposit(remaining);
+    if (!mounted || first == null) return;
+    deposits.add(first);
+    remaining = widget.payableAmount - _sum(deposits);
+
+    while (mounted && remaining > 0) {
+      final result = await Navigator.of(context).push<PartialPaymentResult>(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: 'payment_flow'),
+          builder: (_) => PartialPaymentScreen(
+            deposits: List.unmodifiable(deposits),
+            remaining: remaining,
+          ),
+        ),
+      );
+      if (!mounted || result == null || result.skipped) break;
+      if (result.extraDeposit != null) {
+        deposits.add(result.extraDeposit!);
+        remaining = widget.payableAmount - _sum(deposits);
+        continue;
+      }
+      if (result.method != null && result.method != PaymentMethod.bankDeposit) {
+        if (!mounted) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            settings: const RouteSettings(name: 'payment_flow'),
+            builder: (_) => PaymentSuccessScreen(
+              paidAmount: widget.payableAmount,
+              breakdown: widget.breakdown,
+              paymentMethod: _methodLabel(result.method!),
+              onDone: widget.onComplete,
+            ),
+          ),
+        );
+        return;
+      }
+      break;
+    }
+
+    if (!mounted) return;
+    _finalizeBankDeposit(deposits);
+  }
+
+  double _sum(List<BankDepositPayload> deposits) =>
+      deposits.fold(0.0, (a, d) => a + d.amount);
+
+  void _finalizeBankDeposit(List<BankDepositPayload> deposits) {
+    final paid = _sum(deposits);
+    final extra = paid - widget.payableAmount;
+    final receiptIds = deposits.map((d) => d.referenceId).join(', ');
+    Navigator.of(context).popUntil((route) {
+      final name = route.settings.name;
+      return name != 'payment_flow' && name != 'bank_deposit_flow';
+    });
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TransactionDetails(
+          status: TxnDetailStatus.pending,
+          amount: paid,
+          breakdown: widget.breakdown,
+          paymentMethod: 'Bank deposit',
+          bankReceiptId: receiptIds,
+          postedAt: deposits.first.paymentDate,
+          receivedByWidget: const TopUpReceivedByRevunRow(),
+          extraPaymentAmount: extra > 0 ? extra : null,
         ),
       ),
     );

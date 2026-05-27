@@ -23,6 +23,7 @@ class TransactionItem {
   final double amount;
   final TransactionType type;
   final String avatar;
+  final bool isAutoPay;
 
   TransactionItem({
     required this.title,
@@ -31,11 +32,40 @@ class TransactionItem {
     required this.amount,
     required this.type,
     required this.avatar,
+    this.isAutoPay = false,
   });
 }
 
+class TxFilter {
+  final TransactionType? type;
+  final DateTime? from;
+  final DateTime? till;
+  final double? min;
+  final double? max;
+  final bool hideAutoPay;
+
+  const TxFilter({
+    this.type,
+    this.from,
+    this.till,
+    this.min,
+    this.max,
+    this.hideAutoPay = false,
+  });
+
+  const TxFilter.empty()
+    : type = null,
+      from = null,
+      till = null,
+      min = null,
+      max = null,
+      hideAutoPay = false;
+}
+
 class TransactionView extends StatefulWidget {
-  const TransactionView({super.key});
+  final bool embedded;
+
+  const TransactionView({super.key, this.embedded = false});
 
   @override
   State<TransactionView> createState() => _TransactionViewState();
@@ -160,6 +190,7 @@ class _FinancialOverviewInfoDialog extends StatelessWidget {
 
 class _TransactionViewState extends State<TransactionView> {
   TransactionType? _selectedFilter;
+  TxFilter _filter = const TxFilter.empty();
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
 
@@ -259,8 +290,37 @@ class _TransactionViewState extends State<TransactionView> {
 
   List<TransactionItem> get _filtered {
     Iterable<TransactionItem> list = _allTransactions;
-    if (_selectedFilter != null) {
-      list = list.where((tx) => tx.type == _selectedFilter);
+    final effectiveType = _filter.type ?? _selectedFilter;
+    if (effectiveType != null) {
+      list = list.where((tx) => tx.type == effectiveType);
+    }
+    if (_filter.from != null) {
+      final from = DateTime(
+        _filter.from!.year,
+        _filter.from!.month,
+        _filter.from!.day,
+      );
+      list = list.where((tx) => !tx.time.isBefore(from));
+    }
+    if (_filter.till != null) {
+      final till = DateTime(
+        _filter.till!.year,
+        _filter.till!.month,
+        _filter.till!.day,
+        23,
+        59,
+        59,
+      );
+      list = list.where((tx) => !tx.time.isAfter(till));
+    }
+    if (_filter.min != null) {
+      list = list.where((tx) => tx.amount >= _filter.min!);
+    }
+    if (_filter.max != null) {
+      list = list.where((tx) => tx.amount <= _filter.max!);
+    }
+    if (_filter.hideAutoPay) {
+      list = list.where((tx) => !tx.isAutoPay);
     }
     if (_query.isNotEmpty) {
       final q = _query.toLowerCase();
@@ -300,7 +360,31 @@ class _TransactionViewState extends State<TransactionView> {
 
   @override
   Widget build(BuildContext context) {
-    final showPayBar = _unpaid > 0;
+    final showPayBar = _unpaid > 0 && !widget.embedded;
+    final body = Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.only(bottom: 24.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (!widget.embedded) 24.verticalSpace,
+                _financialOverview(),
+                16.verticalSpace,
+                _unpaidItemsRow(),
+                16.verticalSpace,
+                _searchAndFilter(),
+                4.verticalSpace,
+                ..._grouped.entries.map(_buildGroup),
+              ],
+            ),
+          ),
+        ),
+        if (showPayBar) _payNowBar(),
+      ],
+    );
+    if (widget.embedded) return body;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
@@ -308,43 +392,8 @@ class _TransactionViewState extends State<TransactionView> {
           "Transactions",
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
-        // actions: [
-        //   Padding(
-        //     padding: EdgeInsets.only(right: 12.w),
-        //     child: IconButton(
-        //       onPressed: () {},
-        //       icon: Icon(
-        //         Icons.more_vert,
-        //         color: AppColors.primaryText,
-        //         size: 24.w,
-        //       ),
-        //     ),
-        //   ),
-        // ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.only(bottom: showPayBar ? 24.h : 24.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  24.verticalSpace,
-                  _financialOverview(),
-                  16.verticalSpace,
-                  _unpaidItemsRow(),
-                  16.verticalSpace,
-                  _searchAndFilter(),
-                  4.verticalSpace,
-                  ..._grouped.entries.map(_buildGroup),
-                ],
-              ),
-            ),
-          ),
-          if (showPayBar) _payNowBar(),
-        ],
-      ),
+      body: body,
     );
   }
 
@@ -719,20 +768,39 @@ class _TransactionViewState extends State<TransactionView> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          settings: const RouteSettings(name: _paymentFlowRoute),
-          builder:
-              (_) => PaymentScreen(
-                items: [
-                  PayableItem(
-                    id:
-                        "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
-                    label: tx.subtitle,
-                    originalAmount: tx.amount,
+          builder: (_) => TransactionDetails(
+            status: TxnDetailStatus.unpaid,
+            amount: tx.amount,
+            typeLabel: tx.subtitle,
+            postedAt: tx.time,
+            dueDate: tx.time.add(const Duration(days: 16)),
+            breakdown: [
+              BreakdownItem(label: tx.subtitle, amount: tx.amount * 0.72),
+            ],
+            payNowAmount: tx.amount,
+            billImagePath: 'assets/images/water_bill.png',
+            showPaymentMethod: false,
+            onPay: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  settings: const RouteSettings(name: _paymentFlowRoute),
+                  builder: (_) => PaymentScreen(
+                    items: [
+                      PayableItem(
+                        id:
+                            "${tx.title}-${tx.subtitle}-${tx.time.millisecondsSinceEpoch}",
+                        label: tx.subtitle,
+                        originalAmount: tx.amount,
+                      ),
+                    ],
+                    postedAt: tx.time,
+                    onComplete: _exitPaymentFlow,
                   ),
-                ],
-                postedAt: tx.time,
-                onComplete: _exitPaymentFlow,
-              ),
+                ),
+              );
+            },
+          ),
         ),
       );
       return;
@@ -797,33 +865,64 @@ class _TransactionViewState extends State<TransactionView> {
   }
 
   Future<void> _showFilterSheet() async {
-    final result = await showDialog<TransactionType?>(
+    final result = await showDialog<TxFilter>(
       context: context,
-      builder: (_) => _FilterDialog(initial: _selectedFilter),
+      builder: (_) => TxFilterDialog(initial: _filter),
     );
-    if (!mounted) return;
-    setState(() => _selectedFilter = result);
+    if (!mounted || result == null) return;
+    setState(() {
+      _filter = result;
+      _selectedFilter = result.type;
+    });
   }
 }
 
-class _FilterDialog extends StatefulWidget {
-  final TransactionType? initial;
+class TxFilterDialog extends StatefulWidget {
+  final TxFilter initial;
 
-  const _FilterDialog({required this.initial});
+  const TxFilterDialog({super.key, required this.initial});
 
   @override
-  State<_FilterDialog> createState() => _FilterDialogState();
+  State<TxFilterDialog> createState() => TxFilterDialogState();
 }
 
-class _FilterDialogState extends State<_FilterDialog> {
+class TxFilterDialogState extends State<TxFilterDialog> {
   TransactionType? _type;
   DateTime? _from;
   DateTime? _till;
+  late final TextEditingController _minController;
+  late final TextEditingController _maxController;
+  bool _hideAutoPay = false;
 
   @override
   void initState() {
     super.initState();
-    _type = widget.initial;
+    _type = widget.initial.type;
+    _from = widget.initial.from;
+    _till = widget.initial.till;
+    _minController = TextEditingController(
+      text: widget.initial.min == null
+          ? ''
+          : _formatAmount(widget.initial.min!),
+    );
+    _maxController = TextEditingController(
+      text: widget.initial.max == null
+          ? ''
+          : _formatAmount(widget.initial.max!),
+    );
+    _hideAutoPay = widget.initial.hideAutoPay;
+  }
+
+  @override
+  void dispose() {
+    _minController.dispose();
+    _maxController.dispose();
+    super.dispose();
+  }
+
+  String _formatAmount(double v) {
+    if (v == v.roundToDouble()) return v.toInt().toString();
+    return v.toString();
   }
 
   String _formatDate(DateTime? date) =>
@@ -857,6 +956,45 @@ class _FilterDialogState extends State<_FilterDialog> {
         _till = picked;
       }
     });
+  }
+
+  double? _parseAmount(TextEditingController c) {
+    final cleaned = c.text.replaceAll(RegExp(r'[^0-9.]'), '');
+    if (cleaned.isEmpty) return null;
+    return double.tryParse(cleaned);
+  }
+
+  bool get _hasAnyFilter =>
+      _type != null ||
+      _from != null ||
+      _till != null ||
+      _minController.text.isNotEmpty ||
+      _maxController.text.isNotEmpty ||
+      _hideAutoPay;
+
+  void _onReset() {
+    setState(() {
+      _type = null;
+      _from = null;
+      _till = null;
+      _minController.clear();
+      _maxController.clear();
+      _hideAutoPay = false;
+    });
+  }
+
+  void _onApply() {
+    Navigator.pop(
+      context,
+      TxFilter(
+        type: _type,
+        from: _from,
+        till: _till,
+        min: _parseAmount(_minController),
+        max: _parseAmount(_maxController),
+        hideAutoPay: _hideAutoPay,
+      ),
+    );
   }
 
   @override
@@ -902,6 +1040,21 @@ class _FilterDialogState extends State<_FilterDialog> {
                 ],
               ),
             ),
+            16.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _amountField(label: 'Min', controller: _minController),
+                  ),
+                  15.horizontalSpace,
+                  Expanded(
+                    child: _amountField(label: 'Max', controller: _maxController),
+                  ),
+                ],
+              ),
+            ),
             20.verticalSpace,
             Align(
               alignment: Alignment.centerLeft,
@@ -923,9 +1076,59 @@ class _FilterDialogState extends State<_FilterDialog> {
                   _typeChip("All type", null),
                   _typeChip("Credits", null, decoy: true),
                   _typeChip("Deposits", TransactionType.deposit),
-                  _typeChip("Payments", TransactionType.payment),
-                  _typeChip("Posted Items", TransactionType.posted),
+                  _typeChip("Expenses", TransactionType.payment),
+                  _typeChip("Charges", TransactionType.posted),
                 ],
+              ),
+            ),
+            12.verticalSpace,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: InkWell(
+                onTap: () => setState(() => _hideAutoPay = !_hideAutoPay),
+                borderRadius: BorderRadius.circular(8.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 8.w,
+                    vertical: 12.h,
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 20.w,
+                        height: 20.w,
+                        decoration: BoxDecoration(
+                          color: _hideAutoPay
+                              ? AppColors.primaryText
+                              : Colors.white,
+                          border: Border.all(
+                            color: _hideAutoPay
+                                ? AppColors.primaryText
+                                : AppColors.fieldBorderColor,
+                            width: 1.5,
+                          ),
+                          borderRadius: BorderRadius.circular(3.r),
+                        ),
+                        child: _hideAutoPay
+                            ? Icon(
+                                Icons.check,
+                                size: 14.w,
+                                color: Colors.white,
+                              )
+                            : null,
+                      ),
+                      8.horizontalSpace,
+                      Expanded(
+                        child: Text(
+                          'Hide AutoPayments',
+                          style: AppTextStyleSU.regular16(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             16.verticalSpace,
@@ -935,27 +1138,23 @@ class _FilterDialogState extends State<_FilterDialog> {
                 children: [
                   Expanded(
                     child: TextButton(
-                      onPressed: () {
-                        setState(() {
-                          _type = null;
-                          _from = null;
-                          _till = null;
-                        });
-                      },
+                      onPressed: _hasAnyFilter ? _onReset : null,
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                       ),
                       child: Text(
                         "Reset",
                         style: AppTextStyleSU.regular16(
-                          const Color(0xFF9AA2B0),
+                          _hasAnyFilter
+                              ? AppColors.primaryText
+                              : const Color(0xFF9AA2B0),
                         ),
                       ),
                     ),
                   ),
                   Expanded(
                     child: TextButton(
-                      onPressed: () => Navigator.pop(context, _type),
+                      onPressed: _onApply,
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                       ),
@@ -971,6 +1170,62 @@ class _FilterDialogState extends State<_FilterDialog> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _amountField({
+    required String label,
+    required TextEditingController controller,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(4.w, 0, 4.w, 4.h),
+          child: Text(
+            label,
+            style: AppTextStyleSU.regular16(AppColors.subTextColor),
+          ),
+        ),
+        Container(
+          height: 50.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: AppColors.fieldBorderColor, width: 1.5),
+          ),
+          child: Row(
+            children: [
+              Text(
+                '\$',
+                style: AppTextStyleSU.regular16(AppColors.subTextColor),
+              ),
+              8.horizontalSpace,
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  style: AppTextStyleSU.regular18(AppColors.primaryText),
+                  cursorColor: AppColors.primaryText,
+                  decoration: InputDecoration(
+                    hintText: '0',
+                    hintStyle: AppTextStyleSU.regular18(
+                      AppColors.textPlaceholder,
+                    ),
+                    border: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    isCollapsed: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

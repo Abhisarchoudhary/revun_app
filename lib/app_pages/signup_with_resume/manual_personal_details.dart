@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
-import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -59,20 +56,6 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
     _lastNameFocusNode.addListener(_updateKeyboardVisibility);
     _phoneFocusNode.addListener(_updateKeyboardVisibility);
     _otpFocusNode.addListener(_updateKeyboardVisibility);
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (widget.email.isNotEmpty) {
-        context.read<AuthCubit>().onEmailChanged(widget.email);
-      }
-      context.read<AuthCubit>().onPhoneChanged(
-        '',
-        countryCode: '+1',
-        countryISOCode: 'CA',
-        isButtonEnabled: false,
-        showError: null,
-      );
-    });
   }
 
   void _updateKeyboardVisibility() {
@@ -117,71 +100,38 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
         _agreementChecked.value;
   }
 
-  Future<void> _onAgreeAndContinue() async {
+  void _onAgreeAndContinue() {
     if (!_isFormValid()) return;
-    final cubit = context.read<AuthCubit>();
-    cubit.onFirstNameChanged(_firstName.value.trim());
-    cubit.onLastNameChanged(_lastName.value.trim());
-    final result = await cubit.signUpApiCall();
-    if (!mounted) return;
-    if (result.success) {
-      Navigator.pushNamed(context, AppRoutes.resumePersonalInfo);
-    } else {
-      ShowAppMessage.showToast(result.message, type: ToastType.error);
-    }
+    Navigator.pushNamed(context, AppRoutes.resumePersonalInfo);
   }
 
-  Future<void> _onSendOtp() async {
+  void _onSendOtp() {
     final rawNumber = phoneMaskFormatter.getUnmaskedText();
     if (rawNumber.length < 10) return;
-    final result =
-        await context.read<AuthCubit>().sendOtpApiCall(type: 'phone');
-    if (!mounted) return;
-    if (result.success) {
-      _phoneStage.value = 'sent';
-      Future.delayed(const Duration(seconds: 2), () {
-        if (mounted && _phoneStage.value == 'sent') {
-          _phoneStage.value = 'resend';
-        }
-      });
-    } else {
-      ShowAppMessage.showToast(result.message, type: ToastType.error);
-    }
+    _phoneStage.value = 'sent';
+    // Show "Sent!" briefly, then switch to "Re-send"
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted && _phoneStage.value == 'sent') {
+        _phoneStage.value = 'resend';
+      }
+    });
   }
 
-  Future<void> _onResendOtp() async {
+  void _onResendOtp() {
+    _phoneStage.value = 'sent';
     _otpController.clear();
     _otpFilled.value = false;
-    context.read<AuthCubit>().setOtp('');
-    final result =
-        await context.read<AuthCubit>().sendOtpApiCall(type: 'phone');
-    if (!mounted) return;
-    if (result.success) {
-      _phoneStage.value = 'sent';
-      Future.delayed(const Duration(seconds: 2), () {
-        if (mounted && _phoneStage.value == 'sent') {
-          _phoneStage.value = 'resend';
-        }
-      });
-    } else {
-      ShowAppMessage.showToast(result.message, type: ToastType.error);
-    }
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted && _phoneStage.value == 'sent') {
+        _phoneStage.value = 'resend';
+      }
+    });
   }
 
-  Future<void> _onVerifyOtp() async {
+  void _onVerifyOtp() {
     if (_otpController.text.trim().length < 5) return;
-    final response =
-        await context.read<AuthCubit>().verifyOtpApiCall('phone');
-    if (!mounted) return;
-    if (response != null) {
-      _phoneVerified.value = true;
-      _phoneStage.value = 'verified';
-    } else {
-      ShowAppMessage.showToast(
-        'Invalid OTP. Please try again.',
-        type: ToastType.error,
-      );
-    }
+    _phoneVerified.value = true;
+    _phoneStage.value = 'verified';
   }
 
   @override
@@ -420,26 +370,9 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       initialCountryCode: 'CA',
-                      onCountryChanged: (country) {
-                        final raw = phoneMaskFormatter.getUnmaskedText();
-                        context.read<AuthCubit>().onPhoneChanged(
-                          raw,
-                          countryCode: '+${country.dialCode}',
-                          countryISOCode: country.code,
-                          isButtonEnabled: raw.length >= 10,
-                          showError: null,
-                        );
-                      },
                       onChanged: (phone) {
                         final raw = phoneMaskFormatter.getUnmaskedText();
                         _phoneFilled.value = raw.length >= 10;
-                        context.read<AuthCubit>().onPhoneChanged(
-                          raw,
-                          countryCode: phone.countryCode,
-                          countryISOCode: phone.countryISOCode,
-                          isButtonEnabled: raw.length >= 10,
-                          showError: null,
-                        );
                       },
                       decoration: InputDecoration(
                         hintText: '(XXX) XXX-XXXX',
@@ -599,9 +532,7 @@ class _ManualPersonalDetailsState extends State<ManualPersonalDetails> {
                           FocusManager.instance.primaryFocus?.unfocus();
                         },
                         onChanged: (val) {
-                          final trimmed = val.trim();
-                          _otpFilled.value = trimmed.isNotEmpty;
-                          context.read<AuthCubit>().setOtp(trimmed);
+                          _otpFilled.value = val.trim().isNotEmpty;
                         },
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                         decoration: InputDecoration(

@@ -12,98 +12,156 @@ class FeatureGuidesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(title: "Feature Guides"),
-      body: ListView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-        children: [
-          _buildSection(context, 'Investments', [
-            _GuideItem(
-              title: 'Investments Guide',
-              subtitle: 'Investments',
-              pages: _investmentOnboardingPages(),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(height: 20.h),
+            Text(
+              "Browse common questions or explore features below.",
+              style: AppTextStyleSU.regular16(AppColors.textSecondary),
             ),
-            _GuideItem(
-              title: 'Wallet Guide',
-              subtitle: 'Wallet, payments and transactions',
-              pages: _walletOnboardingPages(),
+            ListView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              children: [
+                _buildSection(context, 'Tours and Events', [
+                  _GuideItem(
+                    title: 'Schedule a Tour',
+                    subtitle: 'Choose a property, pick a time, and confirm.',
+                    pages: _toursPages(),
+                  ),
+                  _GuideItem(
+                    title: 'Property Tours',
+                    subtitle:
+                        'Tours make exploring properties easy and stress-free.',
+                    pages: _scheduleTourPages(),
+                  ),
+
+                  _GuideItem(
+                    title: 'Reserve a Property',
+                    subtitle:
+                        'Ready to move forward? Submit a lease offer directly in the app.',
+                    pages: _reservePages(),
+                  ),
+                  _GuideItem(
+                    title: 'Manage Your Stay',
+                    subtitle: 'My Stays is your home base as a tenant.',
+                    pages: _myStaysPages(),
+                  ),
+                  _GuideItem(
+                    title: 'Events & Appointments',
+                    subtitle:
+                        'Events include tours, move-ins, inspections, and scheduled visits.',
+                    pages: _eventsOnboardingPages(),
+                  ),
+                  _GuideItem(
+                    title: 'Maintenance Requests',
+                    subtitle:
+                        'Report an issue by describing the problem and adding photos or video when possible.',
+                    pages: _maintenancePages(),
+                  ),
+                  _GuideItem(
+                    title: 'Chat & Communication',
+                    subtitle:
+                        'Message owners, tenants, agents, or support directly in the app.',
+                    pages: _chatPages(),
+                  ),
+                  _GuideItem(
+                    title: 'Documents & Records',
+                    subtitle:
+                        'Document Vault keeps your important files safe and accessible.',
+                    pages: _documentsPages(),
+                  ),
+                ]),
+                _buildSection(context, 'Investments', [
+                  // _GuideItem(
+                  //   title: 'Investments Guide',
+                  //   subtitle: 'Investments',
+                  //   pages: _investmentOnboardingPages(),
+                  // ),
+                  _GuideItem(
+                    title: 'Wallet Guide',
+                    subtitle: 'Wallet, payments and transactions',
+                    pages: _walletOnboardingPages(),
+                  ),
+                ]),
+
+                // _buildSection(context, 'Chat', [
+                //   _GuideItem(
+                //     title: 'Chat Guide',
+                //     subtitle: 'Messages, calls & group chats',
+                //     pages: _chatPages(),
+                //   ),
+                // ]),
+                _buildSection(context, 'Offers & Leasing', [
+                  _GuideItem(
+                    title: 'Offers Guide',
+                    subtitle: 'Review, counter & sign offers',
+                    pages: _offersPages(),
+                  ),
+                  // _GuideItem(
+                  //   title: 'Reserve Guide',
+                  //   subtitle: 'Make an offer & reserve a home',
+                  //   pages: _reservePages(),
+                  // ),
+                ]),
+                // _buildSection(context, 'My Stays', [
+                //   _GuideItem(
+                //     title: 'My Stays Guide',
+                //     subtitle: 'Manage your stay & lease',
+                //     pages: _myStaysPages(),
+                //   ),
+                // ]),
+                // _buildSection(context, 'Maintenance', [
+                //   _GuideItem(
+                //     title: 'Maintenance Guide',
+                //     subtitle: 'Submit & track maintenance requests',
+                //     pages: _maintenancePages(),
+                //   ),
+                // ]),
+                // _buildSection(context, 'Documents & Verification', [
+                //   // _GuideItem(
+                //   //   title: 'Documents Vault Guide',
+                //   //   subtitle: 'Upload & manage documents',
+                //   //   pages: _documentsPages(),
+                //   // ),
+                //   _GuideItem(
+                //     title: 'Get Verified Guide',
+                //     subtitle: 'Identity verification steps',
+                //     pages: _getVerifiedPages(),
+                //   ),
+                // ]),
+                _buildSection(context, 'Roommates', [
+                  _GuideItem(
+                    title: 'Profile Verification',
+                    subtitle:
+                        'Verification helps Keep everyone safe and trusted.',
+                    pages: _getVerifiedPages(),
+                  ),
+                  _GuideItem(
+                    title: 'Find a Roommate',
+                    subtitle: 'Discover compatible roommates using matches.',
+                    pages: _roommatesPages(),
+                  ),
+                  _GuideItem(
+                    title: 'My Investments',
+                    subtitle:
+                        ' My Investments give owners a clear view of how their properties are performing.',
+                    pages: _investmentOnboardingPages(),
+                  ),
+                ]),
+                // _buildSection(context, 'Settings', [
+                //   _GuideItem(
+                //     title: 'Settings Guide',
+                //     subtitle: 'Help, feedback & disputes',
+                //     pages: _settingsPages(),
+                //   ),
+                // ]),
+              ],
             ),
-          ]),
-          _buildSection(context, 'Chat', [
-            _GuideItem(
-              title: 'Chat Guide',
-              subtitle: 'Messages, calls & group chats',
-              pages: _chatPages(),
-            ),
-          ]),
-          _buildSection(context, 'Tours and Events', [
-            _GuideItem(
-              title: 'Tours Guide',
-              subtitle: 'Browse, book & save tours',
-              pages: _toursPages(),
-            ),
-            _GuideItem(
-              title: 'Events Guide',
-              subtitle: 'Browse, book & save events',
-              pages: _eventsOnboardingPages(),
-            ),
-            _GuideItem(
-              title: 'Schedule Tour Guide',
-              subtitle: 'Schedule & manage your tours',
-              pages: _scheduleTourPages(),
-            ),
-          ]),
-          _buildSection(context, 'Offers & Leasing', [
-            _GuideItem(
-              title: 'Offers Guide',
-              subtitle: 'Review, counter & sign offers',
-              pages: _offersPages(),
-            ),
-            _GuideItem(
-              title: 'Reserve Guide',
-              subtitle: 'Make an offer & reserve a home',
-              pages: _reservePages(),
-            ),
-          ]),
-          _buildSection(context, 'My Stays', [
-            _GuideItem(
-              title: 'My Stays Guide',
-              subtitle: 'Manage your stay & lease',
-              pages: _myStaysPages(),
-            ),
-          ]),
-          _buildSection(context, 'Maintenance', [
-            _GuideItem(
-              title: 'Maintenance Guide',
-              subtitle: 'Submit & track maintenance requests',
-              pages: _maintenancePages(),
-            ),
-          ]),
-          _buildSection(context, 'Documents & Verification', [
-            _GuideItem(
-              title: 'Documents Vault Guide',
-              subtitle: 'Upload & manage documents',
-              pages: _documentsPages(),
-            ),
-            _GuideItem(
-              title: 'Get Verified Guide',
-              subtitle: 'Identity verification steps',
-              pages: _getVerifiedPages(),
-            ),
-          ]),
-          _buildSection(context, 'Roommates', [
-            _GuideItem(
-              title: 'Roommates Guide',
-              subtitle: 'Find & manage roommates',
-              pages: _roommatesPages(),
-            ),
-          ]),
-          _buildSection(context, 'Settings', [
-            _GuideItem(
-              title: 'Settings Guide',
-              subtitle: 'Help, feedback & disputes',
-              pages: _settingsPages(),
-            ),
-          ]),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -116,15 +174,15 @@ class FeatureGuidesPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.only(top: 16.h, bottom: 8.h),
-          child: Text(
-            sectionTitle,
-            style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
-          ),
-        ),
+        // Padding(
+        //   padding: EdgeInsets.only(top: 16.h, bottom: 8.h),
+        //   child: Text(
+        //     sectionTitle,
+        //     style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
+        //   ),
+        // ),
         ...items.map((item) => _buildGuideItem(context, item)),
-        Divider(color: AppColors.lightText.withValues(alpha: 0.3)),
+        // Divider(color: AppColors.lightText.withValues(alpha: 0.3)),
       ],
     );
   }
@@ -142,30 +200,45 @@ class FeatureGuidesPage extends StatelessWidget {
         );
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+        padding: EdgeInsets.symmetric(vertical: 18.h),
         child: Row(
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    item.title,
-                    style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        item.title,
+                        style: AppTextStyleSU.semiBold20(
+                          AppColors.primaryColor,
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        size: 14,
+                        color: AppColors.primaryColor,
+                      ),
+                    ],
                   ),
                   8.verticalSpace,
-                  Text(
-                    item.subtitle,
-                    style: AppTextStyleSU.regular14(AppColors.subTextColor2),
+                  SizedBox(
+                    width: 350.w,
+                    child: Text(
+                      item.subtitle,
+                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
+                    ),
                   ),
                 ],
               ),
             ),
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 14,
-              color: AppColors.primaryColor,
-            ),
+            // Icon(
+            //   Icons.arrow_forward_ios,
+            //   size: 14,
+            //   color: AppColors.primaryColor,
+            // ),
           ],
         ),
       ),
@@ -181,8 +254,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Everything, ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Everything, ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Scheduled',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -201,9 +280,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'See ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Events', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' on the Map', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'See ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Events',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' on the Map',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -222,8 +310,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Navigate', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' the Best Route', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Navigate',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' the Best Route',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -242,8 +336,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Safety', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Tools, Built In', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Safety',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Tools, Built In',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -262,8 +362,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Start Your Tour ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Safely', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Start Your Tour ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Safely',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -323,8 +429,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Track', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Payments', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Track',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Payments',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -343,9 +455,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Need a Little ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Flexibility', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: '?', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Need a Little ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Flexibility',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: '?',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -382,8 +503,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Your Property ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Financials', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Your Property ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Financials',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -402,8 +529,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Pay', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Way', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Pay',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Way',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -422,8 +555,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Receipts', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ', Always Available', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Receipts',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ', Always Available',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -448,8 +587,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Chats', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Chats',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -465,8 +610,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Clear ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Conversations', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Clear ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Conversations',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -482,8 +633,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Connect', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' & Talk', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Connect',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' & Talk',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -499,8 +656,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Incoming', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Call', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Incoming',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Call',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -516,8 +679,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'On a ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Call', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'On a ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Call',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -533,8 +702,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Meet Together, All at ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Once', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Meet Together, All at ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Once',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -550,9 +725,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Everything, ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Saved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' for Later', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Everything, ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Saved',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' for Later',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -574,8 +758,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Like', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' What You See', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Like',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' What You See',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -590,8 +780,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Book', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Tours Instantly', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Book',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Tours Instantly',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -607,8 +803,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Swipe', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' to Discover', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Swipe',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' to Discover',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -624,8 +826,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Share', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' with Others', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Share',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' with Others',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -641,8 +849,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Save', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Favorites', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Save',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Favorites',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -657,8 +871,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Saved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Tours & Homes', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Saved',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Tours & Homes',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -679,8 +899,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'How Would You Like to ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Tour?', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'How Would You Like to ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Tour?',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -696,9 +922,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: "We'll ", style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Match', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' You', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: "We'll ",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Match',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' You',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -714,8 +949,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Pick a ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Date', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Pick a ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Date',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -731,8 +972,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Review', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Tour', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Review',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Tour',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -748,8 +995,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Get There ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Together', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Get There ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Together',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -765,9 +1018,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Tours', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Scheduled',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Tours',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -790,9 +1052,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Investment', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ', At a Glance', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Investment',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ', At a Glance',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -808,8 +1079,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Edit', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Unit, Anytime', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Edit',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Unit, Anytime',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -825,8 +1102,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Scheduled', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Tours', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Scheduled',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Tours',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -857,8 +1140,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Maintenance', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Overview', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Maintenance',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Overview',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -874,9 +1163,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Financial', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Overview', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Financial',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Overview',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -892,8 +1190,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Guarantee', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Rent', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Guarantee',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Rent',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -909,9 +1213,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'All ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Services', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'All ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Services',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -933,8 +1246,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Time-Sensitive ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Offers', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Time-Sensitive ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Offers',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -950,8 +1269,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Review', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Offers', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Review',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Offers',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -967,8 +1292,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Lease Info', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Organized', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Lease Info',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Organized',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -984,8 +1315,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Decline or ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Counter', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Decline or ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Counter',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1001,8 +1338,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Counter', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' an Offer', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Counter',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' an Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1018,8 +1361,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Flexible ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Signature', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Flexible ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Signature',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1035,8 +1384,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Signing the ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Deal', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Signing the ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Deal',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1052,8 +1407,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Review', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Government ID', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Review',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Government ID',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1069,8 +1430,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'ID ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'ID ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1086,8 +1453,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Review ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Credit Report', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Review ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Credit Report',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1103,8 +1476,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Rental ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Protection', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Rental ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Protection',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1126,8 +1505,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Make Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Offer', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Make Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1143,8 +1528,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Add Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Income', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Add Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Income',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1160,8 +1551,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Manage', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Occupants', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Manage',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Occupants',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1177,9 +1574,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Add ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Occupants', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' You Like', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Add ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Occupants',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' You Like',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1195,8 +1601,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Offer Details', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Offer Details',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1212,8 +1624,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Sign', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Offer', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Sign',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Offer',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1229,8 +1647,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Lease Details', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' in One Place', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Lease Details',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' in One Place',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1246,8 +1670,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: "You're in ", style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Control', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: "You're in ",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Control',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1380,8 +1810,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Your Secure ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Digital Safe', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Your Secure ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Digital Safe',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1397,8 +1833,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Upload ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Documents', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Upload ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Documents',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1414,8 +1856,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Choose How To ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Verify', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Choose How To ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Verify',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1431,8 +1879,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Simple Identity ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Simple Identity ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1448,8 +1902,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'ID ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'ID ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1465,8 +1925,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Built-In ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Credit Report', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Built-In ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Credit Report',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1482,9 +1948,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Proof of ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Income', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Made Easy', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Proof of ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Income',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Made Easy',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1506,8 +1981,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Verify', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Identity', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Verify',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Identity',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1523,8 +2004,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Upload', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your ID', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Upload',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your ID',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1540,8 +2027,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Take a ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Selfie', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Take a ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Selfie',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1557,8 +2050,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Verification', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Check', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Verification',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Check',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1574,8 +2073,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: "You're ", style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Verified', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: "You're ",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Verified',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1597,8 +2102,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Find', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' the Right Roommate', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Find',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' the Right Roommate',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1629,8 +2140,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Set Your ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Preferences', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Set Your ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Preferences',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1646,8 +2163,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Swipe', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' to Find Your Match', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Swipe',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' to Find Your Match',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1663,9 +2186,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Get to ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Know', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Roommate', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Get to ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Know',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Roommate',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1681,8 +2213,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Manage', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Roommate Invites', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Manage',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Roommate Invites',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1704,8 +2242,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Maintenance ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Overview', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Maintenance ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Overview',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1721,9 +2265,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Easy ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Request', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Repair', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Easy ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Request',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Repair',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1739,9 +2292,18 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'AI ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Analyzes', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' All Requests', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'AI ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Analyzes',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' All Requests',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1757,8 +2319,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Scope', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' of Work', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Scope',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' of Work',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1774,8 +2342,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Schedule', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' a Technician', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Schedule',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' a Technician',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1791,8 +2365,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Serviceman ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'on the Way', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Serviceman ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'on the Way',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1808,8 +2388,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'After the Work is ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Done', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'After the Work is ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Done',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1825,8 +2411,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Rate', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' the Service', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Rate',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' the Service',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1848,8 +2440,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Get Instant ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Help', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Get Instant ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Help',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1865,8 +2463,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'One Step ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'at a Time', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'One Step ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'at a Time',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1882,8 +2486,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Your Feedback is ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Important', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Your Feedback is ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Important',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1899,8 +2509,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Personalized', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Help', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Personalized',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Help',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1916,8 +2532,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Disputes are ', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
-              TextSpan(text: 'Resolved', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+              TextSpan(
+                text: 'Disputes are ',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: 'Resolved',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
@@ -1933,8 +2555,14 @@ class FeatureGuidesPage extends StatelessWidget {
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
-              TextSpan(text: 'Track', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
-              TextSpan(text: ' Your Case', style: AppTextStyleSU.semiBold24(AppColors.primaryColor)),
+              TextSpan(
+                text: 'Track',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+              TextSpan(
+                text: ' Your Case',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
             ],
           ),
         ),
