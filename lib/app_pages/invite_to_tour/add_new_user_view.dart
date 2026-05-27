@@ -339,14 +339,16 @@ class _AddNewUserViewState extends State<AddNewUserView> {
         countryISOCode: _countryISOCode,
         phoneNumber: rawPhone,
         platform: Platform.isAndroid ? 'android' : 'ios',
+        termsAccepted: true,
+        preferredLanguage: 'en',
       );
 
-      final signUpResponse = await AuthServices.signUp(model);
-      if (signUpResponse?.status != true) {
+      final createResponse = await AuthServices.createUser(model);
+      if (createResponse?.status != true && createResponse?.success != true) {
         return;
       }
 
-      final guestId = signUpResponse?.data?.id;
+      final guestId = createResponse?.data?.tenant?.id;
       if (guestId == null || guestId.isEmpty) {
         ShowAppMessage.showToast(
           'User created but ID missing in response.',

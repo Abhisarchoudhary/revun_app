@@ -27,19 +27,16 @@ class SignUpResponseModel {
 
 class Data {
   String? accessToken;
-  String? id;
 
-  Data({this.accessToken, this.id});
+  Data({this.accessToken});
 
   Data.fromJson(Map<String, dynamic> json) {
     accessToken = json['access_token'];
-    id = (json['tenant_id'] ?? json['id'] ?? json['user_id'])?.toString();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['access_token'] = this.accessToken;
-    if (this.id != null) data['id'] = this.id;
     return data;
   }
 }
