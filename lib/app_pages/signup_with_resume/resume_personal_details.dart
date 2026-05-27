@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -44,10 +47,34 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
   @override
   void initState() {
     super.initState();
-    _firstNameController = TextEditingController(text: widget.firstName);
-    _lastNameController = TextEditingController(text: widget.lastName);
-    _emailController = TextEditingController(text: widget.email);
-    _phoneController = TextEditingController(text: widget.phone);
+    final parsed = ResumeParsedDataStore.data;
+    final cubitState = context.read<AuthCubit>().state;
+    final cubitEmail = cubitState.email ?? '';
+    final cubitPhoneDigits = cubitState.phoneNumber.replaceAll(
+      RegExp(r'\D'),
+      '',
+    );
+
+    final firstName = widget.firstName.isNotEmpty
+        ? widget.firstName
+        : (parsed?.firstName ?? '');
+    final lastName = widget.lastName.isNotEmpty
+        ? widget.lastName
+        : (parsed?.lastName ?? '');
+    final email = cubitEmail.isNotEmpty
+        ? cubitEmail
+        : (widget.email.isNotEmpty ? widget.email : (parsed?.email ?? ''));
+    final rawPhone = cubitPhoneDigits.isNotEmpty
+        ? cubitPhoneDigits
+        : (widget.phone.isNotEmpty ? widget.phone : (parsed?.phone ?? ''));
+    final digits = rawPhone.replaceAll(RegExp(r'\D'), '');
+    final maskedPhone =
+        digits.isNotEmpty ? phoneMaskFormatter.maskText(digits) : '';
+
+    _firstNameController = TextEditingController(text: firstName);
+    _lastNameController = TextEditingController(text: lastName);
+    _emailController = TextEditingController(text: email);
+    _phoneController = TextEditingController(text: maskedPhone);
   }
 
   @override

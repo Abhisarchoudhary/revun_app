@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -60,6 +61,15 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     _managerNameFocusNode.addListener(_updateKeyboardVisibility);
     _managerPhoneFocusNode.addListener(_updateKeyboardVisibility);
     _managerEmailFocusNode.addListener(_updateKeyboardVisibility);
+
+    final experiences = ResumeParsedDataStore.data?.workExperience ?? const [];
+    if (experiences.isNotEmpty) {
+      final company = experiences.first.company;
+      if (company.isNotEmpty) {
+        _employerController.text = company;
+        _employer.value = company;
+      }
+    }
   }
 
   @override

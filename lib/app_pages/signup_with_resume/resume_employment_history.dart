@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -50,6 +51,40 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
     super.initState();
     _positionFocusNode.addListener(_updateKeyboardVisibility);
     _incomeFocusNode.addListener(_updateKeyboardVisibility);
+
+    final experiences = ResumeParsedDataStore.data?.workExperience ?? const [];
+    if (experiences.isNotEmpty) {
+      final first = experiences.first;
+      if (first.title.isNotEmpty) {
+        _positionController.text = first.title;
+        _position.value = first.title;
+      }
+      final parsedStart = _parseDate(first.startDate);
+      if (parsedStart != null) {
+        _startDate.value = parsedStart;
+        _startDateController.text = _formatDate(parsedStart);
+      }
+      final parsedEnd = _parseDate(first.endDate);
+      if (parsedEnd != null) {
+        _endDate.value = parsedEnd;
+        _endDateController.text = _formatDate(parsedEnd);
+      }
+    }
+  }
+
+  DateTime? _parseDate(String raw) {
+    if (raw.isEmpty) return null;
+    final trimmed = raw.trim();
+    if (trimmed.toLowerCase() == 'present' ||
+        trimmed.toLowerCase() == 'current' ||
+        trimmed.toUpperCase() == 'YYYY') {
+      return null;
+    }
+    final yearOnly = RegExp(r'^\d{4}$');
+    if (yearOnly.hasMatch(trimmed)) {
+      return DateTime(int.parse(trimmed), 1, 1);
+    }
+    return DateTime.tryParse(trimmed);
   }
 
   static const List<String> _statusOptions = [

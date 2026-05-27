@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -63,6 +64,14 @@ class _SignupWithResumeState extends State<SignupWithResume> {
       final response = await AuthServices.uploadJobseekerResume(File(path));
       if (response != null &&
           (response['status'] == true || response['success'] == true)) {
+        final data = response['data'];
+        if (data is Map<String, dynamic>) {
+          ResumeParsedDataStore.resumeId = data['id']?.toString();
+          final parsed = data['parsed_data'];
+          if (parsed is Map<String, dynamic>) {
+            ResumeParsedDataStore.data = ResumeParsedData.fromJson(parsed);
+          }
+        }
         _fileName = picked.name;
         _state.value = _ResumeState.uploaded;
       }
@@ -191,19 +200,40 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     _state.value = _ResumeState.idle;
     _progress.value = 0.0;
     _termsAccepted.value = false;
+    ResumeParsedDataStore.clear();
   }
 
   Future<void> _analyzeResume() async {
     _state.value = _ResumeState.analyzing;
 
-    // Simulate analysis progress
+    final resumeId = ResumeParsedDataStore.resumeId;
+    final analysisFuture = resumeId != null && resumeId.isNotEmpty
+        ? AuthServices.getJobseekerResume(resumeId)
+        : Future<Map<String, dynamic>?>.value(null);
+
     for (int i = 0; i <= 100; i += 5) {
       await Future.delayed(const Duration(milliseconds: 100));
       if (_state.value != _ResumeState.analyzing) return;
       _progress.value = i / 100;
     }
 
-    _progress.value = 0.875; // 87.5% as shown in Figma
+    final analysisResponse = await analysisFuture;
+    if (!mounted) return;
+    if (_state.value != _ResumeState.analyzing) return;
+
+    if (analysisResponse != null) {
+      final data = analysisResponse['data'];
+      if (data is Map<String, dynamic>) {
+        ResumeParsedDataStore.resumeId =
+            (data['id'] ?? ResumeParsedDataStore.resumeId)?.toString();
+        final parsed = data['parsed_data'];
+        if (parsed is Map<String, dynamic>) {
+          ResumeParsedDataStore.data = ResumeParsedData.fromJson(parsed);
+        }
+      }
+    }
+
+    _progress.value = 0.875;
     _state.value = _ResumeState.analyzed;
   }
 
@@ -234,9 +264,10 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         );
         return;
       }
+      final parsedEmail = ResumeParsedDataStore.data?.email ?? '';
       Navigator.of(context).pushNamed(
         AppRoutes.resumeEmailVerification,
-        arguments: {'email': 'johnd@gmail.com'},
+        arguments: {'email': parsedEmail},
       );
     }
   }

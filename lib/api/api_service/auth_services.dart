@@ -246,6 +246,17 @@ class AuthServices {
     }
   }
 
+  /// Fetch a previously uploaded jobseeker resume by its id. The response
+  /// contains `data.parsed_data` with the auto-fill fields.
+  static Future<Map<String, dynamic>?> getJobseekerResume(String resumeId) async {
+    try {
+      return await BaseService().get('${ApiUrl.jobseekerResumeUrl}/$resumeId');
+    } catch (e) {
+      print('Error fetching jobseeker resume: $e');
+      return null;
+    }
+  }
+
   /// Upload jobseeker resume (PDF/DOC/DOCX)
   static Future<Map<String, dynamic>?> uploadJobseekerResume(
     File resumeFile,

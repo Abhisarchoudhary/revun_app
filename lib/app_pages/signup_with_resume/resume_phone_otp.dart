@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_underline_text.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -26,7 +29,6 @@ class ResumePhoneOtp extends StatefulWidget {
 
 class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
   final ValueNotifier<bool> _isOtpComplete = ValueNotifier(false);
-  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
   final ValueNotifier<int> _resendTimer = ValueNotifier(30);
   final ValueNotifier<bool> _isResendEnabled = ValueNotifier(false);
 
@@ -43,7 +45,6 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
   void dispose() {
     _timer?.cancel();
     _isOtpComplete.dispose();
-    _isLoading.dispose();
     _resendTimer.dispose();
     _isResendEnabled.dispose();
     super.dispose();
@@ -73,21 +74,33 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
     _isOtpComplete.value = code.trim().length == 6;
   }
 
-  void _onVerify() {
-    if (!_isOtpComplete.value || _isLoading.value) return;
-    _isLoading.value = true;
+  Future<void> _onVerify() async {
+    if (!_isOtpComplete.value) return;
 
-    // TODO: Call verify OTP API with _currentOtp
-    debugPrint('Verifying OTP: $_currentOtp');
-    // On success, navigate to create password
+    final authCubit = context.read<AuthCubit>();
+    if (authCubit.state.isLoadingVerify) return;
+
+    authCubit.setOtp(_currentOtp.trim());
+
+    final response = await authCubit.verifyOtpApiCall('phone');
+    if (!mounted) return;
+    if (response == null) return;
+
     Navigator.pushNamed(context, AppRoutes.resumeCreatePassword);
-    _isLoading.value = false;
   }
 
-  void _onResendCode() {
+  Future<void> _onResendCode() async {
     if (!_isResendEnabled.value) return;
-    // TODO: Call resend OTP API
-    _startResendTimer();
+
+    final authCubit = context.read<AuthCubit>();
+    if (authCubit.state.isLoading) return;
+
+    authCubit.setOtp('');
+    final result = await authCubit.sendOtpApiCall(type: 'phone');
+    if (!mounted) return;
+    if (result.success) {
+      _startResendTimer();
+    }
   }
 
   @override
@@ -120,34 +133,62 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
   }
 
   Widget _buildOtpField() {
-    return OtpTextField(
-      numberOfFields: 6,
-      fieldWidth: 50.w,
-      fieldHeight: 50.h,
-      filled: true,
-      fillColor: Colors.white,
-      textStyle: AppTextStyleSU.semiBold16(AppColors.primaryColor),
-      borderColor: AppColors.fieldBorderColor,
-      disabledBorderColor: AppColors.fieldBorderColor,
-      enabledBorderColor: AppColors.fieldBorderColor,
-      focusedBorderColor: AppColors.newPrimaryColor,
-      borderRadius: BorderRadius.circular(8.r),
-      showFieldAsBox: true,
-      keyboardType: TextInputType.number,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      onCodeChanged: _onOtpChanged,
-      onSubmit: _onOtpSubmit,
+    return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (p, c) =>
+          p.otpTextColor != c.otpTextColor || p.otpMessage != c.otpMessage,
+      builder: (context, state) {
+        final hasError = state.otpMessage.isNotEmpty;
+        final errorColor = hasError
+            ? AppColors.errorTextColor
+            : AppColors.fieldBorderColor;
+        return OtpTextField(
+          numberOfFields: 6,
+          fieldWidth: 50.w,
+          fieldHeight: 50.h,
+          filled: true,
+          fillColor: Colors.white,
+          textStyle: AppTextStyleSU.semiBold16(
+            state.otpTextColor ?? AppColors.primaryColor,
+          ),
+          borderColor: errorColor,
+          disabledBorderColor: errorColor,
+          enabledBorderColor: errorColor,
+          focusedBorderColor:
+              hasError ? AppColors.errorTextColor : AppColors.newPrimaryColor,
+          borderRadius: BorderRadius.circular(8.r),
+          showFieldAsBox: true,
+          keyboardType: TextInputType.number,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          onCodeChanged: _onOtpChanged,
+          onSubmit: _onOtpSubmit,
+        );
+      },
     );
   }
 
   Widget _buildSubtitle() {
-    return Text(
-      'We sent 6-digit code to ${widget.countryCode} ${widget.phone}',
-      textAlign: TextAlign.left,
-      style: AppTextStyleSU.regular16(
-        AppColors.secondaryText,
-        textHeight: 1.28,
-      ).copyWith(letterSpacing: 0.32),
+    return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (p, c) => p.otpMessage != c.otpMessage,
+      builder: (context, state) {
+        if (state.otpMessage.isNotEmpty) {
+          return Text(
+            state.otpMessage,
+            textAlign: TextAlign.left,
+            style: AppTextStyleSU.regular16(
+              AppColors.errorTextColor,
+              textHeight: 1.28,
+            ).copyWith(letterSpacing: 0.32),
+          );
+        }
+        return Text(
+          'We sent 6-digit code to ${widget.countryCode} ${widget.phone}',
+          textAlign: TextAlign.left,
+          style: AppTextStyleSU.regular16(
+            AppColors.secondaryText,
+            textHeight: 1.28,
+          ).copyWith(letterSpacing: 0.32),
+        );
+      },
     );
   }
 
@@ -155,41 +196,39 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
     return ValueListenableBuilder<bool>(
       valueListenable: _isOtpComplete,
       builder: (_, isComplete, __) {
-        return ValueListenableBuilder<bool>(
-          valueListenable: _isLoading,
-          builder: (_, isLoading, __) {
-            final enabled = isComplete && !isLoading;
+        return BlocBuilder<AuthCubit, AuthState>(
+          buildWhen: (p, c) => p.isLoadingVerify != c.isLoadingVerify,
+          builder: (context, state) {
+            final enabled = isComplete && !state.isLoadingVerify;
             return GestureDetector(
               onTap: enabled ? _onVerify : null,
               child: Container(
                 width: double.infinity,
                 height: 50.h,
                 decoration: BoxDecoration(
-                  color:
-                      enabled
-                          ? AppColors.newPrimaryColor
-                          : AppColors.disableButtonColor,
+                  color: enabled
+                      ? AppColors.newPrimaryColor
+                      : AppColors.disableButtonColor,
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 alignment: Alignment.center,
-                child:
-                    isLoading
-                        ? SizedBox(
-                          width: 24.w,
-                          height: 24.h,
-                          child: const CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
-                        : Text(
-                          'Verify',
-                          style: AppTextStyleSU.semiBold18(
-                            enabled
-                                ? Colors.white
-                                : AppColors.disableButtonTextColor,
-                          ),
+                child: state.isLoadingVerify
+                    ? SizedBox(
+                        width: 24.w,
+                        height: 24.h,
+                        child: const CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
                         ),
+                      )
+                    : Text(
+                        'Verify',
+                        style: AppTextStyleSU.semiBold18(
+                          enabled
+                              ? Colors.white
+                              : AppColors.disableButtonTextColor,
+                        ),
+                      ),
               ),
             );
           },
@@ -205,38 +244,55 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
         return ValueListenableBuilder<int>(
           valueListenable: _resendTimer,
           builder: (_, seconds, __) {
-            return GestureDetector(
-              onTap: isEnabled ? _onResendCode : null,
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 8.r),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    AppUnderlinedText(
-                      text: 'Resend code',
-                      style: AppTextStyleSU.semiBold14(
-                        isEnabled ? AppColors.primaryText : AppColors.lightText,
-                        isUnderline: true,
-                      ),
-                      underlineColor:
-                          isEnabled
+            return BlocBuilder<AuthCubit, AuthState>(
+              buildWhen: (p, c) => p.isLoading != c.isLoading,
+              builder: (context, state) {
+                final tappable = isEnabled && !state.isLoading;
+                return GestureDetector(
+                  onTap: tappable ? _onResendCode : null,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8.r),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        AppUnderlinedText(
+                          text: 'Resend code',
+                          style: AppTextStyleSU.semiBold14(
+                            tappable
+                                ? AppColors.primaryText
+                                : AppColors.lightText,
+                            isUnderline: true,
+                          ),
+                          underlineColor: tappable
                               ? AppColors.primaryText
                               : AppColors.lightText,
-                    ),
-                    8.horizontalSpace,
-                    if (!isEnabled && seconds > 0)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 2.0),
-                        child: Text(
-                          '${seconds.toString().padLeft(2, '0')} Sec',
-                          style: AppTextStyleSU.regular14(
-                            AppColors.primaryColor,
-                          ),
                         ),
-                      ),
-                  ],
-                ),
-              ),
+                        8.horizontalSpace,
+                        if (!isEnabled && seconds > 0)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 2.0),
+                            child: Text(
+                              '${seconds.toString().padLeft(2, '0')} Sec',
+                              style: AppTextStyleSU.regular14(
+                                AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        if (state.isLoading) ...[
+                          8.horizontalSpace,
+                          SizedBox(
+                            width: 14.w,
+                            height: 14.w,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                );
+              },
             );
           },
         );

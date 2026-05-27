@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -62,6 +63,66 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     _degreeNameFocusNode.addListener(_updateKeyboardVisibility);
     _universityFocusNode.addListener(_updateKeyboardVisibility);
     _gradeFocusNode.addListener(_updateKeyboardVisibility);
+
+    final entries = ResumeParsedDataStore.data?.education ?? const [];
+    if (entries.isNotEmpty) {
+      final first = entries.first;
+      if (first.degree.isNotEmpty) {
+        _degreeNameController.text = first.degree;
+        _degreeName.value = first.degree;
+        _degreeType.value = _matchDegreeType(first.degree);
+      }
+      if (first.school.isNotEmpty) {
+        _universityController.text = first.school;
+        _university.value = first.school;
+      }
+      final parsedStart = _parseEducationDate(first.startDate);
+      if (parsedStart != null) {
+        _startDate.value = parsedStart;
+        _startDateController.text = _formatDate(parsedStart);
+      }
+      final parsedEnd = _parseEducationDate(first.endDate);
+      if (parsedEnd != null) {
+        _endDate.value = parsedEnd;
+        _endDateController.text = _formatDate(parsedEnd);
+      }
+      final numericGrade = _extractGrade(first.grade);
+      if (numericGrade.isNotEmpty) {
+        _gradeController.text = numericGrade;
+        _grade.value = numericGrade;
+      }
+    }
+  }
+
+  String? _matchDegreeType(String degree) {
+    final lower = degree.toLowerCase();
+    if (lower.contains('phd') || lower.contains('doctor')) return 'PhD';
+    if (lower.contains('master')) return "Master's degree";
+    if (lower.contains('bachelor')) return "Bachelor's degree";
+    if (lower.contains('diploma')) return 'Diploma';
+    if (lower.contains('certificate')) return 'Certificate';
+    return null;
+  }
+
+  DateTime? _parseEducationDate(String raw) {
+    if (raw.isEmpty) return null;
+    final trimmed = raw.trim();
+    if (trimmed.toLowerCase() == 'present' ||
+        trimmed.toLowerCase() == 'current' ||
+        trimmed.toUpperCase() == 'YYYY') {
+      return null;
+    }
+    final yearOnly = RegExp(r'^\d{4}$');
+    if (yearOnly.hasMatch(trimmed)) {
+      return DateTime(int.parse(trimmed), 1, 1);
+    }
+    return DateTime.tryParse(trimmed);
+  }
+
+  String _extractGrade(String raw) {
+    if (raw.isEmpty) return '';
+    final match = RegExp(r'\d+(\.\d+)?').firstMatch(raw);
+    return match?.group(0) ?? '';
   }
 
   @override

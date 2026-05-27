@@ -5,6 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
@@ -37,6 +38,10 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
   void initState() {
     super.initState();
     _selectedLatLng = _defaultLatLng;
+    final parsedLocation = ResumeParsedDataStore.data?.currentLocation ?? '';
+    if (parsedLocation.isNotEmpty) {
+      _locationController.text = parsedLocation;
+    }
     _initializeMarker();
     _locationController.addListener(_onLocationTextChanged);
     _searchFocusNode.addListener(_updateKeyboardVisibility);
