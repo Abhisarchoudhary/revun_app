@@ -139,7 +139,7 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
           'Living with family/ friends',
           'Shelter',
         ],
-        numbersList: ['1', '2', '3', '4', '5+'],
+        numbersList: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
         // Preserve existing values instead of resetting to null
         livingSinceDate:
             state.livingSinceDate != null
@@ -667,8 +667,7 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
       case 'Living with family/ friends':
         return state.livingSinceDate != null &&
             state.rentAmount != null &&
-            state.rentAmount!.isNotEmpty &&
-            state.selectedBedroomNumber != null;
+            state.rentAmount!.isNotEmpty;
       case 'Shelter':
         return state.livingSinceDate != null;
       default:

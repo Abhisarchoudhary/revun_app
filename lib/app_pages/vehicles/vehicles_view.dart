@@ -37,8 +37,7 @@ class _VehiclesViewState extends State<VehiclesView> {
 
   void _updateKeyboardVisibility() {
     final hasFocus =
-        vehicleModelFocusNode.hasFocus ||
-        vehicleLicensePlateFocusNode.hasFocus;
+        vehicleModelFocusNode.hasFocus || vehicleLicensePlateFocusNode.hasFocus;
     if (hasFocus != _isKeyboardVisible) {
       setState(() => _isKeyboardVisible = hasFocus);
     }
@@ -184,723 +183,749 @@ class _VehiclesViewState extends State<VehiclesView> {
               SafeArea(
                 top: false,
                 child: Column(
-            children: [
-              Expanded(
-                child: ListView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    // vertical: 10.h,
-                  ),
                   children: [
-                    24.verticalSpace,
-                    // Show the same dropdown with selected value on page 2
-                    Text(
-                      "Do you have a vehicle ?",
-                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                    ),
-                    8.verticalSpace,
-                    Builder(
-                      builder: (context) {
-                        var border = OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(
-                            color:
-                                (state.haveVehicleError != null &&
-                                        state.haveVehicleError!.isError)
-                                    ? AppColors.errorColor
-                                    : AppColors.backButtonBorderColor,
-                            width: 1.5,
-                          ),
-                        );
-                        return DropdownButtonFormField2<HaveVehicle>(
-                          isExpanded: true,
-                          value: state.haveVehicle,
-                          decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16,
-                            ),
-                            border: border,
-                            enabledBorder: border,
-                            focusedBorder: border,
-                            errorBorder: border,
-                            focusedErrorBorder: border,
-                          ),
-                          hint: Text(
-                            'Select',
-                            style: AppTextStyleSU.regular18(
-                              AppColors.lightText,
+                    Expanded(
+                      child: ListView(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14.w,
+                          // vertical: 10.h,
+                        ),
+                        children: [
+                          24.verticalSpace,
+                          // Show the same dropdown with selected value on page 2
+                          Text(
+                            "Do you have a vehicle?",
+                            style: AppTextStyleSU.regular16(
+                              AppColors.subTextColor2,
                             ),
                           ),
-                          selectedItemBuilder: (context) {
-                            return HaveVehicle.values.map((item) {
-                              return Text(
-                                item.label,
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.primaryText,
+                          8.verticalSpace,
+                          Builder(
+                            builder: (context) {
+                              var border = OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                                borderSide: BorderSide(
+                                  color:
+                                      (state.haveVehicleError != null &&
+                                              state.haveVehicleError!.isError)
+                                          ? AppColors.errorColor
+                                          : AppColors.backButtonBorderColor,
+                                  width: 1.5,
                                 ),
                               );
-                            }).toList();
-                          },
-                          items:
-                              HaveVehicle.values
-                                  .map(
-                                    (item) => DropdownMenuItem<HaveVehicle>(
-                                      value: item,
-                                      child: Text(
-                                        item.label,
-                                        style: AppTextStyleSU.regular16(
-                                          AppColors.primaryText,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                          validator: (value) {
-                            if (value == null) {
-                              return 'Please select whether you have a vehicle.';
-                            }
-                            return null;
-                          },
-                          onChanged: (value) {
-                            context.read<VehiclesCubit>().selectHaveVehicle(
-                              value,
-                            );
-                          },
-                          buttonStyleData: const ButtonStyleData(
-                            padding: EdgeInsets.only(right: 8),
-                          ),
-                          iconStyleData: const IconStyleData(
-                            icon: Icon(
-                              Icons.keyboard_arrow_down,
-                              color: AppColors.primaryColor,
-                            ),
-                            iconSize: 24,
-                          ),
-                          dropdownStyleData: DropdownStyleData(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                          ),
-                          menuItemStyleData: const MenuItemStyleData(
-                            padding: EdgeInsets.symmetric(horizontal: 16),
-                          ),
-                        );
-                      },
-                    ),
-                    24.verticalSpace,
-                    // Show vehicle form only if user has a vehicle
-                    if (state.haveVehicle == HaveVehicle.yes) ...[
-                      // Text(
-                      //   "Type",
-                      //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                      // ),
-                      // 12.verticalSpace,
-                      Text(
-                        "Vehicle type",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.subTextColor2,
-                        ),
-                      ),
-                      4.verticalSpace,
-
-                      Builder(
-                        builder: (context) {
-                          var border = OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(
-                              color:
-                                  (state.typeError != null &&
-                                          state.typeError!.isError)
-                                      ? AppColors.errorColor
-                                      : AppColors.backButtonBorderColor,
-                              width: 1.5,
-                            ),
-                          );
-                          return DropdownButtonFormField2<VehicleType>(
-                            isExpanded: true,
-                            value: state.type,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(
-                                vertical: 16,
-                              ),
-                              border: border,
-                              enabledBorder: border,
-                              focusedBorder: border,
-                              errorBorder: border,
-                              focusedErrorBorder: border,
-                            ),
-                            hint: Text(
-                              'Select',
-                              style: AppTextStyleSU.regular16(
-                                AppColors.lightText,
-                              ),
-                            ),
-                            selectedItemBuilder: (context) {
-                              return VehicleType.values.map((item) {
-                                return Text(
-                                  item.title,
-                                  style: AppTextStyleSU.regular18(
-                                    AppColors.primaryText,
+                              return DropdownButtonFormField2<HaveVehicle>(
+                                isExpanded: true,
+                                value: state.haveVehicle,
+                                decoration: InputDecoration(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 16,
                                   ),
-                                );
-                              }).toList();
-                            },
-                            items:
-                                VehicleType.values
-                                    .map(
-                                      (item) => DropdownMenuItem<VehicleType>(
-                                        value: item,
-                                        child: Text(
-                                          item.title,
-                                          style: AppTextStyleSU.regular16(
-                                            AppColors.primaryText,
-                                          ),
-                                        ),
+                                  border: border,
+                                  enabledBorder: border,
+                                  focusedBorder: border,
+                                  errorBorder: border,
+                                  focusedErrorBorder: border,
+                                ),
+                                hint: Text(
+                                  'Select',
+                                  style: AppTextStyleSU.regular18(
+                                    AppColors.lightText,
+                                  ),
+                                ),
+                                selectedItemBuilder: (context) {
+                                  return HaveVehicle.values.map((item) {
+                                    return Text(
+                                      item.label,
+                                      style: AppTextStyleSU.regular18(
+                                        AppColors.primaryText,
                                       ),
-                                    )
-                                    .toList(),
-                            validator: (value) {
-                              if (value == null) {
-                                return 'Please select vehicle type.';
-                              }
-                              return null;
-                            },
-                            onChanged: (value) {
-                              context.read<VehiclesCubit>().selectVehicleType(
-                                value,
+                                    );
+                                  }).toList();
+                                },
+                                items:
+                                    HaveVehicle.values
+                                        .map(
+                                          (item) =>
+                                              DropdownMenuItem<HaveVehicle>(
+                                                value: item,
+                                                child: Text(
+                                                  item.label,
+                                                  style:
+                                                      AppTextStyleSU.regular16(
+                                                        AppColors.primaryText,
+                                                      ),
+                                                ),
+                                              ),
+                                        )
+                                        .toList(),
+                                validator: (value) {
+                                  if (value == null) {
+                                    return 'Please select whether you have a vehicle.';
+                                  }
+                                  return null;
+                                },
+                                onChanged: (value) {
+                                  context
+                                      .read<VehiclesCubit>()
+                                      .selectHaveVehicle(value);
+                                },
+                                buttonStyleData: const ButtonStyleData(
+                                  padding: EdgeInsets.only(right: 8),
+                                ),
+                                iconStyleData: const IconStyleData(
+                                  icon: Icon(
+                                    Icons.keyboard_arrow_down,
+                                    color: AppColors.primaryColor,
+                                  ),
+                                  iconSize: 24,
+                                ),
+                                dropdownStyleData: DropdownStyleData(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(15),
+                                  ),
+                                ),
+                                menuItemStyleData: const MenuItemStyleData(
+                                  padding: EdgeInsets.symmetric(horizontal: 16),
+                                ),
                               );
                             },
-                            buttonStyleData: const ButtonStyleData(
-                              padding: EdgeInsets.only(right: 8),
-                            ),
-                            iconStyleData: const IconStyleData(
-                              icon: Icon(
-                                Icons.keyboard_arrow_down,
-                                color: AppColors.primaryColor,
-                              ),
-                              iconSize: 24,
-                            ),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                            ),
-                            menuItemStyleData: const MenuItemStyleData(
-                              padding: EdgeInsets.symmetric(horizontal: 16),
-                            ),
-                          );
-                        },
-                      ),
-                      24.verticalSpace,
-                      // Add the rest of the vehicle form fields here
-                      // Text(
-                      //   "Make",
-                      //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                      // ),
-                      // 12.verticalSpace,
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: "Manufacturer name",
+                          ),
+                          24.verticalSpace,
+                          // Show vehicle form only if user has a vehicle
+                          if (state.haveVehicle == HaveVehicle.yes) ...[
+                            // Text(
+                            //   "Type",
+                            //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                            // ),
+                            // 12.verticalSpace,
+                            Text(
+                              "Vehicle type",
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
                             ),
-                            TextSpan(
-                              text: "",
-                              style: AppTextStyleSU.regular14(
-                                AppColors.lightText,
-                              ).copyWith(fontStyle: FontStyle.italic),
-                            ),
-                          ],
-                        ),
-                      ),
-                      4.verticalSpace,
-                      Builder(
-                        builder: (context) {
-                          var border = OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(
-                              color:
-                                  (state.makeError != null &&
-                                          state.makeError!.isError)
-                                      ? AppColors.errorColor
-                                      : AppColors.backButtonBorderColor,
-                              width: 1.5,
-                            ),
-                          );
-                          return DropdownButtonFormField2<VehicleMake>(
-                            isExpanded: true,
-                            value: state.make,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(
-                                vertical: 16,
-                              ),
-                              border: border,
-                              enabledBorder: border,
-                              focusedBorder: border,
-                              errorBorder: border,
-                              focusedErrorBorder: border,
-                            ),
-                            hint: Text(
-                              'Select',
-                              style: AppTextStyleSU.regular16(
-                                AppColors.lightText,
-                              ),
-                            ),
-                            selectedItemBuilder: (context) {
-                              return VehicleMake.values.map((item) {
-                                return Text(
-                                  item.title,
-                                  style: AppTextStyleSU.regular18(
-                                    AppColors.primaryText,
+                            4.verticalSpace,
+
+                            Builder(
+                              builder: (context) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(
+                                    color:
+                                        (state.typeError != null &&
+                                                state.typeError!.isError)
+                                            ? AppColors.errorColor
+                                            : AppColors.backButtonBorderColor,
+                                    width: 1.5,
                                   ),
                                 );
-                              }).toList();
-                            },
-                            items:
-                                VehicleMake.values
-                                    .map(
-                                      (item) => DropdownMenuItem<VehicleMake>(
-                                        value: item,
-                                        child: Text(
-                                          item.title,
-                                          style: AppTextStyleSU.regular16(
-                                            AppColors.primaryText,
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                            validator: (value) {
-                              if (value == null) {
-                                return 'Please select vehicle make.';
-                              }
-                              return null;
-                            },
-                            onChanged: (value) {
-                              context.read<VehiclesCubit>().selectVehicleMake(
-                                value,
-                              );
-                              // After selecting make, move focus to model field
-                              FocusScope.of(
-                                context,
-                              ).requestFocus(vehicleModelFocusNode);
-                            },
-                            buttonStyleData: const ButtonStyleData(
-                              padding: EdgeInsets.only(right: 8),
-                            ),
-                            iconStyleData: const IconStyleData(
-                              icon: Icon(
-                                Icons.keyboard_arrow_down,
-                                color: AppColors.primaryColor,
-                              ),
-                              iconSize: 24,
-                            ),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                            ),
-                            menuItemStyleData: const MenuItemStyleData(
-                              padding: EdgeInsets.symmetric(horizontal: 16),
-                            ),
-                            dropdownSearchData: DropdownSearchData(
-                              searchController: makeSearchController,
-                              searchInnerWidgetHeight: 50,
-                              searchInnerWidget: Container(
-                                height: 50,
-                                padding: const EdgeInsets.only(
-                                  top: 8,
-                                  bottom: 4,
-                                  right: 8,
-                                  left: 8,
-                                ),
-                                child: TextFormField(
-                                  expands: true,
-                                  maxLines: null,
-                                  controller: makeSearchController,
+                                return DropdownButtonFormField2<VehicleType>(
+                                  isExpanded: true,
+                                  value: state.type,
                                   decoration: InputDecoration(
-                                    isDense: true,
                                     contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 8,
+                                      vertical: 16,
                                     ),
-                                    hintText: 'Search...',
-                                    hintStyle: AppTextStyleSU.regular16(
+                                    border: border,
+                                    enabledBorder: border,
+                                    focusedBorder: border,
+                                    errorBorder: border,
+                                    focusedErrorBorder: border,
+                                  ),
+                                  hint: Text(
+                                    'Select',
+                                    style: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: AppColors.backButtonBorderColor,
-                                        width: 1,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: AppColors.backButtonBorderColor,
-                                        width: 1,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: BorderSide(
-                                        color: AppColors.primaryColor,
-                                        width: 1.5,
-                                      ),
-                                    ),
                                   ),
-                                ),
-                              ),
-                              searchMatchFn: (item, searchValue) {
-                                return item.value
-                                    .toString()
-                                    .toLowerCase()
-                                    .contains(searchValue.toLowerCase());
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                      24.verticalSpace,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Text(
-                                //   "Model",
-                                //   style: AppTextStyleSU.semiBold18(
-                                //     AppColors.primaryText,
-                                //   ),
-                                // ),
-                                // 16.verticalSpace,
-                                BlocListener<VehiclesCubit, VehiclesState>(
-                                  listenWhen:
-                                      (previous, current) =>
-                                          previous.model != current.model,
-                                  listener: (context, state) {
-                                    if (state.model == null) {
-                                      vehicleModelController.clear();
-                                    }
-                                  },
-                                  child: MyAccountTextField(
-                                    hasError: state.modelError?.isError == true,
-                                    controller: vehicleModelController,
-                                    focusNode: vehicleModelFocusNode,
-                                    labelText: "Vehicle model",
-                                    labelTextSize: 16.sp,
-                                    textInputAction: TextInputAction.next,
-                                    onSubmitted: (_) {
-                                      // Move focus to license plate field
-                                      FocusScope.of(context).requestFocus(
-                                        vehicleLicensePlateFocusNode,
+                                  selectedItemBuilder: (context) {
+                                    return VehicleType.values.map((item) {
+                                      return Text(
+                                        item.title,
+                                        style: AppTextStyleSU.regular18(
+                                          AppColors.primaryText,
+                                        ),
                                       );
-                                    },
-                                    onChanged: (value) {
-                                      context
-                                          .read<VehiclesCubit>()
-                                          .onVehicleModelChanged(value);
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          16.horizontalSpace,
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Text(
-                                //   "License plate",
-                                //   style: AppTextStyleSU.semiBold18(
-                                //     AppColors.primaryText,
-                                //   ),
-                                // ),
-                                // 16.verticalSpace,
-                                BlocListener<VehiclesCubit, VehiclesState>(
-                                  listenWhen:
-                                      (previous, current) =>
-                                          previous.licensePlate !=
-                                          current.licensePlate,
-                                  listener: (context, state) {
-                                    if (state.licensePlate == null) {
-                                      vehicleLicensePlateController.clear();
-                                    } else {
-                                      _applyLicensePlateFormatting();
-                                    }
+                                    }).toList();
                                   },
-                                  child: MyAccountTextField(
-                                    hasError:
-                                        state.licensePlateError?.isError ==
-                                        true,
-                                    controller: vehicleLicensePlateController,
-                                    focusNode: vehicleLicensePlateFocusNode,
-                                    labelText: "License plate",
-                                    labelTextSize: 16.sp,
-                                    inputFormatters: [licensePlateFormatter],
-                                    textInputAction: TextInputAction.done,
-                                    onSubmitted: (_) {
-                                      // Unfocus keyboard when done is pressed
-                                      // User can then select ownership dropdown
-                                      FocusScope.of(context).unfocus();
-                                    },
-                                    onChanged: (value) {
-                                      context
-                                          .read<VehiclesCubit>()
-                                          .onVehicleLicensePlateChanged(value);
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      24.verticalSpace,
-                      // Text(
-                      //   "Car ownership",
-                      //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                      // ),
-                      // 12.verticalSpace,
-                      Text(
-                        "Car ownership",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.subTextColor2,
-                        ),
-                      ),
-                      4.verticalSpace,
-                      Builder(
-                        builder: (context) {
-                          var border = OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(
-                              color:
-                                  (state.ownershipError != null &&
-                                          state.ownershipError!.isError)
-                                      ? AppColors.errorColor
-                                      // : state.ownership != null
-                                      // ? AppColors.lightText
-                                      : AppColors.backButtonBorderColor,
-                              width: 1.5,
-                            ),
-                          );
-                          return DropdownButtonFormField2<VehicleOwnership>(
-                            isExpanded: true,
-                            value: state.ownership,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(
-                                vertical: 16,
-                              ),
-                              border: border,
-                              enabledBorder: border,
-                              focusedBorder: border,
-                              errorBorder: border,
-                              focusedErrorBorder: border,
-                            ),
-                            hint: Text(
-                              'Select',
-                              style: AppTextStyleSU.regular16(
-                                AppColors.lightText,
-                              ),
-                            ),
-                            items:
-                                VehicleOwnership.values
-                                    .map(
-                                      (item) =>
-                                          DropdownMenuItem<VehicleOwnership>(
-                                            value: item,
-                                            child: Text(
-                                              item.title,
-                                              style: AppTextStyleSU.regular16(
-                                                AppColors.primaryText,
+                                  items:
+                                      VehicleType.values
+                                          .map(
+                                            (
+                                              item,
+                                            ) => DropdownMenuItem<VehicleType>(
+                                              value: item,
+                                              child: Text(
+                                                item.title,
+                                                style: AppTextStyleSU.regular16(
+                                                  AppColors.primaryText,
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                    )
-                                    .toList(),
-                            selectedItemBuilder: (context) {
-                              return VehicleOwnership.values.map((item) {
-                                return Text(
-                                  item.title,
-                                  style: AppTextStyleSU.regular18(
-                                    AppColors.primaryText,
+                                          )
+                                          .toList(),
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return 'Please select vehicle type.';
+                                    }
+                                    return null;
+                                  },
+                                  onChanged: (value) {
+                                    context
+                                        .read<VehiclesCubit>()
+                                        .selectVehicleType(value);
+                                  },
+                                  buttonStyleData: const ButtonStyleData(
+                                    padding: EdgeInsets.only(right: 8),
                                   ),
-                                );
-                              }).toList();
-                            },
-                            validator: (value) {
-                              if (value == null) {
-                                return 'Please select ownership status.';
-                              }
-                              return null;
-                            },
-                            onChanged: (value) {
-                              context
-                                  .read<VehiclesCubit>()
-                                  .selectVehicleOwnership(value);
-                              // After selecting ownership, could submit or add another vehicle
-                              FocusScope.of(context).unfocus();
-                            },
-                            buttonStyleData: const ButtonStyleData(
-                              padding: EdgeInsets.only(right: 8),
-                            ),
-                            iconStyleData: const IconStyleData(
-                              icon: Icon(
-                                Icons.keyboard_arrow_down,
-                                color: AppColors.primaryColor,
-                              ),
-                              iconSize: 24,
-                            ),
-                            dropdownStyleData: DropdownStyleData(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                            ),
-                            menuItemStyleData: const MenuItemStyleData(
-                              padding: EdgeInsets.symmetric(horizontal: 16),
-                            ),
-                          );
-                        },
-                      ),
-                      24.verticalSpace,
-
-                      // Add Additional Vehicle Button
-                    ],
-                  ],
-                ),
-              ),
-              16.verticalSpace,
-              BlocBuilder<VehiclesCubit, VehiclesState>(
-                builder: (context, state) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Column(
-                      children: [
-                        Center(
-                          child: InkWell(
-                            onTap: () {
-                              if (context.read<VehiclesCubit>().isFormValid) {
-                                context
-                                    .read<VehiclesCubit>()
-                                    .addCurrentVehicleAndPrepareNext(context);
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      "Please fill all fields before adding another vehicle.",
+                                  iconStyleData: const IconStyleData(
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down,
+                                      color: AppColors.primaryColor,
+                                    ),
+                                    iconSize: 24,
+                                  ),
+                                  dropdownStyleData: DropdownStyleData(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                  ),
+                                  menuItemStyleData: const MenuItemStyleData(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16,
                                     ),
                                   ),
                                 );
-                              }
-                            },
-                            borderRadius: BorderRadius.circular(25.r),
-                            child: Container(
-                              height: 40.h,
-                              width: 186.w,
-                              // padding: EdgeInsets.symmetric(
-                              //   horizontal: 14.w,
-                              //   vertical: 10.h,
-                              // ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.r),
-                                border: Border.all(
-                                  color: AppColors.newPrimaryColor,
-                                  width: 1.5.w,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                              },
+                            ),
+                            24.verticalSpace,
+                            // Add the rest of the vehicle form fields here
+                            // Text(
+                            //   "Make",
+                            //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                            // ),
+                            // 12.verticalSpace,
+                            RichText(
+                              text: TextSpan(
                                 children: [
-                                  SvgIcon(
-                                    assetPath: ImagePath.additionalIcon,
-                                    height: 14.h,
-                                    width: 14.w,
-                                    color: AppColors.newPrimaryColor,
-                                  ),
-                                  10.horizontalSpace,
-                                  Text(
-                                    "Additional vehicle",
-                                    style: AppTextStyleSU.semiBold14(
-                                      AppColors.newPrimaryColor,
+                                  TextSpan(
+                                    text: "Manufacturer name",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor2,
                                     ),
+                                  ),
+                                  TextSpan(
+                                    text: "",
+                                    style: AppTextStyleSU.regular14(
+                                      AppColors.lightText,
+                                    ).copyWith(fontStyle: FontStyle.italic),
                                   ),
                                 ],
                               ),
                             ),
-                            // child: Container(
-                            //   padding: EdgeInsets.symmetric(
-                            //     horizontal: 14.w,
-                            //     vertical: 6.h,
-                            //   ),
-                            //   decoration: BoxDecoration(
-                            //     borderRadius: BorderRadius.circular(25.r),
-                            //     border: Border.all(
-                            //       color: AppColors.blackColor,
-                            //       width: 1.w,
-                            //     ),
-                            //   ),
-                            //   child: Row(
-                            //     mainAxisSize: MainAxisSize.min,
-                            //     children: [
-                            //       SvgIcon(
-                            //         assetPath: ImagePath.addCircleIcon,
-                            //         height: 16.h,
-                            //         width: 16.w,
-                            //       ),
-                            //       10.horizontalSpace,
-                            //       Text(
-                            //         "Add Additional Vehicle",
-                            //         style: AppTextStyleSU.semiBold14(
-                            //           AppColors.primaryText,
-                            //         ),
-                            //       ),
-                            //     ],
-                            //   ),
-                            // ),
-                          ),
-                        ),
-                        30.verticalSpace,
-                        AppCommonButtonContainer(
-                          height: 50.h,
-                          onPressed: () {
-                            _handleFormSubmit();
-                          },
-                          backgroundColor:
-                              context.read<VehiclesCubit>().isFormValid
-                                  ? AppColors.newPrimaryColor
-                                  : AppColors.lightWhiteTextColor,
-                          text: "",
-                          borderRadius: BorderRadius.circular(16.r),
-                          child:
-                              state.isLoading
-                                  ? const LoadingIndicator()
-                                  : Text(
-                                    "Save",
-                                    style: AppTextStyleSU.semiBold16(
-                                      context.read<VehiclesCubit>().isFormValid
-                                          ? AppColors.textWhiteColor
-                                          : AppColors.buttonDisabledColor,
+                            4.verticalSpace,
+                            Builder(
+                              builder: (context) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(
+                                    color:
+                                        (state.makeError != null &&
+                                                state.makeError!.isError)
+                                            ? AppColors.errorColor
+                                            : AppColors.backButtonBorderColor,
+                                    width: 1.5,
+                                  ),
+                                );
+                                return DropdownButtonFormField2<VehicleMake>(
+                                  isExpanded: true,
+                                  value: state.make,
+                                  decoration: InputDecoration(
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 16,
+                                    ),
+                                    border: border,
+                                    enabledBorder: border,
+                                    focusedBorder: border,
+                                    errorBorder: border,
+                                    focusedErrorBorder: border,
+                                  ),
+                                  hint: Text(
+                                    'Select',
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.lightText,
                                     ),
                                   ),
-                        ),
-                      ],
+                                  selectedItemBuilder: (context) {
+                                    return VehicleMake.values.map((item) {
+                                      return Text(
+                                        item.title,
+                                        style: AppTextStyleSU.regular18(
+                                          AppColors.primaryText,
+                                        ),
+                                      );
+                                    }).toList();
+                                  },
+                                  items:
+                                      VehicleMake.values
+                                          .map(
+                                            (
+                                              item,
+                                            ) => DropdownMenuItem<VehicleMake>(
+                                              value: item,
+                                              child: Text(
+                                                item.title,
+                                                style: AppTextStyleSU.regular16(
+                                                  AppColors.primaryText,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return 'Please select vehicle make.';
+                                    }
+                                    return null;
+                                  },
+                                  onChanged: (value) {
+                                    context
+                                        .read<VehiclesCubit>()
+                                        .selectVehicleMake(value);
+                                    // After selecting make, move focus to model field
+                                    FocusScope.of(
+                                      context,
+                                    ).requestFocus(vehicleModelFocusNode);
+                                  },
+                                  buttonStyleData: const ButtonStyleData(
+                                    padding: EdgeInsets.only(right: 8),
+                                  ),
+                                  iconStyleData: const IconStyleData(
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down,
+                                      color: AppColors.primaryColor,
+                                    ),
+                                    iconSize: 24,
+                                  ),
+                                  dropdownStyleData: DropdownStyleData(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                  ),
+                                  menuItemStyleData: const MenuItemStyleData(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                  ),
+                                  dropdownSearchData: DropdownSearchData(
+                                    searchController: makeSearchController,
+                                    searchInnerWidgetHeight: 50,
+                                    searchInnerWidget: Container(
+                                      height: 50,
+                                      padding: const EdgeInsets.only(
+                                        top: 8,
+                                        bottom: 4,
+                                        right: 8,
+                                        left: 8,
+                                      ),
+                                      child: TextFormField(
+                                        expands: true,
+                                        maxLines: null,
+                                        controller: makeSearchController,
+                                        decoration: InputDecoration(
+                                          isDense: true,
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                horizontal: 10,
+                                                vertical: 8,
+                                              ),
+                                          hintText: 'Search...',
+                                          hintStyle: AppTextStyleSU.regular16(
+                                            AppColors.lightText,
+                                          ),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color:
+                                                  AppColors
+                                                      .backButtonBorderColor,
+                                              width: 1,
+                                            ),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color:
+                                                  AppColors
+                                                      .backButtonBorderColor,
+                                              width: 1,
+                                            ),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: AppColors.primaryColor,
+                                              width: 1.5,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    searchMatchFn: (item, searchValue) {
+                                      return item.value
+                                          .toString()
+                                          .toLowerCase()
+                                          .contains(searchValue.toLowerCase());
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
+                            24.verticalSpace,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // Text(
+                                      //   "Model",
+                                      //   style: AppTextStyleSU.semiBold18(
+                                      //     AppColors.primaryText,
+                                      //   ),
+                                      // ),
+                                      // 16.verticalSpace,
+                                      BlocListener<
+                                        VehiclesCubit,
+                                        VehiclesState
+                                      >(
+                                        listenWhen:
+                                            (previous, current) =>
+                                                previous.model != current.model,
+                                        listener: (context, state) {
+                                          if (state.model == null) {
+                                            vehicleModelController.clear();
+                                          }
+                                        },
+                                        child: MyAccountTextField(
+                                          hasError:
+                                              state.modelError?.isError == true,
+                                          controller: vehicleModelController,
+                                          focusNode: vehicleModelFocusNode,
+                                          labelText: "Vehicle model",
+                                          labelTextSize: 16.sp,
+                                          textInputAction: TextInputAction.next,
+                                          onSubmitted: (_) {
+                                            // Move focus to license plate field
+                                            FocusScope.of(context).requestFocus(
+                                              vehicleLicensePlateFocusNode,
+                                            );
+                                          },
+                                          onChanged: (value) {
+                                            context
+                                                .read<VehiclesCubit>()
+                                                .onVehicleModelChanged(value);
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                16.horizontalSpace,
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // Text(
+                                      //   "License plate",
+                                      //   style: AppTextStyleSU.semiBold18(
+                                      //     AppColors.primaryText,
+                                      //   ),
+                                      // ),
+                                      // 16.verticalSpace,
+                                      BlocListener<
+                                        VehiclesCubit,
+                                        VehiclesState
+                                      >(
+                                        listenWhen:
+                                            (previous, current) =>
+                                                previous.licensePlate !=
+                                                current.licensePlate,
+                                        listener: (context, state) {
+                                          if (state.licensePlate == null) {
+                                            vehicleLicensePlateController
+                                                .clear();
+                                          } else {
+                                            _applyLicensePlateFormatting();
+                                          }
+                                        },
+                                        child: MyAccountTextField(
+                                          hasError:
+                                              state
+                                                  .licensePlateError
+                                                  ?.isError ==
+                                              true,
+                                          controller:
+                                              vehicleLicensePlateController,
+                                          focusNode:
+                                              vehicleLicensePlateFocusNode,
+                                          labelText: "License plate",
+                                          labelTextSize: 16.sp,
+                                          inputFormatters: [
+                                            licensePlateFormatter,
+                                          ],
+                                          textInputAction: TextInputAction.done,
+                                          onSubmitted: (_) {
+                                            // Unfocus keyboard when done is pressed
+                                            // User can then select ownership dropdown
+                                            FocusScope.of(context).unfocus();
+                                          },
+                                          onChanged: (value) {
+                                            context
+                                                .read<VehiclesCubit>()
+                                                .onVehicleLicensePlateChanged(
+                                                  value,
+                                                );
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            24.verticalSpace,
+                            // Text(
+                            //   "Car ownership",
+                            //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                            // ),
+                            // 12.verticalSpace,
+                            Text(
+                              "Car ownership",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor2,
+                              ),
+                            ),
+                            4.verticalSpace,
+                            Builder(
+                              builder: (context) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  borderSide: BorderSide(
+                                    color:
+                                        (state.ownershipError != null &&
+                                                state.ownershipError!.isError)
+                                            ? AppColors.errorColor
+                                            // : state.ownership != null
+                                            // ? AppColors.lightText
+                                            : AppColors.backButtonBorderColor,
+                                    width: 1.5,
+                                  ),
+                                );
+                                return DropdownButtonFormField2<
+                                  VehicleOwnership
+                                >(
+                                  isExpanded: true,
+                                  value: state.ownership,
+                                  decoration: InputDecoration(
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 16,
+                                    ),
+                                    border: border,
+                                    enabledBorder: border,
+                                    focusedBorder: border,
+                                    errorBorder: border,
+                                    focusedErrorBorder: border,
+                                  ),
+                                  hint: Text(
+                                    'Select',
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.lightText,
+                                    ),
+                                  ),
+                                  items:
+                                      VehicleOwnership.values
+                                          .map(
+                                            (item) => DropdownMenuItem<
+                                              VehicleOwnership
+                                            >(
+                                              value: item,
+                                              child: Text(
+                                                item.title,
+                                                style: AppTextStyleSU.regular16(
+                                                  AppColors.primaryText,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
+                                  selectedItemBuilder: (context) {
+                                    return VehicleOwnership.values.map((item) {
+                                      return Text(
+                                        item.title,
+                                        style: AppTextStyleSU.regular18(
+                                          AppColors.primaryText,
+                                        ),
+                                      );
+                                    }).toList();
+                                  },
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return 'Please select ownership status.';
+                                    }
+                                    return null;
+                                  },
+                                  onChanged: (value) {
+                                    context
+                                        .read<VehiclesCubit>()
+                                        .selectVehicleOwnership(value);
+                                    // After selecting ownership, could submit or add another vehicle
+                                    FocusScope.of(context).unfocus();
+                                  },
+                                  buttonStyleData: const ButtonStyleData(
+                                    padding: EdgeInsets.only(right: 8),
+                                  ),
+                                  iconStyleData: const IconStyleData(
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down,
+                                      color: AppColors.primaryColor,
+                                    ),
+                                    iconSize: 24,
+                                  ),
+                                  dropdownStyleData: DropdownStyleData(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                  ),
+                                  menuItemStyleData: const MenuItemStyleData(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                            24.verticalSpace,
+
+                            // Add Additional Vehicle Button
+                          ],
+                        ],
+                      ),
                     ),
-                  );
-                },
-              ),
-              16.verticalSpace,
-              // Padding(
-              //   padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              //   child: HalfStepIndicator(index: 5, totalSteps: 10),
-              // ),
-              16.verticalSpace,
-            ],
+                    16.verticalSpace,
+                    BlocBuilder<VehiclesCubit, VehiclesState>(
+                      builder: (context, state) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Column(
+                            children: [
+                              if (state.haveVehicle == HaveVehicle.yes) ...[
+                                Center(
+                                  child: InkWell(
+                                    onTap: () {
+                                      if (context
+                                          .read<VehiclesCubit>()
+                                          .isFormValid) {
+                                        context
+                                            .read<VehiclesCubit>()
+                                            .addCurrentVehicleAndPrepareNext(
+                                              context,
+                                            );
+                                      } else {
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              "Please fill all fields before adding another vehicle.",
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                    },
+                                    borderRadius: BorderRadius.circular(25.r),
+                                    child: Container(
+                                      height: 40.h,
+                                      width: 186.w,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          16.r,
+                                        ),
+                                        border: Border.all(
+                                          color: AppColors.newPrimaryColor,
+                                          width: 1.5.w,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          SvgIcon(
+                                            assetPath: ImagePath.additionalIcon,
+                                            height: 14.h,
+                                            width: 14.w,
+                                            color: AppColors.newPrimaryColor,
+                                          ),
+                                          10.horizontalSpace,
+                                          Text(
+                                            "Additional vehicle",
+                                            style: AppTextStyleSU.semiBold14(
+                                              AppColors.newPrimaryColor,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                30.verticalSpace,
+                              ],
+                              AppCommonButtonContainer(
+                                height: 50.h,
+                                onPressed: () {
+                                  _handleFormSubmit();
+                                },
+                                backgroundColor:
+                                    context.read<VehiclesCubit>().isFormValid
+                                        ? AppColors.newPrimaryColor
+                                        : AppColors.lightWhiteTextColor,
+                                text: "",
+                                borderRadius: BorderRadius.circular(16.r),
+                                child:
+                                    state.isLoading
+                                        ? const LoadingIndicator()
+                                        : Text(
+                                          "Save",
+                                          style: AppTextStyleSU.semiBold16(
+                                            context
+                                                    .read<VehiclesCubit>()
+                                                    .isFormValid
+                                                ? AppColors.textWhiteColor
+                                                : AppColors.buttonDisabledColor,
+                                          ),
+                                        ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+
+                    //  16.verticalSpace,
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    //   child: HalfStepIndicator(index: 5, totalSteps: 10),
+                    // ),
+                    10.verticalSpace,
+                  ],
                 ),
               ),
               if (_isKeyboardVisible)

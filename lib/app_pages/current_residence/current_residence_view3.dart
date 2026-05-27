@@ -120,249 +120,270 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
           body: Stack(
             children: [
               Column(
-            children: [
-              Expanded(
-                flex: 1,
-                child: ListView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    vertical: 10.h,
-                  ),
-                  children: [
-                    10.verticalSpace,
-                    // Text(
-                    //   "Current housing status",
-                    //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                    // ),
-                    // 12.verticalSpace,
-                    Text(
-                      "Current housing status",
-                      style: AppTextStyleSU.regular16(AppColors.subTextColor2),
-                    ),
+                children: [
+                  Expanded(
+                    flex: 1,
+                    child: ListView(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14.w,
+                        vertical: 10.h,
+                      ),
+                      children: [
+                        10.verticalSpace,
+                        // Text(
+                        //   "Current housing status",
+                        //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
+                        // ),
+                        // 12.verticalSpace,
+                        Text(
+                          "Current housing status",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.subTextColor2,
+                          ),
+                        ),
 
-                    8.verticalSpace,
-                    BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
-                      builder: (context, state) {
-                        var border = OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(
-                            color: AppColors.backButtonBorderColor,
+                        8.verticalSpace,
+                        BlocBuilder<
+                          CurrentResidenceCubit,
+                          CurrentResidenceState
+                        >(
+                          builder: (context, state) {
+                            var border = OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide: BorderSide(
+                                color: AppColors.backButtonBorderColor,
 
-                            width: 1.5,
-                          ),
-                        );
-                        var focusedBorder = OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(
-                            color: AppColors.lightText,
-                            width: 1.5,
-                          ),
-                        );
-                        var errorBorder = OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(
-                            color: AppColors.errorColor,
-                            width: 1.5,
-                          ),
-                        );
-                        return DropdownButtonFormField2<String>(
-                          value: state.selectedHousingStatus,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16,
-                            ),
-                            border: border,
-                            enabledBorder: border,
-                            focusedBorder: focusedBorder,
-                            errorBorder: errorBorder,
-                            focusedErrorBorder: errorBorder,
-                          ),
-                          style: const TextStyle(
-                            // 👈 Selected value style
-                            fontFamily: "Helvetica",
-                            fontWeight: FontWeight.w400,
-                            fontSize: 18, // ✅ increase size here
-                            height: 20 / 18, // line-height
-                          ),
-                          hint: Text(
-                            'Select',
-                            style: AppTextStyleSU.regular18(
-                              AppColors.subTextColor2,
-                            ),
-                          ),
-                          selectedItemBuilder: (context) {
-                            final list =
+                                width: 1.5,
+                              ),
+                            );
+                            var focusedBorder = OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide: BorderSide(
+                                color: AppColors.lightText,
+                                width: 1.5,
+                              ),
+                            );
+                            var errorBorder = OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide: BorderSide(
+                                color: AppColors.errorColor,
+                                width: 1.5,
+                              ),
+                            );
+                            return DropdownButtonFormField2<String>(
+                              value: state.selectedHousingStatus,
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 16,
+                                ),
+                                border: border,
+                                enabledBorder: border,
+                                focusedBorder: focusedBorder,
+                                errorBorder: errorBorder,
+                                focusedErrorBorder: errorBorder,
+                              ),
+                              style: const TextStyle(
+                                // 👈 Selected value style
+                                fontFamily: "Helvetica",
+                                fontWeight: FontWeight.w400,
+                                fontSize: 18, // ✅ increase size here
+                                height: 20 / 18, // line-height
+                              ),
+                              hint: Text(
+                                'Select',
+                                style: AppTextStyleSU.regular18(
+                                  AppColors.subTextColor2,
+                                ),
+                              ),
+                              selectedItemBuilder: (context) {
+                                final list =
+                                    context
+                                        .read<CurrentResidenceCubit>()
+                                        .state
+                                        .housingStatusList!;
+
+                                return list.map((item) {
+                                  return Text(
+                                    item,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyleSU.regular18(
+                                      AppColors
+                                          .primaryColor, // Selected text color
+                                    ),
+                                  );
+                                }).toList();
+                              },
+                              items:
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .state
+                                      .housingStatusList!
+                                      .map(
+                                        (item) => DropdownMenuItem<String>(
+                                          value: item,
+                                          child: Text(
+                                            item,
+                                            style: AppTextStyleSU.regular16(
+                                              AppColors.primaryText,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                      .toList(),
+                              validator: (value) {
+                                if (value == null) {
+                                  return 'Please select housing status.';
+                                }
+                                return null;
+                              },
+                              onChanged: (value) {
                                 context
                                     .read<CurrentResidenceCubit>()
-                                    .state
-                                    .housingStatusList!;
-
-                            return list.map((item) {
-                              return Text(
-                                item,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyleSU.regular18(
-                                  AppColors.primaryColor, // Selected text color
+                                    .selectHousingStatus(value);
+                              },
+                              buttonStyleData: const ButtonStyleData(
+                                padding: EdgeInsets.only(right: 8),
+                              ),
+                              iconStyleData: const IconStyleData(
+                                icon: Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: AppColors.primaryColor,
                                 ),
-                              );
-                            }).toList();
+                                iconSize: 24,
+                              ),
+                              dropdownStyleData: DropdownStyleData(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15),
+                                ),
+                              ),
+                              menuItemStyleData: const MenuItemStyleData(
+                                padding: EdgeInsets.symmetric(horizontal: 16),
+                              ),
+                            );
                           },
-                          items:
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .state
-                                  .housingStatusList!
-                                  .map(
-                                    (item) => DropdownMenuItem<String>(
-                                      value: item,
-                                      child: Text(
-                                        item,
-                                        style: AppTextStyleSU.regular16(
-                                          AppColors.primaryText,
+                        ),
+                        24.verticalSpace,
+                        BlocBuilder<
+                          CurrentResidenceCubit,
+                          CurrentResidenceState
+                        >(
+                          builder: (context, state) {
+                            print(state.selectedHousingStatus);
+                            switch (state.selectedHousingStatus) {
+                              case 'Rented':
+                                return RentingWidget(
+                                  key: const ValueKey('rented_widget'),
+                                  onFocusNodeReady: _onRentFocusNodeReady,
+                                );
+                              case 'Owned – with mortgage':
+                                return OwnedWithMortgageWidget(
+                                  key: const ValueKey('owned_mortgage_widget'),
+                                  onFocusNodeReady: _onRentFocusNodeReady,
+                                );
+                              case 'Owned – mortgage-Free':
+                                return OwnedMortgageFreeWidget(
+                                  key: const ValueKey('owned_free_widget'),
+                                );
+                              case 'Living with family/ friends':
+                                return LivingWithFamilyFriendsWidget(
+                                  key: const ValueKey('family_widget'),
+                                  onFocusNodeReady: _onRentFocusNodeReady,
+                                );
+                              case 'Shelter':
+                                return ShelterWidget(
+                                  key: const ValueKey('shelter_widget'),
+                                );
+                              default:
+                                return const SizedBox.shrink(
+                                  key: ValueKey('empty_widget'),
+                                );
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 8.h,
+                    ),
+                    child: Column(
+                      children: [
+                        BlocBuilder<
+                          CurrentResidenceCubit,
+                          CurrentResidenceState
+                        >(
+                          builder: (context, state) {
+                            return AppCommonButtonContainer(
+                              height: 50.h,
+                              onPressed: () {
+                                if (state.isLoading)
+                                  return; // Prevent clicks during loading
+
+                                final cubit =
+                                    context.read<CurrentResidenceCubit>();
+                                if (!context
+                                    .read<CurrentResidenceCubit>()
+                                    .isForm3Valid) {
+                                  return;
+                                }
+                                final cubitState = cubit.state;
+                                print(
+                                  "-----${cubitState.selectedHousingStatus}",
+                                );
+                                if (cubitState.selectedHousingStatus !=
+                                    'Rented') {
+                                  cubit.onNextButton2Pressed(context);
+                                } else if (context
+                                    .read<CurrentResidenceCubit>()
+                                    .isForm3Valid) {
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .onNextButton3Pressed(context);
+                                } else {
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .validateForm3();
+                                }
+                              },
+                              backgroundColor:
+                                  context
+                                          .read<CurrentResidenceCubit>()
+                                          .isForm3Valid
+                                      ? AppColors.newPrimaryColor
+                                      : AppColors.lightWhiteTextColor,
+                              text:
+                                  '', // Empty text since we're using child property
+                              borderRadius: BorderRadius.circular(16.r),
+                              child:
+                                  state.isLoading
+                                      ? LoadingIndicator()
+                                      : Text(
+                                        state.selectedHousingStatus != 'Rented'
+                                            ? 'Save'
+                                            : 'Next',
+                                        style: AppTextStyleSU.semiBold18(
+                                          context
+                                                  .read<CurrentResidenceCubit>()
+                                                  .isForm3Valid
+                                              ? AppColors.textWhiteColor
+                                              : AppColors.buttonDisabledColor,
                                         ),
                                       ),
-                                    ),
-                                  )
-                                  .toList(),
-                          validator: (value) {
-                            if (value == null) {
-                              return 'Please select housing status.';
-                            }
-                            return null;
+                            );
                           },
-                          onChanged: (value) {
-                            context
-                                .read<CurrentResidenceCubit>()
-                                .selectHousingStatus(value);
-                          },
-                          buttonStyleData: const ButtonStyleData(
-                            padding: EdgeInsets.only(right: 8),
-                          ),
-                          iconStyleData: const IconStyleData(
-                            icon: Icon(
-                              Icons.keyboard_arrow_down,
-                              color: AppColors.primaryColor,
-                            ),
-                            iconSize: 24,
-                          ),
-                          dropdownStyleData: DropdownStyleData(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                          ),
-                          menuItemStyleData: const MenuItemStyleData(
-                            padding: EdgeInsets.symmetric(horizontal: 16),
-                          ),
-                        );
-                      },
+                        ),
+                        16.verticalSpace,
+                        // HalfStepIndicator(index: 3, totalSteps: 10),
+                        24.verticalSpace,
+                      ],
                     ),
-                    24.verticalSpace,
-                    BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
-                      builder: (context, state) {
-                        print(state.selectedHousingStatus);
-                        switch (state.selectedHousingStatus) {
-                          case 'Rented':
-                            return RentingWidget(
-                              key: const ValueKey('rented_widget'),
-                              onFocusNodeReady: _onRentFocusNodeReady,
-                            );
-                          case 'Owned – with mortgage':
-                            return OwnedWithMortgageWidget(
-                              key: const ValueKey('owned_mortgage_widget'),
-                              onFocusNodeReady: _onRentFocusNodeReady,
-                            );
-                          case 'Owned – mortgage-Free':
-                            return OwnedMortgageFreeWidget(
-                              key: const ValueKey('owned_free_widget'),
-                            );
-                          case 'Living with family/ friends':
-                            return LivingWithFamilyFriendsWidget(
-                              key: const ValueKey('family_widget'),
-                              onFocusNodeReady: _onRentFocusNodeReady,
-                            );
-                          case 'Shelter':
-                            return ShelterWidget(
-                              key: const ValueKey('shelter_widget'),
-                            );
-                          default:
-                            return const SizedBox.shrink(
-                              key: ValueKey('empty_widget'),
-                            );
-                        }
-                      },
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: Column(
-                  children: [
-                    BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
-                      builder: (context, state) {
-                        return AppCommonButtonContainer(
-                          height: 50.h,
-                          onPressed: () {
-                            if (state.isLoading)
-                              return; // Prevent clicks during loading
-
-                            final cubit = context.read<CurrentResidenceCubit>();
-                            if (!context
-                                .read<CurrentResidenceCubit>()
-                                .isForm3Valid) {
-                              return;
-                            }
-                            final cubitState = cubit.state;
-                            print("-----${cubitState.selectedHousingStatus}");
-                            if (cubitState.selectedHousingStatus != 'Rented') {
-                              cubit.onNextButton2Pressed(context);
-                            } else if (context
-                                .read<CurrentResidenceCubit>()
-                                .isForm3Valid) {
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .onNextButton3Pressed(context);
-                            } else {
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .validateForm3();
-                            }
-                          },
-                          backgroundColor:
-                              context.read<CurrentResidenceCubit>().isForm3Valid
-                                  ? AppColors.newPrimaryColor
-                                  : AppColors.lightWhiteTextColor,
-                          text:
-                              '', // Empty text since we're using child property
-                          borderRadius: BorderRadius.circular(16.r),
-                          child:
-                              state.isLoading
-                                  ? LoadingIndicator()
-                                  : Text(
-                                    state.selectedHousingStatus != 'Rented'
-                                        ? 'Save'
-                                        : 'Next',
-                                    style: AppTextStyleSU.semiBold18(
-                                      context
-                                              .read<CurrentResidenceCubit>()
-                                              .isForm3Valid
-                                          ? AppColors.textWhiteColor
-                                          : AppColors.buttonDisabledColor,
-                                    ),
-                                  ),
-                        );
-                      },
-                    ),
-                    16.verticalSpace,
-                    // HalfStepIndicator(index: 3, totalSteps: 10),
-                    24.verticalSpace,
-                  ],
-                ),
-              ),
-            ],
-          ),
               if (_isKeyboardVisible && _rentFocusNode != null)
                 Positioned(
                   left: 0,

@@ -439,7 +439,7 @@ class _AddLocationViewState extends State<AddLocationView> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(16.r),
                           child: Container(
-                            height: 402.h,
+                            height: 500.h,
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20.r),

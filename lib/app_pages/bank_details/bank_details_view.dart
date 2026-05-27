@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -122,8 +123,8 @@ class _BankDetailsViewState extends State<BankDetailsView> {
       if (accountHolderNameController.text.isEmpty) {
         setState(() {
           accountHolderNameController.text = fullName;
-          isAccountHolderNameFromAPI =
-              false; // User can edit since it's from personal info
+          // Treat personal-info prefill the same as API prefill: read-only
+          isAccountHolderNameFromAPI = true;
         });
         context.read<BankDetailsCubit>().updateAccountHolderName(fullName);
       }
@@ -134,6 +135,7 @@ class _BankDetailsViewState extends State<BankDetailsView> {
   String? selectedBank;
   String? depositSlipUrl;
   bool isAccountHolderNameFromAPI = false; // Track if name came from API
+  bool isInstitutionNumberFromAPI = false; // Track if institution # came from API
   Future<void> _updateControllersWithData(
     BankDetails bankDetails,
     PersonalInformation? personalInfo,
@@ -158,7 +160,10 @@ class _BankDetailsViewState extends State<BankDetailsView> {
     }
 
     if (bankDetails.institutionNumber?.isNotEmpty == true) {
-      institutionNumberController.text = bankDetails.institutionNumber!;
+      setState(() {
+        institutionNumberController.text = bankDetails.institutionNumber!;
+        isInstitutionNumberFromAPI = true;
+      });
       context.read<BankDetailsCubit>().updateInstitutionNumber(
         bankDetails.institutionNumber!,
       );
@@ -272,6 +277,7 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                                       accountHolderNameController
                                           .text
                                           .isNotEmpty;
+                                  print('hasApiValue:$hasApiValue');
 
                                   return hasApiValue
                                       ? Column(
@@ -552,30 +558,73 @@ class _BankDetailsViewState extends State<BankDetailsView> {
                               ),
 
                               24.verticalSpace,
-                              MyAccountTextField(
-                                controller: institutionNumberController,
-                                focusNode: institutionNumberFocusNode,
-                                hintText: '000',
+                              Builder(
+                                builder: (context) {
+                                  final hasApiInstitution =
+                                      isInstitutionNumberFromAPI &&
+                                      institutionNumberController
+                                          .text
+                                          .isNotEmpty;
 
-                                labelText:
-                                    "Institution number (A 3-digit bank number)",
-                                labelTextSize: 16.sp,
-                                textInputAction: TextInputAction.next,
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  LengthLimitingTextInputFormatter(3),
-                                ],
-                                onSubmitted: (_) {
-                                  //               // Move focus to transit number
-                                  FocusScope.of(
-                                    context,
-                                  ).requestFocus(transitNumberFocusNode);
-                                },
-                                onChanged: (value) async {
-                                  context
-                                      .read<BankDetailsCubit>()
-                                      .updateInstitutionNumber(value);
+                                  return hasApiInstitution
+                                      ? Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            "Institution number (A 3-digit bank number)",
+                                            style: AppTextStyleSU.regular16(
+                                              AppColors.subTextColor2,
+                                            ),
+                                          ),
+                                          8.verticalSpace,
+                                          Container(
+                                            width: double.infinity,
+                                            height: 50.h,
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 16.w,
+                                              vertical: 16.h,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.dividerColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(8.r),
+                                            ),
+                                            child: Text(
+                                              institutionNumberController.text,
+                                              style: AppTextStyleSU.regular18(
+                                                AppColors.buttonDisabledColor,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                      : MyAccountTextField(
+                                        controller: institutionNumberController,
+                                        focusNode: institutionNumberFocusNode,
+                                        hintText: '000',
+                                        labelText:
+                                            "Institution number (A 3-digit bank number)",
+                                        labelTextSize: 16.sp,
+                                        textInputAction: TextInputAction.next,
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter
+                                              .digitsOnly,
+                                          LengthLimitingTextInputFormatter(3),
+                                        ],
+                                        onSubmitted: (_) {
+                                          FocusScope.of(
+                                            context,
+                                          ).requestFocus(transitNumberFocusNode);
+                                        },
+                                        onChanged: (value) async {
+                                          context
+                                              .read<BankDetailsCubit>()
+                                              .updateInstitutionNumber(value);
+                                        },
+                                      );
                                 },
                               ),
                               24.verticalSpace,

@@ -122,14 +122,42 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                     ),
                   ),
                   24.verticalSpace,
-
-                  Text(
-                    "Upload a brief video introducing yourself, like the sample above. Keep it casual and under a minute!",
-                    style: AppTextStyleSU.regular16(
-                      AppColors.primaryText,
-                      textHeight: 24 / 16,
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Upload a brief video ",
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.subTextColor,
+                            textHeight: 22 / 16,
+                          ),
+                          // style: TextStyle(
+                          //   fontFamily: 'Helvetica',
+                          //   fontWeight: FontWeight.w700,
+                          //   fontSize: 16,
+                          //   height: 22 / 16,
+                          //   letterSpacing: 0,
+                          //   color: AppColors.subTextColor,
+                          // ),
+                        ),
+                        TextSpan(
+                          text:
+                              "that people can watch\nwhen they click on your profile so they can know \nwho you are and get to know you better.\nKeep it under 1 minute.",
+                          style: AppTextStyleSU.regular16(
+                            AppColors.subTextColor,
+                            textHeight: 22 / 16,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
+                  // Text(
+                  //   "Upload a brief video introducing yourself, like the sample above. Keep it casual and under a minute!",
+                  //   style: AppTextStyleSU.regular16(
+                  //     AppColors.primaryText,
+                  //     textHeight: 24 / 16,
+                  //   ),
+                  // ),
                   16.verticalSpace,
 
                   // Show loading while fetching initial video
@@ -238,7 +266,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                         ),
                       ),
                     ),
-                  40.verticalSpace,
+                  30.verticalSpace,
                   if (!hasLocalVideo && !hasApiVideo)
                     Row(
                       children: [
