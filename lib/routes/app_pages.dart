@@ -1411,7 +1411,10 @@ abstract class AppPages {
         final args = settings.arguments as ReportUserArgs?;
         return MaterialPageRoute(
           builder:
-              (_) => ReportUserView(userName: args?.userName ?? 'Andres H'),
+              (_) => ReportUserView(
+                userName: args?.userName ?? 'Andres H',
+                agentId: args?.agentId,
+              ),
           settings: settings,
         );
       case AppRoutes.notificationPage:
@@ -1552,13 +1555,25 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.safetyToolsView:
+        final safetyArgs =
+            settings.arguments is Map ? settings.arguments as Map : const {};
         return MaterialPageRoute(
-          builder: (_) => const SafetyToolsView(),
+          builder:
+              (_) => SafetyToolsView(
+                tourId: safetyArgs['tourId'] as String?,
+                agentId: safetyArgs['agentId'] as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.reportSafetyIssueView:
+        final reportArgs =
+            settings.arguments is Map ? settings.arguments as Map : const {};
         return MaterialPageRoute(
-          builder: (_) => const ReportSafetyIssueView(),
+          builder:
+              (_) => ReportSafetyIssueView(
+                tourId: reportArgs['tourId'] as String?,
+                agentId: reportArgs['agentId'] as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.inviteGuestView:

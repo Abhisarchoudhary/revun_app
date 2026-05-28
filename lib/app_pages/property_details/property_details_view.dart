@@ -2514,12 +2514,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   platform:
                                       Platform.isAndroid ? 'android' : 'ios',
                                   phoneNumber: authState.userData?.phoneNumber,
-                                  authType: /*
-                            authState.userData?.isEmailVerified == true
-                                ? AuthType.signupWithEmail.name
-                                :*/
-                                      AuthType.loginWithMobile.name,
-                                  // deviceToken: authState.userData?.fcmToken,
+                                  authType: AuthType.loginWithMobile.name,
                                 );
                                 context.read<AuthCubit>().init(
                                   args: {
@@ -2535,12 +2530,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                 context.read<AuthCubit>().isVerifiedEmail(
                                   authState.userData!.isEmailVerified!,
                                 );
-                                // if(authState.userData!.isEmailVerified!) {
-                                //   context.read<AuthCubit>().signupWithEmail();
-                                // }
-                                // if(authState.userData!.isPhoneVerified!) {
-                                //   context.read<AuthCubit>().loginWithMobile();
-                                // }
                                 context.read<AuthCubit>().onPhoneChanged(
                                   authState.userData?.phoneNumber ?? '',
                                   isButtonEnabled:
@@ -2578,12 +2567,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                         Platform.isAndroid ? 'android' : 'ios',
                                     phoneNumber:
                                         authState.userData?.phoneNumber,
-                                    authType: /*
-                              authState.userData?.isEmailVerified == true
-                                  ? AuthType.signupWithEmail.name
-                                  :*/
-                                        AuthType.loginWithMobile.name,
-                                    // deviceToken: authState.userData?.fcmToken,
+                                    authType: AuthType.loginWithMobile.name,
                                   );
                                   log("model ==> ${model.toJson()}");
                                   context.read<AuthCubit>().init(
@@ -2602,12 +2586,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   context.read<AuthCubit>().isVerifiedEmail(
                                     authState.userData!.isEmailVerified!,
                                   );
-                                  // if(authState.userData!.isEmailVerified!) {
-                                  //   context.read<AuthCubit>().signupWithEmail();
-                                  // }
-                                  // if(authState.userData!.isPhoneVerified!) {
-                                  //   context.read<AuthCubit>().loginWithMobile();
-                                  // }
                                   context.read<AuthCubit>().onPhoneChanged(
                                     authState.userData?.phoneNumber ?? '',
                                     isButtonEnabled:
@@ -2633,17 +2611,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   NavigationService.navigateTo(
                                     AppRoutes.reserveRoleSelectionView,
                                   );
-                                  // context.read<TenantInformationCubit>().init();
-                                  // Navigator.push(
-                                  //   context,
-                                  //   MaterialPageRoute(
-                                  //     builder: (context) => AddTenantInformation(),
-                                  //   ),
-                                  // );
                                 }
                               }
                             }
-                            // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
                           }
                         },
                         borderWidth: 1.5,
@@ -2676,7 +2646,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                       tour: widget.isShowReserveDetails,
                                     ),
                               );
-                              // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
                             } else {
                               showDialog(
                                 context: NavigationService.context,
@@ -2751,11 +2720,11 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         priceFromApi.isEmpty || priceFromApi == '0'
             ? '\$2,500/month'
             : '\$$priceFromApi/month';
-    final listingStart =
-        data?.listingStartDate ?? data?.createdAt;
-    final startDateText = listingStart != null
-        ? intl.DateFormat("MMM d, yyyy").format(listingStart)
-        : 'May 13, 2026';
+    final listingStart = data?.listingStartDate ?? data?.createdAt;
+    final startDateText =
+        listingStart != null
+            ? intl.DateFormat("MMM d, yyyy").format(listingStart)
+            : 'May 13, 2026';
     final daysOnMarketText = () {
       final fromApi = data?.daysOnMarket;
       if (fromApi != null) {
@@ -2768,24 +2737,28 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
       return days == 1 ? '1 day' : '$days days';
     }();
     final taxText = data?.tax != null ? '${data!.tax}' : '-';
-    final availableDateText = data?.availableDate != null
-        ? intl.DateFormat("MMM d, yyyy").format(data!.availableDate!)
-        : 'Immediately';
-    final squareFeetText = (data?.squareFeet != null && data!.squareFeet! > 0)
-        ? '${data.squareFeet} sq.ft'
-        : '-';
+    final availableDateText =
+        data?.availableDate != null
+            ? intl.DateFormat("MMM d, yyyy").format(data!.availableDate!)
+            : 'Immediately';
+    final squareFeetText =
+        (data?.squareFeet != null && data!.squareFeet! > 0)
+            ? '${data.squareFeet} sq.ft'
+            : '-';
     final lockerStorageText =
         (data?.lockerStorage != null && data!.lockerStorage! > 0)
             ? '${data.lockerStorage}'
             : '-';
-    final totalRoomsText = data?.totalRooms != null
-        ? '${data!.totalRooms!.toInt()}'
-        : ((details2?.roomDetails?.isNotEmpty ?? false)
-            ? '${details2!.roomDetails!.length}'
-            : '4');
-    final totalParkingText = data?.totalParking != null
-        ? '${data!.totalParking!.toInt()}'
-        : pick(removeTrailingZeros(data?.parkingGarage ?? '0'), '1');
+    final totalRoomsText =
+        data?.totalRooms != null
+            ? '${data!.totalRooms!.toInt()}'
+            : ((details2?.roomDetails?.isNotEmpty ?? false)
+                ? '${details2!.roomDetails!.length}'
+                : '4');
+    final totalParkingText =
+        data?.totalParking != null
+            ? '${data!.totalParking!.toInt()}'
+            : pick(removeTrailingZeros(data?.parkingGarage ?? '0'), '1');
 
     final keyFactsSections = [
       SectionItem(
@@ -3044,9 +3017,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Hot water tank",
-            subTitle: details2?.hotWaterTankNotCoveredByRent == true
-                ? 'Not Included'
-                : 'Include',
+            subTitle:
+                details2?.hotWaterTankNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Include',
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(

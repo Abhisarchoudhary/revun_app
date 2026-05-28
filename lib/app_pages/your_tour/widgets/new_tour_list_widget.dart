@@ -200,6 +200,7 @@ class NewTourListWidget extends StatelessWidget {
     BuildContext context,
   ) {
     switch (status) {
+      case PropertyScheduleStatus.started:
       case PropertyScheduleStatus.completed:
         return Row(
           children: [
