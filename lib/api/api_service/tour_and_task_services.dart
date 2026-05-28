@@ -2,6 +2,8 @@ import 'dart:developer';
 
 import 'package:revun/api/api_url.dart';
 import 'package:revun/api/base_service.dart';
+import 'package:revun/models/tour_and_task/agent_rating_model.dart';
+import 'package:revun/models/tour_and_task/agent_report_model.dart';
 import 'package:revun/models/tour_and_task/create_tour_model.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/models/tour_and_task/tour_slots.dart';
@@ -164,5 +166,21 @@ class TourAndTaskServices {
       return '';
     }
     return null;
+  }
+
+  static Future<bool> submitAgentRating(AgentRatingModel model) async {
+    var data = await BaseService().post(
+      ApiUrl.agentRatingsUrl,
+      data: model.toJson(),
+    );
+    return data != null;
+  }
+
+  static Future<bool> submitAgentReport(AgentReportModel model) async {
+    var data = await BaseService().post(
+      ApiUrl.agentReportsUrl,
+      data: model.toJson(),
+    );
+    return data != null;
   }
 }

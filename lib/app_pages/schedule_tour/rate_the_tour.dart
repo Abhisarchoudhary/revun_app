@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
 import 'package:revun/app_pages/schedule_tour/intrested_in_property_view.dart';
+import 'package:revun/models/tour_and_task/agent_rating_model.dart';
 import 'package:revun/models/tour_details_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -31,6 +33,8 @@ class _RateTheTourViewState extends State<RateTheTourView> {
 
   String get _agentName => widget.tourDetails.agent?.name ?? 'Agent';
 
+  bool _isSubmitting = false;
+
   @override
   void dispose() {
     _rating.dispose();
@@ -38,8 +42,38 @@ class _RateTheTourViewState extends State<RateTheTourView> {
     super.dispose();
   }
 
+  Future<void> _submitReview(int rating, Set<String> tags) async {
+    if (_isSubmitting) return;
+    _isSubmitting = true;
+    try {
+      await TourAndTaskServices.submitAgentRating(
+        AgentRatingModel(
+          agentId: widget.tourDetails.agent?.id ?? '',
+          tourId: widget.tourDetails.id ?? '',
+          type: "TOUR",
+          rating: rating,
+          tags: tags.toList(),
+        ),
+      );
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder:
+              (_) => InterestedInPropertyView(
+                tourDetails: widget.tourDetails,
+                showFeedbackDialog: true,
+              ),
+        ),
+      );
+    } finally {
+      _isSubmitting = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    print("propertyDetails ==>> ${widget.tourDetails.property?.thumbnailUrl}");
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -118,7 +152,8 @@ class _RateTheTourViewState extends State<RateTheTourView> {
                   backgroundImage:
                       (agentPhoto != null && agentPhoto.isNotEmpty)
                           ? NetworkImage(agentPhoto)
-                          : AssetImage(ImagePath.person3) as ImageProvider,
+                          : AssetImage(ImagePath.profileImage1)
+                              as ImageProvider,
                 ),
                 Positioned(
                   bottom: 0,
@@ -319,22 +354,7 @@ class _RateTheTourViewState extends State<RateTheTourView> {
               builder: (context, tags, _) {
                 final isEnabled = rating > 0 && tags.isNotEmpty;
                 return GestureDetector(
-                  onTap:
-                      isEnabled
-                          ? () {
-                            // TODO: API - submit review
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder:
-                                    (_) => InterestedInPropertyView(
-                                      tourDetails: widget.tourDetails,
-                                      showFeedbackDialog: true,
-                                    ),
-                              ),
-                            );
-                          }
-                          : null,
+                  onTap: isEnabled ? () => _submitReview(rating, tags) : null,
                   child: Container(
                     width: double.infinity,
                     height: 50.h,

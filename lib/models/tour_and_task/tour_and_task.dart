@@ -107,6 +107,8 @@ class Tour {
         return PropertyScheduleStatus.completed;
       case 'cancelled':
         return PropertyScheduleStatus.cancelled;
+      case 'started':
+        return PropertyScheduleStatus.started;
       default:
         return PropertyScheduleStatus.pending;
     }
@@ -241,7 +243,7 @@ class TaskData {
   PropertyScheduleStatus get taskScheduleStatus {
     switch (status?.toLowerCase()) {
       case 'pending':
-      // Check if date is in the past or less than 4 hours away
+        // Check if date is in the past or less than 4 hours away
         if (date != null) {
           final DateTime now = DateTime.now();
           final Duration timeDifference = date!.difference(now);
@@ -266,16 +268,16 @@ class TaskData {
   ConsultationType get meetingTypeStatus {
     switch (meetingType?.toLowerCase()) {
       case 'financing':
-      // Check if date is in the past or less than 4 hours away
-      //   if (date != null) {
-      //     final DateTime now = DateTime.now();
-      //     final Duration timeDifference = date!.difference(now);
-      //
-      //     // If date is in the past or less than 4 hours from now
-      //     if (timeDifference.isNegative || timeDifference.inHours < 4) {
-      //       return ConsultationType.financing;
-      //     }
-      //   }
+        // Check if date is in the past or less than 4 hours away
+        //   if (date != null) {
+        //     final DateTime now = DateTime.now();
+        //     final Duration timeDifference = date!.difference(now);
+        //
+        //     // If date is in the past or less than 4 hours from now
+        //     if (timeDifference.isNegative || timeDifference.inHours < 4) {
+        //       return ConsultationType.financing;
+        //     }
+        //   }
         return ConsultationType.financing;
       case 'insurance':
         return ConsultationType.insurance;
@@ -291,7 +293,6 @@ class TaskData {
         return ConsultationType.financing;
     }
   }
-
 
   TaskData({
     this.id,
@@ -338,8 +339,10 @@ class TaskData {
     date: json["date"] == null ? null : DateTime.parse(json["date"]),
     time: json["time"] == null ? null : DateTime.parse(json["time"]),
     status: json["status"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    createdAt:
+        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    updatedAt:
+        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     property: json["property"],
   );
 

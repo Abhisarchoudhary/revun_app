@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/models/tour_and_task/agent_report_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class ReportUserView extends StatefulWidget {
   final String userName;
+  final String? agentId;
 
-  const ReportUserView({super.key, this.userName = 'Andres H'});
+  const ReportUserView({super.key, this.userName = 'Andres H', this.agentId});
 
   @override
   State<ReportUserView> createState() => _ReportUserViewState();
@@ -84,7 +89,35 @@ class _ReportUserViewState extends State<ReportUserView> {
     });
   }
 
-  void _onSubmit() {
+  Future<void> _onSubmit() async {
+    final reason = _reasons[_selectedIndex!].label;
+    final details = _detailsController.text.trim();
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black54,
+      builder: (_) => const AppLoader(),
+    );
+
+    final success = await TourAndTaskServices.submitAgentReport(
+      AgentReportModel(
+        agentId: widget.agentId ?? '',
+        tourId: null,
+        type: "AGENT",
+        reason: reason,
+        description: details.isEmpty ? null : details,
+      ),
+    );
+
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop();
+    if (success) {
+      ShowAppMessage.showToast(
+        'Reported Successfully',
+        type: ToastType.success,
+      );
+    }
     Navigator.of(context).pop(_blockUser);
   }
 
@@ -359,6 +392,7 @@ class _ReportReason {
 
 class ReportUserArgs {
   final String userName;
+  final String? agentId;
 
-  const ReportUserArgs({required this.userName});
+  const ReportUserArgs({required this.userName, this.agentId});
 }

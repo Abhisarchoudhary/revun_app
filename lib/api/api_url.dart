@@ -87,6 +87,8 @@ class ApiUrl {
   static var introductoryVideo = "/account-information/introductory-video";
   static var uploadDocuments = "/account-information/documents";
   static var taskScheduling = "/task-scheduling";
+  static var agentRatingsUrl = "/agent-ratings";
+  static var agentReportsUrl = "/agent-reports";
 
   /// -------------------------  Notification Settings -------------------------
   static String get notificationSettingsUrl => '/notification-settings';

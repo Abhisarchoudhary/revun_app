@@ -78,7 +78,13 @@ class _EvenPinViewState extends State<EvenPinView> {
         actions: [
           GestureDetector(
             onTap: () {
-              NavigationService.navigateTo(AppRoutes.safetyToolsView);
+              NavigationService.navigateTo(
+                AppRoutes.safetyToolsView,
+                arguments: {
+                  'tourId': widget.tourData.id,
+                  'agentId': widget.tourData.agentId,
+                },
+              );
             },
             child: Row(
               children: [

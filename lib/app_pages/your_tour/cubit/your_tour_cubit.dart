@@ -298,6 +298,7 @@ class YourTourCubit extends Cubit<YourTourState> {
             case PropertyScheduleStatus.cancelled:
               return AppColors.errorColor.withValues(alpha: 0.64);
             case PropertyScheduleStatus.completed:
+            case PropertyScheduleStatus.started:
               return AppColors.textWhiteColor;
           }
         }

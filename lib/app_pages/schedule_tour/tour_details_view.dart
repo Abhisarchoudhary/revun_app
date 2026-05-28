@@ -22,7 +22,10 @@ class TourDetailsView extends StatefulWidget {
 
 class _TourDetailsViewState extends State<TourDetailsView> {
   GoogleMapController? _mapController;
-  Set<Marker> markers = {};
+
+  final ValueNotifier<Set<Marker>> _markersNotifier = ValueNotifier(<Marker>{});
+
+  Set<Marker> get markers => _markersNotifier.value;
   Set<Marker> markersBackup = {};
 
   bool showList = true;
@@ -32,23 +35,34 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
   final Map<String, BitmapDescriptor> _markerIconCache = {};
 
-  bool isFetchingSimilarProperties = false;
+  final ValueNotifier<bool> _isFetchingNotifier = ValueNotifier(false);
+
+  bool get isFetchingSimilarProperties => _isFetchingNotifier.value;
 
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
   final ValueNotifier<double> _sheetSizeNotifier = ValueNotifier(0.34);
 
-  bool isCompareActive = false;
+  final ValueNotifier<bool> _isCompareActiveNotifier = ValueNotifier(false);
 
-  List<PropertiesListData> compareProperty = [];
+  bool get isCompareActive => _isCompareActiveNotifier.value;
 
-  TourDetailsData? tourDetailsData;
+  final ValueNotifier<List<PropertiesListData>> _comparePropertyNotifier =
+      ValueNotifier(<PropertiesListData>[]);
+
+  List<PropertiesListData> get compareProperty =>
+      _comparePropertyNotifier.value;
+
+  final ValueNotifier<TourDetailsData?> _tourDetailsNotifier = ValueNotifier(
+    null,
+  );
+
+  TourDetailsData? get tourDetailsData => _tourDetailsNotifier.value;
 
   @override
   void initState() {
     super.initState();
     _sheetController.addListener(_onSheetChanged);
-    // state = context.read<ScheduleTourCubit>().state;
     fetchSimilarProperties();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _ensureLocationPermission();
@@ -82,8 +96,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   }
 
   _loadTourDetails() async {
-    tourDetailsData = await TourAndTaskServices.fetchTourDetails(widget.tourId);
-    setState(() {});
+    _tourDetailsNotifier.value = await TourAndTaskServices.fetchTourDetails(
+      widget.tourId,
+    );
   }
 
   Future<void> _openChatWithAgent() async {
@@ -144,14 +159,12 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   }
 
   Future<void> fetchSimilarProperties() async {
-    isFetchingSimilarProperties = true;
-    setState(() {});
+    _isFetchingNotifier.value = true;
     _loadTourDetails();
     await context.read<ScheduleTourCubit>().fetchSimilarProperties(
       widget.propertyId,
     );
-    isFetchingSimilarProperties = false;
-    setState(() {});
+    _isFetchingNotifier.value = false;
     _addMarkers();
   }
 
@@ -328,10 +341,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       }
     }
 
-    setState(() {
-      markers = newMarkers;
-      markersBackup = Set<Marker>.from(markers);
-    });
+    _markersNotifier.value = newMarkers;
+    markersBackup = Set<Marker>.from(newMarkers);
   }
 
   @override
@@ -339,6 +350,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     _sheetController.removeListener(_onSheetChanged);
     _sheetController.dispose();
     _sheetSizeNotifier.dispose();
+    _markersNotifier.dispose();
+    _isFetchingNotifier.dispose();
+    _isCompareActiveNotifier.dispose();
+    _comparePropertyNotifier.dispose();
+    _tourDetailsNotifier.dispose();
     _mapController?.dispose();
     _markerIconCache.clear();
     super.dispose();
@@ -346,149 +362,194 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    return tourDetailsData == null
-        ? Scaffold(body: AppLoader())
-        : Scaffold(
-          backgroundColor: AppColors.textWhiteColor,
-          appBar:
-              (tourDetailsData!.propertyScheduleStatus ==
-                          PropertyScheduleStatus.cancelled ||
-                      tourDetailsData!.propertyScheduleStatus ==
-                          PropertyScheduleStatus.completed)
-                  ? AppBar(
-                    title: Text(
-                      "Event",
-                      style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                    ),
-                    centerTitle: true,
-                    elevation: 0,
-                    scrolledUnderElevation: 0.0,
-                    backgroundColor: Colors.transparent,
-                    leading: IconButton(
-                      icon: Padding(
-                        padding: EdgeInsets.only(left: 4.0, bottom: 4.0),
-                        child: SvgPicture.asset(
-                          ImagePath.backThemeIcon,
-                          height: 40.h,
-                          width: 40.w,
+    return ValueListenableBuilder<TourDetailsData?>(
+      valueListenable: _tourDetailsNotifier,
+      builder: (context, _, __) {
+        return tourDetailsData == null
+            ? Scaffold(body: AppLoader())
+            : Scaffold(
+              backgroundColor: AppColors.textWhiteColor,
+              appBar:
+                  (tourDetailsData!.hasAgentArrived == true ||
+                          tourDetailsData!.propertyScheduleStatus ==
+                              PropertyScheduleStatus.started ||
+                          tourDetailsData!.propertyScheduleStatus ==
+                              PropertyScheduleStatus.cancelled ||
+                          tourDetailsData!.propertyScheduleStatus ==
+                              PropertyScheduleStatus.completed)
+                      ? AppBar(
+                        title: Text(
+                          "Event",
+                          style: AppTextStyleSU.semiBold16(
+                            AppColors.primaryText,
+                          ),
                         ),
-                      ),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                    actions: [
-                      InkWell(
-                        borderRadius: BorderRadius.circular(8),
-                        onTap: () {
-                          NavigationService.navigateTo(
-                            AppRoutes.safetyToolsView,
-                          );
-                        },
-                        child: Row(
-                          children: [
-                            SvgPicture.string(
-                              '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        centerTitle: true,
+                        elevation: 0,
+                        scrolledUnderElevation: 0.0,
+                        backgroundColor: Colors.transparent,
+                        leading: IconButton(
+                          icon: Padding(
+                            padding: EdgeInsets.only(left: 4.0, bottom: 4.0),
+                            child: SvgPicture.asset(
+                              ImagePath.backThemeIcon,
+                              height: 40.h,
+                              width: 40.w,
+                            ),
+                          ),
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                        actions: [
+                          InkWell(
+                            borderRadius: BorderRadius.circular(8),
+                            onTap: () {
+                              NavigationService.navigateTo(
+                                AppRoutes.safetyToolsView,
+                                arguments: {
+                                  'tourId': tourDetailsData?.id,
+                                  'agentId': tourDetailsData?.agent?.id,
+                                },
+                              );
+                            },
+                            child: Row(
+                              children: [
+                                SvgPicture.string(
+                                  '''<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.0275 21.9801C11.9275 21.9801 11.8075 21.9801 11.7075 21.9201C2.82955 18.9801 2.94955 12.2401 3.01155 7.34012V5.98012C3.01155 5.42012 3.45155 4.98012 4.01155 4.98012C4.05155 4.98012 8.64155 4.94012 11.2855 2.28012C11.6655 1.90012 12.3275 1.90012 12.7075 2.28012C15.3735 4.94012 19.9415 4.98012 19.9815 4.98012C20.5415 4.98012 20.9815 5.42012 20.9815 5.98012V7.34012C21.0635 12.2401 21.1835 18.9601 12.3075 21.9401C12.2075 21.9801 12.1075 22.0001 11.9875 22.0001L12.0275 21.9801ZM5.03355 6.94012V7.38012C4.95355 12.0801 4.85355 17.3801 12.0275 19.9401C19.1995 17.4001 19.0995 12.0801 19.0195 7.38012V6.94012C17.4775 6.80012 14.4115 6.26012 12.0275 4.34012C9.64355 6.26012 6.59755 6.80012 5.03355 6.94012Z" fill="#001D3D"/>
 </svg>
 ''',
+                                ),
+                                4.horizontalSpace,
+                                Text(
+                                  'Safety',
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryColor,
+                                  ),
+                                ),
+                                28.horizontalSpace,
+                              ],
                             ),
-                            4.horizontalSpace,
-                            Text(
-                              'Safety',
-                              style: AppTextStyleSU.regular16(
-                                AppColors.primaryColor,
-                              ),
+                          ),
+                        ],
+                      )
+                      : null,
+              body: Stack(
+                children: [
+                  _getBody(),
+                  Positioned(
+                    bottom: 0,
+                    child: ClipRect(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                        child: Container(
+                          width: getScreenWidth(),
+                          padding: EdgeInsets.only(
+                            left: 16,
+                            top: 16,
+                            right: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.newSurfaceColor.withValues(
+                              alpha: .5,
                             ),
-                            28.horizontalSpace,
-                          ],
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(16),
+                              topRight: Radius.circular(16),
+                            ),
+                          ),
+                          child: BottomTourButton(
+                            tourDetails: tourDetailsData!,
+                          ),
                         ),
                       ),
-                    ],
-                  )
-                  : null,
-          body: Stack(
-            children: [
-              (tourDetailsData!.propertyScheduleStatus ==
-                          PropertyScheduleStatus.cancelled ||
-                      tourDetailsData!.propertyScheduleStatus ==
-                          PropertyScheduleStatus.completed)
-                  ? _completedView()
-                  : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Builder(
-                          builder: (context) {
-                            if (isFetchingSimilarProperties) {
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  color: AppColors.primaryText,
+                    ),
+                  ),
+                ],
+              ),
+            );
+      },
+    );
+  }
+
+  Widget _getBody() {
+    if (tourDetailsData!.hasAgentArrived == true ||
+        tourDetailsData!.propertyScheduleStatus ==
+            PropertyScheduleStatus.cancelled ||
+        tourDetailsData!.propertyScheduleStatus ==
+            PropertyScheduleStatus.started ||
+        tourDetailsData!.propertyScheduleStatus ==
+            PropertyScheduleStatus.completed) {
+      return _startedCancelledCompletedView();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _isFetchingNotifier,
+            builder: (context, isFetching, _) {
+              if (isFetchingSimilarProperties) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryText,
+                  ),
+                );
+              }
+              return Stack(
+                children: [
+                  ValueListenableBuilder<double>(
+                    valueListenable: _sheetSizeNotifier,
+                    child: ValueListenableBuilder<Set<Marker>>(
+                      valueListenable: _markersNotifier,
+                      builder:
+                          (context, markerSet, _) => GoogleMap(
+                            mapType: MapType.normal,
+                            initialCameraPosition: CameraPosition(
+                              target: LatLng(
+                                double.parse(
+                                  tourDetailsData?.property?.latitude ?? "0.0",
                                 ),
-                              );
-                            }
-                            return Stack(
-                              children: [
-                                ValueListenableBuilder<double>(
-                                  valueListenable: _sheetSizeNotifier,
-                                  child: GoogleMap(
-                                    mapType: MapType.normal,
-                                    initialCameraPosition: CameraPosition(
-                                      target: LatLng(
-                                        double.parse(
-                                          tourDetailsData?.property?.latitude ??
-                                              "0.0",
-                                        ),
-                                        double.parse(
-                                          tourDetailsData
-                                                  ?.property
-                                                  ?.longitude ??
-                                              "0.0",
-                                        ),
-                                      ),
-                                      zoom: 15,
-                                    ),
-                                    onMapCreated: (controller) {
-                                      _mapController = controller;
-                                    },
-                                    markers: markers,
-                                    compassEnabled: true,
-                                    myLocationEnabled: true,
-                                    zoomControlsEnabled: true,
-                                    mapToolbarEnabled: false,
-                                    myLocationButtonEnabled: true,
-                                  ),
-                                  builder: (context, sheetSize, child) {
-                                    final mapHeight =
-                                        (1 - (sheetSize - 0.15)) *
-                                        getScreenHeight();
-                                    return SizedBox(
-                                      height: mapHeight,
-                                      child: child,
-                                    );
-                                  },
+                                double.parse(
+                                  tourDetailsData?.property?.longitude ?? "0.0",
                                 ),
-                                Positioned(
-                                  top: 60.h,
-                                  left: 16.w,
-                                  right: 16.w,
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      InkWell(
-                                        onTap: () {
-                                          Navigator.pop(context);
-                                        },
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            240.r,
-                                          ),
-                                          child: BackdropFilter(
-                                            filter: ImageFilter.blur(
-                                              sigmaX: 4,
-                                              sigmaY: 4,
-                                            ),
-                                            child: SvgPicture.string(
-                                              '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              ),
+                              zoom: 15,
+                            ),
+                            onMapCreated: (controller) {
+                              _mapController = controller;
+                            },
+                            markers: markers,
+                            compassEnabled: true,
+                            myLocationEnabled: true,
+                            zoomControlsEnabled: true,
+                            mapToolbarEnabled: false,
+                            myLocationButtonEnabled: true,
+                          ),
+                    ),
+                    builder: (context, sheetSize, child) {
+                      final mapHeight =
+                          (1 - (sheetSize - 0.15)) * getScreenHeight();
+                      return SizedBox(height: mapHeight, child: child);
+                    },
+                  ),
+                  Positioned(
+                    top: 60.h,
+                    left: 16.w,
+                    right: 16.w,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(240.r),
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                              child: SvgPicture.string(
+                                '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-4" y="-4" width="56" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_31180_88366_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_ii_31180_88366)" data-figma-bg-blur-radius="4">
 <path d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#3D6195" fill-opacity="0.3"/>
 <path d="M24.6667 17.3335L18 24.0002L24.6667 30.6668" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -514,38 +575,35 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 </clipPath></defs>
 </svg>
 ''',
-                                              height: 48.h,
-                                              width: 48.w,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      if (widget.tourStatus ==
-                                              PropertyScheduleStatus
-                                                  .confirmed
-                                                  .name &&
-                                          tourDetailsData?.date != null &&
-                                          tourDetailsData!.date!
-                                                  .difference(DateTime.now())
-                                                  .inMinutes <=
-                                              30)
-                                        GestureDetector(
-                                          onTap: () {
-                                            NavigationService.navigateTo(
-                                              AppRoutes.safetyToolsView,
-                                            );
-                                          },
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                              24.r,
-                                            ),
-                                            child: BackdropFilter(
-                                              filter: ImageFilter.blur(
-                                                sigmaX: 4,
-                                                sigmaY: 4,
-                                              ),
-                                              child: SvgPicture.string(
-                                                '''<svg width="98" height="48" viewBox="0 0 98 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                height: 48.h,
+                                width: 48.w,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (widget.tourStatus ==
+                                PropertyScheduleStatus.confirmed.name &&
+                            tourDetailsData?.date != null &&
+                            tourDetailsData!.date!
+                                    .difference(DateTime.now())
+                                    .inMinutes <=
+                                30)
+                          GestureDetector(
+                            onTap: () {
+                              NavigationService.navigateTo(
+                                AppRoutes.safetyToolsView,
+                                arguments: {
+                                  'tourId': tourDetailsData?.id,
+                                  'agentId': tourDetailsData?.agent?.id,
+                                },
+                              );
+                            },
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(24.r),
+                              child: BackdropFilter(
+                                filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                                child: SvgPicture.string(
+                                  '''<svg width="98" height="48" viewBox="0 0 98 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-4" y="-4" width="106" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_31361_96064_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_ii_31361_96064)" data-figma-bg-blur-radius="4">
 <rect width="98" height="48" rx="24" fill="#3D6195" fill-opacity="0.3"/>
 <path d="M24.0275 33.9801C23.9275 33.9801 23.8075 33.9801 23.7075 33.9201C14.8295 30.9801 14.9495 24.2401 15.0115 19.3401V17.9801C15.0115 17.4201 15.4515 16.9801 16.0115 16.9801C16.0515 16.9801 20.6415 16.9401 23.2855 14.2801C23.6655 13.9001 24.3275 13.9001 24.7075 14.2801C27.3735 16.9401 31.9415 16.9801 31.9815 16.9801C32.5415 16.9801 32.9815 17.4201 32.9815 17.9801V19.3401C33.0635 24.2401 33.1835 30.9601 24.3075 33.9401C24.2075 33.9801 24.1075 34.0001 23.9875 34.0001L24.0275 33.9801ZM17.0335 18.9401V19.3801C16.9535 24.0801 16.8535 29.3801 24.0275 31.9401C31.1995 29.4001 31.0995 24.0801 31.0195 19.3801V18.9401C29.4775 18.8001 26.4115 18.2601 24.0275 16.3401C21.6435 18.2601 18.5975 18.8001 17.0335 18.9401Z" fill="white"/>
@@ -572,25 +630,22 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 </clipPath></defs>
 </svg>
 ''',
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
-                                  ),
                                 ),
-                                Positioned(
-                                  top: 500.h,
-                                  right: 16.w,
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(24.r),
-                                    child: BackdropFilter(
-                                      filter: ImageFilter.blur(
-                                        sigmaX: 4,
-                                        sigmaY: 4,
-                                      ),
-                                      child: SvgPicture.string(
-                                        '''<svg width="159" height="40" viewBox="0 0 159 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    top: 500.h,
+                    right: 16.w,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(24.r),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                        child: SvgPicture.string(
+                          '''<svg width="159" height="40" viewBox="0 0 159 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-4" y="-4" width="167" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_22220_102010_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_ii_22220_102010)" data-figma-bg-blur-radius="4">
 <path d="M0 20C0 8.95431 8.95431 0 20 0H139C150.046 0 159 8.95431 159 20C159 31.0457 150.046 40 139 40H20C8.95431 40 0 31.0457 0 20Z" fill="#3D6195" fill-opacity="0.3"/>
 <path d="M21.9997 15.3333C21.0767 15.3333 20.1744 15.6069 19.407 16.1197C18.6396 16.6325 18.0414 17.3613 17.6882 18.2141C17.335 19.0668 17.2426 20.0051 17.4227 20.9103C17.6027 21.8156 18.0472 22.6471 18.6998 23.2998C19.3525 23.9524 20.184 24.3969 21.0893 24.5769C21.9945 24.757 22.9328 24.6646 23.7855 24.3114C24.6383 23.9581 25.3671 23.36 25.8799 22.5926C26.3926 21.8252 26.6663 20.9229 26.6663 19.9999C26.6649 18.7627 26.1727 17.5766 25.2979 16.7017C24.423 15.8269 23.2369 15.3347 21.9997 15.3333Z" fill="white"/>
@@ -618,92 +673,67 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 </clipPath></defs>
 </svg>
 ''',
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                DraggableScrollableSheet(
-                                  initialChildSize: 0.34,
-                                  minChildSize: 0.34,
-                                  maxChildSize: 0.85,
-                                  snap: true,
-                                  snapSizes: [0.34, 0.6, 0.85],
-                                  controller: _sheetController,
-                                  builder: (context, scrollController) {
-                                    return Container(
-                                      decoration: BoxDecoration(
-                                        color: AppColors.textWhiteColor,
-                                        borderRadius: BorderRadius.vertical(
-                                          top: Radius.circular(16.r),
-                                        ),
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          10.verticalSpace,
-                                          Center(
-                                            child: Container(
-                                              height: 3.h,
-                                              width: 70.w,
-                                              decoration: BoxDecoration(
-                                                color: AppColors.textClayColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(8.r),
-                                              ),
-                                            ),
-                                          ),
-                                          24.verticalSpace,
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16.0,
-                                            ),
-                                            child: _actionItems(),
-                                          ),
-                                          24.verticalSpace,
-                                          Expanded(
-                                            child: SingleChildScrollView(
-                                              controller: scrollController,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [_commonDetailView()],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            );
-                          },
                         ),
                       ),
-                    ],
-                  ),
-              Positioned(
-                bottom: 0,
-                child: ClipRect(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                    child: Container(
-                      width: getScreenWidth(),
-                      padding: EdgeInsets.only(left: 16, top: 16, right: 16),
-                      decoration: BoxDecoration(
-                        color: AppColors.newSurfaceColor.withValues(alpha: .5),
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(16),
-                          topRight: Radius.circular(16),
-                        ),
-                      ),
-                      child: BottomTourButton(tourDetails: tourDetailsData!),
                     ),
                   ),
-                ),
-              ),
-            ],
+                  DraggableScrollableSheet(
+                    initialChildSize: 0.34,
+                    minChildSize: 0.34,
+                    maxChildSize: 0.85,
+                    snap: true,
+                    snapSizes: [0.34, 0.6, 0.85],
+                    controller: _sheetController,
+                    builder: (context, scrollController) {
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.textWhiteColor,
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(16.r),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            10.verticalSpace,
+                            Center(
+                              child: Container(
+                                height: 3.h,
+                                width: 70.w,
+                                decoration: BoxDecoration(
+                                  color: AppColors.textClayColor,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                              ),
+                            ),
+                            24.verticalSpace,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                              ),
+                              child: _actionItems(),
+                            ),
+                            24.verticalSpace,
+                            Expanded(
+                              child: SingleChildScrollView(
+                                controller: scrollController,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [_commonDetailView()],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              );
+            },
           ),
-        );
+        ),
+      ],
+    );
   }
 
   Widget _actionItems() =>
@@ -803,18 +833,96 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             ),
           );
 
-  Widget _completedView() => SingleChildScrollView(
+  Widget _startedCancelledCompletedView() => SingleChildScrollView(
     child: Column(
       children: [
-        ///handle tour started case here to show pin
-        24.verticalSpace,
-        _howWasYourTour(),
-        40.verticalSpace,
-        _ratingView(),
-        32.verticalSpace,
+        if (tourDetailsData?.hasAgentArrived == true &&
+            tourDetailsData?.propertyScheduleStatus !=
+                PropertyScheduleStatus.completed &&
+            tourDetailsData?.propertyScheduleStatus !=
+                PropertyScheduleStatus.started &&
+            tourDetailsData?.propertyScheduleStatus !=
+                PropertyScheduleStatus.cancelled) ...[
+          24.verticalSpace,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: _arrivalPinView(),
+          ),
+          32.verticalSpace,
+        ] else
+          24.verticalSpace,
+        if (tourDetailsData?.propertyScheduleStatus ==
+                PropertyScheduleStatus.started ||
+            tourDetailsData?.propertyScheduleStatus ==
+                PropertyScheduleStatus.completed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 40.0),
+            child: _howWasYourTour(),
+          ),
+        if (tourDetailsData?.propertyScheduleStatus ==
+            PropertyScheduleStatus.completed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 32.0),
+            child: _ratingView(),
+          ),
         _commonDetailView(),
       ],
     ),
+  );
+
+  Widget _arrivalPinView() => Column(
+    children: [
+      Text(
+        "Start Your Property Tour Safely",
+        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+      ),
+      20.verticalSpace,
+      Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child:
+                tourDetailsData?.property?.thumbnailUrl == null
+                    ? Image.asset(
+                      ImagePath.propertyTempImage,
+                      height: 132.h,
+                      width: 144.w,
+                      fit: BoxFit.cover,
+                    )
+                    : AppCacheImage(
+                      url: tourDetailsData?.property?.thumbnailUrl!,
+                      height: 132.h,
+                      width: 144.w,
+                      fit: BoxFit.cover,
+                    ),
+          ),
+          24.horizontalSpace,
+          Expanded(
+            child: Column(
+              children: [
+                Text(
+                  "For security, only provide your PIN to the agent when they ask for it.",
+                  style: AppTextStyleSU.regular16(
+                    AppColors.subTextColor,
+                    textHeight: 25 / 16,
+                  ),
+                ),
+                20.verticalSpace,
+                AppCommonButton(
+                  backgroundColor: Color(0xFFEAF2FF),
+                  borderColor: Colors.transparent,
+                  height: 40.h,
+                  width: double.infinity,
+                  fontStyle: AppTextStyleSU.semiBold20(AppColors.primaryText),
+                  text: "PIN: ${tourDetailsData?.verificationCode ?? ''}",
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ],
   );
 
   Widget _commonDetailView() {
@@ -1263,13 +1371,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         return GestureDetector(
           onTap: () {
             if (isCompareActive) {
-              setState(() {
-                if (compareProperty.contains(property)) {
-                  // compareProperty.remove(property);
-                } else {
-                  // compareProperty.add(property!);
-                }
-              });
+              if (compareProperty.contains(property)) {
+                // compareProperty.remove(property);
+              } else {
+                // compareProperty.add(property!);
+              }
             } else {
               NavigationService.navigateTo(
                 AppRoutes.propertyDetailsView,
@@ -1408,59 +1514,77 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         ),
                         size: 40,
                         onTap: () {
-                          setState(() {
-                            isCompareActive = !isCompareActive;
-                            compareProperty.add(
-                              state
-                                  .similarPropertiesResponse!
-                                  .data!
-                                  .referenceProperty!,
-                            );
-                            compareProperty.add(property!);
-                          });
+                          _isCompareActiveNotifier.value = !isCompareActive;
+                          _comparePropertyNotifier.value = [
+                            ...compareProperty,
+                            state
+                                .similarPropertiesResponse!
+                                .data!
+                                .referenceProperty!,
+                            property!,
+                          ];
                         },
                       ),
                     ),
                   ),
                 ),
-                Visibility(
-                  visible: isCompareActive,
-                  child: Positioned(
-                    left: 8.w,
-                    top: 8.h,
-                    child: Container(
-                      padding: EdgeInsets.zero,
-                      child: Transform.scale(
-                        scale: 1.5,
-                        child: Checkbox(
-                          value: compareProperty.contains(property),
-                          checkColor: Colors.white,
-                          // check mark color
-                          fillColor: WidgetStateProperty.resolveWith<Color>((
-                            Set<WidgetState> states,
-                          ) {
-                            if (states.contains(WidgetState.selected)) {
-                              return AppColors
-                                  .primaryColor; // filled when checked
-                            }
-                            return Colors
-                                .white; // white background before selected
-                          }),
-                          side: const BorderSide(color: Colors.black, width: 2),
-                          // border for white box
-                          onChanged: (value) {
-                            setState(() {
-                              if (value!) {
-                                compareProperty.add(property!);
-                              } else {
-                                compareProperty.remove(property);
-                              }
-                            });
-                          },
+                ValueListenableBuilder<bool>(
+                  valueListenable: _isCompareActiveNotifier,
+                  builder:
+                      (context, compareActive, _) => Visibility(
+                        visible: isCompareActive,
+                        child: Positioned(
+                          left: 8.w,
+                          top: 8.h,
+                          child: Container(
+                            padding: EdgeInsets.zero,
+                            child: Transform.scale(
+                              scale: 1.5,
+                              child: ValueListenableBuilder<
+                                List<PropertiesListData>
+                              >(
+                                valueListenable: _comparePropertyNotifier,
+                                builder:
+                                    (context, compareList, _) => Checkbox(
+                                      value: compareProperty.contains(property),
+                                      checkColor: Colors.white,
+                                      // check mark color
+                                      fillColor: WidgetStateProperty.resolveWith<
+                                        Color
+                                      >((Set<WidgetState> states) {
+                                        if (states.contains(
+                                          WidgetState.selected,
+                                        )) {
+                                          return AppColors
+                                              .primaryColor; // filled when checked
+                                        }
+                                        return Colors
+                                            .white; // white background before selected
+                                      }),
+                                      side: const BorderSide(
+                                        color: Colors.black,
+                                        width: 2,
+                                      ),
+                                      // border for white box
+                                      onChanged: (value) {
+                                        if (value!) {
+                                          _comparePropertyNotifier.value = [
+                                            ...compareProperty,
+                                            property!,
+                                          ];
+                                        } else {
+                                          _comparePropertyNotifier.value =
+                                              compareProperty
+                                                  .where((p) => p != property)
+                                                  .toList();
+                                        }
+                                      },
+                                    ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -1502,10 +1626,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     );
 
     // Update the marker in the set
-    setState(() {
-      markers.removeWhere((marker) => marker.markerId.value == id);
-      markers.add(newMarker);
-    });
+    _markersNotifier.value =
+        markers.where((marker) => marker.markerId.value != id).toSet()
+          ..add(newMarker);
   }
 
   Widget _howWasYourTour() => Padding(
@@ -1543,7 +1666,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             Expanded(
               child: GestureDetector(
                 onTap: () {
-                  // TODO: Handle reserve
+                  ///user is already logged in and verified at this point
+                  NavigationService.navigateTo(
+                    AppRoutes.reserveRoleSelectionView,
+                  );
                 },
                 child: Container(
                   height: 50.h,
@@ -1570,11 +1696,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     String? previousSelectedId = selectedMarkerId;
 
     // Update UI state
-    setState(() {
-      showList = false;
-      isMarkerSelected = true;
-      selectedMarkerId = id;
-    });
+    showList = false;
+    isMarkerSelected = true;
+    selectedMarkerId = id;
 
     // Instead of rebuilding all markers, only update the ones that changed
     if (previousSelectedId != null && previousSelectedId != id) {
@@ -1586,9 +1710,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     await _updateSingleMarker(id);
 
     // Backup the current state
-    setState(() {
-      markersBackup = Set<Marker>.from(markers);
-    });
+    markersBackup = Set<Marker>.from(markers);
   }
 
   Widget _ratingView() => Padding(
@@ -1637,34 +1759,26 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   );
 }
 
-class BottomTourButton extends StatefulWidget {
+class BottomTourButton extends StatelessWidget {
   final TourDetailsData tourDetails;
 
-  const BottomTourButton({super.key, required this.tourDetails});
+  BottomTourButton({super.key, required this.tourDetails});
 
-  @override
-  State<BottomTourButton> createState() => _BottomTourButtonState();
-}
-
-class _BottomTourButtonState extends State<BottomTourButton> {
-  bool isShowBottomButton = false;
+  final ValueNotifier<bool> _isExpandedNotifier = ValueNotifier(false);
 
   @override
   Widget build(BuildContext context) {
-    if (widget.tourDetails.propertyScheduleStatus ==
-            PropertyScheduleStatus.cancelled ||
-        widget.tourDetails.propertyScheduleStatus ==
-            PropertyScheduleStatus.completed) {
+    final status = tourDetails.propertyScheduleStatus;
+    if (status == PropertyScheduleStatus.cancelled ||
+        status == PropertyScheduleStatus.completed) {
       return Column(children: [_bookAgainButton(), 42.verticalSpace]);
     }
 
-    if (widget.tourDetails.propertyScheduleStatus ==
-        PropertyScheduleStatus.pending) {
+    if (status == PropertyScheduleStatus.pending) {
       final isTaskWithin24Hrs =
-          widget.tourDetails.propertyScheduleStatus ==
-              PropertyScheduleStatus.pending &&
-          widget.tourDetails.date!.hour <= 24 &&
-          widget.tourDetails.date!.hour >= 4;
+          status == PropertyScheduleStatus.pending &&
+          tourDetails.date!.hour <= 24 &&
+          tourDetails.date!.hour >= 4;
       return isTaskWithin24Hrs
           ? _confirmationView()
           : Column(
@@ -1681,15 +1795,14 @@ class _BottomTourButtonState extends State<BottomTourButton> {
           );
     }
 
-    if (widget.tourDetails.propertyScheduleStatus ==
-        PropertyScheduleStatus.confirmed) {
-      return _onTimeView();
+    if (status == PropertyScheduleStatus.confirmed) {
+      return tourDetails.hasAgentArrived == true
+          ? _hasArrivedView()
+          : _onTimeView();
     }
 
-    if (widget.tourDetails.propertyScheduleStatus !=
-        PropertyScheduleStatus.completed) {
-      //need to trigger otp pin view
-      return _hasArrivedView();
+    if (status == PropertyScheduleStatus.started) {
+      return _tourStartedView();
     }
 
     ///cancel and reschedule
@@ -1708,148 +1821,313 @@ class _BottomTourButtonState extends State<BottomTourButton> {
     );
   }
 
-  Widget _hasArrivedView() => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Row(
-        children: [
-          SvgPicture.asset(ImagePath.arrivedIcon, height: 40.h, width: 40.w),
-          12.horizontalSpace,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _hasArrivedView() => ValueListenableBuilder<bool>(
+    valueListenable: _isExpandedNotifier,
+    builder:
+        (context, isShowBottomButton, _) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               children: [
-                Text(
-                  "Anthony M. has arrived",
-                  style: AppTextStyleSU.semiBold20(AppColors.textWhiteColor),
+                SvgPicture.string(
+                  '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.9994 26.6934C32.0744 27.575 33.3327 28.7317 33.3327 30C33.3327 32.7617 27.3627 35 19.9993 35C12.636 35 6.66602 32.7617 6.66602 30C6.66602 28.7334 7.92435 27.5734 9.99935 26.6934" stroke="white" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.3327 14.0733C28.3327 19.2283 19.9993 28.3333 19.9993 28.3333C19.9993 28.3333 11.666 19.2283 11.666 14.0733C11.666 8.91833 15.3977 5 19.9993 5C24.601 5 28.3327 8.92 28.3327 14.0733Z" stroke="white" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.9987 14.9996C20.9192 14.9996 21.6654 14.2534 21.6654 13.3329C21.6654 12.4125 20.9192 11.6663 19.9987 11.6663C19.0782 11.6663 18.332 12.4125 18.332 13.3329C18.332 14.2534 19.0782 14.9996 19.9987 14.9996Z" stroke="white" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                  height: 40.h,
+                  width: 40.w,
                 ),
-                8.verticalSpace,
-                Text(
-                  "Arrived at ${DateFormat("h:mm a").format(widget.tourDetails.date!)}",
-                  style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
-                ),
-              ],
-            ),
-          ),
-          16.horizontalSpace,
-          CommonOverlayIcon(
-            padding: EdgeInsets.all(9),
-            iconPath:
-                isShowBottomButton
-                    ? ImagePath.downArrowIcon
-                    : ImagePath.upArrowIcon,
-            backgroundColor: Colors.transparent,
-            iconColor: Colors.white,
-            size: 36,
-            onTap: () {
-              setState(() {
-                isShowBottomButton = !isShowBottomButton;
-              });
-            },
-          ),
-        ],
-      ),
-      if (isShowBottomButton) 16.verticalSpace,
-      if (isShowBottomButton)
-        widget.tourDetails.typeOfTour == "in_person"
-            ? Row(
-              children: [
+                12.horizontalSpace,
                 Expanded(
-                  child: AppCommonOutlineButton(
-                    borderWidth: 1.5,
-                    borderRadius: BorderRadius.circular(16),
-                    borderColor: Colors.white,
-                    textColor: AppColors.textWhiteColor,
-                    text: "On The Way",
-                    onPressed: () {
-                      // on the way
-                    },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${tourDetails.agent?.name} has arrived",
+                        style: AppTextStyleSU.semiBold20(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                      8.verticalSpace,
+                      Text(
+                        "Arrived at ${DateFormat("h:mm a").format(tourDetails.date!)}",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 16.horizontalSpace,
-                AppCommonButton(
-                  text: "Running Late",
-                  textColor: AppColors.textWhiteColor,
+                CommonOverlayIcon(
+                  padding: EdgeInsets.all(9),
+                  iconPath:
+                      isShowBottomButton
+                          ? ImagePath.downArrowIcon
+                          : ImagePath.upArrowIcon,
                   backgroundColor: Colors.transparent,
-                  borderColor: Colors.transparent,
-                  onPressed: () {
-                    final tour = Tour(
-                      id: widget.tourDetails.id,
-                      propertyId:
-                          widget.tourDetails.propertyId ?? staticPropertyID!,
-                      date: widget.tourDetails.date,
-                      property: Property(
-                        thumbnailImage:
-                            widget.tourDetails.property?.thumbnailUrl,
-                        id: widget.tourDetails.property?.id,
-                        latitude: widget.tourDetails.property?.latitude,
-                        longitude: widget.tourDetails.property?.longitude,
-                        address: widget.tourDetails.property?.address,
-                      ),
-                      // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
-                    );
-                    NavigationService.navigateTo(
-                      AppRoutes.runningLateView,
-                      arguments: tour,
-                    );
+                  iconColor: Colors.white,
+                  size: 36,
+                  onTap: () {
+                    _isExpandedNotifier.value = !isShowBottomButton;
                   },
-                ),
-              ],
-            )
-            : Row(
-              children: [
-                AppCommonOutlineButton(
-                  borderWidth: 1.5,
-                  borderRadius: BorderRadius.circular(16),
-                  borderColor: Colors.transparent,
-                  textColor: AppColors.textWhiteColor,
-                  text: "Running late",
-                  onPressed: () {
-                    final tour = Tour(
-                      id: widget.tourDetails.id,
-                      propertyId:
-                          widget.tourDetails.propertyId ?? staticPropertyID!,
-                      date: widget.tourDetails.date,
-                      property: Property(
-                        thumbnailImage:
-                            widget.tourDetails.property?.thumbnailUrl,
-                        id: widget.tourDetails.property?.id,
-                        latitude: widget.tourDetails.property?.latitude,
-                        longitude: widget.tourDetails.property?.longitude,
-                        address: widget.tourDetails.property?.address,
-                      ),
-                      // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
-                    );
-                    NavigationService.navigateTo(
-                      AppRoutes.runningLateView,
-                      arguments: tour,
-                    );
-                  },
-                ),
-                16.horizontalSpace,
-                Expanded(
-                  child: AppCommonButton(
-                    text: "Join meeting",
-                    textColor: AppColors.newPrimaryColor,
-                    backgroundColor: AppColors.textWhiteColor,
-                    borderColor: Colors.transparent,
-                    onPressed: () {
-                      _joinMeeting();
-                    },
-                  ),
                 ),
               ],
             ),
-      42.verticalSpace,
-    ],
+            if (isShowBottomButton) 16.verticalSpace,
+            if (isShowBottomButton)
+              tourDetails.typeOfTour == "in_person"
+                  ? Row(
+                    children: [
+                      Expanded(
+                        child: AppCommonOutlineButton(
+                          borderWidth: 1.5,
+                          borderRadius: BorderRadius.circular(16),
+                          borderColor: Colors.white,
+                          textColor: AppColors.textWhiteColor,
+                          text: "On The Way",
+                          onPressed: () {
+                            // on the way
+                          },
+                        ),
+                      ),
+                      16.horizontalSpace,
+                      AppCommonButton(
+                        text: "Running Late",
+                        textColor: AppColors.textWhiteColor,
+                        backgroundColor: Colors.transparent,
+                        borderColor: Colors.transparent,
+                        onPressed: () {
+                          final tour = Tour(
+                            id: tourDetails.id,
+                            propertyId:
+                                tourDetails.propertyId ?? staticPropertyID!,
+                            date: tourDetails.date,
+                            property: Property(
+                              thumbnailImage:
+                                  tourDetails.property?.thumbnailUrl,
+                              id: tourDetails.property?.id,
+                              latitude: tourDetails.property?.latitude,
+                              longitude: tourDetails.property?.longitude,
+                              address: tourDetails.property?.address,
+                            ),
+                            // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+                          );
+                          NavigationService.navigateTo(
+                            AppRoutes.runningLateView,
+                            arguments: tour,
+                          );
+                        },
+                      ),
+                    ],
+                  )
+                  : Row(
+                    children: [
+                      AppCommonOutlineButton(
+                        borderWidth: 1.5,
+                        borderRadius: BorderRadius.circular(16),
+                        borderColor: Colors.transparent,
+                        textColor: AppColors.textWhiteColor,
+                        text: "Running late",
+                        onPressed: () {
+                          final tour = Tour(
+                            id: tourDetails.id,
+                            propertyId:
+                                tourDetails.propertyId ?? staticPropertyID!,
+                            date: tourDetails.date,
+                            property: Property(
+                              thumbnailImage:
+                                  tourDetails.property?.thumbnailUrl,
+                              id: tourDetails.property?.id,
+                              latitude: tourDetails.property?.latitude,
+                              longitude: tourDetails.property?.longitude,
+                              address: tourDetails.property?.address,
+                            ),
+                            // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+                          );
+                          NavigationService.navigateTo(
+                            AppRoutes.runningLateView,
+                            arguments: tour,
+                          );
+                        },
+                      ),
+                      16.horizontalSpace,
+                      Expanded(
+                        child: AppCommonButton(
+                          text: "Join meeting",
+                          textColor: AppColors.newPrimaryColor,
+                          backgroundColor: AppColors.textWhiteColor,
+                          borderColor: Colors.transparent,
+                          onPressed: () {
+                            _joinMeeting();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+            42.verticalSpace,
+          ],
+        ),
+  );
+
+  Widget _tourStartedView() => ValueListenableBuilder<bool>(
+    valueListenable: _isExpandedNotifier,
+    builder:
+        (context, isShowBottomButton, _) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                SvgPicture.string(
+                  '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.9994 26.6934C32.0744 27.575 33.3327 28.7317 33.3327 30C33.3327 32.7617 27.3627 35 19.9993 35C12.636 35 6.66602 32.7617 6.66602 30C6.66602 28.7334 7.92435 27.5734 9.99935 26.6934" stroke="white" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.3327 14.0733C28.3327 19.2283 19.9993 28.3333 19.9993 28.3333C19.9993 28.3333 11.666 19.2283 11.666 14.0733C11.666 8.91833 15.3977 5 19.9993 5C24.601 5 28.3327 8.92 28.3327 14.0733Z" stroke="white" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.9987 14.9996C20.9192 14.9996 21.6654 14.2534 21.6654 13.3329C21.6654 12.4125 20.9192 11.6663 19.9987 11.6663C19.0782 11.6663 18.332 12.4125 18.332 13.3329C18.332 14.2534 19.0782 14.9996 19.9987 14.9996Z" stroke="white" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                  height: 40.h,
+                  width: 40.w,
+                ),
+                12.horizontalSpace,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Your tour has started",
+                        style: AppTextStyleSU.semiBold20(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                      8.verticalSpace,
+                      Text(
+                        "Hope you have an amazing tour.",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                16.horizontalSpace,
+                CommonOverlayIcon(
+                  padding: EdgeInsets.all(9),
+                  iconPath:
+                      isShowBottomButton
+                          ? ImagePath.downArrowIcon
+                          : ImagePath.upArrowIcon,
+                  backgroundColor: Colors.transparent,
+                  iconColor: Colors.white,
+                  size: 36,
+                  onTap: () {
+                    _isExpandedNotifier.value = !isShowBottomButton;
+                  },
+                ),
+              ],
+            ),
+            if (isShowBottomButton) 16.verticalSpace,
+            if (isShowBottomButton)
+              tourDetails.typeOfTour == "in_person"
+                  ? Row(
+                    children: [
+                      Expanded(
+                        child: AppCommonOutlineButton(
+                          borderWidth: 1.5,
+                          borderRadius: BorderRadius.circular(16),
+                          borderColor: Colors.white,
+                          textColor: AppColors.textWhiteColor,
+                          text: "On The Way",
+                          onPressed: () {
+                            // on the way
+                          },
+                        ),
+                      ),
+                      16.horizontalSpace,
+                      AppCommonButton(
+                        text: "Running Late",
+                        textColor: AppColors.textWhiteColor,
+                        backgroundColor: Colors.transparent,
+                        borderColor: Colors.transparent,
+                        onPressed: () {
+                          final tour = Tour(
+                            id: tourDetails.id,
+                            propertyId:
+                                tourDetails.propertyId ?? staticPropertyID!,
+                            date: tourDetails.date,
+                            property: Property(
+                              thumbnailImage:
+                                  tourDetails.property?.thumbnailUrl,
+                              id: tourDetails.property?.id,
+                              latitude: tourDetails.property?.latitude,
+                              longitude: tourDetails.property?.longitude,
+                              address: tourDetails.property?.address,
+                            ),
+                            // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+                          );
+                          NavigationService.navigateTo(
+                            AppRoutes.runningLateView,
+                            arguments: tour,
+                          );
+                        },
+                      ),
+                    ],
+                  )
+                  : Row(
+                    children: [
+                      AppCommonOutlineButton(
+                        borderWidth: 1.5,
+                        borderRadius: BorderRadius.circular(16),
+                        borderColor: Colors.transparent,
+                        textColor: AppColors.textWhiteColor,
+                        text: "Running late",
+                        onPressed: () {
+                          final tour = Tour(
+                            id: tourDetails.id,
+                            propertyId:
+                                tourDetails.propertyId ?? staticPropertyID!,
+                            date: tourDetails.date,
+                            property: Property(
+                              thumbnailImage:
+                                  tourDetails.property?.thumbnailUrl,
+                              id: tourDetails.property?.id,
+                              latitude: tourDetails.property?.latitude,
+                              longitude: tourDetails.property?.longitude,
+                              address: tourDetails.property?.address,
+                            ),
+                            // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+                          );
+                          NavigationService.navigateTo(
+                            AppRoutes.runningLateView,
+                            arguments: tour,
+                          );
+                        },
+                      ),
+                      16.horizontalSpace,
+                      Expanded(
+                        child: AppCommonButton(
+                          text: "Join meeting",
+                          textColor: AppColors.newPrimaryColor,
+                          backgroundColor: AppColors.textWhiteColor,
+                          borderColor: Colors.transparent,
+                          onPressed: () {
+                            _joinMeeting();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+            42.verticalSpace,
+          ],
+        ),
   );
 
   Future<void> _joinMeeting() async {
-    final tourDetails = widget.tourDetails;
     final participantImages = <String>[ImagePath.person1, ImagePath.person3];
 
     Navigator.push(
-      context,
+      NavigationService.context,
       MaterialPageRoute(
         builder:
             (_) => JoinMeetingChat(
@@ -1871,7 +2149,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
               participantImages: participantImages,
               onJoinTour: () {
                 Navigator.push(
-                  context,
+                  NavigationService.context,
                   MaterialPageRoute(
                     builder: (_) => const MeetingPreparationScreen(),
                   ),
@@ -1882,102 +2160,115 @@ class _BottomTourButtonState extends State<BottomTourButton> {
     );
   }
 
-  Widget _onTimeView() => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Row(
-        children: [
-          SvgPicture.asset(ImagePath.arrivedIcon, height: 40.h, width: 40.w),
-          12.horizontalSpace,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _onTimeView() => ValueListenableBuilder<bool>(
+    valueListenable: _isExpandedNotifier,
+    builder:
+        (context, isShowBottomButton, _) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               children: [
-                Text(
-                  "Mark A. is on time",
-                  style: AppTextStyleSU.semiBold20(AppColors.textWhiteColor),
+                SvgPicture.asset(
+                  ImagePath.arrivedIcon,
+                  height: 40.h,
+                  width: 40.w,
                 ),
-                8.verticalSpace,
-                Text(
-                  "Arriving at ${DateFormat("h:mm a").format(widget.tourDetails.date!)}",
-                  style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
+                12.horizontalSpace,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${tourDetails.agent?.name} is on time",
+                        style: AppTextStyleSU.semiBold20(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                      8.verticalSpace,
+                      Text(
+                        "Arriving at ${DateFormat("h:mm a").format(tourDetails.date!)}",
+                        style: AppTextStyleSU.regular16(
+                          AppColors.textWhiteColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                16.horizontalSpace,
+                CommonOverlayIcon(
+                  padding: EdgeInsets.all(9),
+                  iconPath:
+                      isShowBottomButton
+                          ? ImagePath.downArrowIcon
+                          : ImagePath.upArrowIcon,
+                  backgroundColor: Colors.transparent,
+                  iconColor: Colors.white,
+                  size: 36,
+                  onTap: () {
+                    _isExpandedNotifier.value = !isShowBottomButton;
+                  },
                 ),
               ],
             ),
-          ),
-          16.horizontalSpace,
-          CommonOverlayIcon(
-            padding: EdgeInsets.all(9),
-            iconPath:
-                isShowBottomButton
-                    ? ImagePath.downArrowIcon
-                    : ImagePath.upArrowIcon,
-            backgroundColor: Colors.transparent,
-            iconColor: Colors.white,
-            size: 36,
-            onTap: () {
-              setState(() {
-                isShowBottomButton = !isShowBottomButton;
-              });
-            },
-          ),
-        ],
-      ),
-      if (isShowBottomButton) 16.verticalSpace,
-      if (isShowBottomButton)
-        Row(
-          children: [
-            _cancelButton(),
-            16.horizontalSpace,
-            Expanded(
-              child: AppCommonButton(
-                text: "Reserve",
-                backgroundColor: Colors.transparent,
-                borderColor: Colors.white,
-                onPressed: () async {
-                  final timeDifference = widget.tourDetails.date?.difference(
-                    DateTime.now(),
-                  );
-                  if (!isUserFaceVerified) {
-                    await showDialog(
-                      context: NavigationService.context,
-                      builder: (context) => VerifyIdentityDialogWidget(),
-                    );
-                    return;
-                  }
-                  if (timeDifference!.inHours >= 24 ||
-                      timeDifference.inHours <= 4) {
-                    showDialog(
-                      context: NavigationService.context,
-                      builder:
-                          (context) => DonnotMissTourWidget(
-                            date: widget.tourDetails.date,
+            if (isShowBottomButton) 16.verticalSpace,
+            if (isShowBottomButton)
+              Row(
+                children: [
+                  _cancelButton(),
+                  16.horizontalSpace,
+                  Expanded(
+                    child: AppCommonButton(
+                      text: "Reserve",
+                      backgroundColor: Colors.transparent,
+                      borderColor: Colors.white,
+                      onPressed: () async {
+                        final timeDifference = tourDetails.date?.difference(
+                          DateTime.now(),
+                        );
+                        if (!isUserFaceVerified) {
+                          await showDialog(
+                            context: NavigationService.context,
+                            builder: (context) => VerifyIdentityDialogWidget(),
+                          );
+                          return;
+                        }
+                        if (timeDifference!.inHours >= 24 ||
+                            timeDifference.inHours <= 4) {
+                          showDialog(
+                            context: NavigationService.context,
+                            builder:
+                                (context) => DonnotMissTourWidget(
+                                  date: tourDetails.date,
+                                ),
+                          );
+                          return;
+                        }
+                        final tour = Tour(
+                          id: tourDetails.id,
+                          propertyId:
+                              tourDetails.propertyId ?? staticPropertyID!,
+                          date: tourDetails.date,
+                          property: Property(
+                            thumbnailImage: tourDetails.property?.thumbnailUrl,
+                            id: tourDetails.property?.id,
+                            latitude: tourDetails.property?.latitude,
+                            longitude: tourDetails.property?.longitude,
+                            address: tourDetails.property?.address,
                           ),
-                    );
-                    return;
-                  }
-                  final tour = Tour(
-                    id: widget.tourDetails.id,
-                    propertyId:
-                        widget.tourDetails.propertyId ?? staticPropertyID!,
-                    date: widget.tourDetails.date,
-                    property: Property(
-                      thumbnailImage: widget.tourDetails.property?.thumbnailUrl,
-                      id: widget.tourDetails.property?.id,
-                      latitude: widget.tourDetails.property?.latitude,
-                      longitude: widget.tourDetails.property?.longitude,
-                      address: widget.tourDetails.property?.address,
+                          // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
+                        );
+                        context.read<YourTourCubit>().confirmTour(
+                          tour,
+                          context,
+                        );
+                      },
                     ),
-                    // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
-                  );
-                  context.read<YourTourCubit>().confirmTour(tour, context);
-                },
+                  ),
+                ],
               ),
-            ),
+            26.verticalSpace,
           ],
         ),
-      26.verticalSpace,
-    ],
   );
 
   Widget _confirmationView() => Column(
@@ -1991,7 +2282,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
             style: AppTextStyleSU.semiBold24(AppColors.textWhiteColor),
           ),
           Text(
-            "Auto Cancels:  ${formatRemainingTime(widget.tourDetails.date!)}",
+            "Auto Cancels:  ${formatRemainingTime(tourDetails.date!)}",
             style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
           ),
         ],
@@ -2008,7 +2299,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
               backgroundColor: AppColors.textWhiteColor,
               borderColor: Colors.transparent,
               onPressed: () async {
-                final timeDifference = widget.tourDetails.date?.difference(
+                final timeDifference = tourDetails.date?.difference(
                   DateTime.now(),
                 );
                 if (isUserFaceVerified == false) {
@@ -2024,25 +2315,27 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                     context: NavigationService.context,
                     builder:
                         (context) =>
-                            DonnotMissTourWidget(date: widget.tourDetails.date),
+                            DonnotMissTourWidget(date: tourDetails.date),
                   );
                   return;
                 }
                 final tour = Tour(
-                  id: widget.tourDetails.id,
-                  propertyId:
-                      widget.tourDetails.propertyId ?? staticPropertyID!,
-                  date: widget.tourDetails.date,
+                  id: tourDetails.id,
+                  propertyId: tourDetails.propertyId ?? staticPropertyID!,
+                  date: tourDetails.date,
                   property: Property(
-                    thumbnailImage: widget.tourDetails.property?.thumbnailUrl,
-                    id: widget.tourDetails.property?.id,
-                    latitude: widget.tourDetails.property?.latitude,
-                    longitude: widget.tourDetails.property?.longitude,
-                    address: widget.tourDetails.property?.address,
+                    thumbnailImage: tourDetails.property?.thumbnailUrl,
+                    id: tourDetails.property?.id,
+                    latitude: tourDetails.property?.latitude,
+                    longitude: tourDetails.property?.longitude,
+                    address: tourDetails.property?.address,
                   ),
                   // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
                 );
-                context.read<YourTourCubit>().confirmTour(tour, context);
+                NavigationService.context.read<YourTourCubit>().confirmTour(
+                  tour,
+                  NavigationService.context,
+                );
               },
             ),
           ),
@@ -2070,16 +2363,15 @@ class _BottomTourButtonState extends State<BottomTourButton> {
                   AppRoutes.scheduleTourView,
                   arguments: ScheduleTourArguments(
                     useThreeStep: true,
-                    tourId: widget.tourDetails.id,
-                    propertyId:
-                        widget.tourDetails.propertyId ?? staticPropertyID!,
+                    tourId: tourDetails.id,
+                    propertyId: tourDetails.propertyId ?? staticPropertyID!,
                   ),
                 );
               },
               cancelAnywayTap: () {
                 context.read<YourTourCubit>().cancelAnywayTap(
-                  widget.tourDetails.id!,
-                  widget.tourDetails.propertyId ?? staticPropertyID!,
+                  tourDetails.id!,
+                  tourDetails.propertyId ?? staticPropertyID!,
                   context,
                 );
               },
@@ -2097,8 +2389,8 @@ class _BottomTourButtonState extends State<BottomTourButton> {
         AppRoutes.scheduleTourView,
         arguments: ScheduleTourArguments(
           useThreeStep: true,
-          propertyId: widget.tourDetails.propertyId ?? staticPropertyID!,
-          tourId: widget.tourDetails.id,
+          propertyId: tourDetails.propertyId ?? staticPropertyID!,
+          tourId: tourDetails.id,
         ),
       );
     },
@@ -2109,9 +2401,7 @@ class _BottomTourButtonState extends State<BottomTourButton> {
     backgroundColor: Colors.transparent,
     borderColor: Colors.white,
     onPressed: () async {
-      final timeDifference = widget.tourDetails.date?.difference(
-        DateTime.now(),
-      );
+      final timeDifference = tourDetails.date?.difference(DateTime.now());
       if (!isUserFaceVerified) {
         await showDialog(
           context: NavigationService.context,
@@ -2122,14 +2412,15 @@ class _BottomTourButtonState extends State<BottomTourButton> {
       if (timeDifference!.inHours >= 24 || timeDifference.inHours <= 4) {
         showDialog(
           context: NavigationService.context,
-          builder:
-              (context) => DonnotMissTourWidget(date: widget.tourDetails.date),
+          builder: (context) => DonnotMissTourWidget(date: tourDetails.date),
         );
         return;
       }
-      final propertyId = widget.tourDetails.propertyId;
+      final propertyId = tourDetails.propertyId;
       if (propertyId != null) {
-        context.read<PropertyDetailCubit>().loadProperty(propertyId);
+        NavigationService.context.read<PropertyDetailCubit>().loadProperty(
+          propertyId,
+        );
       }
       NavigationService.navigateTo(AppRoutes.offerMoveInSelectionView);
     },
@@ -2145,8 +2436,8 @@ class _BottomTourButtonState extends State<BottomTourButton> {
         AppRoutes.scheduleTourView,
         arguments: ScheduleTourArguments(
           useThreeStep: true,
-          propertyId: widget.tourDetails.propertyId ?? staticPropertyID!,
-          tourId: widget.tourDetails.id,
+          propertyId: tourDetails.propertyId ?? staticPropertyID!,
+          tourId: tourDetails.id,
         ),
       );
     },
