@@ -10,7 +10,9 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class InviteGuestView extends StatefulWidget {
-  const InviteGuestView({super.key});
+  final String? tourId;
+
+  const InviteGuestView({super.key, this.tourId});
 
   @override
   State<InviteGuestView> createState() => _InviteGuestViewState();
@@ -96,7 +98,9 @@ class _InviteGuestViewState extends State<InviteGuestView> {
             setState(() => _selectedIndex = 0);
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const AddNewUserView()),
+              MaterialPageRoute(
+                builder: (_) => AddNewUserView(tourId: widget.tourId),
+              ),
             );
           },
         ),
@@ -109,7 +113,9 @@ class _InviteGuestViewState extends State<InviteGuestView> {
             setState(() => _selectedIndex = 1);
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const FindExistingUserView()),
+              MaterialPageRoute(
+                builder: (_) => FindExistingUserView(tourId: widget.tourId),
+              ),
             );
           },
         ),
@@ -122,7 +128,9 @@ class _InviteGuestViewState extends State<InviteGuestView> {
             setState(() => _selectedIndex = 2);
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const ChooseFromContactsView()),
+              MaterialPageRoute(
+                builder: (_) => ChooseFromContactsView(tourId: widget.tourId),
+              ),
             );
           },
         ),

@@ -9,7 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
@@ -96,17 +95,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   void _showAgreementBanner() async {
-    // Source of truth is the server flag; skip if user already accepted.
-    final me = await AuthServices.getMe();
-    if (me?.data?.trrebAgreement == true) {
-      await PreferencesManager.setBool("agreement_accepted", true);
-      return;
-    }
+    if (PreferencesManager.getBool("agreement_accepted")) return;
 
-    if (!mounted) return;
     bool result = await AgreementRequiredDialog.show(context) ?? false;
-    if (result && mounted) {
+    if (result) {
       result = await AgreementDialog.show(context) ?? false;
+      await PreferencesManager.setBool("agreement_banner_shown", true);
       if (result) {
         await PreferencesManager.setBool("agreement_accepted", result);
       }
@@ -2520,12 +2514,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   platform:
                                       Platform.isAndroid ? 'android' : 'ios',
                                   phoneNumber: authState.userData?.phoneNumber,
-                                  authType: /*
-                            authState.userData?.isEmailVerified == true
-                                ? AuthType.signupWithEmail.name
-                                :*/
-                                      AuthType.loginWithMobile.name,
-                                  // deviceToken: authState.userData?.fcmToken,
+                                  authType: AuthType.loginWithMobile.name,
                                 );
                                 context.read<AuthCubit>().init(
                                   args: {
@@ -2541,12 +2530,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                 context.read<AuthCubit>().isVerifiedEmail(
                                   authState.userData!.isEmailVerified!,
                                 );
-                                // if(authState.userData!.isEmailVerified!) {
-                                //   context.read<AuthCubit>().signupWithEmail();
-                                // }
-                                // if(authState.userData!.isPhoneVerified!) {
-                                //   context.read<AuthCubit>().loginWithMobile();
-                                // }
                                 context.read<AuthCubit>().onPhoneChanged(
                                   authState.userData?.phoneNumber ?? '',
                                   isButtonEnabled:
@@ -2584,12 +2567,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                         Platform.isAndroid ? 'android' : 'ios',
                                     phoneNumber:
                                         authState.userData?.phoneNumber,
-                                    authType: /*
-                              authState.userData?.isEmailVerified == true
-                                  ? AuthType.signupWithEmail.name
-                                  :*/
-                                        AuthType.loginWithMobile.name,
-                                    // deviceToken: authState.userData?.fcmToken,
+                                    authType: AuthType.loginWithMobile.name,
                                   );
                                   log("model ==> ${model.toJson()}");
                                   context.read<AuthCubit>().init(
@@ -2608,12 +2586,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   context.read<AuthCubit>().isVerifiedEmail(
                                     authState.userData!.isEmailVerified!,
                                   );
-                                  // if(authState.userData!.isEmailVerified!) {
-                                  //   context.read<AuthCubit>().signupWithEmail();
-                                  // }
-                                  // if(authState.userData!.isPhoneVerified!) {
-                                  //   context.read<AuthCubit>().loginWithMobile();
-                                  // }
                                   context.read<AuthCubit>().onPhoneChanged(
                                     authState.userData?.phoneNumber ?? '',
                                     isButtonEnabled:
@@ -2639,17 +2611,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                   NavigationService.navigateTo(
                                     AppRoutes.reserveRoleSelectionView,
                                   );
-                                  // context.read<TenantInformationCubit>().init();
-                                  // Navigator.push(
-                                  //   context,
-                                  //   MaterialPageRoute(
-                                  //     builder: (context) => AddTenantInformation(),
-                                  //   ),
-                                  // );
                                 }
                               }
                             }
-                            // showDialog(context: NavigationService.context, builder: (context) => ConfirmTourDialogWidget(),);
                           }
                         },
                         borderWidth: 1.5,
@@ -2682,7 +2646,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                       tour: widget.isShowReserveDetails,
                                     ),
                               );
-                              // NavigationService.navigateTo(AppRoutes.termsAndConditionView);
                             } else {
                               showDialog(
                                 context: NavigationService.context,
@@ -2757,17 +2720,45 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         priceFromApi.isEmpty || priceFromApi == '0'
             ? '\$2,500/month'
             : '\$$priceFromApi/month';
+    final listingStart = data?.listingStartDate ?? data?.createdAt;
     final startDateText =
-        data?.createdAt != null
-            ? intl.DateFormat("MMM d, yyyy").format(data!.createdAt!)
+        listingStart != null
+            ? intl.DateFormat("MMM d, yyyy").format(listingStart)
             : 'May 13, 2026';
     final daysOnMarketText = () {
+      final fromApi = data?.daysOnMarket;
+      if (fromApi != null) {
+        final days = fromApi.toInt();
+        return days == 1 ? '1 day' : '$days days';
+      }
       if (data?.createdAt == null) return '-';
       final diff = DateTime.now().difference(data!.createdAt!).inDays;
       final days = diff < 0 ? 0 : diff;
       return days == 1 ? '1 day' : '$days days';
     }();
     final taxText = data?.tax != null ? '${data!.tax}' : '-';
+    final availableDateText =
+        data?.availableDate != null
+            ? intl.DateFormat("MMM d, yyyy").format(data!.availableDate!)
+            : 'Immediately';
+    final squareFeetText =
+        (data?.squareFeet != null && data!.squareFeet! > 0)
+            ? '${data.squareFeet} sq.ft'
+            : '-';
+    final lockerStorageText =
+        (data?.lockerStorage != null && data!.lockerStorage! > 0)
+            ? '${data.lockerStorage}'
+            : '-';
+    final totalRoomsText =
+        data?.totalRooms != null
+            ? '${data!.totalRooms!.toInt()}'
+            : ((details2?.roomDetails?.isNotEmpty ?? false)
+                ? '${details2!.roomDetails!.length}'
+                : '4');
+    final totalParkingText =
+        data?.totalParking != null
+            ? '${data!.totalParking!.toInt()}'
+            : pick(removeTrailingZeros(data?.parkingGarage ?? '0'), '1');
 
     final keyFactsSections = [
       SectionItem(
@@ -2802,6 +2793,16 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             title: "Data source",
             subTitle: pick(data?.dataSource, 'triconliving.com'),
             iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Status",
+            subTitle: pick(data?.propertyStatus, 'Active'),
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Available Date",
+            subTitle: availableDateText,
+            iconPath: ImagePath.dateOfConstructionIcon,
           ),
         ],
       ),
@@ -2868,6 +2869,16 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
+            title: "House Type",
+            subTitle: pick(data?.houseType, '-'),
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Floor",
+            subTitle: pick(details2?.floorInUnit?.toString(), '-'),
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
             title: "Style",
             subTitle: pick(data?.style, 'Modern'),
             iconPath: ImagePath.categoryIcon,
@@ -2884,12 +2895,18 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Building MGMT",
-            subTitle: pick(details2?.buildingManagedBy, '-'),
+            subTitle: pick(
+              data?.buildingMgmt ?? details2?.buildingManagedBy,
+              '-',
+            ),
             iconPath: ImagePath.buildingManagementIcon,
           ),
           FeatureItem(
             title: "Building Age",
-            subTitle: pick(details2?.yearBuilt?.toString(), '-'),
+            subTitle: pick(
+              data?.buildingAge ?? details2?.yearBuilt?.toString(),
+              '-',
+            ),
             iconPath: ImagePath.dateOfConstructionIcon,
           ),
           FeatureItem(
@@ -2920,7 +2937,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Bathroom detail",
-            subTitle: 'Shower',
+            subTitle: pick(data?.bathroomDetail, 'Shower'),
             iconPath: ImagePath.unitBathroomIcon,
           ),
           FeatureItem(
@@ -2938,11 +2955,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Total Rooms",
-            subTitle:
-                (details2?.roomDetails?.isNotEmpty ?? false)
-                    ? '${details2!.roomDetails!.length}'
-                    : '4',
+            subTitle: totalRoomsText,
             iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Square Feet",
+            subTitle: squareFeetText,
+            iconPath: ImagePath.unitSquareFeetIcon,
           ),
         ],
       ),
@@ -2957,17 +2976,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Cooling",
-            subTitle:
-                details2?.centralHvac == null
-                    ? 'Central'
-                    : (details2!.centralHvac == true
-                        ? 'Central'
-                        : 'Window Unit'),
+            subTitle: pick(data?.cooling, 'Central'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
             title: "Heating type",
-            subTitle: 'Central',
+            subTitle: pick(data?.heatingType, 'Central'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -2984,11 +2998,34 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
+            title: "Electricity provider",
+            subTitle: pick(details2?.electricityProvider, '-'),
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
             title: "Gas",
             subTitle:
                 details2?.gasNotCoveredByRent == true
                     ? 'Not Included'
                     : 'Include',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Gas provider",
+            subTitle: pick(details2?.gasProvider, '-'),
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Hot water tank",
+            subTitle:
+                details2?.hotWaterTankNotCoveredByRent == true
+                    ? 'Not Included'
+                    : 'Include',
+            iconPath: ImagePath.categoryIcon,
+          ),
+          FeatureItem(
+            title: "Hot water provider",
+            subTitle: pick(details2?.hotWaterTankProvider, '-'),
             iconPath: ImagePath.categoryIcon,
           ),
           FeatureItem(
@@ -3012,8 +3049,10 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         features: [
           FeatureItem(
             title: "Garage",
-            subTitle:
-                details2?.parkingGarage == true ? 'Underground' : 'Underground',
+            subTitle: pick(
+              data?.garage,
+              details2?.parkingGarage == true ? 'Underground' : 'Underground',
+            ),
             iconPath: ImagePath.unitParkingIcon,
           ),
           FeatureItem(
@@ -3026,10 +3065,12 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           ),
           FeatureItem(
             title: "Total parking",
-            subTitle: pick(
-              removeTrailingZeros(data?.parkingGarage ?? '0'),
-              '1',
-            ),
+            subTitle: totalParkingText,
+            iconPath: ImagePath.unitParkingIcon,
+          ),
+          FeatureItem(
+            title: "Locker / Storage",
+            subTitle: lockerStorageText,
             iconPath: ImagePath.unitParkingIcon,
           ),
         ],

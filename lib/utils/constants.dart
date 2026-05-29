@@ -27,7 +27,13 @@ bool isApiIntegrationDone = false;
 
 enum ApiResponseState { loading, success, error, noData }
 
-enum PropertyScheduleStatus { pending, confirmed, cancelled, completed }
+enum PropertyScheduleStatus {
+  pending,
+  confirmed,
+  cancelled,
+  started,
+  completed,
+}
 
 enum RoomDetailsType {
   bedroom_1,

@@ -74,7 +74,6 @@ import 'package:revun/app_pages/current_residence/property-type2.dart';
 import 'package:revun/app_pages/documents/documents_view.dart';
 import 'package:revun/app_pages/documents/pages/bank_statements/bank_statements_preview_page_view.dart';
 import 'package:revun/app_pages/documents/pages/credit_report/credit_report_detail_page.dart';
-import 'package:revun/app_pages/documents/pages/government/govt_id_intro_view.dart';
 import 'package:revun/app_pages/documents/pages/immigration/immigration_page.dart';
 import 'package:revun/app_pages/documents/pages/income_verification/income_verification_preview_page_view.dart';
 import 'package:revun/app_pages/documents/pages/new_government/govt_id_verification.dart';
@@ -757,9 +756,11 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.sourceOfIncomeView:
-        final args = settings.arguments as bool?;
+        final args = settings.arguments;
+        final showStepIndicator = args is bool ? args : (args is Map ? args['showStepIndicator'] as bool? : null);
+        final hideContinueButton = args is Map ? (args['hideContinueButton'] as bool? ?? false) : false;
         return MaterialPageRoute(
-          builder: (_) => SourceOfIncomeView(showStepIndicator: args),
+          builder: (_) => SourceOfIncomeView(showStepIndicator: showStepIndicator, hideContinueButton: hideContinueButton),
           settings: settings,
         );
       case AppRoutes.AddtetantssourceOfIncomeView:
@@ -1383,11 +1384,6 @@ abstract class AppPages {
           builder: (_) => PendingPaymentPage(),
           settings: settings,
         );
-      case AppRoutes.govtIdIntroView:
-        return MaterialPageRoute(
-          builder: (_) => GovtIdIntroView(),
-          settings: settings,
-        );
       case AppRoutes.govtIdSelectionView:
         return MaterialPageRoute(
           builder: (_) => GovtIdSelectionView(),
@@ -1417,7 +1413,10 @@ abstract class AppPages {
         final args = settings.arguments as ReportUserArgs?;
         return MaterialPageRoute(
           builder:
-              (_) => ReportUserView(userName: args?.userName ?? 'Andres H'),
+              (_) => ReportUserView(
+                userName: args?.userName ?? 'Andres H',
+                agentId: args?.agentId,
+              ),
           settings: settings,
         );
       case AppRoutes.notificationPage:
@@ -1507,9 +1506,10 @@ abstract class AppPages {
         );
       case AppRoutes.privacyDetailPage:
         return MaterialPageRoute(
-          builder: (_) => PrivacyCookiesScreen(
-            sectionTitle: settings.arguments as String?,
-          ),
+          builder:
+              (_) => PrivacyCookiesScreen(
+                sectionTitle: settings.arguments as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.termsDetailPage:
@@ -1557,18 +1557,33 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.safetyToolsView:
+        final safetyArgs =
+            settings.arguments is Map ? settings.arguments as Map : const {};
         return MaterialPageRoute(
-          builder: (_) => const SafetyToolsView(),
+          builder:
+              (_) => SafetyToolsView(
+                tourId: safetyArgs['tourId'] as String?,
+                agentId: safetyArgs['agentId'] as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.reportSafetyIssueView:
+        final reportArgs =
+            settings.arguments is Map ? settings.arguments as Map : const {};
         return MaterialPageRoute(
-          builder: (_) => const ReportSafetyIssueView(),
+          builder:
+              (_) => ReportSafetyIssueView(
+                tourId: reportArgs['tourId'] as String?,
+                agentId: reportArgs['agentId'] as String?,
+              ),
           settings: settings,
         );
       case AppRoutes.inviteGuestView:
+        final args = settings.arguments;
+        final tourId =
+            args is Map<String, dynamic> ? args['tourId'] as String? : null;
         return MaterialPageRoute(
-          builder: (_) => const InviteGuestView(),
+          builder: (_) => InviteGuestView(tourId: tourId),
           settings: settings,
         );
       case AppRoutes.viewProfileAsUserView:

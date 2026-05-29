@@ -1,34 +1,34 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
-import 'package:file_picker/file_picker.dart'; // Added file_picker import
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:revun/app_pages/documents/cubit/documents_state.dart';
-import 'package:revun/app_pages/documents/pages/pay_stubs/pay_stubs_image_editor_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_image_editor_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_pdf_preview_view.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 
-class PayStubsCameraView extends StatefulWidget {
-  const PayStubsCameraView({
-    super.key,
-    required this.payStubsDocs,
-    required this.index,
-  });
-  final PayStubsDocs payStubsDocs;
-  final int index;
+/// Shared camera screen for capturing / picking a document. The [config]
+/// decides which document type the captured file belongs to. Replaces the
+/// per-type `ImmigrationCameraView` / `IncomeVerificationCameraView` copies.
+class DocumentCameraView extends StatefulWidget {
+  const DocumentCameraView({super.key, required this.config});
+
+  final DocumentCaptureConfig config;
 
   @override
-  State<PayStubsCameraView> createState() => _PayStubsCameraViewState();
+  State<DocumentCameraView> createState() => _DocumentCameraViewState();
 }
 
-class _PayStubsCameraViewState extends State<PayStubsCameraView>
+class _DocumentCameraViewState extends State<DocumentCameraView>
     with WidgetsBindingObserver {
   CameraController? _controller;
   late final ObjectDetector _idDetector;
@@ -215,12 +215,11 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
         context,
         MaterialPageRoute(
           builder: (context) {
-            return PayStubsImageEditorView(
+            return DocumentImageEditorView(
               imagePath: file.path,
               height: decodedImage.height,
               width: decodedImage.width,
-              payStubsDocs: widget.payStubsDocs,
-              index: widget.index,
+              config: widget.config,
             );
           },
         ),
@@ -242,12 +241,11 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
           context,
           MaterialPageRoute(
             builder: (context) {
-              return PayStubsImageEditorView(
+              return DocumentImageEditorView(
                 imagePath: image.path,
                 height: decodedImage.height,
                 width: decodedImage.width,
-                payStubsDocs: widget.payStubsDocs,
-                index: widget.index,
+                config: widget.config,
               );
             },
           ),
@@ -258,7 +256,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
     }
   }
 
-  // New File/PDF picker function added for Pay Stubs
   void onFilePickerTap() async {
     try {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
@@ -272,7 +269,23 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
         final fileExtension = result.files.single.extension?.toLowerCase();
 
         if (fileExtension == 'pdf') {
-          await _handlePdfUpload(filePath);
+          if (mounted) {
+            _stopCameraStream();
+            await Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return DocumentPdfPreviewView(
+                    pdfPath: filePath,
+                    config: widget.config,
+                  );
+                },
+              ),
+            );
+            if (mounted) {
+              await _initCamera();
+            }
+          }
         } else {
           var decodedImage = await decodeImageFromList(
             await File(filePath).readAsBytes(),
@@ -284,12 +297,11 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return PayStubsImageEditorView(
+                  return DocumentImageEditorView(
                     imagePath: filePath,
                     height: decodedImage.height,
                     width: decodedImage.width,
-                    payStubsDocs: widget.payStubsDocs,
-                    index: widget.index,
+                    config: widget.config,
                   );
                 },
               ),
@@ -306,44 +318,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error picking file: ${e.toString()}'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
-
-  // Handle PDF upload for Pay Stubs
-  Future<void> _handlePdfUpload(String pdfPath) async {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder:
-          (context) => Center(
-            child: CircularProgressIndicator(color: AppColors.textWhiteColor),
-          ),
-    );
-
-    try {
-      // TODO: Implement your Pay Stubs PDF upload logic here.
-      // For example, using a Cubit or API service.
-
-      if (mounted) {
-        Navigator.pop(context); // Close loading dialog
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('PDF uploaded successfully'),
-            backgroundColor: Colors.green,
-          ),
-        );
-        Navigator.pop(context);
-      }
-    } catch (e) {
-      if (mounted) {
-        Navigator.pop(context); // Close loading dialog
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error uploading PDF: ${e.toString()}'),
             backgroundColor: Colors.red,
           ),
         );
@@ -404,7 +378,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
       );
     } catch (e) {
       debugPrint("Error toggling flash: $e");
-      // Revert state if toggle failed
       if (mounted) {
         setState(() {
           _isFlashOn = !_isFlashOn;
@@ -461,8 +434,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                     ),
                   ),
                 ),
-
-              // Title
               Positioned(
                 top: 60,
                 left: 16,
@@ -482,7 +453,7 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                     ),
                     const Spacer(),
                     Text(
-                      'Pay Stubs',
+                      widget.config.title,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -490,8 +461,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                       ),
                     ),
                     const Spacer(),
-                    // SizedBox(width: 30.w),
-                    //   const Spacer(),
                     GestureDetector(
                       onTap: _toggleFlash,
                       child: Container(
@@ -504,18 +473,11 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                           height: 24.h,
                           color: AppColors.textWhiteColor,
                         ),
-                        // child: Icon(
-                        //   _isFlashOn ? Icons.flash_on : Icons.flash_off,
-                        //   color: AppColors.textWhiteColor,
-                        //   size: 24.h,
-                        // ),
                       ),
                     ),
                   ],
                 ),
               ),
-
-              // Instruction box & tips omitted here for brevity - keep existing code
               Positioned(
                 bottom: 160,
                 left: 20,
@@ -615,7 +577,7 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                                   ),
                                   20.verticalSpace,
                                   ...[
-                                    "Start with good lighting. Avoid glare by using a well-lit space and no flash.",
+                                    "Start with good lighting. Avoid glare by using a well-lit space and no flash..",
                                     "Set your document on a flat surface- a solid color that contrasts with your document",
                                   ].map(
                                     (tip) => Padding(
@@ -628,7 +590,7 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text("\u2022 "),
+                                          Text("• "),
                                           Expanded(
                                             child: Text(
                                               tip,
@@ -651,7 +613,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                   ],
                 ),
               ),
-
               Positioned(
                 bottom: 45.h,
                 left: 24.w,
@@ -676,35 +637,6 @@ class _PayStubsCameraViewState extends State<PayStubsCameraView>
                   ),
                 ),
               ),
-
-              // // Gallery icon
-              // Positioned(
-              //   bottom: 45.h,
-              //   left: 24.w,
-              //   child: InkWell(
-              //     onTap: onGalleryIconTap,
-              //     child: SvgPicture.asset(
-              //       ImagePath.galleryIcon,
-              //       width: 32.w,
-              //       height: 32.h,
-              //     ),
-              //   ),
-              // ),
-
-              // // File/PDF picker icon added
-              // Positioned(
-              //   bottom: 45.h,
-              //   right: 24.w,
-              //   child: InkWell(
-              //     onTap: onFilePickerTap,
-              //     child: SvgPicture.asset(
-              //       ImagePath.pdfIcon2,
-              //       width: 32.w,
-              //       height: 32.h,
-              //     ),
-              //   ),
-              // ),
-              // // Capture button
               Align(
                 alignment: Alignment.bottomCenter,
                 child: GestureDetector(

@@ -6,10 +6,13 @@ import 'package:revun/models/me_model.dart';
 import '../../app_pages/auth/model/auth_data_response_model.dart';
 import '../../app_pages/auth/model/request_models/create_password_model.dart';
 import '../../app_pages/auth/model/request_models/email_password_model.dart';
+import '../../app_pages/auth/model/request_models/magic_link_request_model.dart';
+import '../../app_pages/auth/model/request_models/magic_link_verify_model.dart';
 import '../../app_pages/auth/model/request_models/send_otp_model.dart';
 import '../../app_pages/auth/model/request_models/signup_model.dart';
 import '../../app_pages/auth/model/request_models/social_login_model.dart';
 import '../../app_pages/auth/model/request_models/verify_otp_model.dart';
+import '../../app_pages/auth/model/create_user_response_model.dart';
 import '../../app_pages/auth/model/send_otp_response_model.dart';
 import '../../app_pages/auth/model/signup_response_model.dart';
 import '../../models/toggle_notification_model.dart';
@@ -75,7 +78,8 @@ class AuthServices {
   static Future<AuthDataResponseModel?> socialLogin(
     SocialLoginModel model,
   ) async {
-    var data = await BaseService().post(ApiUrl.socialLoginUrl, data: model);
+    var data =
+        await BaseService().post(ApiUrl.socialLoginUrl, data: model.toJson());
     if (data != null) {
       return AuthDataResponseModel.fromJson(data);
     }
@@ -105,7 +109,43 @@ class AuthServices {
     try {
       var data = await BaseService().post(
         ApiUrl.emailPasswordLoginUrl,
-        data: model,
+        data: model.toJson(),
+        isShowMessage: false,
+      );
+      if (data != null) {
+        return AuthDataResponseModel.fromJson(data);
+      }
+      return null;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  static Future<AuthDataResponseModel?> magicLinkRequest(
+    MagicLinkRequestModel model,
+  ) async {
+    try {
+      var data = await BaseService().post(
+        ApiUrl.magicLinkRequestUrl,
+        data: model.toJson(),
+        isShowMessage: false,
+      );
+      if (data != null) {
+        return AuthDataResponseModel.fromJson(data);
+      }
+      return null;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  static Future<AuthDataResponseModel?> magicLinkVerify(
+    MagicLinkVerifyModel model,
+  ) async {
+    try {
+      var data = await BaseService().post(
+        ApiUrl.magicLinkVerifyUrl,
+        data: model.toJson(),
         isShowMessage: false,
       );
       if (data != null) {
@@ -132,15 +172,18 @@ class AuthServices {
     }
   }
 
-  static Future<Map<String, dynamic>?> updateTrrebAgreement() async {
+  static Future<CreateUserResponseModel?> createUser(SignUpModel model) async {
     try {
-      return await BaseService().patch(
-        ApiUrl.updateProfileUrl,
-        data: {'trreb_agreement': true},
-        isShowMessage: false,
+      var data = await BaseService().post(
+        ApiUrl.createUserUrl,
+        data: model.toJson(),
       );
-    } catch (_) {
+      if (data != null) {
+        return CreateUserResponseModel.fromJson(data);
+      }
       return null;
+    } catch (e) {
+      rethrow;
     }
   }
 
@@ -216,36 +259,6 @@ class AuthServices {
     } catch (e) {
       print('Error compressing image: $e');
       return imageFile; // Fallback to original if compression fails
-    }
-  }
-
-  /// Fetch a previously uploaded jobseeker resume by its id. The response
-  /// contains `data.parsed_data` with the auto-fill fields.
-  static Future<Map<String, dynamic>?> getJobseekerResume(String resumeId) async {
-    try {
-      return await BaseService().get('${ApiUrl.jobseekerResumeUrl}/$resumeId');
-    } catch (e) {
-      print('Error fetching jobseeker resume: $e');
-      return null;
-    }
-  }
-
-  /// Submit/apply the jobseeker resume by id with the finalized payload
-  /// (first_name, last_name, email, phone, country_code, work_experience,
-  /// education).
-  static Future<Map<String, dynamic>?> applyJobseekerResume(
-    String resumeId,
-    Map<String, dynamic> body,
-  ) async {
-    try {
-      return await BaseService().post(
-        '${ApiUrl.jobseekerResumeUrl}/$resumeId/apply',
-        data: body,
-        isShowMessage: false,
-      );
-    } catch (e) {
-      print('Error applying jobseeker resume: $e');
-      return null;
     }
   }
 

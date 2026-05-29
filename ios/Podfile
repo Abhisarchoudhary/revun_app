@@ -61,4 +61,31 @@ post_install do |installer|
     end
 
   end
+
+  # Patch stream_webrtc_flutter for simulator crash.
+  # StreamWebRTC framework's [RTCVideoCodecInfo initWithNativeSdpVideoFormat:] crashes on x86_64 sim
+  # (NSDictionary rejects nil). @try/@catch can't catch — C++ frames between are noexcept, terminate on unwind.
+  # Fix: skip [super supportedCodecs] entirely on simulator. Return empty codec list. Video calls disabled on sim.
+  webrtc_glob = File.join(Dir.home, '.pub-cache/hosted/pub.dev/stream_webrtc_flutter-*/ios/stream_webrtc_flutter/Sources/stream_webrtc_flutter/FlutterWebRTCPlugin.m')
+  Dir.glob(webrtc_glob).each do |webrtc_file|
+    content = File.read(webrtc_file)
+    next if content.include?('SIM_CODEC_GUARD: skip')
+
+    replacement_for = lambda do |klass|
+      "@implementation #{klass}\n- (NSArray<RTC_OBJC_TYPE(RTCVideoCodecInfo) *>*)supportedCodecs {\n#if TARGET_OS_SIMULATOR // SIM_CODEC_GUARD: skip [super supportedCodecs] to avoid framework crash on x86_64 sim\n  NSLog(@\"[Sim] #{klass} supportedCodecs bypassed, returning empty\");\n  return @[];\n#else\n  NSArray<RTC_OBJC_TYPE(RTCVideoCodecInfo)*>* codecs = [super supportedCodecs];\n  return motifyH264ProfileLevelId(codecs);\n#endif\n}\n@end"
+    end
+
+    patched = content
+    ['VideoEncoderFactory', 'VideoDecoderFactory', 'VideoEncoderFactorySimulcast'].each do |klass|
+      pattern = /@implementation #{klass}\s*\n- \(NSArray<RTC_OBJC_TYPE\(RTCVideoCodecInfo\) \*>\*\)supportedCodecs \{\s*\n\s*NSArray<RTC_OBJC_TYPE\(RTCVideoCodecInfo\)\*>\* codecs = \[super supportedCodecs\];\s*\n\s*return motifyH264ProfileLevelId\(codecs\);\s*\n\}\s*\n@end/m
+      patched = patched.sub(pattern, replacement_for.call(klass))
+    end
+
+    if patched != content
+      File.write(webrtc_file, patched)
+      puts "[podfile] Patched stream_webrtc_flutter supportedCodecs for iOS simulator: #{webrtc_file}"
+    else
+      puts "[podfile] NOTE: stream_webrtc_flutter already patched or regex needs update — #{webrtc_file}"
+    end
+  end
 end

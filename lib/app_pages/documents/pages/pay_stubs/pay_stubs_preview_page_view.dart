@@ -7,7 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/government/government_image_editor_view.dart';
-import 'package:revun/app_pages/documents/pages/pay_stubs/pay_stubs_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
@@ -46,9 +47,11 @@ class _PayStubsPreviewPageViewState extends State<PayStubsPreviewPageView> {
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return PayStubsCameraView(
-                    payStubsDocs: payStubsDocs,
-                    index: index,
+                  return DocumentCameraView(
+                    config: DocumentCaptureConfig.payStub(
+                      payStubsDocs,
+                      index,
+                    ),
                   );
                 },
               ),

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/api/api_service/auth_services.dart';
-import 'package:revun/app_pages/auth/model/request_models/create_password_model.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -26,7 +24,6 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
   late final TextEditingController _confirmPasswordController;
   final ValueNotifier<String> _password = ValueNotifier('');
   final ValueNotifier<String> _confirmPassword = ValueNotifier('');
-  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
 
   final FocusNode _passwordFocusNode = FocusNode();
   final FocusNode _confirmPasswordFocusNode = FocusNode();
@@ -56,7 +53,6 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
     _confirmPasswordController.dispose();
     _password.dispose();
     _confirmPassword.dispose();
-    _isLoading.dispose();
     _passwordFocusNode.removeListener(_updateKeyboardVisibility);
     _confirmPasswordFocusNode.removeListener(_updateKeyboardVisibility);
     _passwordFocusNode.dispose();
@@ -86,32 +82,15 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
         _hasLowercase(pw);
   }
 
-  Future<void> _onNext() async {
+  void _onNext() {
     final pw = _password.value;
     final cpw = _confirmPassword.value;
     if (!_allRulesPass(pw) || pw != cpw) return;
-    if (_isLoading.value) return;
 
-    _isLoading.value = true;
-    try {
-      final response = await AuthServices.createPassword(
-        CreatePasswordModel(password: pw, confirmPassword: cpw),
-      );
-
-      if (!mounted) return;
-      if (response?.status != true) return;
-
-      if (widget.flow == 'manual') {
-        Navigator.pushNamed(
-          context,
-          AppRoutes.manualPersonalDetails,
-          arguments: {'email': widget.email},
-        );
-      } else {
-        Navigator.pushNamed(context, AppRoutes.resumePersonalDetails);
-      }
-    } finally {
-      if (mounted) _isLoading.value = false;
+    if (widget.flow == 'manual') {
+      Navigator.pushNamed(context, AppRoutes.manualPersonalDetails, arguments: {'email': widget.email});
+    } else {
+      Navigator.pushNamed(context, AppRoutes.resumePersonalDetails);
     }
   }
 
@@ -289,50 +268,32 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
         return ValueListenableBuilder<String>(
           valueListenable: _confirmPassword,
           builder: (_, cpw, __) {
-            return ValueListenableBuilder<bool>(
-              valueListenable: _isLoading,
-              builder: (_, isLoading, __) {
-                final enabled =
-                    _allRulesPass(pw) && pw == cpw && pw.isNotEmpty && !isLoading;
+            final enabled = _allRulesPass(pw) && pw == cpw && pw.isNotEmpty;
 
-                return Container(
-                  padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
-                  color: Colors.white,
-                  child: GestureDetector(
-                    onTap: enabled ? _onNext : null,
-                    child: Container(
-                      width: double.infinity,
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        color: enabled
+            return Container(
+              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+              color: Colors.white,
+              child: GestureDetector(
+                onTap: enabled ? _onNext : null,
+                child: Container(
+                  width: double.infinity,
+                  height: 50.h,
+                  decoration: BoxDecoration(
+                    color:
+                        enabled
                             ? AppColors.newPrimaryColor
                             : AppColors.disableButtonColor,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      alignment: Alignment.center,
-                      child: isLoading
-                          ? SizedBox(
-                              width: 20.w,
-                              height: 20.w,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  Colors.white,
-                                ),
-                              ),
-                            )
-                          : Text(
-                              'Next',
-                              style: AppTextStyleSU.semiBold18(
-                                enabled
-                                    ? Colors.white
-                                    : AppColors.disableButtonTextColor,
-                              ),
-                            ),
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    'Next',
+                    style: AppTextStyleSU.semiBold18(
+                      enabled ? Colors.white : AppColors.disableButtonTextColor,
                     ),
                   ),
-                );
-              },
+                ),
+              ),
             );
           },
         );

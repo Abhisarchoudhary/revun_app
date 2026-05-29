@@ -101,10 +101,11 @@ class SocialAuthService {
           ? await _auth.signInWithPopup(appleProvider)
           : await _auth.signInWithProvider(appleProvider);
 
-      final idToken = await userCredential.user?.getIdToken();
+      final oauthCred = userCredential.credential;
       return SocialAuthResult(
         userCredential: userCredential,
-        idToken: idToken,
+        idToken: oauthCred is OAuthCredential ? oauthCred.idToken : null,
+        accessToken: oauthCred is OAuthCredential ? oauthCred.accessToken : null,
       );
     } on FirebaseAuthException catch (e) {
       _showErrorToast(e.message ?? "Apple sign-in failed");
@@ -122,11 +123,14 @@ class SocialAuthService {
       print('signInWithFacebook ${result.status}');
 
       if (result.status == LoginStatus.success) {
-        final OAuthCredential credential = FacebookAuthProvider.credential(result.accessToken!.tokenString);
+        final fbAccessToken = result.accessToken!.tokenString;
+        final OAuthCredential credential =
+            FacebookAuthProvider.credential(fbAccessToken);
         final userCredential = await _auth.signInWithCredential(credential);
         return SocialAuthResult(
           userCredential: userCredential,
-          accessToken: result.accessToken?.tokenString,
+          idToken: null,
+          accessToken: fbAccessToken,
         );
       } else if (result.status == LoginStatus.cancelled) {
         _showErrorToast("Facebook sign-in cancelled");

@@ -6,9 +6,11 @@ import 'dart:convert';
 
 import 'package:revun/utils/constants.dart';
 
-TourDetailsModel tourDetailsModelFromJson(String str) => TourDetailsModel.fromJson(json.decode(str));
+TourDetailsModel tourDetailsModelFromJson(String str) =>
+    TourDetailsModel.fromJson(json.decode(str));
 
-String tourDetailsModelToJson(TourDetailsModel data) => json.encode(data.toJson());
+String tourDetailsModelToJson(TourDetailsModel data) =>
+    json.encode(data.toJson());
 
 class TourDetailsModel {
   int? statusCode;
@@ -16,14 +18,11 @@ class TourDetailsModel {
   String? message;
   TourDetailsData? data;
 
-  TourDetailsModel({
-    this.statusCode,
-    this.success,
-    this.message,
-    this.data,
-  });
+  TourDetailsModel({this.statusCode, this.success, this.message, this.data});
 
-  factory TourDetailsModel.fromJson(Map<String, dynamic> json) => TourDetailsModel(
+  factory TourDetailsModel.fromJson(
+    Map<String, dynamic> json,
+  ) => TourDetailsModel(
     statusCode: json["statusCode"],
     success: json["success"],
     message: json["message"],
@@ -58,10 +57,13 @@ class TourDetailsData {
   String? type;
   Agent? agent;
 
+  String? verificationCode;
+  bool? hasAgentArrived;
+
   PropertyScheduleStatus get propertyScheduleStatus {
     switch (status?.toLowerCase()) {
       case 'pending':
-      // Check if date is in the past or less than 4 hours away
+        // Check if date is in the past or less than 4 hours away
         if (date != null) {
           final DateTime now = DateTime.now();
           final Duration timeDifference = date!.difference(now);
@@ -74,6 +76,8 @@ class TourDetailsData {
         return PropertyScheduleStatus.pending;
       case 'confirmed':
         return PropertyScheduleStatus.confirmed;
+      case 'started':
+        return PropertyScheduleStatus.started;
       case 'completed':
         return PropertyScheduleStatus.completed;
       case 'cancelled':
@@ -102,27 +106,41 @@ class TourDetailsData {
     this.tenant,
     this.type,
     this.agent,
+    this.verificationCode,
+    this.hasAgentArrived,
   });
 
-  factory TourDetailsData.fromJson(Map<String, dynamic> json) => TourDetailsData(
+  factory TourDetailsData.fromJson(
+    Map<String, dynamic> json,
+  ) => TourDetailsData(
     id: json["id"],
     propertyId: json["property_id"],
     tenantId: json["tenant_id"],
     agentId: json["agent_id"],
     date: json["date"] == null ? null : DateTime.parse(json["date"]),
-    moveInDate: json["move_in_date"] == null ? null : DateTime.parse(json["move_in_date"]),
+    moveInDate:
+        json["move_in_date"] == null
+            ? null
+            : DateTime.parse(json["move_in_date"]),
     monthlyIncome: json["monthly_income"],
     creditScore: json["credit_score"],
     sourceOfIncome: json["source_of_income"],
     occupation: json["occupation"],
     status: json["status"],
     typeOfTour: json["type_of_tour"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    property: json["property"] == null ? null : TourDetailProperty.fromJson(json["property"]),
+    createdAt:
+        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+    updatedAt:
+        json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    property:
+        json["property"] == null
+            ? null
+            : TourDetailProperty.fromJson(json["property"]),
     tenant: json["tenant"] == null ? null : Tenant.fromJson(json["tenant"]),
     type: json["type"],
     agent: json["agent"] == null ? null : Agent.fromJson(json["agent"]),
+    verificationCode: json["verification_code"],
+    hasAgentArrived: json["has_agent_arrived"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -144,6 +162,8 @@ class TourDetailsData {
     "tenant": tenant?.toJson(),
     "type": type,
     "agent": agent?.toJson(),
+    "verification_code": verificationCode,
+    "has_agent_arrived": hasAgentArrived,
   };
 }
 
@@ -154,13 +174,7 @@ class Agent {
   dynamic phoneNumber;
   String? profilePhoto;
 
-  Agent({
-    this.id,
-    this.name,
-    this.email,
-    this.phoneNumber,
-    this.profilePhoto,
-  });
+  Agent({this.id, this.name, this.email, this.phoneNumber, this.profilePhoto});
 
   factory Agent.fromJson(Map<String, dynamic> json) => Agent(
     id: json["id"],
@@ -196,14 +210,15 @@ class TourDetailProperty {
     this.longitude,
   });
 
-  factory TourDetailProperty.fromJson(Map<String, dynamic> json) => TourDetailProperty(
-    id: json["id"],
-    address: json["address"],
-    city: json["city"],
-    thumbnailUrl: json["thumbnail_url"],
-    latitude: json["latitude"],
-    longitude: json["longitude"],
-  );
+  factory TourDetailProperty.fromJson(Map<String, dynamic> json) =>
+      TourDetailProperty(
+        id: json["id"],
+        address: json["address"],
+        city: json["city"],
+        thumbnailUrl: json["thumbnail_url"],
+        latitude: json["latitude"],
+        longitude: json["longitude"],
+      );
 
   Map<String, dynamic> toJson() => {
     "id": id,

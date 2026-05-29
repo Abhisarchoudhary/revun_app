@@ -10,11 +10,13 @@ class HavePetWidget extends StatefulWidget {
 }
 
 class _HavePetWidgetState extends State<HavePetWidget> {
+  final TextEditingController petNameController = TextEditingController();
   final TextEditingController petBreedController = TextEditingController();
   final TextEditingController petWeightController = TextEditingController();
   final TextEditingController petOtherTypeController = TextEditingController();
 
   // Add FocusNodes for text fields
+  final FocusNode petNameFocusNode = FocusNode();
   final FocusNode petBreedFocusNode = FocusNode();
   final FocusNode petWeightFocusNode = FocusNode();
   final FocusNode petOtherTypeFocusNode = FocusNode();
@@ -25,6 +27,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.onFocusNodesReady?.call([
+        petNameFocusNode,
         petBreedFocusNode,
         petOtherTypeFocusNode,
         petWeightFocusNode,
@@ -34,6 +37,15 @@ class _HavePetWidgetState extends State<HavePetWidget> {
 
   // Add controller synchronization method
   void _syncControllersWithState(PetsState state) {
+    // Sync name controller
+    if (state.petName == null || state.petName!.isEmpty) {
+      if (petNameController.text.isNotEmpty) {
+        petNameController.clear();
+      }
+    } else if (state.petName != petNameController.text) {
+      petNameController.text = state.petName!;
+    }
+
     // Sync breed controller
     if (state.petBreed == null || state.petBreed!.isEmpty) {
       if (petBreedController.text.isNotEmpty) {
@@ -64,11 +76,13 @@ class _HavePetWidgetState extends State<HavePetWidget> {
 
   @override
   void dispose() {
+    petNameController.dispose();
     petBreedController.dispose();
     petWeightController.dispose();
     petOtherTypeController.dispose();
 
     // Dispose FocusNodes
+    petNameFocusNode.dispose();
     petBreedFocusNode.dispose();
     petWeightFocusNode.dispose();
     petOtherTypeFocusNode.dispose();
@@ -174,13 +188,9 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                   },
                   onChanged: (value) {
                     context.read<PetsCubit>().selectPetType(value);
-                    // After selecting pet type, move focus to appropriate field
-                    if (value == PetType.other) {
-                      FocusScope.of(
-                        context,
-                      ).requestFocus(petOtherTypeFocusNode);
-                    } else if (value != null) {
-                      FocusScope.of(context).requestFocus(petBreedFocusNode);
+                    // After selecting pet type, move focus to the name field
+                    if (value != null) {
+                      FocusScope.of(context).requestFocus(petNameFocusNode);
                     }
                   },
                   buttonStyleData: const ButtonStyleData(
@@ -209,13 +219,27 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                 state.petType == PetType.bird ||
                 state.petType == PetType.snake ||
                 state.petType == PetType.other) ...[
+              24.verticalSpace,
+              MyAccountTextField(
+                hasError: state.petNameError?.isError == true,
+                labelText: "Name",
+                labelTextSize: 16.sp,
+                controller: petNameController,
+                focusNode: petNameFocusNode,
+                textInputAction: TextInputAction.next,
+                onSubmitted: (_) {
+                  if (state.petType == PetType.other) {
+                    FocusScope.of(context).requestFocus(petOtherTypeFocusNode);
+                  } else {
+                    FocusScope.of(context).requestFocus(petBreedFocusNode);
+                  }
+                },
+                onChanged: (value) {
+                  context.read<PetsCubit>().updatePetName(value);
+                },
+              ),
               if (state.petType != PetType.other) ...[
                 24.verticalSpace,
-                // Text(
-                //   "Breed / Type",
-                //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                // ),
-                // 12.verticalSpace,
                 MyAccountTextField(
                   hasError: state.petBreedError?.isError == true,
                   labelText: "Breed / Type",
@@ -234,11 +258,6 @@ class _HavePetWidgetState extends State<HavePetWidget> {
               ],
               if (state.petType == PetType.other) ...[
                 24.verticalSpace,
-                // Text(
-                //   "Animal Description",
-                //   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                // ),
-                // 12.verticalSpace,
                 MyAccountTextField(
                   labelTextSize: 16.sp,
                   hasError: state.petOtherTypeError?.isError == true,

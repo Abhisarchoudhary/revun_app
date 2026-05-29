@@ -15,31 +15,36 @@ import 'package:revun/utils/svg_icon.dart';
 
 class SourceOfIncomeSelectionPage extends StatefulWidget {
   final List<SourceOfIncomeModel> sourceOfIncomeList;
-  const SourceOfIncomeSelectionPage({super.key, required this.sourceOfIncomeList});
+  const SourceOfIncomeSelectionPage({
+    super.key,
+    required this.sourceOfIncomeList,
+  });
 
   @override
-  State<SourceOfIncomeSelectionPage> createState() => _SourceOfIncomeSelectionPageState();
+  State<SourceOfIncomeSelectionPage> createState() =>
+      _SourceOfIncomeSelectionPageState();
 }
 
-class _SourceOfIncomeSelectionPageState extends State<SourceOfIncomeSelectionPage> {
+class _SourceOfIncomeSelectionPageState
+    extends State<SourceOfIncomeSelectionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Source of Income",
-        actions: [
-          SvgIcon(assetPath: ImagePath.deleteIcon),
-          16.horizontalSpace
-        ],
+        title: "Source of ",
+        actions: [SvgIcon(assetPath: ImagePath.deleteIcon), 16.horizontalSpace],
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 42),
-        child: AppCommonButton(text: "Save & Next", onPressed: () {
-          NavigationService.navigateTo(
-            AppRoutes.inviteTenantView,
-            arguments: true,
-          );
-        },),
+        child: AppCommonButton(
+          text: "Save & Next",
+          onPressed: () {
+            NavigationService.navigateTo(
+              AppRoutes.inviteTenantView,
+              arguments: true,
+            );
+          },
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -59,22 +64,36 @@ class _SourceOfIncomeSelectionPageState extends State<SourceOfIncomeSelectionPag
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Text(widget.sourceOfIncomeList[index].occupation??'',style: AppTextStyleSU.semiBold16(AppColors.primaryText),),
+                            Text(
+                              widget.sourceOfIncomeList[index].occupation ?? '',
+                              style: AppTextStyleSU.semiBold16(
+                                AppColors.primaryText,
+                              ),
+                            ),
                             8.verticalSpace,
-                            Text(widget.sourceOfIncomeList[index].sourceOfIncome??'',style: AppTextStyleSU.regular16(AppColors.subTextColor),)
+                            Text(
+                              widget.sourceOfIncomeList[index].sourceOfIncome ??
+                                  '',
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      SvgIcon(assetPath: ImagePath.rightArrow,height: 13.33.h,width: 6.67.w,),
+                      SvgIcon(
+                        assetPath: ImagePath.rightArrow,
+                        height: 13.33.h,
+                        width: 6.67.w,
+                      ),
                       8.horizontalSpace,
                     ],
                   );
-              },),
+                },
+              ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Center(
                 child: AppCommonButtonContainer(
                   onPressed: () {
@@ -85,9 +104,7 @@ class _SourceOfIncomeSelectionPageState extends State<SourceOfIncomeSelectionPag
                   width: 211.w,
                   height: 40.h,
                   borderWidth: 1.5,
-                  fontStyle: AppTextStyleSU.semiBold14(
-                    AppColors.primaryColor,
-                  ),
+                  fontStyle: AppTextStyleSU.semiBold14(AppColors.primaryColor),
                   borderColor: AppColors.primaryColor,
                   textColor: AppColors.primaryColor,
                   backgroundColor: AppColors.textWhiteColor,

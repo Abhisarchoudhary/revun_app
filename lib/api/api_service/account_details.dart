@@ -17,25 +17,6 @@ import '../../models/account_details/refereance_model.dart';
 import '../../models/account_details/vehicle_model.dart';
 
 class AccountDetailsService {
-  /// Generic helper for POSTs to `/api/v2/account-information` used by the
-  /// resume signup flow. Pass the full request body (must include `type` and
-  /// `data`). Returns the raw decoded JSON map.
-  static Future<Map<String, dynamic>?> postAccountInfo(
-    Map<String, dynamic> body, {
-    bool isShowMessage = true,
-  }) async {
-    try {
-      return await BaseService().post(
-        ApiUrl.getAccountDetails,
-        data: body,
-        isShowMessage: isShowMessage,
-      );
-    } catch (e) {
-      log('Error posting account-information: $e');
-      return null;
-    }
-  }
-
   static Future<GetAllAccountDeatils?> getAccountDetails(
     PersonalInformationStep1Model model,
   ) async {

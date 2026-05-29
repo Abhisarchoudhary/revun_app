@@ -8,7 +8,6 @@ class VerifyOTPModel {
   final String? deviceId;
   final String? deviceName;
   final String? deviceType;
-  final String? role;
 
   VerifyOTPModel({
     this.countryCode,
@@ -20,7 +19,6 @@ class VerifyOTPModel {
     this.deviceId,
     this.deviceName,
     this.deviceType,
-    this.role,
   });
 
   Map<String, dynamic> toJson() {
@@ -47,9 +45,6 @@ class VerifyOTPModel {
     }
     if (deviceType != null && deviceType!.isNotEmpty) {
       json["device_type"] = deviceType;
-    }
-    if (role != null && role!.isNotEmpty) {
-      json["role"] = role;
     }
     return json;
   }

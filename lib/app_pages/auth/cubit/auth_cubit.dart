@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/auth/model/request_models/email_password_model.dart';
+import 'package:revun/app_pages/auth/model/request_models/magic_link_request_model.dart';
+import 'package:revun/app_pages/auth/model/request_models/magic_link_verify_model.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -38,7 +40,7 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(signUpModel: model));
   }
 
-  Future<ApiResult> signUpAuthApiCall() async {
+  Future<ApiResult> signUpApiCall() async {
     emit(state.copyWith(phoneErrorText: null, isLoading: true));
 
     try {
@@ -51,57 +53,8 @@ class AuthCubit extends Cubit<AuthState> {
         platform: Platform.isAndroid ? 'android' : 'ios',
         phoneNumber: formatPhoneNumber(state.phoneNumber),
         deviceToken: state.fcmToken,
-        termsAccepted: state.toggleAgreement,
-      );
-
-      final response = await AuthServices.signUp(model);
-      debugPrint("SignUp /auth/complete-onboarding Response----- ${response?.message}");
-
-      if (response?.status == true) {
-        final localToken = response?.data?.accessToken;
-        if (localToken != null && localToken.isNotEmpty) {
-          token = localToken;
-          PreferencesManager.saveAccessToken(localToken);
-        }
-        emit(state.copyWith(isLoading: false));
-        return ApiResult(success: true, message: response!.message ?? '');
-      } else {
-        emit(
-          state.copyWith(phoneErrorText: response?.message, isLoading: false),
-        );
-        return ApiResult(
-          success: false,
-          message: response?.message ?? 'Signup failed',
-        );
-      }
-    } catch (e) {
-      debugPrint("e----- ${e.toString()}");
-      emit(
-        state.copyWith(
-          phoneErrorText: 'Something went wrong. Please try again.',
-          isLoading: false,
-        ),
-      );
-      return ApiResult(
-        success: false,
-        message: 'Something went wrong. Please try again.',
-      );
-    }
-  }
-
-  Future<ApiResult> signUpApiCall() async {
-    emit(state.copyWith(phoneErrorText: null, isLoading: true));
-
-    try {
-      final model = SignUpModel(
-        firstName: state.firstName,
-        lastName: state.lastName,
-        email: state.email,
-        countryCode: state.countryCode,
-        platform: Platform.isAndroid ? 'android' : 'ios',
-        phoneNumber: formatPhoneNumber(state.phoneNumber),
-        deviceToken: state.fcmToken,
-        termsAccepted: state.toggleAgreement,
+        termsAccepted: true,
+        preferredLanguage: PreferencesManager.getPreferredLanguage() ?? 'en',
       );
 
       debugPrint("Response state.firstName----- ${state.firstName}");
@@ -255,8 +208,6 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final device = await getDeviceInfo();
       final isEmail = type == 'email';
-      final role =
-          (PreferencesManager.getString("userRole") ?? 'tenant').toUpperCase();
       final model = VerifyOTPModel(
         otp: state.otp,
         type: type,
@@ -267,7 +218,6 @@ class AuthCubit extends Cubit<AuthState> {
         deviceId: device.deviceId,
         deviceName: device.deviceName,
         deviceType: device.deviceType,
-        role: role,
       );
 
       AuthDataResponseModel? authDataResponseModel =
@@ -455,9 +405,13 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(isLoading: true, errorText: null));
 
     try {
+      final device = await getDeviceInfo();
       final model = EmailPasswordModel(
         password: state.password,
         email: state.email,
+        deviceId: device.deviceId,
+        deviceName: device.deviceName,
+        deviceType: device.deviceType,
       );
 
       final response = await AuthServices.emailPasswordLogin(model);
@@ -485,6 +439,73 @@ class AuthCubit extends Cubit<AuthState> {
     } catch (e) {
       debugPrint("e----- ${e.toString()}");
       emit(state.copyWith(isLoading: false, errorText: e.toString()));
+      return null;
+    }
+  }
+
+  Future<ApiResult> magicLinkRequestApiCall({String role = 'TENANT'}) async {
+    emit(state.copyWith(isLoading: true, errorText: null));
+    try {
+      final model = MagicLinkRequestModel(email: state.email, role: role);
+      final response = await AuthServices.magicLinkRequest(model);
+      debugPrint("magicLinkRequest response----- ${response?.message}");
+
+      if (response?.status == true) {
+        emit(state.copyWith(isLoading: false));
+        return ApiResult(success: true, message: response?.message ?? '');
+      } else {
+        emit(state.copyWith(isLoading: false, errorText: response?.message));
+        return ApiResult(success: false, message: response?.message ?? '');
+      }
+    } catch (e) {
+      debugPrint("magicLinkRequest e----- ${e.toString()}");
+      emit(
+        state.copyWith(
+          isLoading: false,
+          errorText: 'Something went wrong. Please try again.',
+        ),
+      );
+      return ApiResult(
+        success: false,
+        message: 'Something went wrong. Please try again.',
+      );
+    }
+  }
+
+  Future<AuthDataResponseModel?> magicLinkVerifyApiCall(String magicToken) async {
+    emit(state.copyWith(isLoading: true, errorText: null));
+    try {
+      final device = await getDeviceInfo();
+      final model = MagicLinkVerifyModel(
+        token: magicToken,
+        deviceId: device.deviceId,
+        deviceName: device.deviceName,
+        deviceType: device.deviceType,
+      );
+
+      final response = await AuthServices.magicLinkVerify(model);
+      debugPrint("magicLinkVerify response----- ${response?.message}");
+
+      if (response?.status == true) {
+        final localToken = response?.data?.accessToken;
+        if (localToken != null && localToken.isNotEmpty) {
+          token = localToken;
+          PreferencesManager.saveAccessToken(localToken);
+        }
+        emit(state.copyWith(isLoading: false));
+        return response;
+      } else {
+        emit(state.copyWith(isLoading: false, errorText: response?.message));
+        return null;
+      }
+    } catch (e) {
+      debugPrint("magicLinkVerify e----- ${e.toString()}");
+      emit(
+        state.copyWith(
+          isLoading: false,
+          errorText: 'Something went wrong. Please try again.',
+        ),
+      );
       return null;
     }
   }

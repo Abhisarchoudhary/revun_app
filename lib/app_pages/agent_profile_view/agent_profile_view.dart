@@ -10,13 +10,13 @@ import 'package:revun/app_pages/photos_and_videos/photo_details_view.dart';
 import 'package:revun/app_pages/property_details/owner_properties_page.dart';
 import 'package:revun/app_pages/property_details/video_details_view.dart';
 import 'package:revun/app_pages/property_details/widgets/review_dialog_widget.dart';
-import 'package:revun/routes/app_pages.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
-import 'package:revun/extensions/screen_dimensions.dart';
-import 'package:revun/theme/app_colors.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/routes/app_pages.dart';
+import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
@@ -942,8 +942,9 @@ class _AgentProfileScreenState extends State<AgentProfileScreen>
                         Navigator.of(context).pop();
                         final result = await Navigator.of(context).pushNamed(
                           AppRoutes.reportUserView,
-                          arguments: const ReportUserArgs(
+                          arguments: ReportUserArgs(
                             userName: _profiledUserName,
+                            agentId: widget.agentId,
                           ),
                         );
                         if (result == true && mounted) {

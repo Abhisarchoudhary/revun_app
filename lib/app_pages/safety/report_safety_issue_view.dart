@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
 import 'package:revun/app_pages/safety/widgets/safety_confirmation_sheet.dart';
+import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/models/tour_and_task/agent_report_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class ReportSafetyIssueView extends StatelessWidget {
-  const ReportSafetyIssueView({super.key});
+  final String? tourId;
+  final String? agentId;
+
+  const ReportSafetyIssueView({super.key, this.tourId, this.agentId});
 
   static const List<String> _reportItems = [
     "Report a serious incident during meet",
@@ -88,11 +94,31 @@ class ReportSafetyIssueView extends StatelessWidget {
     );
   }
 
+  Future<void> _onReportTap(BuildContext context, String reason) async {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black54,
+      builder: (_) => const AppLoader(),
+    );
+
+    await TourAndTaskServices.submitAgentReport(
+      AgentReportModel(
+        agentId: agentId ?? '',
+        tourId: tourId ?? '',
+        type: "TOUR",
+        reason: reason,
+      ),
+    );
+
+    if (!context.mounted) return;
+    Navigator.of(context, rootNavigator: true).pop();
+    SafetyConfirmationSheet.showSafetyConfirmationSheet(context);
+  }
+
   Widget _buildReportItem(BuildContext context, String text) {
     return GestureDetector(
-      onTap: () {
-        SafetyConfirmationSheet.showSafetyConfirmationSheet(context);
-      },
+      onTap: () => _onReportTap(context, text),
       child: Container(
         height: 40.h,
         color: Colors.transparent,
