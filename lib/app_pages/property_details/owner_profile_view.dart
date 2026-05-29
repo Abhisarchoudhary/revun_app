@@ -939,6 +939,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                           AppRoutes.reportUserView,
                           arguments: ReportUserArgs(
                             userName: _profiledUserName,
+                            agentId: widget.ownerId,
                           ),
                         );
                         if (result == true && mounted) {

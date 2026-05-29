@@ -1,16 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/invite_to_tour/invite_chat_view.dart';
+import 'package:revun/api/api_service/tenant_services.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
 import 'package:revun/app_pages/invite_to_tour/scan_qr_view.dart';
 import 'package:revun/app_pages/invite_to_tour/widgets/search_result_item.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class FindExistingUserView extends StatefulWidget {
-  const FindExistingUserView({super.key});
+  final String? tourId;
+
+  const FindExistingUserView({super.key, this.tourId});
 
   @override
   State<FindExistingUserView> createState() => _FindExistingUserViewState();
@@ -19,28 +26,78 @@ class FindExistingUserView extends StatefulWidget {
 class _FindExistingUserViewState extends State<FindExistingUserView> {
   final _searchController = TextEditingController();
   bool _hasSearched = false;
+  bool _isSearching = false;
+  String? _invitingTenantId;
+  Timer? _debounce;
+  int _requestSeq = 0;
 
-  // Mock search results - will be replaced with API integration
-  final List<Map<String, dynamic>> _searchResults = [];
+  List<TenantSearchItem> _searchResults = [];
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
 
   void _onSearch(String query) {
-    setState(() {
-      _hasSearched = query.isNotEmpty;
-      // Mock: simulate a found user when typing
-      if (query.length > 3) {
-        _searchResults
-          ..clear()
-          ..add({'name': 'Ami T', 'isVerified': true});
-      } else {
-        _searchResults.clear();
-      }
+    _debounce?.cancel();
+    final trimmed = query.trim();
+    if (trimmed.length < 3) {
+      setState(() {
+        _hasSearched = trimmed.isNotEmpty;
+        _searchResults = [];
+        _isSearching = false;
+      });
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 400), () {
+      _runSearch(trimmed);
     });
+  }
+
+  Future<void> _runSearch(String query) async {
+    final seq = ++_requestSeq;
+    setState(() {
+      _hasSearched = true;
+      _isSearching = true;
+    });
+    final response = await TenantServices.searchTenants(query);
+    if (!mounted || seq != _requestSeq) return;
+    setState(() {
+      _isSearching = false;
+      _searchResults = response?.tenants ?? [];
+    });
+  }
+
+  Future<void> _onInviteTap(TenantSearchItem tenant) async {
+    final tourId = widget.tourId;
+    if (tourId == null || tourId.isEmpty) {
+      ShowAppMessage.showToast(
+        'Missing tour reference. Please go back and retry.',
+        type: ToastType.error,
+      );
+      return;
+    }
+    if (_invitingTenantId != null) return;
+
+    setState(() => _invitingTenantId = tenant.id);
+    try {
+      final ok = await TourAndTaskServices.inviteGuestToTour(
+        tourId: tourId,
+        guestId: tenant.id,
+      );
+      if (!mounted) return;
+      if (ok) {
+        ShowAppMessage.showToast(
+          '${tenant.displayName} invited to tour.',
+          type: ToastType.success,
+        );
+        Navigator.pop(context, true);
+      }
+    } finally {
+      if (mounted) setState(() => _invitingTenantId = null);
+    }
   }
 
   @override
@@ -75,13 +132,33 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
               focusedColor: AppColors.fieldBorderColor,
             ),
             24.verticalSpace,
-            (_hasSearched && _searchResults.isNotEmpty)
-                ? _buildSearchResults()
-                : _buildQrCodeOption(),
+            _buildResultsArea(),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildResultsArea() {
+    if (_isSearching) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 24.h),
+        child: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (!_hasSearched) {
+      return _buildQrCodeOption();
+    }
+    if (_searchResults.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 16.h),
+        child: Text(
+          'No users found.',
+          style: AppTextStyleSU.regular16(AppColors.subTextColor),
+        ),
+      );
+    }
+    return _buildSearchResults();
   }
 
   Widget _buildQrCodeOption() {
@@ -118,19 +195,17 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
           style: AppTextStyleSU.regular16(AppColors.subTextColor),
         ),
         12.verticalSpace,
-        ..._searchResults.map((result) {
-          return SearchResultItem(
-            name: result['name'] as String,
-            isVerified: result['isVerified'] as bool? ?? false,
-            onInviteTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder:
-                      (_) => InviteChatView(userName: result['name'] as String),
-                ),
-              );
-            },
+        ..._searchResults.map((tenant) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: 8.h),
+            child: SearchResultItem(
+              name: tenant.displayName,
+              imageUrl: tenant.profilePhoto,
+              isVerified: tenant.isVerified,
+              onInviteTap: _invitingTenantId == null
+                  ? () => _onInviteTap(tenant)
+                  : null,
+            ),
           );
         }),
       ],

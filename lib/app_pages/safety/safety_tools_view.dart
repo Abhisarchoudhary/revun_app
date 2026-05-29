@@ -9,7 +9,10 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/navigation.dart';
 
 class SafetyToolsView extends StatefulWidget {
-  const SafetyToolsView({super.key});
+  final String? tourId;
+  final String? agentId;
+
+  const SafetyToolsView({super.key, this.tourId, this.agentId});
 
   @override
   State<SafetyToolsView> createState() => _SafetyToolsViewState();
@@ -166,7 +169,10 @@ class _SafetyToolsViewState extends State<SafetyToolsView> {
 ''',
           label: "Report safety issue",
           onTap: () {
-            NavigationService.navigateTo(AppRoutes.reportSafetyIssueView);
+            NavigationService.navigateTo(
+              AppRoutes.reportSafetyIssueView,
+              arguments: {'tourId': widget.tourId, 'agentId': widget.agentId},
+            );
           },
         ),
       ],

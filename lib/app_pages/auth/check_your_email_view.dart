@@ -5,23 +5,44 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_dialog.dart';
 
 import '../../common_widget/app_bar_common.dart';
-import '../../routes/app_pages.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/app_textstyle_su.dart';
+import '../../utils/email_app_opener.dart';
 import '../../utils/image_path.dart';
-import '../../utils/navigation.dart';
 import 'cubit/auth_cubit.dart';
 import 'cubit/auth_state.dart';
 
-class CheckYourEmailView extends StatelessWidget {
+class CheckYourEmailView extends StatefulWidget {
   const CheckYourEmailView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final String email =
-        (ModalRoute.of(context)?.settings.arguments as String?) ?? '';
-    print("CheckYourEmail email: $email");
+  State<CheckYourEmailView> createState() => _CheckYourEmailViewState();
+}
 
+class _CheckYourEmailViewState extends State<CheckYourEmailView> {
+  String _email = '';
+  bool _expiredDialogShown = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final args = ModalRoute.of(context)?.settings.arguments;
+    if (args is String) {
+      _email = args;
+    } else if (args is Map) {
+      _email = (args['email'] as String?) ?? '';
+      final showExpired = args['showExpired'] as bool? ?? false;
+      if (showExpired && !_expiredDialogShown) {
+        _expiredDialogShown = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) showLinkExpireDialog(context, _email);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
@@ -42,9 +63,21 @@ class CheckYourEmailView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   16.verticalSpace,
-                  RichText(text: TextSpan(children: [
-                    TextSpan(text: 'Check your ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
-                    TextSpan(text: 'Email', style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor)),
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Check your ',
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.primaryText,
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'Email',
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.newPrimaryColor,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -59,20 +92,25 @@ class CheckYourEmailView extends StatelessWidget {
                   ),
                   24.verticalSpace,
                   RichText(
-                    text: TextSpan(text: 'We sent you an email with a link that will log you in at ',
-                        style: AppTextStyleSU.regular16(
-                          AppColors.primaryText,
-                        ).copyWith(height: 1.25),
-                    children: [
-                      TextSpan(text: email, style: AppTextStyleSU.regular16(
-                        AppColors.newPrimaryColor,
-                      ).copyWith(height: 1.25),)
-                    ])
+                    text: TextSpan(
+                      text:
+                          'We sent you an email with a link that will log you in at ',
+                      style: AppTextStyleSU.regular16(
+                        AppColors.primaryText,
+                      ).copyWith(height: 1.25),
+                      children: [
+                        TextSpan(
+                          text: _email,
+                          style: AppTextStyleSU.regular16(
+                            AppColors.newPrimaryColor,
+                          ).copyWith(height: 1.25),
+                        ),
+                      ],
+                    ),
                   ),
                   20.verticalSpace,
                   BlocBuilder<AuthCubit, AuthState>(
                     builder: (context, state) {
-                      final isActive = state.isButtonEnabled;
                       return SizedBox(
                         width: double.infinity,
                         height: 50.h,
@@ -81,19 +119,7 @@ class CheckYourEmailView extends StatelessWidget {
                           fontStyle: AppTextStyleSU.semiBold18(
                             AppColors.textWhiteColor,
                           ),
-                          onPressed: () {
-                            // if (isActive) {
-                            showLinkExpireDialog(context);
-                            //   NavigationService.navigateTo(
-                            //     AppRoutes.loginWithEmailView,
-                            //
-                            //     arguments: {
-                            //   'comingFrom' : AuthType.withoutPassword.name,
-                            //   },
-                            //
-                            //   );
-                            // }
-                          },
+                          onPressed: openEmailApp,
                           backgroundColor: AppColors.newPrimaryColor,
                           disabledBackgroundColor:
                               AppColors.lightGrayBorderColor,
@@ -112,33 +138,27 @@ class CheckYourEmailView extends StatelessWidget {
     );
   }
 
-  void showLinkExpireDialog(BuildContext context) {
+  void showLinkExpireDialog(BuildContext context, String email) {
     showDialog(
       context: context,
-      barrierDismissible: false, // disable outside tap to dismiss
-      barrierColor: Colors.black.withOpacity(0.4), // blur bg
-      builder:
-          (_) => AppCommonDialog(
-            title: "Link expired",
-            titleStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
-            description: "This link has expired",
-            primaryButtonText: "Send new link",
-            bottomText: 'Close',
-            isDivider: false,
-            bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
-            onPrimaryPressed: () {
-              Navigator.of(context).pop();
-              // NavigationService.navigateTo(
-              //   AppRoutes.loginWithEmailView,
-              //
-              //   arguments: {'comingFrom': AuthType.withoutPassword.name},
-              // );
-              NavigationService.navigateToAndRemoveAll(
-                AppRoutes.bottomNavigationBarView,
-              );
-            },
-            onClose: () => Navigator.of(context).pop(),
-          ),
+      barrierDismissible: false,
+      barrierColor: Colors.black.withOpacity(0.4),
+      builder: (dialogCtx) => AppCommonDialog(
+        title: 'Link expired',
+        titleStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
+        description: 'This link has expired',
+        primaryButtonText: 'Send new link',
+        bottomText: 'Close',
+        isDivider: false,
+        bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
+        onPrimaryPressed: () async {
+          Navigator.of(dialogCtx).pop();
+          final cubit = context.read<AuthCubit>();
+          if (email.isNotEmpty) cubit.onEmailChanged(email);
+          await cubit.magicLinkRequestApiCall();
+        },
+        onClose: () => Navigator.of(dialogCtx).pop(),
+      ),
     );
   }
 }
