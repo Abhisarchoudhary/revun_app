@@ -87,9 +87,11 @@ class _ResumeCreatePasswordState extends State<ResumeCreatePassword> {
   }
 
   Future<void> _onNext() async {
-    final pw = _password.value;
-    final cpw = _confirmPassword.value;
-    if (!_allRulesPass(pw) || pw != cpw) return;
+    final pw = _passwordController.text;
+    final cpw = _confirmPasswordController.text;
+    if (_password.value != pw) _password.value = pw;
+    if (_confirmPassword.value != cpw) _confirmPassword.value = cpw;
+    if (!_allRulesPass(pw) || pw != cpw || pw.isEmpty) return;
     if (_isLoading.value) return;
 
     _isLoading.value = true;
