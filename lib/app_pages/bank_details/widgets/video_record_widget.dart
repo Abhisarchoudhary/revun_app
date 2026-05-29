@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -75,103 +74,6 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
     }
   }
 
-  Future<void> _pickPdfFile() async {
-    try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf', 'mp4', 'mov', 'avi', 'mkv'],
-        allowMultiple: false,
-      );
-
-      if (result != null && result.files.single.path != null) {
-        final filePath = result.files.single.path!;
-        final fileExtension = result.files.single.extension?.toLowerCase();
-
-        // Check if it's a PDF or video file
-        const allowedExtensions = ['pdf', 'mp4', 'mov', 'avi', 'mkv'];
-        if (allowedExtensions.contains(fileExtension)) {
-          // Return the file to previous screen
-          Navigator.pop(context, File(filePath));
-        } else {
-          ShowAppMessage.showToast(
-            "Please select a PDF or video file",
-            type: ToastType.error,
-          );
-        }
-      }
-    } catch (e) {
-      print('Error picking file: $e');
-      ShowAppMessage.showToast(
-        "Error picking file: ${e.toString()}",
-        type: ToastType.error,
-      );
-    }
-  }
-
-  Future<void> _pickVideoOrPdf() async {
-    try {
-      // Show a dialog to let user choose between video and PDF
-      final result = await showModalBottomSheet<String>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        builder:
-            (context) => Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(20.r),
-                  topRight: Radius.circular(20.r),
-                ),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.video_library),
-                    title: const Text('Pick Video from Gallery'),
-                    onTap: () => Navigator.pop(context, 'video'),
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.picture_as_pdf),
-                    title: const Text('Pick PDF or Video File'),
-                    onTap: () => Navigator.pop(context, 'file'),
-                  ),
-                ],
-              ),
-            ),
-      );
-
-      if (result == 'video') {
-        // Use ImagePicker for video from gallery
-        final ImagePicker picker = ImagePicker();
-        final XFile? video = await picker.pickVideo(
-          source: ImageSource.gallery,
-        );
-        if (video != null) {
-          final String extension = video.path.split('.').last.toLowerCase();
-          const allowedExtensions = ['mp4', 'mov', 'avi', 'mkv'];
-          if (!allowedExtensions.contains(extension)) {
-            ShowAppMessage.showToast(
-              "Unsupported video format: .$extension",
-              type: ToastType.error,
-            );
-            return;
-          }
-          Navigator.pop(context, File(video.path));
-        }
-      } else if (result == 'file') {
-        // Use FilePicker for PDF or video files
-        await _pickPdfFile();
-      }
-    } catch (e) {
-      print('Error picking file: $e');
-      ShowAppMessage.showToast(
-        "Error picking file: ${e.toString()}",
-        type: ToastType.error,
-      );
-    }
-  }
-
   @override
   void dispose() {
     _controller?.dispose();
@@ -237,18 +139,6 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
                       },
                       child: SvgPicture.asset(
                         ImagePath.galleryIcon,
-                        width: 32.w,
-                        height: 32.h,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 54.h,
-                    right: 24.w,
-                    child: InkWell(
-                      onTap: _pickVideoOrPdf,
-                      child: SvgPicture.asset(
-                        ImagePath.newPdf,
                         width: 32.w,
                         height: 32.h,
                       ),

@@ -126,7 +126,7 @@ class _IntroductoryVideoViewState extends State<IntroductoryVideoView> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Upload a brief video ",
+                          text: "Upload a short video ",
                           style: AppTextStyleSU.semiBold16(
                             AppColors.subTextColor,
                             textHeight: 22 / 16,
