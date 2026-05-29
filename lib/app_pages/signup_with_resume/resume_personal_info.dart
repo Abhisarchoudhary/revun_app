@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -19,6 +21,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
   final ValueNotifier<String?> _gender = ValueNotifier(null);
   final ValueNotifier<String?> _maritalStatus = ValueNotifier(null);
   final ValueNotifier<DateTime?> _dob = ValueNotifier(null);
+  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
 
   final TextEditingController _dobController = TextEditingController();
 
@@ -42,6 +45,7 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
     _gender.dispose();
     _maritalStatus.dispose();
     _dob.dispose();
+    _isLoading.dispose();
     _dobController.dispose();
     super.dispose();
   }
@@ -83,8 +87,29 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
         _dob.value != null;
   }
 
-  void _onNext() {
-    if (!_isFormValid()) return;
+  Future<void> _onNext() async {
+    if (!_isFormValid() || _isLoading.value) return;
+
+    _isLoading.value = true;
+    final response = await AccountDetailsService.postAccountInfo({
+      'type': 'PERSONAL_INFORMATION',
+      'data': {
+        'gender': _gender.value,
+        'marital_status': _maritalStatus.value,
+        'age': _calculateAge(_dob.value!),
+      },
+    }, isShowMessage: false);
+    if (!mounted) return;
+    _isLoading.value = false;
+
+    if (response == null || response['success'] != true) {
+      ShowAppMessage.showToast(
+        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        type: ToastType.error,
+      );
+      return;
+    }
+
     Navigator.pushNamed(context, AppRoutes.resumeCurrentResidence);
   }
 
@@ -296,28 +321,45 @@ class _ResumePersonalInfoState extends State<ResumePersonalInfo> {
                         ),
                       ),
                       16.horizontalSpace,
-                      GestureDetector(
-                        onTap: isEnabled ? _onNext : null,
-                        child: Container(
-                          width: 167.w,
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color:
-                                isEnabled
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _isLoading,
+                        builder: (_, isLoading, __) {
+                          final tappable = isEnabled && !isLoading;
+                          return GestureDetector(
+                            onTap: tappable ? _onNext : null,
+                            child: Container(
+                              width: 167.w,
+                              height: 50.h,
+                              decoration: BoxDecoration(
+                                color: tappable
                                     ? AppColors.newPrimaryColor
                                     : AppColors.disableButtonColor,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            'Next',
-                            style: AppTextStyleSU.semiBold18(
-                              isEnabled
-                                  ? Colors.white
-                                  : AppColors.disableButtonTextColor,
+                                borderRadius: BorderRadius.circular(16.r),
+                              ),
+                              alignment: Alignment.center,
+                              child: isLoading
+                                  ? SizedBox(
+                                      width: 20.w,
+                                      height: 20.w,
+                                      child: const CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              Colors.white,
+                                            ),
+                                      ),
+                                    )
+                                  : Text(
+                                      'Next',
+                                      style: AppTextStyleSU.semiBold18(
+                                        tappable
+                                            ? Colors.white
+                                            : AppColors.disableButtonTextColor,
+                                      ),
+                                    ),
                             ),
-                          ),
-                        ),
+                          );
+                        },
                       ),
                     ],
                   ),

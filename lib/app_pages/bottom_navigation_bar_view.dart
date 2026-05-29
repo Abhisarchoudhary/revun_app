@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/chat/chat_view.dart';
@@ -134,21 +135,28 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
   }
 
   void _showAgreementBanner() async {
-    if (PreferencesManager.getBool("agreement_banner_shown")) return;
-
-    ///don't show if already shown here once
-    bool result = await AgreementDialog.show(context) ?? false;
-    await PreferencesManager.setBool("agreement_banner_shown", true);
-    if (result) {
-      await PreferencesManager.setBool("agreement_accepted", result);
-    }
-
-    // Show home tutorial after agreement dialog
-    if (mounted) {
+    void scheduleTutorial() {
+      if (!mounted) return;
       Future.delayed(const Duration(milliseconds: 300), () {
         if (mounted) _homeTutorialCoach.show(context);
       });
     }
+
+    // Only show AgreementDialog when server says trreb_agreement is not true.
+    final me = await AuthServices.getMe();
+    if (me?.data?.trrebAgreement == true) {
+      await PreferencesManager.setBool("agreement_accepted", true);
+      scheduleTutorial();
+      return;
+    }
+
+    if (!mounted) return;
+    final bool result = await AgreementDialog.show(context) ?? false;
+    if (result) {
+      await PreferencesManager.setBool("agreement_accepted", true);
+    }
+
+    scheduleTutorial();
   }
 
   @override

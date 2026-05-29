@@ -61,11 +61,16 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     _isUploading.value = true;
     try {
       final response = await AuthServices.uploadJobseekerResume(File(path));
+      debugPrint('[ResumeUpload] response: $response');
       if (response != null &&
           (response['status'] == true || response['success'] == true)) {
+        final extractedId = _extractResumeId(response);
+        debugPrint('[ResumeUpload] extracted resume_id: $extractedId');
+        if (extractedId != null && extractedId.isNotEmpty) {
+          ResumeParsedDataStore.resumeId = extractedId;
+        }
         final data = response['data'];
         if (data is Map<String, dynamic>) {
-          ResumeParsedDataStore.resumeId = data['id']?.toString();
           final parsed = data['parsed_data'];
           if (parsed is Map<String, dynamic>) {
             ResumeParsedDataStore.data = ResumeParsedData.fromJson(parsed);
@@ -77,6 +82,34 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     } finally {
       _isUploading.value = false;
     }
+  }
+
+  /// Try common field paths to find the uploaded resume id in the response.
+  String? _extractResumeId(Map<String, dynamic> response) {
+    const keys = ['id', '_id', 'resume_id', 'resumeId'];
+    String? pickFrom(Map<String, dynamic> m) {
+      for (final k in keys) {
+        final v = m[k];
+        if (v != null && v.toString().isNotEmpty) return v.toString();
+      }
+      return null;
+    }
+
+    // Look directly on the response
+    final topLevel = pickFrom(response);
+    if (topLevel != null) return topLevel;
+    // Look on response['data']
+    final data = response['data'];
+    if (data is Map<String, dynamic>) {
+      final fromData = pickFrom(data);
+      if (fromData != null) return fromData;
+      // Look on response['data']['resume']
+      final resume = data['resume'];
+      if (resume is Map<String, dynamic>) {
+        return pickFrom(resume);
+      }
+    }
+    return null;
   }
 
   void _removeFile() {
@@ -92,9 +125,16 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     _state.value = _ResumeState.analyzing;
 
     final resumeId = ResumeParsedDataStore.resumeId;
+    debugPrint('[ResumeAnalyze] using resume_id: $resumeId');
     final analysisFuture = resumeId != null && resumeId.isNotEmpty
         ? AuthServices.getJobseekerResume(resumeId)
         : Future<Map<String, dynamic>?>.value(null);
+    if (resumeId == null || resumeId.isEmpty) {
+      debugPrint(
+        '[ResumeAnalyze] SKIPPING GET — resume_id is null/empty. '
+        'Check upload response field name.',
+      );
+    }
 
     for (int i = 0; i <= 100; i += 5) {
       await Future.delayed(const Duration(milliseconds: 100));

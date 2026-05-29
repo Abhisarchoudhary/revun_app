@@ -5,9 +5,11 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -33,6 +35,12 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
   final Set<Marker> _markers = {};
   bool _hasSelectedLocation = false;
   bool _isKeyboardVisible = false;
+  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
+  String? _addressLine1;
+  String? _city;
+  String? _province;
+  String? _postalCode;
+  String? _country;
 
   @override
   void initState() {
@@ -98,9 +106,61 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
     _locationController.selection = TextSelection.fromPosition(
       TextPosition(offset: description.length),
     );
+    _parseAddressComponents(prediction);
     setState(() {
       _hasSelectedLocation = false;
     });
+  }
+
+  void _parseAddressComponents(Prediction prediction) {
+    _addressLine1 = null;
+    _city = null;
+    _province = null;
+    _postalCode = null;
+    _country = null;
+
+    final terms = prediction.terms ?? [];
+    final values = terms
+        .map((t) => (t.value ?? '').trim())
+        .where((v) => v.isNotEmpty)
+        .toList();
+
+    if (values.isEmpty) {
+      _addressLine1 = prediction.description?.trim();
+      return;
+    }
+
+    // Last term is country
+    _country = values.removeLast();
+
+    // Next term may contain "province postal_code" (e.g., "ON M5V 2M9")
+    if (values.isNotEmpty) {
+      final provincePart = values.removeLast();
+      final postalMatch = RegExp(
+        r'[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d',
+      ).firstMatch(provincePart);
+      if (postalMatch != null) {
+        _postalCode = postalMatch.group(0)?.toUpperCase();
+        final province = provincePart
+            .replaceAll(postalMatch.group(0)!, '')
+            .trim();
+        _province = province.isNotEmpty ? province : null;
+      } else {
+        _province = provincePart;
+      }
+    }
+
+    // Next term is city
+    if (values.isNotEmpty) {
+      _city = values.removeLast();
+    }
+
+    // Whatever remains becomes street/address line 1
+    if (values.isNotEmpty) {
+      _addressLine1 = values.join(', ');
+    } else {
+      _addressLine1 = _city ?? prediction.description?.trim();
+    }
   }
 
   void _handlePlaceDetail(Prediction prediction) {
@@ -128,6 +188,11 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
   Future<void> _resetLocationSelection() async {
     _locationController.clear();
     final marker = await _createMarker(_defaultLatLng);
+    _addressLine1 = null;
+    _city = null;
+    _province = null;
+    _postalCode = null;
+    _country = null;
     if (mounted) {
       setState(() {
         _hasSelectedLocation = false;
@@ -142,9 +207,37 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
     }
   }
 
-  void _onNext() {
-    if (!_hasSelectedLocation) return;
+  Future<void> _onNext() async {
+    if (!_hasSelectedLocation || _isLoading.value) return;
     FocusManager.instance.primaryFocus?.unfocus();
+
+    _isLoading.value = true;
+    final data = <String, dynamic>{
+      'address_line_1':
+          (_addressLine1?.isNotEmpty ?? false)
+              ? _addressLine1
+              : _locationController.text.trim(),
+    };
+    if (_city?.isNotEmpty ?? false) data['city'] = _city;
+    if (_province?.isNotEmpty ?? false) data['province'] = _province;
+    if (_postalCode?.isNotEmpty ?? false) data['postal_code'] = _postalCode;
+    if (_country?.isNotEmpty ?? false) data['country'] = _country;
+
+    final response = await AccountDetailsService.postAccountInfo({
+      'type': 'CURRENT_RESIDENCE',
+      'data': data,
+    }, isShowMessage: false);
+    if (!mounted) return;
+    _isLoading.value = false;
+
+    if (response == null || response['success'] != true) {
+      ShowAppMessage.showToast(
+        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        type: ToastType.error,
+      );
+      return;
+    }
+
     Navigator.pushNamed(context, AppRoutes.resumeEmploymentHistory);
   }
 
@@ -159,6 +252,7 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
     _searchFocusNode.removeListener(_updateKeyboardVisibility);
     _searchFocusNode.dispose();
     _mapController?.dispose();
+    _isLoading.dispose();
     super.dispose();
   }
 
@@ -356,26 +450,43 @@ class _ResumeCurrentResidenceState extends State<ResumeCurrentResidence> {
         ),
         16.horizontalSpace,
         Expanded(
-          child: GestureDetector(
-            onTap: isEnabled ? _onNext : null,
-            child: Container(
-              width: 167,
-              height: 50.h,
-              decoration: BoxDecoration(
-                color:
-                    isEnabled
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _isLoading,
+            builder: (_, isLoading, __) {
+              final tappable = isEnabled && !isLoading;
+              return GestureDetector(
+                onTap: tappable ? _onNext : null,
+                child: Container(
+                  width: 167,
+                  height: 50.h,
+                  decoration: BoxDecoration(
+                    color: tappable
                         ? AppColors.newPrimaryColor
                         : AppColors.disableButtonColor,
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                'Next',
-                style: AppTextStyleSU.semiBold18(
-                  isEnabled ? Colors.white : AppColors.disableButtonTextColor,
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  alignment: Alignment.center,
+                  child: isLoading
+                      ? SizedBox(
+                          width: 20.w,
+                          height: 20.w,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        )
+                      : Text(
+                          'Next',
+                          style: AppTextStyleSU.semiBold18(
+                            tappable
+                                ? Colors.white
+                                : AppColors.disableButtonTextColor,
+                          ),
+                        ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ],

@@ -464,7 +464,7 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
       "occupation": state.selectedOccupation,
       // "position_title": "SDE II",
       "start_date": "2021-01-15",
-      "monthly_income": int.parse(
+      "monthly_income": double.parse(
         state.monthlyIncome!.replaceAll("\$", "").replaceAll(",", ""),
       ),
       // "manager_name": "Sundar Pichai",
