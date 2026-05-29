@@ -4,11 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:revun/api/api_service/account_details.dart';
-import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
-import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -27,8 +24,6 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
   final ValueNotifier<String> _managerName = ValueNotifier('');
   final ValueNotifier<String> _managerPhone = ValueNotifier('');
   final ValueNotifier<String> _managerEmail = ValueNotifier('');
-  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
-  String _managerCountryCode = '+1';
 
   final TextEditingController _employerController = TextEditingController();
   final TextEditingController _managerNameController = TextEditingController();
@@ -65,15 +60,6 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     _managerNameFocusNode.addListener(_updateKeyboardVisibility);
     _managerPhoneFocusNode.addListener(_updateKeyboardVisibility);
     _managerEmailFocusNode.addListener(_updateKeyboardVisibility);
-
-    final experiences = ResumeParsedDataStore.data?.workExperience ?? const [];
-    if (experiences.isNotEmpty) {
-      final company = experiences.first.company;
-      if (company.isNotEmpty) {
-        _employerController.text = company;
-        _employer.value = company;
-      }
-    }
   }
 
   @override
@@ -82,7 +68,6 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
     _managerName.dispose();
     _managerPhone.dispose();
     _managerEmail.dispose();
-    _isLoading.dispose();
     _employerController.dispose();
     _managerNameController.dispose();
     _managerPhoneController.dispose();
@@ -105,39 +90,8 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
         _managerEmail.value.isNotEmpty;
   }
 
-  Future<void> _onNext() async {
-    if (!_isFormValid() || _isLoading.value) return;
-
-    _isLoading.value = true;
-    final managerPhoneDigits = phoneMaskFormatter
-        .getUnmaskedText()
-        .replaceAll(RegExp(r'\D'), '');
-    final response = await AccountDetailsService.postAccountInfo({
-      'type': 'SOURCE_OF_INCOME',
-      'data': [
-        {
-          'source_of_income': 'Employed',
-          'employer': _employer.value,
-          'manager_name': _managerName.value,
-          if (managerPhoneDigits.isNotEmpty)
-            'manager_phone_number': managerPhoneDigits,
-          if (managerPhoneDigits.isNotEmpty)
-            'country_code': _managerCountryCode,
-          'manager_email': _managerEmail.value,
-        },
-      ],
-    }, isShowMessage: false);
-    if (!mounted) return;
-    _isLoading.value = false;
-
-    if (response == null || response['success'] != true) {
-      ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
-        type: ToastType.error,
-      );
-      return;
-    }
-
+  void _onNext() {
+    if (!_isFormValid()) return;
     Navigator.pushNamed(context, AppRoutes.resumeEducationHistory);
   }
 
@@ -339,12 +293,8 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
             borderRadius: BorderRadius.circular(10),
           ),
           initialCountryCode: 'CA',
-          onCountryChanged: (country) {
-            _managerCountryCode = '+${country.dialCode}';
-          },
           onChanged: (phone) {
             _managerPhone.value = phone.completeNumber;
-            _managerCountryCode = phone.countryCode;
           },
           decoration: InputDecoration(
             hintText: '(XXX) XXX-XXXX',
@@ -460,46 +410,27 @@ class _ResumeEmployerDetailsState extends State<ResumeEmployerDetails> {
                           ),
                           12.horizontalSpace,
                           Expanded(
-                            child: ValueListenableBuilder<bool>(
-                              valueListenable: _isLoading,
-                              builder: (_, isLoading, __) {
-                                final tappable = isEnabled && !isLoading;
-                                return GestureDetector(
-                                  onTap: tappable ? _onNext : null,
-                                  child: Container(
-                                    height: 50.h,
-                                    decoration: BoxDecoration(
-                                      color: tappable
+                            child: GestureDetector(
+                              onTap: isEnabled ? _onNext : null,
+                              child: Container(
+                                height: 50.h,
+                                decoration: BoxDecoration(
+                                  color:
+                                      isEnabled
                                           ? AppColors.newPrimaryColor
                                           : AppColors.disableButtonColor,
-                                      borderRadius: BorderRadius.circular(16.r),
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: isLoading
-                                        ? SizedBox(
-                                            width: 20.w,
-                                            height: 20.w,
-                                            child:
-                                                const CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              valueColor:
-                                                  AlwaysStoppedAnimation<Color>(
-                                                Colors.white,
-                                              ),
-                                            ),
-                                          )
-                                        : Text(
-                                            'Next',
-                                            style: AppTextStyleSU.semiBold18(
-                                              tappable
-                                                  ? Colors.white
-                                                  : AppColors
-                                                      .disableButtonTextColor,
-                                            ),
-                                          ),
+                                  borderRadius: BorderRadius.circular(16.r),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  'Next',
+                                  style: AppTextStyleSU.semiBold18(
+                                    isEnabled
+                                        ? Colors.white
+                                        : AppColors.disableButtonTextColor,
                                   ),
-                                );
-                              },
+                                ),
+                              ),
                             ),
                           ),
                         ],

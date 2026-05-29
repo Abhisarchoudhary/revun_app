@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
-import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -25,7 +23,6 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
   final ValueNotifier<String> _mileage = ValueNotifier('');
   final ValueNotifier<String> _vehicleModel = ValueNotifier('');
   final ValueNotifier<String> _licensePlate = ValueNotifier('');
-  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
 
   final TextEditingController _mileageController = TextEditingController();
   final TextEditingController _vehicleModelController = TextEditingController();
@@ -91,7 +88,6 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
     _mileage.dispose();
     _vehicleModel.dispose();
     _licensePlate.dispose();
-    _isLoading.dispose();
     _mileageController.dispose();
     _vehicleModelController.dispose();
     _licensePlateController.dispose();
@@ -112,42 +108,7 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
     );
   }
 
-  Future<void> _onSaveAndFinish() async {
-    if (_isLoading.value) return;
-
-    if (_hasVehicle.value == 'Yes') {
-      _isLoading.value = true;
-      final mileage = _mileage.value.trim();
-      final mileageValue = mileage.isNotEmpty
-          ? (int.tryParse(mileage) ??
-              int.tryParse(mileage.replaceAll(RegExp(r'[^\d]'), '')))
-          : null;
-      final response = await AccountDetailsService.postAccountInfo({
-        'type': 'VEHICLE_INFORMATION',
-        'data': [
-          {
-            'type': _vehicleType.value ?? '',
-            'make': _manufacturer.value ?? '',
-            'model': _vehicleModel.value,
-            'license_plate': _licensePlate.value,
-            'car_ownership': _carOwnership.value ?? '',
-            if (mileageValue != null) 'mileage': mileageValue,
-          },
-        ],
-      }, isShowMessage: false);
-      if (!mounted) return;
-      _isLoading.value = false;
-
-      if (response == null || response['success'] != true) {
-        ShowAppMessage.showToast(
-          (response?['message'] as String?) ??
-              'Failed to save. Please try again.',
-          type: ToastType.error,
-        );
-        return;
-      }
-    }
-
+  void _onSaveAndFinish() {
     Navigator.pushNamedAndRemoveUntil(
       context,
       AppRoutes.resumeJobBoard,
@@ -446,42 +407,27 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
           ),
           12.horizontalSpace,
           Expanded(
-            child: ValueListenableBuilder<bool>(
-              valueListenable: _isLoading,
-              builder: (_, isLoading, __) {
-                final tappable = isEnabled && !isLoading;
-                return GestureDetector(
-                  onTap: tappable ? _onSaveAndFinish : null,
-                  child: Container(
-                    height: 50.h,
-                    decoration: BoxDecoration(
-                      color: tappable
+            child: GestureDetector(
+              onTap: isEnabled ? _onSaveAndFinish : null,
+              child: Container(
+                height: 50.h,
+                decoration: BoxDecoration(
+                  color:
+                      isEnabled
                           ? AppColors.newPrimaryColor
                           : AppColors.disableButtonColor,
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                    alignment: Alignment.center,
-                    child: isLoading
-                        ? SizedBox(
-                            width: 20.w,
-                            height: 20.w,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          )
-                        : Text(
-                            'Next',
-                            style: AppTextStyleSU.semiBold18(
-                              tappable
-                                  ? Colors.white
-                                  : AppColors.disableButtonTextColor,
-                            ),
-                          ),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  'Next',
+                  style: AppTextStyleSU.semiBold18(
+                    isEnabled
+                        ? Colors.white
+                        : AppColors.disableButtonTextColor,
                   ),
-                );
-              },
+                ),
+              ),
             ),
           ),
         ],
@@ -506,44 +452,28 @@ class _ResumeVehiclesState extends State<ResumeVehicles> {
                 return Container(
                   padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                   color: Colors.white,
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: _isLoading,
-                    builder: (_, isLoading, __) {
-                      final tappable = isEnabled && !isLoading;
-                      return GestureDetector(
-                        onTap: tappable ? _onSaveAndFinish : null,
-                        child: Container(
-                          width: double.infinity,
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color: tappable
+                  child: GestureDetector(
+                    onTap: isEnabled ? _onSaveAndFinish : null,
+                    child: Container(
+                      width: double.infinity,
+                      height: 50.h,
+                      decoration: BoxDecoration(
+                        color:
+                            isEnabled
                                 ? AppColors.newPrimaryColor
                                 : AppColors.disableButtonColor,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          alignment: Alignment.center,
-                          child: isLoading
-                              ? SizedBox(
-                                  width: 20.w,
-                                  height: 20.w,
-                                  child: const CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.white,
-                                    ),
-                                  ),
-                                )
-                              : Text(
-                                  'Save & Finish',
-                                  style: AppTextStyleSU.semiBold18(
-                                    tappable
-                                        ? Colors.white
-                                        : AppColors.disableButtonTextColor,
-                                  ),
-                                ),
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'Save & Finish',
+                        style: AppTextStyleSU.semiBold18(
+                          isEnabled
+                              ? Colors.white
+                              : AppColors.disableButtonTextColor,
                         ),
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 );
               },

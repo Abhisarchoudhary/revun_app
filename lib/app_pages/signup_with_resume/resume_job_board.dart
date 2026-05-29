@@ -1,76 +1,11 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/api/api_service/auth_services.dart';
-import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
-class ResumeJobBoard extends StatefulWidget {
+class ResumeJobBoard extends StatelessWidget {
   const ResumeJobBoard({super.key});
-
-  @override
-  State<ResumeJobBoard> createState() => _ResumeJobBoardState();
-}
-
-class _ResumeJobBoardState extends State<ResumeJobBoard> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _finalizeResumeApplication();
-    });
-  }
-
-  Future<void> _finalizeResumeApplication() async {
-    final resumeId = ResumeParsedDataStore.resumeId;
-    if (resumeId == null || resumeId.isEmpty) {
-      log('Resume finalize skipped: no resume id available');
-      return;
-    }
-
-    final fetchResponse = await AuthServices.getJobseekerResume(resumeId);
-    log('Resume fetch response: $fetchResponse');
-
-    final parsed = ResumeParsedDataStore.data;
-    if (parsed == null) {
-      log('Resume apply skipped: no parsed data available');
-      return;
-    }
-
-    final body = <String, dynamic>{
-      if (parsed.firstName.isNotEmpty) 'first_name': parsed.firstName,
-      if (parsed.lastName.isNotEmpty) 'last_name': parsed.lastName,
-      if (parsed.email.isNotEmpty) 'email': parsed.email,
-      if (parsed.phone.isNotEmpty) 'phone': parsed.phone,
-      if (parsed.countryCode.isNotEmpty) 'country_code': parsed.countryCode,
-      'work_experience': parsed.workExperience
-          .map((e) => {
-                'company': e.company,
-                'title': e.title,
-                'start_date': e.startDate,
-                'end_date': e.endDate,
-                'description': e.description,
-              })
-          .toList(),
-      'education': parsed.education
-          .map((e) => {
-                'school': e.school,
-                'degree': e.degree,
-                'field': e.field,
-                'start_date': e.startDate,
-                'end_date': e.endDate,
-                'grade': e.grade,
-              })
-          .toList(),
-    };
-
-    final applyResponse =
-        await AuthServices.applyJobseekerResume(resumeId, body);
-    log('Resume apply response: $applyResponse');
-  }
 
   @override
   Widget build(BuildContext context) {

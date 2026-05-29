@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/api/api_service/account_details.dart';
-import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
-import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -29,7 +26,6 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
   final ValueNotifier<DateTime?> _endDate = ValueNotifier(null);
   final ValueNotifier<String> _position = ValueNotifier('');
   final ValueNotifier<String> _income = ValueNotifier('');
-  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
 
   final TextEditingController _positionController = TextEditingController();
   final TextEditingController _startDateController = TextEditingController();
@@ -54,40 +50,6 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
     super.initState();
     _positionFocusNode.addListener(_updateKeyboardVisibility);
     _incomeFocusNode.addListener(_updateKeyboardVisibility);
-
-    final experiences = ResumeParsedDataStore.data?.workExperience ?? const [];
-    if (experiences.isNotEmpty) {
-      final first = experiences.first;
-      if (first.title.isNotEmpty) {
-        _positionController.text = first.title;
-        _position.value = first.title;
-      }
-      final parsedStart = _parseDate(first.startDate);
-      if (parsedStart != null) {
-        _startDate.value = parsedStart;
-        _startDateController.text = _formatDate(parsedStart);
-      }
-      final parsedEnd = _parseDate(first.endDate);
-      if (parsedEnd != null) {
-        _endDate.value = parsedEnd;
-        _endDateController.text = _formatDate(parsedEnd);
-      }
-    }
-  }
-
-  DateTime? _parseDate(String raw) {
-    if (raw.isEmpty) return null;
-    final trimmed = raw.trim();
-    if (trimmed.toLowerCase() == 'present' ||
-        trimmed.toLowerCase() == 'current' ||
-        trimmed.toUpperCase() == 'YYYY') {
-      return null;
-    }
-    final yearOnly = RegExp(r'^\d{4}$');
-    if (yearOnly.hasMatch(trimmed)) {
-      return DateTime(int.parse(trimmed), 1, 1);
-    }
-    return DateTime.tryParse(trimmed);
   }
 
   static const List<String> _statusOptions = [
@@ -113,7 +75,6 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
     _endDate.dispose();
     _position.dispose();
     _income.dispose();
-    _isLoading.dispose();
     _positionController.dispose();
     _startDateController.dispose();
     _endDateController.dispose();
@@ -166,44 +127,8 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
         _position.value.isNotEmpty;
   }
 
-  String? _isoDate(DateTime? date) =>
-      date?.toIso8601String().split('T').first;
-
-  Future<void> _onNext() async {
-    if (!_isFormValid() || _isLoading.value) return;
-
-    _isLoading.value = true;
-    final startIso = _isoDate(_startDate.value);
-    final endIso = _isoDate(_endDate.value);
-    final income = _income.value.trim();
-    final incomeValue = income.isNotEmpty
-        ? (double.tryParse(income) ??
-            double.tryParse(income.replaceAll(RegExp(r'[^\d.]'), '')))
-        : null;
-    final response = await AccountDetailsService.postAccountInfo({
-      'type': 'SOURCE_OF_INCOME',
-      'data': [
-        {
-          'source_of_income': _employmentStatus.value,
-          'occupation': _occupation.value,
-          'position': _position.value,
-          if (startIso != null) 'start_date': startIso,
-          if (endIso != null) 'end_date': endIso,
-          if (incomeValue != null) 'monthly_income': incomeValue,
-        },
-      ],
-    }, isShowMessage: false);
-    if (!mounted) return;
-    _isLoading.value = false;
-
-    if (response == null || response['success'] != true) {
-      ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
-        type: ToastType.error,
-      );
-      return;
-    }
-
+  void _onNext() {
+    if (!_isFormValid()) return;
     Navigator.pushNamed(context, AppRoutes.resumeEmployerDetails);
   }
 
@@ -517,46 +442,27 @@ class _ResumeEmploymentHistoryState extends State<ResumeEmploymentHistory> {
                       ),
                       12.horizontalSpace,
                       Expanded(
-                        child: ValueListenableBuilder<bool>(
-                          valueListenable: _isLoading,
-                          builder: (_, isLoading, __) {
-                            final tappable = isEnabled && !isLoading;
-                            return GestureDetector(
-                              onTap: tappable ? _onNext : null,
-                              child: Container(
-                                height: 50.h,
-                                decoration: BoxDecoration(
-                                  color: tappable
+                        child: GestureDetector(
+                          onTap: isEnabled ? _onNext : null,
+                          child: Container(
+                            height: 50.h,
+                            decoration: BoxDecoration(
+                              color:
+                                  isEnabled
                                       ? AppColors.newPrimaryColor
                                       : AppColors.disableButtonColor,
-                                  borderRadius: BorderRadius.circular(16.r),
-                                ),
-                                alignment: Alignment.center,
-                                child: isLoading
-                                    ? SizedBox(
-                                        width: 20.w,
-                                        height: 20.w,
-                                        child:
-                                            const CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                            Colors.white,
-                                          ),
-                                        ),
-                                      )
-                                    : Text(
-                                        'Next',
-                                        style: AppTextStyleSU.semiBold18(
-                                          tappable
-                                              ? Colors.white
-                                              : AppColors
-                                                  .disableButtonTextColor,
-                                        ),
-                                      ),
+                              borderRadius: BorderRadius.circular(16.r),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              'Next',
+                              style: AppTextStyleSU.semiBold18(
+                                isEnabled
+                                    ? Colors.white
+                                    : AppColors.disableButtonTextColor,
                               ),
-                            );
-                          },
+                            ),
+                          ),
                         ),
                       ),
                     ],
