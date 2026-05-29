@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -90,7 +91,11 @@ class AgreementRequiredDialog extends StatelessWidget {
                   24.verticalSpace,
                   // Accept button
                   GestureDetector(
-                    onTap: () => Navigator.of(context).pop(true),
+                    onTap: () async {
+                      final navigator = Navigator.of(context);
+                      await AuthServices.updateTrrebAgreement();
+                      navigator.pop(true);
+                    },
                     child: Container(
                       width: double.infinity,
                       height: 36.h,
@@ -223,7 +228,11 @@ class AgreementDialog extends StatelessWidget {
                   12.horizontalSpace,
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => Navigator.of(context).pop(true),
+                      onTap: () async {
+                        final navigator = Navigator.of(context);
+                        await AuthServices.updateTrrebAgreement();
+                        navigator.pop(true);
+                      },
                       child: Container(
                         height: 36.h,
                         decoration: BoxDecoration(

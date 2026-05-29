@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
@@ -95,12 +96,17 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   void _showAgreementBanner() async {
-    if (PreferencesManager.getBool("agreement_accepted")) return;
+    // Source of truth is the server flag; skip if user already accepted.
+    final me = await AuthServices.getMe();
+    if (me?.data?.trrebAgreement == true) {
+      await PreferencesManager.setBool("agreement_accepted", true);
+      return;
+    }
 
+    if (!mounted) return;
     bool result = await AgreementRequiredDialog.show(context) ?? false;
-    if (result) {
+    if (result && mounted) {
       result = await AgreementDialog.show(context) ?? false;
-      await PreferencesManager.setBool("agreement_banner_shown", true);
       if (result) {
         await PreferencesManager.setBool("agreement_accepted", result);
       }
