@@ -1,15 +1,50 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/invite_to_tour/invite_chat_view.dart';
+import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/api/api_service/tenant_services.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
+import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/app_pages/invite_to_tour/widgets/contact_list_item.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
+class _Contact {
+  final String firstName;
+  final String lastName;
+  final String email;
+  final String phoneNumber;
+  final String countryCode;
+  final String countryISOCode;
+  final String? imageAsset;
+
+  const _Contact({
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.phoneNumber,
+    // ignore: unused_element_parameter
+    this.countryCode = '+1',
+    // ignore: unused_element_parameter
+    this.countryISOCode = 'CA',
+    // ignore: unused_element_parameter
+    this.imageAsset,
+  });
+
+  String get name => '$firstName $lastName'.trim();
+  String get key => phoneNumber.replaceAll(RegExp(r'\D'), '');
+}
+
 class ChooseFromContactsView extends StatefulWidget {
-  const ChooseFromContactsView({super.key});
+  final String? tourId;
+
+  const ChooseFromContactsView({super.key, this.tourId});
 
   @override
   State<ChooseFromContactsView> createState() => _ChooseFromContactsViewState();
@@ -17,28 +52,110 @@ class ChooseFromContactsView extends StatefulWidget {
 
 class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
   final _searchController = TextEditingController();
-  final Set<String> _selectedContacts = {};
+  final Set<String> _selectedKeys = {};
+  bool _isSending = false;
 
-  // Mock contact data - will be replaced with API/contacts integration
-  final Map<String, List<Map<String, String>>> _contacts = {
-    'Recent': [
-      {'name': 'Amelia W', 'image': ImagePath.person6},
-      {'name': 'Bella F', 'image': ImagePath.dummyperson},
-    ],
-    'Favorites': [
-      {'name': 'Amelia W', 'image': ImagePath.person6},
-      {'name': 'Bella F', 'image': ImagePath.dummyperson},
-    ],
+  static const List<_Contact> _favorites = [
+    _Contact(
+      firstName: 'Amelia',
+      lastName: 'W',
+      email: 'amelia.w@example.com',
+      phoneNumber: '4165550001',
+      imageAsset: ImagePath.person6,
+    ),
+  ];
+
+  static const List<_Contact> _recent = [
+    _Contact(
+      firstName: 'Amelia',
+      lastName: 'W',
+      email: 'amelia.w@example.com',
+      phoneNumber: '4165550001',
+      imageAsset: ImagePath.person6,
+    ),
+    _Contact(
+      firstName: 'Bella',
+      lastName: 'F',
+      email: 'bella.f@example.com',
+      phoneNumber: '4165550002',
+      imageAsset: ImagePath.dummyperson,
+    ),
+  ];
+
+  static const Map<String, List<_Contact>> _alpha = {
     'A': [
-      {'name': 'Aiden O', 'image': ImagePath.person3},
-      {'name': 'Amelia W', 'image': ImagePath.person6},
-      {'name': 'Asher S', 'image': ImagePath.person4},
+      _Contact(
+        firstName: 'Aiden',
+        lastName: 'O',
+        email: 'aiden.o@example.com',
+        phoneNumber: '4165550003',
+        imageAsset: ImagePath.person3,
+      ),
+      _Contact(
+        firstName: 'Amelia',
+        lastName: 'W',
+        email: 'amelia.w@example.com',
+        phoneNumber: '4165550001',
+        imageAsset: ImagePath.person6,
+      ),
+      _Contact(
+        firstName: 'Asher',
+        lastName: 'S',
+        email: 'asher.s@example.com',
+        phoneNumber: '4165550004',
+        imageAsset: ImagePath.person4,
+      ),
     ],
     'B': [
-      {'name': 'Benny T', 'image': ImagePath.person5},
-      {'name': 'Bella F', 'image': ImagePath.dummyperson},
+      _Contact(
+        firstName: 'Benny',
+        lastName: 'T',
+        email: 'benny.t@example.com',
+        phoneNumber: '4165550005',
+        imageAsset: ImagePath.person5,
+      ),
+      _Contact(
+        firstName: 'Bella',
+        lastName: 'F',
+        email: 'bella.f@example.com',
+        phoneNumber: '4165550002',
+        imageAsset: ImagePath.dummyperson,
+      ),
     ],
   };
+
+  late final List<_Section> _sections = _buildDedupedSections();
+  late final Map<String, _Contact> _byKey = {
+    for (final s in _sections)
+      for (final c in s.contacts) c.key: c,
+  };
+
+  List<_Section> _buildDedupedSections() {
+    final taken = <String>{};
+    final result = <_Section>[];
+
+    List<_Contact> filter(List<_Contact> list) {
+      final out = <_Contact>[];
+      for (final c in list) {
+        if (c.key.isEmpty) continue;
+        if (taken.add(c.key)) out.add(c);
+      }
+      return out;
+    }
+
+    // Precedence: Favorites > Recent > alphabetical sections.
+    final fav = filter(_favorites);
+    if (fav.isNotEmpty) result.add(_Section('Favorites', fav));
+
+    final rec = filter(_recent);
+    if (rec.isNotEmpty) result.add(_Section('Recent', rec));
+
+    for (final entry in _alpha.entries) {
+      final sec = filter(entry.value);
+      if (sec.isNotEmpty) result.add(_Section(entry.key, sec));
+    }
+    return result;
+  }
 
   @override
   void dispose() {
@@ -46,14 +163,99 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
     super.dispose();
   }
 
-  void _toggleContact(String name) {
+  void _toggleContact(String key) {
     setState(() {
-      if (_selectedContacts.contains(name)) {
-        _selectedContacts.remove(name);
-      } else {
-        _selectedContacts.add(name);
-      }
+      if (!_selectedKeys.add(key)) _selectedKeys.remove(key);
     });
+  }
+
+  Future<void> _onSendInvite() async {
+    final tourId = widget.tourId;
+    if (tourId == null || tourId.isEmpty) {
+      ShowAppMessage.showToast(
+        'Missing tour reference. Please go back and retry.',
+        type: ToastType.error,
+      );
+      return;
+    }
+    if (_isSending || _selectedKeys.isEmpty) return;
+
+    setState(() => _isSending = true);
+
+    int invited = 0;
+    int failed = 0;
+
+    try {
+      for (final key in _selectedKeys) {
+        final contact = _byKey[key];
+        if (contact == null) {
+          failed++;
+          continue;
+        }
+        final guestId = await _resolveOrCreateGuestId(contact);
+        if (guestId == null) {
+          failed++;
+          continue;
+        }
+        final ok = await TourAndTaskServices.inviteGuestToTour(
+          tourId: tourId,
+          guestId: guestId,
+        );
+        if (ok) {
+          invited++;
+        } else {
+          failed++;
+        }
+      }
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+
+    if (!mounted) return;
+    if (invited > 0) {
+      ShowAppMessage.showToast(
+        failed == 0
+            ? 'Invited $invited contact${invited == 1 ? '' : 's'} to tour.'
+            : 'Invited $invited, $failed failed.',
+        type: failed == 0 ? ToastType.success : ToastType.info,
+      );
+      Navigator.pop(context, true);
+    }
+  }
+
+  Future<String?> _resolveOrCreateGuestId(_Contact contact) async {
+    final phoneKey = contact.key;
+    if (phoneKey.isEmpty) return null;
+
+    final search = await TenantServices.searchTenants(phoneKey);
+    TenantSearchItem? match;
+    for (final t in search?.tenants ?? const <TenantSearchItem>[]) {
+      if (t.phoneNumber.replaceAll(RegExp(r'\D'), '') == phoneKey) {
+        match = t;
+        break;
+      }
+    }
+    if (match != null && match.id.isNotEmpty) {
+      return match.id;
+    }
+
+    final response = await AuthServices.createUser(
+      SignUpModel(
+        firstName: contact.firstName,
+        lastName: contact.lastName,
+        email: contact.email,
+        countryCode: contact.countryCode,
+        countryISOCode: contact.countryISOCode,
+        phoneNumber: phoneKey,
+        platform: Platform.isAndroid ? 'android' : 'ios',
+        termsAccepted: true,
+        preferredLanguage: 'en',
+      ),
+    );
+    if (response?.status == true || response?.success == true) {
+      return response?.data?.tenant?.id;
+    }
+    return null;
   }
 
   @override
@@ -64,9 +266,9 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
         child: Column(
           children: [
             _buildHeader(),
-            if (_selectedContacts.isNotEmpty) _buildSelectedNames(),
+            if (_selectedKeys.isNotEmpty) _buildSelectedNames(),
             Expanded(child: _buildContactList()),
-            if (_selectedContacts.isNotEmpty) _buildSendButton(),
+            if (_selectedKeys.isNotEmpty) _buildSendButton(),
           ],
         ),
       ),
@@ -115,6 +317,7 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
                         contentPadding: EdgeInsets.zero,
                       ),
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
+                      onChanged: (_) => setState(() {}),
                     ),
                   ),
                 ],
@@ -127,37 +330,59 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
   }
 
   Widget _buildSelectedNames() {
+    final names = _selectedKeys
+        .map((k) => _byKey[k]?.name)
+        .whereType<String>()
+        .toList();
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       child: Text(
-        _selectedContacts.join(', '),
+        names.join(', '),
         style: AppTextStyleSU.regular16(AppColors.primaryText),
       ),
     );
   }
 
   Widget _buildContactList() {
+    final query = _searchController.text.trim().toLowerCase();
+    final visible = query.isEmpty
+        ? _sections
+        : _sections
+            .map(
+              (s) => _Section(
+                s.title,
+                s.contacts
+                    .where(
+                      (c) =>
+                          c.name.toLowerCase().contains(query) ||
+                          c.email.toLowerCase().contains(query) ||
+                          c.phoneNumber.contains(query),
+                    )
+                    .toList(),
+              ),
+            )
+            .where((s) => s.contacts.isNotEmpty)
+            .toList();
+
     return ListView(
-      children:
-          _contacts.entries.map((entry) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ContactSectionHeader(title: entry.key),
-                ...entry.value.map((contact) {
-                  final name = contact['name']!;
-                  return ContactListItem(
-                    name: name,
-                    imageAsset: contact['image'],
-                    showCheckbox: true,
-                    isSelected: _selectedContacts.contains(name),
-                    onTap: () => _toggleContact(name),
-                  );
-                }),
-              ],
-            );
-          }).toList(),
+      children: visible.map((section) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ContactSectionHeader(title: section.title),
+            ...section.contacts.map((contact) {
+              return ContactListItem(
+                name: contact.name,
+                imageAsset: contact.imageAsset,
+                showCheckbox: true,
+                isSelected: _selectedKeys.contains(contact.key),
+                onTap: () => _toggleContact(contact.key),
+              );
+            }),
+          ],
+        );
+      }).toList(),
     );
   }
 
@@ -166,18 +391,11 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: AppCommonButton(
-          text: 'Send Invite',
+          text: _isSending ? 'Sending...' : 'Send Invite',
+          isDisabled: _isSending,
           backgroundColor: AppColors.newPrimaryColor,
           borderColor: AppColors.newPrimaryColor,
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder:
-                    (_) => InviteChatView(userName: _selectedContacts.first),
-              ),
-            );
-          },
+          onPressed: _onSendInvite,
           width: double.infinity,
           height: 50.h,
         ),
@@ -195,4 +413,10 @@ class _ChooseFromContactsViewState extends State<ChooseFromContactsView> {
 <circle cx="7" cy="7" r="5.25" stroke="#6E7787" stroke-width="1.5"/>
 <path d="M14 14l-3-3" stroke="#6E7787" stroke-width="1.5" stroke-linecap="round"/>
 </svg>''';
+}
+
+class _Section {
+  final String title;
+  final List<_Contact> contacts;
+  _Section(this.title, this.contacts);
 }

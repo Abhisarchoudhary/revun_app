@@ -55,6 +55,7 @@ class _YourTourViewState extends State<YourTourView> {
   final ValueNotifier<int> _pastEventsState = ValueNotifier<int>(0);
   bool _hasPastEvents = false;
   bool _needsInitialScroll = true;
+  bool _isListReversed = false;
 
   @override
   void initState() {
@@ -94,17 +95,22 @@ class _YourTourViewState extends State<YourTourView> {
 
   bool _handleScrollNotification(ScrollNotification notification) {
     if (_pastEventsState.value != 0 || !_hasPastEvents) return false;
-    // Reversed list: visual top is at maxScrollExtent end
-    // iOS: bounce past maxScrollExtent
+    // Pull-down at visual top loads previous events.
+    // Reversed list: visual top == maxScrollExtent end. Pull-down → pixels > max + 50, overscroll > 0.
+    // Non-reversed list: visual top == 0. Pull-down → pixels < -50, overscroll < 0.
     if (notification is ScrollUpdateNotification) {
       final max = notification.metrics.maxScrollExtent;
-      if (notification.metrics.pixels > max + 50) {
+      final pixels = notification.metrics.pixels;
+      if (_isListReversed ? pixels > max + 50 : pixels < -50) {
         _loadPastEvents();
       }
     }
-    // Android: overscroll past end (visual top in reversed list)
-    if (notification is OverscrollNotification && notification.overscroll > 0) {
-      _loadPastEvents();
+    if (notification is OverscrollNotification) {
+      if (_isListReversed
+          ? notification.overscroll > 0
+          : notification.overscroll < 0) {
+        _loadPastEvents();
+      }
     }
     return false;
   }
@@ -488,6 +494,7 @@ class _YourTourViewState extends State<YourTourView> {
                                 showStatusWidget ? 0 : displayList.length;
                             final int totalCount =
                                 showStatusWidget ? 1 : tourCount;
+                            _isListReversed = totalCount > 1;
 
                             return Column(
                               children: [
@@ -509,7 +516,7 @@ class _YourTourViewState extends State<YourTourView> {
                                   ),
                                 Expanded(
                                   child: ListView.builder(
-                                    reverse: totalCount > 1,
+                                    reverse: _isListReversed,
                                     key: const PageStorageKey<String>(
                                       'my_unique_list_id',
                                     ),

@@ -16,6 +16,10 @@ abstract class AppRoutes {
   static const turnOnNotifications = '/turn_on_notifications';
   static const otpView = '/otp_view';
   static const checkYourEmail = '/check_your_email_view';
+  static const forgotPasswordEmailView = '/forgot_password_email_view';
+  static const forgotPasswordOtpView = '/forgot_password_otp_view';
+  static const forgotPasswordNewPasswordView =
+      '/forgot_password_new_password_view';
   static const signUpView = '/signup_view';
   static const signUpWithResume = '/sign_up_with_resume';
   static const propertiesView = '/properties_view';
@@ -179,7 +183,6 @@ abstract class AppRoutes {
   static const propertyStepTwo = '/property_step_two';
   static const addLocationView = '/add_location_view';
 
-  static const govtIdIntroView = '/govt_id_intro_view';
   static const govtIdSelectionView = '/govt_id_selection_view';
   static const tourDetailsView = '/tour_details_view';
   static const immigrationPage = '/immigration_page';

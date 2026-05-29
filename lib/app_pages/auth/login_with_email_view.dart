@@ -261,7 +261,30 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                         ),
                       ),
                       isLoginWithEmail ? 32.verticalSpace : 24.verticalSpace,
-                      Visibility(visible: isLoginWithEmail,child: Align(alignment: Alignment.center,child: Text("Forgot Password?",style: AppTextStyleSU.regular16(AppColors.secondaryText).copyWith(letterSpacing: .32),))),
+                      Visibility(
+                        visible: isLoginWithEmail,
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () {
+                              FocusScope.of(context).unfocus();
+                              NavigationService.navigateTo(
+                                AppRoutes.forgotPasswordEmailView,
+                              );
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.h),
+                              child: Text(
+                                "Forgot Password?",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.secondaryText,
+                                ).copyWith(letterSpacing: .32),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                       isLoginWithEmail ? 32.verticalSpace : 8.verticalSpace,
                       SizedBox(
                         width: double.infinity,
@@ -308,10 +331,15 @@ class _LoginWithEmailViewState extends State<LoginWithEmailView> {
                                   }
                                 }
                               } else {
-                                NavigationService.navigateTo(
-                                  AppRoutes.checkYourEmail,
-                                  arguments: state.email,
-                                );
+                                final result = await context
+                                    .read<AuthCubit>()
+                                    .magicLinkRequestApiCall();
+                                if (result.success) {
+                                  NavigationService.navigateTo(
+                                    AppRoutes.checkYourEmail,
+                                    arguments: state.email,
+                                  );
+                                }
                               }
                             }
                           },

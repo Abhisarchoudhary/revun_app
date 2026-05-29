@@ -9,6 +9,7 @@ class SignUpModel {
   String? deviceToken;
   String? authType;
   bool? termsAccepted;
+  String? preferredLanguage;
 
   SignUpModel({
     this.firstName,
@@ -21,6 +22,7 @@ class SignUpModel {
     this.authType,
     this.deviceToken,
     this.termsAccepted,
+    this.preferredLanguage,
   });
 
   SignUpModel.fromJson(Map<String, dynamic> json) {
@@ -34,6 +36,7 @@ class SignUpModel {
     deviceToken = json['device_token'];
     authType = json['auth_type'];
     termsAccepted = json['terms_accepted'];
+    preferredLanguage = json['preferred_language'];
   }
 
   Map<String, dynamic> toJson() {
@@ -55,6 +58,9 @@ class SignUpModel {
     }
     if (termsAccepted != null) {
       data['terms_accepted'] = termsAccepted;
+    }
+    if (preferredLanguage != null) {
+      data['preferred_language'] = preferredLanguage;
     }
     return data;
   }

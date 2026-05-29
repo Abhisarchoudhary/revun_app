@@ -35,6 +35,11 @@ class TourStatusLabel extends StatelessWidget {
           backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
           text: "Completed Tour",
         );
+      case PropertyScheduleStatus.started:
+        return _tourStatusLabel(
+          backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
+          text: "Started Tour",
+        );
     }
   }
 

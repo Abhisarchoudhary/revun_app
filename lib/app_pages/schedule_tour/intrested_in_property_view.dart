@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/models/tour_details_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -31,6 +32,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
   @override
   void initState() {
     super.initState();
+    print("propertyDetails ==>> ${widget.tourDetails.property?.thumbnailUrl}");
     if (widget.showFeedbackDialog) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         setState(() => _showDialog = true);
@@ -42,8 +44,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
 
   String? get _agentPhoto => widget.tourDetails.agent?.profilePhoto;
 
-  String? get _propertyImage =>
-      widget.tourDetails.property?.thumbnailUrl as String?;
+  String? get _propertyImage => widget.tourDetails.property?.thumbnailUrl;
 
   String get _address => [
     widget.tourDetails.property?.address,
@@ -107,19 +108,22 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(
-              ImagePath.modernHouse,
-              fit: BoxFit.cover,
-              errorBuilder:
-                  (_, __, ___) => Container(
-                    color: AppColors.selectedBGColor,
-                    child: Icon(
-                      Icons.home,
-                      size: 48.sp,
-                      color: AppColors.subTextColor,
+            child:
+                _propertyImage != null && _propertyImage?.isNotEmpty == true
+                    ? AppCacheImage(url: _propertyImage!, fit: BoxFit.cover)
+                    : Image.asset(
+                      ImagePath.modernHouse,
+                      fit: BoxFit.cover,
+                      errorBuilder:
+                          (_, __, ___) => Container(
+                            color: AppColors.selectedBGColor,
+                            child: Icon(
+                              Icons.home,
+                              size: 48.sp,
+                              color: AppColors.subTextColor,
+                            ),
+                          ),
                     ),
-                  ),
-            ),
           ),
           Positioned(
             top: 16.h,
@@ -184,11 +188,15 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
                             color: Colors.white,
                           ),
                           4.horizontalSpace,
-                          Text(
-                            _address.isNotEmpty
-                                ? _address
-                                : 'Portland St. Mississauga, ON',
-                            style: AppTextStyleSU.regular16(Colors.white),
+                          Expanded(
+                            child: Text(
+                              _address.isNotEmpty
+                                  ? _address
+                                  : 'Portland St. Mississauga, ON',
+                              style: AppTextStyleSU.regular16(Colors.white),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
                           ),
                         ],
                       ),
@@ -239,7 +247,7 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
               backgroundImage:
                   (_agentPhoto != null && _agentPhoto!.isNotEmpty)
                       ? NetworkImage(_agentPhoto!)
-                      : AssetImage(ImagePath.person3) as ImageProvider,
+                      : AssetImage(ImagePath.profileImage1) as ImageProvider,
             ),
             Positioned(
               bottom: 0,
@@ -296,8 +304,9 @@ class _InterestedInPropertyViewState extends State<InterestedInPropertyView> {
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    NavigationService.navigateToAndRemoveAll(
-                      AppRoutes.bottomNavigationBarView,
+                    ///user is already logged in and verified at this point
+                    NavigationService.navigateTo(
+                      AppRoutes.reserveRoleSelectionView,
                     );
                   },
                   child: Container(

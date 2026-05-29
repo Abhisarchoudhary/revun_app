@@ -452,18 +452,24 @@ class _SignUpViewState extends State<SignUpView> {
           body: Stack(
             children: [
               SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.0.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          24.verticalSpace,
-                          RichText(
-                            text: TextSpan(
-                              text: "Help Us Get To",
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      24.verticalSpace,
+                      RichText(
+                        text: TextSpan(
+                          text: "Help Us Get To",
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.primaryText,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: " Know",
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
@@ -737,9 +743,10 @@ class _SignUpViewState extends State<SignUpView> {
                                           width: 1,
                                         ),
                                       ),
-                                      hintText: '(XXX) XXX-XXXX',
-                                      hintStyle: AppTextStyleSU.regular14(
-                                        AppColors.secondaryText,
+                                      child: SvgIcon(
+                                        assetPath: ImagePath.searchGreyIcon,
+                                        height: 16.h,
+                                        width: 16.w,
                                       ),
                                       // Your custom style
                                       contentPadding: const EdgeInsets.symmetric(
@@ -760,12 +767,10 @@ class _SignUpViewState extends State<SignUpView> {
                                           width: 1.5,
                                         ),
                                       ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                        borderSide: BorderSide(
-                                          color: AppColors.secondaryText,
-                                          width: 1.5,
-                                        ),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: AppColors.fieldBorderColor,
                                       ),
                                       suffixIcon:
                                       ((signUpModel?.authType ==
@@ -891,10 +896,10 @@ class _SignUpViewState extends State<SignUpView> {
                             child: Text(
                               'Get your phone number verified',
                               textAlign: TextAlign.left,
-                              style: AppTextStyleSU.regular14(
-                                AppColors.secondaryText,
-                                textHeight: 1.40,
-                              ).copyWith(letterSpacing: 0.38),
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subHeadingText,
+                              ),
+                              // <<<<<<< auth_ui
                             ),
                           ),
 
@@ -919,6 +924,24 @@ class _SignUpViewState extends State<SignUpView> {
                                     AppColors.subHeadingText,
                                   ),
                                   // <<<<<<< auth_ui
+                            4.verticalSpace,
+                            SizedBox(
+                              height: 50.h,
+                              child: AppTextField(
+                                controller: _otpPhoneController,
+                                focusNode: _otpPhoneFocusNode,
+                                textInputAction: TextInputAction.done,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  Constants.OtpSpacingFormatter(),
+                                ],
+                                onSubmitted:
+                                    (_) => FocusScope.of(context).unfocus(),
+                                hintText: '-   -   -   -   -   -',
+                                // maxLength: 11, // because spaces increase count (6 digits + 5*3 spaces)
+                                keyboardType: TextInputType.number,
+                                hintStyle: AppTextStyleSU.regular14(
+                                  AppColors.primaryText,
                                 ),
                                 4.verticalSpace,
                                 SizedBox(
@@ -986,15 +1009,17 @@ class _SignUpViewState extends State<SignUpView> {
                                     ),
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+              ],
+            ),
+          ),
               if (_isKeyboardVisible)
                 Positioned(
                   left: 0,

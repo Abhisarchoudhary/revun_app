@@ -13,9 +13,9 @@ import 'package:revun/utils/svg_icon.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
 import '../../documents_view.dart';
-import '../bank_statements/bank_statements_image_editor_view.dart';
 import '../flexible_image_widget.dart';
-import 'income_verification_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_camera_view.dart';
+import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 
 class IncomeVerificationDialog extends StatelessWidget {
   final int incomeSourceIndex;
@@ -383,8 +383,10 @@ class _IncomeVerificationDocCard extends StatelessWidget {
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return IncomeVerificationCameraView(
-                    incomeVerification: incomeVerification,
+                  return DocumentCameraView(
+                    config: DocumentCaptureConfig.incomeVerification(
+                      incomeVerification,
+                    ),
                   );
                 },
               ),

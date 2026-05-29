@@ -1,19 +1,27 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/api/api_service/tour_and_task_services.dart';
+import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 class AddNewUserView extends StatefulWidget {
-  const AddNewUserView({super.key});
+  final String? tourId;
+
+  const AddNewUserView({super.key, this.tourId});
 
   @override
   State<AddNewUserView> createState() => _AddNewUserViewState();
@@ -35,7 +43,11 @@ class _AddNewUserViewState extends State<AddNewUserView> {
     filter: {"#": RegExp(r'[0-9]')},
   );
 
+  String _countryCode = '+1';
+  String _countryISOCode = 'CA';
+
   bool _isKeyboardVisible = false;
+  bool _isSubmitting = false;
 
   bool get _isFormValid =>
       _firstNameController.text.isNotEmpty &&
@@ -252,7 +264,11 @@ class _AddNewUserViewState extends State<AddNewUserView> {
       ),
       initialCountryCode: 'CA',
       onChanged: (phone) {
+        _countryCode = phone.countryCode;
         _onFieldChanged();
+      },
+      onCountryChanged: (country) {
+        _countryISOCode = country.code;
       },
       decoration: InputDecoration(
         filled: true,
@@ -286,17 +302,75 @@ class _AddNewUserViewState extends State<AddNewUserView> {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: AppCommonButton(
-          text: 'Add & Invite',
-          isDisabled: !_isFormValid,
+          text: _isSubmitting ? 'Adding...' : 'Add & Invite',
+          isDisabled: !_isFormValid || _isSubmitting,
           backgroundColor: AppColors.newPrimaryColor,
           borderColor: AppColors.newPrimaryColor,
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          onPressed: _onSubmit,
           width: double.infinity,
           height: 50.h,
         ),
       ),
     );
+  }
+
+  Future<void> _onSubmit() async {
+    if (_isSubmitting) return;
+    FocusScope.of(context).unfocus();
+
+    final tourId = widget.tourId;
+    if (tourId == null || tourId.isEmpty) {
+      ShowAppMessage.showToast(
+        'Missing tour reference. Please go back and retry.',
+        type: ToastType.error,
+      );
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      final rawPhone = _phoneController.text.replaceAll(RegExp(r'\D'), '');
+      final model = SignUpModel(
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        email: _emailController.text.trim(),
+        countryCode: _countryCode,
+        countryISOCode: _countryISOCode,
+        phoneNumber: rawPhone,
+        platform: Platform.isAndroid ? 'android' : 'ios',
+        termsAccepted: true,
+        preferredLanguage: 'en',
+      );
+
+      final createResponse = await AuthServices.createUser(model);
+      if (createResponse?.status != true && createResponse?.success != true) {
+        return;
+      }
+
+      final guestId = createResponse?.data?.tenant?.id;
+      if (guestId == null || guestId.isEmpty) {
+        ShowAppMessage.showToast(
+          'User created but ID missing in response.',
+          type: ToastType.error,
+        );
+        return;
+      }
+
+      final invited = await TourAndTaskServices.inviteGuestToTour(
+        tourId: tourId,
+        guestId: guestId,
+      );
+      if (!invited) return;
+
+      if (!mounted) return;
+      ShowAppMessage.showToast(
+        'Guest added and invited to tour.',
+        type: ToastType.success,
+      );
+      Navigator.pop(context, true);
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 }

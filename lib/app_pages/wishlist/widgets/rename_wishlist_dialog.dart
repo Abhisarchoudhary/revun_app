@@ -10,10 +10,20 @@ import 'package:revun/utils/navigation.dart';
 class RenameWishlistDialog extends StatefulWidget {
   final Function(String?) onCreatePressed;
   final String wishlistName;
+
+  /// Customisable text so this dialog can be reused beyond wishlists
+  /// (defaults keep the original wishlist behaviour unchanged).
+  final String dialogTitle;
+  final String hintText;
+  final String emptyErrorText;
+
   const RenameWishlistDialog({
     super.key,
     required this.onCreatePressed,
     required this.wishlistName,
+    this.dialogTitle = "Rename This Wishlist",
+    this.hintText = "Rename Wishlist",
+    this.emptyErrorText = "Please enter wishlist name",
   });
 
   @override
@@ -58,7 +68,7 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
               child: Column(
                 children: [
                   Text(
-                    "Rename This Wishlist",
+                    widget.dialogTitle,
                     style: AppTextStyleSU.semiBold20(
                       AppColors.textBlackColor,
                     ),
@@ -75,13 +85,13 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
                   AppTextField(
                     autoFocus: true,
                     controller: wishListNameController,
-                    hintText: 'Rename Wishlist',
+                    hintText: widget.hintText,
                     borderColor: AppColors.backButtonBorderColor,
                     focusedColor: AppColors.backButtonBGColor,
                     fillColor: AppColors.textWhiteColor,
                     validator: (value) {
                       if (value!.isEmpty) {
-                        return 'Please enter wishlist name';
+                        return widget.emptyErrorText;
                       }
                       return null;
                     },
@@ -103,7 +113,7 @@ class _RenameWishlistDialogState extends State<RenameWishlistDialog> {
                               widget.onCreatePressed(wishListNameController.text.trim());
                             } else {
                               ShowAppMessage.showToast(
-                                "Please enter wishlist name",
+                                widget.emptyErrorText,
                                 type: ToastType.error,
                               );
                             }

@@ -11,6 +11,7 @@ import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:super_tooltip/super_tooltip.dart';
 
 enum TxnDetailStatus { paid, pending, unpaid }
 
@@ -38,6 +39,7 @@ class TransactionDetails extends StatelessWidget {
   final List<BreakdownItem> breakdown;
   final String? badgeLabel;
   final String? typeLabel;
+  final String? typeTooltip;
   final bool showLeaseInfo;
   final bool showBreakdown;
   final bool showPaymentMethod;
@@ -73,6 +75,7 @@ class TransactionDetails extends StatelessWidget {
     ],
     this.badgeLabel,
     this.typeLabel,
+    this.typeTooltip,
     this.showLeaseInfo = true,
     this.showBreakdown = true,
     this.showPaymentMethod = true,
@@ -272,10 +275,54 @@ class TransactionDetails extends StatelessWidget {
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
                 6.horizontalSpace,
-                Icon(
-                  Icons.info_outline,
-                  size: 18.w,
-                  color: AppColors.subTextColor,
+                SuperTooltip(
+                  interactionConfig: const InteractionConfiguration(
+                    hideOnBarrierTap: true,
+                    hideOnTap: true,
+                  ),
+                  arrowConfig: const ArrowConfiguration(
+                    baseWidth: 11,
+                    length: 6,
+                    // tipDistance = gap between target (info icon) and arrow tip.
+                    tipDistance: 16,
+                    tipRadius: 4,
+                  ),
+                  // Small outside margin so the tooltip body can sit centered
+                  // under the info icon (arrow tracks target.dx; if the body
+                  // is pushed away from screen edges it clamps the arrow to
+                  // the body edge → arrow looks misaligned).
+                  positionConfig: const PositionConfiguration(
+                    preferredDirection: TooltipDirection.down,
+                    minimumOutsideMargin: 10,
+                  ),
+                  // Near-zero opacity instead of fully transparent so the
+                  // barrier's GestureDetector reliably absorbs taps anywhere
+                  // on screen to dismiss the tooltip.
+                  barrierConfig: const BarrierConfiguration(
+                    show: true,
+                    color: Color(0x01000000),
+                  ),
+                  constraints: BoxConstraints(maxWidth: 252.w),
+                  style: const TooltipStyle(
+                    backgroundColor: Color(0xFF333333),
+                    shadowColor: Colors.transparent,
+                    borderRadius: 8,
+                  ),
+                  content: Padding(
+                    padding: EdgeInsets.all(8.w),
+                    child: Text(
+                      typeTooltip ??
+                          'This is a deposit used for your last month of rent. It will be applied to your final rental period, as shown in your lease and in the My Stays section of the app.',
+                      style: AppTextStyleSU.regular14(
+                        Colors.white,
+                      ).copyWith(height: 1.3),
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.info_outline,
+                    size: 18.w,
+                    color: AppColors.subTextColor,
+                  ),
                 ),
               ],
             ),

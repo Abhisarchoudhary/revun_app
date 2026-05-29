@@ -13,7 +13,6 @@ import 'package:revun/utils/svg_icon.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
 import '../../documents_view.dart';
-import '../bank_statements/bank_statements_image_editor_view.dart';
 import '../flexible_image_widget.dart';
 
 class VehicleSingleDialog extends StatelessWidget {

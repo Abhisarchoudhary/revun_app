@@ -172,4 +172,37 @@ class TenantAccountService {
     );
     return data;
   }
+
+  /// --- Forgot password ---
+  static Future<Map<String, dynamic>?> forgotPasswordSendOtp({
+    required String email,
+  }) async {
+    return BaseService().post(
+      ApiUrl.forgotPasswordSendOtpUrl,
+      data: {'email': email},
+      isShowMessage: false,
+    );
+  }
+
+  static Future<Map<String, dynamic>?> forgotPasswordVerifyOtp({
+    required String email,
+    required String otp,
+  }) async {
+    return BaseService().post(
+      ApiUrl.forgotPasswordVerifyOtpUrl,
+      data: {'email': email, 'otp': otp},
+      isShowMessage: false,
+    );
+  }
+
+  static Future<Map<String, dynamic>?> forgotPasswordReset({
+    required String resetToken,
+    required String newPassword,
+  }) async {
+    return BaseService().post(
+      ApiUrl.forgotPasswordResetUrl,
+      data: {'reset_token': resetToken, 'new_password': newPassword},
+      isShowMessage: false,
+    );
+  }
 }

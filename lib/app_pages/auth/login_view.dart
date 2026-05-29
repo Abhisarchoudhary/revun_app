@@ -57,6 +57,29 @@ class _LoginViewState extends State<LoginView> {
     }
   }
 
+  ({String label, String icon}) _currentLanguage() {
+    switch (PreferencesManager.getPreferredLanguage()) {
+      case 'es':
+        return (label: 'Spanish', icon: ImagePath.spanishLanguageIcon);
+      case 'fr':
+        return (label: 'French', icon: ImagePath.frenchLanguageIcon);
+      case 'de':
+        return (label: 'German', icon: ImagePath.germanLanguageIcon);
+      case 'zh':
+        return (label: 'Chinese', icon: ImagePath.chineseLanguageIcon);
+      case 'ja':
+        return (label: 'Japanese', icon: ImagePath.japaneseLanguageIcon);
+      default:
+        return (label: 'English', icon: ImagePath.englishLanguageIcon);
+    }
+  }
+
+  void _openLanguagePicker() {
+    NavigationService.navigateTo(AppRoutes.chooseLanguageView).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -590,6 +613,7 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(2);
                               if (Platform.isIOS) {
                                 showDialog(
@@ -675,36 +699,34 @@ class _LoginViewState extends State<LoginView> {
               ],
             ),
             24.verticalSpace,
-            InkWell(
-              onTap: () {
-                NavigationService.navigateTo(AppRoutes.chooseLanguageView);
-              },
-              child: Container(
-                height: 40.h,
-                // width: 165.w,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.fieldBorderColor),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(
-                      ImagePath.englishLanguageIcon,
-                      height: 24.h,
-                      width: 24.w,
-                    ),
-                    8.horizontalSpace,
-                    Text(
-                      'English',
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            _languageChip(),
             42.verticalSpace,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _languageChip() {
+    final lang = _currentLanguage();
+    return InkWell(
+      onTap: _openLanguagePicker,
+      child: Container(
+        height: 40.h,
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(color: AppColors.fieldBorderColor),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(lang.icon, height: 24.h, width: 24.w),
+            8.horizontalSpace,
+            Text(
+              lang.label,
+              style: AppTextStyleSU.regular16(AppColors.primaryText),
+            ),
           ],
         ),
       ),
@@ -1126,6 +1148,7 @@ class _LoginViewState extends State<LoginView> {
                           20.horizontalSpace,
                           GestureDetector(
                             onTap: () async {
+                              if (state.isLoading) return;
                               context.read<AuthCubit>().updateSocialIndex(2);
                               if (Platform.isIOS) {
                                 showDialog(
@@ -1243,35 +1266,7 @@ class _LoginViewState extends State<LoginView> {
             ),
             32.verticalSpace,
             Spacer(),
-            InkWell(
-              onTap: () {
-                NavigationService.navigateTo(AppRoutes.chooseLanguageView);
-              },
-              child: Container(
-                height: 40.h,
-                // width: 165.w,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.fieldBorderColor),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(
-                      ImagePath.englishLanguageIcon,
-                      height: 24.h,
-                      width: 24.w,
-                    ),
-                    8.horizontalSpace,
-                    Text(
-                      'English',
-                      style: AppTextStyleSU.regular16(AppColors.primaryText),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            _languageChip(),
             42.verticalSpace,
           ],
         ),
