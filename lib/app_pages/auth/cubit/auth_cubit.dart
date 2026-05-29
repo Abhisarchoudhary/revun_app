@@ -40,6 +40,57 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(signUpModel: model));
   }
 
+  Future<ApiResult> signUpAuthApiCall() async {
+    emit(state.copyWith(phoneErrorText: null, isLoading: true));
+
+    try {
+      final model = SignUpModel(
+        firstName: state.firstName,
+        lastName: state.lastName,
+        email: state.email,
+        countryCode: state.countryCode,
+        countryISOCode: state.countryISOCode,
+        platform: Platform.isAndroid ? 'android' : 'ios',
+        phoneNumber: formatPhoneNumber(state.phoneNumber),
+        deviceToken: state.fcmToken,
+        termsAccepted: state.toggleAgreement,
+      );
+
+      final response = await AuthServices.signUp(model);
+      debugPrint("SignUp /auth/complete-onboarding Response----- ${response?.message}");
+
+      if (response?.status == true) {
+        final localToken = response?.data?.accessToken;
+        if (localToken != null && localToken.isNotEmpty) {
+          token = localToken;
+          PreferencesManager.saveAccessToken(localToken);
+        }
+        emit(state.copyWith(isLoading: false));
+        return ApiResult(success: true, message: response!.message ?? '');
+      } else {
+        emit(
+          state.copyWith(phoneErrorText: response?.message, isLoading: false),
+        );
+        return ApiResult(
+          success: false,
+          message: response?.message ?? 'Signup failed',
+        );
+      }
+    } catch (e) {
+      debugPrint("e----- ${e.toString()}");
+      emit(
+        state.copyWith(
+          phoneErrorText: 'Something went wrong. Please try again.',
+          isLoading: false,
+        ),
+      );
+      return ApiResult(
+        success: false,
+        message: 'Something went wrong. Please try again.',
+      );
+    }
+  }
+
   Future<ApiResult> signUpApiCall() async {
     emit(state.copyWith(phoneErrorText: null, isLoading: true));
 
@@ -144,6 +195,16 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  /// Role chosen by the user on the ChooseUserType screen, stored in prefs as
+  /// the lowercase enum name ('tenant'/'owner'/'realtor'). Returns the backend
+  /// value ('TENANT'/'OWNER'/'REALTOR'), defaulting to 'TENANT'.
+  static String getSelectedRole() {
+    final savedRole = PreferencesManager.getString('userRole');
+    return (savedRole != null && savedRole.isNotEmpty)
+        ? savedRole.toUpperCase()
+        : 'TENANT';
+  }
+
   /// Fetches device_id, device_name, device_type for verify-OTP / session.
   static Future<({String deviceId, String deviceName, String deviceType})>
   getDeviceInfo() async {
@@ -218,6 +279,7 @@ class AuthCubit extends Cubit<AuthState> {
         deviceId: device.deviceId,
         deviceName: device.deviceName,
         deviceType: device.deviceType,
+        role: getSelectedRole(),
       );
 
       AuthDataResponseModel? authDataResponseModel =
@@ -273,7 +335,7 @@ class AuthCubit extends Cubit<AuthState> {
         deviceId: device.deviceId,
         deviceName: device.deviceName,
         deviceType: device.deviceType,
-        role: 'TENANT',
+        role: getSelectedRole(),
       );
 
       AuthDataResponseModel? property = await AuthServices.socialLogin(model);
@@ -443,10 +505,13 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<ApiResult> magicLinkRequestApiCall({String role = 'TENANT'}) async {
+  Future<ApiResult> magicLinkRequestApiCall({String? role}) async {
     emit(state.copyWith(isLoading: true, errorText: null));
     try {
-      final model = MagicLinkRequestModel(email: state.email, role: role);
+      final model = MagicLinkRequestModel(
+        email: state.email,
+        role: role ?? getSelectedRole(),
+      );
       final response = await AuthServices.magicLinkRequest(model);
       debugPrint("magicLinkRequest response----- ${response?.message}");
 
