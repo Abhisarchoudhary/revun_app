@@ -672,7 +672,7 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
       "start_date": "2021-01-15",
       "monthly_income":
           state.monthlyIncome != null
-              ? int.parse(
+              ? double.parse(
                 state.monthlyIncome!.replaceAll("\$", "").replaceAll(",", ""),
               )
               : null,

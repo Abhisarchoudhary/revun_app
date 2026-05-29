@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -24,6 +27,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
   final ValueNotifier<DateTime?> _startDate = ValueNotifier(null);
   final ValueNotifier<DateTime?> _endDate = ValueNotifier(null);
   final ValueNotifier<String> _grade = ValueNotifier('');
+  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
 
   final TextEditingController _degreeNameController = TextEditingController();
   final TextEditingController _universityController = TextEditingController();
@@ -62,6 +66,66 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     _degreeNameFocusNode.addListener(_updateKeyboardVisibility);
     _universityFocusNode.addListener(_updateKeyboardVisibility);
     _gradeFocusNode.addListener(_updateKeyboardVisibility);
+
+    final entries = ResumeParsedDataStore.data?.education ?? const [];
+    if (entries.isNotEmpty) {
+      final first = entries.first;
+      if (first.degree.isNotEmpty) {
+        _degreeNameController.text = first.degree;
+        _degreeName.value = first.degree;
+        _degreeType.value = _matchDegreeType(first.degree);
+      }
+      if (first.school.isNotEmpty) {
+        _universityController.text = first.school;
+        _university.value = first.school;
+      }
+      final parsedStart = _parseEducationDate(first.startDate);
+      if (parsedStart != null) {
+        _startDate.value = parsedStart;
+        _startDateController.text = _formatDate(parsedStart);
+      }
+      final parsedEnd = _parseEducationDate(first.endDate);
+      if (parsedEnd != null) {
+        _endDate.value = parsedEnd;
+        _endDateController.text = _formatDate(parsedEnd);
+      }
+      final numericGrade = _extractGrade(first.grade);
+      if (numericGrade.isNotEmpty) {
+        _gradeController.text = numericGrade;
+        _grade.value = numericGrade;
+      }
+    }
+  }
+
+  String? _matchDegreeType(String degree) {
+    final lower = degree.toLowerCase();
+    if (lower.contains('phd') || lower.contains('doctor')) return 'PhD';
+    if (lower.contains('master')) return "Master's degree";
+    if (lower.contains('bachelor')) return "Bachelor's degree";
+    if (lower.contains('diploma')) return 'Diploma';
+    if (lower.contains('certificate')) return 'Certificate';
+    return null;
+  }
+
+  DateTime? _parseEducationDate(String raw) {
+    if (raw.isEmpty) return null;
+    final trimmed = raw.trim();
+    if (trimmed.toLowerCase() == 'present' ||
+        trimmed.toLowerCase() == 'current' ||
+        trimmed.toUpperCase() == 'YYYY') {
+      return null;
+    }
+    final yearOnly = RegExp(r'^\d{4}$');
+    if (yearOnly.hasMatch(trimmed)) {
+      return DateTime(int.parse(trimmed), 1, 1);
+    }
+    return DateTime.tryParse(trimmed);
+  }
+
+  String _extractGrade(String raw) {
+    if (raw.isEmpty) return '';
+    final match = RegExp(r'\d+(\.\d+)?').firstMatch(raw);
+    return match?.group(0) ?? '';
   }
 
   @override
@@ -72,6 +136,7 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
     _startDate.dispose();
     _endDate.dispose();
     _grade.dispose();
+    _isLoading.dispose();
     _degreeNameController.dispose();
     _universityController.dispose();
     _startDateController.dispose();
@@ -128,8 +193,40 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
         _university.value.isNotEmpty;
   }
 
-  void _onNext() {
-    if (!_isFormValid()) return;
+  String? _isoDate(DateTime? date) =>
+      date?.toIso8601String().split('T').first;
+
+  Future<void> _onNext() async {
+    if (!_isFormValid() || _isLoading.value) return;
+
+    _isLoading.value = true;
+    final startIso = _isoDate(_startDate.value);
+    final endIso = _isoDate(_endDate.value);
+    final grade = _grade.value.trim();
+    final response = await AccountDetailsService.postAccountInfo({
+      'type': 'EDUCATION_HISTORY',
+      'data': [
+        {
+          'degree_name': _degreeName.value,
+          'degree_type': _degreeType.value,
+          'university': _university.value,
+          if (startIso != null) 'start_date': startIso,
+          if (endIso != null) 'end_date': endIso,
+          if (grade.isNotEmpty) 'grade': grade,
+        },
+      ],
+    }, isShowMessage: false);
+    if (!mounted) return;
+    _isLoading.value = false;
+
+    if (response == null || response['success'] != true) {
+      ShowAppMessage.showToast(
+        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
+        type: ToastType.error,
+      );
+      return;
+    }
+
     Navigator.pushNamed(context, AppRoutes.resumeReferences);
   }
 
@@ -450,27 +547,46 @@ class _ResumeEducationHistoryState extends State<ResumeEducationHistory> {
                       ),
                       12.horizontalSpace,
                       Expanded(
-                        child: GestureDetector(
-                          onTap: isEnabled ? _onNext : null,
-                          child: Container(
-                            height: 50.h,
-                            decoration: BoxDecoration(
-                              color:
-                                  isEnabled
+                        child: ValueListenableBuilder<bool>(
+                          valueListenable: _isLoading,
+                          builder: (_, isLoading, __) {
+                            final tappable = isEnabled && !isLoading;
+                            return GestureDetector(
+                              onTap: tappable ? _onNext : null,
+                              child: Container(
+                                height: 50.h,
+                                decoration: BoxDecoration(
+                                  color: tappable
                                       ? AppColors.newPrimaryColor
                                       : AppColors.disableButtonColor,
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              'Next',
-                              style: AppTextStyleSU.semiBold18(
-                                isEnabled
-                                    ? Colors.white
-                                    : AppColors.disableButtonTextColor,
+                                  borderRadius: BorderRadius.circular(16.r),
+                                ),
+                                alignment: Alignment.center,
+                                child: isLoading
+                                    ? SizedBox(
+                                        width: 20.w,
+                                        height: 20.w,
+                                        child:
+                                            const CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            Colors.white,
+                                          ),
+                                        ),
+                                      )
+                                    : Text(
+                                        'Next',
+                                        style: AppTextStyleSU.semiBold18(
+                                          tappable
+                                              ? Colors.white
+                                              : AppColors
+                                                  .disableButtonTextColor,
+                                        ),
+                                      ),
                               ),
-                            ),
-                          ),
+                            );
+                          },
                         ),
                       ),
                     ],
