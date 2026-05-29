@@ -104,7 +104,6 @@ class AuthCubit extends Cubit<AuthState> {
         platform: Platform.isAndroid ? 'android' : 'ios',
         phoneNumber: formatPhoneNumber(state.phoneNumber),
         deviceToken: state.fcmToken,
-        termsAccepted: state.toggleAgreement,
         termsAccepted: true,
         preferredLanguage: PreferencesManager.getPreferredLanguage() ?? 'en',
       );
@@ -260,8 +259,6 @@ class AuthCubit extends Cubit<AuthState> {
     try {
       final device = await getDeviceInfo();
       final isEmail = type == 'email';
-      final role =
-          (PreferencesManager.getString("userRole") ?? 'tenant').toUpperCase();
       final model = VerifyOTPModel(
         otp: state.otp,
         type: type,
@@ -272,7 +269,6 @@ class AuthCubit extends Cubit<AuthState> {
         deviceId: device.deviceId,
         deviceName: device.deviceName,
         deviceType: device.deviceType,
-        role: role,
       );
 
       AuthDataResponseModel? authDataResponseModel =
