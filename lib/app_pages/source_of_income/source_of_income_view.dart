@@ -32,8 +32,13 @@ part 'widgets/step3_source_of_income_view.dart';
 
 class SourceOfIncomeView extends StatefulWidget {
   final bool? showStepIndicator;
+  final bool hideContinueButton;
 
-  const SourceOfIncomeView({super.key, this.showStepIndicator});
+  const SourceOfIncomeView({
+    super.key,
+    this.showStepIndicator,
+    this.hideContinueButton = false,
+  });
 
   @override
   State<SourceOfIncomeView> createState() => _SourceOfIncomeViewState();
@@ -564,14 +569,16 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
             ),
           ),
           27.verticalSpace,
-          AppCommonButton(
-            height: 50.h,
-            width: double.infinity,
-            text: "Continue",
-            borderColor: Colors.transparent,
-            backgroundColor: AppColors.newPrimaryColor,
-            onPressed: () => _showContinueDialog(),
-          ),
+          if (!widget.hideContinueButton) ...[
+            AppCommonButton(
+              height: 50.h,
+              width: double.infinity,
+              text: "Continue",
+              borderColor: Colors.transparent,
+              backgroundColor: AppColors.newPrimaryColor,
+              onPressed: () => _showContinueDialog(),
+            ),
+          ],
         ],
         24.verticalSpace,
       ],

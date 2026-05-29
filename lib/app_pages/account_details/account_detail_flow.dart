@@ -101,6 +101,7 @@ class _AccountDetailFlowViewState extends State<AccountDetailFlowView> {
                           onTap: () {
                             NavigationService.navigateTo(
                               AppRoutes.sourceOfIncomeView,
+                              arguments: {'hideContinueButton': true},
                             );
                           },
                         );

@@ -180,7 +180,7 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
   }
 
   void onSourceOfIncomeTap() {
-    NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
+    NavigationService.navigateTo(AppRoutes.sourceOfIncomeView, arguments: {'hideContinueButton': true});
   }
 
   void onReferencesTap() {
