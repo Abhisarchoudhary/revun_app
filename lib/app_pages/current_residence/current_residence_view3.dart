@@ -277,16 +277,16 @@ class _CurrentResidenceView3State extends State<CurrentResidenceView3> {
                                   key: const ValueKey('rented_widget'),
                                   onFocusNodeReady: _onRentFocusNodeReady,
                                 );
-                              case 'Owned – with mortgage':
+                              case 'Owned – With Mortgage':
                                 return OwnedWithMortgageWidget(
                                   key: const ValueKey('owned_mortgage_widget'),
                                   onFocusNodeReady: _onRentFocusNodeReady,
                                 );
-                              case 'Owned – mortgage-Free':
+                              case 'Owned – Mortgage-free':
                                 return OwnedMortgageFreeWidget(
                                   key: const ValueKey('owned_free_widget'),
                                 );
-                              case 'Living with family/ friends':
+                              case 'Living with Family/ friends':
                                 return LivingWithFamilyFriendsWidget(
                                   key: const ValueKey('family_widget'),
                                   onFocusNodeReady: _onRentFocusNodeReady,

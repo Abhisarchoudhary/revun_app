@@ -420,8 +420,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:revun/app_pages/pets/cubit/pets_state.dart';
-import 'package:revun/routes/app_pages.dart';
-import 'package:revun/utils/navigation.dart';
 
 import '../../../api/api_service/account_details.dart';
 import '../../../api/base_service.dart';
@@ -521,10 +519,11 @@ class PetsCubit extends Cubit<PetsState> {
       final success = await savePetData();
 
       if (success) {
-        Navigator.of(context).pop();
         context.read<AccountDetailsCubit>().fetchAccountInformation();
         loadAllPetData();
-        NavigationService.navigateTo(AppRoutes.bankDetailsView);
+        // Go two steps back after a successful save.
+        Navigator.of(context).pop();
+        Navigator.of(context).pop();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Failed to save pet data. Please try again.")),

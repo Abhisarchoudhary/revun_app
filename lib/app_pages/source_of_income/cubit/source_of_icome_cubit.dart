@@ -1079,21 +1079,11 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
                   state.sourceOfIncomeType != SourceOfIncomeType.selfEmployed) {
                 // Navigator.pop(context);
               }
-              if (navigate == 1) {
-                Navigator.of(context).pop();
-              }
+              // Skip: pop back to the "My Details" page.
               Navigator.of(context).pop();
               Navigator.of(context).pop();
-
-              if (isGotoInvite) {
-                NavigationService.navigateTo(
-                  // AppRoutes.offerMoveInSelectionView,
-                  AppRoutes.inviteTenantView,
-                  arguments: true,
-                );
-              } else {
-                NavigationService.navigateTo(AppRoutes.referencesView);
-              }
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
             },
           ),
     );

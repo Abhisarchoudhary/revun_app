@@ -35,13 +35,10 @@ class AccountDetailsViewWithBottomBar extends StatefulWidget {
 
 class _AccountDetailsViewWithBottomBarState
     extends State<AccountDetailsViewWithBottomBar> {
-  late int _currentPageIndex;
-
   final pagesList = [];
 
   @override
   void initState() {
-    _currentPageIndex = widget.initialIndex ?? 0;
     pagesList.addAll(
       widget.pages ??
           [

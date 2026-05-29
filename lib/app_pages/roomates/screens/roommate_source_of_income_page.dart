@@ -342,121 +342,119 @@ class _RoommateSourceOfIncomePageState
           );
         },
       ),
-      bottomNavigationBar: _isKeyboardVisible
-          ? KeyboardToolbar(
-              focusNodes: [
-                _monthlyIncomeFocusNode,
-                _schoolNameFocusNode,
-              ],
-            )
-          : BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
-            builder: (context, state) {
-              final cubit = context.read<RoommateProfileCubit>();
-              final isValid = cubit.isFinancialInfoValid;
+      bottomNavigationBar:
+          _isKeyboardVisible
+              ? KeyboardToolbar(
+                focusNodes: [_monthlyIncomeFocusNode, _schoolNameFocusNode],
+              )
+              : BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
+                builder: (context, state) {
+                  final cubit = context.read<RoommateProfileCubit>();
+                  final isValid = cubit.isFinancialInfoValid;
 
-              return Padding(
-                padding: EdgeInsets.all(16.w),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 22.h,
-                      ),
-                      child: Center(
-                        child: AppCommonButtonContainer(
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "This will be work after Api integration",
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            );
-                          },
-                          borderRadius: BorderRadius.circular(50.r),
-                          text: 'Add Additional Income',
-                          width: 211.w,
-                          height: 32.h,
-                          borderWidth: 1.5,
-                          fontStyle: AppTextStyleSU.semiBold14(
-                            AppColors.primaryColor,
+                  return Padding(
+                    padding: EdgeInsets.all(16.w),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 22.h,
                           ),
-                          borderColor: AppColors.primaryColor,
-                          textColor: AppColors.primaryColor,
-                          backgroundColor: AppColors.textWhiteColor,
-                          prefixIcon: Icon(
-                            Icons.add_circle_outline,
-                            color: AppColors.primaryColor,
-                            size: 20.sp,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (widget.isEdit != true) ...[
-                      Row(
-                        children: [
-                          // Skip button (30% width)
-                          Expanded(
-                            flex: 3,
-                            child: AppCommonButton(
-                              height: 50.h,
-                              text: 'Skip',
+                          child: Center(
+                            child: AppCommonButtonContainer(
                               onPressed: () {
-                                // Handle skip logic or navigate directly
-                                Navigator.of(context).pushNamed(
-                                  AppRoutes.roommateProfileSuccessView,
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      "This will be work after Api integration",
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
                                 );
                               },
+                              borderRadius: BorderRadius.circular(50.r),
+                              text: 'Add Additional Income',
+                              width: 211.w,
+                              height: 32.h,
+                              borderWidth: 1.5,
+                              fontStyle: AppTextStyleSU.semiBold14(
+                                AppColors.primaryColor,
+                              ),
                               borderColor: AppColors.primaryColor,
-                              backgroundColor: Colors.white,
                               textColor: AppColors.primaryColor,
+                              backgroundColor: AppColors.textWhiteColor,
+                              prefixIcon: Icon(
+                                Icons.add_circle_outline,
+                                color: AppColors.primaryColor,
+                                size: 20.sp,
+                              ),
                             ),
                           ),
+                        ),
+                        if (widget.isEdit != true) ...[
+                          Row(
+                            children: [
+                              // Skip button (30% width)
+                              Expanded(
+                                flex: 3,
+                                child: AppCommonButton(
+                                  height: 50.h,
+                                  text: 'Skip',
+                                  onPressed: () {
+                                    // Handle skip logic or navigate directly
+                                    Navigator.of(context).pushNamed(
+                                      AppRoutes.roommateProfileSuccessView,
+                                    );
+                                  },
+                                  borderColor: AppColors.primaryColor,
+                                  backgroundColor: Colors.white,
+                                  textColor: AppColors.primaryColor,
+                                ),
+                              ),
 
-                          10.horizontalSpace,
+                              10.horizontalSpace,
 
-                          // Save & Next button (70% width)
-                          Expanded(
-                            flex: 7,
-                            child: AppCommonButton(
-                              height: 50.h,
-                              text: 'Save & Next',
-                              onPressed:
-                                  isValid
-                                      ? () {
-                                        showAdditionalIncomeDialog(context);
-                                      }
-                                      : () {}, // Disabled state
-                              borderColor:
-                                  isValid
-                                      ? AppColors.primaryColor
-                                      : AppColors.lightGrayBorderColor,
-                              backgroundColor:
-                                  isValid
-                                      ? AppColors.primaryColor
-                                      : AppColors.lightGrayBorderColor,
+                              // Save & Next button (70% width)
+                              Expanded(
+                                flex: 7,
+                                child: AppCommonButton(
+                                  height: 50.h,
+                                  text: 'Save & Next',
+                                  onPressed:
+                                      isValid
+                                          ? () {
+                                            showAdditionalIncomeDialog(context);
+                                          }
+                                          : () {}, // Disabled state
+                                  borderColor:
+                                      isValid
+                                          ? AppColors.primaryColor
+                                          : AppColors.lightGrayBorderColor,
+                                  backgroundColor:
+                                      isValid
+                                          ? AppColors.primaryColor
+                                          : AppColors.lightGrayBorderColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 16.h),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: PercentageStepIndicator(
+                              currentStep: 1,
+                              totalSteps: 5,
+                              percentageCompleted: 50,
                             ),
                           ),
                         ],
-                      ),
-                      SizedBox(height: 16.h),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: PercentageStepIndicator(
-                          currentStep: 1,
-                          totalSteps: 5,
-                          percentageCompleted: 50,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              );
-            },
-          ),
+                      ],
+                    ),
+                  );
+                },
+              ),
     );
   }
 

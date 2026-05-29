@@ -166,418 +166,432 @@ class _ScheduleSourceOfIncomeState extends State<ScheduleSourceOfIncome> {
       body: Stack(
         children: [
           BlocBuilder<ScheduleTourCubit, ScheduleTourState>(
-        builder: (context, state) {
-          print(
-            "state.selectedSourceOfIncome ===> ${state.selectedSourceOfIncome}",
-          );
+            builder: (context, state) {
+              print(
+                "state.selectedSourceOfIncome ===> ${state.selectedSourceOfIncome}",
+              );
 
-          final bool hasIncomes = state.sourceOfIncomeList.isNotEmpty;
-          final bool isShowingSummary =
-              hasIncomes && state.selectedSourceOfIncome == null && !_showForm;
-          bool validateOption = _validateForm(state);
+              final bool hasIncomes = state.sourceOfIncomeList.isNotEmpty;
+              final bool isShowingSummary =
+                  hasIncomes &&
+                  state.selectedSourceOfIncome == null &&
+                  !_showForm;
+              bool validateOption = _validateForm(state);
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                20.verticalSpace,
-                RichText(
-                  text: TextSpan(
-                    text: "Income",
-                    style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
-                    children: [
-                      TextSpan(
-                        text: " Details",
-                        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    20.verticalSpace,
+                    RichText(
+                      text: TextSpan(
+                        text: "Income",
+                        style: AppTextStyleSU.semiBold24(
+                          AppColors.newPrimaryColor,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: " Details",
+                            style: AppTextStyleSU.semiBold24(
+                              AppColors.primaryText,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                32.verticalSpace,
+                    ),
+                    32.verticalSpace,
 
-                if (isShowingSummary || _isDeleteMode) ...[
-                  // Show saved incomes list
-                  ...state.sourceOfIncomeList.asMap().entries.map((entry) {
-                    final index = entry.key;
-                    final income = entry.value;
-                    final occupation =
-                        income['occupation'] ??
-                        income['service_provided'] ??
-                        income['government_program'] ??
-                        '';
-                    final sourceType =
-                        income['source_of_income'] as String? ?? '';
-                    final isSelected = _selectedForDeletion.contains(index);
-                    return InkWell(
-                      onTap: () {
-                        if (_isDeleteMode) {
-                          setState(() {
-                            if (isSelected) {
-                              _selectedForDeletion.remove(index);
+                    if (isShowingSummary || _isDeleteMode) ...[
+                      // Show saved incomes list
+                      ...state.sourceOfIncomeList.asMap().entries.map((entry) {
+                        final index = entry.key;
+                        final income = entry.value;
+                        final occupation =
+                            income['occupation'] ??
+                            income['service_provided'] ??
+                            income['government_program'] ??
+                            '';
+                        final sourceType =
+                            income['source_of_income'] as String? ?? '';
+                        final isSelected = _selectedForDeletion.contains(index);
+                        return InkWell(
+                          onTap: () {
+                            if (_isDeleteMode) {
+                              setState(() {
+                                if (isSelected) {
+                                  _selectedForDeletion.remove(index);
+                                } else {
+                                  _selectedForDeletion.add(index);
+                                }
+                              });
                             } else {
-                              _selectedForDeletion.add(index);
+                              _editingIndex = index;
+                              final cubit = context.read<ScheduleTourCubit>();
+                              cubit.loadSourceOfIncomeForEditing(index);
+                              final monthlyIncome = income['monthly_income'];
+                              if (monthlyIncome != null) {
+                                _monthlyIncomeController.text =
+                                    '\$$monthlyIncome';
+                              }
+                              final schoolName = income['school_name'];
+                              if (schoolName != null) {
+                                _schoolNameController.text =
+                                    schoolName.toString();
+                              }
                             }
-                          });
-                        } else {
-                          _editingIndex = index;
-                          final cubit = context.read<ScheduleTourCubit>();
-                          cubit.loadSourceOfIncomeForEditing(index);
-                          final monthlyIncome = income['monthly_income'];
-                          if (monthlyIncome != null) {
-                            _monthlyIncomeController.text = '\$$monthlyIncome';
-                          }
-                          final schoolName = income['school_name'];
-                          if (schoolName != null) {
-                            _schoolNameController.text = schoolName.toString();
-                          }
-                        }
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
-                        child: Row(
-                          children: [
-                            if (_isDeleteMode) ...[
-                              Container(
-                                height: 24,
-                                width: 24,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  color:
-                                      isSelected
-                                          ? AppColors.newPrimaryColor
-                                          : Colors.transparent,
-                                  border: Border.all(
-                                    color:
+                          },
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Row(
+                              children: [
+                                if (_isDeleteMode) ...[
+                                  Container(
+                                    height: 24,
+                                    width: 24,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(4),
+                                      color:
+                                          isSelected
+                                              ? AppColors.newPrimaryColor
+                                              : Colors.transparent,
+                                      border: Border.all(
+                                        color:
+                                            isSelected
+                                                ? AppColors.newPrimaryColor
+                                                : AppColors.newPrimaryColor,
+                                        width: 2,
+                                      ),
+                                    ),
+                                    child:
                                         isSelected
-                                            ? AppColors.newPrimaryColor
-                                            : AppColors.newPrimaryColor,
-                                    width: 2,
+                                            ? const Icon(
+                                              Icons.check,
+                                              size: 16,
+                                              color: Colors.white,
+                                            )
+                                            : null,
+                                  ),
+                                  16.horizontalSpace,
+                                ],
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        occupation.toString(),
+                                        style: AppTextStyleSU.semiBold16(
+                                          AppColors.primaryText,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      4.verticalSpace,
+                                      Text(
+                                        sourceType,
+                                        style: AppTextStyleSU.regular14(
+                                          AppColors.secondaryText,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                child:
-                                    isSelected
-                                        ? const Icon(
-                                          Icons.check,
-                                          size: 16,
-                                          color: Colors.white,
-                                        )
-                                        : null,
-                              ),
-                              16.horizontalSpace,
-                            ],
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    occupation.toString(),
-                                    style: AppTextStyleSU.semiBold16(
-                                      AppColors.primaryText,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                if (!_isDeleteMode)
+                                  Icon(
+                                    Icons.chevron_right,
+                                    color: AppColors.primaryText,
+                                    size: 24,
                                   ),
-                                  4.verticalSpace,
-                                  Text(
-                                    sourceType,
-                                    style: AppTextStyleSU.regular14(
-                                      AppColors.secondaryText,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              ],
                             ),
-                            if (!_isDeleteMode)
-                              Icon(
-                                Icons.chevron_right,
-                                color: AppColors.primaryText,
-                                size: 24,
-                              ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }),
-                ] else ...[
-                  // Show the form
-                  _buildSectionTitle('Source of income'),
-                  4.verticalSpace,
-                  DropdownButtonFormField2<String>(
-                    value: state.selectedSourceOfIncome,
-                    isExpanded: true,
-                    decoration: InputDecoration(
-                      contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(
-                          color: AppColors.fieldBorderColor,
-                          width: 1.5,
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(
-                          color: AppColors.fieldBorderColor,
-                          width: 1.5,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(
-                          color: AppColors.fieldBorderColor,
-                          width: 1.5,
-                        ),
-                      ),
-                      errorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(
-                          color: AppColors.fieldBorderColor,
-                          width: 1.5,
-                        ),
-                      ),
-                      focusedErrorBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                        borderSide: BorderSide(
-                          color: AppColors.fieldBorderColor,
-                          width: 1.5,
-                        ),
-                      ),
-                    ),
-                    hint: Text(
-                      'Select',
-                      style: AppTextStyleSU.regular16(AppColors.lightText),
-                    ),
-                    items:
-                        sourceOfIncomeOptions.map((String item) {
-                          return DropdownMenuItem<String>(
-                            value: item,
-                            child: Text(
-                              item,
-                              style: AppTextStyleSU.regular16(
-                                AppColors.primaryText,
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                    onChanged: (String? newValue) {
-                      final cubit = context.read<ScheduleTourCubit>();
-                      cubit.updateSourceOfIncome(newValue);
-                      cubit.updateOccupation(null);
-                      cubit.updateServiceProvided(null);
-                      cubit.updateGovernmentProgram(null);
-                      cubit.updateSchoolName(null);
-                      cubit.updateMonthlyIncome(null);
-                    },
-                    buttonStyleData: const ButtonStyleData(
-                      padding: EdgeInsets.only(right: 8),
-                    ),
-                    iconStyleData: const IconStyleData(
-                      icon: Icon(
-                        Icons.keyboard_arrow_down,
-                        color: AppColors.primaryColor,
-                      ),
-                      iconSize: 24,
-                    ),
-                    dropdownStyleData: DropdownStyleData(
-                      maxHeight: 300.h,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        color: Colors.white,
-                      ),
-                      elevation: 4,
-                      offset: const Offset(0, 0),
-                    ),
-                    menuItemStyleData: const MenuItemStyleData(
-                      padding: EdgeInsets.symmetric(horizontal: 16),
-                    ),
-                  ),
-                  SizedBox(height: 24.h),
-
-                  if (state.selectedSourceOfIncome != null) ...[
-                    _buildConditionalFields(state),
-                    SizedBox(height: 24.h),
-                  ],
-                ],
-                const Spacer(),
-                if (_isDeleteMode) ...[
-                  // Delete Income button
-                  if (_selectedForDeletion.isNotEmpty)
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 22.h,
-                      ),
-                      child: Center(
-                        child: AppCommonButtonContainer(
-                          onPressed: () => _showDeleteConfirmation(context),
-                          borderRadius: BorderRadius.circular(16.r),
-                          text: 'Delete Income',
-                          width: 152.w,
-                          height: 48.h,
-                          borderWidth: 1.5,
-                          fontStyle: AppTextStyleSU.semiBold14(
-                            AppColors.errorColor,
                           ),
-                          borderColor: AppColors.errorColor,
-                          textColor: AppColors.errorColor,
-                          backgroundColor: AppColors.textWhiteColor,
-                          prefixIcon: SvgPicture.string(
-                            '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        );
+                      }),
+                    ] else ...[
+                      // Show the form
+                      _buildSectionTitle('Source of income'),
+                      4.verticalSpace,
+                      DropdownButtonFormField2<String>(
+                        value: state.selectedSourceOfIncome,
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 16,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                            borderSide: BorderSide(
+                              color: AppColors.fieldBorderColor,
+                              width: 1.5,
+                            ),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                            borderSide: BorderSide(
+                              color: AppColors.fieldBorderColor,
+                              width: 1.5,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                            borderSide: BorderSide(
+                              color: AppColors.fieldBorderColor,
+                              width: 1.5,
+                            ),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                            borderSide: BorderSide(
+                              color: AppColors.fieldBorderColor,
+                              width: 1.5,
+                            ),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                            borderSide: BorderSide(
+                              color: AppColors.fieldBorderColor,
+                              width: 1.5,
+                            ),
+                          ),
+                        ),
+                        hint: Text(
+                          'Select',
+                          style: AppTextStyleSU.regular16(AppColors.lightText),
+                        ),
+                        items:
+                            sourceOfIncomeOptions.map((String item) {
+                              return DropdownMenuItem<String>(
+                                value: item,
+                                child: Text(
+                                  item,
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.primaryText,
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                        onChanged: (String? newValue) {
+                          final cubit = context.read<ScheduleTourCubit>();
+                          cubit.updateSourceOfIncome(newValue);
+                          cubit.updateOccupation(null);
+                          cubit.updateServiceProvided(null);
+                          cubit.updateGovernmentProgram(null);
+                          cubit.updateSchoolName(null);
+                          cubit.updateMonthlyIncome(null);
+                        },
+                        buttonStyleData: const ButtonStyleData(
+                          padding: EdgeInsets.only(right: 8),
+                        ),
+                        iconStyleData: const IconStyleData(
+                          icon: Icon(
+                            Icons.keyboard_arrow_down,
+                            color: AppColors.primaryColor,
+                          ),
+                          iconSize: 24,
+                        ),
+                        dropdownStyleData: DropdownStyleData(
+                          maxHeight: 300.h,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.white,
+                          ),
+                          elevation: 4,
+                          offset: const Offset(0, 0),
+                        ),
+                        menuItemStyleData: const MenuItemStyleData(
+                          padding: EdgeInsets.symmetric(horizontal: 16),
+                        ),
+                      ),
+                      SizedBox(height: 24.h),
+
+                      if (state.selectedSourceOfIncome != null) ...[
+                        _buildConditionalFields(state),
+                        SizedBox(height: 24.h),
+                      ],
+                    ],
+                    const Spacer(),
+                    if (_isDeleteMode) ...[
+                      // Delete Income button
+                      if (_selectedForDeletion.isNotEmpty)
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 22.h,
+                          ),
+                          child: Center(
+                            child: AppCommonButtonContainer(
+                              onPressed: () => _showDeleteConfirmation(context),
+                              borderRadius: BorderRadius.circular(16.r),
+                              text: 'Delete Income',
+                              width: 152.w,
+                              height: 48.h,
+                              borderWidth: 1.5,
+                              fontStyle: AppTextStyleSU.semiBold14(
+                                AppColors.errorColor,
+                              ),
+                              borderColor: AppColors.errorColor,
+                              textColor: AppColors.errorColor,
+                              backgroundColor: AppColors.textWhiteColor,
+                              prefixIcon: SvgPicture.string(
+                                '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6.75 0.75H12.75M0.75 3.75H18.75M16.75 3.75L16.0487 14.2693C15.9435 15.8475 15.8909 16.6367 15.55 17.235C15.2499 17.7618 14.7972 18.1853 14.2517 18.4497C13.632 18.75 12.8411 18.75 11.2593 18.75H8.24065C6.65891 18.75 5.86803 18.75 5.24834 18.4497C4.70276 18.1853 4.25009 17.7618 3.94998 17.235C3.60911 16.6367 3.5565 15.8475 3.45129 14.2693L2.75 3.75M7.75 8.25V13.25M11.75 8.25V13.25" stroke="#EB1C26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                            width: 18,
-                            height: 18,
-                          ),
-                          prefixIconPadding: EdgeInsets.only(right: 11),
-                        ),
-                      ),
-                    ),
-                ] else ...[
-                  // Additional Income button
-                  if (state.selectedSourceOfIncome != null || isShowingSummary)
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 22.h,
-                      ),
-                      child: Center(
-                        child: AppCommonButtonContainer(
-                          onPressed: () {
-                            if (isShowingSummary) {
-                              _editingIndex = null;
-                              final cubit = context.read<ScheduleTourCubit>();
-                              cubit.updateSourceOfIncome(null);
-                              cubit.updateOccupation(null);
-                              cubit.updateServiceProvided(null);
-                              cubit.updateGovernmentProgram(null);
-                              cubit.updateSchoolName(null);
-                              cubit.updateMonthlyIncome(null);
-                              _monthlyIncomeController.clear();
-                              _schoolNameController.clear();
-                              _occupationSearchController.clear();
-                              setState(() {
-                                _showForm = true;
-                              });
-                            } else {
-                              _addAdditionalIncome();
-                            }
-                          },
-                          borderRadius: BorderRadius.circular(16.r),
-                          text: 'Additional Income',
-                          width: 211.w,
-                          height: 40.h,
-                          borderWidth: 1.5,
-                          fontStyle: AppTextStyleSU.semiBold14(
-                            AppColors.newPrimaryColor,
-                          ),
-                          borderColor: AppColors.newPrimaryColor,
-                          textColor: AppColors.newPrimaryColor,
-                          backgroundColor: AppColors.textWhiteColor,
-                          prefixIcon: Icon(
-                            Icons.add,
-                            color: AppColors.newPrimaryColor,
-                            size: 20.sp,
+                                width: 18,
+                                height: 18,
+                              ),
+                              prefixIconPadding: EdgeInsets.only(right: 11),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                  // Buttons row
-                  if (isShowingSummary)
-                    AppCommonButton(
-                      height: 50.h,
-                      width: getScreenWidth() - 32,
-                      text: "Continue",
-                      borderColor: Colors.transparent,
-                      backgroundColor: AppColors.newPrimaryColor,
-                      onPressed: () {
-                        showAdditionalIncomeDialog(context);
-                      },
-                    )
-                  else
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 3,
-                          child: AppCommonButton(
-                            height: 50.h,
-                            text: 'Skip',
-                            onPressed: () {
-                              if (hasIncomes) {
-                                // Go back to summary without saving current form
-                                final cubit = context.read<ScheduleTourCubit>();
-                                cubit.updateSourceOfIncome(null);
-                                cubit.updateOccupation(null);
-                                cubit.updateServiceProvided(null);
-                                cubit.updateGovernmentProgram(null);
-                                cubit.updateSchoolName(null);
-                                cubit.updateMonthlyIncome(null);
-                                _monthlyIncomeController.clear();
-                                _schoolNameController.clear();
-                                _occupationSearchController.clear();
-                                _editingIndex = null;
-                                setState(() {
-                                  _showForm = false;
-                                });
-                              } else {
-                                Navigator.of(context).pop();
-                                context
-                                    .read<ScheduleTourCubit>()
-                                    .continueToNextStep3(false);
-                              }
-                            },
-                            borderColor: Colors.transparent,
-                            backgroundColor: Colors.white,
-                            textColor: AppColors.newPrimaryColor,
+                    ] else ...[
+                      // Additional Income button
+                      if (state.selectedSourceOfIncome != null ||
+                          isShowingSummary)
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 22.h,
                           ),
-                        ),
-                        10.horizontalSpace,
-                        Expanded(
-                          flex: 7,
-                          child: AppCommonButton(
-                            height: 50.h,
-                            isDisabled: !validateOption,
-                            text: 'Continue',
-                            borderColor: Colors.transparent,
-                            backgroundColor: AppColors.newPrimaryColor,
-                            onPressed: () {
-                              if (state.selectedSourceOfIncome != null &&
-                                  state.selectedSourceOfIncome !=
-                                      "Government Assistance") {
-                                if (_editingIndex != null) {
-                                  _saveEditedIncome(showForm: false);
+                          child: Center(
+                            child: AppCommonButtonContainer(
+                              onPressed: () {
+                                if (isShowingSummary) {
+                                  _editingIndex = null;
+                                  final cubit =
+                                      context.read<ScheduleTourCubit>();
+                                  cubit.updateSourceOfIncome(null);
+                                  cubit.updateOccupation(null);
+                                  cubit.updateServiceProvided(null);
+                                  cubit.updateGovernmentProgram(null);
+                                  cubit.updateSchoolName(null);
+                                  cubit.updateMonthlyIncome(null);
+                                  _monthlyIncomeController.clear();
+                                  _schoolNameController.clear();
+                                  _occupationSearchController.clear();
+                                  setState(() {
+                                    _showForm = true;
+                                  });
                                 } else {
-                                  _saveAndShowSummary();
+                                  _addAdditionalIncome();
                                 }
-                              } else {
-                                context
-                                    .read<ScheduleTourCubit>()
-                                    .addSourceOfIncomeMap();
-                                context
-                                    .read<ScheduleTourCubit>()
-                                    .callSourceOfIncomeApi();
-                              }
-                            },
+                              },
+                              borderRadius: BorderRadius.circular(16.r),
+                              text: 'Additional Income',
+                              width: 211.w,
+                              height: 40.h,
+                              borderWidth: 1.5,
+                              fontStyle: AppTextStyleSU.semiBold14(
+                                AppColors.newPrimaryColor,
+                              ),
+                              borderColor: AppColors.newPrimaryColor,
+                              textColor: AppColors.newPrimaryColor,
+                              backgroundColor: AppColors.textWhiteColor,
+                              prefixIcon: Icon(
+                                Icons.add,
+                                color: AppColors.newPrimaryColor,
+                                size: 20.sp,
+                              ),
+                            ),
                           ),
                         ),
-                      ],
-                    ),
-                  16.verticalSpace,
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: PercentageStepIndicator(
-                      currentStep: 3,
-                      totalSteps: 4,
-                      percentageCompleted: 100,
-                    ),
-                  ),
-                ],
-                24.verticalSpace,
-              ],
-            ),
-          );
-        },
+                      // Buttons row
+                      if (isShowingSummary)
+                        AppCommonButton(
+                          height: 50.h,
+                          width: getScreenWidth() - 32,
+                          text: "Continue",
+                          borderColor: Colors.transparent,
+                          backgroundColor: AppColors.newPrimaryColor,
+                          onPressed: () {
+                            showAdditionalIncomeDialog(context);
+                          },
+                        )
+                      else
+                        Row(
+                          children: [
+                            Expanded(
+                              flex: 3,
+                              child: AppCommonButton(
+                                height: 50.h,
+                                text: 'Skip',
+                                onPressed: () {
+                                  if (hasIncomes) {
+                                    // Go back to summary without saving current form
+                                    final cubit =
+                                        context.read<ScheduleTourCubit>();
+                                    cubit.updateSourceOfIncome(null);
+                                    cubit.updateOccupation(null);
+                                    cubit.updateServiceProvided(null);
+                                    cubit.updateGovernmentProgram(null);
+                                    cubit.updateSchoolName(null);
+                                    cubit.updateMonthlyIncome(null);
+                                    _monthlyIncomeController.clear();
+                                    _schoolNameController.clear();
+                                    _occupationSearchController.clear();
+                                    _editingIndex = null;
+                                    setState(() {
+                                      _showForm = false;
+                                    });
+                                  } else {
+                                    Navigator.of(context).pop();
+                                    context
+                                        .read<ScheduleTourCubit>()
+                                        .continueToNextStep3(false);
+                                  }
+                                },
+                                borderColor: Colors.transparent,
+                                backgroundColor: Colors.white,
+                                textColor: AppColors.newPrimaryColor,
+                              ),
+                            ),
+                            10.horizontalSpace,
+                            Expanded(
+                              flex: 7,
+                              child: AppCommonButton(
+                                height: 50.h,
+                                isDisabled: !validateOption,
+                                text: 'Continue',
+                                borderColor: Colors.transparent,
+                                backgroundColor: AppColors.newPrimaryColor,
+                                onPressed: () {
+                                  if (state.selectedSourceOfIncome != null &&
+                                      state.selectedSourceOfIncome !=
+                                          "Government Assistance") {
+                                    if (_editingIndex != null) {
+                                      _saveEditedIncome(showForm: false);
+                                    } else {
+                                      _saveAndShowSummary();
+                                    }
+                                  } else {
+                                    context
+                                        .read<ScheduleTourCubit>()
+                                        .addSourceOfIncomeMap();
+                                    context
+                                        .read<ScheduleTourCubit>()
+                                        .callSourceOfIncomeApi();
+                                  }
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      16.verticalSpace,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: PercentageStepIndicator(
+                          currentStep: 3,
+                          totalSteps: 4,
+                          percentageCompleted: 100,
+                        ),
+                      ),
+                    ],
+                    24.verticalSpace,
+                  ],
+                ),
+              );
+            },
           ),
           if (_isKeyboardVisible)
             Positioned(

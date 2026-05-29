@@ -11,9 +11,11 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/custom_confirmation_dialog.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
+import 'package:revun/utils/storage.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 class PetsPhotoView extends StatefulWidget {
@@ -34,6 +36,15 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
     if (image != null && mounted) {
       context.read<PetsCubit>().updatePetPhoto(image.path);
     }
+  }
+
+  Future<void> _downloadPhoto(String path) async {
+    final success = await DeviceStorage.saveDocumentToGallery(path);
+    if (!mounted) return;
+    ShowAppMessage.showToast(
+      success ? "Image saved to gallery" : "Failed to save image",
+      type: success ? ToastType.success : ToastType.error,
+    );
   }
 
   @override
@@ -380,46 +391,71 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                             ),
                           ),
 
-                          // Upload button — active only when no photo
-                          InkWell(
-                            onTap:
-                                state.petPhotoPath == null ? _pickImage : null,
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 8.h,
-                              ),
-                              child: Opacity(
-                                opacity: state.petPhotoPath == null ? 1.0 : 0.5,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    SvgPicture.asset(
-                                      ImagePath.uploadIcon,
-                                      height: 24.h,
-                                      width: 24.w,
-                                      colorFilter: ColorFilter.mode(
-                                        state.petPhotoPath == null
-                                            ? AppColors.newPrimaryColor
-                                            : AppColors.lightText,
-                                        BlendMode.srcIn,
+                          // No photo → Upload button. Photo exists → Download.
+                          state.petPhotoPath == null
+                              ? InkWell(
+                                onTap: _pickImage,
+                                borderRadius: BorderRadius.circular(8.r),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12.w,
+                                    vertical: 8.h,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.asset(
+                                        ImagePath.uploadIcon,
+                                        height: 24.h,
+                                        width: 24.w,
+                                        colorFilter: ColorFilter.mode(
+                                          AppColors.newPrimaryColor,
+                                          BlendMode.srcIn,
+                                        ),
                                       ),
-                                    ),
-                                    12.horizontalSpace,
-                                    Text(
-                                      "Upload",
-                                      style: AppTextStyleSU.semiBold18(
-                                        state.petPhotoPath == null
-                                            ? AppColors.newPrimaryColor
-                                            : AppColors.lightText,
+                                      12.horizontalSpace,
+                                      Text(
+                                        "Upload",
+                                        style: AppTextStyleSU.semiBold18(
+                                          AppColors.newPrimaryColor,
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
+                                ),
+                              )
+                              : InkWell(
+                                onTap:
+                                    () => _downloadPhoto(state.petPhotoPath!),
+                                borderRadius: BorderRadius.circular(8.r),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12.w,
+                                    vertical: 8.h,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.asset(
+                                        ImagePath.downloadIcon,
+                                        height: 20.h,
+                                        width: 20.w,
+                                        colorFilter: ColorFilter.mode(
+                                          AppColors.primaryColor,
+                                          BlendMode.srcIn,
+                                        ),
+                                      ),
+                                      8.horizontalSpace,
+                                      Text(
+                                        "Download",
+                                        style: AppTextStyleSU.semiBold18(
+                                          AppColors.primaryColor,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
                         ],
                       ),
                     ),
