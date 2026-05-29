@@ -134,9 +134,9 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
       state.copyWith(
         housingStatusList: [
           'Rented',
-          'Owned – with mortgage',
-          'Owned – mortgage-Free',
-          'Living with family/ friends',
+          'Owned – With Mortgage',
+          'Owned – Mortgage-free',
+          'Living with Family/ friends',
           'Shelter',
         ],
         numbersList: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
@@ -167,9 +167,9 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
         // Don't reset selectedHousingStatus - preserve the selected value
         housingStatusList: [
           'Rented',
-          'Owned – with mortgage',
-          'Owned – mortgage-Free',
-          'Living with family/ friends',
+          'Owned – With Mortgage',
+          'Owned – Mortgage-free',
+          'Living with Family/ friends',
           'Shelter',
         ],
         // Only reset other housing-related fields if they haven't been set
@@ -657,14 +657,14 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
             state.rentAmount!.isNotEmpty &&
             state.selectedBedroomNumber != null &&
             state.selectedBathroomNumber != null;
-      case 'Owned – with mortgage':
+      case 'Owned – With Mortgage':
         return state.livingSinceDate != null &&
             state.rentAmount != null &&
             state.rentAmount!.isNotEmpty &&
             state.selectedPaymentObligation != null;
-      case 'Owned – mortgage-Free':
+      case 'Owned – Mortgage-free':
         return state.livingSinceDate != null;
-      case 'Living with family/ friends':
+      case 'Living with Family/ friends':
         return state.livingSinceDate != null &&
             state.rentAmount != null &&
             state.rentAmount!.isNotEmpty;
