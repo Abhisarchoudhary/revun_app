@@ -254,5 +254,6 @@ class AgreementDialog extends StatelessWidget {
         ),
       ),
     );
+
   }
 }
