@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:revun/api/api_service/account_details.dart';
-import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
-import 'package:revun/app_pages/auth/cubit/auth_state.dart';
-import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_textfield.dart';
-import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -41,7 +35,6 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
   late final TextEditingController _lastNameController;
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
-  late final String _initialCountryISOCode;
 
   final phoneMaskFormatter = MaskTextInputFormatter(
     mask: '(###) ### - ####',
@@ -51,47 +44,10 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
   @override
   void initState() {
     super.initState();
-    final cubit = context.read<AuthCubit>();
-    final cubitState = cubit.state;
-    final cubitEmail = cubitState.email ?? '';
-    final cubitPhoneDigits = cubitState.phoneNumber.replaceAll(
-      RegExp(r'\D'),
-      '',
-    );
-
-    final parsed = ResumeParsedDataStore.data;
-    final parsedFirstName = (parsed?.firstName ?? '').trim();
-    final parsedLastName = (parsed?.lastName ?? '').trim();
-    final parsedEmail = (parsed?.email ?? '').trim();
-    final parsedPhone = (parsed?.phone ?? '').replaceAll(RegExp(r'\D'), '');
-
-    final firstName = widget.firstName.isNotEmpty
-        ? widget.firstName
-        : parsedFirstName;
-    final lastName = widget.lastName.isNotEmpty
-        ? widget.lastName
-        : parsedLastName;
-    final email = cubitEmail.isNotEmpty
-        ? cubitEmail
-        : (widget.email.isNotEmpty ? widget.email : parsedEmail);
-    final rawPhone = cubitPhoneDigits.isNotEmpty
-        ? cubitPhoneDigits
-        : (widget.phone.isNotEmpty ? widget.phone : parsedPhone);
-    final digits = rawPhone.replaceAll(RegExp(r'\D'), '');
-    final maskedPhone =
-        digits.isNotEmpty ? phoneMaskFormatter.maskText(digits) : '';
-
-    _initialCountryISOCode = cubitState.countryISOCode.isNotEmpty
-        ? cubitState.countryISOCode
-        : 'CA';
-
-    _firstNameController = TextEditingController(text: firstName);
-    _lastNameController = TextEditingController(text: lastName);
-    _emailController = TextEditingController(text: email);
-    _phoneController = TextEditingController(text: maskedPhone);
-
-    cubit.onFirstNameChanged(firstName);
-    cubit.onLastNameChanged(lastName);
+    _firstNameController = TextEditingController(text: widget.firstName);
+    _lastNameController = TextEditingController(text: widget.lastName);
+    _emailController = TextEditingController(text: widget.email);
+    _phoneController = TextEditingController(text: widget.phone);
   }
 
   @override
@@ -103,51 +59,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
     super.dispose();
   }
 
-  Future<void> _onNext() async {
-    final cubit = context.read<AuthCubit>();
-    if (cubit.state.isLoading) return;
-
-    final firstName = _firstNameController.text.trim();
-    final lastName = _lastNameController.text.trim();
-
-    if (firstName.isEmpty || lastName.isEmpty) {
-      ShowAppMessage.showToast(
-        'Please enter your first and last name',
-        type: ToastType.error,
-      );
-      return;
-    }
-
-    cubit.onFirstNameChanged(firstName);
-    cubit.onLastNameChanged(lastName);
-
-    FocusManager.instance.primaryFocus?.unfocus();
-
-    final result = await cubit.signUpAuthApiCall();
-    if (!mounted) return;
-
-    if (!result.success) {
-      ShowAppMessage.showToast(
-        result.message,
-        type: ToastType.error,
-      );
-      return;
-    }
-
-    final state = cubit.state;
-    final phoneDigits = cubit.formatPhoneNumber(state.phoneNumber);
-    await AccountDetailsService.postAccountInfo({
-      'type': 'PERSONAL_INFORMATION',
-      'data': {
-        'first_name': firstName,
-        'sur_name': lastName,
-        'email': state.email,
-        'mobile_number': phoneDigits,
-        'country_code': state.countryCode,
-      },
-    }, isShowMessage: false);
-    if (!mounted) return;
-
+  void _onNext() {
     Navigator.pushNamed(context, AppRoutes.resumePersonalInfo);
   }
 
@@ -235,14 +147,12 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
               ),
               8.verticalSpace,
               AppTextField(
+                readOnly: true,
                 controller: _firstNameController,
                 hintText: 'John',
                 borderColor: AppColors.fieldBorderColor,
                 focusedColor: AppColors.fieldBorderColor,
                 borderRadius: 8.r,
-                textCapitalization: TextCapitalization.words,
-                onChanged: (value) =>
-                    context.read<AuthCubit>().onFirstNameChanged(value),
               ),
             ],
           ),
@@ -258,14 +168,12 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
               ),
               8.verticalSpace,
               AppTextField(
+                readOnly: true,
                 controller: _lastNameController,
                 hintText: 'Doe',
                 borderColor: AppColors.fieldBorderColor,
                 focusedColor: AppColors.fieldBorderColor,
                 borderRadius: 8.r,
-                textCapitalization: TextCapitalization.words,
-                onChanged: (value) =>
-                    context.read<AuthCubit>().onLastNameChanged(value),
               ),
             ],
           ),
@@ -356,7 +264,7 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
             borderRadius: BorderRadius.circular(10),
           ),
           onCountryChanged: (country) {},
-          initialCountryCode: _initialCountryISOCode,
+          initialCountryCode: 'CA',
           onChanged: (phone) {},
           decoration: InputDecoration(
             filled: true,
@@ -433,42 +341,25 @@ class _ResumePersonalDetailsState extends State<ResumePersonalDetails> {
           child: _buildSecurityNote(),
         ),
         24.verticalSpace,
-        BlocBuilder<AuthCubit, AuthState>(
-          buildWhen: (p, c) => p.isLoading != c.isLoading,
-          builder: (context, state) {
-            final isLoading = state.isLoading;
-            return Container(
-              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
-              color: Colors.white,
-              child: GestureDetector(
-                onTap: isLoading ? null : _onNext,
-                child: Container(
-                  width: double.infinity,
-                  height: 50.h,
-                  decoration: BoxDecoration(
-                    color: AppColors.newPrimaryColor,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                  alignment: Alignment.center,
-                  child: isLoading
-                      ? SizedBox(
-                          width: 20.w,
-                          height: 20.w,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              Colors.white,
-                            ),
-                          ),
-                        )
-                      : Text(
-                          'Next',
-                          style: AppTextStyleSU.semiBold18(Colors.white),
-                        ),
-                ),
+        Container(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
+          color: Colors.white,
+          child: GestureDetector(
+            onTap: _onNext,
+            child: Container(
+              width: double.infinity,
+              height: 50.h,
+              decoration: BoxDecoration(
+                color: AppColors.newPrimaryColor,
+                borderRadius: BorderRadius.circular(16.r),
               ),
-            );
-          },
+              alignment: Alignment.center,
+              child: Text(
+                'Next',
+                style: AppTextStyleSU.semiBold18(Colors.white),
+              ),
+            ),
+          ),
         ),
       ],
     );

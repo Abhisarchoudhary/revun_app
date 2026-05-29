@@ -264,11 +264,11 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
       }
       if (state.monthlyIncome != null && state.monthlyIncome!.isNotEmpty) {
         dataItem['monthly_income'] =
-            double.tryParse(state.monthlyIncome!) ??
-            double.tryParse(
-              state.monthlyIncome!.replaceAll(RegExp(r'[^\d.]'), ''),
+            int.tryParse(state.monthlyIncome!) ??
+            int.tryParse(
+              state.monthlyIncome!.replaceAll(RegExp(r'[^\d]'), ''),
             ) ??
-            0.0;
+            0;
       }
       if (state.serviceProvider != null && state.serviceProvider!.isNotEmpty) {
         dataItem['service_provided'] = state.serviceProvider;
@@ -828,11 +828,11 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
       if (state.sourceOfIncomeType == SourceOfIncomeType.studentSupported) {
         if (state.monthlyIncome != null && state.monthlyIncome!.isNotEmpty) {
           dataItem['monthly_income'] =
-              double.tryParse(state.monthlyIncome!) ??
-              double.tryParse(
-                state.monthlyIncome!.replaceAll(RegExp(r'[^\d.]'), ''),
+              int.tryParse(state.monthlyIncome!) ??
+              int.tryParse(
+                state.monthlyIncome!.replaceAll(RegExp(r'[^\d]'), ''),
               ) ??
-              0.0;
+              0;
         }
       }
 

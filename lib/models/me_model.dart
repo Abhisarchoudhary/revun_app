@@ -40,7 +40,6 @@ class MeData {
     final DateTime? createdAt;
     final DateTime? updatedAt;
     final bool? hasPassword;
-    final bool? trrebAgreement;
 
     MeData({
         this.id,
@@ -56,7 +55,6 @@ class MeData {
         this.createdAt,
         this.updatedAt,
         this.hasPassword,
-        this.trrebAgreement,
     });
 
     factory MeData.fromJson(Map<String, dynamic> json) => MeData(
@@ -73,7 +71,6 @@ class MeData {
         createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
         hasPassword: json["hasPassword"],
-        trrebAgreement: json["trreb_agreement"],
     );
 
     Map<String, dynamic> toJson() => {
@@ -89,7 +86,6 @@ class MeData {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "hasPassword": hasPassword,
-        "trreb_agreement": trrebAgreement,
     };
     MeData copyWith({
         String? id,
@@ -105,7 +101,6 @@ class MeData {
         DateTime? createdAt,
         DateTime? updatedAt,
         bool? hasPassword,
-        bool? trrebAgreement,
     }) {
         return MeData(
             id: id ?? this.id,
@@ -121,7 +116,6 @@ class MeData {
             createdAt: createdAt ?? this.createdAt,
             updatedAt: updatedAt ?? this.updatedAt,
             hasPassword: hasPassword ?? this.hasPassword,
-            trrebAgreement: trrebAgreement ?? this.trrebAgreement,
         );
     }
 }

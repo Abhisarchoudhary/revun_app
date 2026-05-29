@@ -6,7 +6,6 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
-import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -34,7 +33,6 @@ class ResumePhoneVerification extends StatefulWidget {
 
 class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
   late final TextEditingController _phoneController;
-  late final String _initialCountryISOCode;
 
   final FocusNode _phoneFocusNode = FocusNode();
 
@@ -55,64 +53,31 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
   @override
   void initState() {
     super.initState();
-    final cubitState = context.read<AuthCubit>().state;
-    final parsed = ResumeParsedDataStore.data;
-    final cubitPhoneDigits = cubitState.phoneNumber.replaceAll(
-      RegExp(r'\D'),
-      '',
-    );
-    final rawPhone = cubitPhoneDigits.isNotEmpty
-        ? cubitPhoneDigits
-        : (widget.phone.isNotEmpty ? widget.phone : (parsed?.phone ?? ''));
-    final dialCode = cubitState.countryCode.isNotEmpty
-        ? cubitState.countryCode
-        : (widget.countryCode.isNotEmpty
-            ? widget.countryCode
-            : (parsed?.countryCode.isNotEmpty == true
-                ? parsed!.countryCode
-                : '+1'));
-    _initialCountryISOCode = cubitState.countryISOCode.isNotEmpty
-        ? cubitState.countryISOCode
-        : 'CA';
-    final maskedPhone = rawPhone.isNotEmpty
-        ? phoneMaskFormatter.maskText(rawPhone)
-        : '';
-    _phoneController = TextEditingController(text: maskedPhone);
+    _phoneController = TextEditingController(text: widget.phone);
     _phoneFocusNode.addListener(_updateKeyboardVisibility);
-
-    final digits = rawPhone.replaceAll(RegExp(r'\D'), '');
-    final isTenDigits = digits.length == 10;
     context.read<AuthCubit>().onPhoneChanged(
-      rawPhone,
-      countryCode: dialCode,
-      countryISOCode: _initialCountryISOCode,
-      isButtonEnabled: isTenDigits,
+      widget.phone,
+      countryCode: widget.countryCode,
+      countryISOCode: 'CA',
+      isButtonEnabled: false,
       showError: null,
     );
   }
 
-  Future<void> _submitPhone() async {
-    final authCubit = context.read<AuthCubit>();
-    final state = authCubit.state;
-    if (!state.isButtonEnabled || state.isLoading) {
-      FocusManager.instance.primaryFocus?.unfocus();
-      return;
-    }
-
-    FocusScope.of(context).unfocus();
-
-    final result = await authCubit.sendOtpApiCall(type: 'phone');
-    if (!mounted) return;
-
-    if (result.success) {
+  void _submitPhone() {
+    final state = context.read<AuthCubit>().state;
+    if (state.isButtonEnabled && !state.isLoading) {
+      FocusScope.of(context).unfocus();
       Navigator.pushNamed(
         context,
         AppRoutes.resumePhoneOtp,
         arguments: {
-          'phone': authCubit.state.phoneNumber,
-          'countryCode': authCubit.state.countryCode,
+          'phone': state.phoneNumber,
+          'countryCode': state.countryCode,
         },
       );
+    } else {
+      FocusManager.instance.primaryFocus?.unfocus();
     }
   }
 
@@ -250,7 +215,7 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                                         : null,
                               );
                             },
-                            initialCountryCode: _initialCountryISOCode,
+                            initialCountryCode: 'CA',
                             onChanged: (phone) {
                               final rawNumber =
                                   phoneMaskFormatter.getUnmaskedText();
@@ -367,10 +332,17 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                       width: double.infinity,
                       height: 50.h,
                       text: 'Verify',
-                      isLoading: state.isLoading,
                       onPressed: () {
                         if (isActive && !state.isLoading) {
-                          _submitPhone();
+                          FocusScope.of(context).unfocus();
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.resumePhoneOtp,
+                            arguments: {
+                              'phone': state.phoneNumber,
+                              'countryCode': state.countryCode,
+                            },
+                          );
                         }
                       },
                       backgroundColor:

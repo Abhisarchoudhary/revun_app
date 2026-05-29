@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -639,7 +640,6 @@ class _LoginViewState extends State<LoginView> {
                                 );
                                 return;
                               }
-                              if (state.isLoading) return;
                               context.read<AuthCubit>().setLoading(true);
                               try {
                                 final authService = SocialAuthService();
@@ -1174,7 +1174,6 @@ class _LoginViewState extends State<LoginView> {
                                 );
                                 return;
                               }
-                              if (state.isLoading) return;
                               context.read<AuthCubit>().setLoading(true);
                               try {
                                 final authService = SocialAuthService();

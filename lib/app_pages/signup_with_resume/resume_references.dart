@@ -3,11 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
-import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -27,8 +25,6 @@ class _ResumeReferencesState extends State<ResumeReferences> {
   final ValueNotifier<String> _email = ValueNotifier('');
   final ValueNotifier<String?> _relationship = ValueNotifier(null);
   final ValueNotifier<String?> _timeKnown = ValueNotifier(null);
-  final ValueNotifier<bool> _isLoading = ValueNotifier(false);
-  String _countryCode = '+1';
 
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -90,7 +86,6 @@ class _ResumeReferencesState extends State<ResumeReferences> {
     _email.dispose();
     _relationship.dispose();
     _timeKnown.dispose();
-    _isLoading.dispose();
     _firstNameController.dispose();
     _lastNameController.dispose();
     _emailController.dispose();
@@ -110,36 +105,8 @@ class _ResumeReferencesState extends State<ResumeReferences> {
     return _firstName.value.isNotEmpty && _lastName.value.isNotEmpty;
   }
 
-  Future<void> _onNext() async {
-    if (!_isFormValid() || _isLoading.value) return;
-
-    _isLoading.value = true;
-    final phoneDigits = phoneMaskFormatter
-        .getUnmaskedText()
-        .replaceAll(RegExp(r'\D'), '');
-    final email = _email.value.trim();
-    final response = await AccountDetailsService.postAccountInfo({
-      'type': 'REFERENCES',
-      'data': {
-        'first_name': _firstName.value,
-        'last_name': _lastName.value,
-        if (email.isNotEmpty) 'email': email,
-        if (phoneDigits.isNotEmpty) 'mobile_number': phoneDigits,
-        if (phoneDigits.isNotEmpty) 'country_code': _countryCode,
-        if (_relationship.value != null) 'relationship': _relationship.value,
-      },
-    }, isShowMessage: false);
-    if (!mounted) return;
-    _isLoading.value = false;
-
-    if (response == null || response['success'] != true) {
-      ShowAppMessage.showToast(
-        (response?['message'] as String?) ?? 'Failed to save. Please try again.',
-        type: ToastType.error,
-      );
-      return;
-    }
-
+  void _onNext() {
+    if (!_isFormValid()) return;
     Navigator.pushNamed(context, AppRoutes.resumeVehicles);
   }
 
@@ -361,12 +328,7 @@ class _ResumeReferencesState extends State<ResumeReferences> {
             borderRadius: BorderRadius.circular(10),
           ),
           initialCountryCode: 'CA',
-          onCountryChanged: (country) {
-            _countryCode = '+${country.dialCode}';
-          },
-          onChanged: (phone) {
-            _countryCode = phone.countryCode;
-          },
+          onChanged: (_) {},
           decoration: InputDecoration(
             hintText: '(XXX) XXX-XXXX',
             hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
@@ -459,44 +421,27 @@ class _ResumeReferencesState extends State<ResumeReferences> {
                   ),
                   12.horizontalSpace,
                   Expanded(
-                    child: ValueListenableBuilder<bool>(
-                      valueListenable: _isLoading,
-                      builder: (_, isLoading, __) {
-                        final tappable = isEnabled && !isLoading;
-                        return GestureDetector(
-                          onTap: tappable ? _onNext : null,
-                          child: Container(
-                            height: 50.h,
-                            decoration: BoxDecoration(
-                              color: tappable
+                    child: GestureDetector(
+                      onTap: isEnabled ? _onNext : null,
+                      child: Container(
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          color:
+                              isEnabled
                                   ? AppColors.newPrimaryColor
                                   : AppColors.disableButtonColor,
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                            alignment: Alignment.center,
-                            child: isLoading
-                                ? SizedBox(
-                                    width: 20.w,
-                                    height: 20.w,
-                                    child: const CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      valueColor:
-                                          AlwaysStoppedAnimation<Color>(
-                                        Colors.white,
-                                      ),
-                                    ),
-                                  )
-                                : Text(
-                                    'Next',
-                                    style: AppTextStyleSU.semiBold18(
-                                      tappable
-                                          ? Colors.white
-                                          : AppColors.disableButtonTextColor,
-                                    ),
-                                  ),
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'Next',
+                          style: AppTextStyleSU.semiBold18(
+                            isEnabled
+                                ? Colors.white
+                                : AppColors.disableButtonTextColor,
                           ),
-                        );
-                      },
+                        ),
+                      ),
                     ),
                   ),
                 ],
