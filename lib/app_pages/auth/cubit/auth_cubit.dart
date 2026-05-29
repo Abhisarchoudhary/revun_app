@@ -195,6 +195,16 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  /// Role chosen by the user on the ChooseUserType screen, stored in prefs as
+  /// the lowercase enum name ('tenant'/'owner'/'realtor'). Returns the backend
+  /// value ('TENANT'/'OWNER'/'REALTOR'), defaulting to 'TENANT'.
+  static String getSelectedRole() {
+    final savedRole = PreferencesManager.getString('userRole');
+    return (savedRole != null && savedRole.isNotEmpty)
+        ? savedRole.toUpperCase()
+        : 'TENANT';
+  }
+
   /// Fetches device_id, device_name, device_type for verify-OTP / session.
   static Future<({String deviceId, String deviceName, String deviceType})>
   getDeviceInfo() async {
@@ -269,6 +279,7 @@ class AuthCubit extends Cubit<AuthState> {
         deviceId: device.deviceId,
         deviceName: device.deviceName,
         deviceType: device.deviceType,
+        role: getSelectedRole(),
       );
 
       AuthDataResponseModel? authDataResponseModel =
@@ -324,7 +335,7 @@ class AuthCubit extends Cubit<AuthState> {
         deviceId: device.deviceId,
         deviceName: device.deviceName,
         deviceType: device.deviceType,
-        role: 'TENANT',
+        role: getSelectedRole(),
       );
 
       AuthDataResponseModel? property = await AuthServices.socialLogin(model);
@@ -494,10 +505,13 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<ApiResult> magicLinkRequestApiCall({String role = 'TENANT'}) async {
+  Future<ApiResult> magicLinkRequestApiCall({String? role}) async {
     emit(state.copyWith(isLoading: true, errorText: null));
     try {
-      final model = MagicLinkRequestModel(email: state.email, role: role);
+      final model = MagicLinkRequestModel(
+        email: state.email,
+        role: role ?? getSelectedRole(),
+      );
       final response = await AuthServices.magicLinkRequest(model);
       debugPrint("magicLinkRequest response----- ${response?.message}");
 
