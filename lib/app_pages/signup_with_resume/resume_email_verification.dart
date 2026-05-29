@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/auth/cubit/auth_state.dart';
+import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_common_dialog.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
+import 'package:revun/utils/navigation.dart';
 
 class ResumeEmailVerification extends StatefulWidget {
   final String email;
@@ -36,8 +42,13 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
   @override
   void initState() {
     super.initState();
-    _emailController = TextEditingController(text: widget.email);
-    _isEmailFilled.value = widget.email.trim().isNotEmpty;
+    final cubitEmail = context.read<AuthCubit>().state.email ?? '';
+    final parsedEmail = ResumeParsedDataStore.data?.email ?? '';
+    final initialEmail = cubitEmail.isNotEmpty
+        ? cubitEmail
+        : (widget.email.isNotEmpty ? widget.email : parsedEmail);
+    _emailController = TextEditingController(text: initialEmail);
+    _isEmailFilled.value = initialEmail.trim().isNotEmpty;
     _emailController.addListener(_onEmailChanged);
     _emailFocusNode.addListener(_updateKeyboardVisibility);
   }
@@ -46,16 +57,64 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
     _isEmailFilled.value = _emailController.text.trim().isNotEmpty;
   }
 
-  void _submitEmail() {
-    if (!_isEmailFilled.value) {
+  Future<void> _submitEmail() async {
+    final email = _emailController.text.trim();
+    if (email.isEmpty) {
       FocusManager.instance.primaryFocus?.unfocus();
       return;
     }
+
+    final authCubit = context.read<AuthCubit>();
+    if (authCubit.state.isLoading) return;
+
     FocusManager.instance.primaryFocus?.unfocus();
-    Navigator.pushNamed(
-      context,
-      AppRoutes.resumeEmailOtp,
-      arguments: {'email': _emailController.text.trim()},
+    authCubit.onEmailChanged(email);
+
+    final result = await authCubit.sendOtpApiCall(
+      type: 'email',
+      checkExists: true,
+    );
+
+    if (!mounted) return;
+
+    if (result.success) {
+      Navigator.pushNamed(
+        context,
+        AppRoutes.resumeEmailOtp,
+        arguments: {'email': email, 'flow': 'resume'},
+      );
+    } else {
+      _showEmailExistsDialog(email);
+    }
+  }
+
+  void _showEmailExistsDialog(String email) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black.withValues(alpha: 0.4),
+      builder: (_) => AppCommonDialog(
+        title: "This email is already connected to an account",
+        titleStyle: AppTextStyleSU.semiBold20(
+          AppColors.primaryText,
+        ).copyWith(height: 1.35),
+        description: "Do you want to login instead?",
+        primaryButtonText: "Go to login",
+        bottomText: 'Close',
+        bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
+        onPrimaryPressed: () {
+          Navigator.of(context).pop();
+          NavigationService.navigateTo(
+            AppRoutes.loginWithEmailView,
+            arguments: {
+              'comingFrom': AuthType.loginWithEmail.name.toString(),
+              'email': email,
+            },
+          );
+        },
+        isDivider: false,
+        onClose: () => Navigator.of(context).pop(),
+      ),
     );
   }
 
@@ -134,29 +193,28 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _isEmailFilled,
                   builder: (_, isEnabled, __) {
-                    return AppCommonButton(
-                      width: double.infinity,
-                      height: 50.h,
-                      text: 'Verify',
-                      onPressed: () {
-                        if (!isEnabled) return;
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.resumeEmailOtp,
-                          arguments: {
-                            'email': _emailController.text.trim(),
+                    return BlocBuilder<AuthCubit, AuthState>(
+                      buildWhen: (p, c) => p.isLoading != c.isLoading,
+                      builder: (context, state) {
+                        final bool tappable = isEnabled && !state.isLoading;
+                        return AppCommonButton(
+                          width: double.infinity,
+                          height: 50.h,
+                          text: 'Verify',
+                          isLoading: state.isLoading,
+                          onPressed: () {
+                            if (!tappable) return;
+                            _submitEmail();
                           },
+                          backgroundColor: isEnabled
+                              ? AppColors.newPrimaryColor
+                              : AppColors.disableButtonColor,
+                          borderColor: isEnabled
+                              ? AppColors.newPrimaryColor
+                              : AppColors.disableButtonColor,
+                          borderRadius: BorderRadius.circular(16.r),
                         );
                       },
-                      backgroundColor:
-                          isEnabled
-                              ? AppColors.newPrimaryColor
-                              : AppColors.disableButtonColor,
-                      borderColor:
-                          isEnabled
-                              ? AppColors.newPrimaryColor
-                              : AppColors.disableButtonColor,
-                      borderRadius: BorderRadius.circular(16.r),
                     );
                   },
                 ),

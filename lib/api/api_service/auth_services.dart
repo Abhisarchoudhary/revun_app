@@ -172,6 +172,15 @@ class AuthServices {
     }
   }
 
+  static Future<Map<String, dynamic>?> updateTrrebAgreement() async {
+    try {
+      return await BaseService().patch(
+        ApiUrl.updateProfileUrl,
+        data: {'trreb_agreement': true},
+        isShowMessage: false,
+      );
+    } catch (_) {
+      return null;
   static Future<CreateUserResponseModel?> createUser(SignUpModel model) async {
     try {
       var data = await BaseService().post(
@@ -259,6 +268,36 @@ class AuthServices {
     } catch (e) {
       print('Error compressing image: $e');
       return imageFile; // Fallback to original if compression fails
+    }
+  }
+
+  /// Fetch a previously uploaded jobseeker resume by its id. The response
+  /// contains `data.parsed_data` with the auto-fill fields.
+  static Future<Map<String, dynamic>?> getJobseekerResume(String resumeId) async {
+    try {
+      return await BaseService().get('${ApiUrl.jobseekerResumeUrl}/$resumeId');
+    } catch (e) {
+      print('Error fetching jobseeker resume: $e');
+      return null;
+    }
+  }
+
+  /// Submit/apply the jobseeker resume by id with the finalized payload
+  /// (first_name, last_name, email, phone, country_code, work_experience,
+  /// education).
+  static Future<Map<String, dynamic>?> applyJobseekerResume(
+    String resumeId,
+    Map<String, dynamic> body,
+  ) async {
+    try {
+      return await BaseService().post(
+        '${ApiUrl.jobseekerResumeUrl}/$resumeId/apply',
+        data: body,
+        isShowMessage: false,
+      );
+    } catch (e) {
+      print('Error applying jobseeker resume: $e');
+      return null;
     }
   }
 

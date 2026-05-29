@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -260,12 +259,14 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                           AuthProviderType.google.name,
                                         );
                                       } else {
-                                        context
-                                            .read<AuthCubit>()
-                                            .setLoading(false);
+                                        context.read<AuthCubit>().setLoading(
+                                          false,
+                                        );
                                       }
                                     } catch (_) {
-                                      context.read<AuthCubit>().setLoading(false);
+                                      context.read<AuthCubit>().setLoading(
+                                        false,
+                                      );
                                     }
                                   },
                                   child: Container(
@@ -295,12 +296,14 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                           AuthProviderType.apple.name,
                                         );
                                       } else {
-                                        context
-                                            .read<AuthCubit>()
-                                            .setLoading(false);
+                                        context.read<AuthCubit>().setLoading(
+                                          false,
+                                        );
                                       }
                                     } catch (_) {
-                                      context.read<AuthCubit>().setLoading(false);
+                                      context.read<AuthCubit>().setLoading(
+                                        false,
+                                      );
                                     }
                                   },
                                   child: Container(
@@ -356,12 +359,14 @@ class _SignUpEmailViewState extends State<SignUpEmailView> {
                                           AuthProviderType.facebook.name,
                                         );
                                       } else {
-                                        context
-                                            .read<AuthCubit>()
-                                            .setLoading(false);
+                                        context.read<AuthCubit>().setLoading(
+                                          false,
+                                        );
                                       }
                                     } catch (_) {
-                                      context.read<AuthCubit>().setLoading(false);
+                                      context.read<AuthCubit>().setLoading(
+                                        false,
+                                      );
                                     }
                                   },
                                   child: Container(

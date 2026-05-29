@@ -101,6 +101,10 @@ class SocialAuthService {
           ? await _auth.signInWithPopup(appleProvider)
           : await _auth.signInWithProvider(appleProvider);
 
+      final idToken = await userCredential.user?.getIdToken();
+      return SocialAuthResult(
+        userCredential: userCredential,
+        idToken: idToken,
       final oauthCred = userCredential.credential;
       return SocialAuthResult(
         userCredential: userCredential,
@@ -123,6 +127,11 @@ class SocialAuthService {
       print('signInWithFacebook ${result.status}');
 
       if (result.status == LoginStatus.success) {
+        final OAuthCredential credential = FacebookAuthProvider.credential(result.accessToken!.tokenString);
+        final userCredential = await _auth.signInWithCredential(credential);
+        return SocialAuthResult(
+          userCredential: userCredential,
+          accessToken: result.accessToken?.tokenString,
         final fbAccessToken = result.accessToken!.tokenString;
         final OAuthCredential credential =
             FacebookAuthProvider.credential(fbAccessToken);
