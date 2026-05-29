@@ -162,7 +162,7 @@ class _SignupWithResumeState extends State<SignupWithResume> {
     _state.value = _ResumeState.analyzed;
   }
 
-  void _onContinue() {
+  Future<void> _onContinue() async {
     final currentState = _state.value;
 
     if (currentState == _ResumeState.uploaded) {
@@ -189,6 +189,36 @@ class _SignupWithResumeState extends State<SignupWithResume> {
         );
         return;
       }
+
+      final resumeId = ResumeParsedDataStore.resumeId;
+      debugPrint('[ResumeContinue] hitting GET resume API for id: $resumeId');
+      if (resumeId != null && resumeId.isNotEmpty) {
+        _isUploading.value = true;
+        try {
+          final response = await AuthServices.getJobseekerResume(resumeId);
+          debugPrint('[ResumeContinue] response: $response');
+          if (response != null) {
+            final data = response['data'];
+            if (data is Map<String, dynamic>) {
+              ResumeParsedDataStore.resumeId =
+                  (data['id'] ?? ResumeParsedDataStore.resumeId)?.toString();
+              final parsed = data['parsed_data'];
+              if (parsed is Map<String, dynamic>) {
+                ResumeParsedDataStore.data =
+                    ResumeParsedData.fromJson(parsed);
+              }
+            }
+          }
+        } finally {
+          _isUploading.value = false;
+        }
+      } else {
+        debugPrint(
+          '[ResumeContinue] SKIPPING GET — resume_id is null/empty.',
+        );
+      }
+
+      if (!mounted) return;
       final parsedEmail = ResumeParsedDataStore.data?.email ?? '';
       Navigator.of(context).pushNamed(
         AppRoutes.resumeEmailVerification,
