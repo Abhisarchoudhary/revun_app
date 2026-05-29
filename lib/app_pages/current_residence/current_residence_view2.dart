@@ -245,289 +245,298 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
           body: Stack(
             children: [
               Column(
-            children: [
-              BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
-                builder: (context, state) {
-                  return Expanded(
-                    child: ListView(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 8.h,
-                      ),
-                      children: [
-                        // Text(
-                        //   "Landlord name",
-                        //   style: AppTextStyleSU.semiBold18(
-                        //     AppColors.primaryText,
-                        //   ),
-                        // ),
-                        16.verticalSpace,
-                        MyAccountTextField(
-                          hasError:
-                              state.firstNameError != null &&
-                              state.firstNameError!.isError,
-                          controller: firstNameController,
-                          focusNode: firstNameFocusNode,
-                          labelText: "Landlord first name",
-                          labelTextSize: 16.sp,
-                          textInputAction: TextInputAction.next,
-                          onChanged: (value) {
-                            context
-                                .read<CurrentResidenceCubit>()
-                                .onFirstNameChanged(value);
-                          },
-                          onSubmitted: (value) {
-                            // Move to last name field
-                            lastNameFocusNode.requestFocus();
-                          },
-                        ),
-                        16.verticalSpace,
-                        MyAccountTextField(
-                          hasError:
-                              state.lastNameError != null &&
-                              state.lastNameError!.isError,
-                          controller: lastNameController,
-                          focusNode: lastNameFocusNode,
-                          labelText: "Landlord last name",
-                          labelTextSize: 16.sp,
-                          textInputAction: TextInputAction.next,
-                          onChanged: (value) {
-                            context
-                                .read<CurrentResidenceCubit>()
-                                .onLastNameChanged(value);
-                          },
-                          onSubmitted: (value) {
-                            // Move to phone field
-                            phoneFocusNode.requestFocus();
-                          },
-                        ),
-                        24.verticalSpace,
-                        // Text(
-                        //   "Landlord's phone number",
-                        //   style: AppTextStyleSU.regular16(
-                        //     AppColors.subTextColor2,
-                        //   ),
-                        // ),
-                        // 16.verticalSpace,
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "Landlord's phone number",
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.subTextColor2,
-                                ),
-                              ),
-                              TextSpan(
-                                text: "",
-                                style: AppTextStyleSU.regular14(
-                                  AppColors.lightText,
-                                ).copyWith(fontStyle: FontStyle.italic),
-                              ),
-                            ],
+                children: [
+                  BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
+                    builder: (context, state) {
+                      return Expanded(
+                        child: ListView(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 8.h,
                           ),
-                        ),
-                        8.verticalSpace,
-                        Builder(
-                          builder: (context) {
-                            var border = OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color:
-                                    state.showPhoneError
-                                        ? AppColors
-                                            .errorColor // ✅ Error state - red border
-                                        // : state.phoneNumber != null &&
-                                        //     state.phoneNumber!.isNotEmpty
-                                        // ? AppColors
-                                        //     .lightText // ✅ Filled state color
-                                        : AppColors
-                                            .backButtonBorderColor, // ✅ Empty state color
-                                width: 1.5,
-                              ),
-                            );
-
-                            return IntlPhoneField(
-                              controller: phoneController,
-                              focusNode: phoneFocusNode,
-                              inputFormatters: [phoneMaskFormatter],
-                              disableLengthCheck: true,
-                              showDropdownIcon: false,
-                              flagsButtonPadding: EdgeInsets.only(left: 8.w),
-                              dropdownTextStyle: AppTextStyleSU.regular18(
-                                AppColors.primaryText,
-                              ),
-                              dropdownDecoration: BoxDecoration(
-                                color: Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              initialCountryCode: 'CA',
+                          children: [
+                            // Text(
+                            //   "Landlord name",
+                            //   style: AppTextStyleSU.semiBold18(
+                            //     AppColors.primaryText,
+                            //   ),
+                            // ),
+                            16.verticalSpace,
+                            MyAccountTextField(
+                              hasError:
+                                  state.firstNameError != null &&
+                                  state.firstNameError!.isError,
+                              controller: firstNameController,
+                              focusNode: firstNameFocusNode,
+                              labelText: "Landlord first name",
+                              labelTextSize: 16.sp,
                               textInputAction: TextInputAction.next,
-                              onChanged: (phone) {
-                                // Always sync phone data to state
-                                final phoneNumber = phone.number;
-                                final cubit =
-                                    context.read<CurrentResidenceCubit>();
-
-                                cubit.onPhoneChanged(
-                                  countryCode:
-                                      phoneNumber.isNotEmpty
-                                          ? phone.countryCode
-                                          : '',
-                                  phone: phoneNumber,
-                                );
+                              onChanged: (value) {
+                                context
+                                    .read<CurrentResidenceCubit>()
+                                    .onFirstNameChanged(value);
                               },
-                              onSubmitted: (phone) {
-                                // Move to email field
-                                emailFocusNode.requestFocus();
+                              onSubmitted: (value) {
+                                // Move to last name field
+                                lastNameFocusNode.requestFocus();
                               },
-                              decoration: InputDecoration(
-                                hintText: '(XXX) XXX-XXXX',
-                                hintStyle: AppTextStyleSU.regular16(
-                                  AppColors.lightText,
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 16,
-                                ),
-                                errorBorder: border,
-                                border: border,
-                                enabledBorder: border,
-                                focusedBorder: border,
-                              ),
-                              style: AppTextStyleSU.regular18(
-                                AppColors.primaryText,
-                              ),
-                            );
-                          },
-                        ),
-                        24.verticalSpace,
-                        // Text(
-                        //   "Email address",
-                        //   style: AppTextStyleSU.semiBold18(
-                        //     AppColors.primaryText,
-                        //   ),
-                        // ),
-                        // 12.verticalSpace,
-                        MyAccountTextField(
-                          hasError: state.showEmailError,
-                          controller: emailController,
-                          focusNode: emailFocusNode,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.done,
-                          labelWidget: RichText(
-                            text: TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: "Landlord's email",
-                                  style: AppTextStyleSU.regular16(
-                                    AppColors.subTextColor2,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text: "",
-                                  style: AppTextStyleSU.regular14(
-                                    AppColors.lightText,
-                                  ).copyWith(fontStyle: FontStyle.italic),
-                                ),
-                              ],
                             ),
-                          ),
-                          onChanged: (value) {
-                            context
-                                .read<CurrentResidenceCubit>()
-                                .onEmailChanged(value);
-                          },
-                          onSubmitted: (value) {
-                            // Hide keyboard when done
-                            emailFocusNode.unfocus();
-
-                            // If form is valid, trigger the save action
-                            if (_isFormValid(state) && !state.isLoading) {
-                              _syncFormDataWithCubit(context);
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .onNextButton4Pressed(context);
-                            }
-                          },
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    BlocBuilder<CurrentResidenceCubit, CurrentResidenceState>(
-                      builder: (context, state) {
-                        return AppCommonButtonContainer(
-                          height: 50.h,
-                          onPressed: () async {
-                            // Sync all form data with cubit state first
-                            _syncFormDataWithCubit(context);
-
-                            // Check and show errors for invalid fields like References page
-                            final cubit = context.read<CurrentResidenceCubit>();
-                            if (state.firstName == null ||
-                                state.firstName!.isEmpty) {
-                              // Show first name error
-                            }
-                            if (state.lastName == null ||
-                                state.lastName!.isEmpty) {
-                              // Show last name error
-                            }
-                            if (state.email != null &&
-                                state.email!.isNotEmpty &&
-                                state.showEmailError) {
-                              cubit.showEmailError();
-                            }
-                            if (state.phoneNumber != null &&
-                                state.phoneNumber!.isNotEmpty &&
-                                state.showPhoneError) {
-                              cubit.showPhoneError();
-                            }
-
-                            if (_isFormValid(state) && !state.isLoading) {
-                              // Call the cubit method which will handle API call and navigation
-                              cubit.onNextButton4Pressed(context);
-                            } else if (!state.isLoading) {
-                              cubit.validateForm2();
-                            }
-                          },
-                          backgroundColor:
-                              state.isLoading
-                                  ? AppColors.newPrimaryColor
-                                  : _isFormValid(state)
-                                  ? AppColors.newPrimaryColor
-                                  : AppColors.lightWhiteTextColor,
-                          text: '',
-                          borderRadius: BorderRadius.circular(16.r),
-                          child:
-                              state.isLoading
-                                  ? LoadingIndicator()
-                                  : Text(
-                                    'Save',
-                                    style: AppTextStyleSU.semiBold18(
-                                      _isFormValid(state)
-                                          ? AppColors.textWhiteColor
-                                          : AppColors.buttonDisabledColor,
+                            16.verticalSpace,
+                            MyAccountTextField(
+                              hasError:
+                                  state.lastNameError != null &&
+                                  state.lastNameError!.isError,
+                              controller: lastNameController,
+                              focusNode: lastNameFocusNode,
+                              labelText: "Landlord last name",
+                              labelTextSize: 16.sp,
+                              textInputAction: TextInputAction.next,
+                              onChanged: (value) {
+                                context
+                                    .read<CurrentResidenceCubit>()
+                                    .onLastNameChanged(value);
+                              },
+                              onSubmitted: (value) {
+                                // Move to phone field
+                                phoneFocusNode.requestFocus();
+                              },
+                            ),
+                            24.verticalSpace,
+                            // Text(
+                            //   "Landlord's phone number",
+                            //   style: AppTextStyleSU.regular16(
+                            //     AppColors.subTextColor2,
+                            //   ),
+                            // ),
+                            // 16.verticalSpace,
+                            RichText(
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: "Landlord's phone number",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor2,
                                     ),
                                   ),
-                        );
-                      },
+                                  TextSpan(
+                                    text: "",
+                                    style: AppTextStyleSU.regular14(
+                                      AppColors.lightText,
+                                    ).copyWith(fontStyle: FontStyle.italic),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            8.verticalSpace,
+                            Builder(
+                              builder: (context) {
+                                var border = OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color:
+                                        state.showPhoneError
+                                            ? AppColors
+                                                .errorColor // ✅ Error state - red border
+                                            // : state.phoneNumber != null &&
+                                            //     state.phoneNumber!.isNotEmpty
+                                            // ? AppColors
+                                            //     .lightText // ✅ Filled state color
+                                            : AppColors
+                                                .backButtonBorderColor, // ✅ Empty state color
+                                    width: 1.5,
+                                  ),
+                                );
+
+                                return IntlPhoneField(
+                                  controller: phoneController,
+                                  focusNode: phoneFocusNode,
+                                  inputFormatters: [phoneMaskFormatter],
+                                  disableLengthCheck: true,
+                                  showDropdownIcon: false,
+                                  flagsButtonPadding: EdgeInsets.only(
+                                    left: 8.w,
+                                  ),
+                                  dropdownTextStyle: AppTextStyleSU.regular18(
+                                    AppColors.primaryText,
+                                  ),
+                                  dropdownDecoration: BoxDecoration(
+                                    color: Colors.transparent,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  initialCountryCode: 'CA',
+                                  textInputAction: TextInputAction.next,
+                                  onChanged: (phone) {
+                                    // Always sync phone data to state
+                                    final phoneNumber = phone.number;
+                                    final cubit =
+                                        context.read<CurrentResidenceCubit>();
+
+                                    cubit.onPhoneChanged(
+                                      countryCode:
+                                          phoneNumber.isNotEmpty
+                                              ? phone.countryCode
+                                              : '',
+                                      phone: phoneNumber,
+                                    );
+                                  },
+                                  onSubmitted: (phone) {
+                                    // Move to email field
+                                    emailFocusNode.requestFocus();
+                                  },
+                                  decoration: InputDecoration(
+                                    hintText: '(XXX) XXX-XXXX',
+                                    hintStyle: AppTextStyleSU.regular16(
+                                      AppColors.lightText,
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 16,
+                                    ),
+                                    errorBorder: border,
+                                    border: border,
+                                    enabledBorder: border,
+                                    focusedBorder: border,
+                                  ),
+                                  style: AppTextStyleSU.regular18(
+                                    AppColors.primaryText,
+                                  ),
+                                );
+                              },
+                            ),
+                            24.verticalSpace,
+                            // Text(
+                            //   "Email address",
+                            //   style: AppTextStyleSU.semiBold18(
+                            //     AppColors.primaryText,
+                            //   ),
+                            // ),
+                            // 12.verticalSpace,
+                            MyAccountTextField(
+                              hasError: state.showEmailError,
+                              controller: emailController,
+                              focusNode: emailFocusNode,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.done,
+                              labelWidget: RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: "Landlord's email",
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.subTextColor2,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: "",
+                                      style: AppTextStyleSU.regular14(
+                                        AppColors.lightText,
+                                      ).copyWith(fontStyle: FontStyle.italic),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              onChanged: (value) {
+                                context
+                                    .read<CurrentResidenceCubit>()
+                                    .onEmailChanged(value);
+                              },
+                              onSubmitted: (value) {
+                                // Hide keyboard when done
+                                emailFocusNode.unfocus();
+
+                                // If form is valid, trigger the save action
+                                if (_isFormValid(state) && !state.isLoading) {
+                                  _syncFormDataWithCubit(context);
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .onNextButton4Pressed(context);
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 8.h,
                     ),
-                    16.verticalSpace,
-                    // HalfStepIndicator(index: 3, totalSteps: 10),
-                    24.verticalSpace,
-                  ],
-                ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        BlocBuilder<
+                          CurrentResidenceCubit,
+                          CurrentResidenceState
+                        >(
+                          builder: (context, state) {
+                            return AppCommonButtonContainer(
+                              height: 50.h,
+                              onPressed: () async {
+                                // Sync all form data with cubit state first
+                                _syncFormDataWithCubit(context);
+
+                                // Check and show errors for invalid fields like References page
+                                final cubit =
+                                    context.read<CurrentResidenceCubit>();
+                                if (state.firstName == null ||
+                                    state.firstName!.isEmpty) {
+                                  // Show first name error
+                                }
+                                if (state.lastName == null ||
+                                    state.lastName!.isEmpty) {
+                                  // Show last name error
+                                }
+                                if (state.email != null &&
+                                    state.email!.isNotEmpty &&
+                                    state.showEmailError) {
+                                  cubit.showEmailError();
+                                }
+                                if (state.phoneNumber != null &&
+                                    state.phoneNumber!.isNotEmpty &&
+                                    state.showPhoneError) {
+                                  cubit.showPhoneError();
+                                }
+
+                                if (_isFormValid(state) && !state.isLoading) {
+                                  // Call the cubit method which will handle API call and navigation
+                                  cubit.onNextButton4Pressed(context);
+                                } else if (!state.isLoading) {
+                                  cubit.validateForm2();
+                                }
+                              },
+                              backgroundColor:
+                                  state.isLoading
+                                      ? AppColors.newPrimaryColor
+                                      : _isFormValid(state)
+                                      ? AppColors.newPrimaryColor
+                                      : AppColors.lightWhiteTextColor,
+                              text: '',
+                              borderRadius: BorderRadius.circular(16.r),
+                              child:
+                                  state.isLoading
+                                      ? LoadingIndicator()
+                                      : Text(
+                                        'Save',
+                                        style: AppTextStyleSU.semiBold18(
+                                          _isFormValid(state)
+                                              ? AppColors.textWhiteColor
+                                              : AppColors.buttonDisabledColor,
+                                        ),
+                                      ),
+                            );
+                          },
+                        ),
+                        16.verticalSpace,
+                        // HalfStepIndicator(index: 3, totalSteps: 10),
+                        24.verticalSpace,
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
               if (_isKeyboardVisible)
                 Positioned(
                   left: 0,

@@ -461,6 +461,11 @@ class PetsCubit extends Cubit<PetsState> {
     print("Pet type selected: $value, isFormValid: $isFormValid");
   }
 
+  void updatePetName(String value) {
+    emit(state.copyWith(petName: value, clearPetNameError: value.isNotEmpty));
+    print("Pet name changed: '$value', isFormValid: $isFormValid");
+  }
+
   void updatePetBreed(String value) {
     emit(state.copyWith(petBreed: value, clearPetBreedError: value.isNotEmpty));
     print("Pet breed changed: '$value', isFormValid: $isFormValid");
@@ -543,6 +548,7 @@ class PetsCubit extends Cubit<PetsState> {
         petGender: state.petGender,
         petNurturing: state.petNurturing,
         petType: state.petType,
+        petName: state.petName,
         petOtherType: state.petOtherType,
       );
 
@@ -556,6 +562,7 @@ class PetsCubit extends Cubit<PetsState> {
           petWeight: null,
           petGender: null,
           petNurturing: null,
+          petName: null,
           petOtherType: null,
         ),
       );
@@ -844,6 +851,7 @@ class PetsCubit extends Cubit<PetsState> {
       return Pet(
         id: apiData['id']?.toString(),
         petType: petType,
+        petName: apiData['name']?.toString() ?? apiData['pet_name']?.toString(),
         petBreed:
             apiData['breed_type']?.toString() ??
             apiData['breedType']?.toString(),
@@ -922,6 +930,7 @@ class PetsCubit extends Cubit<PetsState> {
       Map<String, dynamic> dataItem = {
         'has_pet': true,
         'pet_type': state.petType?.name ?? "",
+        'name': state.petName ?? "",
         'breed_type': state.petBreed ?? "",
         'weight': state.petWeight ?? "",
         'gender': state.petGender?.name ?? "",
@@ -1112,6 +1121,7 @@ class PetsCubit extends Cubit<PetsState> {
       currentEditingId: pet.id,
       havePets: HavePets.yes,
       petType: pet.petType,
+      petName: pet.petName ?? '',
       petBreed: pet.petBreed ?? '',
       petWeight: pet.petWeight ?? '',
       petGender: pet.petGender,
@@ -1119,6 +1129,7 @@ class PetsCubit extends Cubit<PetsState> {
       petOtherType: pet.petOtherType ?? '',
       havePetsError: null,
       petTypeError: null,
+      petNameError: null,
       petBreedError: null,
       petWeightError: null,
       petGenderError: null,
@@ -1251,6 +1262,7 @@ class PetsCubit extends Cubit<PetsState> {
         currentEditingId: null,
         havePets: null,
         petType: null,
+        petName: null,
         petBreed: null,
         petWeight: null,
         petGender: null,
@@ -1259,6 +1271,7 @@ class PetsCubit extends Cubit<PetsState> {
         petPhotoPath: null,
         pets: [],
         petTypeError: null,
+        petNameError: null,
         petBreedError: null,
         petWeightError: null,
         petGenderError: null,

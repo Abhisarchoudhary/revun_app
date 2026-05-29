@@ -19,8 +19,8 @@ List<String> maritalStatusList = [
   'Divorced',
   'Widowed',
   'Separated',
-  'Common-law',
-  'Prefer not to say',
+  'Common-Law',
+  'Prefer Not To Say',
 ];
 List<String> creditScoreList = [
   "350 - 399",

@@ -80,12 +80,12 @@ class _ProfileViewState extends State<ProfileView> {
               // Five cards grid
               _buildFiveCardsGrid(context),
 
-              32.verticalSpace,
+              29.verticalSpace,
 
               // Personal Info section
               _buildPersonalInfoSection(context),
 
-              24.verticalSpace,
+              22.verticalSpace,
               // Text(
               //   "Services",
               //   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
@@ -245,7 +245,7 @@ class _ProfileViewState extends State<ProfileView> {
 
   Widget _buildFiveCardsGrid(BuildContext context) {
     double firstRowCardWidth = (getScreenWidth() - 74) / 3;
-    double secondRowCardWidth = getScreenWidth() / 2.6;
+    double secondRowCardWidth = getScreenWidth() / 2.3;
     return Column(
       children: [
         Row(
@@ -255,7 +255,7 @@ class _ProfileViewState extends State<ProfileView> {
               context,
               icon: ImagePath.myStays,
               width: firstRowCardWidth,
-              title: "My stays",
+              title: "My Stays",
               onTap: () {
                 if (token == null) {
                   Navigator.push(
@@ -346,6 +346,7 @@ class _ProfileViewState extends State<ProfileView> {
                 NavigationService.navigateTo(AppRoutes.myInvestmentsView);
               },
             ),
+            13.horizontalSpace,
 
             _buildCard(
               context,
@@ -444,8 +445,8 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                         if (title != "My Events")
                           SvgIcon(
-                            width: title == "My Investments" ? 45.w : 30.w,
-                            height: title == "My Investments" ? 45.h : 30.h,
+                            width: title == "My Investments" ? 40.w : 30.w,
+                            height: title == "My Investments" ? 40.h : 30.h,
                             assetPath: icon,
                           ),
 
@@ -476,12 +477,7 @@ class _ProfileViewState extends State<ProfileView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "Personal Info",
-          style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-        ),
-        20.verticalSpace,
-
+        // 20.verticalSpace,
         _buildPersonalInfoItem(
           context,
           icon: ImagePath.myDetails,
@@ -646,7 +642,7 @@ class _ProfileViewState extends State<ProfileView> {
     return InkWell(
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(8.r),
         child: SizedBox(
           width: 337.w, // Figma width
           height: 235.h, // Figma height
@@ -671,8 +667,8 @@ class _ProfileViewState extends State<ProfileView> {
                 bottom: 0,
                 child: ClipRRect(
                   borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(12.r),
-                    bottomRight: Radius.circular(12.r),
+                    bottomLeft: Radius.circular(8.r),
+                    bottomRight: Radius.circular(8.r),
                   ),
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),

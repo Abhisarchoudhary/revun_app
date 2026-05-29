@@ -786,455 +786,475 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
               return Stack(
                 children: [
                   Padding(
-                padding: EdgeInsets.symmetric(horizontal: 14.w),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: ListView(
-                        children: [
-                          20.verticalSpace,
-                          // Text(
-                          //   "Current address",
-                          //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
-                          // ),
-                          // 16.verticalSpace,
-                          Text(
-                            "Your location",
-                            style: AppTextStyleSU.regular16(
-                              AppColors.subTextColor2,
-                            ),
-                          ),
-                          8.verticalSpace,
-                          GooglePlaceAutoCompleteTextField(
-                            focusNode: googlePlacesFocusNode,
-                            showError: false,
-                            textEditingController: controller,
-                            googleAPIKey: googleApiKey,
-
-                            inputDecoration: InputDecoration(
-                              border: border,
-                              disabledBorder: border,
-                              focusedBorder: border,
-                              enabledBorder: border,
-                              errorBorder: border,
-                              focusedErrorBorder: border,
-
-                              suffixIcon: SizedBox(
-                                height: 38.h,
-                                width: 38.w,
-                                child: Center(
-                                  child: SvgIcon(
-                                    assetPath: ImagePath.googleMapPinIcon,
-                                    height: 38.h,
-                                    width: 38.w,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            boxDecoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12.r),
-                              // border: Border.all(
-                              //   color: AppColors.backButtonBorderColor,
-                              //   width: 1,
+                    padding: EdgeInsets.symmetric(horizontal: 14.w),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: ListView(
+                            children: [
+                              20.verticalSpace,
+                              // Text(
+                              //   "Current address",
+                              //   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                               // ),
-                            ),
-                            itemClick: (Prediction prediction) {
-                              controller.text = prediction.description ?? '';
-                              controller.selection = TextSelection.fromPosition(
-                                TextPosition(
-                                  offset: (prediction.description?.length ?? 0),
-                                ),
-                              );
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .onSelectGooglePlace(prediction);
-
-                              // Auto-fill all fields with new Google Places data
-                              _autoFillFromGooglePlaces(prediction);
-
-                              // Update map with selected location
-                              final lat = double.tryParse(prediction.lat ?? '');
-                              final lng = double.tryParse(prediction.lng ?? '');
-                              if (lat != null && lng != null) {
-                                _updateMapLocation(LatLng(lat, lng));
-                                _fetchPostalFromLatLng(lat, lng);
-                              }
-
-                              // After selecting from Google Places, move focus to Apt/Unit field
-                              FocusScope.of(
-                                context,
-                              ).requestFocus(aptOrUnitFocusNode);
-                            },
-                            getPlaceDetailWithLatLng: (Prediction prediction) {
-                              controller.text = prediction.description ?? '';
-                              controller.selection = TextSelection.fromPosition(
-                                TextPosition(
-                                  offset: (prediction.description?.length ?? 0),
-                                ),
-                              );
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .onSelectGooglePlace(prediction);
-
-                              _autoFillFromGooglePlaces(prediction);
-
-                              final lat = double.tryParse(prediction.lat ?? '');
-                              final lng = double.tryParse(prediction.lng ?? '');
-                              if (lat != null && lng != null) {
-                                _updateMapLocation(LatLng(lat, lng));
-                                _fetchPostalFromLatLng(lat, lng);
-                              }
-
-                              FocusScope.of(
-                                context,
-                              ).requestFocus(aptOrUnitFocusNode);
-                            },
-                            itemBuilder: (
-                              context,
-                              index,
-                              Prediction prediction,
-                            ) {
-                              return Container(
-                                padding: EdgeInsets.all(10),
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.location_on),
-                                    SizedBox(width: 7),
-                                    Expanded(
-                                      child: Text(prediction.description ?? ""),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                            seperatedBuilder: Divider(),
-                            placeType: PlaceType.geocode,
-                            isLatLngRequired: true,
-                            isCrossBtnShown: false,
-                          ),
-                          24.verticalSpace,
-                          MyAccountTextField(
-                            hasError:
-                                state.streetAddressError != null &&
-                                state.streetAddressError!.isError,
-                            controller: streetAddressController,
-                            focusNode: streetAddressFocusNode,
-                            isEnabled: streetAddressEnabled,
-                            textInputAction: TextInputAction.next,
-                            backgroundColor: AppColors.dividerColor,
-                            borderColor: AppColors.dividerColor,
-                            onSubmitted: (_) {
-                              // Move focus to city field
-                              FocusScope.of(
-                                context,
-                              ).requestFocus(cityFocusNode);
-                            },
-                            labelWidget: RichText(
-                              text: TextSpan(
-                                text: "Street address",
+                              // 16.verticalSpace,
+                              Text(
+                                "Your location",
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor2,
                                 ),
-                                children: [],
                               ),
-                            ),
-                            onTap: () {
-                              setState(() {
-                                // Always enable when tapped, regardless of current state
-                                streetAddressEnabled = true;
-                              });
-                            },
-                            onChanged: (value) {
-                              context
-                                  .read<CurrentResidenceCubit>()
-                                  .onStreetAddressChanged(value);
-                            },
-                          ),
+                              8.verticalSpace,
+                              GooglePlaceAutoCompleteTextField(
+                                focusNode: googlePlacesFocusNode,
+                                showError: false,
+                                textEditingController: controller,
+                                googleAPIKey: googleApiKey,
 
-                          24.verticalSpace,
-                          Row(
-                            children: [
-                              Expanded(
-                                child: MyAccountTextField(
-                                  hasError:
-                                      state.aptOrUnitError != null &&
-                                      state.aptOrUnitError!.isError,
-                                  controller: aptOrUnitController,
-                                  focusNode: aptOrUnitFocusNode,
-                                  isEnabled: true, // Force always enabled
-                                  textInputAction: TextInputAction.next,
-                                  onSubmitted: (_) {
-                                    // Move focus to street address field
-                                    FocusScope.of(
-                                      context,
-                                    ).requestFocus(streetAddressFocusNode);
-                                  },
-                                  labelWidget: RichText(
-                                    text: TextSpan(
-                                      text: "Apt/Unit number",
-                                      style: AppTextStyleSU.regular16(
-                                        AppColors.subTextColor2,
+                                inputDecoration: InputDecoration(
+                                  border: border,
+                                  disabledBorder: border,
+                                  focusedBorder: border,
+                                  enabledBorder: border,
+                                  errorBorder: border,
+                                  focusedErrorBorder: border,
+
+                                  suffixIcon: SizedBox(
+                                    height: 38.h,
+                                    width: 38.w,
+                                    child: Center(
+                                      child: SvgIcon(
+                                        assetPath: ImagePath.googleMapPinIcon,
+                                        height: 38.h,
+                                        width: 38.w,
                                       ),
+                                    ),
+                                  ),
+                                ),
+                                boxDecoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  // border: Border.all(
+                                  //   color: AppColors.backButtonBorderColor,
+                                  //   width: 1,
+                                  // ),
+                                ),
+                                itemClick: (Prediction prediction) {
+                                  controller.text =
+                                      prediction.description ?? '';
+                                  controller
+                                      .selection = TextSelection.fromPosition(
+                                    TextPosition(
+                                      offset:
+                                          (prediction.description?.length ?? 0),
+                                    ),
+                                  );
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .onSelectGooglePlace(prediction);
+
+                                  // Auto-fill all fields with new Google Places data
+                                  _autoFillFromGooglePlaces(prediction);
+
+                                  // Update map with selected location
+                                  final lat = double.tryParse(
+                                    prediction.lat ?? '',
+                                  );
+                                  final lng = double.tryParse(
+                                    prediction.lng ?? '',
+                                  );
+                                  if (lat != null && lng != null) {
+                                    _updateMapLocation(LatLng(lat, lng));
+                                    _fetchPostalFromLatLng(lat, lng);
+                                  }
+
+                                  // After selecting from Google Places, move focus to Apt/Unit field
+                                  FocusScope.of(
+                                    context,
+                                  ).requestFocus(aptOrUnitFocusNode);
+                                },
+                                getPlaceDetailWithLatLng: (
+                                  Prediction prediction,
+                                ) {
+                                  controller.text =
+                                      prediction.description ?? '';
+                                  controller
+                                      .selection = TextSelection.fromPosition(
+                                    TextPosition(
+                                      offset:
+                                          (prediction.description?.length ?? 0),
+                                    ),
+                                  );
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .onSelectGooglePlace(prediction);
+
+                                  _autoFillFromGooglePlaces(prediction);
+
+                                  final lat = double.tryParse(
+                                    prediction.lat ?? '',
+                                  );
+                                  final lng = double.tryParse(
+                                    prediction.lng ?? '',
+                                  );
+                                  if (lat != null && lng != null) {
+                                    _updateMapLocation(LatLng(lat, lng));
+                                    _fetchPostalFromLatLng(lat, lng);
+                                  }
+
+                                  FocusScope.of(
+                                    context,
+                                  ).requestFocus(aptOrUnitFocusNode);
+                                },
+                                itemBuilder: (
+                                  context,
+                                  index,
+                                  Prediction prediction,
+                                ) {
+                                  return Container(
+                                    padding: EdgeInsets.all(10),
+                                    child: Row(
                                       children: [
-                                        // Show asterisk if property type is Condominium or Apartment
-                                        if (state.selectedPropertyType ==
-                                                "Condominium" ||
-                                            state.selectedPropertyType ==
-                                                "Apartment")
-                                          TextSpan(
-                                            text: " *",
-                                            style: AppTextStyleSU.regular16(
-                                              AppColors.errorColor,
-                                            ),
+                                        Icon(Icons.location_on),
+                                        SizedBox(width: 7),
+                                        Expanded(
+                                          child: Text(
+                                            prediction.description ?? "",
                                           ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                                seperatedBuilder: Divider(),
+                                placeType: PlaceType.geocode,
+                                isLatLngRequired: true,
+                                isCrossBtnShown: false,
+                              ),
+                              24.verticalSpace,
+                              MyAccountTextField(
+                                hasError:
+                                    state.streetAddressError != null &&
+                                    state.streetAddressError!.isError,
+                                controller: streetAddressController,
+                                focusNode: streetAddressFocusNode,
+                                isEnabled: streetAddressEnabled,
+                                textInputAction: TextInputAction.next,
+                                backgroundColor: AppColors.dividerColor,
+                                borderColor: AppColors.dividerColor,
+                                onSubmitted: (_) {
+                                  // Move focus to city field
+                                  FocusScope.of(
+                                    context,
+                                  ).requestFocus(cityFocusNode);
+                                },
+                                labelWidget: RichText(
+                                  text: TextSpan(
+                                    text: "Street address",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor2,
+                                    ),
+                                    children: [],
+                                  ),
+                                ),
+                                onTap: () {
+                                  setState(() {
+                                    // Always enable when tapped, regardless of current state
+                                    streetAddressEnabled = true;
+                                  });
+                                },
+                                onChanged: (value) {
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .onStreetAddressChanged(value);
+                                },
+                              ),
+
+                              24.verticalSpace,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: MyAccountTextField(
+                                      hasError:
+                                          state.aptOrUnitError != null &&
+                                          state.aptOrUnitError!.isError,
+                                      controller: aptOrUnitController,
+                                      focusNode: aptOrUnitFocusNode,
+                                      isEnabled: true, // Force always enabled
+                                      textInputAction: TextInputAction.next,
+                                      onSubmitted: (_) {
+                                        // Move focus to street address field
+                                        FocusScope.of(
+                                          context,
+                                        ).requestFocus(streetAddressFocusNode);
+                                      },
+                                      labelWidget: RichText(
+                                        text: TextSpan(
+                                          text: "Apt/Unit number",
+                                          style: AppTextStyleSU.regular16(
+                                            AppColors.subTextColor2,
+                                          ),
+                                          children: [
+                                            // Show asterisk if property type is Condominium or Apartment
+                                            if (state.selectedPropertyType ==
+                                                    "Condominium" ||
+                                                state.selectedPropertyType ==
+                                                    "Apartment")
+                                              TextSpan(
+                                                text: " *",
+                                                style: AppTextStyleSU.regular16(
+                                                  AppColors.errorColor,
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                      onChanged: (value) {
+                                        context
+                                            .read<CurrentResidenceCubit>()
+                                            .onAptOrUnitChanged(value);
+                                      },
+                                    ),
+                                  ),
+                                  16.horizontalSpace,
+                                  Expanded(
+                                    child: MyAccountTextField(
+                                      hasError:
+                                          state.cityError != null &&
+                                          state.cityError!.isError,
+                                      controller: cityController,
+                                      focusNode: cityFocusNode,
+                                      isEnabled: cityEnabled,
+                                      labelText: " City",
+                                      backgroundColor: AppColors.dividerColor,
+                                      borderColor: AppColors.dividerColor,
+                                      labelTextSize: 16.sp,
+                                      textInputAction: TextInputAction.next,
+                                      onSubmitted: (_) {
+                                        // Move focus to province field
+                                        FocusScope.of(
+                                          context,
+                                        ).requestFocus(provinceFocusNode);
+                                      },
+                                      onTap: () {
+                                        setState(() {
+                                          // Always enable when tapped, regardless of current state
+                                          cityEnabled = true;
+                                        });
+                                      },
+                                      onChanged: (value) {
+                                        print(
+                                          '=== City field changed to: "$value" ===',
+                                        );
+                                        print(
+                                          '=== City field isEnabled: ${state.cityIsDisabled == false} ===',
+                                        );
+                                        print(
+                                          '=== City field cityIsDisabled: ${state.cityIsDisabled} ===',
+                                        );
+                                        context
+                                            .read<CurrentResidenceCubit>()
+                                            .onCityChanged(value);
+                                      },
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              24.verticalSpace,
+                              MyAccountTextField(
+                                hasError:
+                                    state.postalCodeError != null &&
+                                    state.postalCodeError!.isError,
+                                controller: postalCodeController,
+                                focusNode: postalCodeFocusNode,
+                                isEnabled: postalCodeEnabled,
+                                textInputAction: TextInputAction.next,
+                                onSubmitted: (_) {
+                                  // Move focus to country field
+                                  FocusScope.of(
+                                    context,
+                                  ).requestFocus(countryFocusNode);
+                                },
+                                backgroundColor: AppColors.dividerColor,
+                                borderColor: AppColors.dividerColor,
+                                labelWidget: RichText(
+                                  text: TextSpan(
+                                    text: "Postal/Zip Code (Format: A1A 1A1)",
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor2,
+                                    ),
+                                    children: [
+                                      // TextSpan(
+                                      //   text: " (Format: A1A 1A1)",
+                                      //   style: AppTextStyleSU.regular14(
+                                      //     AppColors.lightText,
+                                      //   ).copyWith(fontStyle: FontStyle.italic),
+                                      // ),
+                                    ],
+                                  ),
+                                ),
+                                onChanged: (value) {
+                                  context
+                                      .read<CurrentResidenceCubit>()
+                                      .onPostalCodeChanged(value);
+                                },
+                              ),
+
+                              24.verticalSpace,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: MyAccountTextField(
+                                      hasError:
+                                          state.provinceError != null &&
+                                          state.provinceError!.isError,
+                                      controller: provinceController,
+                                      focusNode: provinceFocusNode,
+                                      isEnabled: provinceEnabled,
+                                      labelText: "Province / Territory",
+                                      labelTextSize: 16.sp,
+                                      backgroundColor: AppColors.dividerColor,
+                                      borderColor: AppColors.dividerColor,
+                                      textInputAction: TextInputAction.next,
+                                      onSubmitted: (_) {
+                                        // Move focus to postal code field
+                                        FocusScope.of(
+                                          context,
+                                        ).requestFocus(postalCodeFocusNode);
+                                      },
+                                      onTap: () {
+                                        setState(() {
+                                          // Always enable when tapped, regardless of current state
+                                          provinceEnabled = true;
+                                        });
+                                      },
+                                      onChanged: (value) {
+                                        context
+                                            .read<CurrentResidenceCubit>()
+                                            .onProvinceChanged(value);
+                                      },
+                                    ),
+                                  ),
+                                  16.horizontalSpace,
+                                  Expanded(
+                                    child: MyAccountTextField(
+                                      hasError:
+                                          state.countryError != null &&
+                                          state.countryError!.isError,
+                                      controller: countryController,
+                                      focusNode: countryFocusNode,
+                                      isEnabled: countryEnabled,
+                                      labelText: "Country",
+                                      labelTextSize: 16.sp,
+                                      backgroundColor: AppColors.dividerColor,
+                                      borderColor: AppColors.dividerColor,
+                                      textInputAction: TextInputAction.done,
+                                      onSubmitted: (_) {
+                                        // Submit form when done is pressed on last field
+                                        _handleFormSubmit();
+                                      },
+                                      onTap: () {
+                                        setState(() {
+                                          // Always enable when tapped, regardless of current state
+                                          countryEnabled = true;
+                                        });
+                                      },
+                                      onChanged: (value) {
+                                        context
+                                            .read<CurrentResidenceCubit>()
+                                            .onCountryChanged(value);
+                                      },
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              24.verticalSpace,
+                              // Google Map Container
+                              Center(
+                                child: Container(
+                                  width: 361.w,
+                                  height: 466.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16.r),
+                                    border: Border.all(
+                                      color: AppColors.backButtonBorderColor,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(16.r),
+                                    child: Stack(
+                                      children: [
+                                        GoogleMap(
+                                          initialCameraPosition: CameraPosition(
+                                            target: _selectedLatLng,
+                                            zoom: 14.7,
+                                          ),
+                                          markers: _markers,
+                                          onMapCreated: (controller) {
+                                            _mapController = controller;
+                                            Future.microtask(() {
+                                              _mapController?.animateCamera(
+                                                CameraUpdate.newLatLngZoom(
+                                                  _selectedLatLng,
+                                                  15,
+                                                ),
+                                              );
+                                            });
+                                          },
+
+                                          myLocationButtonEnabled: false,
+                                          zoomControlsEnabled: false,
+                                          compassEnabled: false,
+                                          mapToolbarEnabled: false,
+                                          scrollGesturesEnabled: false,
+                                          zoomGesturesEnabled: false,
+                                          tiltGesturesEnabled: false,
+                                          rotateGesturesEnabled: false,
+                                        ),
                                       ],
                                     ),
                                   ),
-                                  onChanged: (value) {
-                                    context
-                                        .read<CurrentResidenceCubit>()
-                                        .onAptOrUnitChanged(value);
-                                  },
-                                ),
-                              ),
-                              16.horizontalSpace,
-                              Expanded(
-                                child: MyAccountTextField(
-                                  hasError:
-                                      state.cityError != null &&
-                                      state.cityError!.isError,
-                                  controller: cityController,
-                                  focusNode: cityFocusNode,
-                                  isEnabled: cityEnabled,
-                                  labelText: " City",
-                                  backgroundColor: AppColors.dividerColor,
-                                  borderColor: AppColors.dividerColor,
-                                  labelTextSize: 16.sp,
-                                  textInputAction: TextInputAction.next,
-                                  onSubmitted: (_) {
-                                    // Move focus to province field
-                                    FocusScope.of(
-                                      context,
-                                    ).requestFocus(provinceFocusNode);
-                                  },
-                                  onTap: () {
-                                    setState(() {
-                                      // Always enable when tapped, regardless of current state
-                                      cityEnabled = true;
-                                    });
-                                  },
-                                  onChanged: (value) {
-                                    print(
-                                      '=== City field changed to: "$value" ===',
-                                    );
-                                    print(
-                                      '=== City field isEnabled: ${state.cityIsDisabled == false} ===',
-                                    );
-                                    print(
-                                      '=== City field cityIsDisabled: ${state.cityIsDisabled} ===',
-                                    );
-                                    context
-                                        .read<CurrentResidenceCubit>()
-                                        .onCityChanged(value);
-                                  },
                                 ),
                               ),
                             ],
                           ),
-
-                          24.verticalSpace,
-                          MyAccountTextField(
-                            hasError:
-                                state.postalCodeError != null &&
-                                state.postalCodeError!.isError,
-                            controller: postalCodeController,
-                            focusNode: postalCodeFocusNode,
-                            isEnabled: postalCodeEnabled,
-                            textInputAction: TextInputAction.next,
-                            onSubmitted: (_) {
-                              // Move focus to country field
-                              FocusScope.of(
-                                context,
-                              ).requestFocus(countryFocusNode);
-                            },
-                            backgroundColor: AppColors.dividerColor,
-                            borderColor: AppColors.dividerColor,
-                            labelWidget: RichText(
-                              text: TextSpan(
-                                text: "Postal/Zip Code (Format: A1A 1A1)",
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.subTextColor2,
-                                ),
-                                children: [
-                                  // TextSpan(
-                                  //   text: " (Format: A1A 1A1)",
-                                  //   style: AppTextStyleSU.regular14(
-                                  //     AppColors.lightText,
-                                  //   ).copyWith(fontStyle: FontStyle.italic),
-                                  // ),
-                                ],
-                              ),
-                            ),
-                            onChanged: (value) {
+                        ),
+                        16.verticalSpace,
+                        AppCommonButtonContainer(
+                          height: 50.h,
+                          onPressed: () {
+                            _handleFormSubmit();
+                          },
+                          backgroundColor:
                               context
-                                  .read<CurrentResidenceCubit>()
-                                  .onPostalCodeChanged(value);
-                            },
-                          ),
-
-                          24.verticalSpace,
-                          Row(
-                            children: [
-                              Expanded(
-                                child: MyAccountTextField(
-                                  hasError:
-                                      state.provinceError != null &&
-                                      state.provinceError!.isError,
-                                  controller: provinceController,
-                                  focusNode: provinceFocusNode,
-                                  isEnabled: provinceEnabled,
-                                  labelText: "Province / Territory",
-                                  labelTextSize: 16.sp,
-                                  backgroundColor: AppColors.dividerColor,
-                                  borderColor: AppColors.dividerColor,
-                                  textInputAction: TextInputAction.next,
-                                  onSubmitted: (_) {
-                                    // Move focus to postal code field
-                                    FocusScope.of(
-                                      context,
-                                    ).requestFocus(postalCodeFocusNode);
-                                  },
-                                  onTap: () {
-                                    setState(() {
-                                      // Always enable when tapped, regardless of current state
-                                      provinceEnabled = true;
-                                    });
-                                  },
-                                  onChanged: (value) {
-                                    context
-                                        .read<CurrentResidenceCubit>()
-                                        .onProvinceChanged(value);
-                                  },
-                                ),
-                              ),
-                              16.horizontalSpace,
-                              Expanded(
-                                child: MyAccountTextField(
-                                  hasError:
-                                      state.countryError != null &&
-                                      state.countryError!.isError,
-                                  controller: countryController,
-                                  focusNode: countryFocusNode,
-                                  isEnabled: countryEnabled,
-                                  labelText: "Country",
-                                  labelTextSize: 16.sp,
-                                  backgroundColor: AppColors.dividerColor,
-                                  borderColor: AppColors.dividerColor,
-                                  textInputAction: TextInputAction.done,
-                                  onSubmitted: (_) {
-                                    // Submit form when done is pressed on last field
-                                    _handleFormSubmit();
-                                  },
-                                  onTap: () {
-                                    setState(() {
-                                      // Always enable when tapped, regardless of current state
-                                      countryEnabled = true;
-                                    });
-                                  },
-                                  onChanged: (value) {
-                                    context
-                                        .read<CurrentResidenceCubit>()
-                                        .onCountryChanged(value);
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                          24.verticalSpace,
-                          // Google Map Container
-                          Center(
-                            child: Container(
-                              width: 361.w,
-                              height: 466.h,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.r),
-                                border: Border.all(
-                                  color: AppColors.backButtonBorderColor,
-                                  width: 1.5,
-                                ),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(16.r),
-                                child: Stack(
-                                  children: [
-                                    GoogleMap(
-                                      initialCameraPosition: CameraPosition(
-                                        target: _selectedLatLng,
-                                        zoom: 14.7,
-                                      ),
-                                      markers: _markers,
-                                      onMapCreated: (controller) {
-                                        _mapController = controller;
-                                        Future.microtask(() {
-                                          _mapController?.animateCamera(
-                                            CameraUpdate.newLatLngZoom(
-                                              _selectedLatLng,
-                                              15,
-                                            ),
-                                          );
-                                        });
-                                      },
-
-                                      myLocationButtonEnabled: false,
-                                      zoomControlsEnabled: false,
-                                      compassEnabled: false,
-                                      mapToolbarEnabled: false,
-                                      scrollGesturesEnabled: false,
-                                      zoomGesturesEnabled: false,
-                                      tiltGesturesEnabled: false,
-                                      rotateGesturesEnabled: false,
+                                          .read<CurrentResidenceCubit>()
+                                          .isForm1Valid &&
+                                      controller.text.isNotEmpty
+                                  ? AppColors.newPrimaryColor
+                                  : AppColors.lightWhiteTextColor,
+                          text: '',
+                          borderRadius: BorderRadius.circular(16.r),
+                          child:
+                              state.isLoading
+                                  ? LoadingIndicator()
+                                  : Text(
+                                    'Next',
+                                    style: AppTextStyleSU.semiBold18(
+                                      context
+                                                  .read<CurrentResidenceCubit>()
+                                                  .isForm1Valid &&
+                                              controller.text.isNotEmpty
+                                          ? AppColors.textWhiteColor
+                                          : AppColors.buttonDisabledColor,
                                     ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                                  ),
+                        ),
+                        16.verticalSpace,
+                        24.verticalSpace,
+                      ],
                     ),
-                    16.verticalSpace,
-                    AppCommonButtonContainer(
-                      height: 50.h,
-                      onPressed: () {
-                        _handleFormSubmit();
-                      },
-                      backgroundColor:
-                          context.read<CurrentResidenceCubit>().isForm1Valid &&
-                                  controller.text.isNotEmpty
-                              ? AppColors.newPrimaryColor
-                              : AppColors.lightWhiteTextColor,
-                      text: '',
-                      borderRadius: BorderRadius.circular(16.r),
-                      child:
-                          state.isLoading
-                              ? LoadingIndicator()
-                              : Text(
-                                'Next',
-                                style: AppTextStyleSU.semiBold18(
-                                  context
-                                              .read<CurrentResidenceCubit>()
-                                              .isForm1Valid &&
-                                          controller.text.isNotEmpty
-                                      ? AppColors.textWhiteColor
-                                      : AppColors.buttonDisabledColor,
-                                ),
-                              ),
-                    ),
-                    16.verticalSpace,
-                    24.verticalSpace,
-                  ],
-                ),
-              ),
+                  ),
                   if (_isKeyboardVisible)
                     Positioned(
                       left: 0,

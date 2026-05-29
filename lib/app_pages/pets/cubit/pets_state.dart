@@ -5,6 +5,7 @@ class PetsState {
   final PetNurturing? petNurturing;
   final PetType? petType;
   final PetGender? petGender;
+  final String? petName;
   final String? petBreed;
   final String? petWeight;
   final String? petOtherType;
@@ -14,6 +15,7 @@ class PetsState {
   final ErrorMessage? petNurturingError;
   final ErrorMessage? petTypeError;
   final ErrorMessage? petGenderError;
+  final ErrorMessage? petNameError;
   final ErrorMessage? petBreedError;
   final ErrorMessage? petWeightError;
   final ErrorMessage? petOtherTypeError;
@@ -25,6 +27,7 @@ class PetsState {
     this.petNurturing,
     this.petType,
     this.petGender,
+    this.petName,
     this.petBreed,
     this.petWeight,
     this.petOtherType,
@@ -34,6 +37,7 @@ class PetsState {
     this.petNurturingError,
     this.petTypeError,
     this.petGenderError,
+    this.petNameError,
     this.petBreedError,
     this.petWeightError,
     this.petOtherTypeError,
@@ -46,6 +50,7 @@ class PetsState {
     PetNurturing? petNurturing,
     PetType? petType,
     PetGender? petGender,
+    String? petName,
     String? petBreed,
     String? petWeight,
     String? petOtherType,
@@ -55,6 +60,7 @@ class PetsState {
     ErrorMessage? petNurturingError,
     ErrorMessage? petTypeError,
     ErrorMessage? petGenderError,
+    ErrorMessage? petNameError,
     ErrorMessage? petBreedError,
     ErrorMessage? petWeightError,
     ErrorMessage? petOtherTypeError,
@@ -65,6 +71,7 @@ class PetsState {
     bool clearPetNurturingError = false,
     bool clearPetTypeError = false,
     bool clearPetGenderError = false,
+    bool clearPetNameError = false,
     bool clearPetBreedError = false,
     bool clearPetWeightError = false,
     bool clearPetOtherTypeError = false,
@@ -75,6 +82,7 @@ class PetsState {
       petNurturing: petNurturing ?? this.petNurturing,
       petType: petType ?? this.petType,
       petGender: petGender ?? this.petGender,
+      petName: petName ?? this.petName,
       petBreed: petBreed ?? this.petBreed,
       petWeight: petWeight ?? this.petWeight,
       petOtherType: petOtherType ?? this.petOtherType,
@@ -84,6 +92,7 @@ class PetsState {
       petNurturingError: clearPetNurturingError ? null : (petNurturingError ?? this.petNurturingError),
       petTypeError: clearPetTypeError ? null : (petTypeError ?? this.petTypeError),
       petGenderError: clearPetGenderError ? null : (petGenderError ?? this.petGenderError),
+      petNameError: clearPetNameError ? null : (petNameError ?? this.petNameError),
       petBreedError: clearPetBreedError ? null : (petBreedError ?? this.petBreedError),
       petWeightError: clearPetWeightError ? null : (petWeightError ?? this.petWeightError),
       petOtherTypeError: clearPetOtherTypeError ? null : (petOtherTypeError ?? this.petOtherTypeError),
@@ -99,6 +108,7 @@ class Pet {
   final PetNurturing? petNurturing;
   final PetType? petType;
   final PetGender? petGender;
+  final String? petName;
   final String? petBreed;
   final String? petWeight;
   final String? petOtherType;
@@ -109,6 +119,7 @@ class Pet {
     this.petNurturing,
     this.petType,
     this.petGender,
+    this.petName,
     this.petBreed,
     this.petWeight,
     this.petOtherType,
@@ -117,7 +128,7 @@ class Pet {
 
   @override
   String toString() {
-    return 'Pet(id: $id, petNurturing: $petNurturing, petType: $petType, petGender: $petGender, petBreed: $petBreed, petWeight: $petWeight, petOtherType: $petOtherType)';
+    return 'Pet(id: $id, petNurturing: $petNurturing, petType: $petType, petGender: $petGender, petName: $petName, petBreed: $petBreed, petWeight: $petWeight, petOtherType: $petOtherType)';
   }
 }
 

@@ -120,6 +120,8 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
                       child: SvgPicture.asset(
                         "assets/svg_icons/rented_calender.svg",
                         fit: BoxFit.scaleDown,
+                        height: 20.h,
+                        width: 20.w,
                       ),
                     ),
                   ),
@@ -150,6 +152,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
               controller: rentAmountController,
               focusNode: rentAmountFocusNode,
               labelText: "Current rent",
+              hintText: '\$0',
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,
               inputFormatters: [
@@ -240,7 +243,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
                   ),
                   hint: Text(
                     'Select',
-                    style: AppTextStyleSU.regular16(AppColors.primaryText),
+                    // style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                   selectedItemBuilder: (context) {
                     return ["Yes", "No"].map((item) {
@@ -297,6 +300,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
               },
             ),
             6.verticalSpace,
+
             Text(
               "Will you still need to pay mortgage after the new\ntenancy starts?",
 

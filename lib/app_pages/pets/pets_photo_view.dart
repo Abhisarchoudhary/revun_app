@@ -396,12 +396,12 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     SvgPicture.asset(
-                                      ImagePath.downloadIcon,
+                                      ImagePath.uploadIcon,
                                       height: 24.h,
                                       width: 24.w,
                                       colorFilter: ColorFilter.mode(
                                         state.petPhotoPath == null
-                                            ? AppColors.primaryText
+                                            ? AppColors.newPrimaryColor
                                             : AppColors.lightText,
                                         BlendMode.srcIn,
                                       ),
@@ -411,7 +411,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                       "Upload",
                                       style: AppTextStyleSU.semiBold18(
                                         state.petPhotoPath == null
-                                            ? AppColors.primaryText
+                                            ? AppColors.newPrimaryColor
                                             : AppColors.lightText,
                                       ),
                                     ),

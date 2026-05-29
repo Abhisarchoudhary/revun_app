@@ -155,6 +155,8 @@ class _RentingWidgetState extends State<RentingWidget> {
                       child: SvgPicture.asset(
                         "assets/svg_icons/rented_calender.svg",
                         fit: BoxFit.scaleDown,
+                        height: 20.h,
+                        width: 20.w,
                       ),
                     ),
                   ),

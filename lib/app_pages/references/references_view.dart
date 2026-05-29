@@ -71,13 +71,18 @@ class _ReferencesViewState extends State<ReferencesView> {
   // Relationship options for dropdown
   final List<String> relationshipOptions = [
     'Spouse',
+    'Fiancé / Fiancée',
+    'Partner (Live-in)',
     'Parent',
-    'Sibling',
     'Child',
+    'Sibling',
+    'Relative (Cousin, Uncle, Aunt, etc.)',
     'Friend',
-    'Relative',
-    'Partner',
+    'Roommate / Flatmate',
     'Colleague',
+    'Employer',
+    'Employee',
+    'Guardian / Caretaker',
     'Other',
   ];
 
@@ -295,517 +300,551 @@ class _ReferencesViewState extends State<ReferencesView> {
           SafeArea(
             top: false,
             child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14.0),
-        child: BlocBuilder<ReferencesCubit, ReferencesState>(
-          buildWhen: (previous, current) {
-            // Rebuild when relationship or other fields change
-            return previous.relationship != current.relationship ||
-                previous.timeKnown != current.timeKnown ||
-                previous.firstName != current.firstName ||
-                previous.surname != current.surname ||
-                previous.email != current.email ||
-                previous.phoneNumber != current.phoneNumber ||
-                previous.isEmailValid != current.isEmailValid ||
-                previous.isPhoneValid != current.isPhoneValid ||
-                previous.showRelationshipError != current.showRelationshipError;
-          },
-          builder: (context, state) {
-            return Column(
-              children: [
-                Expanded(
-                  child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 14.0),
+              child: BlocBuilder<ReferencesCubit, ReferencesState>(
+                buildWhen: (previous, current) {
+                  // Rebuild when relationship or other fields change
+                  return previous.relationship != current.relationship ||
+                      previous.timeKnown != current.timeKnown ||
+                      previous.firstName != current.firstName ||
+                      previous.surname != current.surname ||
+                      previous.email != current.email ||
+                      previous.phoneNumber != current.phoneNumber ||
+                      previous.isEmailValid != current.isEmailValid ||
+                      previous.isPhoneValid != current.isPhoneValid ||
+                      previous.showRelationshipError !=
+                          current.showRelationshipError;
+                },
+                builder: (context, state) {
+                  return Column(
                     children: [
-                      24.verticalSpace,
-
-                      Text(
-                        "Relationship",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.subTextColor2,
-                        ),
-                      ),
-                      4.verticalSpace,
-                      SizedBox(
-                        height: 60.h,
-                        child: Builder(
-                          builder: (context) {
-                            var border = OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                              borderSide: BorderSide(
-                                color:
-                                    state.showRelationshipError
-                                        ? AppColors.errorColor
-                                        : AppColors.backButtonBorderColor,
-                                width: 1.5,
-                              ),
-                            );
-                            return DropdownButtonFormField2<String>(
-                              isExpanded: true,
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 13,
-                                ),
-                                border: border,
-                                enabledBorder: border,
-                                focusedBorder: border,
-                                errorBorder: border,
-                                focusedErrorBorder: border,
-                              ),
-                              value:
-                                  state.relationship != null &&
-                                          relationshipOptions.contains(
-                                            state.relationship,
-                                          )
-                                      ? state.relationship
-                                      : null,
-                              hint: Text(
-                                'Select',
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.lightText,
-                                ),
-                              ),
-                              selectedItemBuilder: (context) {
-                                return relationshipOptions.map((item) {
-                                  return Text(
-                                    item,
-                                    style: AppTextStyleSU.regular18(
-                                      AppColors.primaryText,
-                                      textHeight: 24 / 16,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  );
-                                }).toList();
-                              },
-                              items:
-                                  relationshipOptions
-                                      .map(
-                                        (item) => DropdownMenuItem<String>(
-                                          value: item,
-                                          child: SizedBox(
-                                            height: 60,
-                                            child: Align(
-                                              alignment: Alignment.centerLeft,
-                                              child: Text(
-                                                item,
-                                                style: AppTextStyleSU.regular16(
-                                                  AppColors.primaryText,
-                                                  textHeight: 20 / 16,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                      .toList(),
-                              validator: (value) {
-                                if (value == null) {
-                                  return 'Please select relationship.';
-                                }
-                                return null;
-                              },
-                              onChanged: (value) {
-                                context
-                                    .read<ReferencesCubit>()
-                                    .onRelationshipChanged(value);
-                                // Clear error when user selects
-                                if (state.showRelationshipError) {
-                                  context
-                                      .read<ReferencesCubit>()
-                                      .clearRelationshipError();
-                                }
-                                // After selecting relationship, move focus to first name
-                                FocusScope.of(
-                                  context,
-                                ).requestFocus(firstnameFocusNode);
-                              },
-                              buttonStyleData: const ButtonStyleData(
-                                padding: EdgeInsets.only(right: 8),
-                              ),
-                              iconStyleData: const IconStyleData(
-                                icon: Icon(
-                                  Icons.keyboard_arrow_down,
-                                  color: AppColors.primaryColor,
-                                ),
-                                iconSize: 24,
-                              ),
-                              dropdownStyleData: DropdownStyleData(
-                                maxHeight: 300.h,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(15),
-                                ),
-                              ),
-                              menuItemStyleData: const MenuItemStyleData(
-                                padding: EdgeInsets.symmetric(horizontal: 16),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      16.verticalSpace,
-
-                      MyAccountTextField(
-                        controller: firstnameController,
-                        focusNode: firstnameFocusNode,
-                        labelText: " First name",
-                        labelTextSize: 16.sp,
-                        hasError: state.showFirstNameError,
-                        textInputAction: TextInputAction.next,
-
-                        onSubmitted: (_) {
-                          // Move focus to surname field
-                          FocusScope.of(context).requestFocus(surnameFocusNode);
-                        },
-                        onChanged: (value) {
-                          context.read<ReferencesCubit>().onFirstNameChanged(
-                            value,
-                          );
-                          // Clear error when user starts typing
-                          if (state.showFirstNameError) {
-                            context
-                                .read<ReferencesCubit>()
-                                .clearFirstNameError();
-                          }
-                        },
-                      ),
-                      16.verticalSpace,
-                      MyAccountTextField(
-                        controller: surnameController,
-                        focusNode: surnameFocusNode,
-                        labelText: " Last name",
-                        labelTextSize: 16.sp,
-                        hasError: state.showSurnameError,
-                        textInputAction: TextInputAction.next,
-                        onSubmitted: (_) {
-                          // Move focus to email field
-                          FocusScope.of(context).requestFocus(emailFocusNode);
-                        },
-                        onChanged: (value) {
-                          context.read<ReferencesCubit>().onSurnameChanged(
-                            value,
-                          );
-                          // Clear error when user starts typing
-                          if (state.showSurnameError) {
-                            context.read<ReferencesCubit>().clearSurnameError();
-                          }
-                        },
-                      ),
-                      24.verticalSpace,
-
-                      MyAccountTextField(
-                        controller: emailController,
-                        focusNode: emailFocusNode,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        onSubmitted: (_) {
-                          // Move focus to phone field
-                          FocusScope.of(context).requestFocus(phoneFocusNode);
-                        },
-                        labelWidget: RichText(
-                          text: TextSpan(
-                            text: " Email",
-                            style: AppTextStyleSU.regular16(
-                              AppColors.subTextColor2,
-                            ),
-                          ),
-                        ),
-                        hasError:
-                            state.email != null &&
-                            state.email!.isNotEmpty &&
-                            !state.isEmailValid,
-                        onChanged: (value) {
-                          context.read<ReferencesCubit>().onEmailChanged(value);
-                        },
-                      ),
-                      24.verticalSpace,
-
-                      RichText(
-                        text: TextSpan(
-                          style: AppTextStyleSU.regular12(AppColors.lightText),
+                      Expanded(
+                        child: ListView(
                           children: [
-                            TextSpan(
-                              text: ' Phone number',
+                            24.verticalSpace,
+
+                            Text(
+                              "Relationship",
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                      4.verticalSpace,
-                      IntlPhoneField(
-                        controller: phoneController,
-                        focusNode: phoneFocusNode,
-                        inputFormatters: [phoneMaskFormatter],
-                        disableLengthCheck: true,
-                        showDropdownIcon: false,
-                        textInputAction: TextInputAction.done,
-                        onSubmitted: (_) {
-                          // Submit form when done is pressed on last field
-                          _handleFormSubmit();
-                        },
-                        flagsButtonPadding: EdgeInsets.only(left: 8.w),
-                        dropdownTextStyle: AppTextStyleSU.regular18(
-                          AppColors.primaryText,
-                        ),
-                        dropdownDecoration: BoxDecoration(
-                          color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        initialCountryCode: 'CA',
-                        onChanged: (phone) {
-                          final rawNumber =
-                              phoneMaskFormatter
-                                  .getUnmaskedText(); // removes mask
-                          final isValid = constants.isValidPhoneNumber(
-                            rawNumber,
-                          );
-                          final isTenDigits = rawNumber.length == 10;
-                          // Prevent duplicate countryCode display
-                          if (rawNumber.isEmpty) {
-                            phoneController.clear();
-                          }
-
-                          context.read<ReferencesCubit>().onPhoneChanged(
-                            countryCode: phone.countryCode,
-                            number: phone.number,
-                            isButtonEnabled: isTenDigits && isValid,
-                            showError:
-                                isTenDigits && !isValid
-                                    ? 'Invalid mobile number. Try Again!'
-                                    : null,
-                          );
-                        },
-                        decoration: InputDecoration(
-                          errorBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: Colors.red.shade400,
-                              width: 1,
-                            ),
-                          ),
-                          hintText: '(XXX) XXX-XXXX',
-                          hintStyle: AppTextStyleSU.regular16(
-                            AppColors.lightText,
-                          ),
-                          // Your custom style
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 16,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color:
-                                  state.phoneNumber != null &&
-                                          state.phoneNumber!.isNotEmpty &&
-                                          !state.isPhoneValid
-                                      ? Colors.red
-                                      : AppColors.backButtonBorderColor,
-                              width: 1.5,
-                            ),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color:
-                                  state.phoneNumber != null &&
-                                          state.phoneNumber!.isNotEmpty &&
-                                          !state.isPhoneValid
-                                      ? Colors.red
-                                      : AppColors.backButtonBorderColor,
-                              width: 1.5,
-                            ),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color:
-                                  state.phoneNumber != null &&
-                                          state.phoneNumber!.isNotEmpty &&
-                                          !state.isPhoneValid
-                                      ? Colors.red
-                                      : AppColors.backButtonBorderColor,
-                              width: 1.5,
-                            ),
-                          ),
-                        ),
-                        style: AppTextStyleSU.regular18(AppColors.primaryText),
-                      ),
-                      24.verticalSpace,
-
-                      Text(
-                        "Time known",
-                        style: AppTextStyleSU.regular16(
-                          AppColors.subTextColor2,
-                        ),
-                      ),
-                      4.verticalSpace,
-                      SizedBox(
-                        height: 60.h,
-                        child: Builder(
-                          builder: (context) {
-                            var border = OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                              borderSide: BorderSide(
-                                color: AppColors.backButtonBorderColor,
-                                width: 1.5,
-                              ),
-                            );
-                            return DropdownButtonFormField2<String>(
-                              isExpanded: true,
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 13,
-                                ),
-                                border: border,
-                                enabledBorder: border,
-                                focusedBorder: border,
-                                errorBorder: border,
-                                focusedErrorBorder: border,
-                              ),
-                              value:
-                                  state.timeKnown != null &&
-                                          timeKnownOptions.contains(
-                                            state.timeKnown,
-                                          )
-                                      ? state.timeKnown
-                                      : null,
-                              hint: Text(
-                                'Select',
-                                style: AppTextStyleSU.regular16(
-                                  AppColors.lightText,
-                                ),
-                              ),
-                              selectedItemBuilder: (context) {
-                                return timeKnownOptions.map((item) {
-                                  return Text(
-                                    item,
-                                    style: AppTextStyleSU.regular18(
-                                      AppColors.primaryText,
-                                      textHeight: 24 / 16,
+                            4.verticalSpace,
+                            SizedBox(
+                              height: 60.h,
+                              child: Builder(
+                                builder: (context) {
+                                  var border = OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                    borderSide: BorderSide(
+                                      color:
+                                          state.showRelationshipError
+                                              ? AppColors.errorColor
+                                              : AppColors.backButtonBorderColor,
+                                      width: 1.5,
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
                                   );
-                                }).toList();
-                              },
-                              items:
-                                  timeKnownOptions
-                                      .map(
-                                        (item) => DropdownMenuItem<String>(
-                                          value: item,
-                                          child: SizedBox(
-                                            height: 60,
-                                            child: Align(
-                                              alignment: Alignment.centerLeft,
-                                              child: Text(
+                                  return DropdownButtonFormField2<String>(
+                                    isExpanded: true,
+                                    decoration: InputDecoration(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 13,
+                                          ),
+                                      border: border,
+                                      enabledBorder: border,
+                                      focusedBorder: border,
+                                      errorBorder: border,
+                                      focusedErrorBorder: border,
+                                    ),
+                                    value:
+                                        state.relationship != null &&
+                                                relationshipOptions.contains(
+                                                  state.relationship,
+                                                )
+                                            ? state.relationship
+                                            : null,
+                                    hint: Text(
+                                      'Select',
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.lightText,
+                                      ),
+                                    ),
+                                    selectedItemBuilder: (context) {
+                                      return relationshipOptions.map((item) {
+                                        return Text(
+                                          item,
+                                          style: AppTextStyleSU.regular18(
+                                            AppColors.primaryText,
+                                            textHeight: 24 / 16,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        );
+                                      }).toList();
+                                    },
+                                    items:
+                                        relationshipOptions
+                                            .map(
+                                              (
                                                 item,
-                                                style: AppTextStyleSU.regular16(
-                                                  AppColors.primaryText,
-                                                  textHeight: 20 / 16,
+                                              ) => DropdownMenuItem<String>(
+                                                value: item,
+                                                child: SizedBox(
+                                                  height: 60,
+                                                  child: Align(
+                                                    alignment:
+                                                        Alignment.centerLeft,
+                                                    child: Text(
+                                                      item,
+                                                      style:
+                                                          AppTextStyleSU.regular16(
+                                                            AppColors
+                                                                .primaryText,
+                                                            textHeight: 20 / 16,
+                                                          ),
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                      .toList(),
+                                            )
+                                            .toList(),
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return 'Please select relationship.';
+                                      }
+                                      return null;
+                                    },
+                                    onChanged: (value) {
+                                      context
+                                          .read<ReferencesCubit>()
+                                          .onRelationshipChanged(value);
+                                      // Clear error when user selects
+                                      if (state.showRelationshipError) {
+                                        context
+                                            .read<ReferencesCubit>()
+                                            .clearRelationshipError();
+                                      }
+                                      // After selecting relationship, move focus to first name
+                                      FocusScope.of(
+                                        context,
+                                      ).requestFocus(firstnameFocusNode);
+                                    },
+                                    buttonStyleData: const ButtonStyleData(
+                                      padding: EdgeInsets.only(right: 8),
+                                    ),
+                                    iconStyleData: const IconStyleData(
+                                      icon: Icon(
+                                        Icons.keyboard_arrow_down,
+                                        color: AppColors.primaryColor,
+                                      ),
+                                      iconSize: 24,
+                                    ),
+                                    dropdownStyleData: DropdownStyleData(
+                                      maxHeight: 300.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                    menuItemStyleData: const MenuItemStyleData(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            16.verticalSpace,
+
+                            MyAccountTextField(
+                              controller: firstnameController,
+                              focusNode: firstnameFocusNode,
+                              labelText: " First name",
+                              labelTextSize: 16.sp,
+                              hasError: state.showFirstNameError,
+                              textInputAction: TextInputAction.next,
+
+                              onSubmitted: (_) {
+                                // Move focus to surname field
+                                FocusScope.of(
+                                  context,
+                                ).requestFocus(surnameFocusNode);
+                              },
                               onChanged: (value) {
                                 context
                                     .read<ReferencesCubit>()
-                                    .onTimeKnownChanged(value);
+                                    .onFirstNameChanged(value);
+                                // Clear error when user starts typing
+                                if (state.showFirstNameError) {
+                                  context
+                                      .read<ReferencesCubit>()
+                                      .clearFirstNameError();
+                                }
                               },
-                              buttonStyleData: const ButtonStyleData(
-                                padding: EdgeInsets.only(right: 8),
-                              ),
-                              iconStyleData: const IconStyleData(
-                                icon: Icon(
-                                  Icons.keyboard_arrow_down,
-                                  color: AppColors.primaryColor,
+                            ),
+                            16.verticalSpace,
+                            MyAccountTextField(
+                              controller: surnameController,
+                              focusNode: surnameFocusNode,
+                              labelText: " Last name",
+                              labelTextSize: 16.sp,
+                              hasError: state.showSurnameError,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) {
+                                // Move focus to email field
+                                FocusScope.of(
+                                  context,
+                                ).requestFocus(emailFocusNode);
+                              },
+                              onChanged: (value) {
+                                context
+                                    .read<ReferencesCubit>()
+                                    .onSurnameChanged(value);
+                                // Clear error when user starts typing
+                                if (state.showSurnameError) {
+                                  context
+                                      .read<ReferencesCubit>()
+                                      .clearSurnameError();
+                                }
+                              },
+                            ),
+                            24.verticalSpace,
+
+                            MyAccountTextField(
+                              controller: emailController,
+                              focusNode: emailFocusNode,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) {
+                                // Move focus to phone field
+                                FocusScope.of(
+                                  context,
+                                ).requestFocus(phoneFocusNode);
+                              },
+                              labelWidget: RichText(
+                                text: TextSpan(
+                                  text: " Email",
+                                  style: AppTextStyleSU.regular16(
+                                    AppColors.subTextColor2,
+                                  ),
                                 ),
-                                iconSize: 24,
                               ),
-                              dropdownStyleData: DropdownStyleData(
-                                maxHeight: 300.h,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(15),
+                              hasError:
+                                  state.email != null &&
+                                  state.email!.isNotEmpty &&
+                                  !state.isEmailValid,
+                              onChanged: (value) {
+                                context.read<ReferencesCubit>().onEmailChanged(
+                                  value,
+                                );
+                              },
+                            ),
+                            24.verticalSpace,
+
+                            RichText(
+                              text: TextSpan(
+                                style: AppTextStyleSU.regular12(
+                                  AppColors.lightText,
+                                ),
+                                children: [
+                                  TextSpan(
+                                    text: ' Phone number',
+                                    style: AppTextStyleSU.regular16(
+                                      AppColors.subTextColor2,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            4.verticalSpace,
+                            IntlPhoneField(
+                              controller: phoneController,
+                              focusNode: phoneFocusNode,
+                              inputFormatters: [phoneMaskFormatter],
+                              disableLengthCheck: true,
+                              showDropdownIcon: false,
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) {
+                                // Submit form when done is pressed on last field
+                                _handleFormSubmit();
+                              },
+                              flagsButtonPadding: EdgeInsets.only(left: 8.w),
+                              dropdownTextStyle: AppTextStyleSU.regular18(
+                                AppColors.primaryText,
+                              ),
+                              dropdownDecoration: BoxDecoration(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              initialCountryCode: 'CA',
+                              onChanged: (phone) {
+                                final rawNumber =
+                                    phoneMaskFormatter
+                                        .getUnmaskedText(); // removes mask
+                                final isValid = constants.isValidPhoneNumber(
+                                  rawNumber,
+                                );
+                                final isTenDigits = rawNumber.length == 10;
+                                // Prevent duplicate countryCode display
+                                if (rawNumber.isEmpty) {
+                                  phoneController.clear();
+                                }
+
+                                context.read<ReferencesCubit>().onPhoneChanged(
+                                  countryCode: phone.countryCode,
+                                  number: phone.number,
+                                  isButtonEnabled: isTenDigits && isValid,
+                                  showError:
+                                      isTenDigits && !isValid
+                                          ? 'Invalid mobile number. Try Again!'
+                                          : null,
+                                );
+                              },
+                              decoration: InputDecoration(
+                                errorBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color: Colors.red.shade400,
+                                    width: 1,
+                                  ),
+                                ),
+                                hintText: '(XXX) XXX-XXXX',
+                                hintStyle: AppTextStyleSU.regular16(
+                                  AppColors.lightText,
+                                ),
+                                // Your custom style
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 16,
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color:
+                                        state.phoneNumber != null &&
+                                                state.phoneNumber!.isNotEmpty &&
+                                                !state.isPhoneValid
+                                            ? Colors.red
+                                            : AppColors.backButtonBorderColor,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color:
+                                        state.phoneNumber != null &&
+                                                state.phoneNumber!.isNotEmpty &&
+                                                !state.isPhoneValid
+                                            ? Colors.red
+                                            : AppColors.backButtonBorderColor,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                  borderSide: BorderSide(
+                                    color:
+                                        state.phoneNumber != null &&
+                                                state.phoneNumber!.isNotEmpty &&
+                                                !state.isPhoneValid
+                                            ? Colors.red
+                                            : AppColors.backButtonBorderColor,
+                                    width: 1.5,
+                                  ),
                                 ),
                               ),
-                              menuItemStyleData: const MenuItemStyleData(
-                                padding: EdgeInsets.symmetric(horizontal: 16),
+                              style: AppTextStyleSU.regular18(
+                                AppColors.primaryText,
                               ),
-                            );
-                          },
+                            ),
+                            24.verticalSpace,
+
+                            Text(
+                              "Time known",
+                              style: AppTextStyleSU.regular16(
+                                AppColors.subTextColor2,
+                              ),
+                            ),
+                            4.verticalSpace,
+                            SizedBox(
+                              height: 60.h,
+                              child: Builder(
+                                builder: (context) {
+                                  var border = OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8.r),
+                                    borderSide: BorderSide(
+                                      color: AppColors.backButtonBorderColor,
+                                      width: 1.5,
+                                    ),
+                                  );
+                                  return DropdownButtonFormField2<String>(
+                                    isExpanded: true,
+                                    decoration: InputDecoration(
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            vertical: 13,
+                                          ),
+                                      border: border,
+                                      enabledBorder: border,
+                                      focusedBorder: border,
+                                      errorBorder: border,
+                                      focusedErrorBorder: border,
+                                    ),
+                                    value:
+                                        state.timeKnown != null &&
+                                                timeKnownOptions.contains(
+                                                  state.timeKnown,
+                                                )
+                                            ? state.timeKnown
+                                            : null,
+                                    hint: Text(
+                                      'Select',
+                                      style: AppTextStyleSU.regular16(
+                                        AppColors.lightText,
+                                      ),
+                                    ),
+                                    selectedItemBuilder: (context) {
+                                      return timeKnownOptions.map((item) {
+                                        return Text(
+                                          item,
+                                          style: AppTextStyleSU.regular18(
+                                            AppColors.primaryText,
+                                            textHeight: 24 / 16,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        );
+                                      }).toList();
+                                    },
+                                    items:
+                                        timeKnownOptions
+                                            .map(
+                                              (
+                                                item,
+                                              ) => DropdownMenuItem<String>(
+                                                value: item,
+                                                child: SizedBox(
+                                                  height: 60,
+                                                  child: Align(
+                                                    alignment:
+                                                        Alignment.centerLeft,
+                                                    child: Text(
+                                                      item,
+                                                      style:
+                                                          AppTextStyleSU.regular16(
+                                                            AppColors
+                                                                .primaryText,
+                                                            textHeight: 20 / 16,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
+                                    onChanged: (value) {
+                                      context
+                                          .read<ReferencesCubit>()
+                                          .onTimeKnownChanged(value);
+                                    },
+                                    buttonStyleData: const ButtonStyleData(
+                                      padding: EdgeInsets.only(right: 8),
+                                    ),
+                                    iconStyleData: const IconStyleData(
+                                      icon: Icon(
+                                        Icons.keyboard_arrow_down,
+                                        color: AppColors.primaryColor,
+                                      ),
+                                      iconSize: 24,
+                                    ),
+                                    dropdownStyleData: DropdownStyleData(
+                                      maxHeight: 300.h,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                    ),
+                                    menuItemStyleData: const MenuItemStyleData(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            24.verticalSpace,
+                          ],
                         ),
                       ),
+                      16.verticalSpace,
+
+                      AppCommonButtonContainer(
+                        height: 50.h,
+                        onPressed: () {
+                          _handleFormSubmit();
+                        },
+
+                        // ------ DISABLE CONDITION ------
+                        isDisabled:
+                            (state.firstName?.isEmpty ?? true) ||
+                            (state.surname?.isEmpty ?? true) ||
+                            (state.email?.isEmpty ?? true) ||
+                            !state.isEmailValid ||
+                            (state.phoneNumber?.isEmpty ?? true) ||
+                            !state.isPhoneValid ||
+                            (state.relationship?.isEmpty ?? true) ||
+                            (state.timeKnown?.isEmpty ?? true),
+
+                        text: "",
+                        borderRadius: BorderRadius.circular(16.r),
+
+                        // ------ BACKGROUND COLOR ------
+                        backgroundColor:
+                            (state.firstName?.isNotEmpty ?? false) &&
+                                    (state.surname?.isNotEmpty ?? false) &&
+                                    (state.email?.isNotEmpty ?? false) &&
+                                    state.isEmailValid &&
+                                    (state.phoneNumber?.isNotEmpty ?? false) &&
+                                    state.isPhoneValid &&
+                                    (state.relationship?.isNotEmpty ?? false) &&
+                                    (state.timeKnown?.isNotEmpty ?? false)
+                                ? AppColors.newPrimaryColor
+                                : AppColors.lightWhiteTextColor,
+
+                        child:
+                            state.isLoading
+                                ? LoadingIndicator()
+                                : Text(
+                                  'Save',
+                                  style: AppTextStyleSU.semiBold18(
+                                    (state.firstName?.isNotEmpty ?? false) &&
+                                            (state.surname?.isNotEmpty ??
+                                                false) &&
+                                            (state.email?.isNotEmpty ??
+                                                false) &&
+                                            state.isEmailValid &&
+                                            (state.phoneNumber?.isNotEmpty ??
+                                                false) &&
+                                            state.isPhoneValid &&
+                                            (state.relationship?.isNotEmpty ??
+                                                false) &&
+                                            (state.timeKnown?.isNotEmpty ??
+                                                false)
+                                        ? AppColors.textWhiteColor
+                                        : AppColors.buttonDisabledColor,
+                                  ),
+                                ),
+                      ),
+                      16.verticalSpace,
+                      // HalfStepIndicator(index: 4, totalSteps: 10),
                       24.verticalSpace,
                     ],
-                  ),
-                ),
-                16.verticalSpace,
-
-                AppCommonButtonContainer(
-                  height: 50.h,
-                  onPressed: () {
-                    _handleFormSubmit();
-                  },
-
-                  // ------ DISABLE CONDITION ------
-                  isDisabled:
-                      (state.firstName?.isEmpty ?? true) ||
-                      (state.surname?.isEmpty ?? true) ||
-                      (state.email?.isEmpty ?? true) ||
-                      !state.isEmailValid ||
-                      (state.phoneNumber?.isEmpty ?? true) ||
-                      !state.isPhoneValid ||
-                      (state.relationship?.isEmpty ?? true) ||
-                      (state.timeKnown?.isEmpty ?? true),
-
-                  text: "",
-                  borderRadius: BorderRadius.circular(16.r),
-
-                  // ------ BACKGROUND COLOR ------
-                  backgroundColor:
-                      (state.firstName?.isNotEmpty ?? false) &&
-                              (state.surname?.isNotEmpty ?? false) &&
-                              (state.email?.isNotEmpty ?? false) &&
-                              state.isEmailValid &&
-                              (state.phoneNumber?.isNotEmpty ?? false) &&
-                              state.isPhoneValid &&
-                              (state.relationship?.isNotEmpty ?? false) &&
-                              (state.timeKnown?.isNotEmpty ?? false)
-                          ? AppColors.newPrimaryColor
-                          : AppColors.lightWhiteTextColor,
-
-                  child:
-                      state.isLoading
-                          ? LoadingIndicator()
-                          : Text(
-                            'Save',
-                            style: AppTextStyleSU.semiBold18(
-                              (state.firstName?.isNotEmpty ?? false) &&
-                                      (state.surname?.isNotEmpty ?? false) &&
-                                      (state.email?.isNotEmpty ?? false) &&
-                                      state.isEmailValid &&
-                                      (state.phoneNumber?.isNotEmpty ??
-                                          false) &&
-                                      state.isPhoneValid &&
-                                      (state.relationship?.isNotEmpty ??
-                                          false) &&
-                                      (state.timeKnown?.isNotEmpty ?? false)
-                                  ? AppColors.textWhiteColor
-                                  : AppColors.buttonDisabledColor,
-                            ),
-                          ),
-                ),
-                16.verticalSpace,
-                // HalfStepIndicator(index: 4, totalSteps: 10),
-                24.verticalSpace,
-              ],
-            );
-          },
-        ),
-      ),
+                  );
+                },
+              ),
+            ),
           ),
           if (_isKeyboardVisible)
             Positioned(

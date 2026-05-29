@@ -147,7 +147,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconPath: ImagePath.myDetails,
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Personal information",
+                  title: "Personal Information",
                   value: state.personalInfoProgress,
                   onTap: () {
                     context
@@ -160,7 +160,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconWidth: 32.w,
                   iconHeight: 32.h,
                   iconPath: ImagePath.currentResidence,
-                  title: "Current residence",
+                  title: "Current Residence",
                   value: state.currentResidenceProgress,
                   onTap: () {
                     context.read<AccountDetailsCubit>().onCurrentResidenceTap();
@@ -170,7 +170,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Source of income",
+                  title: "Source of Income",
                   value: state.sourceOfIncomeProgress,
                   iconPath: ImagePath.sourceOfIncome,
                   onTap: () {
@@ -203,7 +203,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Emergency contact",
+                  title: "Emergency Contact",
                   value: state.emergencyContactProgress,
                   iconPath: ImagePath.emergencyContact,
                   onTap: () {
@@ -253,7 +253,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   iconWidth: 32.w,
                   iconHeight: 32.h,
                   iconPath: ImagePath.bankDetails,
-                  title: "Bank details",
+                  title: "Bank Details",
                   value: state.bankDetailsProgress,
                   onTap: () {
                     context.read<AccountDetailsCubit>().onBankDetailsTap();
@@ -271,7 +271,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 AccountDetailsRow(
                   iconWidth: 32.w,
                   iconHeight: 32.h,
-                  title: "Introductory video",
+                  title: "Introductory Video",
                   iconPath: ImagePath.introductoryVideo,
                   value: state.introVideoProgress,
                   onTap: () {
