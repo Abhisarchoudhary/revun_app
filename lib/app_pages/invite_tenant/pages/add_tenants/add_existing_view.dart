@@ -1,56 +1,113 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/add_occupant_cubit.dart';
+import 'package:revun/app_pages/invite_tenant/cubit/add_occupant_state.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 
-class AddExistingView extends StatefulWidget {
+class AddExistingView extends StatelessWidget {
   const AddExistingView({super.key});
 
   @override
-  State<AddExistingView> createState() => _AddExistingViewState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => AddOccupantCubit(),
+      child: const _AddExistingBody(),
+    );
+  }
 }
 
-class _AddExistingViewState extends State<AddExistingView> {
-  TextEditingController emailController = TextEditingController();
+class _AddExistingBody extends StatefulWidget {
+  const _AddExistingBody();
+
+  @override
+  State<_AddExistingBody> createState() => _AddExistingBodyState();
+}
+
+class _AddExistingBodyState extends State<_AddExistingBody> {
+  final TextEditingController emailController = TextEditingController();
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    emailController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 400), () {
+      context.read<AddOccupantCubit>().search(value);
+    });
+  }
+
+  Future<void> _addOccupant(TenantSearchItem user) async {
+    final tenantId = context.read<AuthCubit>().state.userData?.id;
+
+    AppDialogLoader.show();
+    final success = await context.read<AddOccupantCubit>().addOccupant(
+          occupantId: user.id,
+          tenantId: tenantId,
+        );
+    await AppDialogLoader.hide();
+
+    if (success && mounted) {
+      Navigator.pop(context, {
+        "name": user.displayName,
+        "occupantId": user.id,
+        "isCompleted": true,
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: CommonAppbar(
-          title: "Add Occupant"
-        ),
+      appBar: CommonAppbar(title: "Add Occupant"),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             32.verticalSpace,
-            RichText(text: TextSpan(
-              text: "Search for an Existing ",
-              style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-              children: [
-                TextSpan(
+            RichText(
+              text: TextSpan(
+                text: "Search for an Existing ",
+                style: AppTextStyleSU.semiBold24(AppColors.primaryText),
+                children: [
+                  TextSpan(
                     text: "User",
-                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment)
-                ),
-              ],),),
+                    style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
+                  ),
+                ],
+              ),
+            ),
             24.verticalSpace,
-            Text("Find an existing occupant by their email or phone number.",style: AppTextStyleSU.regular16(AppColors.secondaryText),),
+            Text(
+              "Find an existing occupant by their email or phone number.",
+              style: AppTextStyleSU.regular16(AppColors.secondaryText),
+            ),
             24.verticalSpace,
             MyAccountTextField(
               controller: emailController,
               labelText: "Email or phone number",
               textCapitalization: TextCapitalization.words,
               labelTextSize: 16.sp,
-              textInputAction: TextInputAction.next,
-              onChanged: (value) {
-
-              },
+              textInputAction: TextInputAction.search,
+              onChanged: _onSearchChanged,
             ),
             16.verticalSpace,
             GestureDetector(
@@ -65,37 +122,94 @@ class _AddExistingViewState extends State<AddExistingView> {
 </svg>
 '''),
                   12.horizontalSpace,
-                  Text("Add via QR code",style: AppTextStyleSU.regular16(AppColors.primaryColor),),
+                  Text(
+                    "Add via QR code",
+                    style: AppTextStyleSU.regular16(AppColors.primaryColor),
+                  ),
                 ],
               ),
             ),
             16.verticalSpace,
-            Align(alignment: Alignment.centerLeft,child: Text("Search result",style: AppTextStyleSU.regular16(AppColors.subTextColor),)),
-            20.verticalSpace,
-            Row(
-              children: [
-                Image.asset(ImagePath.ownerTempImage3,height: 56,width: 56,),
-                12.horizontalSpace,
-                Text("Ami t.",style: AppTextStyleSU.semiBold16(AppColors.primaryColor),),
-                Spacer(),
-                GestureDetector(
-                  onTap: () async {
-                    final result = await NavigationService.navigateTo(
-                      AppRoutes.userInformationView,
-                      arguments: {"userName": "Ami t."},
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                "Search result",
+                style: AppTextStyleSU.regular16(AppColors.subTextColor),
+              ),
+            ),
+            12.verticalSpace,
+            Expanded(
+              child: BlocBuilder<AddOccupantCubit, AddOccupantState>(
+                builder: (context, state) {
+                  if (state.isSearching) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (state.results.isEmpty) {
+                    return Align(
+                      alignment: Alignment.topLeft,
+                      child: Text(
+                        emailController.text.trim().length < 3
+                            ? "Type at least 3 characters of an email or phone number."
+                            : "No users found.",
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                      ),
                     );
-                    if (result is Map<String, dynamic> && mounted) {
-                      Navigator.pop(context, result);
-                    }
-                  },
-                  child: Text("+ Invite to lease",style: AppTextStyleSU.semiBold16(AppColors.blueSegment),),
-                ),
-                8.horizontalSpace,
-              ],
-            )
+                  }
+
+                  return ListView.separated(
+                    itemCount: state.results.length,
+                    separatorBuilder: (_, __) => 16.verticalSpace,
+                    itemBuilder: (context, index) {
+                      final user = state.results[index];
+                      return _UserResultRow(user: user, onAdd: () => _addOccupant(user));
+                    },
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _UserResultRow extends StatelessWidget {
+  final TenantSearchItem user;
+  final VoidCallback onAdd;
+
+  const _UserResultRow({required this.user, required this.onAdd});
+
+  @override
+  Widget build(BuildContext context) {
+    final hasPhoto = user.profilePhoto != null && user.profilePhoto!.isNotEmpty;
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 28,
+          backgroundColor: AppColors.fieldBorderColor,
+          backgroundImage: hasPhoto
+              ? NetworkImage(user.profilePhoto!)
+              : AssetImage(ImagePath.ownerTempImage3) as ImageProvider,
+        ),
+        12.horizontalSpace,
+        Expanded(
+          child: Text(
+            user.displayName,
+            style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        8.horizontalSpace,
+        GestureDetector(
+          onTap: onAdd,
+          child: Text(
+            "+ Invite to lease",
+            style: AppTextStyleSU.semiBold16(AppColors.blueSegment),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -160,4 +160,8 @@ class ApiUrl {
 
   /// -------------------------  Tenants (search) -------------------------
   static String get tenantsUrl => '/tenants';
+
+  /// -------------------------  My Stays / Reserve -------------------------
+  static String get reserveUrl => '/my-stays/reserve';
+  static String get addOccupantUrl => '/my-stays/add-occupant';
 }

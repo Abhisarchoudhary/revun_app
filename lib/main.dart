@@ -17,6 +17,7 @@ import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/cubit/addtetant_sourceIcome_cubit.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_cubit.dart';
 import 'package:revun/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:revun/app_pages/profile/cubit/profile_cubit.dart';
@@ -258,6 +259,7 @@ class MyApp extends StatelessWidget {
           BlocProvider(create: (context) => YourTourCubit()),
           BlocProvider(create: (context) => RoommateProfileCubit()),
           BlocProvider(create: (context) => AddPropertyCubit()),
+          BlocProvider(create: (context) => ReserveCubit()),
           BlocProvider<NotificationSettingsCubit>(
             create: (_) => NotificationSettingsCubit(),
           ),

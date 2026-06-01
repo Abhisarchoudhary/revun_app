@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
+import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -18,6 +22,22 @@ class ReserveRoleSelectionView extends StatefulWidget {
 
 class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
   String? selectedRole;
+
+  @override
+  void initState() {
+    super.initState();
+    // Entry point of the reserve flow — start a fresh reservation and seed it
+    // with the identifiers required by the /my-stays/reserve payload.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final property =
+          context.read<PropertyDetailCubit>().state.propertyDetailsModel?.data;
+      context.read<ReserveCubit>().start(
+            tenantId: context.read<AuthCubit>().state.userData?.id,
+            propertyId: property?.id,
+            ownerId: property?.ownerId,
+          );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +89,10 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                     image: "assets/images/im_tenant.png",
                     description: "I'm reserving this property for myself.",
                     isSelected: selectedRole == 'tenant',
-                    onTap: () => setState(() => selectedRole = 'tenant'),
+                    onTap: () {
+                      setState(() => selectedRole = 'tenant');
+                      context.read<ReserveCubit>().setRole('tenant');
+                    },
                   ),
                   16.verticalSpace,
                   _RoleCard(
@@ -78,7 +101,10 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                     description:
                         "I'm reserving this property on behalf of a tenant.",
                     isSelected: selectedRole == 'agent',
-                    onTap: () => setState(() => selectedRole = 'agent'),
+                    onTap: () {
+                      setState(() => selectedRole = 'agent');
+                      context.read<ReserveCubit>().setRole('agent');
+                    },
                   ),
                 ],
               ),
