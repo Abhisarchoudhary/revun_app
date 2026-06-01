@@ -20,6 +20,9 @@
 -dontwarn com.google.firebase.installations.**
 -dontwarn com.google.firebase.platforminfo.**
 
+# Java 17 invokedynamic string-concat bootstrap (JVM-only class, desugared by R8)
+-dontwarn java.lang.invoke.StringConcatFactory
+
 # Play Core rules for deferred components
 -dontwarn com.google.android.play.core.splitcompat.SplitCompatApplication
 -dontwarn com.google.android.play.core.splitinstall.SplitInstallException
