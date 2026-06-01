@@ -21,6 +21,32 @@ subprojects {
 
 subprojects {
     project.evaluationDependsOn(":app")
+
+    // Force a consistent JVM target (17) across every subproject (plugins included).
+    // Some plugins (e.g. flutter_facebook_auth) default Java to 1.8 while Kotlin
+    // compiles to 21 on a JDK 21 toolchain, which fails JVM-target validation.
+    val configureJvmTarget: Project.() -> Unit = {
+        extensions.findByType(com.android.build.gradle.BaseExtension::class.java)?.apply {
+            compileOptions {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+        }
+        tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+            compilerOptions {
+                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+                // Target 17 makes Kotlin emit invokedynamic string concat
+                // (java.lang.invoke.StringConcatFactory), which a module's own R8
+                // (e.g. twilio_voice) flags as a missing class. Inline concat avoids it.
+                freeCompilerArgs.add("-Xstring-concat=inline")
+            }
+        }
+    }
+    // :app already sets JVM 17 in its own build.gradle.kts and is force-evaluated
+    // above (so it's already finalized). Only fix the remaining plugin subprojects.
+    if (project.name != "app") {
+        afterEvaluate { configureJvmTarget() }
+    }
 }
 
 tasks.register<Delete>("clean") {
