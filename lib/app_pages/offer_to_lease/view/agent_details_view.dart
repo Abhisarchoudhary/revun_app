@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -83,6 +85,9 @@ class _AgentDetailsViewState extends State<AgentDetailsView> {
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
             child: AppCommonButtonContainer(
               onPressed: () {
+                context.read<ReserveCubit>().setWorkingWithAgent(
+                      selectedOption == 'yes',
+                    );
                 if (selectedOption == 'yes') {
                   NavigationService.navigateTo(
                     AppRoutes.findYourAgentView,

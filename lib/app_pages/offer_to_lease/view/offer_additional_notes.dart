@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -63,6 +65,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                       Expanded(
                         child: AppCommonButtonContainer(
                           onPressed: () {
+                            context.read<ReserveCubit>().setAdditionalNotes('');
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -91,6 +94,9 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                         width: 173.w,
                         child: AppCommonButtonContainer(
                           onPressed: () {
+                            context
+                                .read<ReserveCubit>()
+                                .setAdditionalNotes(notesController.text);
                             Navigator.push(
                               context,
                               MaterialPageRoute(

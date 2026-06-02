@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -64,6 +66,7 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                     Expanded(
                       child: AppCommonButtonContainer(
                         onPressed: () {
+                          context.read<ReserveCubit>().setAdditionalMonthlyRent(0);
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -92,6 +95,13 @@ class _OfferPrepaidMonthsState extends State<OfferPrepaidMonths> {
                       width: 173.w,
                       child: AppCommonButtonContainer(
                         onPressed: () {
+                          final amount = num.tryParse(
+                            amountController.text
+                                .replaceAll(RegExp(r'[^0-9.]'), ''),
+                          );
+                          context
+                              .read<ReserveCubit>()
+                              .setAdditionalMonthlyRent(amount ?? 0);
                           Navigator.push(
                             context,
                             MaterialPageRoute(

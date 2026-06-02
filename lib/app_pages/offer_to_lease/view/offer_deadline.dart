@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -54,29 +57,14 @@ class _OfferDeadlineState extends State<OfferDeadline> {
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButtonContainer(
             onPressed: () async {
-              // AccountInfoResponse? data;
-              // try {
-              //   AppDialogLoader.show();
-              //   data = await AccountDetailsService.getAccountInformation();
-              // } finally {
-              //   AppDialogLoader.hide();
-              // }
-              // if (data != null &&
-              //     data.data?.sourceOfIncome?.isNotEmpty == true) {
-              //   Navigator.push(
-              //     context,
-              //     MaterialPageRoute(
-              //       builder:
-              //           (context) => SourceOfIncomeSelectionPage(
-              //             sourceOfIncomeList: data?.data?.sourceOfIncome ?? [],
-              //           ),
-              //     ),
-              //   );
-              // } else {
-              //   NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
-              // }
+              // Submit the accumulated offer to /my-stays/reserve.
+              AppDialogLoader.show();
+              final success = await context.read<ReserveCubit>().submit();
+              await AppDialogLoader.hide();
 
-              NavigationService.navigateTo(AppRoutes.inviteTenantView);
+              if (success) {
+                NavigationService.navigateTo(AppRoutes.inviteTenantView);
+              }
             },
             text: "Continue",
             height: 50.h,
