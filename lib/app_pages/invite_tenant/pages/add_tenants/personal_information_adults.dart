@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -709,13 +710,24 @@ class _PersonalInformationAdultsFormState
                   16.verticalSpace,
                   AppCommonButtonContainer(
                     height: 50.h,
-                    onPressed: () {
+                    onPressed: () async {
+                      final cubit =
+                          context.read<PersonalInformationAdultsCubit>();
+
                       if (widget.hasNoIncome || widget.isFromAddAdult) {
+                        cubit.setLoading(true);
+                        final saved = await _savePersonalInformation(state);
+                        cubit.setLoading(false);
+                        if (!saved || !mounted) return;
                         // Pop back to caller with success signal
                         Navigator.pop(context, true);
                         return;
                       }
                       if ((state.isFormValid) && !state.isLoading) {
+                        cubit.setLoading(true);
+                        final saved = await _savePersonalInformation(state);
+                        cubit.setLoading(false);
+                        if (!saved || !mounted) return;
                         // Go directly to next page
                         context
                             .read<AddTetantSourceOfIncomeCubit>()
@@ -756,6 +768,41 @@ class _PersonalInformationAdultsFormState
         );
       },
     );
+  }
+
+  /// Save occupant personal information via `/api/v2/account-information`
+  /// with `type: PERSONAL_INFORMATION`.
+  Future<bool> _savePersonalInformation(
+    PersonalInformationAdultsState state,
+  ) async {
+    try {
+      final data = <String, dynamic>{
+        'gender': state.gender?.label,
+        'marital_status': state.maritalStatus?.label,
+        if (state.creditScore != null) 'credit_score': state.creditScore!.label,
+        if (state.email?.isNotEmpty == true) 'email': state.email,
+        if (state.phone?.isNotEmpty == true) ...{
+          'mobile_number': state.phone,
+          'country_code': state.countryCode,
+        },
+      };
+
+      final monthlyIncome = monthlyIncomeController.text.trim();
+      if (monthlyIncome.isNotEmpty) {
+        data['monthly_income'] =
+            double.tryParse(monthlyIncome.replaceAll(RegExp(r'[^\d.]'), '')) ??
+            0.0;
+      }
+
+      final response = await AccountDetailsService.postAccountInfo({
+        'type': 'PERSONAL_INFORMATION',
+        'data': data,
+      }, isShowMessage: false);
+      return response?['success'] == true;
+    } catch (e) {
+      debugPrint('Error saving occupant personal information: $e');
+      return false;
+    }
   }
 
   bool _isButtonEnable(PersonalInformationAdultsState state) {

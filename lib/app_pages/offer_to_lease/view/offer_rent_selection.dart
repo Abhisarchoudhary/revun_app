@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/view/offer_prepaid_months.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
@@ -79,6 +80,13 @@ class _OfferRentSelectionState extends State<OfferRentSelection> {
                         padding: EdgeInsets.symmetric(horizontal: 16),
                         child: AppCommonButtonContainer(
                           onPressed: () async {
+                            final rent = num.tryParse(
+                              priceController.text
+                                  .replaceAll(RegExp(r'[^0-9.]'), ''),
+                            );
+                            if (rent != null) {
+                              context.read<ReserveCubit>().setMonthlyRent(rent);
+                            }
                             Navigator.push(
                               context,
                               MaterialPageRoute(
