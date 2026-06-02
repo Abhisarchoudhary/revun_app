@@ -360,7 +360,7 @@ class _MoveWishlistDialogState extends State<MoveWishlistDialog> {
                               ),
                             ),
                             TextSpan(
-                              text: " ${wishlistName.capitalize}",
+                              text: " ${wishlistName.capitalize()}",
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.textBlackColor,
                                 textHeight: 1.25,

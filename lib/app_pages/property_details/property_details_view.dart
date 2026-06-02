@@ -519,12 +519,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                       AppColors.primaryText,
                     ).copyWith(height: 1.38),
                     children: [
-                      TextSpan(
-                        text: " • ${data?.city}",
-                        style: AppTextStyleSU.regular18(
-                          AppColors.subTextColor,
-                        ).copyWith(height: 1.38),
-                      ),
+                      if (data?.city != null)
+                        TextSpan(
+                          text: " • ${data?.city}",
+                          style: AppTextStyleSU.regular18(
+                            AppColors.subTextColor,
+                          ).copyWith(height: 1.38),
+                        ),
                     ],
                   ),
                 ),
@@ -601,7 +602,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             case 1:
               return _keyFacts(data);
             case 2:
-              return PropertyDetailCalculator();
+              return PropertyDetailCalculator(
+                daysOnMarketLabel: data?.daysOnMarketLabel,
+              );
           }
           return SizedBox.shrink();
         },
@@ -873,844 +876,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         ],
       ),
     ];
-    final sampleSections = [
-      SectionItem(
-        title: "General Info",
-        features: [
-          FeatureItem(
-            title: "Available Date",
-            subTitle:
-                data?.availableDate != null
-                    ? intl.DateFormat(
-                      "MMM d, yyyy",
-                    ).format(data!.availableDate!).toString()
-                    : '', //"Sep 1, 2025"
-            iconPath: ImagePath.availableDateIcon,
-          ),
-          FeatureItem(
-            title: "Bedrooms",
-            subTitle: removeTrailingZeros(data?.bedrooms ?? '0'),
-            iconPath: ImagePath.unitBedIcon,
-          ),
-          FeatureItem(
-            title: "Bathrooms",
-            subTitle: removeTrailingZeros(data?.bathrooms ?? '0'),
-            iconPath: ImagePath.unitBathroomIcon,
-          ),
-          FeatureItem(
-            title: "Parking garage",
-            subTitle: removeTrailingZeros(data?.parkingGarage ?? '0'),
-            iconPath: ImagePath.unitParkingIcon,
-          ),
-          FeatureItem(
-            title: "Locker/Storage",
-            subTitle: removeTrailingZeros(data?.lockerStorage ?? ''),
-            iconPath: ImagePath.unitLockerIcon,
-          ),
-          FeatureItem(
-            title: "Square feet",
-            subTitle: "${removeTrailingZeros(data?.squareFeet ?? '0')} sqft.",
-            iconPath: ImagePath.unitSquareFeetIcon,
-          ),
-          FeatureItem(
-            title: "Property Condition",
-            subTitle: data?.propertyCondition ?? '',
-            iconPath: ImagePath.unitPropertyConditionIcon,
-          ),
-        ],
-      ),
-      SectionItem(
-        title: "Living Room",
-        // isShowImage: true,
-        imagePath: ImagePath.tempLivingRoomIcon,
-        features: [
-          FeatureItem(
-            title: "Flooring",
-            subTitle: "Hardwood",
-            iconPath: ImagePath.floorsInUnitsIcon,
-          ),
-          FeatureItem(
-            title: "Fireplace",
-            subTitle: "Electric Fireplace",
-            iconPath: ImagePath.fireplaceIcon,
-          ),
-          FeatureItem(
-            title: "Balcony",
-            subTitle: "Open Balcony",
-            iconPath: ImagePath.unitBalconyIcon,
-          ),
-          FeatureItem(
-            title: "Window",
-            subTitle: "Yes",
-            iconPath: ImagePath.unitWindowIcon,
-          ),
-          FeatureItem(
-            title: "Window Cover",
-            subTitle: "Roller Blinds",
-            iconPath: ImagePath.windowCoverinIcon,
-          ),
-          FeatureItem(
-            title: "Included Furniture",
-            subTitle: "",
-            iconPath: ImagePath.unitPropertyConditionIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Seating",
-                subTitle: "Sofa bed",
-                iconPath: ImagePath.unitSeatingIcon,
-              ),
-              FeatureItem(
-                title: "Seating",
-                subTitle: "Sofa",
-                iconPath: ImagePath.unitSeatingIcon,
-              ),
-              FeatureItem(
-                title: "Table",
-                subTitle: "Console Table",
-                iconPath: ImagePath.unitTableIcon,
-              ),
-              FeatureItem(
-                title: "Table",
-                subTitle: "Side Table",
-                iconPath: ImagePath.unitTableIcon,
-              ),
-              FeatureItem(
-                title: "Table",
-                subTitle: "Accent Table",
-                iconPath: ImagePath.unitTableIcon,
-              ),
-              FeatureItem(
-                title: "Lighting",
-                subTitle: "Chandeliers",
-                iconPath: ImagePath.unitLightingIcon,
-              ),
-              FeatureItem(
-                title: "Lighting",
-                subTitle: "Floor Lamps",
-                iconPath: ImagePath.unitLightingIcon,
-              ),
-              FeatureItem(
-                title: "Lighting",
-                subTitle: "Wall Sconces",
-                iconPath: ImagePath.unitLightingIcon,
-              ),
-              FeatureItem(
-                title: "TV",
-                subTitle: "Wall Sconces",
-                iconPath: ImagePath.unitTVIcon,
-              ),
-              FeatureItem(
-                title: "Sound System",
-                subTitle: "Wall Sconces",
-                iconPath: ImagePath.unitSoundSystemIcon,
-              ),
-              FeatureItem(
-                title: "Air conditioning",
-                subTitle: "Included",
-                iconPath: ImagePath.unitAirConditioningIcon,
-              ),
-              FeatureItem(
-                title: "Heating",
-                subTitle: "Included",
-                iconPath: ImagePath.unitHeatingIcon,
-              ),
-              FeatureItem(
-                title: "Dining Table",
-                subTitle: "Included",
-                iconPath: ImagePath.unitDiningTableIcon,
-              ),
-              FeatureItem(
-                title: "Fire extinguisher",
-                subTitle: "Included",
-                iconPath: ImagePath.unitFireExtinguisherIcon,
-              ),
-              FeatureItem(
-                title: "Mini fridge",
-                subTitle: "Included",
-                iconPath: ImagePath.unitMiniFridgeIcon,
-              ),
-              FeatureItem(
-                title: "Wall Hangings",
-                subTitle: "Included",
-                iconPath: ImagePath.unitWallHangingsIcon,
-              ),
-              FeatureItem(
-                title: "Indoor Plants",
-                subTitle: "Included",
-                iconPath: ImagePath.unitIndoorPlansIcon,
-              ),
-              FeatureItem(
-                title: "Game Hub",
-                subTitle: "Included",
-                iconPath: ImagePath.unitGameHubIcon,
-              ),
-            ],
-          ),
-        ],
-      ),
-      SectionItem(
-        title: "Kitchen",
-        imagePath: ImagePath.tempPropertyKitchenImage,
-        features: [
-          FeatureItem(
-            title: "Countertop",
-            subTitle: "Marble",
-            iconPath: ImagePath.unitKitchenCountertopsIcon,
-          ),
-          FeatureItem(
-            title: "Flooring",
-            subTitle: "Hardwood",
-            iconPath: ImagePath.floorsInUnitsIcon,
-          ),
-          FeatureItem(
-            title: "Last Renovated",
-            subTitle: "2025",
-            iconPath: ImagePath.unitLastRenovatedIcon,
-          ),
-          FeatureItem(
-            title: "Windows",
-            subTitle: "Yes",
-            iconPath: ImagePath.unitWindowIcon,
-          ),
-          FeatureItem(
-            title: "Window covering",
-            subTitle: "Included",
-            iconPath: ImagePath.windowCoverinIcon,
-          ),
-          FeatureItem(
-            title: "Included Furniture",
-            subTitle: "",
-            iconPath: ImagePath.unitIncludedFurnitureIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Pots and Pans",
-                subTitle: "Cast Iron Skillet",
-                iconPath: ImagePath.unitPotsAndPansIcon,
-              ),
-              FeatureItem(
-                title: "Pots and Pans",
-                subTitle: "Non-Stick Frying Pan",
-                iconPath: ImagePath.unitPotsAndPansIcon,
-              ),
-              FeatureItem(
-                title: "Cooking Utensil",
-                subTitle: "Silicone Spatula",
-                iconPath: ImagePath.unitCookingUtensilIcon,
-              ),
-              FeatureItem(
-                title: "Cooking Utensil",
-                subTitle: "Measuring Cups",
-                iconPath: ImagePath.unitCookingUtensilIcon,
-              ),
-              FeatureItem(
-                title: "Cooking Utensil",
-                subTitle: "Stainless Steel Whisk",
-                iconPath: ImagePath.unitCookingUtensilIcon,
-              ),
-              FeatureItem(
-                title: "Glassware",
-                subTitle: "Wine Glass",
-                iconPath: ImagePath.unitGlasswareIcon,
-              ),
-              FeatureItem(
-                title: "Glassware",
-                subTitle: "Coffee Mug",
-                iconPath: ImagePath.unitGlasswareIcon,
-              ),
-              FeatureItem(
-                title: "Glassware",
-                subTitle: "Decanter",
-                iconPath: ImagePath.unitGlasswareIcon,
-              ),
-              FeatureItem(
-                title: "Dishes and cutlery",
-                subTitle: "Included",
-                iconPath: ImagePath.unitDishesAndCutleryIcon,
-              ),
-              FeatureItem(
-                title: "Cleaning products",
-                subTitle: "Included",
-                iconPath: ImagePath.unitCleaningProductsIcon,
-              ),
-              FeatureItem(
-                title: "Plates & Cups",
-                subTitle: "Included",
-                iconPath: ImagePath.unitPlatesAndCupsIcon,
-              ),
-              FeatureItem(
-                title: "Containers",
-                subTitle: "Included",
-                iconPath: ImagePath.unitContainersIcon,
-              ),
-              FeatureItem(
-                title: "Dining Table",
-                subTitle: "Included",
-                iconPath: ImagePath.unitDiningTableIcon,
-              ),
-              FeatureItem(
-                title: "Kettle",
-                subTitle: "Included",
-                iconPath: ImagePath.unitKettleIcon,
-              ),
-              FeatureItem(
-                title: "Trash bin",
-                subTitle: "Included",
-                iconPath: ImagePath.unitTrashBinIcon,
-              ),
-              FeatureItem(
-                title: "Fire extinguisher",
-                subTitle: "Included",
-                iconPath: ImagePath.unitFireExtinguisherIcon,
-              ),
-              FeatureItem(
-                title: "Utensils storage",
-                subTitle: "Included",
-                iconPath: ImagePath.unitUtensilsStorageIcon,
-              ),
-              FeatureItem(
-                title: "Toaster",
-                subTitle: "Included",
-                iconPath: ImagePath.unitToasterIcon,
-              ),
-            ],
-          ),
-          FeatureItem(
-            title: "Kitchen appliances",
-            subTitle: "",
-            iconPath: ImagePath.unitKitchenAppliancesIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Refrigerator",
-                subTitle: "Included",
-                iconPath: ImagePath.refrigeratorIcon,
-              ),
-              FeatureItem(
-                title: "Range/Stove",
-                subTitle: "Included",
-                iconPath: ImagePath.rangeStoveIcon,
-              ),
-              FeatureItem(
-                title: "Wall Oven",
-                subTitle: "Included",
-                iconPath: ImagePath.unitWallOvenIcon,
-              ),
-              FeatureItem(
-                title: "Cooktop",
-                subTitle: "Included",
-                iconPath: ImagePath.cooktopIcon,
-              ),
-              FeatureItem(
-                title: "Dishwasher",
-                subTitle: "Included",
-                iconPath: ImagePath.dishwasherIcon,
-              ),
-              FeatureItem(
-                title: "Microwave",
-                subTitle: "Included",
-                iconPath: ImagePath.microwaveIcon,
-              ),
-              FeatureItem(
-                title: "Wine Fridge",
-                subTitle: "Included",
-                iconPath: ImagePath.unitWineFridgeIcon,
-              ),
-              FeatureItem(
-                title: "Ventilation Hood ",
-                subTitle: "Included",
-                iconPath: ImagePath.ventilationHoodIcon,
-              ),
-              FeatureItem(
-                title: "Coffee Maker",
-                subTitle: "Included",
-                iconPath: ImagePath.unitCoffeeMakerIcon,
-              ),
-              FeatureItem(
-                title: "Blender",
-                subTitle: "Included",
-                iconPath: ImagePath.unitBlenderIcon,
-              ),
-            ],
-          ),
-        ],
-      ),
-      SectionItem(
-        title: "Bedrooms",
-        // isShowImage: true,
-        imagePath: ImagePath.tempBedRoomIcon,
-        features: [
-          FeatureItem(
-            title: "Bedroom - 1",
-            subTitle: "",
-            iconPath: ImagePath.unitSquareFeetIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Flooring",
-                subTitle: "Hardwood",
-                iconPath: ImagePath.floorsInUnitsIcon,
-              ),
-              FeatureItem(
-                title: "Closets",
-                subTitle: "Walk-In Closet",
-                iconPath: ImagePath.closetsIcon,
-              ),
-              FeatureItem(
-                title: "Fireplace",
-                subTitle: "Wood-Burning Fireplace",
-                iconPath: ImagePath.fireplaceIcon,
-              ),
-              FeatureItem(
-                title: "Window",
-                subTitle: "Yes",
-                iconPath: ImagePath.unitWindowIcon,
-              ),
-              FeatureItem(
-                title: "Window Cover",
-                subTitle: "Roller Blinds",
-                iconPath: ImagePath.windowCoverinIcon,
-              ),
-              FeatureItem(
-                title: "Included Furniture",
-                subTitle: "",
-                iconPath: ImagePath.unitIncludedFurnitureIcon,
-                subFeatures: [
-                  FeatureItem(
-                    title: "Beds",
-                    subTitle: "King Bed",
-                    iconPath: ImagePath.unitBedIcon,
-                  ),
-                  FeatureItem(
-                    title: "Mattress",
-                    subTitle: "Floor Mattress",
-                    iconPath: ImagePath.unitMattressIcon,
-                  ),
-                  FeatureItem(
-                    title: "Linens",
-                    subTitle: "Bedding Sets",
-                    iconPath: ImagePath.unitLinensIcon,
-                  ),
-                  FeatureItem(
-                    title: "Linens",
-                    subTitle: "Blankets",
-                    iconPath: ImagePath.unitLinensIcon,
-                  ),
-                  FeatureItem(
-                    title: "Air Circulation",
-                    subTitle: "Ceiling Fan",
-                    iconPath: ImagePath.unitAirCirculationIcon,
-                  ),
-                  FeatureItem(
-                    title: "Air Circulation",
-                    subTitle: "Portable Air Purifier",
-                    iconPath: ImagePath.unitAirCirculationIcon,
-                  ),
-                  FeatureItem(
-                    title: "Lighting",
-                    subTitle: "Table Lamps",
-                    iconPath: ImagePath.unitLightingIcon,
-                  ),
-                  FeatureItem(
-                    title: "Lighting",
-                    subTitle: "Smart Bulbs",
-                    iconPath: ImagePath.unitLightingIcon,
-                  ),
-                  FeatureItem(
-                    title: "Air conditioning",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitAirConditioningIcon,
-                  ),
-                  FeatureItem(
-                    title: "Heating",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitHeatingIcon,
-                  ),
-                  FeatureItem(
-                    title: "TV",
-                    subTitle: "Wall Sconces",
-                    iconPath: ImagePath.unitTVIcon,
-                  ),
-                  FeatureItem(
-                    title: "Indoor Plants",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitIndoorPlansIcon,
-                  ),
-                  FeatureItem(
-                    title: "Work space",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitWorkSpaceIcon,
-                  ),
-                  FeatureItem(
-                    title: "Pillows",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitPillowIcon,
-                  ),
-                  FeatureItem(
-                    title: "Dresser",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitDresserIcon,
-                  ),
-                  FeatureItem(
-                    title: "Mirror",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitMirrorIcon,
-                  ),
-                  FeatureItem(
-                    title: "Wall Hangings",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitWallHangingsIcon,
-                  ),
-                  FeatureItem(
-                    title: "Mini fridge",
-                    subTitle: "Included",
-                    iconPath: ImagePath.unitMiniFridgeIcon,
-                  ),
-                ],
-              ),
-              FeatureItem(
-                title: "En-Suite Bathroom",
-                subTitle: "",
-                iconPath: ImagePath.unitSquareFeetIcon,
-                subFeatures: [
-                  FeatureItem(
-                    title: "Shower/Bath Type",
-                    subTitle: "Walk-In Shower",
-                    iconPath: ImagePath.unitShowerIcon,
-                  ),
-                  FeatureItem(
-                    title: "Countertops",
-                    subTitle: "Granite",
-                    iconPath: ImagePath.unitCountertopsIcon,
-                  ),
-                  FeatureItem(
-                    title: "Last Renovated",
-                    subTitle: "2025",
-                    iconPath: ImagePath.unitBathroomLastRenovatedIcon,
-                  ),
-                  FeatureItem(
-                    title: "Window",
-                    subTitle: "Yes",
-                    iconPath: ImagePath.unitWindowIcon,
-                  ),
-                  FeatureItem(
-                    title: "Window Cover",
-                    subTitle: "Roller Blinds",
-                    iconPath: ImagePath.windowCoverinIcon,
-                  ),
-                  FeatureItem(
-                    title: "Included Furniture",
-                    subTitle: "",
-                    iconPath: ImagePath.unitBathroomIcon,
-                    subFeatures: [
-                      FeatureItem(
-                        title: "Towels",
-                        subTitle: "Cotton Bath Towel",
-                        iconPath: ImagePath.unitTowelsIcon,
-                      ),
-                      FeatureItem(
-                        title: "Towels",
-                        subTitle: "Hammam Towel",
-                        iconPath: ImagePath.unitTowelsIcon,
-                      ),
-                      FeatureItem(
-                        title: "Bath curtain",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitBathCurtainIcon,
-                      ),
-                      FeatureItem(
-                        title: "Indoor Plants",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitIndoorPlansIcon,
-                      ),
-                      FeatureItem(
-                        title: "Shelf/Storage",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitShelfStorageIcon,
-                      ),
-                      FeatureItem(
-                        title: "Mirror",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitMirrorIcon,
-                      ),
-                      FeatureItem(
-                        title: "Essentials",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitEssentialsIcon,
-                      ),
-                      FeatureItem(
-                        title: "Toilet paper",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitToiletPaperIcon,
-                      ),
-                      FeatureItem(
-                        title: "Towel Rack",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitTowelRackIcon,
-                      ),
-                      FeatureItem(
-                        title: "Soap dispenser",
-                        subTitle: "Included",
-                        iconPath: ImagePath.unitSoapDispenserIcon,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-          FeatureItem(
-            title: "Bedroom - 2",
-            subTitle: "",
-            iconPath: ImagePath.unitSquareFeetIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Flooring",
-                subTitle: "Hardwood",
-                iconPath: ImagePath.floorsInUnitsIcon,
-              ),
-              FeatureItem(
-                title: "Closets",
-                subTitle: "Walk-In Closet",
-                iconPath: ImagePath.closetsIcon,
-              ),
-              FeatureItem(
-                title: "Fireplace",
-                subTitle: "Wood-Burning Fireplace",
-                iconPath: ImagePath.fireplaceIcon,
-              ),
-              FeatureItem(
-                title: "Window",
-                subTitle: "Yes",
-                iconPath: ImagePath.unitWindowIcon,
-              ),
-              FeatureItem(
-                title: "Window Cover",
-                subTitle: "Roller Blinds",
-                iconPath: ImagePath.windowCoverinIcon,
-              ),
-            ],
-          ),
-          // FeatureItem(
-          //   title: "Den As Bedroom",
-          //   subTitle: "",
-          //   iconPath: ImagePath.unitSquareFeetIcon,
-          //   subFeatures: [
-          //     FeatureItem(
-          //       title: "Flooring",
-          //       subTitle: "Hardwood",
-          //       iconPath: ImagePath.floorsInUnitsIcon,
-          //     ),
-          //     FeatureItem(
-          //       title: "Closets",
-          //       subTitle: "Walk-In Closet",
-          //       iconPath: ImagePath.closetsIcon,
-          //     ),
-          //     FeatureItem(
-          //       title: "Fireplace",
-          //       subTitle: "Wood-Burning Fireplace",
-          //       iconPath: ImagePath.fireplaceIcon,
-          //     ),
-          //     FeatureItem(
-          //       title: "Window",
-          //       subTitle: "Yes",
-          //       iconPath: ImagePath.unitWindowIcon,
-          //     ),
-          //     FeatureItem(
-          //       title: "Window Cover",
-          //       subTitle: "Roller Blinds",
-          //       iconPath: ImagePath.windowCoverinIcon,
-          //     ),
-          //   ],
-          // ),
-        ],
-      ),
-      SectionItem(
-        title: "Den",
-        imagePath: ImagePath.tempBedRoomIcon,
-        features: [
-          FeatureItem(
-            title: "Den as bedroom",
-            subTitle: "Yes",
-            iconPath: ImagePath.denIcon,
-          ),
-          FeatureItem(
-            title: "Flooring",
-            subTitle: "Hardwood",
-            iconPath: ImagePath.floorsInUnitsIcon,
-          ),
-          FeatureItem(
-            title: "Closets",
-            subTitle: "Walk-In Closet",
-            iconPath: ImagePath.closetsIcon,
-          ),
-          FeatureItem(
-            title: "Fireplace",
-            subTitle: "Wood-Burning Fireplace",
-            iconPath: ImagePath.fireplaceIcon,
-          ),
-          FeatureItem(
-            title: "Window",
-            subTitle: "Yes",
-            iconPath: ImagePath.unitWindowIcon,
-          ),
-          FeatureItem(
-            title: "Window Cover",
-            subTitle: "Roller Blinds",
-            iconPath: ImagePath.windowCoverinIcon,
-          ),
-        ],
-      ),
-      SectionItem(
-        title: "Bathroom",
-        // isShowImage: true,
-        imagePath: ImagePath.tempBathroomIcon,
-        features: [
-          FeatureItem(
-            title: "Shower/Bath Type",
-            subTitle: "Walk-In Shower",
-            iconPath: ImagePath.unitShowerIcon,
-          ),
-          FeatureItem(
-            title: "Countertops",
-            subTitle: "Granite",
-            iconPath: ImagePath.unitCountertopsIcon,
-          ),
-          FeatureItem(
-            title: "Last Renovated",
-            subTitle: "2025",
-            iconPath: ImagePath.unitBathroomLastRenovatedIcon,
-          ),
-          FeatureItem(
-            title: "Window",
-            subTitle: "Yes",
-            iconPath: ImagePath.unitWindowIcon,
-          ),
-          FeatureItem(
-            title: "Window Cover",
-            subTitle: "Roller Blinds",
-            iconPath: ImagePath.windowCoverinIcon,
-          ),
-          FeatureItem(
-            title: "Included Furniture",
-            subTitle: "",
-            iconPath: ImagePath.unitBathroomIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Towels",
-                subTitle: "Cotton Bath Towel",
-                iconPath: ImagePath.unitTowelsIcon,
-              ),
-              FeatureItem(
-                title: "Towels",
-                subTitle: "Hammam Towel",
-                iconPath: ImagePath.unitTowelsIcon,
-              ),
-              FeatureItem(
-                title: "Bath curtain",
-                subTitle: "Included",
-                iconPath: ImagePath.unitBathCurtainIcon,
-              ),
-              FeatureItem(
-                title: "Indoor Plants",
-                subTitle: "Included",
-                iconPath: ImagePath.unitIndoorPlansIcon,
-              ),
-              FeatureItem(
-                title: "Shelf/Storage",
-                subTitle: "Included",
-                iconPath: ImagePath.unitShelfStorageIcon,
-              ),
-              FeatureItem(
-                title: "Mirror",
-                subTitle: "Included",
-                iconPath: ImagePath.unitMirrorIcon,
-              ),
-              FeatureItem(
-                title: "Essentials",
-                subTitle: "Included",
-                iconPath: ImagePath.unitEssentialsIcon,
-              ),
-              FeatureItem(
-                title: "Toilet paper",
-                subTitle: "Included",
-                iconPath: ImagePath.unitToiletPaperIcon,
-              ),
-              FeatureItem(
-                title: "Towel Rack",
-                subTitle: "Included",
-                iconPath: ImagePath.unitTowelRackIcon,
-              ),
-              FeatureItem(
-                title: "Soap dispenser",
-                subTitle: "Included",
-                iconPath: ImagePath.unitSoapDispenserIcon,
-              ),
-            ],
-          ),
-        ],
-      ),
-      SectionItem(
-        title: "Laundry & HVAC",
-        imagePath: ImagePath.tempLaundryIcon,
-        features: [
-          FeatureItem(
-            title: "Central HVAC",
-            subTitle: "Included",
-            iconPath: ImagePath.centralHVACIcon,
-          ),
-          FeatureItem(
-            title: "Heating & A/C Unit",
-            subTitle: "Included",
-            iconPath: ImagePath.unitAirConditioningIcon,
-          ),
-          FeatureItem(
-            title: "Heated Floors",
-            subTitle: "Included",
-            iconPath: ImagePath.heatedFloorsIcon,
-          ),
-          FeatureItem(
-            title: "Washer & Dryer",
-            subTitle: "Included",
-            iconPath: ImagePath.washerIcon,
-          ),
-          FeatureItem(
-            title: "Extra appliances",
-            subTitle: "",
-            iconPath: ImagePath.unitExtraAppliancesIcon,
-            subFeatures: [
-              FeatureItem(
-                title: "Furnace/Boiler",
-                subTitle: "Included",
-                iconPath: ImagePath.furnaceIcon,
-              ),
-              FeatureItem(
-                title: "Water Heater Tank",
-                subTitle: "Included",
-                iconPath: ImagePath.waterHeaterIcon,
-              ),
-              FeatureItem(
-                title: "Washer",
-                subTitle: "Included",
-                iconPath: ImagePath.washerIcon,
-              ),
-              FeatureItem(
-                title: "Dryer",
-                subTitle: "Included",
-                iconPath: ImagePath.unitDryerIcon,
-              ),
-              FeatureItem(
-                title: "Air Conditioning",
-                subTitle: "Included",
-                iconPath: ImagePath.unitAirConditioningIcon,
-              ),
-              FeatureItem(
-                title: "Vacuum cleaner",
-                subTitle: "Included",
-                iconPath: ImagePath.unitVacuumCleanerIcon,
-              ),
-            ],
-          ),
-        ],
-      ),
-    ];
+    final sampleSections = _buildUnitSections(data);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1754,6 +920,336 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         _similarUnits(context),
       ],
     );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Unit Features — built dynamically from the property payload.
+  // Only fields with a real value are shown; empty/null rows and empty
+  // sections are dropped. Room sections appear based on room_details.
+  // ---------------------------------------------------------------------------
+
+  String? _val(dynamic v) {
+    if (v == null) return null;
+    final s = v.toString().trim();
+    return s.isEmpty ? null : s;
+  }
+
+  // Hide boolean false (treat as not-available); keep everything else as-is.
+  dynamic _hideFalse(dynamic v) => (v is bool && !v) ? null : v;
+
+  String? _posNum(dynamic v) {
+    if (_val(v) == null) return null;
+    final cleaned = removeTrailingZeros(v);
+    return (cleaned.isEmpty || cleaned == '0') ? null : cleaned;
+  }
+
+  FeatureItem? _leaf(String title, dynamic value, String icon) {
+    final v = _val(value);
+    return v == null
+        ? null
+        : FeatureItem(title: title, subTitle: v, iconPath: icon);
+  }
+
+  String _titleCase(String s) {
+    if (s.isEmpty) return 'Room';
+    return s
+        .split(RegExp(r'[_\s]+'))
+        .where((w) => w.isNotEmpty)
+        .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
+        .join(' ');
+  }
+
+  String _applianceIcon(String? type) {
+    switch ((type ?? '').toLowerCase()) {
+      case 'refrigerator':
+        return ImagePath.refrigeratorIcon;
+      case 'range/stove':
+        return ImagePath.rangeStoveIcon;
+      case 'cooktop':
+        return ImagePath.cooktopIcon;
+      case 'dishwasher':
+        return ImagePath.dishwasherIcon;
+      case 'microwave':
+        return ImagePath.microwaveIcon;
+      case 'wine fridge':
+        return ImagePath.unitWineFridgeIcon;
+      case 'ventilation hood':
+        return ImagePath.ventilationHoodIcon;
+      default:
+        return ImagePath.unitKitchenAppliancesIcon;
+    }
+  }
+
+  FeatureItem? _applianceFeat(Appliance a) {
+    final name = _val(a.type);
+    if (name == null) return null;
+    final sub = _val(a.color) ?? _val(a.age) ?? _val(a.brand) ?? 'Include';
+    return FeatureItem(
+      title: name,
+      subTitle: sub,
+      iconPath: _applianceIcon(a.type),
+    );
+  }
+
+  FeatureItem? _appliancesGroup(RoomDetail room, {bool kitchen = false}) {
+    final apps =
+        (room.appliances ?? [])
+            .map(_applianceFeat)
+            .whereType<FeatureItem>()
+            .toList();
+    if (apps.isEmpty) return null;
+    return FeatureItem(
+      title: kitchen ? "Kitchen appliances" : "Appliances",
+      subTitle: '',
+      iconPath: ImagePath.unitKitchenAppliancesIcon,
+      subFeatures: apps,
+    );
+  }
+
+  FeatureItem? _furnishingsGroup(RoomDetail room) {
+    final items = <FeatureItem>[];
+    for (final f in room.furnishings ?? []) {
+      String? name;
+      String? sub;
+      if (f is Map) {
+        name =
+            _val(f['type']) ??
+            _val(f['name']) ??
+            _val(f['title']) ??
+            _val(f['label']);
+        sub =
+            _val(f['color']) ??
+            _val(f['age']) ??
+            _val(f['brand']) ??
+            _val(f['quantity']);
+      } else {
+        name = _val(f);
+      }
+      if (name == null) continue;
+      items.add(
+        FeatureItem(
+          title: name,
+          subTitle: sub ?? 'Include',
+          iconPath: ImagePath.unitIncludedFurnitureIcon,
+        ),
+      );
+    }
+    if (items.isEmpty) return null;
+    return FeatureItem(
+      title: "Included Furniture",
+      subTitle: '',
+      iconPath: ImagePath.unitIncludedFurnitureIcon,
+      subFeatures: items,
+    );
+  }
+
+  SectionItem? _generalInfoSection(PropertyDetailsData? data) {
+    if (data == null) return null;
+    final availableDate =
+        data.availableDate != null
+            ? intl.DateFormat("MMM d, yyyy").format(data.availableDate!)
+            : null;
+    final sqft = _posNum(data.squareFeet);
+    final features =
+        <FeatureItem?>[
+          _leaf("Available Date", availableDate, ImagePath.availableDateIcon),
+          _leaf("Bedrooms", _posNum(data.bedrooms), ImagePath.unitBedIcon),
+          _leaf(
+            "Bathrooms",
+            _posNum(data.bathrooms),
+            ImagePath.unitBathroomIcon,
+          ),
+          _leaf(
+            "Parking garage",
+            _posNum(data.parkingGarage),
+            ImagePath.unitParkingIcon,
+          ),
+          _leaf(
+            "Locker/Storage",
+            _posNum(data.lockerStorage),
+            ImagePath.unitLockerIcon,
+          ),
+          _leaf(
+            "Square feet",
+            sqft == null ? null : "$sqft sqft.",
+            ImagePath.unitSquareFeetIcon,
+          ),
+          _leaf(
+            "Property Condition",
+            data.propertyCondition,
+            ImagePath.unitPropertyConditionIcon,
+          ),
+          _leaf(
+            "Construction",
+            data.construction,
+            ImagePath.dateOfConstructionIcon,
+          ),
+          _leaf("Heating Fuel", data.heatingFuel, ImagePath.unitHeatingIcon),
+        ].whereType<FeatureItem>().toList();
+    return features.isEmpty
+        ? null
+        : SectionItem(title: "General Info", features: features);
+  }
+
+  SectionItem? _roomSection(
+    RoomDetail room,
+    String title,
+    String? image, {
+    bool kitchen = false,
+  }) {
+    final features =
+        <FeatureItem?>[
+          _leaf("Flooring", room.flooring, ImagePath.floorsInUnitsIcon),
+          _leaf(
+            kitchen ? "Countertop" : "Countertops",
+            room.countertop,
+            kitchen
+                ? ImagePath.unitKitchenCountertopsIcon
+                : ImagePath.unitCountertopsIcon,
+          ),
+          _leaf("Fireplace", room.fireplace, ImagePath.fireplaceIcon),
+          _leaf("Balcony", room.balcony, ImagePath.unitBalconyIcon),
+          _leaf(
+            "Shower/Bath Type",
+            room.showerBathType,
+            ImagePath.unitShowerIcon,
+          ),
+          _leaf("Closets", room.closets, ImagePath.closetsIcon),
+          _leaf("Den as bedroom", room.denAsBedroom, ImagePath.denIcon),
+          _leaf("Window", room.windows, ImagePath.unitWindowIcon),
+          _leaf(
+            "Window Cover",
+            room.windowCovering,
+            ImagePath.windowCoverinIcon,
+          ),
+          _leaf(
+            "En-Suite Bathroom",
+            room.ensuiteBathroom,
+            ImagePath.unitBathroomIcon,
+          ),
+          _leaf(
+            "Last Renovated",
+            room.lastRenovated,
+            ImagePath.unitLastRenovatedIcon,
+          ),
+          _appliancesGroup(room, kitchen: kitchen),
+          _furnishingsGroup(room),
+        ].whereType<FeatureItem>().toList();
+    return features.isEmpty
+        ? null
+        : SectionItem(title: title, features: features, imagePath: image);
+  }
+
+  SectionItem? _laundryHvacSection(PropertyDetails2? p2) {
+    if (p2 == null) return null;
+    final features =
+        <FeatureItem?>[
+          _leaf(
+            "Central HVAC",
+            _hideFalse(p2.centralHvac),
+            ImagePath.centralHVACIcon,
+          ),
+          _leaf(
+            "Heating & A/C Unit",
+            _hideFalse(p2.heatingAcUnit),
+            ImagePath.unitAirConditioningIcon,
+          ),
+          _leaf(
+            "Washer & Dryer",
+            _hideFalse(p2.washerDryer),
+            ImagePath.washerIcon,
+          ),
+          _leaf(
+            "Water Heater Tank",
+            _hideFalse(p2.waterHeaterTank),
+            ImagePath.waterHeaterIcon,
+          ),
+        ].whereType<FeatureItem>().toList();
+    return features.isEmpty
+        ? null
+        : SectionItem(
+          title: "Laundry & HVAC",
+          features: features,
+          imagePath: ImagePath.tempLaundryIcon,
+        );
+  }
+
+  List<SectionItem> _buildUnitSections(PropertyDetailsData? data) {
+    final p2 = data?.propertyDetails2;
+    final rooms = p2?.roomDetails ?? [];
+
+    final byType = <String, List<RoomDetail>>{};
+    for (final r in rooms) {
+      byType.putIfAbsent((r.type ?? '').toLowerCase(), () => []).add(r);
+    }
+
+    const order = ['living_room', 'kitchen', 'bedroom', 'bathroom', 'den'];
+    final orderedTypes = <String>[
+      ...order.where(byType.containsKey),
+      ...byType.keys.where((t) => !order.contains(t)),
+    ];
+
+    final sections = <SectionItem?>[_generalInfoSection(data)];
+
+    for (final type in orderedTypes) {
+      final list = byType[type]!;
+      switch (type) {
+        case 'bedroom':
+          for (var i = 0; i < list.length; i++) {
+            sections.add(
+              _roomSection(
+                list[i],
+                list.length == 1 ? "Bedroom" : "Bedroom - ${i + 1}",
+                ImagePath.tempBedRoomIcon,
+              ),
+            );
+          }
+          break;
+        case 'living_room':
+          for (final r in list) {
+            sections.add(
+              _roomSection(r, "Living Room", ImagePath.tempLivingRoomIcon),
+            );
+          }
+          break;
+        case 'kitchen':
+          for (final r in list) {
+            sections.add(
+              _roomSection(
+                r,
+                "Kitchen",
+                ImagePath.tempPropertyKitchenImage,
+                kitchen: true,
+              ),
+            );
+          }
+          break;
+        case 'bathroom':
+          for (var i = 0; i < list.length; i++) {
+            sections.add(
+              _roomSection(
+                list[i],
+                list.length == 1 ? "Bathroom" : "Bathroom - ${i + 1}",
+                ImagePath.tempBathroomIcon,
+              ),
+            );
+          }
+          break;
+        case 'den':
+          for (final r in list) {
+            sections.add(_roomSection(r, "Den", ImagePath.tempBedRoomIcon));
+          }
+          break;
+        default:
+          final title = _titleCase(type);
+          for (final r in list) {
+            sections.add(_roomSection(r, title, null));
+          }
+      }
+    }
+
+    sections.add(_laundryHvacSection(p2));
+    return sections.whereType<SectionItem>().toList();
   }
 
   Widget _whatsNearBy(BuildContext context, PropertyDetailsData? data) {
@@ -2731,17 +2227,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         listingStart != null
             ? intl.DateFormat("MMM d, yyyy").format(listingStart)
             : 'May 13, 2026';
-    final daysOnMarketText = () {
-      final fromApi = data?.daysOnMarket;
-      if (fromApi != null) {
-        final days = fromApi.toInt();
-        return days == 1 ? '1 day' : '$days days';
-      }
-      if (data?.createdAt == null) return '-';
-      final diff = DateTime.now().difference(data!.createdAt!).inDays;
-      final days = diff < 0 ? 0 : diff;
-      return days == 1 ? '1 day' : '$days days';
-    }();
+    final daysOnMarketText = data?.daysOnMarketLabel ?? '-';
     final taxText = data?.tax != null ? '${data!.tax}' : '-';
     final availableDateText =
         data?.availableDate != null

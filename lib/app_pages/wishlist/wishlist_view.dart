@@ -493,7 +493,7 @@ class _WishlistViewState extends State<WishlistView> {
                                               "organize them into wishlists.",
                                               style: AppTextStyleSU.regular16(
                                                 AppColors.subTextColor,
-                                              ),
+                                              ).copyWith(height: 1.3),
                                             ),
                                           ),
                                           16.verticalSpace,

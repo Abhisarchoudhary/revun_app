@@ -303,7 +303,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
           ),
         ],
       ),
-      10.verticalSpace,
+      5.verticalSpace,
       Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,

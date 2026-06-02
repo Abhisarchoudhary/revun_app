@@ -54,6 +54,14 @@ class PlaceClusterItem with cluster.ClusterItem {
   LatLng get location => latLng;
 }
 
+/// A circular area already fetched from the API, used to skip redundant
+/// network calls when the visible region is already covered.
+class _FetchedArea {
+  final LatLng center;
+  final double radiusKm;
+  const _FetchedArea(this.center, this.radiusKm);
+}
+
 class MapCubit extends Cubit<MapState> {
   MapCubit() : super(MapState.initial());
   GoogleMapController? mapController;
@@ -65,6 +73,11 @@ class MapCubit extends Cubit<MapState> {
   cluster.ClusterManager? clusterManager;
   final Debouncer _debouncer = Debouncer(milliseconds: 800);
   Set<Marker> _clusterMarkers = {};
+
+  // Viewport property cache: accumulate fetched properties and remember which
+  // areas were already fetched so revisiting a cached area skips the API.
+  final Map<String, PropertiesListData> _cachedProperties = {};
+  final List<_FetchedArea> _fetchedAreas = [];
 
   void updateCenteredIndex(int index) {
     emit(state.copyWith(centeredIndex: index));
@@ -130,8 +143,6 @@ class MapCubit extends Cubit<MapState> {
     String? longitude,
     String? radius,
   }) async {
-    print("Hellloooooo");
-    emit(state.copyWith(propertiesModel: null));
     PropertiesListModel? property = await PropertyServices.getPropertiesList(
       pageNumber: 1,
       latitude: latitude,
@@ -140,10 +151,95 @@ class MapCubit extends Cubit<MapState> {
       pageSize: 200,
     );
     if (property != null) {
-      // final allMarket = property.data?.map((e) => LatLng(JsonHelper.toDouble(e.latitude) ?? 0.0, JsonHelper.toDouble(e.longitude) ?? 0.0)).toList();
-      emit(state.copyWith(propertiesModel: property));
+      // Map-only dataset (viewport). Keeps the list's [propertiesModel] intact.
+      emit(state.copyWith(mapPropertiesModel: property));
       setMarkersInsidePolygon(isFilter: false);
     }
+  }
+
+  /// Load properties for the map's current visible area, draw markers, and
+  /// cache the result. Called on camera idle — after the current-location
+  /// landing and on every pan/zoom. If the visible area was already fetched it
+  /// reuses the cache (no API call); otherwise it fetches (debounced) and
+  /// merges into the cache so panning back is instant.
+  Future<void> loadPropertiesInView(GoogleMapController controller) async {
+    // Don't override Local Info / polygon-draw flows.
+    if (state.drawPolygonEnabled || state.mapOptionSelection == 'Local Info') {
+      return;
+    }
+    // getVisibleRegion can momentarily return a zero/degenerate box right after
+    // the camera settles. Retry a few times until the real corners come back.
+    LatLngBounds? region;
+    for (var i = 0; i < 3; i++) {
+      final r = await controller.getVisibleRegion();
+      final sw = r.southwest;
+      final ne = r.northeast;
+      final isZero =
+          sw.latitude == 0 &&
+          sw.longitude == 0 &&
+          ne.latitude == 0 &&
+          ne.longitude == 0;
+      final isEmpty = sw.latitude == ne.latitude && sw.longitude == ne.longitude;
+      if (!isZero && !isEmpty) {
+        region = r;
+        break;
+      }
+      await Future.delayed(const Duration(milliseconds: 150));
+    }
+    if (region == null) return;
+
+    final sw = region.southwest;
+    final ne = region.northeast;
+    final centerLat = (ne.latitude + sw.latitude) / 2;
+    final centerLng = (ne.longitude + sw.longitude) / 2;
+    // Radius = centre → NE corner, in km (rounded up), so it covers the view.
+    final radiusKm =
+        (Geolocator.distanceBetween(
+                  centerLat,
+                  centerLng,
+                  ne.latitude,
+                  ne.longitude,
+                ) /
+                1000)
+            .ceilToDouble();
+
+    // Already cached: the visible circle fits inside an area fetched before.
+    // The cluster manager (re-rendered on idle) already shows the visible
+    // subset from the cached items, so just skip the network call.
+    final covered = _fetchedAreas.any(
+      (a) =>
+          Geolocator.distanceBetween(
+                    centerLat,
+                    centerLng,
+                    a.center.latitude,
+                    a.center.longitude,
+                  ) /
+                  1000 +
+              radiusKm <=
+          a.radiusKm,
+    );
+    if (covered) return;
+
+    _debouncer.run(() async {
+      final property = await PropertyServices.getPropertiesList(
+        pageNumber: 1,
+        latitude: centerLat.toString(),
+        longitude: centerLng.toString(),
+        radius: radiusKm.toInt().toString(),
+        pageSize: 200,
+      );
+      if (property == null) return;
+      _fetchedAreas.add(_FetchedArea(LatLng(centerLat, centerLng), radiusKm));
+      for (final p in property.data ?? <PropertiesListData>[]) {
+        final id = (p.id ?? '').trim();
+        if (id.isNotEmpty) _cachedProperties[id] = p;
+      }
+      // Show every cached property; the cluster manager renders only those in
+      // the visible region, so on-screen load stays bounded.
+      property.data = _cachedProperties.values.toList();
+      emit(state.copyWith(mapPropertiesModel: property));
+      setMarkersInsidePolygon(isFilter: false);
+    });
   }
 
   void loadMoreProperties() async {
@@ -756,7 +852,7 @@ class MapCubit extends Cubit<MapState> {
               ? userPolygon.holes.first
               : const <LatLng>[];
 
-      for (var latLng in state.propertiesModel!.data!) {
+      for (var latLng in (state.mapPropertiesModel?.data ?? <PropertiesListData>[])) {
         if (_isPointInsidePolygon(
           LatLng(
             JsonHelper.toDouble(latLng.latitude) ?? 0.0,
@@ -787,7 +883,7 @@ class MapCubit extends Cubit<MapState> {
         }
       }
     } else {
-      for (var latLng in state.propertiesModel!.data!) {
+      for (var latLng in (state.mapPropertiesModel?.data ?? <PropertiesListData>[])) {
         clusterItems.add(
           PlaceClusterItem(
             latLng: LatLng(
@@ -811,29 +907,11 @@ class MapCubit extends Cubit<MapState> {
       }
     }
 
-    // Convert to Markers to render for map initially
-    final Uint8List propertyIcon = await getMarkerWithTextOverlay(
-      assetPath: ImagePath.propertyMapImage,
-      text: '\$1000',
-      targetWidth: Platform.isIOS ? 90 : 80,
-    );
-
-    final displayMarkers =
-        clusterItems
-            .map(
-              (e) => Marker(
-                markerId: MarkerId(e.id),
-                position: e.latLng,
-                icon: BitmapDescriptor.bytes(propertyIcon),
-                onTap: e.onTap,
-              ),
-            )
-            .toSet();
-
-    emit(state.copyWith(displayMarkers: displayMarkers));
-
-    // 🔁 Pass items to clustering
+    // Hand items to the cluster manager and render clustered markers straight
+    // away. Don't emit raw per-property markers first — that caused a flash
+    // where individual pins appeared and then collapsed into a cluster.
     initClusterManagerFromItems(clusterItems, mapController!);
+    clusterManager?.updateMap();
   }
 
   Future<Uint8List> getMarkerWithTextOverlay({

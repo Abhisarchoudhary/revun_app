@@ -42,7 +42,9 @@ class AlwaysOverlayThumb extends SliderComponentShape {
 }
 
 class PropertyDetailCalculator extends StatefulWidget {
-  const PropertyDetailCalculator({super.key});
+  const PropertyDetailCalculator({super.key, this.daysOnMarketLabel});
+
+  final String? daysOnMarketLabel;
 
   @override
   State<PropertyDetailCalculator> createState() =>
@@ -653,6 +655,10 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                           _buildRow(
                             "Mortgage Payment",
                             _formatCurrency(_mortgage.value),
+                          ),
+                          _buildRow(
+                            "Days on Market",
+                            widget.daysOnMarketLabel ?? '-',
                           ),
                           _buildRow(
                             "Break-Even Down Payment",
