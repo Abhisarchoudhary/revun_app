@@ -113,10 +113,23 @@ Future<void> main() async {
         return ErrorPageView(errorDetails: details);
       };
 
-      // 🔥 Initialize Firebase
-      app = await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
+      // 🔥 Initialize Firebase.
+      // On Android the native FirebaseInitProvider auto-initializes the
+      // [DEFAULT] app from google-services.json before Dart runs. When the
+      // Dart firebase_options differ from that native config,
+      // Firebase.initializeApp(options:) throws [core/duplicate-app]. Reuse the
+      // already-initialized native app in that case.
+      try {
+        app = await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+      } on FirebaseException catch (e) {
+        if (e.code == 'duplicate-app') {
+          app = Firebase.app();
+        } else {
+          rethrow;
+        }
+      }
 
       auth = FirebaseAuth.instanceFor(app: app);
 
@@ -133,7 +146,9 @@ Future<void> main() async {
     },
     (error, stackTrace) {
       /// 🌐 Global async error handling
-      // debugPrint('Uncaught error: $error');
+      // Surface uncaught errors instead of silently swallowing them, otherwise
+      // a failed init leaves the app stuck on the native splash with no clue.
+      debugPrint('Uncaught zone error: $error\n$stackTrace');
       // if(kReleaseMode) {
       //   NavigationService.navigateTo(AppRoutes.errorPageView,arguments: FlutterErrorDetails(exception: error));
       // }

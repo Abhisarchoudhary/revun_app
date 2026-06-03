@@ -198,7 +198,7 @@ class _TutorialTooltip extends StatelessWidget {
     return Align(
       alignment: alignment,
       child: Container(
-        width: 300.w,
+        width: 272.w,
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           color: Colors.white,

@@ -2,7 +2,7 @@ import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 
 /// Carries everything the shared document-capture screens
-/// ([DocumentCameraView], [DocumentImageEditorView], [DocumentPdfPreviewView])
+/// ([DocumentCameraView], [CommonCropperPage], [DocumentPdfPreviewView])
 /// need to serve one specific document type — immigration, income
 /// verification, etc. Adding a new document type means adding a factory
 /// here, not copying the three screens again.

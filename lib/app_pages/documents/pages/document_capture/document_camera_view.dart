@@ -4,13 +4,16 @@ import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_image_editor_view.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_pdf_preview_view.dart';
+import 'package:revun/common_widget/common_cropper_page.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -233,19 +236,18 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
-      var decodedImage = await decodeImageFromList(
-        await File(image.path).readAsBytes(),
-      );
       if (mounted) {
         await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) {
-              return DocumentImageEditorView(
-                imagePath: image.path,
-                height: decodedImage.height,
-                width: decodedImage.width,
-                config: widget.config,
+              return CommonCropperPage(
+                originalFile: File(image.path),
+                isFront: true,
+                title: widget.config.title,
+                onUploadPress:
+                    (croppedFile) =>
+                        _uploadCroppedDocument(context, croppedFile),
               );
             },
           ),
@@ -287,21 +289,19 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
             }
           }
         } else {
-          var decodedImage = await decodeImageFromList(
-            await File(filePath).readAsBytes(),
-          );
-
           if (mounted) {
             _stopCameraStream();
             await Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return DocumentImageEditorView(
-                    imagePath: filePath,
-                    height: decodedImage.height,
-                    width: decodedImage.width,
-                    config: widget.config,
+                  return CommonCropperPage(
+                    originalFile: File(filePath),
+                    isFront: true,
+                    title: widget.config.title,
+                    onUploadPress:
+                        (croppedFile) =>
+                            _uploadCroppedDocument(context, croppedFile),
                   );
                 },
               ),
@@ -322,6 +322,56 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
           ),
         );
       }
+    }
+  }
+
+  /// Persists and uploads the cropped document returned by [CommonCropperPage],
+  /// then closes the cropper and the camera view on success.
+  Future<void> _uploadCroppedDocument(
+    BuildContext context,
+    File croppedFile,
+  ) async {
+    final cubit = context.read<DocumentsCubit>();
+    try {
+      widget.config.saveToState(cubit, croppedFile.path);
+
+      final bool uploadSuccess = await cubit.uploadSingleDocument(
+        context: context,
+        filePath: croppedFile.path,
+        type: widget.config.uploadType,
+        subType: widget.config.subType,
+        showDialog: false,
+      );
+
+      if (uploadSuccess && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(widget.config.successMessage),
+            backgroundColor: Colors.green,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+        Navigator.pop(context); // close the cropper
+        Navigator.pop(context); // close the camera view
+      }
+    } catch (e) {
+      if (!context.mounted) return;
+      showDialog(
+        context: context,
+        builder:
+            (dialogContext) => AlertDialog(
+              title: const Text('Error'),
+              content: const Text(
+                'An error occurred while processing the image. Please try again.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('OK'),
+                ),
+              ],
+            ),
+      );
     }
   }
 
