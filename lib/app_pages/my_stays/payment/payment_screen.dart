@@ -64,6 +64,24 @@ class _PaymentScreenState extends State<PaymentScreen> {
         text: _formatRaw(item.amount),
       );
     }
+    _recomputeTax();
+  }
+
+  static const double _taxRate = 0.13;
+
+  /// Recalculates every auto (non-selectable) item — e.g. HST tax — as 13% of
+  /// the currently selected, user-selectable charges. Keeps the row always
+  /// included and its controller text in sync.
+  void _recomputeTax() {
+    final base = _items
+        .where((i) => i.selectable && i.selected)
+        .fold<double>(0, (sum, i) => sum + i.amount);
+    final tax = double.parse((base * _taxRate).toStringAsFixed(2));
+    for (final item in _items.where((i) => !i.selectable)) {
+      item.amount = tax;
+      item.selected = true;
+      _controllers[item.id]?.text = _formatRaw(item.amount);
+    }
   }
 
   @override
@@ -106,6 +124,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _startEdit(PayableItem item) {
+    if (!item.selectable) return;
     setState(() {
       _editingId = item.id;
       _controllers[item.id]!.text = _formatRaw(item.amount);
@@ -123,6 +142,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() {
         item.amount = coerced;
         _controllers[item.id]!.text = _formatRaw(coerced);
+        _recomputeTax();
         _editingId = null;
         _showAmountUpdatedToast = true;
       });
@@ -136,22 +156,29 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _toggleSelected(PayableItem item) {
+    if (!item.selectable) return;
     if (item.selected) {
-      final selectedCount = _items.where((i) => i.selected).length;
+      final selectedCount =
+          _items.where((i) => i.selectable && i.selected).length;
       if (selectedCount <= 1) {
         ShowAppMessage.showToast('You need at least one charge selected');
         return;
       }
     }
-    setState(() => item.selected = !item.selected);
+    setState(() {
+      item.selected = !item.selected;
+      _recomputeTax();
+    });
   }
 
   void _resetAmounts() {
     setState(() {
       for (final item in _items) {
+        if (!item.selectable) continue;
         item.amount = item.originalAmount;
         _controllers[item.id]!.text = _formatRaw(item.amount);
       }
+      _recomputeTax();
       _editingId = null;
     });
   }
@@ -192,7 +219,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-  bool get _anyAmountEdited => _items.any((i) => i.amount != i.originalAmount);
+  bool get _anyAmountEdited =>
+      _items.any((i) => i.selectable && i.amount != i.originalAmount);
 
   @override
   Widget build(BuildContext context) {
@@ -620,6 +648,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Widget _multiItemRow(PayableItem item) {
+    if (!item.selectable) return _autoItemRow(item);
     final isEditing = _editingId == item.id;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -648,6 +677,51 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  /// Row for an auto-calculated, non-selectable charge (e.g. HST tax). Shows an
+  /// info icon in place of the checkbox and is not tappable/editable.
+  Widget _autoItemRow(PayableItem item) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Empty space to keep the label aligned with the checkbox column.
+          SizedBox(width: 20.w),
+          16.horizontalSpace,
+          Expanded(
+            child: Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    item.label,
+                    style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                  ),
+                ),
+                6.horizontalSpace,
+                Tooltip(
+                  message:
+                      'HST (13%) is calculated automatically on the selected charges.',
+                  triggerMode: TooltipTriggerMode.tap,
+                  showDuration: const Duration(seconds: 3),
+                  preferBelow: false,
+                  child: Icon(
+                    Icons.info_outline,
+                    size: 16.w,
+                    color: AppColors.subTextColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            _money(item.amount),
+            style: AppTextStyleSU.regular16(AppColors.primaryText),
+          ),
         ],
       ),
     );
@@ -784,6 +858,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       final coerced = parsed == 0 ? 1.0 : parsed;
       item.amount = coerced;
       _controllers[item.id]!.text = _formatRaw(coerced);
+      _recomputeTax();
       _showAmountUpdatedToast = true;
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _showAmountUpdatedToast = false);
@@ -792,24 +867,27 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Widget _keyboardNextBar() {
+    // Only user-editable charges take part in keyboard navigation; auto items
+    // (e.g. tax) have no editable field.
+    final editableItems = _items.where((i) => i.selectable).toList();
     final orderedNodes = <FocusNode>[
-      for (final item in _items)
+      for (final item in editableItems)
         if (_focusNodes[item.id] != null) _focusNodes[item.id]!,
     ];
     final editingIdx =
         _editingId == null
             ? null
-            : _items.indexWhere((i) => i.id == _editingId);
+            : editableItems.indexWhere((i) => i.id == _editingId);
     return KeyboardToolbar(
       focusNodes: orderedNodes,
       currentIndex: (editingIdx != null && editingIdx >= 0) ? editingIdx : null,
       onAdvance: (_) {
         final currentId = _editingId;
         if (currentId == null) return;
-        final currentIdx = _items.indexWhere((i) => i.id == currentId);
-        if (currentIdx < 0 || currentIdx >= _items.length - 1) return;
-        final current = _items[currentIdx];
-        final next = _items[currentIdx + 1];
+        final currentIdx = editableItems.indexWhere((i) => i.id == currentId);
+        if (currentIdx < 0 || currentIdx >= editableItems.length - 1) return;
+        final current = editableItems[currentIdx];
+        final next = editableItems[currentIdx + 1];
         _saveEdit(current);
         _controllers[next.id]!.text = _formatRaw(next.amount);
         setState(() {
