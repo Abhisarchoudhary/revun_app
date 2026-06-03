@@ -597,7 +597,9 @@ class _PropertyDetailCalculatorState extends State<PropertyDetailCalculator> {
                 const SizedBox(height: 16),
                 Text(
                   "Estimates only. Taxes, fees, and insurance not included.",
-                  style: AppTextStyleSU.regular16(const Color(0xFF8e8e93)),
+                  style: AppTextStyleSU.regular16(
+                    const Color(0xFF8e8e93),
+                  ).copyWith(height: 1.3),
                 ),
               ],
             ),

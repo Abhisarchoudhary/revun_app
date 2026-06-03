@@ -67,7 +67,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     if (widget.initialAmount != null && widget.initialAmount! > 0) {
       final v = widget.initialAmount!;
       _amountRaw =
-      v == v.truncateToDouble() ? v.toInt().toString() : v.toString();
+          v == v.truncateToDouble() ? v.toInt().toString() : v.toString();
       _mode = _InputMode.idle;
     }
     if (widget.initialReason != null && widget.initialReason!.isNotEmpty) {
@@ -139,20 +139,13 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     if (_amountRaw.isEmpty) return '0';
     final parts = _amountRaw.split('.');
     final intPart = parts[0];
-    final reversed = intPart
-        .split('')
-        .reversed
-        .toList();
+    final reversed = intPart.split('').reversed.toList();
     final buf = StringBuffer();
     for (var i = 0; i < reversed.length; i++) {
       if (i > 0 && i % 3 == 0) buf.write(',');
       buf.write(reversed[i]);
     }
-    final intGrouped = buf
-        .toString()
-        .split('')
-        .reversed
-        .join('');
+    final intGrouped = buf.toString().split('').reversed.join('');
     return parts.length > 1 ? '$intGrouped.${parts[1]}' : intGrouped;
   }
 
@@ -171,9 +164,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
   Future<void> _openChat() async {
     setState(() => _submitting = true);
     try {
-      final chatState = context
-          .read<ChatCubit>()
-          .state;
+      final chatState = context.read<ChatCubit>().state;
       if (!chatState.isConnected || chatState.client == null) {
         Fluttertoast.showToast(msg: 'Chat is not connected');
         return;
@@ -224,8 +215,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
         context,
         MaterialPageRoute(
           builder:
-              (_) =>
-              StreamChat(
+              (_) => StreamChat(
                 client: client,
                 child: StreamChannel(
                   channel: channel,
@@ -301,91 +291,89 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     );
   }
 
-  Widget _recipientRow() =>
-      Padding(
-        padding: EdgeInsets.symmetric(vertical: 4.h),
-        child: Row(
-          children: [
-            Text(
-              widget._isSend ? 'Send to' : 'Request from',
-              style: AppTextStyleSU.regular16(AppColors.secondaryText),
-            ),
-            const Spacer(),
-            _avatar(widget.recipient, size: 32),
-            8.horizontalSpace,
-            Text(
-              widget.recipient.name,
-              style: AppTextStyleSU.regular16(AppColors.primaryText),
-            ),
-          ],
+  Widget _recipientRow() => Padding(
+    padding: EdgeInsets.symmetric(vertical: 4.h),
+    child: Row(
+      children: [
+        Text(
+          widget._isSend ? 'Send to' : 'Request from',
+          style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
-      );
+        const Spacer(),
+        _avatar(widget.recipient, size: 32),
+        8.horizontalSpace,
+        Text(
+          widget.recipient.name,
+          style: AppTextStyleSU.regular16(AppColors.primaryText),
+        ),
+      ],
+    ),
+  );
 
-  Widget _amountSection() =>
-      Column(
-        children: [
-          Center(
-            child: Text(
-              'Enter Amount',
-              style: AppTextStyleSU.regular16(AppColors.secondaryText),
-            ),
-          ),
-          12.verticalSpace,
-          GestureDetector(
-            onTap: _openNumpad,
-            behavior: HitTestBehavior.opaque,
-            child: Column(
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        width: 2,
-                        color: AppColors.lightGrayBorderColor,
-                      ),
-                    ),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(8, 32, 30, 16),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        '\$',
-                        style: AppTextStyleSU.regular24(AppColors.lightText),
-                      ),
-                      8.horizontalSpace,
-                      Text(
-                        _formatAmount(),
-                        style: AppTextStyleSU.semiBold(
-                          AppColors.newPrimaryColor,
-                          40,
-                        ),
-                      ),
-                      if (_mode == _InputMode.numpad)
-                        Container(
-                          margin: EdgeInsets.only(left: 2.w),
-                          width: 2.w,
-                          height: 32.h,
-                          color: AppColors.primaryColor,
-                        ),
-                    ],
+  Widget _amountSection() => Column(
+    children: [
+      Center(
+        child: Text(
+          'Enter Amount',
+          style: AppTextStyleSU.regular16(AppColors.secondaryText),
+        ),
+      ),
+      12.verticalSpace,
+      GestureDetector(
+        onTap: _openNumpad,
+        behavior: HitTestBehavior.opaque,
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    width: 2,
+                    color: AppColors.lightGrayBorderColor,
                   ),
                 ),
-                12.verticalSpace,
-              ],
+              ),
+              padding: const EdgeInsets.fromLTRB(8, 32, 30, 16),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    '\$',
+                    style: AppTextStyleSU.regular24(AppColors.lightText),
+                  ),
+                  8.horizontalSpace,
+                  Text(
+                    _formatAmount(),
+                    style: AppTextStyleSU.semiBold(
+                      AppColors.newPrimaryColor,
+                      40,
+                    ),
+                  ),
+                  if (_mode == _InputMode.numpad)
+                    Container(
+                      margin: EdgeInsets.only(left: 2.w),
+                      width: 2.w,
+                      height: 32.h,
+                      color: AppColors.primaryColor,
+                    ),
+                ],
+              ),
             ),
-          ),
-          12.verticalSpace,
-          if (!widget._isSend)
-            Text(
-              'Once paid, the amount will be added to your Wallet.',
-              textAlign: TextAlign.center,
-              style: AppTextStyleSU.regular14(AppColors.secondaryText),
-            ),
-        ],
-      );
+            12.verticalSpace,
+          ],
+        ),
+      ),
+      12.verticalSpace,
+      if (!widget._isSend)
+        Text(
+          'Once paid, the amount will be added to their Wallet.',
+          textAlign: TextAlign.center,
+          style: AppTextStyleSU.regular14(AppColors.secondaryText),
+        ),
+    ],
+  );
 
   Widget _reasonSection() {
     final length = _reasonController.text.length;
@@ -453,44 +441,42 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     }
   }
 
-  Widget _avatar(RequestRecipient r, {required double size}) =>
-      Container(
-        width: size.w,
-        height: size.w,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.backButtonBGColor,
-        ),
-        clipBehavior: Clip.antiAlias,
-        child:
+  Widget _avatar(RequestRecipient r, {required double size}) => Container(
+    width: size.w,
+    height: size.w,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: AppColors.backButtonBGColor,
+    ),
+    clipBehavior: Clip.antiAlias,
+    child:
         r.avatarUrl != null
             ? r.avatarUrl?.contains("http") == true
-            ? Image.network(
-          r.avatarUrl!,
-          fit: BoxFit.cover,
-          errorBuilder:
-              (_, __, ___) =>
-              Icon(
-                Icons.person,
-                color: AppColors.subTextColor,
-                size: (size * 0.55).r,
-              ),
-        )
-            : Container(
-          height: 120.h,
-          width: 120.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            image: DecorationImage(
-              image: AssetImage(ImagePath.profileImage1),
-              fit: BoxFit.cover,
-            ),
-          ),
-        )
+                ? Image.network(
+                  r.avatarUrl!,
+                  fit: BoxFit.cover,
+                  errorBuilder:
+                      (_, __, ___) => Icon(
+                        Icons.person,
+                        color: AppColors.subTextColor,
+                        size: (size * 0.55).r,
+                      ),
+                )
+                : Container(
+                  height: 120.h,
+                  width: 120.w,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: AssetImage(ImagePath.profileImage1),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                )
             : Icon(
-          Icons.person,
-          color: AppColors.subTextColor,
-          size: (size * 0.55).r,
-        ),
-      );
+              Icons.person,
+              color: AppColors.subTextColor,
+              size: (size * 0.55).r,
+            ),
+  );
 }

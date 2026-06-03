@@ -828,7 +828,7 @@ class TransactionDetails extends StatelessWidget {
                     ),
                   ],
                 ),
-                12.verticalSpace,
+                24.verticalSpace,
                 SizedBox(
                   width: double.infinity,
                   child: Text(
