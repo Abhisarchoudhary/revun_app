@@ -3,6 +3,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:revun/models/google_place_detail_model.dart';
 import 'package:revun/models/property_details_model.dart';
 import 'package:revun/models/similar_properties_model.dart';
+import 'package:revun/models/tour_details_model.dart';
 
 class PropertyDetailState {
   static const _unset = Object();
@@ -21,6 +22,7 @@ class PropertyDetailState {
   final bool locationEnable;
   final PropertyDetailsModel? propertyDetailsModel;
   final SimilarPropertiesModel? similarPropertiesModel;
+  final TourDetailsData? scheduledTour;
   const PropertyDetailState({
     this.propertyLocation = const LatLng(43.6643, -79.4992),
     this.currentLocation = const LatLng(43.6532, -79.3832),
@@ -34,7 +36,8 @@ class PropertyDetailState {
     this.locationEnable = false,
     this.showNearBySheet = true,
     this.propertyDetailsModel,
-    this.similarPropertiesModel
+    this.similarPropertiesModel,
+    this.scheduledTour,
   });
 
   factory PropertyDetailState.initial() {
@@ -51,7 +54,8 @@ class PropertyDetailState {
         locationEnable: false,
         markers: {},
         propertyDetailsModel: null,
-        similarPropertiesModel: null
+        similarPropertiesModel: null,
+        scheduledTour: null
     );
   }
 
@@ -69,7 +73,8 @@ class PropertyDetailState {
     Set<Marker>? markers,
     Object? propertyDetailsModel = _unset,
     // PropertyDetailsModel? propertyDetailsModel,
-    SimilarPropertiesModel? similarPropertiesModel
+    SimilarPropertiesModel? similarPropertiesModel,
+    Object? scheduledTour = _unset
   }) {
     return PropertyDetailState(
       displayMarkers: displayMarkers ?? this.displayMarkers,
@@ -88,7 +93,9 @@ class PropertyDetailState {
           ? this.propertyDetailsModel
           : propertyDetailsModel as PropertyDetailsModel?,
       similarPropertiesModel: similarPropertiesModel ?? this.similarPropertiesModel,
-
+      scheduledTour: identical(scheduledTour, _unset)
+          ? this.scheduledTour
+          : scheduledTour as TourDetailsData?,
     );
   }
 }

@@ -20,6 +20,8 @@ class SearchWithActions extends StatelessWidget {
   final GlobalKey? filterButtonKey;
   final GlobalKey? wishlistButtonKey;
   final GlobalKey? calendarButtonKey;
+  final bool showBackButton;
+
   const SearchWithActions({
     super.key,
     required this.onTapToggle,
@@ -31,6 +33,7 @@ class SearchWithActions extends StatelessWidget {
     this.filterButtonKey,
     this.wishlistButtonKey,
     this.calendarButtonKey,
+    this.showBackButton = false,
   });
 
   // final TextEditingController _searchController = TextEditingController();
@@ -38,9 +41,19 @@ class SearchWithActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding:
+          showBackButton
+              ? const EdgeInsets.fromLTRB(0, 16, 16, 16)
+              : const EdgeInsets.all(16),
       child: Row(
         children: [
+          if (showBackButton)
+            IconButton(
+              icon: Icon(Icons.keyboard_arrow_left),
+              onPressed: () {
+                NavigationService.goBack();
+              },
+            ),
           // Search Field
           Expanded(
             child: BlocListener<VoiceSearchCubit, VoiceSearchState>(
@@ -204,9 +217,7 @@ class SearchWithActions extends StatelessWidget {
         height: 48.w,
         alignment: Alignment.center,
         padding: const EdgeInsets.all(12),
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-        ),
+        decoration: const BoxDecoration(shape: BoxShape.circle),
         child: SvgPicture.asset(
           iconPath,
           height: 24.h,

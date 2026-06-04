@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
 import 'package:revun/app_pages/wishlist/widgets/delete_from_wishlist_dialog.dart';
@@ -12,7 +12,9 @@ import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/create_wishlist_pop_widget.dart';
+import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/all_wishlist_model.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -45,7 +47,9 @@ class _WishlistViewState extends State<WishlistView> {
       builder: (context, state) {
         return Scaffold(
           appBar:
-              state.showWishlistDelete
+              (token == null)
+                  ? null
+                  : state.showWishlistDelete
                   ? AppBar(
                     backgroundColor: Colors.white,
                     leading: GestureDetector(
@@ -123,7 +127,14 @@ class _WishlistViewState extends State<WishlistView> {
                   ),
           body:
               (token == null)
-                  ? WishlistAuthContainer(showBottom: false)
+                  ? FeatureOnboardingOverlay(
+                    preferencesKey: PreferencesKeys.wishlistOnboardingSeen,
+                    pages: _wishlistOnboardingPages(),
+                    ctaText: 'Sign In',
+                    onCtaPressed: _goToLogin,
+                    allowDismiss: false,
+                    child: const SizedBox.shrink(),
+                  )
                   : SafeArea(
                     child: BlocBuilder<WishListCubit, WishListState>(
                       builder: (context, state) {
@@ -637,6 +648,132 @@ class _WishlistViewState extends State<WishlistView> {
         );
       },
     );
+  }
+
+  // Mirrors the tour flow: push login, then pop back to this screen once auth
+  // completes. The auth flow reads openingPage from AuthCubit state (login_view
+  // only sets isFromScheduleTour), so we must seed it via init() — otherwise
+  // the post-login popUntil falls back to scheduleTourView and lands on home.
+  void _goToLogin() async {
+    final args = {
+      "isFromScheduleTour": true,
+      "openingPage": AppRoutes.wishlistView,
+    };
+    context.read<AuthCubit>().init(args: args);
+    await NavigationService.navigateTo(AppRoutes.loginView, arguments: args);
+    // Back on this screen after the login flow popped to it. If the user
+    // actually signed in, refresh so the authenticated wishlist replaces the
+    // onboarding overlay; if they backed out, token stays null and onboarding
+    // remains.
+    if (!mounted) return;
+    if (token != null) {
+      context.read<WishListCubit>().getAllWishlistApiCall();
+    }
+  }
+
+  List<OnboardingPageData> _wishlistOnboardingPages() {
+    return [
+      OnboardingPageData(
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Save',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Homes You Love',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
+        description:
+            'Keep your favourite listings in one place to compare, revisit, '
+            'and book showings.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wishlist/1.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Create',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Wishlists Your Way',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
+        description:
+            'Sort saved homes into custom lists by city, budget, move-in date, '
+            'and more.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wishlist/2.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Compare',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Homes Side by Side',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
+        description:
+            'See prices, features, and key details together so you can quickly '
+            'find the right fit.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wishlist/3.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+      OnboardingPageData(
+        title: RichText(
+          textAlign: TextAlign.center,
+          text: TextSpan(
+            text: 'Organize',
+            style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
+            children: [
+              TextSpan(
+                text: ' Tours Your Way',
+                style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
+              ),
+            ],
+          ),
+        ),
+        description:
+            'Save tours into custom libraries so you can keep track of the '
+            'homes you want to revisit.',
+        content: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: Image.asset(
+            'assets/tutorial/wishlist/4.png',
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+    ];
   }
 
   Widget _tabBars() {

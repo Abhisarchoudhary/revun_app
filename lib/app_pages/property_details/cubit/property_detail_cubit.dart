@@ -16,10 +16,12 @@ import 'package:revun/app_pages/property_details/cubit/property_detail_state.dar
 import 'package:revun/config/json_helper.dart';
 import 'package:revun/models/property_details_model.dart';
 import 'package:revun/models/similar_properties_model.dart';
+import 'package:revun/models/tour_details_model.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 import '../../../api/api_service/property_services.dart';
+import '../../../api/api_service/tour_and_task_services.dart';
 import '../../../common_widget/show_app_message.dart';
 import '../../../models/google_place_detail_model.dart';
 import '../../../models/google_review_model.dart';
@@ -152,10 +154,40 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
           );
         }
         await addPropertyMarker();
+        await _loadScheduledTour(property.data?.tourScheduled);
       }
     } catch (e) {
       print("error on details ==> ${e.toString()}");
     }
+  }
+
+  /// When a tour is scheduled the property payload carries its id under
+  /// `tour_scheduled`. Use that id to fetch full tour details (which include
+  /// the assigned agent), so the "Meet The Agent" section can render real data.
+  Future<void> _loadScheduledTour(dynamic tourScheduled) async {
+    final String? tourId = _scheduledTourId(tourScheduled);
+    if (tourId == null) {
+      emit(state.copyWith(scheduledTour: null));
+      return;
+    }
+    try {
+      final TourDetailsData? tour =
+          await TourAndTaskServices.fetchTourDetails(tourId);
+      emit(state.copyWith(scheduledTour: tour));
+    } catch (e) {
+      print("error on scheduled tour ==> ${e.toString()}");
+      emit(state.copyWith(scheduledTour: null));
+    }
+  }
+
+  String? _scheduledTourId(dynamic tourScheduled) {
+    if (tourScheduled is Map) {
+      final id = tourScheduled["id"] ?? tourScheduled["tour_id"];
+      if (id != null && id.toString().isNotEmpty) return id.toString();
+    } else if (tourScheduled is String && tourScheduled.isNotEmpty) {
+      return tourScheduled;
+    }
+    return null;
   }
 
   Future<void> loadSimilarProperties(String propertyId) async {

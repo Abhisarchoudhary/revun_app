@@ -443,6 +443,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                           : SearchWithActions(
                             onTapToggle: () => NavigationService.goBack,
                             isShowList: true,
+                            showBackButton: true,
                             onTextFieldTap: () {
                               controller.clear();
                               context.read<VoiceSearchCubit>().reset();

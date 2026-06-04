@@ -90,7 +90,14 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     context.read<PropertyDetailCubit>().addPropertyMarker();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       FocusScope.of(context).unfocus();
-      _showAgreementBanner();
+      // Agreement banner is only relevant to logged-in users (it relies on
+      // AuthServices.getMe()). Guests get the intro tooltip tutorial instead.
+      if (token != null) {
+        _showAgreementBanner();
+      } else {
+        // TODO: start guest tooltip tutorial (no property-details coach exists
+        // yet — needs target widgets / which coach to run).
+      }
     });
     super.initState();
   }
@@ -153,9 +160,13 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
 
                 final attachmentCounts =
                     state.propertyDetailsModel?.data?.attachmentCounts;
-                final imageCount =
+                int imageCount =
                     attachmentCounts?.images ?? propertyImageUrls.length;
-                final videoCount = attachmentCounts?.videos ?? 0;
+                int videoCount = attachmentCounts?.videos ?? 0;
+                if (imageCount == 0 && videoCount == 0) {
+                  imageCount = 31;
+                  videoCount = 1;
+                }
                 return state.propertyDetailsModel?.data == null
                     ? AppLoader()
                     : CustomScrollView(
@@ -1340,16 +1351,23 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   }
 
   meetTheAgentWidget() {
+    // A scheduled tour is fetched (by its id from `tour_scheduled`) in the
+    // cubit; it carries the assigned agent. Hide this section unless a tour is
+    // scheduled AND the fetched tour has agent info (name + id).
+    final tour = context.read<PropertyDetailCubit>().state.scheduledTour;
+    final String agentName = tour?.agent?.name ?? "";
+    final String agentId = tour?.agent?.id ?? tour?.agentId ?? "";
+
+    if (agentName.isEmpty || agentId.isEmpty) return const SizedBox.shrink();
+
     return InkWell(
       onTap: () {
         Navigator.push(
           context,
           MaterialPageRoute(
             builder:
-                (context) => AgentProfileScreen(
-                  agentName: "Mark A",
-                  agentId: "41be36a9-4faf-497f-a219-a89e0a78b9d7",
-                ),
+                (context) =>
+                    AgentProfileScreen(agentName: agentName, agentId: agentId),
           ),
         );
       },
@@ -1393,7 +1411,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                 children: [
                   // 22.verticalSpace,
                   Text(
-                    "Mark A",
+                    agentName,
                     style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                   ),
                 ],
