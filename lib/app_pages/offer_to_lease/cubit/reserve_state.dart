@@ -18,6 +18,9 @@ class ReserveState {
   // Move-in screen.
   final DateTime? moveInDate;
 
+  // Offer deadline screen (date + time the offer expires).
+  final DateTime? offerDeadline;
+
   // Rent screen.
   final num? monthlyRent;
   final num? depositAmount;
@@ -47,6 +50,7 @@ class ReserveState {
     this.userRole,
     this.workingWithAgent,
     this.moveInDate,
+    this.offerDeadline,
     this.monthlyRent,
     this.depositAmount,
     this.additionalMonthlyRent,
@@ -69,6 +73,7 @@ class ReserveState {
     String? userRole,
     bool? workingWithAgent,
     DateTime? moveInDate,
+    DateTime? offerDeadline,
     num? monthlyRent,
     num? depositAmount,
     num? additionalMonthlyRent,
@@ -88,6 +93,7 @@ class ReserveState {
       userRole: userRole ?? this.userRole,
       workingWithAgent: workingWithAgent ?? this.workingWithAgent,
       moveInDate: moveInDate ?? this.moveInDate,
+      offerDeadline: offerDeadline ?? this.offerDeadline,
       monthlyRent: monthlyRent ?? this.monthlyRent,
       depositAmount: depositAmount ?? this.depositAmount,
       additionalMonthlyRent: additionalMonthlyRent ?? this.additionalMonthlyRent,

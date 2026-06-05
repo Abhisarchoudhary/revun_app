@@ -380,6 +380,8 @@ class Property {
   String? thumbnailImage;
   String? latitude;
   String? longitude;
+  String? bedrooms;
+  num? bathrooms;
   bool isTaskScheduled;
 
   Property({
@@ -390,6 +392,8 @@ class Property {
     this.thumbnailImage,
     this.latitude,
     this.longitude,
+    this.bedrooms,
+    this.bathrooms,
     this.isTaskScheduled = false,
   });
 
@@ -401,6 +405,8 @@ class Property {
     thumbnailImage: json["thumbnail_image"],
     latitude: json["latitude"],
     longitude: json["longitude"],
+    bedrooms: json["bedrooms"]?.toString(),
+    bathrooms: json["bathrooms"] as num?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -411,6 +417,8 @@ class Property {
     "thumbnail_image": thumbnailImage,
     "latitude": latitude,
     "longitude": longitude,
+    "bedrooms": bedrooms,
+    "bathrooms": bathrooms,
   };
 }
 

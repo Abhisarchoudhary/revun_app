@@ -84,7 +84,7 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                       (context) => SignatureScreen(
                         submitText: "Submit",
                         showSteps: false,
-                        onSubmit: (String signature) {
+                        onSubmit: (String signature, String signatureType) {
                           if (!mounted) return;
                           if (widget.onSign != null) {
                             widget.onSign!(context);

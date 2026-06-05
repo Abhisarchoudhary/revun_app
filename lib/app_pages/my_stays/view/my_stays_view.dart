@@ -1,15 +1,19 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
 import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/config/static_function.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/models/my_stays/reserve.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -28,10 +32,38 @@ class _MyStaysViewState extends State<MyStaysView>
     with TickerProviderStateMixin {
   late TabController _tabController;
 
+  /// Reservations fetched from `GET /my-stays/reserves`. Kept as [Reserve] so
+  /// property details (bedrooms/bathrooms) are available; adapted to [Offer]
+  /// only where the existing offers UI/detail screen require it.
+  List<Reserve> _reserves = [];
+  ApiResponseState _reservesState = ApiResponseState.loading;
+
   @override
   void initState() {
     _tabController = TabController(length: 3, vsync: this);
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fetchReserves());
+  }
+
+  Future<void> _fetchReserves() async {
+    final tenantId = context.read<AuthCubit>().state.userData?.id;
+    if (tenantId == null || tenantId.isEmpty) {
+      if (mounted) setState(() => _reservesState = ApiResponseState.error);
+      return;
+    }
+
+    if (mounted) setState(() => _reservesState = ApiResponseState.loading);
+
+    final reserves = await MyStaysService.getReserves(tenantId: tenantId);
+    if (!mounted) return;
+
+    setState(() {
+      _reserves = reserves;
+      _reservesState =
+          _reserves.isEmpty
+              ? ApiResponseState.noData
+              : ApiResponseState.success;
+    });
   }
 
   List<String> tabList = ["Current Stay", "Offers", "Moved-Out"];
@@ -267,21 +299,58 @@ class _MyStaysViewState extends State<MyStaysView>
     },
   );
 
-  Widget _offersView() => ListView.separated(
-    itemCount: offers.length,
-    shrinkWrap: false,
-    primary: false,
-    physics: const AlwaysScrollableScrollPhysics(),
-    separatorBuilder: (context, index) => 24.verticalSpace,
-    itemBuilder: (context, index) {
-      return InkResponse(
-        onTap: () {
-          Navigator.push(context, OfferReservationView.route(offers[index]));
-        },
-        child: _offerView(offers[index]),
+  Widget _offersView() {
+    if (_reservesState == ApiResponseState.loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_reserves.isEmpty) {
+      return RefreshIndicator(
+        onRefresh: _fetchReserves,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            SizedBox(height: 120.h),
+            Center(
+              child: Text(
+                _reservesState == ApiResponseState.error
+                    ? "Couldn't load your offers."
+                    : "No offers yet.",
+                style: AppTextStyleSU.regular16(AppColors.secondaryText),
+              ),
+            ),
+          ],
+        ),
       );
-    },
-  );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _fetchReserves,
+      child: ListView.separated(
+        itemCount: _reserves.length,
+        shrinkWrap: false,
+        primary: false,
+        physics: const AlwaysScrollableScrollPhysics(),
+        separatorBuilder: (context, index) => 24.verticalSpace,
+        itemBuilder: (context, index) {
+          final reserve = _reserves[index];
+          return InkResponse(
+            onTap: () {
+              Navigator.push(
+                context,
+                OfferReservationView.route(reserve.toOffer()),
+              );
+            },
+            child: _offerView(
+              reserve.toOffer(),
+              bedrooms: reserve.property?.bedrooms,
+              bathrooms: reserve.property?.bathrooms,
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   Widget _movedOutView() => ListView.separated(
     itemCount: 3,
@@ -442,7 +511,8 @@ class _MyStaysViewState extends State<MyStaysView>
     },
   );
 
-  Widget _offerView(Offer offer) => Container(
+  Widget _offerView(Offer offer, {String? bedrooms, num? bathrooms}) =>
+      Container(
     decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
     child: Stack(
       children: [
@@ -508,7 +578,7 @@ class _MyStaysViewState extends State<MyStaysView>
                         ),
                         4.horizontalSpace,
                         Text(
-                          removeTrailingZeros(1),
+                          removeTrailingZeros(bedrooms ?? 1),
                           style: AppTextStyleSU.regular18(
                             AppColors.textWhiteColor,
                           ),
@@ -521,7 +591,7 @@ class _MyStaysViewState extends State<MyStaysView>
                         ),
                         4.horizontalSpace,
                         Text(
-                          removeTrailingZeros(2),
+                          removeTrailingZeros(bathrooms ?? 1),
                           style: AppTextStyleSU.regular18(
                             AppColors.textWhiteColor,
                           ),

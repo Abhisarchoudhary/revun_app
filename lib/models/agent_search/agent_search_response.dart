@@ -21,10 +21,15 @@ class AgentSearchResponse {
             .map(AgentItem.fromJson)
             .toList() ??
         const <AgentItem>[];
+    final pagination = json['pagination'] as Map<String, dynamic>?;
     return AgentSearchResponse(
       success: json['success'] == true || json['status'] == true,
       agents: agents,
-      totalCount: _toInt(json['totalCount']) ?? agents.length,
+      // Total across all pages lives in `pagination.total_count`; the
+      // legacy top-level `totalCount` is kept as a fallback.
+      totalCount: _toInt(pagination?['total_count']) ??
+          _toInt(json['totalCount']) ??
+          agents.length,
     );
   }
 
@@ -47,14 +52,11 @@ class AgentItem {
   /// `profile.avatar` — the agent's photo.
   final String? avatar;
 
-  // ---------------------------------------------------------------------------
-  // Not yet provided by the backend. These will be wired once added server-side
-  // (pending discussion). For now they stay null/false so the UI shows nothing
-  // rather than fake data.
+  /// From the agent's `profile`. Null/false when the profile is missing or the
+  /// field hasn't been filled in server-side.
   final String? brokerageName;
   final double? rating;
   final bool isVerified;
-  // ---------------------------------------------------------------------------
 
   AgentItem({
     required this.id,
@@ -90,6 +92,15 @@ class AgentItem {
       role: (json['role'] ?? '').toString(),
       isActive: json['is_active'] == true,
       avatar: profile?['avatar']?.toString(),
+      brokerageName: profile?['brokerage_name']?.toString(),
+      rating: _toDouble(profile?['rating']),
+      isVerified: profile?['is_verified'] == true,
     );
+  }
+
+  static double? _toDouble(dynamic value) {
+    if (value is double) return value;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value?.toString() ?? '');
   }
 }

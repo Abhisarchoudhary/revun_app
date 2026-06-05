@@ -13,6 +13,7 @@ class ReserveRequest {
   final String? additionalNotes;
   final int? noOfOccupants;
   final String? howYouAddOccupants;
+  final DateTime? offerDeadline;
 
   const ReserveRequest({
     this.tenantId,
@@ -28,6 +29,7 @@ class ReserveRequest {
     this.additionalNotes,
     this.noOfOccupants,
     this.howYouAddOccupants,
+    this.offerDeadline,
   });
 
   Map<String, dynamic> toJson() => {
@@ -44,5 +46,6 @@ class ReserveRequest {
     "additional_notes": additionalNotes,
     "no_of_occupants": noOfOccupants,
     "how_you_add_occupants": howYouAddOccupants,
+    "offer_deadline": offerDeadline?.toUtc().toIso8601String(),
   };
 }

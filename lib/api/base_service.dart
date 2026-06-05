@@ -138,7 +138,18 @@ class BaseService {
   Map<String, dynamic>? _handleResponse(Response response, {bool isShowMessage = true}) {
     final responseData = response.data as Map<String, dynamic>;
 
-    if (responseData['status'] == true || responseData['success'] == true) {
+    // Some endpoints (e.g. /my-stays/documents/*) signal success only via a
+    // 2xx `statusCode` field instead of a `status`/`success` flag.
+    final statusCode = responseData['statusCode'];
+    final isStatusCodeSuccess = responseData['status'] == null &&
+        responseData['success'] == null &&
+        statusCode is int &&
+        statusCode >= 200 &&
+        statusCode < 300;
+
+    if (responseData['status'] == true ||
+        responseData['success'] == true ||
+        isStatusCodeSuccess) {
       if (isShowMessage && responseData['message'] != null) {
         // ShowAppMessage.showToast(responseData['message'].toString(), type: ToastType.success);
       }

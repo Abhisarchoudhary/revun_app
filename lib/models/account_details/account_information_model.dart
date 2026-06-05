@@ -7,15 +7,26 @@ class AccountInfoResponse {
   final int? statusCode;
   final bool? success;
   final String? message;
+  final bool? isUserFaceVerified;
   final AccountData? data;
 
-  AccountInfoResponse({this.statusCode, this.success, this.message, this.data});
+  AccountInfoResponse({
+    this.statusCode,
+    this.success,
+    this.message,
+    this.isUserFaceVerified,
+    this.data,
+  });
 
   factory AccountInfoResponse.fromJson(Map<String, dynamic> json) {
+    // `isUserFaceVerified` may arrive at the root or inside `data`.
+    final dynamic faceVerified =
+        json['isUserFaceVerified'] ?? json['data']?['isUserFaceVerified'];
     return AccountInfoResponse(
       statusCode: json['statusCode'] as int?,
       success: json['success'] as bool?,
       message: json['message'] as String?,
+      isUserFaceVerified: faceVerified as bool?,
       data: json['data'] != null ? AccountData.fromJson(json['data']) : null,
     );
   }
@@ -24,6 +35,7 @@ class AccountInfoResponse {
     'statusCode': statusCode,
     'success': success,
     'message': message,
+    'isUserFaceVerified': isUserFaceVerified,
     'data': data?.toJson(),
   };
 }

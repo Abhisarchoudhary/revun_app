@@ -29,6 +29,10 @@ class ReserveCubit extends Cubit<ReserveState> {
   void setMoveInDate(DateTime date) =>
       emit(state.copyWith(moveInDate: date));
 
+  /// Date and time the offer expires (collected on the Offer Deadline screen).
+  void setOfferDeadline(DateTime deadline) =>
+      emit(state.copyWith(offerDeadline: deadline));
+
   /// Monthly rent offer. Deposit defaults to one month's rent unless set
   /// explicitly via [setDepositAmount].
   void setMonthlyRent(num rent) => emit(
@@ -82,6 +86,7 @@ class ReserveCubit extends Cubit<ReserveState> {
       additionalNotes: state.additionalNotes,
       noOfOccupants: state.noOfOccupants,
       howYouAddOccupants: state.howYouAddOccupants,
+      offerDeadline: state.offerDeadline,
     );
 
     log("Submitting reservation: ${request.toJson()}");
