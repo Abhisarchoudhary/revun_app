@@ -876,6 +876,10 @@ abstract class AppPages {
                 offerStatus:
                     args['offerStatus'] as String? ??
                     OfferStatus.counterOffer.getFormattedStatus(),
+                documentId: args['documentId'] as String?,
+                propertyId: args['propertyId'] as String?,
+                documentType:
+                    args['documentType'] as String? ?? "OFFER_TO_LEASE",
               ),
           settings: settings,
         );
@@ -973,6 +977,7 @@ abstract class AppPages {
               (_) => UserInformationView(
                 userName: args?['userName'] ?? 'User',
                 userImage: args?['userImage'],
+                tenantId: args?['tenantId'],
               ),
           settings: settings,
         );

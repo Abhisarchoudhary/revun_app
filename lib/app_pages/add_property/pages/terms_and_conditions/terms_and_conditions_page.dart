@@ -129,7 +129,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                         builder:
                             (context) => SignatureScreen(
                               submitText: "Next",
-                              onSubmit: (String signature) async {
+                              onSubmit: (String signature, String signatureType) async {
                                 final cubit = context.read<AddPropertyCubit>();
                                 final propertyId = cubit.state.propertyId;
 

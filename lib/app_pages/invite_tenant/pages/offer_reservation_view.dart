@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/api/api_service/agent_services.dart';
 import 'package:revun/api/api_service/chat_services.dart';
 import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
@@ -19,6 +20,8 @@ import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/config/static_function.dart';
+import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -50,6 +53,68 @@ class _OfferReservationViewState extends State<OfferReservationView> {
     {"image": "assets/my_stays/name.png", "name": "Emily C"},
   ];
   bool isSigned = false;
+
+  /// Tenant's agent. Resolved from the offer's [Offer.agentId] when present,
+  /// otherwise from the tenant's assigned agent (`/chat/my-agents`). Full
+  /// details (photo/rating/verified) come from `GET /users?role=LEASING_AGENT`.
+  /// Null while loading or when no agent can be resolved.
+  AgentItem? _agent;
+  bool _isAgentLoading = false;
+
+  /// The id we should chat with / open the profile for. Only a *resolved*
+  /// agent is used — we deliberately do NOT fall back to the raw
+  /// [Offer.agentId], because that id can point to a non-existent user
+  /// (e.g. the property owner), which makes chat 404.
+  String? get _resolvedAgentId => _agent?.id;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchAgent();
+  }
+
+  Future<void> _fetchAgent() async {
+    setState(() => _isAgentLoading = true);
+    AgentItem? agent;
+
+    // 1) Prefer the agent id carried on the offer/reserve.
+    final offerAgentId = widget.offer.agentId;
+    debugPrint("Agent fetch ===> offer.agentId: $offerAgentId");
+    if (offerAgentId != null && offerAgentId.isNotEmpty) {
+      agent = await AgentServices.getAgentById(offerAgentId);
+    }
+
+    // 2) Fallback: the tenant's assigned agent from /chat/my-agents.
+    if (agent == null) {
+      final myAgents = await ChatService.getMyAgents();
+      final assigned =
+          (myAgents?.data.isNotEmpty ?? false) ? myAgents!.data.first : null;
+      debugPrint("Agent fetch ===> my-agents first: ${assigned?.id}");
+      if (assigned != null && assigned.id.isNotEmpty) {
+        // Enrich with the full /users record (photo/rating/verified); if that
+        // lookup misses, fall back to the basic my-agents data so the name and
+        // chat still work.
+        agent =
+            await AgentServices.getAgentById(assigned.id) ??
+            AgentItem(
+              id: assigned.id,
+              firstName: assigned.firstName ?? '',
+              lastName: assigned.lastName ?? '',
+              email: assigned.email ?? '',
+              phoneNumber: assigned.phoneNumber ?? '',
+              role: 'LEASING_AGENT',
+              isActive: true,
+            );
+      }
+    }
+
+    debugPrint("Agent fetch result ===> ${agent?.displayName ?? "not found"}");
+    if (!mounted) return;
+    setState(() {
+      _agent = agent;
+      _isAgentLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +244,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                         ),
                                         4.horizontalSpace,
                                         Text(
-                                          "2",
+                                          removeTrailingZeros(
+                                            widget.offer.property?.bedrooms ?? 1,
+                                          ),
                                           style: AppTextStyleSU.regular18(
                                             AppColors.textWhiteColor,
                                           ),
@@ -192,7 +259,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                         ),
                                         16.horizontalSpace,
                                         Text(
-                                          "2",
+                                          removeTrailingZeros(
+                                            widget.offer.property?.bathrooms ??
+                                                1,
+                                          ),
                                           style: AppTextStyleSU.regular18(
                                             AppColors.textWhiteColor,
                                           ),
@@ -215,7 +285,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                     4.horizontalSpace,
                                     Expanded(
                                       child: Text(
-                                        "Portland St. Mississauga, ON",
+                                        widget.offer.property?.name ??
+                                            widget.offer.property?.address ??
+                                            "",
                                         style: AppTextStyleSU.regular16(
                                           AppColors.textWhiteColor,
                                         ),
@@ -513,44 +585,53 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                     children: [
                       GestureDetector(
                         onTap: () {
+                          final agentId = _resolvedAgentId;
+                          if (agentId == null || agentId.isEmpty) return;
                           Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder:
                                   (context) => AgentProfileScreen(
-                                    agentId:
-                                        "41be36a9-4faf-497f-a219-a89e0a78b9d7",
-                                    agentName: "Mark A",
+                                    agentId: agentId,
+                                    agentName: _agent?.displayName,
                                   ),
                             ),
                           );
                         },
                         child: Stack(
                           children: [
-                            // CircleAvatar(
-                            //   backgroundImage: AssetImage(ImagePath.profileImage1),
-                            //   radius: 60,
-                            // ),
                             Container(
                               height: 120.h,
                               width: 120.w,
-                              decoration: BoxDecoration(
+                              clipBehavior: Clip.antiAlias,
+                              decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                image: DecorationImage(
-                                  image: AssetImage(ImagePath.profileImage1),
-                                  fit: BoxFit.cover,
+                              ),
+                              child:
+                                  _agent?.hasPhoto == true
+                                      ? AppCacheImage(
+                                        url: _agent!.avatar!,
+                                        height: 120.h,
+                                        width: 120.w,
+                                        fit: BoxFit.cover,
+                                      )
+                                      : Image.asset(
+                                        ImagePath.profileImage1,
+                                        height: 120.h,
+                                        width: 120.w,
+                                        fit: BoxFit.cover,
+                                      ),
+                            ),
+                            if (_agent?.isVerified ?? false)
+                              Positioned(
+                                bottom: 10,
+                                right: 4,
+                                child: SvgIcon(
+                                  assetPath: ImagePath.verifiedBlueIcon,
+                                  height: 24.h,
+                                  width: 24.w,
                                 ),
                               ),
-                            ),
-                            Positioned(
-                              bottom: 10,
-                              right: 4,
-                              child: SvgIcon(
-                                assetPath: ImagePath.verifiedBlueIcon,
-                                height: 24.h,
-                                width: 24.w,
-                              ),
-                            ),
                           ],
                         ),
                       ),
@@ -560,7 +641,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         children: [
                           22.verticalSpace,
                           Text(
-                            "Mark A",
+                            _isAgentLoading && _agent == null
+                                ? "Loading..."
+                                : (_agent?.displayName ?? "Agent unavailable"),
                             style: AppTextStyleSU.semiBold20(
                               AppColors.primaryColor,
                             ),
@@ -613,19 +696,25 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                         Expanded(
                           child: InkWell(
                             onTap: () {
+                              final agentId = _resolvedAgentId;
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder:
-                                      (context) =>
-                                          AgentProfileScreen(isReviews: true),
+                                      (context) => AgentProfileScreen(
+                                        isReviews: true,
+                                        agentId: agentId,
+                                        agentName: _agent?.displayName,
+                                      ),
                                 ),
                               );
                             },
                             child: Column(
                               children: [
                                 Text(
-                                  "4.7",
+                                  _agent?.rating != null
+                                      ? removeTrailingZeros(_agent!.rating)
+                                      : "--",
                                   style: AppTextStyleSU.regular18(
                                     AppColors.primaryText,
                                   ),
@@ -777,6 +866,12 @@ class _OfferReservationViewState extends State<OfferReservationView> {
   }
 
   Future<void> _openChatWithAgent() async {
+    final agentId = _resolvedAgentId;
+    if (agentId == null || agentId.isEmpty) {
+      ShowAppMessage.showToast('Agent unavailable', type: ToastType.error);
+      return;
+    }
+
     final chatState = context.read<ChatCubit>().state;
     if (!chatState.isConnected || chatState.client == null) {
       ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
@@ -792,7 +887,7 @@ class _OfferReservationViewState extends State<OfferReservationView> {
 
     try {
       final channelResponse = await ChatService.getOrCreateOneToOneChannel(
-        otherUserId: "41be36a9-4faf-497f-a219-a89e0a78b9d7", // markAgent.id,
+        otherUserId: agentId,
         otherUserType: 'user',
       );
 

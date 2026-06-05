@@ -232,11 +232,13 @@ class PersonalInformationAdultsCubit
 class PersonalInformationAdultsView extends StatelessWidget {
   final bool isFromAddAdult;
   final bool hasNoIncome;
+  final String? tenantId;
 
   const PersonalInformationAdultsView({
     super.key,
     this.isFromAddAdult = false,
     this.hasNoIncome = false,
+    this.tenantId,
   });
 
   @override
@@ -249,6 +251,7 @@ class PersonalInformationAdultsView extends StatelessWidget {
         body: PersonalInformationAdultsForm(
           isFromAddAdult: isFromAddAdult,
           hasNoIncome: hasNoIncome,
+          tenantId: tenantId,
         ),
       ),
     );
@@ -258,11 +261,13 @@ class PersonalInformationAdultsView extends StatelessWidget {
 class PersonalInformationAdultsForm extends StatefulWidget {
   final bool isFromAddAdult;
   final bool hasNoIncome;
+  final String? tenantId;
 
   const PersonalInformationAdultsForm({
     super.key,
     required this.isFromAddAdult,
     this.hasNoIncome = false,
+    this.tenantId,
   });
 
   @override
@@ -796,6 +801,7 @@ class _PersonalInformationAdultsFormState
 
       final response = await AccountDetailsService.postAccountInfo({
         'type': 'PERSONAL_INFORMATION',
+        if (widget.tenantId != null) 'tenant_id': widget.tenantId,
         'data': data,
       }, isShowMessage: false);
       return response?['success'] == true;

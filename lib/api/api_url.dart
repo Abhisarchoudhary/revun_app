@@ -165,6 +165,20 @@ class ApiUrl {
   static String get reserveUrl => '/my-stays/reserve';
   static String get addOccupantUrl => '/my-stays/add-occupant';
 
+  /// List the current tenant's reservations / offers (My Stays → Offers tab).
+  static String get reservesUrl => '/my-stays/reserves';
+
+  /// -------------------------  My Stays / Document signing -------------------------
+  /// List the documents the current user still needs to sign (home/inbox).
+  static String get documentsForSigningUrl => '/my-stays/documents/for-signing';
+
+  /// All signers (and their status) for a single document.
+  static String documentAllSignaturesUrl(String documentId) =>
+      '/my-stays/documents/$documentId/all-signatures';
+
+  /// Submit the current user's signature for a document.
+  static String get signMyStaysDocumentUrl => '/my-stays/documents/sign';
+
   /// -------------------------  Users (agents search / listing) -------------------------
   static String get usersUrl => '/users';
 }

@@ -151,7 +151,7 @@ class N11FormView extends StatelessWidget {
         builder: (_) => SignatureScreen(
           submitText: "Submit",
           showSteps: false,
-          onSubmit: (_) => _popToCurrentStay(context),
+          onSubmit: (_, __) => _popToCurrentStay(context),
         ),
       ),
     );

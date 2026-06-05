@@ -119,6 +119,7 @@ class _OfferInformationState extends State<OfferInformation> {
                                                         onSubmit:
                                                             (
                                                               String signature,
+                                                              String signatureType,
                                                             ) {},
                                                       ),
                                                 ),
@@ -166,7 +167,7 @@ class _OfferInformationState extends State<OfferInformation> {
                                           builder:
                                               (ctx) => SignatureScreen(
                                                 submitText: "Done",
-                                                onSubmit: (String signature) {},
+                                                onSubmit: (String signature, String signatureType) {},
                                               ),
                                         ),
                                       ),

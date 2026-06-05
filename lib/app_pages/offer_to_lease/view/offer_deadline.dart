@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
-import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -56,15 +55,18 @@ class _OfferDeadlineState extends State<OfferDeadline> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButtonContainer(
-            onPressed: () async {
-              // Submit the accumulated offer to /my-stays/reserve.
-              AppDialogLoader.show();
-              final success = await context.read<ReserveCubit>().submit();
-              await AppDialogLoader.hide();
-
-              if (success) {
-                NavigationService.navigateTo(AppRoutes.inviteTenantView);
-              }
+            onPressed: () {
+              // Combine the picked date + time into a single deadline and
+              // store it so it's sent with the reserve payload.
+              final deadline = DateTime(
+                selectedDate.year,
+                selectedDate.month,
+                selectedDate.day,
+                selectedTime.hour,
+                selectedTime.minute,
+              );
+              context.read<ReserveCubit>().setOfferDeadline(deadline);
+              NavigationService.navigateTo(AppRoutes.inviteTenantView);
             },
             text: "Continue",
             height: 50.h,

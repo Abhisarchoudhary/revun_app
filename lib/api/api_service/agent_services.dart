@@ -31,4 +31,22 @@ class AgentServices {
     }
     return null;
   }
+
+  /// Fetch a single agent's details by [agentId].
+  ///
+  /// The backend exposes no "get user by id" endpoint, so this lists the
+  /// leasing agents and matches client-side (mirrors the web app's
+  /// `data.find(u => u.id === agentId)`).
+  static Future<AgentItem?> getAgentById(
+    String agentId, {
+    String role = 'LEASING_AGENT',
+  }) async {
+    if (agentId.isEmpty) return null;
+    final response = await searchAgents(role: role, pageSize: 100);
+    if (response == null) return null;
+    for (final agent in response.agents) {
+      if (agent.id == agentId) return agent;
+    }
+    return null;
+  }
 }

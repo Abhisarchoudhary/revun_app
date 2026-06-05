@@ -1,12 +1,16 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/pages/signature/signature_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/lease_agreement_details.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/document_sign_cubit.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/document_sign_state.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/models/my_stays/document_signatures.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -21,11 +25,23 @@ class OfferToLeaseView extends StatefulWidget {
   final bool directlyOpenOfferDetail;
   final String offerStatus;
 
+  /// Document-signing context. When [documentId] or [propertyId] is provided,
+  /// the screen talks to the real `/my-stays/documents/*` APIs (loads signers,
+  /// submits the signature). When both are null it keeps the legacy demo flow.
+  final String? documentId;
+  final String? propertyId;
+  final String documentType; // OFFER_TO_LEASE | LEASE_AGREEMENT
+
   const OfferToLeaseView({
     this.directlyOpenOfferDetail = false,
     this.offerStatus = "Pending",
+    this.documentId,
+    this.propertyId,
+    this.documentType = "OFFER_TO_LEASE",
     super.key,
   });
+
+  bool get _useApi => documentId != null || propertyId != null;
 
   @override
   State<OfferToLeaseView> createState() => _OfferToLeaseViewState();
@@ -33,154 +49,279 @@ class OfferToLeaseView extends StatefulWidget {
 
 class _OfferToLeaseViewState extends State<OfferToLeaseView> {
   final ValueNotifier<bool> _isExpanded = ValueNotifier<bool>(false);
+  late final DocumentSignCubit _cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = DocumentSignCubit();
+    if (widget._useApi) {
+      _cubit.load(
+        documentId: widget.documentId,
+        propertyId: widget.propertyId,
+        documentType: widget.documentType,
+      );
+    }
+  }
 
   @override
   void dispose() {
     _isExpanded.dispose();
+    _cubit.close();
     super.dispose();
+  }
+
+  /// Legacy demo navigation, preserved for callers that don't pass a document.
+  void _handleDemoNavigation() {
+    if (widget.directlyOpenOfferDetail) {
+      Navigator.pushAndRemoveUntil(
+        context,
+        OfferReservationView.route(
+          Offer(
+            id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+            createdAt: DateTime.parse("2026-01-16T13:06:41.298Z"),
+            moveInDate: DateTime.parse("2026-01-16T13:06:41.298Z"),
+            expiresIn: "",
+            status: widget.offerStatus,
+            agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+            propertyId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+            offerAmount: 1650,
+            property: Property(
+              id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
+              name: "422 Cherry Street, Toronto, ON M5A 4T3",
+              address: "422 Cherry Street, Toronto, ON M5A 4T3",
+              latitude: "43.6494",
+              longitude: "-79.3551",
+              thumbnailImage:
+                  "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
+              city: "Toronto",
+              isTaskScheduled: false,
+            ),
+          ),
+        ),
+        (route) => route.settings.name == AppRoutes.bottomNavigationBarView,
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (ctx) => LeaseAgreementDetails()),
+      );
+    }
+  }
+
+  void _openSignaturePad() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SignatureScreen(
+          submitText: "Submit",
+          showSteps: false,
+          onSubmit: (String signature, String signatureType) async {
+            if (!widget._useApi) {
+              _handleDemoNavigation();
+              return;
+            }
+
+            final success = await _cubit.submitSignature(
+              signatureData: signature,
+              signatureType: signatureType,
+            );
+
+            if (!mounted) return;
+            if (success) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (ctx) => LeaseAgreementDetails()),
+              );
+            }
+          },
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppbar(
-        titleWidget: Text(
-          "Agreement to Lease",
-          style: AppTextStyleSU.semiBold16(AppColors.primaryText),
-        ),
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 16.0),
-          child: InkWell(
-            onTap: () {
-              Navigator.pop(context);
-            },
-            borderRadius: BorderRadius.circular(50),
-            child: SizedBox(
-              height: 40.h,
-              width: 40.w,
-              child: Center(
-                child: SvgIcon(
-                  assetPath: ImagePath.backThemeIcon,
-                  height: 40.h,
-                  width: 40.w,
+    return BlocProvider.value(
+      value: _cubit,
+      child: Scaffold(
+        appBar: CommonAppbar(
+          titleWidget: Text(
+            "Agreement to Lease",
+            style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+          ),
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 16.0),
+            child: InkWell(
+              onTap: () {
+                Navigator.pop(context);
+              },
+              borderRadius: BorderRadius.circular(50),
+              child: SizedBox(
+                height: 40.h,
+                width: 40.w,
+                child: Center(
+                  child: SvgIcon(
+                    assetPath: ImagePath.backThemeIcon,
+                    height: 40.h,
+                    width: 40.w,
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: ValueListenableBuilder<bool>(
-          valueListenable: _isExpanded,
-          builder: (context, isExpanded, _) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                24.verticalSpace,
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: "Review ",
-                        style: AppTextStyleSU.semiBold24(AppColors.primaryText),
-                      ),
-                      TextSpan(
-                        text: "Agreement to Lease",
-                        style: AppTextStyleSU.semiBold24(
-                          AppColors.newPrimaryColor,
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _isExpanded,
+            builder: (context, isExpanded, _) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  24.verticalSpace,
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: "Review ",
+                          style:
+                              AppTextStyleSU.semiBold24(AppColors.primaryText),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                24.verticalSpace,
-                if (isExpanded)
-                  Expanded(child: _buildPdfContainer(isExpanded))
-                else
-                  SizedBox(
-                    height: 536.h,
-                    child: _buildPdfContainer(isExpanded),
-                  ),
-              ],
-            );
-          },
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          left: 16.w,
-          right: 16.w,
-          bottom: 42.h,
-          top: 12.h,
-        ),
-        child: AppCommonButton(
-          backgroundColor: AppColors.newPrimaryColor,
-          borderColor: AppColors.newPrimaryColor,
-          text: 'Click to sign',
-          borderRadius: BorderRadius.circular(16.r),
-          width: double.infinity,
-          height: 50.h,
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder:
-                    (_) => SignatureScreen(
-                      submitText: "Submit",
-                      onSubmit: (String signature) {
-                        if (widget.directlyOpenOfferDetail) {
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            OfferReservationView.route(
-                              Offer(
-                                id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                                createdAt: DateTime.parse(
-                                  "2026-01-16T13:06:41.298Z",
-                                ),
-                                moveInDate: DateTime.parse(
-                                  "2026-01-16T13:06:41.298Z",
-                                ),
-                                expiresIn: "",
-                                status: widget.offerStatus,
-                                agentId: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                                propertyId:
-                                    "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                                offerAmount: 1650,
-                                property: Property(
-                                  id: "e0fb8cbb-b471-4c3b-8054-19f6c1c79bb2",
-                                  name:
-                                      "422 Cherry Street, Toronto, ON M5A 4T3",
-                                  address: "422 Cherry Street, Toronto, ON M5A 4T3",
-                                  latitude: "43.6494",
-                                  longitude: "-79.3551",
-                                  thumbnailImage:
-                                      "https://res.cloudinary.com/triconresidential/images/f_auto,q_auto/v1744060380/website_uploads/cherry-house-banner/cherry-house-banner.jpg",
-                                  city: "Toronto",
-                                  isTaskScheduled: false,
-                                ),
-                              ),
-                            ),
-                            (route) =>
-                                route.settings.name ==
-                                AppRoutes.bottomNavigationBarView,
-                          );
-                        } else {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (ctx) => LeaseAgreementDetails(),
-                            ),
-                          );
-                        }
-                      },
-                      showSteps: false,
+                        TextSpan(
+                          text: "Agreement to Lease",
+                          style: AppTextStyleSU.semiBold24(
+                            AppColors.newPrimaryColor,
+                          ),
+                        ),
+                      ],
                     ),
-              ),
-            );
-          },
+                  ),
+                  if (widget._useApi) _buildSignersSection(),
+                  24.verticalSpace,
+                  if (isExpanded)
+                    Expanded(child: _buildPdfContainer(isExpanded))
+                  else
+                    SizedBox(
+                      height: 536.h,
+                      child: _buildPdfContainer(isExpanded),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.only(
+            left: 16.w,
+            right: 16.w,
+            bottom: 42.h,
+            top: 12.h,
+          ),
+          child: BlocBuilder<DocumentSignCubit, DocumentSignState>(
+            builder: (context, state) {
+              return AppCommonButton(
+                backgroundColor: AppColors.newPrimaryColor,
+                borderColor: AppColors.newPrimaryColor,
+                text: 'Click to sign',
+                borderRadius: BorderRadius.circular(16.r),
+                width: double.infinity,
+                height: 50.h,
+                isLoading: state.isSubmitting,
+                onPressed: _openSignaturePad,
+              );
+            },
+          ),
         ),
       ),
+    );
+  }
+
+  /// Compact "who has signed" strip backed by Endpoint 2 (all-signatures).
+  Widget _buildSignersSection() {
+    return BlocBuilder<DocumentSignCubit, DocumentSignState>(
+      builder: (context, state) {
+        if (state.isLoading) {
+          return Padding(
+            padding: EdgeInsets.only(top: 16.h),
+            child: SizedBox(
+              height: 20.h,
+              width: 20.h,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: AppColors.newPrimaryColor,
+              ),
+            ),
+          );
+        }
+
+        final signatures = state.signatures;
+        if (signatures == null || signatures.signatures.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Padding(
+          padding: EdgeInsets.only(top: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "${signatures.signedCount} of ${signatures.totalSigners} signed",
+                style: AppTextStyleSU.regular14(AppColors.primaryText),
+              ),
+              12.verticalSpace,
+              SizedBox(
+                height: 56.h,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: signatures.signatures.length,
+                  separatorBuilder: (_, __) => 12.horizontalSpace,
+                  itemBuilder: (context, index) =>
+                      _buildSignerAvatar(signatures.signatures[index]),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildSignerAvatar(DocumentSigner signer) {
+    final hasPhoto =
+        signer.profilePhoto != null && signer.profilePhoto!.isNotEmpty;
+    return Stack(
+      children: [
+        CircleAvatar(
+          radius: 24.r,
+          backgroundColor: const Color(0xFFF3F4F6),
+          backgroundImage: hasPhoto ? NetworkImage(signer.profilePhoto!) : null,
+          child: hasPhoto
+              ? null
+              : Text(
+                  (signer.name?.isNotEmpty == true ? signer.name![0] : "?")
+                      .toUpperCase(),
+                  style: AppTextStyleSU.semiBold16(AppColors.primaryText),
+                ),
+        ),
+        if (signer.isSigned)
+          Positioned(
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: EdgeInsets.all(2.r),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.check_circle,
+                size: 16.r,
+                color: AppColors.newPrimaryColor,
+              ),
+            ),
+          ),
+      ],
     );
   }
 
