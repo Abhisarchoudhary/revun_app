@@ -33,6 +33,9 @@ class PreferencesKeys {
   static const String autoPayEnabled = 'autoPayEnabled';
 
   static const String preferredLanguage = 'preferredLanguage';
+
+  // Last move-in date chosen in Schedule Tour, persisted so it prefills next time.
+  static const String preferredMoveInDate = 'preferredMoveInDate';
 }
 
 class PreferencesManager {

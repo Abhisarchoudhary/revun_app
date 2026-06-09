@@ -546,23 +546,41 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
     double? longitude,
     String? pagetoken,
   }) async {
-    const int radius = 8000; // 10 kilometers
-    String url =
-        'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
-        // '?location=${latitude},${longitude}'
-        '?location=${latitude ?? state.propertyLocation.latitude},${longitude ?? state.propertyLocation.longitude}'
-        '&radius=$radius'
-        '&type=${ /*localInfoList[state.selectedIndex]['title'] == "Transit" ? "point_of_interest" : */ mapType.toLowerCase()}'
-        '&key=$googleApiKey';
-    if (pagetoken != null) url = '$url&pagetoken=$pagetoken';
-    // if (localInfoList[state.selectedIndex]['title'] == "Transit") url = '$url&keyword=${Uri.encodeComponent(localInfoList[state.selectedIndex]['searchText'])}';
+    const int radius = 8000; // 8 kilometers
+    final double lat = latitude ?? state.propertyLocation.latitude;
+    final double lng = longitude ?? state.propertyLocation.longitude;
+    // Google Places Nearby Search accepts only ONE `type` per request. The
+    // category searchText is pipe-joined (e.g. bus_station|train_station|
+    // subway_station|...), so previously only the first type matched and the
+    // rest (bus stops, train stations) never showed. Fetch each type
+    // separately and merge so all transit kinds appear everywhere.
+    final List<String> types = mapType
+        .toLowerCase()
+        .split('|')
+        .map((t) => t.trim())
+        .where((t) => t.isNotEmpty)
+        .toList();
     try {
-      Dio dio = Dio();
-      final response = await dio.get(url);
-      if (response.statusCode == 200) {
-        print("nextpage token ==> ${response.data['next_page_token']}");
-        final data = response.data['results'] as List;
-        final String? nextPageToken = response.data['next_page_token'];
+      final Dio dio = Dio();
+      final List data = [];
+      final Set<String> seenPlaceIds = {};
+      for (final type in types) {
+        String url =
+            'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
+            '?location=$lat,$lng'
+            '&radius=$radius'
+            '&type=$type'
+            '&key=$googleApiKey';
+        if (pagetoken != null) url = '$url&pagetoken=$pagetoken';
+        final response = await dio.get(url);
+        if (response.statusCode != 200) continue;
+        for (final result in (response.data['results'] as List? ?? [])) {
+          final String? placeId = result['place_id'];
+          if (placeId != null && !seenPlaceIds.add(placeId)) continue;
+          data.add(result);
+        }
+      }
+      {
         log("data--$data");
 
         Set<Marker> markers = {};
@@ -652,8 +670,6 @@ class PropertyDetailCubit extends Cubit<PropertyDetailState> {
         //     longitude: longitude
         //   );
         // }
-      } else {
-        print('Failed to fetch data: ${response.data}');
       }
     } catch (e) {
       print('Error fetching nearby stores: $e');

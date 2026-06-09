@@ -48,6 +48,12 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
   ScheduleTourCubit() : super(ScheduleTourState());
 
   void init(String propertyId) async {
+    // Reuse the move-in date saved on a previous visit, if any.
+    final String? savedMoveIn = PreferencesManager.getString(
+      PreferencesKeys.preferredMoveInDate,
+    );
+    final DateTime? savedMoveInDate =
+        savedMoveIn != null ? DateTime.tryParse(savedMoveIn) : null;
     emit(
       ScheduleTourState(
         propertyId: propertyId,
@@ -55,6 +61,7 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
         selectedTourType: null,
         selectedDate: null,
         selectedTimeSlot: null,
+        preferredMoveInDate: savedMoveInDate,
         availableCreditScores: creditScoreList,
         availableOccupations: occupationList,
         availableSourcesOfIncome: sourceOfIncomeOptions,
@@ -375,6 +382,11 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
       },
     )*/ .then((selectedDate) {
       if (selectedDate != null) {
+        // Persist locally so it prefills on the next visit until changed.
+        PreferencesManager.setString(
+          PreferencesKeys.preferredMoveInDate,
+          selectedDate.toIso8601String(),
+        );
         emit(state.copyWith(preferredMoveInDate: selectedDate));
       }
     });

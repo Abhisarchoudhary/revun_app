@@ -1031,30 +1031,43 @@ class MapCubit extends Cubit<MapState> {
     String? pagetoken,
   }) async {
     // clearDrawing();
-    const int radius = 8; // 50 kilometers
-    // double radius = await googleMapController.getZoomLevel(); // 50 kilometers
-    // if (radius < 8) {
-    //   radius = 50;
-    // }
-    String url =
-        'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
-        '?location=${state.currentLocation?.latitude},${state.currentLocation?.longitude}'
-        '&radius=${radius * 1000}'
-        // '&keyword=${mapType.toLowerCase()}'
-        // '&pagetoken=$pagetoken'
-        '&type=${mapType.toLowerCase()}'
-        '&key=$googleApiKey';
-    if (pagetoken != null) url = '$url&pagetoken=$pagetoken';
+    const int radius = 8; // 8 kilometers
+    // Bail early if the user left Local Info mode while this request was queued.
+    if (state.mapOptionSelection != 'Local Info' ||
+        state.mapOptionSelection == "") {
+      return;
+    }
+    // Google Places Nearby Search accepts only ONE `type` per request. The
+    // category searchText is pipe-joined (e.g. bus_station|train_station|
+    // subway_station|...), so previously only the first type matched and the
+    // rest (bus stops, train stations) never showed. Fetch each type
+    // separately and merge so all transit kinds appear everywhere.
+    final List<String> types = mapType
+        .toLowerCase()
+        .split('|')
+        .map((t) => t.trim())
+        .where((t) => t.isNotEmpty)
+        .toList();
     try {
-      Dio dio = Dio();
-      final response = await dio.get(url);
-      if (response.statusCode == 200) {
-        if (state.mapOptionSelection != 'Local Info' ||
-            state.mapOptionSelection == "") {
-          return;
+      final Dio dio = Dio();
+      final List data = [];
+      final Set<String> seenPlaceIds = {};
+      for (final type in types) {
+        final String url =
+            'https://maps.googleapis.com/maps/api/place/nearbysearch/json'
+            '?location=${state.currentLocation?.latitude},${state.currentLocation?.longitude}'
+            '&radius=${radius * 1000}'
+            '&type=$type'
+            '&key=$googleApiKey';
+        final response = await dio.get(url);
+        if (response.statusCode != 200) continue;
+        for (final result in (response.data['results'] as List? ?? [])) {
+          final String? placeId = result['place_id'];
+          if (placeId != null && !seenPlaceIds.add(placeId)) continue;
+          data.add(result);
         }
-        final List data = response.data['results'] as List;
-        final String? nextPageToken = response.data['next_page_token'];
+      }
+      {
 
         Set<Marker> markers = {};
         if (pagetoken != null) {
@@ -1112,23 +1125,6 @@ class MapCubit extends Cubit<MapState> {
               displayMarkers: markers,
               showNearBySheet: showNearBySheet,
             ),
-          );
-        }
-        if (pagetoken == null) {
-          await Future.delayed(Duration(seconds: 2));
-          print(
-            "state.mapOptionSelection ==> 2222 ${state.mapOptionSelection}",
-          );
-          if (state.mapOptionSelection != 'Local Info' ||
-              state.mapOptionSelection == "") {
-            return;
-          }
-          fetchNearbyStores(
-            mapType: mapType,
-            mapPinPath: mapPinPath,
-            googleMapController: googleMapController,
-            pagetoken: nextPageToken ?? '',
-            showNearBySheet: state.showNearBySheet,
           );
         }
       }

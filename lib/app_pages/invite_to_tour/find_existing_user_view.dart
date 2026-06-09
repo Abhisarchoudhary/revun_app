@@ -43,6 +43,25 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
   void _onSearch(String query) {
     _debounce?.cancel();
     final trimmed = query.trim();
+
+    // Phone input: hold off until the full number is entered, so we don't fire
+    // partial-number lookups on every digit.
+    if (_isPhoneInput(trimmed)) {
+      if (_nationalDigitCount(trimmed) < _fullPhoneLength) {
+        setState(() {
+          _hasSearched = false;
+          _searchResults = [];
+          _isSearching = false;
+        });
+        return;
+      }
+      _debounce = Timer(const Duration(milliseconds: 400), () {
+        _runSearch(trimmed);
+      });
+      return;
+    }
+
+    // Email (or other text) search.
     if (trimmed.length < 3) {
       setState(() {
         _hasSearched = trimmed.isNotEmpty;
@@ -54,6 +73,26 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
     _debounce = Timer(const Duration(milliseconds: 400), () {
       _runSearch(trimmed);
     });
+  }
+
+  // Canadian numbers are NANP: 10 national digits (3-digit area code + 7).
+  static const int _fullPhoneLength = 10;
+
+  // Treat input as a phone number when it has no letters and no '@'.
+  bool _isPhoneInput(String value) {
+    if (value.isEmpty) return false;
+    return !RegExp(r'[a-zA-Z@]').hasMatch(value);
+  }
+
+  // Count national digits, dropping an optional NANP country code. A leading 1
+  // is always the country code since NANP area codes start 2-9, so stripping it
+  // keeps partial numbers like "1 416 555 123" from counting as complete.
+  int _nationalDigitCount(String value) {
+    var digits = value.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('1')) {
+      digits = digits.substring(1);
+    }
+    return digits.length;
   }
 
   Future<void> _runSearch(String query) async {
@@ -202,9 +241,8 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
               name: tenant.displayName,
               imageUrl: tenant.profilePhoto,
               isVerified: tenant.isVerified,
-              onInviteTap: _invitingTenantId == null
-                  ? () => _onInviteTap(tenant)
-                  : null,
+              onInviteTap:
+                  _invitingTenantId == null ? () => _onInviteTap(tenant) : null,
             ),
           );
         }),
