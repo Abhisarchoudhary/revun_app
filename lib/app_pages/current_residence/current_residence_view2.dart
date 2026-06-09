@@ -162,15 +162,17 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
       return false;
     }
 
-    // Check if all required fields are filled and valid
-    bool firstNameValid = firstNameController.text.trim().isNotEmpty;
-    bool lastNameValid = lastNameController.text.trim().isNotEmpty;
-    bool emailValid =
-        emailController.text.trim().isNotEmpty && !state.showEmailError;
-    bool phoneValid =
-        phoneController.text.trim().isNotEmpty && !state.showPhoneError;
+    // First name is mandatory; at least one of email/phone is mandatory (not
+    // both). Last name is optional. Any provided contact must be valid.
+    final hasFirstName = firstNameController.text.trim().isNotEmpty;
+    final hasEmail = emailController.text.trim().isNotEmpty;
+    final hasPhone = phoneController.text.trim().isNotEmpty;
 
-    final isValid = firstNameValid && lastNameValid && emailValid && phoneValid;
+    final isValid =
+        hasFirstName &&
+        (hasEmail || hasPhone) &&
+        (!hasEmail || !state.showEmailError) &&
+        (!hasPhone || !state.showPhoneError);
 
     return isValid;
   }
@@ -268,8 +270,15 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   state.firstNameError!.isError,
                               controller: firstNameController,
                               focusNode: firstNameFocusNode,
-                              labelText: "Landlord first name",
-                              labelTextSize: 16.sp,
+                              // Figma label spec: Helvetica 400, 16px,
+                              // text-secondary (#6E7787). Use labelWidget so the
+                              // color matches the phone/email labels.
+                              labelWidget: Text(
+                                "Landlord first name",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.textSecondary,
+                                ),
+                              ),
                               textInputAction: TextInputAction.next,
                               onChanged: (value) {
                                 context
@@ -288,8 +297,14 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   state.lastNameError!.isError,
                               controller: lastNameController,
                               focusNode: lastNameFocusNode,
-                              labelText: "Landlord last name",
-                              labelTextSize: 16.sp,
+                              // Figma label spec: Helvetica 400, 16px,
+                              // text-secondary (#6E7787).
+                              labelWidget: Text(
+                                "Landlord last name",
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.textSecondary,
+                                ),
+                              ),
                               textInputAction: TextInputAction.next,
                               onChanged: (value) {
                                 context
@@ -315,7 +330,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   TextSpan(
                                     text: "Landlord's phone number",
                                     style: AppTextStyleSU.regular16(
-                                      AppColors.subTextColor2,
+                                      AppColors.textSecondary,
                                     ),
                                   ),
                                   TextSpan(
@@ -423,7 +438,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                     TextSpan(
                                       text: "Landlord's email",
                                       style: AppTextStyleSU.regular16(
-                                        AppColors.subTextColor2,
+                                        AppColors.textSecondary,
                                       ),
                                     ),
                                     TextSpan(

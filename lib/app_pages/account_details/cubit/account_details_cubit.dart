@@ -175,8 +175,15 @@ class AccountDetailsCubit extends Cubit<AccountDetailsState> {
   }
 
   void onCurrentResidenceTap() {
-    // NavigationService.navigateTo(AppRoutes.currentResidenceView1);
-    NavigationService.navigateTo(AppRoutes.propertyStepOne);
+    // If the user already saved an address, show the summary (address + map +
+    // "Update address") so they can edit instead of redoing the whole flow.
+    final residence = getCurrentResidence();
+    final hasAddress = residence?.addressLine1?.isNotEmpty == true;
+    if (hasAddress) {
+      NavigationService.navigateTo(AppRoutes.currentResidenceSummary);
+    } else {
+      NavigationService.navigateTo(AppRoutes.propertyStepOne);
+    }
   }
 
   void onSourceOfIncomeTap() {

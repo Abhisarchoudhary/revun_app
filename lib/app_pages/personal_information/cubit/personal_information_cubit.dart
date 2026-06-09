@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
 import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/models/account_details/personal_information_step2_model.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
@@ -356,17 +358,59 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
     // Set loading state to true
     emit(state.copyWith(isLoading: true));
 
+    // Detect whether the name changed BEFORE saving — saving refreshes the
+    // cached account data, after which the "original" name would already match
+    // the new values. If the name changed, identity verification must run.
+    final nameChanged = _isNameChanged(context);
+
     // First save the data via API
-    _savePersonalInformationStep1(context).then((_) {
+    _savePersonalInformationStep1(context).then((_) async {
       // Set loading state to false
       emit(state.copyWith(isLoading: false));
 
+      // If the user changed their name, kick off identity verification
+      // (SingleKey/Persona) before continuing to the next step.
+      if (nameChanged && context.mounted) {
+        await _startNameVerification(context);
+      }
+
+      if (!context.mounted) return;
       // Navigate to next step after API call
       NavigationService.navigateTo(
         AppRoutes.personalInformationView2,
         arguments: showStepIndicator,
       );
     });
+  }
+
+  /// Returns true when the entered name differs from the name currently saved
+  /// on the account (first / middle / last). Email and phone are intentionally
+  /// excluded — those can only be changed from Account Settings.
+  bool _isNameChanged(BuildContext context) {
+    final saved = context.read<AccountDetailsCubit>().getPersonalInformation();
+    String norm(String? v) => (v ?? '').trim();
+    return norm(state.firstName) != norm(saved?.firstName) ||
+        norm(state.middleName) != norm(saved?.middleName) ||
+        norm(state.surname) != norm(saved?.surName);
+  }
+
+  /// Starts a SingleKey screening and opens the returned tenant form URL in an
+  /// in-app WebView so the user can complete identity verification.
+  Future<void> _startNameVerification(BuildContext context) async {
+    final response = await SingleKeyService.startScreening();
+    final formUrl = response?.data?.tenantFormUrl;
+    if (formUrl != null && formUrl.isNotEmpty && context.mounted) {
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder:
+              (_) => ScreeningWebViewPage(
+                url: formUrl,
+                title: 'Identity Verification',
+                pollForCompletion: true,
+              ),
+        ),
+      );
+    }
   }
 
   /// Set loading state
@@ -462,8 +506,8 @@ class PersonalInformationCubit extends Cubit<PersonalInformationState> {
         state.email != null &&
         state.email!.isNotEmpty &&
         isValidEmail(state.email!) &&
-        state.countryCode != null &&
-        state.countryCode!.isNotEmpty &&
+        state.phone != null &&
+        state.phone!.isNotEmpty &&
         constants.isValidPhoneNumber(state.phone!);
   }
 

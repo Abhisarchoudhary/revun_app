@@ -211,12 +211,19 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
 
   Future<File?> _compressVideo(File file) async {
     try {
+      // Don't kick off a second compression while one is already running —
+      // concurrent VideoCompress jobs can crash the native MediaCodec layer.
+      if (VideoCompress.isCompressing) {
+        log("Compression already in progress, uploading original file");
+        return file;
+      }
       final info = await VideoCompress.compressVideo(
         file.path,
         quality: VideoQuality.MediumQuality,
         deleteOrigin: false,
       );
-      return info?.file;
+      // Fall back to the original file if compression yields nothing.
+      return info?.file ?? file;
     } catch (e) {
       log("Compression error: $e");
       return file;

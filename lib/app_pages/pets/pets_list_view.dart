@@ -455,9 +455,10 @@ class _PetListViewState extends State<PetListView> {
                       onPressed: () {
                         context.read<PetsCubit>().clearPetFormForNewEntry();
                         context.read<PetsCubit>().selectHavePets(HavePets.yes);
-                        NavigationService.navigateToReplacement(
-                          AppRoutes.petsView,
-                        );
+                        // Push (not replace) so that after saving the new pet
+                        // (onNextStep pops twice) the user lands back on this
+                        // list instead of overshooting to Account Details.
+                        NavigationService.navigateTo(AppRoutes.petsView);
                       },
                       borderRadius: BorderRadius.circular(16.r),
                       text: 'Additional Pet',

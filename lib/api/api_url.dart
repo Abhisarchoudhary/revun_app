@@ -161,6 +161,11 @@ class ApiUrl {
   /// -------------------------  Tenants (search) -------------------------
   static String get tenantsUrl => '/tenants';
 
+  /// -------------------------  SingleKey Screening -------------------------
+  static String get screeningStartUrl => '/singlekey/screening/start';
+  static String get screeningsListUrl => '/singlekey/screenings';
+  static String screeningReportUrl(String screeningId) =>
+      '/singlekey/screening/$screeningId/report-url';
   /// -------------------------  My Stays / Reserve -------------------------
   static String get reserveUrl => '/my-stays/reserve';
   static String get addOccupantUrl => '/my-stays/add-occupant';

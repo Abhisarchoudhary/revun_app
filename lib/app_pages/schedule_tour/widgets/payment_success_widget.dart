@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
 import 'package:revun/routes/app_pages.dart';
-import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:revun/utils/image_path.dart';
 
 class PaymentSuccessWidget extends StatefulWidget {
   final Map<String, dynamic>? arguments;
@@ -15,23 +15,50 @@ class PaymentSuccessWidget extends StatefulWidget {
 }
 
 class _PaymentSuccessWidgetState extends State<PaymentSuccessWidget> {
+  @override
   void initState() {
     super.initState();
-    print("widget.LLLL ==> ${widget.arguments?['isRoommate']}");
+    _startScreeningFlow();
+  }
+
+  /// After the dummy payment succeeds we kick off the SingleKey screening,
+  /// then open the returned `tenant_form_url` in an in-app WebView. Once the
+  /// user closes the form we continue the original navigation flow.
+  Future<void> _startScreeningFlow() async {
+    // Let the success state stay visible briefly.
+    await Future.delayed(const Duration(seconds: 2));
+    if (!mounted) return;
+
+    final response = await SingleKeyService.startScreening();
+    if (!mounted) return;
+
+    final formUrl = response?.data?.tenantFormUrl;
+    if (formUrl != null && formUrl.isNotEmpty) {
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => ScreeningWebViewPage(
+            url: formUrl,
+            pollForCompletion: true,
+          ),
+        ),
+      );
+      if (!mounted) return;
+    }
+
+    _continueFlow();
+  }
+
+  void _continueFlow() {
     if (widget.arguments?['isRoommate'] == true) {
-      Future.delayed(const Duration(seconds: 3), () {
-        Navigator.pop(context);
-        Navigator.pop(context);
-        Navigator.pop(context);
-        Navigator.of(context).pushNamed(AppRoutes.roommateSourceOfIncomeView);
-      });
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Navigator.pop(context);
+      Navigator.of(context).pushNamed(AppRoutes.roommateSourceOfIncomeView);
     } else {
-      Future.delayed(const Duration(seconds: 3), () {
-        Navigator.pop(context, true);
-        Navigator.pop(context, true);
-        Navigator.pop(context,true);
-        // context.read<ScheduleTourCubit>().continueToNextStep3(false);
-      });
+      Navigator.pop(context, true);
+      Navigator.pop(context, true);
+      Navigator.pop(context, true);
+      // context.read<ScheduleTourCubit>().continueToNextStep3(false);
     }
   }
 

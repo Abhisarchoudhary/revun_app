@@ -761,17 +761,22 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
         if (state.employer == null || state.employer!.isEmpty) {
           isValid = false;
         }
+        // Manager name is mandatory.
         if (state.manager == null || state.manager!.isEmpty) {
           isValid = false;
         }
-        if (state.email == null ||
-            state.email!.isEmpty ||
-            state.isEmailValid != true) {
+        // At least one of manager email / phone is mandatory (not both). Any
+        // provided contact must be valid.
+        final hasManagerEmail = state.email != null && state.email!.isNotEmpty;
+        final hasManagerPhone =
+            state.phoneNumber != null && state.phoneNumber!.isNotEmpty;
+        if (!hasManagerEmail && !hasManagerPhone) {
           isValid = false;
         }
-        if (state.phoneNumber == null ||
-            state.phoneNumber!.isEmpty ||
-            state.isPhoneButtonEnabled != true) {
+        if (hasManagerEmail && state.isEmailValid != true) {
+          isValid = false;
+        }
+        if (hasManagerPhone && state.isPhoneButtonEnabled != true) {
           isValid = false;
         }
         break;

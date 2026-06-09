@@ -446,7 +446,12 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         (state.isLoading == true)
                             ? LoadingIndicator()
                             : Text(
-                              'Next',
+                              // Employed users continue to step 3 (additional
+                              // info); all other income types finish here.
+                              state.sourceOfIncomeType ==
+                                      SourceOfIncomeType.employed
+                                  ? 'Next'
+                                  : 'Save',
                               style: AppTextStyleSU.semiBold16(
                                 context
                                         .read<SourceOfIncomeCubit>()
