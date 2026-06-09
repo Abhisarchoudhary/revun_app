@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -48,12 +51,109 @@ class DocumentsView extends StatefulWidget {
 
 class _DocumentsViewState extends State<DocumentsView> {
   bool _isLoading = true;
-  bool _hasCreditReport = false;
+
+  /// SingleKey screening polling state.
+  Timer? _screeningPollTimer;
+  bool _screeningComplete = false;
+  String? _reportUrl;
+  String? _pdfReportUrl;
+
+  /// tenant_form_url of a PENDING screening (form not finished yet).
+  String? _pendingFormUrl;
+
+  static const _screeningPollInterval = Duration(seconds: 5);
 
   @override
   void initState() {
     super.initState();
     _initializeDocuments();
+    _checkScreeningStatus();
+  }
+
+  @override
+  void dispose() {
+    _screeningPollTimer?.cancel();
+    super.dispose();
+  }
+
+  /// After payment we continuously poll the screenings list until a COMPLETE
+  /// BACKGROUND_CHECK with an HTML report appears. Until then the screening is
+  /// treated as pending (tapping Credit Report shows the generating dialog);
+  /// once complete, tapping opens the report in a new page.
+  void _startScreeningPolling() {
+    _screeningPollTimer?.cancel();
+
+    _screeningPollTimer = Timer.periodic(
+      _screeningPollInterval,
+      (_) => _checkScreeningStatus(),
+    );
+  }
+
+  Future<void> _checkScreeningStatus() async {
+    print("Polling screenings list for status...");
+    final response = await SingleKeyService.getScreenings();
+    if (!mounted) return;
+
+    final completed = response?.completedWithReport;
+    if (completed != null) {
+      _screeningPollTimer?.cancel();
+      _screeningPollTimer = null;
+      setState(() {
+        _screeningComplete = true;
+        _reportUrl = completed.reportData?.htmlReportUrl;
+        _pdfReportUrl = completed.reportData?.reportUrl;
+        _pendingFormUrl = null;
+      });
+      return;
+    }
+
+    // Not complete yet — remember the pending screening's form url (if any)
+    // so the user can resume it from the Credit Report tab.
+    setState(() => _pendingFormUrl = response?.pendingWithForm?.tenantFormUrl);
+  }
+
+  /// Decides what the Credit Report tab does based on the current screening:
+  /// - COMPLETE  → open the report page.
+  /// - PENDING   → reopen the screening form (tenant_form_url) in a WebView,
+  ///               which auto-closes once the screening completes.
+  /// - otherwise → "report is generating" dialog.
+  Future<void> _openCreditReportOrPending() async {
+    final reportUrl = _reportUrl;
+    if (_screeningComplete && reportUrl != null && reportUrl.isNotEmpty) {
+      NavigationService.navigateTo(
+        AppRoutes.creditReportDetailPage,
+        arguments: {
+          "htmlReportUrl": reportUrl,
+          "reportUrl": _pdfReportUrl,
+        },
+      );
+      return;
+    }
+
+    final formUrl = _pendingFormUrl;
+    if (formUrl != null && formUrl.isNotEmpty) {
+      final completed = await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => ScreeningWebViewPage(
+            url: formUrl,
+            pollForCompletion: true,
+          ),
+        ),
+      );
+      if (!mounted) return;
+      // Form finished → refresh and open the report if it's ready.
+      if (completed == true) {
+        await _checkScreeningStatus();
+        if (mounted) _openCreditReportOrPending();
+      }
+      return;
+    }
+
+    CreditGeneratingDialog.show(
+      context,
+      showunderline: false,
+      onDonePressed: () {},
+    );
   }
 
   Future<void> _initializeDocuments() async {
@@ -188,12 +288,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                                   : DocumentStatus.required,
                           title: "Credit Report",
                           onTileTap: () async {
-                            if (_hasCreditReport) {
-                              NavigationService.navigateTo(
-                                AppRoutes.creditReportDetailPage,
-                              );
+                            // A screening already exists (from the init poll):
+                            // COMPLETE → open the report, PENDING → reopen the
+                            // screening form (tenant_form_url) in a WebView.
+                            if (_screeningComplete ||
+                                (_pendingFormUrl != null &&
+                                    _pendingFormUrl!.isNotEmpty)) {
+                              _openCreditReportOrPending();
                               return;
                             }
+                            // No screening yet → run the payment / screening
+                            // flow. Its form WebView auto-closes once complete.
                             final result = await NavigationService.navigateTo(
                               AppRoutes.creditReportWidget,
                               arguments: {
@@ -202,17 +307,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                               },
                             );
                             if (result == true && mounted) {
-                              setState(() => _hasCreditReport = true);
-                              CreditGeneratingDialog.show(
-                                showunderline: false,
-                                context,
-
-                                onDonePressed: () {
-                                  NavigationService.navigateTo(
-                                    AppRoutes.creditReportDetailPage,
-                                  );
-                                },
-                              );
+                              // After the form, poll until the report is ready
+                              // and show the current state.
+                              _checkScreeningStatus();
+                              _startScreeningPolling();
+                              _openCreditReportOrPending();
                             }
                           },
                           onIconTap: () {},

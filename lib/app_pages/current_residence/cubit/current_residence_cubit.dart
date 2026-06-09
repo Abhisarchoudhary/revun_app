@@ -745,27 +745,31 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
     ErrorMessage? phoneNumberError;
     ErrorMessage? emailError;
 
+    final hasEmail = state.email != null && state.email!.isNotEmpty;
+    final hasPhone = state.phoneNumber != null && state.phoneNumber!.isNotEmpty;
+
+    // First name is mandatory.
     if (state.firstName == null || state.firstName!.isEmpty) {
       firstNameError = ErrorMessage(true, 'First name is required');
     } else {
       firstNameError = null;
     }
-    if (state.lastName == null || state.lastName!.isEmpty) {
-      lastNameError = ErrorMessage(true, 'Last name is required');
+
+    // Last name is optional.
+    lastNameError = null;
+
+    // At least one of email / phone is required (not both). Validate whichever
+    // contact the user provided.
+    if (!hasEmail && !hasPhone) {
+      emailError = ErrorMessage(true, 'Enter an email or phone number');
+      phoneNumberError = ErrorMessage(true, 'Enter an email or phone number');
     } else {
-      lastNameError = null;
-    }
-    if (state.phoneNumber == null || state.phoneNumber!.isEmpty) {
-      phoneNumberError = ErrorMessage(true, 'Phone number is required');
-    } else {
+      if (hasEmail && !isValidEmail(state.email!)) {
+        emailError = ErrorMessage(true, 'Email is invalid');
+      } else {
+        emailError = null;
+      }
       phoneNumberError = null;
-    }
-    if (state.email == null || state.email!.isEmpty) {
-      emailError = ErrorMessage(true, 'Email is required');
-    } else if (!isValidEmail(state.email!)) {
-      emailError = ErrorMessage(true, 'Email is invalid');
-    } else {
-      emailError = null;
     }
 
     emit(
@@ -779,16 +783,15 @@ class CurrentResidenceCubit extends Cubit<CurrentResidenceState> {
   }
 
   bool get isForm2Valid {
-    return state.firstName != null &&
-        state.firstName!.isNotEmpty &&
-        state.lastName != null &&
-        state.lastName!.isNotEmpty &&
-        state.phoneNumber != null &&
-        state.phoneNumber!.isNotEmpty &&
-        !state.showPhoneError &&
-        state.email != null &&
-        state.email!.isNotEmpty &&
-        !state.showEmailError;
+    final hasFirstName = state.firstName != null && state.firstName!.isNotEmpty;
+    final hasEmail = state.email != null && state.email!.isNotEmpty;
+    final hasPhone = state.phoneNumber != null && state.phoneNumber!.isNotEmpty;
+    // First name is mandatory; at least one of email/phone is mandatory (not
+    // both). Last name is optional. Any provided contact must be valid.
+    return hasFirstName &&
+        (hasEmail || hasPhone) &&
+        (!hasEmail || !state.showEmailError) &&
+        (!hasPhone || !state.showPhoneError);
   }
 
   // Add show/clear error methods like References page

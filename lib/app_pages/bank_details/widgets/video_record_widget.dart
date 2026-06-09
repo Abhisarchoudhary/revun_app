@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:camera/camera.dart';
@@ -21,6 +22,12 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
   CameraController? _controller;
   List<CameraDescription>? cameras;
   bool _isRecording = false;
+
+  // Cap the recording so the file stays small (the UI asks for < 1 minute).
+  // Large/long videos were the likely cause of the decode/out-of-memory crash
+  // during compression & upload.
+  static const Duration _maxRecordingDuration = Duration(seconds: 60);
+  Timer? _recordTimer;
 
   @override
   void initState() {
@@ -53,6 +60,13 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
       setState(() {
         _isRecording = true;
       });
+      // Auto-stop at the max duration to bound the file size.
+      _recordTimer?.cancel();
+      _recordTimer = Timer(_maxRecordingDuration, () {
+        if (mounted && _isRecording) {
+          _stopRecording();
+        }
+      });
     } catch (e) {
       print('Error starting video recording: $e');
     }
@@ -60,6 +74,9 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
 
   Future<void> _stopRecording() async {
     if (_controller == null || !_controller!.value.isRecordingVideo) return;
+
+    _recordTimer?.cancel();
+    _recordTimer = null;
 
     try {
       final XFile videoFile = await _controller!.stopVideoRecording();
@@ -76,6 +93,7 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
 
   @override
   void dispose() {
+    _recordTimer?.cancel();
     _controller?.dispose();
     super.dispose();
   }
@@ -116,6 +134,7 @@ class _VideoRecordWidgetState extends State<VideoRecordWidget> {
                         // Pick an image.
                         final XFile? video = await picker.pickVideo(
                           source: ImageSource.gallery,
+                          maxDuration: _maxRecordingDuration,
                         );
                         if (video != null) {
                           // Validate file extension

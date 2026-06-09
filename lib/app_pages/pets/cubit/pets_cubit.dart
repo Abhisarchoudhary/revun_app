@@ -539,6 +539,43 @@ class PetsCubit extends Cubit<PetsState> {
     }
   }
 
+  /// Persists a "No pets" selection (has_pet: false) and exits the flow.
+  /// Without this the "No" choice was never saved — the user just popped back.
+  Future<void> onNoPets(BuildContext context) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+
+      final Map<String, dynamic> requestData = {
+        'type': 'PETS',
+        'data': [
+          {'has_pet': false},
+        ],
+      };
+      log("Saving no-pets: $requestData");
+
+      final response = await _apiService.post(
+        '/account-information',
+        data: requestData,
+      );
+
+      final success = response != null && response['success'] == true;
+      if (success) {
+        if (context.mounted) {
+          context.read<AccountDetailsCubit>().fetchAccountInformation();
+          Navigator.of(context).pop();
+        }
+      } else if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Failed to save. Please try again.")),
+        );
+      }
+    } catch (e) {
+      log("Error saving no-pets: $e");
+    } finally {
+      emit(state.copyWith(isLoading: false));
+    }
+  }
+
   void addAdditionalPet() {
     if (state.havePets == HavePets.yes) {
       Pet newPet = Pet(
