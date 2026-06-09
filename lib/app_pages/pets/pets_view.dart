@@ -367,7 +367,8 @@ class _PetsViewState extends State<PetsView> {
                               AppRoutes.petsPhotoView,
                             );
                           } else {
-                            Navigator.of(context).pop();
+                            // "No pets" — persist the selection before exiting.
+                            context.read<PetsCubit>().onNoPets(context);
                           }
                         } else {
                           context.read<PetsCubit>().checkFormValidation();

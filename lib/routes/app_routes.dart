@@ -45,6 +45,7 @@ abstract class AppRoutes {
   static const currentResidenceView1 = '/current_residence_view1';
   static const currentResidenceView2 = '/current_residence_view2';
   static const currentResidenceView3 = '/current_residence_view3';
+  static const currentResidenceSummary = '/current_residence_summary';
   static const vehiclesView = '/vehicles_view';
   static const vehiclesViewList = '/vehicles_view_list';
   static const petsView = '/pets_view';

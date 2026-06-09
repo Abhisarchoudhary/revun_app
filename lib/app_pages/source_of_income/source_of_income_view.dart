@@ -291,6 +291,7 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
             hasIncomes && state.sourceOfIncomeType == null && !_showForm;
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: _buildAppBar(isShowingSummary),
           body: Stack(
             children: [
@@ -305,8 +306,8 @@ class _SourceOfIncomeViewState extends State<SourceOfIncomeView> {
                 Positioned(
                   left: 0,
                   right: 0,
-                  bottom: 0,
-                  child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  child: KeyboardToolbar(focusNodes: _activeFocusNodes, showSkip: false),
                 ),
             ],
           ),
@@ -652,6 +653,7 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: "Source of income",
 
@@ -701,8 +703,8 @@ class _SourceOfIncomeView2State extends State<SourceOfIncomeView2> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 0,
-              child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: _activeFocusNodes, showSkip: false),
             ),
         ],
       ),
@@ -751,6 +753,7 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         title: "Source of Income",
         leading: InkWell(
@@ -798,8 +801,8 @@ class _SourceOfIncomeView3State extends State<SourceOfIncomeView3> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 0,
-              child: KeyboardToolbar(focusNodes: _activeFocusNodes),
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+              child: KeyboardToolbar(focusNodes: _activeFocusNodes, showSkip: false),
             ),
         ],
       ),
