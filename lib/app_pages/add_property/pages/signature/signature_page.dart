@@ -17,7 +17,10 @@ import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
 
 class SignatureScreen extends StatefulWidget {
   final String submitText;
-  final Function(String) onSubmit;
+
+  /// Called with the captured signature (base64 PNG data URI) and the resolved
+  /// [signatureType] — either `"SIGNATURE"` or `"INITIALS"`.
+  final void Function(String signature, String signatureType) onSubmit;
   final bool showSteps;
 
   const SignatureScreen({
@@ -381,6 +384,9 @@ class _SignatureScreenState extends State<SignatureScreen> {
             height: 50.h,
             onPressed: () async {
               ui.Image? image;
+              // Resolved alongside the image so the API knows whether the user
+              // provided a full signature or just initials.
+              String signatureType = "SIGNATURE";
 
               // 1. Bottom drawing pad (primary)
               final bottomPaths = _signatureKey.currentState?.toPathList();
@@ -388,6 +394,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                 image = await _signatureKey.currentState?.toImage(
                   pixelRatio: 3.0,
                 );
+                signatureType = "SIGNATURE";
               }
 
               // 2. Signature option in top card
@@ -397,6 +404,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   image = await _signatureOptionKey.currentState?.toImage(
                     pixelRatio: 3.0,
                   );
+                  signatureType = "SIGNATURE";
                 }
               }
 
@@ -407,14 +415,21 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   image = await _initialsKey.currentState?.toImage(
                     pixelRatio: 3.0,
                   );
+                  signatureType = "INITIALS";
                 }
               }
 
               // 4. Auto-generated cursive (signature card)
-              image ??= await _captureBoundary(_autoSignatureKey);
+              if (image == null) {
+                image = await _captureBoundary(_autoSignatureKey);
+                if (image != null) signatureType = "SIGNATURE";
+              }
 
               // 5. Auto-generated cursive (initials card)
-              image ??= await _captureBoundary(_autoInitialKey);
+              if (image == null) {
+                image = await _captureBoundary(_autoInitialKey);
+                if (image != null) signatureType = "INITIALS";
+              }
 
               if (image == null) {
                 ShowAppMessage.showToast(
@@ -454,7 +469,7 @@ class _SignatureScreenState extends State<SignatureScreen> {
                   "data:image/png;base64,${base64Encode(bytes)}";
 
               Navigator.of(context).pop();
-              widget.onSubmit(base64String);
+              widget.onSubmit(base64String, signatureType);
             },
             borderRadius: BorderRadius.circular(16.r),
             borderColor: Colors.transparent,

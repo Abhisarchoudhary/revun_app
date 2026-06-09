@@ -1,105 +1,105 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_cubit.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/find_agent_state.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/models/agent_search/agent_search_response.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 
-class _AgentData {
-  final String name;
-  final String company;
-  final String? phone;
-  final double? rating;
-  final bool isVerified;
-  final bool hasPhoto;
-
-  const _AgentData({
-    required this.name,
-    required this.company,
-    this.phone,
-    this.rating,
-    this.isVerified = false,
-    this.hasPhoto = true,
-  });
-}
-
-const _mockAgents = [
-  _AgentData(
-    name: "Anthony M",
-    company: "MoveSmart Rentals",
-    rating: 4.7,
-    isVerified: true,
-  ),
-  _AgentData(
-    name: "Andrew William",
-    company: "Happy Home Solutions",
-    phone: "(555) 987-5165",
-    hasPhoto: false,
-  ),
-  _AgentData(
-    name: "Aiden M",
-    company: "MoveSmart Rentals",
-    rating: 4.7,
-    isVerified: true,
-  ),
-  _AgentData(
-    name: "Ava Bennett",
-    company: "Premier Realty Solutions",
-    phone: "(555) 516-7848",
-  ),
-  _AgentData(
-    name: "Arlene McCoy",
-    company: "Greenwood Property Group",
-    phone: "(555) 634-2897",
-  ),
-  _AgentData(
-    name: "David Smith",
-    company: "Bluewave Real Estate",
-    phone: "(555) 782-4563",
-  ),
-  _AgentData(
-    name: "Michael Chen",
-    company: "Remax West Realty",
-    phone: "(555) 394-8076",
-  ),
-];
-
-class FindYourAgentView extends StatefulWidget {
+class FindYourAgentView extends StatelessWidget {
   final String userRole;
 
   const FindYourAgentView({super.key, required this.userRole});
 
   @override
-  State<FindYourAgentView> createState() => _FindYourAgentViewState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => FindAgentCubit()..loadInitial(),
+      child: _FindYourAgentBody(userRole: userRole),
+    );
+  }
 }
 
-class _FindYourAgentViewState extends State<FindYourAgentView> {
-  final TextEditingController _searchController = TextEditingController();
-  int? selectedIndex;
+class _FindYourAgentBody extends StatefulWidget {
+  final String userRole;
 
-  List<_AgentData> get filteredAgents {
-    final query = _searchController.text.toLowerCase();
-    if (query.isEmpty) return _mockAgents;
-    return _mockAgents.where((agent) {
-      return agent.name.toLowerCase().contains(query) ||
-          agent.company.toLowerCase().contains(query) ||
-          (agent.phone?.contains(query) ?? false);
-    }).toList();
+  const _FindYourAgentBody({required this.userRole});
+
+  @override
+  State<_FindYourAgentBody> createState() => _FindYourAgentBodyState();
+}
+
+class _FindYourAgentBodyState extends State<_FindYourAgentBody> {
+  final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  Timer? _debounce;
+
+  /// Selected agent id (survives list growth from pagination).
+  String? _selectedId;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 300) {
+      context.read<FindAgentCubit>().loadMore();
+    }
+  }
+
+  void _onSearchChanged(String value) {
+    setState(() => _selectedId = null);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 400), () {
+      context.read<FindAgentCubit>().search(value);
+    });
+  }
+
+  String _formatCount(int n) {
+    final s = n.toString();
+    final buf = StringBuffer();
+    for (int i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 == 0) buf.write(',');
+      buf.write(s[i]);
+    }
+    return buf.toString();
+  }
+
+  void _continue(AgentItem agent) {
+    NavigationService.navigateTo(
+      AppRoutes.representationStatusView,
+      arguments: {
+        'userRole': widget.userRole,
+        'agentId': agent.id,
+        'agentName': agent.displayName,
+        'agentCompany': agent.brokerageName ?? '',
+        'agentPhone': agent.phoneNumber.isEmpty ? null : agent.phoneNumber,
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final agents = filteredAgents;
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
@@ -122,10 +122,7 @@ class _FindYourAgentViewState extends State<FindYourAgentView> {
               height: 50.h,
               child: TextField(
                 controller: _searchController,
-                onChanged:
-                    (_) => setState(() {
-                      selectedIndex = null;
-                    }),
+                onChanged: _onSearchChanged,
                 style: AppTextStyleSU.regular18(AppColors.primaryText),
                 decoration: InputDecoration(
                   hintText: "Search name, number or brokerage",
@@ -158,7 +155,7 @@ class _FindYourAgentViewState extends State<FindYourAgentView> {
                             ),
                             onPressed: () {
                               _searchController.clear();
-                              setState(() => selectedIndex = null);
+                              _onSearchChanged('');
                             },
                           )
                           : null,
@@ -180,52 +177,77 @@ class _FindYourAgentViewState extends State<FindYourAgentView> {
               ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 12.h),
-            child: Text(
-              "${agents.length == _mockAgents.length ? '90,521' : agents.length} agents found",
-              style: AppTextStyleSU.regular16(AppColors.subTextColor),
-            ),
+          BlocBuilder<FindAgentCubit, FindAgentState>(
+            builder: (context, state) {
+              return Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 12.h),
+                child: Text(
+                  "${_formatCount(state.totalCount)} agents found",
+                  style: AppTextStyleSU.regular16(AppColors.subTextColor),
+                ),
+              );
+            },
           ),
           Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              itemCount: agents.length,
-              separatorBuilder: (_, __) => 12.verticalSpace,
-              itemBuilder: (context, index) {
-                final agent = agents[index];
-                final isSelected = selectedIndex == index;
-                return _AgentCard(
-                  agent: agent,
-                  isSelected: isSelected,
-                  onTap: () => setState(() => selectedIndex = index),
+            child: BlocBuilder<FindAgentCubit, FindAgentState>(
+              builder: (context, state) {
+                if (state.isLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (state.agents.isEmpty) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 32.w),
+                      child: Text(
+                        state.status == FindAgentStatus.failure
+                            ? "Couldn't load agents. Pull to retry."
+                            : "No agents found.",
+                        textAlign: TextAlign.center,
+                        style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                      ),
+                    ),
+                  );
+                }
+
+                return ListView.separated(
+                  controller: _scrollController,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  itemCount: state.agents.length + (state.hasMore ? 1 : 0),
+                  separatorBuilder: (_, __) => 12.verticalSpace,
+                  itemBuilder: (context, index) {
+                    if (index >= state.agents.length) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16.h),
+                        child: const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      );
+                    }
+                    final agent = state.agents[index];
+                    return _AgentCard(
+                      agent: agent,
+                      isSelected: _selectedId == agent.id,
+                      onTap: () => setState(() => _selectedId = agent.id),
+                    );
+                  },
                 );
               },
             ),
           ),
-          Builder(
-            builder: (context) {
-              if (selectedIndex == null) return const SizedBox.shrink();
-              final agent = agents[selectedIndex!];
-              final canContinue =
-                  agent.isVerified && agent.company == 'MoveSmart Rentals';
+          BlocBuilder<FindAgentCubit, FindAgentState>(
+            builder: (context, state) {
+              if (_selectedId == null) return const SizedBox.shrink();
+              final agent = state.agents.cast<AgentItem?>().firstWhere(
+                    (a) => a?.id == _selectedId,
+                    orElse: () => null,
+                  );
+              if (agent == null) return const SizedBox.shrink();
               return Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButtonContainer(
-                  onPressed: () {
-                    if (!canContinue) return;
-                    NavigationService.navigateTo(
-                      AppRoutes.representationStatusView,
-                      arguments: {
-                        'userRole': widget.userRole,
-                        'agentName': agent.name,
-                        'agentCompany': agent.company,
-                        'agentPhone': agent.phone,
-                      },
-                    );
-                  },
+                  onPressed: () => _continue(agent),
                   text: "Continue",
-                  isDisabled: !canContinue,
                   borderRadius: BorderRadius.circular(16.r),
                   height: 50.h,
                 ),
@@ -239,7 +261,7 @@ class _FindYourAgentViewState extends State<FindYourAgentView> {
 }
 
 class _AgentCard extends StatelessWidget {
-  final _AgentData agent;
+  final AgentItem agent;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -251,6 +273,9 @@ class _AgentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasBrokerage =
+        agent.brokerageName != null && agent.brokerageName!.isNotEmpty;
+    final hasPhone = agent.phoneNumber.isNotEmpty;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -274,18 +299,20 @@ class _AgentCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    agent.name,
+                    agent.displayName,
                     style: AppTextStyleSU.regular18(AppColors.primaryText),
                   ),
-                  12.verticalSpace,
-                  Text(
-                    agent.company,
-                    style: AppTextStyleSU.regular14(AppColors.subTextColor),
-                  ),
-                  if (agent.phone != null) ...[
+                  if (hasBrokerage) ...[
+                    12.verticalSpace,
+                    Text(
+                      agent.brokerageName!,
+                      style: AppTextStyleSU.regular14(AppColors.subTextColor),
+                    ),
+                  ],
+                  if (hasPhone) ...[
                     4.verticalSpace,
                     Text(
-                      agent.phone!,
+                      agent.phoneNumber,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ],
@@ -324,7 +351,7 @@ class _AgentCard extends StatelessWidget {
 }
 
 class _AgentAvatar extends StatelessWidget {
-  final _AgentData agent;
+  final AgentItem agent;
 
   const _AgentAvatar({required this.agent});
 
@@ -338,22 +365,19 @@ class _AgentAvatar extends StatelessWidget {
           Container(
             width: 64.w,
             height: 64.h,
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.fieldBorderColor,
             ),
             child:
                 agent.hasPhoto
-                    ? Image.asset(ImagePath.person6, fit: BoxFit.cover)
-                    : SvgPicture.string(
-                      '''<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="32" cy="32" r="31.2" fill="#F6F7F8" stroke="#F3F4F6" stroke-width="1.6"/>
-<path d="M41.3327 27.9974C41.3327 26.7717 41.0913 25.5581 40.6222 24.4257C40.1532 23.2933 39.4657 22.2644 38.599 21.3977C37.7323 20.5311 36.7034 19.8436 35.5711 19.3745C34.4387 18.9055 33.225 18.6641 31.9993 18.6641C30.7737 18.6641 29.56 18.9055 28.4276 19.3745C27.2953 19.8436 26.2664 20.5311 25.3997 21.3977C24.533 22.2644 23.8455 23.2933 23.3765 24.4257C22.9074 25.5581 22.666 26.7717 22.666 27.9974C22.666 30.4727 23.6493 32.8467 25.3997 34.5971C27.15 36.3474 29.524 37.3307 31.9993 37.3307C34.4747 37.3307 36.8487 36.3474 38.599 34.5971C40.3494 32.8467 41.3327 30.4727 41.3327 27.9974Z" stroke="#99A1AF" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M58.6654 32.0026C58.6654 17.2746 46.7267 5.33594 31.9987 5.33594C17.2707 5.33594 5.33203 17.2746 5.33203 32.0026C5.33203 46.7306 17.2707 58.6693 31.9987 58.6693C46.7267 58.6693 58.6654 46.7306 58.6654 32.0026Z" stroke="#99A1AF" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 53.3359C48 49.0925 46.3143 45.0228 43.3137 42.0222C40.3131 39.0216 36.2435 37.3359 32 37.3359C27.7565 37.3359 23.6869 39.0216 20.6863 42.0222C17.6857 45.0228 16 49.0925 16 53.3359" stroke="#99A1AF" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-''',
-                    ),
+                    ? Image.network(
+                      agent.avatar!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _placeholderAvatar(),
+                    )
+                    : _placeholderAvatar(),
           ),
           if (agent.isVerified)
             Positioned(
@@ -369,6 +393,18 @@ class _AgentAvatar extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _placeholderAvatar() {
+    return SvgPicture.string(
+      '''<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="31.2" fill="#F6F7F8" stroke="#F3F4F6" stroke-width="1.6"/>
+<path d="M41.3327 27.9974C41.3327 26.7717 41.0913 25.5581 40.6222 24.4257C40.1532 23.2933 39.4657 22.2644 38.599 21.3977C37.7323 20.5311 36.7034 19.8436 35.5711 19.3745C34.4387 18.9055 33.225 18.6641 31.9993 18.6641C30.7737 18.6641 29.56 18.9055 28.4276 19.3745C27.2953 19.8436 26.2664 20.5311 25.3997 21.3977C24.533 22.2644 23.8455 23.2933 23.3765 24.4257C22.9074 25.5581 22.666 26.7717 22.666 27.9974C22.666 30.4727 23.6493 32.8467 25.3997 34.5971C27.15 36.3474 29.524 37.3307 31.9993 37.3307C34.4747 37.3307 36.8487 36.3474 38.599 34.5971C40.3494 32.8467 41.3327 30.4727 41.3327 27.9974Z" stroke="#99A1AF" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58.6654 32.0026C58.6654 17.2746 46.7267 5.33594 31.9987 5.33594C17.2707 5.33594 5.33203 17.2746 5.33203 32.0026C5.33203 46.7306 17.2707 58.6693 31.9987 58.6693C46.7267 58.6693 58.6654 46.7306 58.6654 32.0026Z" stroke="#99A1AF" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 53.3359C48 49.0925 46.3143 45.0228 43.3137 42.0222C40.3131 39.0216 36.2435 37.3359 32 37.3359C27.7565 37.3359 23.6869 39.0216 20.6863 42.0222C17.6857 45.0228 16 49.0925 16 53.3359" stroke="#99A1AF" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
     );
   }
 }

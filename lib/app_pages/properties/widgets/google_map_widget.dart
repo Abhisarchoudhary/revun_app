@@ -10,7 +10,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/map_state.dart';
-import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/widgets/map_toggle_button.dart';
 import 'package:revun/app_pages/properties/widgets/nearby_list_widget.dart';
 import 'package:revun/app_pages/properties/widgets/property_search_overlay.dart';
@@ -272,8 +271,6 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                     _mapController = controller;
                     cubit.mapController = controller;
                     cubit.setMarkersInsidePolygon(isFilter: false);
-                    final currentState =
-                        context.read<RentalPreferencesCubit>().state;
                     if (widget.tour != null) {
                       // Tour present: focus on the tour marker only, skip the
                       // GPS-based camera animation so we don't detour to the
@@ -289,18 +286,11 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                       cubit.onMapOptionSelected('Local Info');
                       cubit.disableDrawing();
                     } else {
+                      // Land on the user's current GPS location and stay. The
+                      // old fetchCitySuggestions / loadInitialLocation calls
+                      // fired a second async camera move that jumped away from
+                      // the current location a moment after open.
                       cubit.onCurrentLocationSelected(controller);
-                      if (currentState.data?.city != null &&
-                          currentState.data?.city.isNotEmpty) {
-                        context.read<MapCubit>().fetchCitySuggestions(
-                          currentState.data?.city,
-                          isNavigateOnFirst: true,
-                        );
-                      } else {
-                        context.read<MapCubit>().loadInitialLocation(
-                          controller,
-                        );
-                      }
                     }
                     setState(() {});
                   },
@@ -334,6 +324,10 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                       _mapController!,
                       state.showNearBySheet,
                     );
+                    // Load only the properties in the now-visible area
+                    // (debounced). Fires after the current-location landing and
+                    // on every pan/zoom.
+                    cubit.loadPropertiesInView(_mapController!);
                   },
                   markers: {
                     ...(_tourMarkers.isNotEmpty
@@ -449,6 +443,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                           : SearchWithActions(
                             onTapToggle: () => NavigationService.goBack,
                             isShowList: true,
+                            showBackButton: true,
                             onTextFieldTap: () {
                               controller.clear();
                               context.read<VoiceSearchCubit>().reset();

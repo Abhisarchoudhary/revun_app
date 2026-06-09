@@ -65,16 +65,15 @@ class _AutoPaySuccessScreenState extends State<AutoPaySuccessScreen> {
               Text(
                 widget.message,
                 textAlign: TextAlign.center,
-                style: AppTextStyleSU.bold(
-                  const Color(0xFF5EA500),
-                  20,
-                ),
+                style: AppTextStyleSU.bold(const Color(0xFF5EA500), 20),
               ),
               12.verticalSpace,
               Text(
                 widget.submessage,
                 textAlign: TextAlign.center,
-                style: AppTextStyleSU.regular16(const Color(0xFF5EA500)),
+                style: AppTextStyleSU.regular16(
+                  const Color(0xFF5EA500),
+                ).copyWith(height: 1.3),
               ),
             ],
           ),

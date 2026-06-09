@@ -263,7 +263,13 @@ class _WalletPageState extends State<WalletPage>
         originalAmount: 150.00,
       ),
       PayableItem(id: 'late-fee', label: 'Late fee', originalAmount: 20.00),
-      PayableItem(id: 'tax-hst', label: 'Tax (HST 13%)', originalAmount: 2.60),
+      // Tax is auto-calculated (13% HST) on the payment screen; not selectable.
+      PayableItem(
+        id: 'tax-hst',
+        label: 'Tax (HST 13%)',
+        originalAmount: 0.0,
+        selectable: false,
+      ),
     ];
     Navigator.push(
       context,

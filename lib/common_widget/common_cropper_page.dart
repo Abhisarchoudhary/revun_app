@@ -7,22 +7,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
-import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 class CommonCropperPage extends StatefulWidget {
   final File originalFile;
   final bool isFront;
   final Function(File) onUploadPress;
+  final String title;
 
   const CommonCropperPage({
     super.key,
     required this.originalFile,
     required this.isFront,
     required this.onUploadPress,
+    this.title = "Front of ID",
   });
 
   @override
@@ -32,7 +34,7 @@ class CommonCropperPage extends StatefulWidget {
 class _CommonCropperPageState extends State<CommonCropperPage> {
   final cropController = CropController();
 
-  bool isCropImage = false;
+  bool isCropImage = true;
   bool isProcessing = false;
 
   Future<void> _cropAndReturn() async {
@@ -79,9 +81,9 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.white,
-        title: const Text(
-          "Front of ID",
-          style: TextStyle(
+        title: Text(
+          widget.title,
+          style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Colors.black,
@@ -106,13 +108,13 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
                       ? CropImage(
                         controller: cropController,
                         image: Image.file(widget.originalFile),
-                        paddingSize: 20,
+                        paddingSize: 10,
                         alwaysMove: true,
                         gridColor: Colors.white38,
                         gridCornerColor: Colors.white,
                       )
                       : Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 10.0),
                         child: Image.file(widget.originalFile),
                       ),
             ),
@@ -139,17 +141,18 @@ class _CommonCropperPageState extends State<CommonCropperPage> {
               _iconButton(ImagePath.deleteIcon2, () {
                 showDialog(
                   context: context,
-                  builder: (context) => DeleteDialog(
-                    title: "Delete This Photo?",
-                    subtitle: "Are you sure you want to Delete This Photo?",
-                    btn1Text: "Cancel",
-                    btn2Text: "Delete",
-                    btn1Click: () => Navigator.of(context).pop(),
-                    btn2Click: () {
-                      Navigator.of(context).pop();
-                      Navigator.of(context).pop(null);
-                    },
-                  ),
+                  builder:
+                      (context) => DeleteDialog(
+                        title: "Delete This Photo?",
+                        subtitle: "Are you sure you want to Delete This Photo?",
+                        btn1Text: "Cancel",
+                        btn2Text: "Delete",
+                        btn1Click: () => Navigator.of(context).pop(),
+                        btn2Click: () {
+                          Navigator.of(context).pop();
+                          Navigator.of(context).pop(null);
+                        },
+                      ),
                 );
               }),
             ],

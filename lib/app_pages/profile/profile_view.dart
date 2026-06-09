@@ -245,7 +245,7 @@ class _ProfileViewState extends State<ProfileView> {
 
   Widget _buildFiveCardsGrid(BuildContext context) {
     double firstRowCardWidth = (getScreenWidth() - 74) / 3;
-    double secondRowCardWidth = getScreenWidth() / 2.3;
+    double secondRowCardWidth = getScreenWidth() / 2 - 32;
     return Column(
       children: [
         Row(
@@ -398,7 +398,7 @@ class _ProfileViewState extends State<ProfileView> {
                 title == "List a property"
                     ? AppColors.primaryColor
                     : AppColors.fieldBorderColor,
-            width: title == "List a property" ? 2.w : 1.5.w,
+            width: 1.5.w,
           ),
         ),
         child: ClipRRect(

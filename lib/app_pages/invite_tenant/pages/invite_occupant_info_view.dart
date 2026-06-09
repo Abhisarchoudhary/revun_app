@@ -1,7 +1,9 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/models/account_details/personal_information_step1_model.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
@@ -28,6 +30,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
   RelationshipType? _relationship;
   DateTime? _dateOfBirth;
   String? _incomeSource;
+  bool _isSaving = false;
 
   bool get _isUnder18 {
     if (_dateOfBirth == null) return false;
@@ -139,11 +142,14 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                 width: double.infinity,
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButton(
-                  isDisabled: !_isFormValid,
+                  isDisabled: !_isFormValid || _isSaving,
                   text: "Continue",
                   backgroundColor: AppColors.newPrimaryColor,
                   onPressed: () async {
                     final occupant = _buildOccupantResult();
+
+                    final saved = await _savePersonalInformation();
+                    if (!saved || !mounted) return;
 
                     if (_isUnder18) {
                       Navigator.pop(context, occupant);
@@ -378,6 +384,29 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
         padding: EdgeInsets.symmetric(horizontal: 16),
       ),
     );
+  }
+
+  /// Save occupant personal information via `/api/v2/account-information`.
+  Future<bool> _savePersonalInformation() async {
+    setState(() => _isSaving = true);
+    try {
+      final model = PersonalInformationStep1Model(
+        type: "PERSONAL_INFORMATION",
+        data: PersonalInformationData(
+          firstName: _firstNameController.text.trim(),
+          surName: _lastNameController.text.trim(),
+          age: _dateOfBirth != null ? _calculateAge(_dateOfBirth!) : null,
+        ),
+      );
+
+      final response = await AccountDetailsService.getAccountDetails(model);
+      return response?.success == true;
+    } catch (e) {
+      debugPrint('Error saving occupant personal information: $e');
+      return false;
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
   }
 
   Map<String, dynamic> _buildOccupantResult() {

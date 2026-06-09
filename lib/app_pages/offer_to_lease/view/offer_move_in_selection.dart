@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
@@ -121,6 +123,11 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: AppCommonButtonContainer(
                   onPressed: () async {
+                    if (preferredMoveInDate != null) {
+                      context.read<ReserveCubit>().setMoveInDate(
+                            preferredMoveInDate!,
+                          );
+                    }
                     NavigationService.navigateTo(
                       AppRoutes.offerRentSelectionView,
                     );

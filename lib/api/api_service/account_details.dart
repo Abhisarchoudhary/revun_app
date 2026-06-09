@@ -113,10 +113,18 @@ class AccountDetailsService {
     }
   }
 
-  /// Get account information progress
-  static Future<AccountInfoResponse?> getAccountInformation() async {
+  /// Get account information progress.
+  /// Pass [tenantId] to fetch a specific tenant's account information
+  /// (`GET /account-information?tenant_id=<id>`).
+  static Future<AccountInfoResponse?> getAccountInformation({
+    String? tenantId,
+  }) async {
     try {
-      var data = await BaseService().get(ApiUrl.getAccountDetails);
+      var data = await BaseService().get(
+        ApiUrl.getAccountDetails,
+        queryParameters:
+            tenantId != null ? {'tenant_id': tenantId} : null,
+      );
       log('Account information data: $data');
 
       if (data != null) {

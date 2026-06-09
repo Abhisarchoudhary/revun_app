@@ -1,8 +1,15 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
+import 'package:revun/common_widget/app_dialog_loader.dart';
+import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/app_pages/invite_tenant/pages/invite_tenant_info.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/credit_report_widget.dart';
@@ -31,10 +38,53 @@ class InviteTenantView extends StatefulWidget {
 class _InviteTenantViewState extends State<InviteTenantView> {
   bool isAddedDetails = false;
 
+  // Holds the logged-in user's account information fetched on page load so we
+  // can validate that the required sections are filled before navigating to
+  // the account detail flow.
+  AccountData? _accountData;
+
+  // True only when every required account section is present. `source_of_income`
+  // is a list (defaults to empty), so we treat an empty list as "not filled".
+  bool get _hasAllAccountDetails {
+    final data = _accountData;
+    if (data == null) return false;
+    return data.personalInformation != null &&
+        data.currentResidence != null &&
+        (data.sourceOfIncome != null && data.sourceOfIncome!.isNotEmpty) &&
+        data.references != null;
+  }
+
   @override
   void initState() {
     super.initState();
     _loadAddedDetailsStatus();
+    // Fetch the logged-in user's account information on page load.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchAccountInformation();
+    });
+  }
+
+  Future<void> _fetchAccountInformation() async {
+    final tenantId = context.read<AuthCubit>().state.userData?.id;
+    AppDialogLoader.show();
+    final response =
+        await AccountDetailsService.getAccountInformation(tenantId: tenantId);
+    await AppDialogLoader.hide();
+
+    // Keep the fetched account data so we can later check whether the required
+    // sections are filled before navigating to the account detail flow.
+    _accountData = response?.data;
+
+    // Sync the global face-verification flag from the API response so the page
+    // reflects the user's real verification status dynamically.
+    if (response?.isUserFaceVerified != null) {
+      isUserFaceVerified = response!.isUserFaceVerified!;
+      await PreferencesManager.setBool(
+        PreferencesKeys.isUserFaceVerified,
+        isUserFaceVerified,
+      );
+    }
+    if (mounted) setState(() {});
   }
 
   // Load the isAddedDetails status from SharedPreferences
@@ -450,19 +500,61 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             backgroundColor: AppColors.newPrimaryColor,
             borderColor: AppColors.newPrimaryColor,
             onPressed: () async {
+                final addMethod = occupants.lastWhere(
+                (o) => o["howYouAddOccupants"] != null,
+                orElse: () => const {},
+              )["howYouAddOccupants"] as String?;
+
+              context.read<ReserveCubit>().setOccupants(
+                    count: occupants.length - 1,
+                    howYouAddOccupants: addMethod,
+                  );
+
+              // Captured before the awaits below so the document-signing
+              // screen can resolve its document via the for-signing API.
+              final reservePropertyId =
+                  context.read<ReserveCubit>().state.propertyId;
+
+              // Submit the accumulated reserve offer before continuing.
+              AppDialogLoader.show();
+              await context.read<ReserveCubit>().submit();
+              await AppDialogLoader.hide();
               if (!isUserFaceVerified) {
                 isFromInviteTenantFlow = true;
                 await showDialog(
                   context: NavigationService.context,
                   builder: (context) => VerifyIdentityDialogWidget(),
                 );
-                // After verification pops back here, navigate to account detail flow
-                if (isUserFaceVerified) {
+                // After verification pops back here, navigate to the account
+                // detail flow only when every required section is present.
+                // If personal_information, current_residence, source_of_income
+                // or references is missing, do not navigate there.
+                if (isUserFaceVerified && _hasAllAccountDetails) {
                   NavigationService.navigateTo(AppRoutes.accountDetailFlow);
                 }
                 return;
               }
               //NavigationService.navigateTo(AppRoutes.termsAndConditionView);
+
+              // Push the selected occupant count and add-method into the
+              // offer before submitting. Index 0 is the "Add new occupant"
+              // card, so the real occupant count is occupants.length - 1.
+              // Use the method of the most recently added occupant; falls
+              // back to 'manual' when none was added via the invite flow.
+              // final addMethod = occupants.lastWhere(
+              //   (o) => o["howYouAddOccupants"] != null,
+              //   orElse: () => const {},
+              // )["howYouAddOccupants"] as String?;
+
+              // context.read<ReserveCubit>().setOccupants(
+              //       count: occupants.length - 1,
+              //       howYouAddOccupants: addMethod,
+              //     );
+
+              // // Submit the accumulated reserve offer before continuing.
+              // AppDialogLoader.show();
+              // await context.read<ReserveCubit>().submit();
+              // await AppDialogLoader.hide();
 
               bool? isShowSuccess = await NavigationService.navigateTo(
                 AppRoutes.creditReportWidget,
@@ -477,14 +569,22 @@ class _InviteTenantViewState extends State<InviteTenantView> {
                   onDonePressed: () {
                     NavigationService.navigateTo(
                       AppRoutes.offerToLeaseView,
-                      arguments: {'directlyOpenOfferDetail': false},
+                      arguments: {
+                        'directlyOpenOfferDetail': false,
+                        'propertyId': reservePropertyId,
+                        'documentType': 'OFFER_TO_LEASE',
+                      },
                     );
                   },
                 );
               } else {
                 NavigationService.navigateTo(
                   AppRoutes.offerToLeaseView,
-                  arguments: {'directlyOpenOfferDetail': false},
+                  arguments: {
+                    'directlyOpenOfferDetail': false,
+                    'propertyId': reservePropertyId,
+                    'documentType': 'OFFER_TO_LEASE',
+                  },
                 );
               }
             },

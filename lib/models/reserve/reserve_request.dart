@@ -1,0 +1,51 @@
+/// Request body for `POST /api/v2/my-stays/reserve`.
+class ReserveRequest {
+  final String? tenantId;
+  final String? propertyId;
+  final String? ownerId;
+  final num? monthlyRent;
+  final DateTime? moveInDate;
+  final num? additionalMonthlyRent;
+  final String? contingencies;
+  final num? depositAmount;
+  final bool termsAndConditions;
+  final bool offerCancellationPolicy;
+  final String? additionalNotes;
+  final int? noOfOccupants;
+  final String? howYouAddOccupants;
+  final DateTime? offerDeadline;
+
+  const ReserveRequest({
+    this.tenantId,
+    this.propertyId,
+    this.ownerId,
+    this.monthlyRent,
+    this.moveInDate,
+    this.additionalMonthlyRent,
+    this.contingencies,
+    this.depositAmount,
+    this.termsAndConditions = false,
+    this.offerCancellationPolicy = false,
+    this.additionalNotes,
+    this.noOfOccupants,
+    this.howYouAddOccupants,
+    this.offerDeadline,
+  });
+
+  Map<String, dynamic> toJson() => {
+    "tenant_id": tenantId,
+    "property_id": propertyId,
+    "owner_id": ownerId,
+    "monthly_rent": monthlyRent,
+    "move_in_date": moveInDate?.toUtc().toIso8601String(),
+    "additional_monthly_rent": additionalMonthlyRent,
+    "contingencies": contingencies,
+    "deposit_amount": depositAmount,
+    "terms_and_conditions": termsAndConditions,
+    "offer_cancellation_policy": offerCancellationPolicy,
+    "additional_notes": additionalNotes,
+    "no_of_occupants": noOfOccupants,
+    "how_you_add_occupants": howYouAddOccupants,
+    "offer_deadline": offerDeadline?.toUtc().toIso8601String(),
+  };
+}

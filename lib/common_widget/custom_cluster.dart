@@ -29,27 +29,28 @@ class CustomClusterWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(40),
               border: Border.all(color: AppColors.textClayColor),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  ImagePath.buildingMarkerIcon,
-                  width: 24.w,
-                  height: 14.h,
-                ),
-                4.horizontalSpace,
-                Text(
-                  "$count Units",
-                  style:
-                      count > 10
-                          ? AppTextStyleSU.regular16(AppColors.primaryText)
-                          : AppTextStyleSU.regular18(AppColors.primaryText),
-                  // fontSize: 14,
-                  // fontWeight: FontWeight.bold,
-                  // color: Colors.white,
-                ),
-              ],
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    ImagePath.buildingMarkerIcon,
+                    width: 24.w,
+                    height: 14.h,
+                  ),
+                  4.horizontalSpace,
+                  Text(
+                    "$count Units",
+                    style:
+                        count > 10
+                            ? AppTextStyleSU.regular16(AppColors.primaryText)
+                            : AppTextStyleSU.regular18(AppColors.primaryText),
+                  ),
+                ],
+              ),
             ),
           ),
 

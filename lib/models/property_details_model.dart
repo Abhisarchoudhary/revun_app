@@ -531,6 +531,14 @@ class PropertyDetailsData {
     }
     return urls;
   }
+
+  String get daysOnMarketLabel {
+    final fromApi = daysOnMarket;
+    if (fromApi != null) return '${fromApi.toInt()}';
+    if (createdAt == null) return '-';
+    final diff = DateTime.now().difference(createdAt!).inDays;
+    return '${diff < 0 ? 0 : diff}';
+  }
 }
 
 class AttachmentCounts {
@@ -593,6 +601,8 @@ class PropertyDetails2 {
   String? yearBuilt;
   dynamic centralHvac;
   dynamic heatingAcUnit;
+  dynamic washerDryer;
+  dynamic waterHeaterTank;
   bool? cabanas;
   bool? firePit;
   bool? jacuzzi;
@@ -685,6 +695,10 @@ class PropertyDetails2 {
     this.outdoorGames,
     this.patio,
     this.childPlayArea,
+    this.centralHvac,
+    this.heatingAcUnit,
+    this.washerDryer,
+    this.waterHeaterTank,
     this.cabanas,
     this.firePit,
     this.jacuzzi,
@@ -778,6 +792,10 @@ class PropertyDetails2 {
     outdoorGames: json["outdoor_games"],
     patio: json["patio"],
     childPlayArea: json["child_play_area"],
+    centralHvac: json["central_hvac"],
+    heatingAcUnit: json["heating_ac_unit"],
+    washerDryer: json["washer_dryer"],
+    waterHeaterTank: json["water_heater_tank"],
     cabanas: json["cabanas"],
     firePit: json["fire_pit"],
     jacuzzi: json["jacuzzi"],
@@ -871,6 +889,10 @@ class PropertyDetails2 {
     "outdoor_games": outdoorGames,
     "patio": patio,
     "child_play_area": childPlayArea,
+    "central_hvac": centralHvac,
+    "heating_ac_unit": heatingAcUnit,
+    "washer_dryer": washerDryer,
+    "water_heater_tank": waterHeaterTank,
     "cabanas": cabanas,
     "fire_pit": firePit,
     "jacuzzi": jacuzzi,
@@ -965,6 +987,10 @@ class PropertyDetails2 {
     bool? outdoorGames,
     bool? patio,
     bool? childPlayArea,
+    dynamic centralHvac,
+    dynamic heatingAcUnit,
+    dynamic washerDryer,
+    dynamic waterHeaterTank,
     bool? cabanas,
     bool? firePit,
     bool? jacuzzi,
@@ -1057,6 +1083,10 @@ class PropertyDetails2 {
       outdoorGames: outdoorGames ?? this.outdoorGames,
       patio: patio ?? this.patio,
       childPlayArea: childPlayArea ?? this.childPlayArea,
+      centralHvac: centralHvac ?? this.centralHvac,
+      heatingAcUnit: heatingAcUnit ?? this.heatingAcUnit,
+      washerDryer: washerDryer ?? this.washerDryer,
+      waterHeaterTank: waterHeaterTank ?? this.waterHeaterTank,
       cabanas: cabanas ?? this.cabanas,
       firePit: firePit ?? this.firePit,
       jacuzzi: jacuzzi ?? this.jacuzzi,
@@ -1309,6 +1339,7 @@ class RoomDetail {
   bool? furnished;
   dynamic closets;
   dynamic showerBathType;
+  dynamic ensuiteBathroom;
   dynamic lastRenovated;
   dynamic centralHvac;
   dynamic heatingAcUnit;
@@ -1335,6 +1366,7 @@ class RoomDetail {
     this.furnished,
     this.closets,
     this.showerBathType,
+    this.ensuiteBathroom,
     this.lastRenovated,
     this.centralHvac,
     this.heatingAcUnit,
@@ -1362,6 +1394,7 @@ class RoomDetail {
     furnished: json["furnished"],
     closets: json["closets"],
     showerBathType: json["shower_bath_type"],
+    ensuiteBathroom: json["ensuite_bathroom"],
     lastRenovated: json["last_renovated"],
     centralHvac: json["central_hvac"],
     heatingAcUnit: json["heating_ac_unit"],
@@ -1389,6 +1422,7 @@ class RoomDetail {
     "furnished": furnished,
     "closets": closets,
     "shower_bath_type": showerBathType,
+    "ensuite_bathroom": ensuiteBathroom,
     "last_renovated": lastRenovated,
     "central_hvac": centralHvac,
     "heating_ac_unit": heatingAcUnit,
@@ -1418,6 +1452,7 @@ class RoomDetail {
     bool? furnished,
     dynamic closets,
     dynamic showerBathType,
+    dynamic ensuiteBathroom,
     dynamic lastRenovated,
     dynamic centralHvac,
     dynamic heatingAcUnit,
@@ -1444,6 +1479,7 @@ class RoomDetail {
       furnished: furnished ?? this.furnished,
       closets: closets ?? this.closets,
       showerBathType: showerBathType ?? this.showerBathType,
+      ensuiteBathroom: ensuiteBathroom ?? this.ensuiteBathroom,
       lastRenovated: lastRenovated ?? this.lastRenovated,
       centralHvac: centralHvac ?? this.centralHvac,
       heatingAcUnit: heatingAcUnit ?? this.heatingAcUnit,

@@ -167,7 +167,7 @@ class _OfferSignAgreementPageState extends State<OfferSignAgreementPage> {
                     builder:
                         (context) => SignatureScreen(
                           submitText: "Submit",
-                          onSubmit: (String signature) {},
+                          onSubmit: (String signature, String signatureType) {},
                         ),
                   ),
                 );

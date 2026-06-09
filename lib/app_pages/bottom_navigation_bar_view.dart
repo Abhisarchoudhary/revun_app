@@ -142,6 +142,12 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
       });
     }
 
+    // Agreement applies to logged-in users only; guests just get the tutorial.
+    if (token == null) {
+      scheduleTutorial();
+      return;
+    }
+
     // Only show AgreementDialog when server says trreb_agreement is not true.
     final me = await AuthServices.getMe();
     if (me?.data?.trrebAgreement == true) {

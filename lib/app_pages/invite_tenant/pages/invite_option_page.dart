@@ -128,6 +128,14 @@ class _InviteOptionPageState extends State<InviteOptionPage> {
                 break;
             }
             if (result is Map<String, dynamic> && mounted) {
+              // Record how this occupant was added so the reserve API can
+              // report it via `how_you_add_occupants`.
+              result['howYouAddOccupants'] = switch (selectedOption) {
+                0 => 'invite',
+                1 => 'existing',
+                2 => 'contacts',
+                _ => 'manual',
+              };
               Navigator.pop(context, result);
             }
           },

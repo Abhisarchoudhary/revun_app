@@ -34,6 +34,10 @@ class MapState {
   // final String? price;
   final List<int> wishListedProperty;
   final PropertiesListModel? propertiesModel;
+  // Map-only dataset: properties for the current map viewport. Kept separate
+  // from [propertiesModel] (the list) so viewport loading doesn't shrink the
+  // list's results.
+  final PropertiesListModel? mapPropertiesModel;
   final bool enableCompareSelection;
   final List<PropertiesListData> selectedProperties;
   // final bool isMapLoading;
@@ -69,6 +73,7 @@ class MapState {
     // this.price,
     this.wishListedProperty = const [],
     this.propertiesModel,
+    this.mapPropertiesModel,
     this.enableCompareSelection = false,
     this.selectedProperties = const [],
     // this.isMapLoading = false,
@@ -105,6 +110,7 @@ class MapState {
       // price: null,
       wishListedProperty: [],
       propertiesModel: null,
+      mapPropertiesModel: null,
       enableCompareSelection: false,
       selectedProperties: [],
       // isMapLoading: false,
@@ -143,6 +149,7 @@ class MapState {
     // String? price,
     List<int>? wishListedProperty,
     Object? propertiesModel = _unset,
+    Object? mapPropertiesModel = _unset,
     bool? enableCompareSelection,
     List<PropertiesListData>? selectedProperties,
     // bool? isMapLoading,
@@ -181,6 +188,9 @@ class MapState {
       propertiesModel: identical(propertiesModel, _unset)
           ? this.propertiesModel
           : propertiesModel as PropertiesListModel?,
+      mapPropertiesModel: identical(mapPropertiesModel, _unset)
+          ? this.mapPropertiesModel
+          : mapPropertiesModel as PropertiesListModel?,
       enableCompareSelection: enableCompareSelection ?? this.enableCompareSelection,
       selectedProperties: selectedProperties ?? this.selectedProperties,
       // isMapLoading: isMapLoading ?? this.isMapLoading,

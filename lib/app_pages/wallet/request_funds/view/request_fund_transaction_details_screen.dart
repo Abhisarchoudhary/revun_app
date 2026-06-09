@@ -300,6 +300,7 @@ class _RequestFundTransactionDetailsScreenState
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
+        10.verticalSpace,
         _summaryAvatarRow(
           label: 'Requested by',
           value: requesterName,
@@ -338,7 +339,8 @@ class _RequestFundTransactionDetailsScreenState
           _summaryRow(
             label: 'Your note',
             valueWidget: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Flexible(
                   child: Text(
@@ -411,11 +413,12 @@ class _RequestFundTransactionDetailsScreenState
     Widget? valueWidget,
   }) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
+            height: 48.h,
             width: 130.w,
             child: Text(
               label,
@@ -475,7 +478,7 @@ class _RequestFundTransactionDetailsScreenState
                     active: steps[i].isActive,
                     isLast: i == steps.length - 1,
                   ),
-                12.verticalSpace,
+                24.verticalSpace,
                 SizedBox(
                   width: double.infinity,
                   child: Text(

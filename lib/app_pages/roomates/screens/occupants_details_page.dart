@@ -440,8 +440,13 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/api/api_service/account_details.dart';
+import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
@@ -473,6 +478,17 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
   void initState() {
     super.initState();
     _fetchOccupants();
+    // Fetch the logged-in user's account information on page load.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchAccountInformation();
+    });
+  }
+
+  Future<void> _fetchAccountInformation() async {
+    final tenantId = context.read<AuthCubit>().state.userData?.id;
+    AppDialogLoader.show();
+    await AccountDetailsService.getAccountInformation(tenantId: tenantId);
+    await AppDialogLoader.hide();
   }
 
   @override
@@ -758,7 +774,8 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
               else if (index <= apiOccupants.length) {
                 final apiIndex = index - 1;
                 final occupant = apiOccupants[apiIndex];
-                return _buildApiOccupantCard(occupant, apiIndex, () {
+                return _buildApiOccupantCard(occupant, apiIndex, () async {
+                  if (!context.mounted) return;
                   Navigator.of(context)
                       .pushNamed(
                         AppRoutes.occupantsInformationView,
@@ -985,12 +1002,14 @@ class _InviteTenantViewState extends State<OccupantsDetailsPage> {
             width: double.infinity,
             isDisabled: apiOccupants.length <= 1,
             text: "Save & Next",
-            onPressed: () {
-              print("apiOccupants length: ${apiOccupants.length}");
-              if (apiOccupants.length > 1) {
-                Navigator.of(context).pushNamed(AppRoutes.uploadPictureView);
-              } else {
-                print("Cannot proceed — need more than 1 occupant.");
+            onPressed: () async {
+              // Submit the accumulated offer to /my-stays/reserve.
+              AppDialogLoader.show();
+              final success = await context.read<ReserveCubit>().submit();
+              await AppDialogLoader.hide();
+
+              if (success) {
+                NavigationService.navigateTo(AppRoutes.uploadPictureView);
               }
             },
           ),

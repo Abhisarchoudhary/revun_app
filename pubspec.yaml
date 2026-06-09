@@ -118,6 +118,7 @@ dependencies:
   tutorial_coach_mark: ^1.3.3
   super_tooltip: ^2.1.1
   webview_flutter: ^4.13.1
+  flutter_contacts: ^2.2.0
 
 dependency_overrides:
   # twilio_voice requires js ^0.7.1 but flutter_secure_storage_web requires js ^0.6.3
@@ -184,6 +185,7 @@ flutter:
     - assets/tutorial/schedule_tour/
     - assets/tutorial/get_verified/
     - assets/tutorial/settings/
+    - assets/tutorial/wishlist/
     - assets/onboarding/
 
   # An image asset can refer to one or more resolution-specific "variants", see

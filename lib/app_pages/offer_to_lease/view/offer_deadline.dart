@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -53,29 +55,17 @@ class _OfferDeadlineState extends State<OfferDeadline> {
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButtonContainer(
-            onPressed: () async {
-              // AccountInfoResponse? data;
-              // try {
-              //   AppDialogLoader.show();
-              //   data = await AccountDetailsService.getAccountInformation();
-              // } finally {
-              //   AppDialogLoader.hide();
-              // }
-              // if (data != null &&
-              //     data.data?.sourceOfIncome?.isNotEmpty == true) {
-              //   Navigator.push(
-              //     context,
-              //     MaterialPageRoute(
-              //       builder:
-              //           (context) => SourceOfIncomeSelectionPage(
-              //             sourceOfIncomeList: data?.data?.sourceOfIncome ?? [],
-              //           ),
-              //     ),
-              //   );
-              // } else {
-              //   NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
-              // }
-
+            onPressed: () {
+              // Combine the picked date + time into a single deadline and
+              // store it so it's sent with the reserve payload.
+              final deadline = DateTime(
+                selectedDate.year,
+                selectedDate.month,
+                selectedDate.day,
+                selectedTime.hour,
+                selectedTime.minute,
+              );
+              context.read<ReserveCubit>().setOfferDeadline(deadline);
               NavigationService.navigateTo(AppRoutes.inviteTenantView);
             },
             text: "Continue",

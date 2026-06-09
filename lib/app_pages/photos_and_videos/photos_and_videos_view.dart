@@ -37,19 +37,6 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
       "title": "Video",
       "images": [ImagePath.tempPropertyKitchenImage],
     },
-    // {
-    //   "title": "Exterior",
-    //   "images": [
-    //     ImagePath.propertyTempImage,
-    //     ImagePath.propertyTempImage1,
-    //     ImagePath.propertyTempImage2,
-    //     ImagePath.propertyTempImage1,
-    //     ImagePath.propertyTempImage,
-    //     ImagePath.propertyTempImage1,
-    //     ImagePath.propertyTempImage2,
-    //     ImagePath.propertyTempImage1,
-    //   ],
-    // },
     {
       "title": "Living room",
       "images": [
@@ -121,96 +108,6 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
         ImagePath.outdoorAmenitiesImage,
       ],
     },
-    // {
-    //   "title": "Barbecue area",
-    //   "images": [
-    //     ImagePath.tempBarbecueAreaImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Rooftop patio",
-    //   "images": [
-    //     ImagePath.tempRooftopPatioImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Outdoor pool",
-    //   "images": [
-    //     ImagePath.tempOutdoorPoolImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Outdoor games",
-    //   "images": [
-    //     ImagePath.tempOutdoorGamesImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Patio",
-    //   "images": [
-    //     ImagePath.tempPatioImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Child play area",
-    //   "images": [
-    //     ImagePath.tempChildPlayAreaImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Cabanas",
-    //   "images": [
-    //     ImagePath.tempCabanasImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Fire pit",
-    //   "images": [
-    //     ImagePath.tempFirePitImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Jacuzzi",
-    //   "images": [
-    //     ImagePath.tempJacuzziImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Garden/Lawn",
-    //   "images": [
-    //     ImagePath.tempGardenImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Sport facilities",
-    //   "images": [
-    //     ImagePath.tempSportFacilitiesImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Outdoor light",
-    //   "images": [
-    //     ImagePath.tempOutdoorLightImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Fencing",
-    //   "images": [
-    //     ImagePath.tempFencingImage,
-    //   ],
-    // },
-    // {
-    //   "title": "Etc",
-    //   "images": [
-    //     ImagePath.tempOtherImage,
-    //     ImagePath.tempOtherImage1,
-    //     ImagePath.tempOtherImage2,
-    //     ImagePath.tempParkingIcon,
-    //     ImagePath.tempOutdoorAmenitiesIcon,
-    //     ImagePath.temprRecreationalAmenitiesIcon,
-    //     ImagePath.tempLaundryIcon,
-    //   ],
-    // },
   ];
 
   List<Map<String, dynamic>> _buildSections() {
@@ -229,8 +126,7 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
       if (item is! Map) continue;
       final url = item['url']?.toString();
       if (url == null || url.isEmpty) continue;
-      final category =
-          (item['category']?.toString() ?? 'other').toLowerCase();
+      final category = (item['category']?.toString() ?? 'other').toLowerCase();
       if (category == 'hero') continue;
       final type = (item['type']?.toString() ?? 'IMAGE').toUpperCase();
       if (type == 'VIDEO') {
@@ -251,15 +147,9 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
         .join(' ');
 
     final result = <Map<String, dynamic>>[];
-    final firstImage =
-        grouped.values.isNotEmpty ? grouped.values.first.first : null;
-    result.add({
-      'title': 'Video',
-      'images':
-          videoUrls.isNotEmpty
-              ? videoUrls
-              : [firstImage ?? ImagePath.tempPropertyKitchenImage],
-    });
+    if (videoUrls.isNotEmpty) {
+      result.add({'title': 'Video', 'images': videoUrls});
+    }
 
     for (final cat in order) {
       result.add({'title': prettify(cat), 'images': grouped[cat]!});
@@ -353,33 +243,6 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
       alignment: 0.71, // 0.0 for top, 0.5 for center, 1.0 for bottom
     );
   }
-
-  // void scrollThumbnailIntoView(String title) {
-  //   final index = sections.indexWhere((e) => e['title'] == title);
-  //   if (index <= 0) return;
-  //
-  //   final itemWidth = 142.w + 20.w;
-  //   final itemStart = (index - 1) * itemWidth;
-  //   final itemEnd = itemStart + itemWidth;
-  //
-  //   final viewStart = horizontalScrollController.offset;
-  //   final viewEnd = viewStart + MediaQuery.of(context).size.width - 160.w;
-  //
-  //   if (itemStart < viewStart) {
-  //     horizontalScrollController.animateTo(
-  //       itemStart,
-  //       duration: const Duration(milliseconds: 300),
-  //       curve: Curves.easeInOut,
-  //     );
-  //   } else if (itemEnd > viewEnd) {
-  //     final newOffset = itemEnd - (MediaQuery.of(context).size.width - 160.w);
-  //     horizontalScrollController.animateTo(
-  //       newOffset,
-  //       duration: const Duration(milliseconds: 300),
-  //       curve: Curves.easeInOut,
-  //     );
-  //   }
-  // }
 
   @override
   void dispose() {
@@ -594,13 +457,14 @@ class _PhotosAndVideosViewState extends State<PhotosAndVideosView> {
                                   ),
                                 ),
                               ),
-                              Center(
-                                child: Icon(
-                                  Icons.play_circle_outline,
-                                  size: 28,
-                                  color: Colors.white,
+                              if (sections[0]["title"] == "Video")
+                                Center(
+                                  child: Icon(
+                                    Icons.play_circle_outline,
+                                    size: 28,
+                                    color: Colors.white,
+                                  ),
                                 ),
-                              ),
                             ],
                           ),
                         ),

@@ -43,12 +43,27 @@ class FeatureOnboardingOverlay extends StatefulWidget {
   /// Extra bottom padding to avoid being hidden behind a bottom nav bar.
   final double bottomPadding;
 
+  /// Label for the final-page CTA button. Defaults to 'Get Started'.
+  final String ctaText;
+
+  /// Action for the final-page CTA. When null, the button just dismisses the
+  /// onboarding (default behaviour). Override e.g. to route a guest to login.
+  final VoidCallback? onCtaPressed;
+
+  /// When false the onboarding always shows and cannot be dismissed by Skip or
+  /// the back button — it stays until the CTA action removes it (e.g. a guest
+  /// signing in). Skip then just jumps to the last page. Defaults to true.
+  final bool allowDismiss;
+
   const FeatureOnboardingOverlay({
     super.key,
     required this.preferencesKey,
     required this.pages,
     required this.child,
     this.bottomPadding = 0,
+    this.ctaText = 'Get Started',
+    this.onCtaPressed,
+    this.allowDismiss = true,
   });
 
   @override
@@ -64,7 +79,10 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
   @override
   void initState() {
     super.initState();
-    _showOnboarding.value = !PreferencesManager.getBool(widget.preferencesKey);
+    _showOnboarding.value =
+        widget.allowDismiss
+            ? !PreferencesManager.getBool(widget.preferencesKey)
+            : true;
   }
 
   @override
@@ -78,6 +96,14 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
   void _dismiss() {
     PreferencesManager.setBool(widget.preferencesKey, true);
     _showOnboarding.value = false;
+  }
+
+  void _skipToEnd() {
+    _pageController.animateToPage(
+      widget.pages.length - 1,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
@@ -112,8 +138,10 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
                               );
-                            } else {
+                            } else if (widget.allowDismiss) {
                               _dismiss();
+                            } else {
+                              Navigator.of(context).maybePop();
                             }
                           },
                           child: Icon(
@@ -129,7 +157,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                               return SizedBox.shrink();
                             }
                             return GestureDetector(
-                              onTap: _dismiss,
+                              onTap: widget.allowDismiss ? _dismiss : _skipToEnd,
                               child: Text(
                                 'Skip',
                                 style: AppTextStyleSU.regular16(Colors.grey),
@@ -216,7 +244,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                     width: double.infinity,
                     height: 50.h,
                     child: ElevatedButton(
-                      onPressed: _dismiss,
+                      onPressed: widget.onCtaPressed ?? _dismiss,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.blueSegment,
                         elevation: 0,
@@ -226,7 +254,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                         ),
                       ),
                       child: Text(
-                        'Get Started',
+                        widget.ctaText,
                         style: AppTextStyleSU.semiBold18(Colors.white),
                       ),
                     ),

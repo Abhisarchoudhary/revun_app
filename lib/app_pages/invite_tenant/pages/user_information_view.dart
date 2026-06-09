@@ -12,11 +12,13 @@ import 'add_tenants/personal_information_adults.dart';
 class UserInformationView extends StatefulWidget {
   final String userName;
   final String? userImage;
+  final String? tenantId;
 
   const UserInformationView({
     super.key,
     required this.userName,
     this.userImage,
+    this.tenantId,
   });
 
   @override
@@ -94,6 +96,7 @@ class _UserInformationViewState extends State<UserInformationView> {
                       builder: (_) => PersonalInformationAdultsView(
                         isFromAddAdult: incomeSource == "Yes",
                         hasNoIncome: incomeSource != "Yes",
+                        tenantId: widget.tenantId,
                       ),
                     ),
                   );
