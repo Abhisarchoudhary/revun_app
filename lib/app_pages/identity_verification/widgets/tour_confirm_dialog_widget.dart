@@ -204,12 +204,20 @@ class TourConfirmDialogWidget extends StatelessWidget {
                 AppCommonTextButton(
                   text: "Done",
                   onPressed: () {
+                    final tourId = tour?.id;
+                    if (tourId == null) {
+                      Navigator.of(context).popUntil(
+                        (route) =>
+                            route.settings.name == AppRoutes.yourTourView,
+                      );
+                      return;
+                    }
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
                         builder:
                             (context) => TourDetailsView(
-                              tourId: tour!.id!,
+                              tourId: tourId,
                               tourStatus: tour!.propertyScheduleStatus.name,
                               propertyId: tour!.propertyId,
                               imagePath: tour?.property?.thumbnailImage,

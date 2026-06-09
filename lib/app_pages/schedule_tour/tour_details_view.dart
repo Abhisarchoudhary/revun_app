@@ -59,17 +59,30 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
   TourDetailsData? get tourDetailsData => _tourDetailsNotifier.value;
 
+  // Share-location button hides once permission is granted.
+  final ValueNotifier<bool> _showShareLocationNotifier = ValueNotifier(false);
+
   @override
   void initState() {
     super.initState();
     _sheetController.addListener(_onSheetChanged);
     fetchSimilarProperties();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _ensureLocationPermission();
+      _refreshShareLocationVisibility();
     });
   }
 
-  Future<void> _ensureLocationPermission() async {
+  // Check-only: decides whether to show the Share location button. The actual
+  // permission request happens on tap (_onShareLocationTap).
+  Future<void> _refreshShareLocationVisibility() async {
+    final permission = await Geolocator.checkPermission();
+    final granted =
+        permission == LocationPermission.whileInUse ||
+        permission == LocationPermission.always;
+    _showShareLocationNotifier.value = !granted;
+  }
+
+  Future<void> _onShareLocationTap() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       await Geolocator.openLocationSettings();
@@ -78,7 +91,13 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) return;
+      if (permission == LocationPermission.denied) {
+        ShowAppMessage.showToast(
+          'Location permission is denied',
+          type: ToastType.error,
+        );
+        return;
+      }
     }
     if (permission == LocationPermission.deniedForever) {
       if (!mounted) return;
@@ -86,7 +105,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         context: NavigationService.context,
         builder: (_) => LocationPermissionWidget(),
       );
+      return;
     }
+    // Permission granted — hide the button.
+    _showShareLocationNotifier.value = false;
+    // TODO: send shared location to backend.
   }
 
   void _onSheetChanged() {
@@ -223,7 +246,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         (tourDetailsData?.property?.thumbnailUrl != null)
             ? NetworkImage(tourDetailsData?.property?.thumbnailUrl!)
             : AssetImage(ImagePath.tempHomeIcon) as ImageProvider;
-    final ImageProvider agentImage = AssetImage(ImagePath.person3);
+    final ImageProvider agentImage = AssetImage(
+      tourDetailsData?.agent?.profilePhoto ?? ImagePath.person3,
+    );
     final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
     final ImageProvider tenantImage =
         (tenantPhoto != null && tenantPhoto is String && tenantPhoto.isNotEmpty)
@@ -284,21 +309,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
     // Agent marker (only if tour within 24 hours)
     if (showPeopleMarkers) {
-      var agentIcon = await Container(
-        clipBehavior: Clip.hardEdge,
-        height: 32.h,
-        width: 32.w,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.primaryColor, width: 2.w),
-          color: AppColors.primaryColor,
-          image: DecorationImage(image: agentImage, fit: BoxFit.cover),
-        ),
-      ).toBitmapDescriptor(
-        logicalSize: const Size(50, 50),
-        imageSize: const Size(150, 150),
-      );
-
       final double propertyLat = double.parse(
         tourDetailsData?.property?.latitude ?? "0.0",
       );
@@ -306,13 +316,29 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         tourDetailsData?.property?.longitude ?? "0.0",
       );
 
-      newMarkers.add(
-        Marker(
-          markerId: MarkerId('agent_location'),
-          position: LatLng(propertyLat - 0.0015, propertyLng - 0.002),
-          icon: agentIcon,
-        ),
-      );
+      ///to be shown after revun agent is done
+      // var agentIcon = await Container(
+      //   clipBehavior: Clip.hardEdge,
+      //   height: 32.h,
+      //   width: 32.w,
+      //   decoration: BoxDecoration(
+      //     shape: BoxShape.circle,
+      //     border: Border.all(color: AppColors.primaryColor, width: 2.w),
+      //     color: AppColors.primaryColor,
+      //     image: DecorationImage(image: agentImage, fit: BoxFit.cover),
+      //   ),
+      // ).toBitmapDescriptor(
+      //   logicalSize: const Size(50, 50),
+      //   imageSize: const Size(150, 150),
+      // );
+      //
+      // newMarkers.add(
+      //   Marker(
+      //     markerId: MarkerId('agent_location'),
+      //     position: LatLng(propertyLat - 0.0015, propertyLng - 0.002),
+      //     icon: agentIcon,
+      //   ),
+      // );
 
       /// User/Tenant marker to be shown in in_person only
       if (tourDetailsData?.typeOfTour == "in_person") {
@@ -355,6 +381,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     _isCompareActiveNotifier.dispose();
     _comparePropertyNotifier.dispose();
     _tourDetailsNotifier.dispose();
+    _showShareLocationNotifier.dispose();
     _mapController?.dispose();
     _markerIconCache.clear();
     super.dispose();
@@ -640,12 +667,20 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   Positioned(
                     top: 500.h,
                     right: 16.w,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24.r),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-                        child: SvgPicture.string(
-                          '''<svg width="159" height="40" viewBox="0 0 159 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: _showShareLocationNotifier,
+                      builder: (context, showShareLocation, _) {
+                        if (!showShareLocation) {
+                          return const SizedBox.shrink();
+                        }
+                        return GestureDetector(
+                          onTap: _onShareLocationTap,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(24.r),
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                              child: SvgPicture.string(
+                                '''<svg width="159" height="40" viewBox="0 0 159 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-4" y="-4" width="167" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_22220_102010_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_ii_22220_102010)" data-figma-bg-blur-radius="4">
 <path d="M0 20C0 8.95431 8.95431 0 20 0H139C150.046 0 159 8.95431 159 20C159 31.0457 150.046 40 139 40H20C8.95431 40 0 31.0457 0 20Z" fill="#3D6195" fill-opacity="0.3"/>
 <path d="M21.9997 15.3333C21.0767 15.3333 20.1744 15.6069 19.407 16.1197C18.6396 16.6325 18.0414 17.3613 17.6882 18.2141C17.335 19.0668 17.2426 20.0051 17.4227 20.9103C17.6027 21.8156 18.0472 22.6471 18.6998 23.2998C19.3525 23.9524 20.184 24.3969 21.0893 24.5769C21.9945 24.757 22.9328 24.6646 23.7855 24.3114C24.6383 23.9581 25.3671 23.36 25.8799 22.5926C26.3926 21.8252 26.6663 20.9229 26.6663 19.9999C26.6649 18.7627 26.1727 17.5766 25.2979 16.7017C24.423 15.8269 23.2369 15.3347 21.9997 15.3333Z" fill="white"/>
@@ -673,8 +708,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 </clipPath></defs>
 </svg>
 ''',
-                        ),
-                      ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   DraggableScrollableSheet(
@@ -2302,12 +2340,11 @@ class BottomTourButton extends StatelessWidget {
                 final timeDifference = tourDetails.date?.difference(
                   DateTime.now(),
                 );
-                if (isUserFaceVerified == false) {
+                if (!isUserFaceVerified) {
                   await showDialog(
                     context: NavigationService.context,
                     builder: (context) => VerifyIdentityDialogWidget(),
                   );
-                  return;
                 }
                 if (timeDifference!.inHours >= 24 ||
                     timeDifference.inHours <= 4) {
@@ -2332,10 +2369,9 @@ class BottomTourButton extends StatelessWidget {
                   ),
                   // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
                 );
-                NavigationService.context.read<YourTourCubit>().confirmTour(
-                  tour,
-                  NavigationService.context,
-                );
+                (NavigationService.context as BuildContext)
+                    .read<YourTourCubit>()
+                    .confirmTour(tour, NavigationService.context);
               },
             ),
           ),
@@ -2418,9 +2454,9 @@ class BottomTourButton extends StatelessWidget {
       }
       final propertyId = tourDetails.propertyId;
       if (propertyId != null) {
-        NavigationService.context.read<PropertyDetailCubit>().loadProperty(
-          propertyId,
-        );
+        (NavigationService.context as BuildContext)
+            .read<PropertyDetailCubit>()
+            .loadProperty(propertyId);
       }
       NavigationService.navigateTo(AppRoutes.offerMoveInSelectionView);
     },

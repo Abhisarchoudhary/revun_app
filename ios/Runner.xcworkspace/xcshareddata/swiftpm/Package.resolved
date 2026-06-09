@@ -203,8 +203,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/GetStream/stream-video-swift-webrtc.git",
       "state" : {
-        "revision" : "af8bb8ff4da92953567d777baba55369f998dc01",
-        "version" : "137.0.54"
+        "revision" : "f8689677681ed6b8d0f17b409cbbde67273017b2",
+        "version" : "145.9.0"
       }
     },
     {

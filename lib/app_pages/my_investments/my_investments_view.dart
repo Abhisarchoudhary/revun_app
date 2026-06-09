@@ -69,7 +69,6 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
     return FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.investmentsOnboardingScreen,
       pages: _investmentOnboardingPages(),
-      bottomPadding: 18.h,
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar:

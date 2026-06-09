@@ -78,7 +78,6 @@ class _ToursViewState extends State<ToursView> {
   @override
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
-      bottomPadding: 120.h,
       preferencesKey: PreferencesKeys.toursOnboardingScreen,
       pages: _toursOnboardingPages(),
       child: Scaffold(

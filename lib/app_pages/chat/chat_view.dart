@@ -73,7 +73,6 @@ class ChatViewBody extends StatelessWidget {
               child: FeatureOnboardingOverlay(
                 preferencesKey: PreferencesKeys.chatOnboardingSeen,
                 pages: _chatOnboardingPages(),
-                bottomPadding: 126.h,
                 child: const ChannelListPage(),
               ),
             );
