@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -19,6 +20,24 @@ class MoveInDateSectionWidget extends StatefulWidget {
 
 class _MoveInDateSectionWidgetState extends State<MoveInDateSectionWidget> {
   final TextEditingController moveInDateController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Seed move-in date from the value saved in preferences (Schedule Tour)
+    // when the filter cubit doesn't already have one.
+    final cubit = context.read<RentalPreferencesCubit>();
+    if (cubit.state.data?.moveInDate == null) {
+      final String? savedMoveIn = PreferencesManager.getString(
+        PreferencesKeys.preferredMoveInDate,
+      );
+      final DateTime? savedMoveInDate =
+          savedMoveIn != null ? DateTime.tryParse(savedMoveIn) : null;
+      if (savedMoveInDate != null) {
+        cubit.updateMoveInDate(savedMoveInDate);
+      }
+    }
+  }
 
   @override
   void dispose() {

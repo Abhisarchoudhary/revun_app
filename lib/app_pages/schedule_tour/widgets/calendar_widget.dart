@@ -180,7 +180,7 @@ class CalendarWidget extends StatelessWidget {
             ),
             12.verticalSpace,
             AppCommonButtonContainer(
-              onPressed: () {
+              onPressed: () async {
                 if (state.selectedDate == null ||
                     state.selectedTimeSlot == null) {
                   ShowAppMessage.showToast(
@@ -193,9 +193,13 @@ class CalendarWidget extends StatelessWidget {
                       useThreeStep,
                     );
                   } else {
-                    context.read<ScheduleTourCubit>().continueToNextStep2(
-                      context,
-                    );
+                    // Skips the move-in page when a usable saved date exists.
+                    final skip = await context
+                        .read<ScheduleTourCubit>()
+                        .continueToNextStep2(context);
+                    if (skip && context.mounted) {
+                      await _proceedAfterMoveInDate(context);
+                    }
                   }
                 }
               },
