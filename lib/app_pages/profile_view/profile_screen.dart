@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/chat_services.dart';
 import 'package:revun/app_pages/agent_profile_view/report_user_view.dart';
@@ -23,23 +24,23 @@ import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
-class OwnerProfileScreen extends StatefulWidget {
+class ProfileScreen extends StatefulWidget {
   final bool isReviews;
-  final String? ownerId;
-  final String? ownerName;
+  final String? userId;
+  final String? userName;
 
-  const OwnerProfileScreen({
+  const ProfileScreen({
     super.key,
     this.isReviews = false,
-    this.ownerId,
-    this.ownerName,
+    this.userId,
+    this.userName,
   });
 
   @override
-  State<OwnerProfileScreen> createState() => _OwnerProfileScreenState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _OwnerProfileScreenState extends State<OwnerProfileScreen>
+class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   late TabController _controller;
   final ScrollController _scrollController = ScrollController();
@@ -49,7 +50,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
   bool _isReported = false;
   bool showMore = false;
 
-  String get _profiledUserName => widget.ownerName ?? 'Andres H';
+  String get _profiledUserName => widget.userName ?? 'Andres H';
 
   @override
   void initState() {
@@ -66,10 +67,10 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
     super.initState();
   }
 
-  Future<void> _openOwnerChat() async {
-    final ownerId = widget.ownerId;
-    if (ownerId == null || ownerId.isEmpty) {
-      ShowAppMessage.showToast('Owner unavailable', type: ToastType.error);
+  Future<void> _openProfileChat() async {
+    final userId = widget.userId;
+    if (userId == null || userId.isEmpty) {
+      ShowAppMessage.showToast('Profile unavailable', type: ToastType.error);
       return;
     }
 
@@ -88,7 +89,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
 
     try {
       final channelResponse = await ChatService.getOrCreateOneToOneChannel(
-        otherUserId: ownerId,
+        otherUserId: userId,
         otherUserType: 'user',
       );
 
@@ -134,7 +135,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: 'Owner Profile',
+        title: 'Profile',
         actions: [
           GestureDetector(
             onTap: () => _showProfileMenu(context),
@@ -209,7 +210,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
               ),
               8.verticalSpace,
               GestureDetector(
-                onTap: _openOwnerChat,
+                onTap: _openProfileChat,
                 child: Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 11.w,
@@ -268,9 +269,12 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                 ),
               ),
               12.verticalSpace,
-              Text(
-                "Learn more",
-                style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+              GestureDetector(
+                onTap: () => PrivacySecurityPage.show(context),
+                child: Text(
+                  "Learn more",
+                  style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+                ),
               ),
             ],
           ),
@@ -939,7 +943,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                           AppRoutes.reportUserView,
                           arguments: ReportUserArgs(
                             userName: _profiledUserName,
-                            agentId: widget.ownerId,
+                            agentId: widget.userId,
                           ),
                         );
                         if (result == true && mounted) {

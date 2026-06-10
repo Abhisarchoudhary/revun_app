@@ -6,10 +6,16 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
-import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 
-class ViewProfileView extends StatelessWidget {
+class ViewProfileView extends StatefulWidget {
   const ViewProfileView({super.key});
+
+  @override
+  State<ViewProfileView> createState() => _ViewProfileViewState();
+}
+
+class _ViewProfileViewState extends State<ViewProfileView> {
+  bool _isExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +34,7 @@ class ViewProfileView extends StatelessWidget {
             24.verticalSpace,
 
             24.verticalSpace,
-            _buildIntroductionSection(context),
+            _buildIntroductionSection(),
             40.verticalSpace,
             _buildReviewsSection(),
             40.verticalSpace,
@@ -184,7 +190,7 @@ class ViewProfileView extends StatelessWidget {
     );
   }
 
-  Widget _buildIntroductionSection(BuildContext context) {
+  Widget _buildIntroductionSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -224,20 +230,22 @@ class ViewProfileView extends StatelessWidget {
         16.verticalSpace,
         // Bio text
         Text(
-          "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appre....",
+          "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment."
+          "\n\n"
+          "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city.",
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             textHeight: 24 / 16,
           ).copyWith(letterSpacing: 0.3),
           textAlign: TextAlign.justify,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
+          maxLines: _isExpanded ? null : 3,
+          overflow: _isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
         ),
         8.verticalSpace,
         GestureDetector(
-          onTap: () => PrivacySecurityPage.show(context),
+          onTap: () => setState(() => _isExpanded = !_isExpanded),
           child: Text(
-            "Read more",
+            _isExpanded ? "Read less" : "Read more",
             style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
           ),
         ),

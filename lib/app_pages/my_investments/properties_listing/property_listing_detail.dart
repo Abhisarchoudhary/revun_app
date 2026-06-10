@@ -12,7 +12,7 @@ import 'package:revun/app_pages/my_investments/transactions/transactions_graph.d
 import 'package:revun/app_pages/my_investments/transactions/transactions_screen.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_state.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/extensions/num_extension.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
@@ -432,7 +432,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => OwnerProfileScreen()),
+          MaterialPageRoute(builder: (context) => ProfileScreen()),
         );
       },
       child: Column(

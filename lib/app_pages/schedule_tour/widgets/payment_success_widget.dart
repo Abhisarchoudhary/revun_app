@@ -49,16 +49,20 @@ class _PaymentSuccessWidgetState extends State<PaymentSuccessWidget> {
   }
 
   void _continueFlow() {
+    // The credit-report sub-flow (credit report → payment → success) collapses
+    // back to the screen that spawned it. payment → success was a replacement,
+    // so popping until the credit report route — then once more — returns to
+    // the original spawner regardless of how many screens were shown in between
+    // (no brittle fixed pop count).
+    Navigator.of(context).popUntil(
+      (route) => route.settings.name == AppRoutes.creditReportWidget,
+    );
     if (widget.arguments?['isRoommate'] == true) {
-      Navigator.pop(context);
-      Navigator.pop(context);
-      Navigator.pop(context);
+      Navigator.of(context).pop();
       Navigator.of(context).pushNamed(AppRoutes.roommateSourceOfIncomeView);
     } else {
-      Navigator.pop(context, true);
-      Navigator.pop(context, true);
-      Navigator.pop(context, true);
-      // context.read<ScheduleTourCubit>().continueToNextStep3(false);
+      // Deliver success to the awaiting spawner so it can start the next flow.
+      Navigator.of(context).pop(true);
     }
   }
 

@@ -432,9 +432,12 @@ class _PaymentWidgetState extends State<PaymentWidget> {
               backgroundColor: AppColors.newPrimaryColor,
               borderColor: Colors.transparent,
               onPressed: () {
-                NavigationService.navigateTo(
+                // Replace payment with the success screen so the intermediate
+                // payment step collapses into a single slot above the credit
+                // report screen (and isn't re-entered via back).
+                NavigationService.navigateToReplacement(
                   AppRoutes.paymentSuccessWidget,
-                  arguments: {"isRoommate": widget.arguments?['isRoommate']},
+                  argument: {"isRoommate": widget.arguments?['isRoommate']},
                 );
               },
             ),

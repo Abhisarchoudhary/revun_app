@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
@@ -68,7 +68,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerProfileScreen(),));
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => ProfileScreen(),));
                     },
                     child: Stack(
                       children: [
@@ -141,7 +141,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerProfileScreen(isReviews: true,),));
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => ProfileScreen(isReviews: true,),));
                         },
                         child: Column(
                           children: [

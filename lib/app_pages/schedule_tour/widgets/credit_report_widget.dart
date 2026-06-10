@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -245,6 +246,14 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                           ),
                         );
                       } else {
+                        // Skipping the tour credit report counts as handled, so
+                        // it isn't shown again on later tour scheduling.
+                        if (reportFor == CreditReportFor.tours) {
+                          PreferencesManager.setBool(
+                            PreferencesKeys.tourCreditReportHandled,
+                            true,
+                          );
+                        }
                         context.read<ScheduleTourCubit>().continueToStep4();
                         Navigator.pop(context);
                       }

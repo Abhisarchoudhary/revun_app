@@ -1180,9 +1180,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   context,
                   MaterialPageRoute(
                     builder:
-                        (context) => AgentProfileScreen(
-                          agentId: tourDetailsData?.agent?.id,
-                          agentName: tourDetailsData?.agent?.name,
+                        (context) => ProfileScreen(
+                          userId: tourDetailsData?.agent?.id,
+                          userName: tourDetailsData?.agent?.name,
                         ),
                   ),
                 );
@@ -1271,7 +1271,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                       context,
                       MaterialPageRoute(
                         builder:
-                            (context) => OwnerProfileScreen(isReviews: true),
+                            (context) => ProfileScreen(isReviews: true),
                       ),
                     );
                   },

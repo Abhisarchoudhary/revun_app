@@ -10,7 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/account_details.dart';
 import 'package:revun/api/api_service/chat_services.dart';
 import 'package:revun/api/api_service/tour_and_task_services.dart';
-import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:revun/app_pages/invite_to_tour/invite_guest_view.dart';
@@ -18,7 +18,6 @@ import 'package:revun/app_pages/personal_information/personal_information_view.d
 import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
 import 'package:revun/app_pages/properties/widgets/location_permission_widget.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
 import 'package:revun/app_pages/schedule_tour/join_meeting_chat.dart';

@@ -10,7 +10,7 @@ import 'package:revun/app_pages/my_stays/give_notice/n11_form_view.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_current_stay_screen.dart';
 import 'package:revun/app_pages/my_stays/services/tenant_services_screen.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/offer/offer.dart';
@@ -495,9 +495,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                   context,
                                   MaterialPageRoute(
                                     builder:
-                                        (context) => OwnerProfileScreen(
-                                          ownerName: "Mark A",
-                                          ownerId:
+                                        (context) => ProfileScreen(
+                                          userName: "Mark A",
+                                          userId:
                                               "41be36a9-4faf-497f-a219-a89e0a78b9d7",
                                         ),
                                   ),

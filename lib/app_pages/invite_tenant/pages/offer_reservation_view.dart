@@ -7,7 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/agent_services.dart';
 import 'package:revun/api/api_service/chat_services.dart';
-import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_access_view.dart';
@@ -591,9 +591,9 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                             context,
                             MaterialPageRoute(
                               builder:
-                                  (context) => AgentProfileScreen(
-                                    agentId: agentId,
-                                    agentName: _agent?.displayName,
+                                  (context) => ProfileScreen(
+                                    userId: agentId,
+                                    userName: _agent?.displayName,
                                   ),
                             ),
                           );
@@ -701,10 +701,10 @@ class _OfferReservationViewState extends State<OfferReservationView> {
                                 context,
                                 MaterialPageRoute(
                                   builder:
-                                      (context) => AgentProfileScreen(
+                                      (context) => ProfileScreen(
                                         isReviews: true,
-                                        agentId: agentId,
-                                        agentName: _agent?.displayName,
+                                        userId: agentId,
+                                        userName: _agent?.displayName,
                                       ),
                                 ),
                               );

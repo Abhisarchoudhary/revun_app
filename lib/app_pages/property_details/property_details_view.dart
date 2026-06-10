@@ -10,7 +10,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:revun/api/api_service/auth_services.dart';
-import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/agreement_dialog/agreement_dialog.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
@@ -18,7 +18,6 @@ import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
 import 'package:revun/app_pages/photos_and_videos/photos_and_videos_view.dart';
 import 'package:revun/app_pages/properties/widgets/auth_verification.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
 import 'package:revun/app_pages/property_details/owner_properties_page.dart';
 import 'package:revun/app_pages/property_details/property_detail_calculator.dart';
 import 'package:revun/app_pages/property_details/widgets/building_feature_widget.dart';
@@ -1367,7 +1366,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
           MaterialPageRoute(
             builder:
                 (context) =>
-                    AgentProfileScreen(agentName: agentName, agentId: agentId),
+                    ProfileScreen(userName: agentName, userId: agentId),
           ),
         );
       },
@@ -1430,7 +1429,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                         context,
                         MaterialPageRoute(
                           builder:
-                              (context) => OwnerProfileScreen(isReviews: true),
+                              (context) => ProfileScreen(isReviews: true),
                         ),
                       );
                     },

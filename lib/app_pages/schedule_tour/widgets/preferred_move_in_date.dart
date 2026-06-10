@@ -621,20 +621,38 @@ Future<void> _proceedAfterMoveInDate(BuildContext context) async {
     ShowAppMessage.showToast("Please select a move-in date.");
     return;
   }
-  if (!context.mounted) return;
-  final bool? isShowSuccess = await NavigationService.navigateTo(
-    AppRoutes.creditReportWidget,
-    arguments: {"isRoommate": false, "creditReportFor": "tours"},
+
+  // Once the credit report has been generated or skipped on a previous tour,
+  // don't show it again — continue straight on.
+  final bool creditReportHandled = PreferencesManager.getBool(
+    PreferencesKeys.tourCreditReportHandled,
   );
+
+  bool? isShowSuccess;
+  if (!creditReportHandled) {
+    if (!context.mounted) return;
+    isShowSuccess = await NavigationService.navigateTo(
+      AppRoutes.creditReportWidget,
+      arguments: {"isRoommate": false, "creditReportFor": "tours"},
+    );
+  }
+
   final AccountInfoResponse? data =
       await AccountDetailsService.getAccountInformation();
   if (data == null) return;
+  final bool hasIncome = data.data?.sourceOfIncome?.isNotEmpty == true;
+
   if (isShowSuccess == true && context.mounted) {
+    // Credit report generated this time — remember it so it isn't shown again.
+    await PreferencesManager.setBool(
+      PreferencesKeys.tourCreditReportHandled,
+      true,
+    );
     CreditGeneratingDialog.show(
       context,
       onDonePressed: () {
         ///if no income source added add it first before going to step 4
-        if (data.data?.sourceOfIncome?.isEmpty == true) {
+        if (!hasIncome) {
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -644,9 +662,20 @@ Future<void> _proceedAfterMoveInDate(BuildContext context) async {
         }
       },
     );
-  }
-  if (data.data?.sourceOfIncome?.isNotEmpty == true) {
-    cubit.continueToStep4();
+    if (hasIncome) {
+      cubit.continueToStep4();
+    }
     return;
+  }
+
+  // Credit report was skipped, already handled before, or generation cancelled.
+  if (hasIncome) {
+    cubit.continueToStep4();
+  } else if (context.mounted) {
+    ///if no income source added add it first before going to step 4
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const ScheduleSourceOfIncome()),
+    );
   }
 }

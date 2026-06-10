@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
@@ -427,7 +427,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => OwnerProfileScreen(),
+                                  builder: (context) => ProfileScreen(),
                                 ),
                               );
                             },
@@ -520,7 +520,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                                     context,
                                     MaterialPageRoute(
                                       builder:
-                                          (context) => OwnerProfileScreen(
+                                          (context) => ProfileScreen(
                                             isReviews: true,
                                           ),
                                     ),

@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -468,7 +468,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => OwnerProfileScreen(),
+                                builder: (context) => ProfileScreen(),
                               ),
                             );
                           },
@@ -560,7 +560,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                   MaterialPageRoute(
                                     builder:
                                         (context) =>
-                                            OwnerProfileScreen(isReviews: true),
+                                            ProfileScreen(isReviews: true),
                                   ),
                                 );
                               },

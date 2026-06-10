@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/photos_and_videos/photo_details_view.dart';
+import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 import 'package:revun/app_pages/property_details/video_details_view.dart';
 import 'package:revun/app_pages/property_details/widgets/review_dialog_widget.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
@@ -175,7 +176,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                             ),
                             10.verticalSpace,
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () => PrivacySecurityPage.show(context),
                               child: Text(
                                 "Learn more",
                                 style: AppTextStyleSU.semiBold16(
