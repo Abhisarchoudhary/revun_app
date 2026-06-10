@@ -2,6 +2,7 @@ part of '../your_tour_view.dart';
 
 class NeedToLoginWidget extends StatelessWidget {
   final String? description;
+
   const NeedToLoginWidget({super.key, this.description});
 
   @override
@@ -10,11 +11,7 @@ class NeedToLoginWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgIcon(
-            assetPath: ImagePath.logoIcon,
-            color: AppColors.primaryColor,
-            height: 110.h,
-          ),
+          SvgIcon(assetPath: ImagePath.logoIcon, height: 110.h),
           24.verticalSpace,
           Text(
             "Log in to Revun",
@@ -44,7 +41,7 @@ class NeedToLoginWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.r),
             ),
           ),
-          40.verticalSpace,
+          32.verticalSpace,
           RichText(
             textAlign: TextAlign.center,
             text: TextSpan(

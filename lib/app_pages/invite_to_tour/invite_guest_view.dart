@@ -92,7 +92,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
       children: [
         InviteOptionTile(
           svgIcon: _addNewUserSvg,
-          label: 'Add New User',
+          label: 'Add new user',
           isSelected: _selectedIndex == 0,
           onTap: () {
             setState(() => _selectedIndex = 0);
@@ -107,7 +107,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         16.verticalSpace,
         InviteOptionTile(
           svgIcon: _findExistingUserSvg,
-          label: 'Find Existing User',
+          label: 'Find existing user',
           isSelected: _selectedIndex == 1,
           onTap: () {
             setState(() => _selectedIndex = 1);
@@ -137,7 +137,7 @@ class _InviteGuestViewState extends State<InviteGuestView> {
         16.verticalSpace,
         InviteOptionTile(
           svgIcon: _shareLinkSvg,
-          label: 'Share invite Link',
+          label: 'Share invite link',
           isSelected: _selectedIndex == 3,
           onTap: () {
             setState(() => _selectedIndex = 3);

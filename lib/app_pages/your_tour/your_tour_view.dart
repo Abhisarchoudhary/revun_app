@@ -543,8 +543,10 @@ class _YourTourViewState extends State<YourTourView> {
                                           return const SizedBox.shrink();
                                         }
                                         if (token == null || token!.isEmpty) {
-                                          return Container(
-                                            decoration: decoration,
+                                          return Padding(
+                                            padding: EdgeInsets.only(
+                                              top: 100.r,
+                                            ),
                                             child: NeedToLoginWidget(),
                                           );
                                         }
@@ -577,7 +579,8 @@ class _YourTourViewState extends State<YourTourView> {
                     ),
                   ],
                 ),
-                if (!isListEmpty)
+                // Hide the Map button when not logged in or the list is empty.
+                if (!isListEmpty && token != null && token!.isNotEmpty)
                   Positioned(
                     bottom: 16.h,
                     child: ClipRRect(
