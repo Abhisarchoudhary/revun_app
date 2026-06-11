@@ -1,0 +1,23 @@
+{
+  "@@locale": "ja",
+  "appName": "Revun",
+  "save": "保存",
+  "cancel": "キャンセル",
+  "next": "次へ",
+  "skip": "スキップ",
+  "done": "完了",
+  "continueButton": "続ける",
+  "ok": "OK",
+  "yes": "はい",
+  "no": "いいえ",
+  "retry": "再試行",
+  "search": "検索",
+  "searchHere": "ここで検索",
+  "loading": "読み込み中...",
+  "somethingWentWrong": "問題が発生しました",
+  "chooseLanguageTitle": "言語を選択",
+  "choosePreferredLanguageTitle": "希望の言語を選択",
+  "chooseLanguageSubtitle": "言語を選択すると、Revun はチャット、ヘルプ、リスティングを更新し、自宅にいるような感覚になります。",
+  "yourSelection": "あなたの選択",
+  "allLanguages": "すべての言語"
+}

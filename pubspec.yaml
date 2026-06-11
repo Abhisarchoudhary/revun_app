@@ -39,6 +39,8 @@ dependencies:
   flutter_bloc: ^9.1.1
   equatable: ^2.0.5
   intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
   fluttertoast: ^8.2.12
   flutter_svg: ^2.2.0
   animated_notch_bottom_bar: ^1.0.3
@@ -142,6 +144,9 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Enables flutter gen-l10n localization code generation (see l10n.yaml).
+  generate: true
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

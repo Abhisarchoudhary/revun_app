@@ -1,0 +1,23 @@
+{
+  "@@locale": "ar",
+  "appName": "Revun",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "next": "التالي",
+  "skip": "تخطي",
+  "done": "تم",
+  "continueButton": "متابعة",
+  "ok": "حسناً",
+  "yes": "نعم",
+  "no": "لا",
+  "retry": "إعادة المحاولة",
+  "search": "بحث",
+  "searchHere": "ابحث هنا",
+  "loading": "جارٍ التحميل...",
+  "somethingWentWrong": "حدث خطأ ما",
+  "chooseLanguageTitle": "اختر اللغة",
+  "choosePreferredLanguageTitle": "اختر لغتك المفضلة",
+  "chooseLanguageSubtitle": "اختر لغتك وسيقوم Revun بتحديث الدردشة والمساعدة والقوائم لتشعر وكأنك في منزلك.",
+  "yourSelection": "اختيارك",
+  "allLanguages": "كل اللغات"
+}

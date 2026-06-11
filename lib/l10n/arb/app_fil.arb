@@ -1,0 +1,23 @@
+{
+  "@@locale": "fil",
+  "appName": "Revun",
+  "save": "I-save",
+  "cancel": "Kanselahin",
+  "next": "Susunod",
+  "skip": "Laktawan",
+  "done": "Tapos na",
+  "continueButton": "Magpatuloy",
+  "ok": "OK",
+  "yes": "Oo",
+  "no": "Hindi",
+  "retry": "Subukan muli",
+  "search": "Maghanap",
+  "searchHere": "Maghanap dito",
+  "loading": "Naglo-load...",
+  "somethingWentWrong": "May nangyaring mali",
+  "chooseLanguageTitle": "Pumili ng wika",
+  "choosePreferredLanguageTitle": "Piliin ang iyong gustong wika",
+  "chooseLanguageSubtitle": "Piliin ang iyong wika at i-update ng Revun ang chat, tulong, at mga listing para maramdaman mong parang nasa bahay ka.",
+  "yourSelection": "Ang iyong pinili",
+  "allLanguages": "Lahat ng wika"
+}

@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/app_locales.dart';
+import 'package:revun/l10n/cubit/locale_cubit.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/add_event/cubit/add_event_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
@@ -293,6 +296,7 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
           BlocProvider<ChatCubit>(create: (_) => ChatCubit()),
+          BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
         ],
         child: ScreenUtilInit(
           // designSize: const Size(360, 690),
@@ -309,16 +313,26 @@ class MyApp extends StatelessWidget {
                 data: StreamChatConfigurationData(),
                 child: StreamChatTheme(
                   data: StreamChatThemeData(),
-                  child: MaterialApp(
-                    useInheritedMediaQuery: true,
-                    title: 'Revun',
-                    theme: appThemeData,
-                    debugShowCheckedModeBanner: false,
-                    onGenerateRoute: AppPages.generateRoute,
-                    initialRoute: AppRoutes.initialRoute,
-                    navigatorKey: NavigationService.navigatorKey,
-                    navigatorObservers: [NavigationService.routeObserver],
-                    // defaultTransition: Transition.fade,
+                  child: BlocBuilder<LocaleCubit, Locale>(
+                    builder: (context, locale) {
+                      return MaterialApp(
+                        useInheritedMediaQuery: true,
+                        title: 'Revun',
+                        theme: appThemeData,
+                        debugShowCheckedModeBanner: false,
+                        onGenerateRoute: AppPages.generateRoute,
+                        initialRoute: AppRoutes.initialRoute,
+                        navigatorKey: NavigationService.navigatorKey,
+                        navigatorObservers: [NavigationService.routeObserver],
+                        // Localization: active locale comes from LocaleCubit so
+                        // the whole app rebuilds when the language changes.
+                        locale: locale,
+                        supportedLocales: AppLocales.supportedLocales,
+                        localizationsDelegates:
+                            AppLocalizations.localizationsDelegates,
+                        // defaultTransition: Transition.fade,
+                      );
+                    },
                   ),
                 ),
               ),
