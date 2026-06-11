@@ -437,7 +437,10 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                 // report screen (and isn't re-entered via back).
                 NavigationService.navigateToReplacement(
                   AppRoutes.paymentSuccessWidget,
-                  argument: {"isRoommate": widget.arguments?['isRoommate']},
+                  argument: {
+                    "isRoommate": widget.arguments?['isRoommate'],
+                    "creditReportFor": widget.arguments?['creditReportFor'],
+                  },
                 );
               },
             ),

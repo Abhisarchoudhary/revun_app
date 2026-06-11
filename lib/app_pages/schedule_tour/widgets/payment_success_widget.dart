@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/credit_report_widget.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -24,10 +25,22 @@ class _PaymentSuccessWidgetState extends State<PaymentSuccessWidget> {
   /// After the dummy payment succeeds we kick off the SingleKey screening,
   /// then open the returned `tenant_form_url` in an in-app WebView. Once the
   /// user closes the form we continue the original navigation flow.
+  ///
+  /// The screening only belongs to the Documents-Vault credit report flow.
+  /// When the payment came from anywhere else (tours / stays / roommate), we
+  /// skip the screening entirely and just return back.
   Future<void> _startScreeningFlow() async {
     // Let the success state stay visible briefly.
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
+
+    final isDocumentVault =
+        widget.arguments?['creditReportFor'] ==
+        CreditReportFor.documentVault.name;
+    if (!isDocumentVault) {
+      _continueFlow();
+      return;
+    }
 
     final response = await SingleKeyService.startScreening();
     if (!mounted) return;

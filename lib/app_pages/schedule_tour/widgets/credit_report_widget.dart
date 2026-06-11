@@ -271,6 +271,7 @@ class _CreditReportWidgetState extends State<CreditReportWidget> {
                         AppRoutes.paymentWidget,
                         arguments: {
                           "isRoommate": widget.arguments?['isRoommate'],
+                          "creditReportFor": reportFor.name,
                         },
                       );
                     },
