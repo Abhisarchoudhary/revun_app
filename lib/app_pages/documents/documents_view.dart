@@ -122,10 +122,7 @@ class _DocumentsViewState extends State<DocumentsView> {
     if (_screeningComplete && reportUrl != null && reportUrl.isNotEmpty) {
       NavigationService.navigateTo(
         AppRoutes.creditReportDetailPage,
-        arguments: {
-          "htmlReportUrl": reportUrl,
-          "reportUrl": _pdfReportUrl,
-        },
+        arguments: {"htmlReportUrl": reportUrl, "reportUrl": _pdfReportUrl},
       );
       return;
     }
@@ -134,10 +131,9 @@ class _DocumentsViewState extends State<DocumentsView> {
     if (formUrl != null && formUrl.isNotEmpty) {
       final completed = await Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => ScreeningWebViewPage(
-            url: formUrl,
-            pollForCompletion: true,
-          ),
+          builder:
+              (_) =>
+                  ScreeningWebViewPage(url: formUrl, pollForCompletion: true),
         ),
       );
       if (!mounted) return;
