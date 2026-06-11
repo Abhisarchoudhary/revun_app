@@ -1,0 +1,23 @@
+{
+  "@@locale": "zh",
+  "appName": "Revun",
+  "save": "保存",
+  "cancel": "取消",
+  "next": "下一步",
+  "skip": "跳过",
+  "done": "完成",
+  "continueButton": "继续",
+  "ok": "确定",
+  "yes": "是",
+  "no": "否",
+  "retry": "重试",
+  "search": "搜索",
+  "searchHere": "在此搜索",
+  "loading": "加载中...",
+  "somethingWentWrong": "出了点问题",
+  "chooseLanguageTitle": "选择语言",
+  "choosePreferredLanguageTitle": "选择首选语言",
+  "chooseLanguageSubtitle": "选择您的语言，Revun 将更新聊天、帮助和房源，让您感觉宾至如归。",
+  "yourSelection": "您的选择",
+  "allLanguages": "所有语言"
+}

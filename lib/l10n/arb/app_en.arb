@@ -1,0 +1,26 @@
+{
+  "@@locale": "en",
+  "appName": "Revun",
+  "@appName": {
+    "description": "Application name (not translated)."
+  },
+  "save": "Save",
+  "cancel": "Cancel",
+  "next": "Next",
+  "skip": "Skip",
+  "done": "Done",
+  "continueButton": "Continue",
+  "ok": "OK",
+  "yes": "Yes",
+  "no": "No",
+  "retry": "Retry",
+  "search": "Search",
+  "searchHere": "Search Here",
+  "loading": "Loading...",
+  "somethingWentWrong": "Something went wrong",
+  "chooseLanguageTitle": "Choose Language",
+  "choosePreferredLanguageTitle": "Choose Preferred Language",
+  "chooseLanguageSubtitle": "Select your language and Revun will update chat, help, and listings so it feels just like home.",
+  "yourSelection": "Your Selection",
+  "allLanguages": "All Languages"
+}

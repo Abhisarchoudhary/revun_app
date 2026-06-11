@@ -1,0 +1,23 @@
+{
+  "@@locale": "fr",
+  "appName": "Revun",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "next": "Suivant",
+  "skip": "Passer",
+  "done": "Terminé",
+  "continueButton": "Continuer",
+  "ok": "OK",
+  "yes": "Oui",
+  "no": "Non",
+  "retry": "Réessayer",
+  "search": "Rechercher",
+  "searchHere": "Rechercher ici",
+  "loading": "Chargement...",
+  "somethingWentWrong": "Une erreur s'est produite",
+  "chooseLanguageTitle": "Choisir la langue",
+  "choosePreferredLanguageTitle": "Choisissez votre langue préférée",
+  "chooseLanguageSubtitle": "Sélectionnez votre langue et Revun mettra à jour le chat, l'aide et les annonces pour que vous vous sentiez comme chez vous.",
+  "yourSelection": "Votre sélection",
+  "allLanguages": "Toutes les langues"
+}
