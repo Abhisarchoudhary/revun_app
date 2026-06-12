@@ -17748,4 +17748,67 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get commonLike => 'ਪਸੰਦ';
+
+  @override
+  String get onboardingDiscoverTitle => 'ਆਪਣਾ ਅਗਲਾ ਘਰ\nਲੱਭੋ';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'ਰੀਅਲ-ਟਾਈਮ ਲਿਸਟਿੰਗ ਦੇਖੋ, ਮਾਰਕੀਟ ਕੀਮਤਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ, ਅਤੇ ਰਹਿਣ ਜਾਂ ਨਿਵੇਸ਼ ਲਈ ਬਿਲਕੁਲ ਸਹੀ ਥਾਂ ਲੱਭੋ।';
+
+  @override
+  String get onboardingTrackingTitle => 'ਲਾਈਵ ਟ੍ਰੈਕਿੰਗ, ਕੋਈ\nਉਡੀਕ ਨਹੀਂ';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'ਸ਼ੋਅਿੰਗ ਅਤੇ ਮੇਨਟੇਨੈਂਸ ਵਿਜ਼ਿਟ ਲਾਈਵ ਟ੍ਰੈਕ ਕਰੋ, ਰੀਅਲ-ਟਾਈਮ ਅੱਪਡੇਟ ਪ੍ਰਾਪਤ ਕਰੋ, ਅਤੇ ਲੋੜ ਪੈਣ \'ਤੇ ਬਿਲਟ-ਇਨ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਜਾਂ Uber ਵਰਤੋ।';
+
+  @override
+  String get onboardingPaperworkTitle => 'Ontario ਦੇ ਅਨੁਸਾਰ\nਦਸਤਾਵੇਜ਼';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'OREA ਫਾਰਮਾਂ ਅਤੇ ਲੀਜ਼ਾਂ ਤੋਂ ਲੈ ਕੇ ਨੋਟਿਸਾਂ ਅਤੇ ਦਸਤਖਤਾਂ ਤੱਕ, Revun ਹਰ ਚੀਜ਼ ਨੂੰ RECO ਅਤੇ Residential Tenancies Act ਦੇ ਅਨੁਸਾਰ ਰੱਖਦਾ ਹੈ।';
+
+  @override
+  String get onboardingPaymentsTitle => 'ਭੁਗਤਾਨ, ਵਿੱਤੀਕਰਨ\nਅਤੇ ਕਿਰਾਇਆ ਉਗਰਾਹੀ';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'ਪੈਸੇ ਭੇਜੋ ਅਤੇ ਪ੍ਰਾਪਤ ਕਰੋ, ਕਿਸ਼ਤਾਂ ਵਿੱਚ ਭੁਗਤਾਨ ਕਰੋ, ਵਿੱਤੀਕਰਨ ਤੱਕ ਪਹੁੰਚ ਕਰੋ, ਅਤੇ ਬਿਨਾਂ ਉਡੀਕ ਦੇ ਕਿਰਾਇਆ ਤੇਜ਼ੀ ਨਾਲ ਜਮ੍ਹਾਂ ਕਰਵਾਓ।';
+
+  @override
+  String get onboardingPortfolioTitle => 'ਤੁਹਾਡਾ ਸਾਰਾ ਪੋਰਟਫੋਲੀਓ,\nਸਰਲ ਬਣਾਇਆ';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'ਟੂਰ, ਲੀਜ਼ਾਂ ਅਤੇ ਕਿਰਾਏਦਾਰਾਂ ਨੂੰ ਆਸਾਨੀ ਨਾਲ ਸੰਭਾਲੋ। ਕਿਰਾਏਦਾਰ ਪਲੇਸਮੈਂਟ, ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਮੈਂਟ, ਕਾਨੂੰਨੀ ਆਦਿ ਲਈ ਮਾਹਰਾਂ ਨਾਲ ਸਿੱਧਾ ਜੁੜੋ।';
+
+  @override
+  String get onboardingCareersTitle => 'ਕਈ ਬ੍ਰਾਂਡਾਂ ਵਿੱਚ\nਕਰੀਅਰ';
+
+  @override
+  String get onboardingCareersDesc =>
+      'ਇੱਕੋ ਥਾਂ \'ਤੇ ਕਈ ਕੰਪਨੀਆਂ ਵਿੱਚ ਪ੍ਰਾਪਰਟੀ ਮੈਨੇਜਮੈਂਟ, ਰੀਅਲ ਅਸਟੇਟ, ਮੇਨਟੇਨੈਂਸ, ਤਕਨਾਲੋਜੀ ਅਤੇ ਹੋਰ ਖੇਤਰਾਂ ਵਿੱਚ ਨੌਕਰੀਆਂ ਲੱਭੋ।';
+
+  @override
+  String get chooseRoleTenantTitle => 'ਘਰ ਲੱਭੋ';
+
+  @override
+  String get chooseRoleTenantDesc =>
+      'ਵੇਖੋ, ਬੁੱਕ ਕਰੋ, ਅਰਜ਼ੀ ਦਿਓ\nਤੇ ਕਿਰਾਇਆ ਭਰੋ।';
+
+  @override
+  String get chooseRoleOwnerTitle => 'ਪ੍ਰਾਪਰਟੀ ਪ੍ਰਬੰਧਿਤ ਕਰੋ';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'ਕਿਰਾਏਦਾਰ ਲੱਭੋ, ਮੁਰੰਮਤ \'ਤੇ ਨਜ਼ਰ ਰੱਖੋ,\nਕਿਰਾਇਆ ਇਕੱਠਾ ਕਰੋ।';
+
+  @override
+  String get chooseRoleRealtorTitle => 'ਰੀਅਲਟਰ';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'ਲੀਡਜ਼ ਸੰਭਾਲੋ, ਜਦਕਿ Revun\nਕਾਗਜ਼ੀ ਕੰਮ ਕਰੇ।';
 }

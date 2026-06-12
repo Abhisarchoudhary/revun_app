@@ -286,27 +286,45 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
                                       ),
                                     ),
                                     8.horizontalSpace,
-                                    InkWell(
-                                      onTap: () async {
-                                        final data =
-                                            state.propertyDetailsModel?.data;
-                                        final images = data?.imageUrls ?? [];
-                                        final link = await BranchService
-                                            .createPropertyLink(
-                                          propertyId: widget.propertyId,
-                                          title: data?.address,
-                                          imageUrl: images.isNotEmpty
-                                              ? images.first
-                                              : null,
-                                          price: data?.price?.toString(),
-                                        );
-                                        await SharePlus.instance.share(
-                                          ShareParams(text: link),
-                                        );
-                                      },
-                                      child: SvgIcon(
-                                        assetPath: ImagePath.msgIcon,
-                                        height: 44,
+                                    // Builder so `context` resolves to the share
+                                    // button itself, giving the RenderBox used to
+                                    // anchor the iOS/iPad share popover (share_plus
+                                    // requires sharePositionOrigin there).
+                                    Builder(
+                                      builder: (context) => InkWell(
+                                        onTap: () async {
+                                          final data =
+                                              state.propertyDetailsModel?.data;
+                                          final images =
+                                              data?.imageUrls ?? [];
+                                          final link = await BranchService
+                                              .createPropertyLink(
+                                            propertyId: widget.propertyId,
+                                            title: data?.address,
+                                            imageUrl: images.isNotEmpty
+                                                ? images.first
+                                                : null,
+                                            price: data?.price?.toString(),
+                                          );
+                                          final box =
+                                              context.findRenderObject()
+                                                  as RenderBox?;
+                                          await SharePlus.instance.share(
+                                            ShareParams(
+                                              text: link,
+                                              sharePositionOrigin: box != null
+                                                  ? box.localToGlobal(
+                                                          Offset.zero,
+                                                        ) &
+                                                      box.size
+                                                  : null,
+                                            ),
+                                          );
+                                        },
+                                        child: SvgIcon(
+                                          assetPath: ImagePath.msgIcon,
+                                          height: 44,
+                                        ),
                                       ),
                                     ),
                                     16.horizontalSpace,

@@ -16828,6 +16828,62 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonLike => '喜欢';
+
+  @override
+  String get onboardingDiscoverTitle => '发现你的下一个\n家';
+
+  @override
+  String get onboardingDiscoverDesc => '实时浏览房源，对比市场价格，找到理想的居住或投资之地。';
+
+  @override
+  String get onboardingTrackingTitle => '实时追踪，无需\n苦等';
+
+  @override
+  String get onboardingTrackingDesc => '实时追踪看房和维修上门，获取即时更新，并在需要时使用内置导航或 Uber。';
+
+  @override
+  String get onboardingPaperworkTitle => '符合 Ontario\n法规的文件';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      '从 OREA 表格、租约到通知和签名，Revun 让一切都符合 RECO 和 Residential Tenancies Act 的要求。';
+
+  @override
+  String get onboardingPaymentsTitle => '付款、融资\n与租金收取';
+
+  @override
+  String get onboardingPaymentsDesc => '收发款项、分期付款、获取融资，并快速到账收取租金，无需等待。';
+
+  @override
+  String get onboardingPortfolioTitle => '你的整个投资组合，\n化繁为简';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      '轻松管理看房、租约和租户。直接与专家联系，处理租户安置、物业管理、法律等事务。';
+
+  @override
+  String get onboardingCareersTitle => '多个品牌\n职业机会';
+
+  @override
+  String get onboardingCareersDesc => '在一个平台上探索多家公司的物业管理、房地产、维修、技术等领域的职位。';
+
+  @override
+  String get chooseRoleTenantTitle => '寻找住房';
+
+  @override
+  String get chooseRoleTenantDesc => '浏览、预订、申请\n并支付租金。';
+
+  @override
+  String get chooseRoleOwnerTitle => '管理房产';
+
+  @override
+  String get chooseRoleOwnerDesc => '寻找租户、跟踪维护\n并收取租金。';
+
+  @override
+  String get chooseRoleRealtorTitle => '房产经纪人';
+
+  @override
+  String get chooseRoleRealtorDesc => '管理潜在客户，由 Revun\n处理文书工作。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -33660,4 +33716,60 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get commonLike => '喜歡';
+
+  @override
+  String get onboardingDiscoverTitle => '發現你的下一個\n家';
+
+  @override
+  String get onboardingDiscoverDesc => '即時瀏覽房源，比較市場價格，找到理想的居住或投資之地。';
+
+  @override
+  String get onboardingTrackingTitle => '即時追蹤，無需\n苦等';
+
+  @override
+  String get onboardingTrackingDesc => '即時追蹤看房和維修上門，獲取即時更新，並在需要時使用內建導航或 Uber。';
+
+  @override
+  String get onboardingPaperworkTitle => '符合 Ontario\n法規的文件';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      '從 OREA 表格、租約到通知和簽名，Revun 讓一切都符合 RECO 和 Residential Tenancies Act 的要求。';
+
+  @override
+  String get onboardingPaymentsTitle => '付款、融資\n與租金收取';
+
+  @override
+  String get onboardingPaymentsDesc => '收發款項、分期付款、獲取融資，並快速到帳收取租金，無需等待。';
+
+  @override
+  String get onboardingPortfolioTitle => '你的整個投資組合，\n化繁為簡';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      '輕鬆管理看房、租約和租戶。直接與專家聯繫，處理租戶安置、物業管理、法律等事務。';
+
+  @override
+  String get onboardingCareersTitle => '多個品牌\n職業機會';
+
+  @override
+  String get onboardingCareersDesc => '在一個平台上探索多家公司的物業管理、房地產、維修、技術等領域的職位。';
+
+  @override
+  String get chooseRoleTenantTitle => '尋找住房';
+
+  @override
+  String get chooseRoleTenantDesc => '瀏覽、預訂、申請\n並支付租金。';
+
+  @override
+  String get chooseRoleOwnerTitle => '管理房產';
+
+  @override
+  String get chooseRoleOwnerDesc => '尋找租客、追蹤維護\n並收取租金。';
+
+  @override
+  String get chooseRoleRealtorTitle => '房地產經紀人';
+
+  @override
+  String get chooseRoleRealtorDesc => '管理潛在客戶，由 Revun\n處理文書工作。';
 }

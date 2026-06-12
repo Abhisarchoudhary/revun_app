@@ -11,6 +11,7 @@ import 'package:revun/app_pages/onboarding/choose_user_type.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/app_locales.dart';
 import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
@@ -58,21 +59,25 @@ class _LoginViewState extends State<LoginView> {
     }
   }
 
-  ({String label, String icon}) _currentLanguage() {
-    switch (PreferencesManager.getPreferredLanguage()) {
-      case 'es':
-        return (label: 'Spanish', icon: ImagePath.spanishLanguageIcon);
-      case 'fr':
-        return (label: 'French', icon: ImagePath.frenchLanguageIcon);
-      case 'de':
-        return (label: 'German', icon: ImagePath.germanLanguageIcon);
-      case 'zh':
-        return (label: 'Chinese', icon: ImagePath.chineseLanguageIcon);
-      case 'ja':
-        return (label: 'Japanese', icon: ImagePath.japaneseLanguageIcon);
-      default:
-        return (label: 'English', icon: ImagePath.englishLanguageIcon);
+  /// Active language from the central [AppLocales] registry so the chip covers
+  /// every supported locale (not just the six with PNG icons) and never drifts
+  /// from the picker.
+  AppLanguage _currentLanguage() =>
+      AppLocales.languageFromCode(PreferencesManager.getPreferredLanguage());
+
+  /// Leading flag for the chip: PNG asset when one exists, otherwise the
+  /// emoji-flag fallback (mirrors the picker in `choose_language_view.dart`).
+  Widget _languageFlag(AppLanguage lang) {
+    if (lang.assetIcon != null) {
+      return Image.asset(lang.assetIcon!, height: 24.h, width: 24.w);
     }
+    return SizedBox(
+      height: 24.h,
+      width: 24.w,
+      child: Center(
+        child: Text(lang.emojiFlag ?? '🏳️', style: TextStyle(fontSize: 20.sp)),
+      ),
+    );
   }
 
   void _openLanguagePicker() {
@@ -736,10 +741,10 @@ class _LoginViewState extends State<LoginView> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(lang.icon, height: 24.h, width: 24.w),
+            _languageFlag(lang),
             8.horizontalSpace,
             Text(
-              lang.label,
+              lang.name,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],

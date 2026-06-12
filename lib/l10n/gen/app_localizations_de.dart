@@ -18015,4 +18015,68 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get commonLike => 'Gefällt mir';
+
+  @override
+  String get onboardingDiscoverTitle => 'Entdecke Dein Nächstes\nZuhause';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'Durchstöbere Angebote in Echtzeit, vergleiche Marktpreise und finde den perfekten Ort zum Wohnen oder Investieren.';
+
+  @override
+  String get onboardingTrackingTitle => 'Live-Tracking, Ohne\nWartezeit';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'Verfolge Besichtigungen und Wartungstermine live, erhalte Echtzeit-Updates und nutze bei Bedarf die integrierte Navigation oder Uber.';
+
+  @override
+  String get onboardingPaperworkTitle => 'Ontario-Konforme\nUnterlagen';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'Von OREA-Formularen und Mietverträgen bis zu Mitteilungen und Unterschriften hält Revun alles im Einklang mit RECO und dem Residential Tenancies Act.';
+
+  @override
+  String get onboardingPaymentsTitle => 'Zahlungen, Finanzierung\n& Mieteinzug';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'Sende und empfange Geld, zahle in Raten, nutze Finanzierungen und erhalte deine Miete schnell und ohne Wartezeit gutgeschrieben.';
+
+  @override
+  String get onboardingPortfolioTitle =>
+      'Dein Gesamtes Portfolio,\nVereinfacht';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'Behalte Besichtigungen, Mietverträge und Mieter mühelos im Blick. Vernetze dich direkt mit Experten für Mietervermittlung, Immobilienverwaltung, Recht usw.';
+
+  @override
+  String get onboardingCareersTitle => 'Karrieren bei\nMehreren Marken';
+
+  @override
+  String get onboardingCareersDesc =>
+      'Entdecke Jobs in der Immobilienverwaltung, im Immobilienbereich, in der Wartung, in der Technik und mehr bei mehreren Unternehmen an einem Ort.';
+
+  @override
+  String get chooseRoleTenantTitle => 'Zuhause finden';
+
+  @override
+  String get chooseRoleTenantDesc =>
+      'Suchen, buchen, bewerben\nund Miete zahlen.';
+
+  @override
+  String get chooseRoleOwnerTitle => 'Immobilie verwalten';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'Mieter finden, Wartung verfolgen,\nMiete einziehen.';
+
+  @override
+  String get chooseRoleRealtorTitle => 'Immobilienmakler';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'Leads verwalten, während Revun\nden Papierkram erledigt.';
 }

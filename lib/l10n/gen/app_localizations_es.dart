@@ -18066,4 +18066,68 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commonLike => 'Me gusta';
+
+  @override
+  String get onboardingDiscoverTitle => 'Descubre Tu Próximo\nHogar';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'Explora anuncios en tiempo real, compara precios de mercado y encuentra el lugar perfecto para vivir o invertir.';
+
+  @override
+  String get onboardingTrackingTitle => 'Seguimiento en Vivo, Sin\nEsperas';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'Sigue las visitas y los servicios de mantenimiento en vivo, recibe actualizaciones en tiempo real y usa las indicaciones integradas o Uber cuando lo necesites.';
+
+  @override
+  String get onboardingPaperworkTitle => 'Documentación Conforme\na Ontario';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'Desde formularios OREA y contratos de arrendamiento hasta avisos y firmas, Revun mantiene todo en línea con RECO y la Residential Tenancies Act.';
+
+  @override
+  String get onboardingPaymentsTitle =>
+      'Pagos, Financiación\ny Cobro de Alquiler';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'Envía y recibe dinero, paga a plazos, accede a financiación y recibe el alquiler depositado rápido sin esperas.';
+
+  @override
+  String get onboardingPortfolioTitle => 'Toda Tu Cartera,\nSimplificada';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'Supervisa visitas, contratos e inquilinos sin esfuerzo. Conecta directamente con expertos para colocación de inquilinos, administración de propiedades, asesoría legal, etc.';
+
+  @override
+  String get onboardingCareersTitle => 'Carreras en\nMúltiples Marcas';
+
+  @override
+  String get onboardingCareersDesc =>
+      'Explora empleos en administración de propiedades, bienes raíces, mantenimiento, tecnología y más en múltiples empresas, todo en un solo lugar.';
+
+  @override
+  String get chooseRoleTenantTitle => 'Encuentra un hogar';
+
+  @override
+  String get chooseRoleTenantDesc =>
+      'Explora, reserva, solicita\ny paga el alquiler.';
+
+  @override
+  String get chooseRoleOwnerTitle => 'Gestionar propiedad';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'Encuentra inquilinos, controla\nel mantenimiento, cobra el alquiler.';
+
+  @override
+  String get chooseRoleRealtorTitle => 'Agente inmobiliario';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'Gestiona clientes mientras Revun\nse encarga del papeleo.';
 }

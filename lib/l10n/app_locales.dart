@@ -116,6 +116,16 @@ class AppLocales {
   /// Default locale when no preference is stored.
   static const Locale fallbackLocale = Locale('en');
 
+  /// Resolves a stored preference [code] to its [AppLanguage]. Defaults to
+  /// English (the first entry) when the code is null or unknown, so callers
+  /// always get a renderable name + flag.
+  static AppLanguage languageFromCode(String? code) {
+    for (final lang in all) {
+      if (lang.code == code) return lang;
+    }
+    return all.first;
+  }
+
   /// Resolves a stored preference [code] to its [Locale]. Null when unknown.
   static Locale? localeFromCode(String? code) {
     if (code == null) return null;
