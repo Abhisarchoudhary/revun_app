@@ -17028,4 +17028,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commonLike => 'いいね';
+
+  @override
+  String get onboardingDiscoverTitle => '次の住まいを\n見つけよう';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'リアルタイムの物件情報を閲覧し、市場価格を比較して、住むにも投資にも最適な場所を見つけましょう。';
+
+  @override
+  String get onboardingTrackingTitle => 'リアルタイム追跡で\n待ち時間ゼロ';
+
+  @override
+  String get onboardingTrackingDesc =>
+      '内見やメンテナンス訪問をリアルタイムで追跡し、最新情報を受け取り、必要に応じて内蔵のルート案内や Uber を利用できます。';
+
+  @override
+  String get onboardingPaperworkTitle => 'Ontario の法令に\n準拠した書類';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'OREA のフォームやリース契約から通知や署名まで、Revun はすべてを RECO および Residential Tenancies Act に準拠させます。';
+
+  @override
+  String get onboardingPaymentsTitle => '支払い、融資\nと家賃の集金';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'お金の送受信、分割払い、融資の利用、そして待つことなく家賃を素早く入金できます。';
+
+  @override
+  String get onboardingPortfolioTitle => 'あなたのポートフォリオ全体を\nシンプルに';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      '内見、リース契約、入居者を手間なく管理。入居者の紹介、不動産管理、法務などについて専門家と直接つながれます。';
+
+  @override
+  String get onboardingCareersTitle => '複数のブランドで\nキャリアを築く';
+
+  @override
+  String get onboardingCareersDesc =>
+      '不動産管理、不動産、メンテナンス、テクノロジーなど、複数の企業の求人を一か所で探せます。';
+
+  @override
+  String get chooseRoleTenantTitle => '住まいを探す';
+
+  @override
+  String get chooseRoleTenantDesc => '物件を探し、予約・申込み\n家賃の支払いも。';
+
+  @override
+  String get chooseRoleOwnerTitle => '物件を管理';
+
+  @override
+  String get chooseRoleOwnerDesc => '入居者を探し、修繕を管理\n家賃を集金。';
+
+  @override
+  String get chooseRoleRealtorTitle => '不動産業者';
+
+  @override
+  String get chooseRoleRealtorDesc => '見込み客を管理、書類作業は\nRevun にお任せ。';
 }

@@ -18058,4 +18058,72 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get commonLike => 'Gusto';
+
+  @override
+  String get onboardingDiscoverTitle =>
+      'Tuklasin ang Iyong Susunod\nna Tahanan';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'Mag-browse ng mga listing sa real time, ihambing ang mga presyo sa merkado, at hanapin ang perpektong lugar para tirhan o paglaanan ng puhunan.';
+
+  @override
+  String get onboardingTrackingTitle =>
+      'Live na Pagsubaybay, Walang\nPaghihintay';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'Subaybayan ang mga showing at pagbisita para sa maintenance nang live, makakuha ng real-time na update, at gamitin ang built-in na direksyon o Uber kapag kailangan.';
+
+  @override
+  String get onboardingPaperworkTitle =>
+      'Mga Dokumentong Sumusunod\nsa Ontario';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'Mula sa mga form ng OREA at lease hanggang sa mga abiso at lagda, pinananatili ng Revun na naaayon ang lahat sa RECO at sa Residential Tenancies Act.';
+
+  @override
+  String get onboardingPaymentsTitle =>
+      'Mga Bayad, Pinansiyo\n& Pagkolekta ng Upa';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'Magpadala at tumanggap ng pera, magbayad nang hulugan, mag-access ng pinansiyo, at makuha ang upa nang mabilis na walang paghihintay.';
+
+  @override
+  String get onboardingPortfolioTitle =>
+      'Ang Iyong Buong Portfolio,\nPinasimple';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'Pangasiwaan ang mga tour, lease, at tenant nang walang abala. Direktang kumonekta sa mga eksperto para sa tenant placement, property management, legal, atbp.';
+
+  @override
+  String get onboardingCareersTitle => 'Mga Karera sa\nMaraming Brand';
+
+  @override
+  String get onboardingCareersDesc =>
+      'Tuklasin ang mga trabaho sa property management, real estate, maintenance, tech, at marami pa mula sa iba\'t ibang kompanya sa iisang lugar.';
+
+  @override
+  String get chooseRoleTenantTitle => 'Maghanap ng Tahanan';
+
+  @override
+  String get chooseRoleTenantDesc =>
+      'Mag-browse, mag-book, mag-apply\nat magbayad ng upa.';
+
+  @override
+  String get chooseRoleOwnerTitle => 'Pamahalaan ang Ari-arian';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'Maghanap ng nangungupahan, subaybayan\nang maintenance, mangolekta ng upa.';
+
+  @override
+  String get chooseRoleRealtorTitle => 'Realtor';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'Pamahalaan ang mga lead habang ang Revun\nang bahala sa papeles.';
 }

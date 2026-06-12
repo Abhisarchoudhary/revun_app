@@ -18188,4 +18188,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonLike => 'J\'aime';
+
+  @override
+  String get onboardingDiscoverTitle => 'Découvrez Votre Prochain\nChez-Vous';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'Parcourez les annonces en temps réel, comparez les prix du marché et trouvez l\'endroit idéal pour vivre ou investir.';
+
+  @override
+  String get onboardingTrackingTitle => 'Suivi en Direct, Sans\nAttente';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'Suivez les visites et les interventions d\'entretien en direct, recevez des mises à jour en temps réel et utilisez l\'itinéraire intégré ou Uber au besoin.';
+
+  @override
+  String get onboardingPaperworkTitle => 'Documents Conformes\nà l\'Ontario';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'Des formulaires OREA et baux aux avis et signatures, Revun assure la conformité de tout avec RECO et la Residential Tenancies Act.';
+
+  @override
+  String get onboardingPaymentsTitle =>
+      'Paiements, Financement\net Perception des Loyers';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'Envoyez et recevez de l\'argent, payez en plusieurs versements, accédez au financement et recevez vos loyers rapidement, sans attendre.';
+
+  @override
+  String get onboardingPortfolioTitle => 'Tout Votre Portefeuille,\nSimplifié';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'Gérez sans effort les visites, les baux et les locataires. Connectez-vous directement avec des experts pour le placement de locataires, la gestion immobilière, le juridique, etc.';
+
+  @override
+  String get onboardingCareersTitle => 'Des Carrières dans\nPlusieurs Marques';
+
+  @override
+  String get onboardingCareersDesc =>
+      'Explorez des emplois en gestion immobilière, immobilier, entretien, technologie et plus encore, au sein de plusieurs entreprises, en un seul endroit.';
+
+  @override
+  String get chooseRoleTenantTitle => 'Trouver un logement';
+
+  @override
+  String get chooseRoleTenantDesc =>
+      'Explorez, réservez, postulez\net payez le loyer.';
+
+  @override
+  String get chooseRoleOwnerTitle => 'Gérer un bien';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'Trouvez des locataires, suivez\nl\'entretien, percevez le loyer.';
+
+  @override
+  String get chooseRoleRealtorTitle => 'Agent immobilier';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'Gérez vos prospects pendant que Revun\ns\'occupe de la paperasse.';
 }

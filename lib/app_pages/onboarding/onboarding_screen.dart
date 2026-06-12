@@ -19,42 +19,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   final ValueNotifier<int> _currentPage = ValueNotifier<int>(0);
 
-  static final List<_OnboardingData> _pages = [
+  /// Number of onboarding pages. Kept as a const so paging logic never has to
+  /// build the localized list just to read its length.
+  static const int _pageCount = 6;
+
+  /// Onboarding content built from [AppLocalizations] at render time so the
+  /// titles/descriptions follow the active locale. Can't be a static-const list
+  /// (no `BuildContext` at static-init), hence resolved per build.
+  List<_OnboardingData> _pages(AppLocalizations l10n) => [
     _OnboardingData(
       image: ImagePath.onboarding1,
-      title: 'Discover Your Next\nHome',
-      description:
-          'Browse real-time listings, compare market prices, and find the perfect place to live or invest.',
+      title: l10n.onboardingDiscoverTitle,
+      description: l10n.onboardingDiscoverDesc,
     ),
     _OnboardingData(
       image: ImagePath.onboarding2,
-      title: 'Live Tracking, No\nWaiting Around',
-      description:
-          'Track showings and maintenance visits live, get real-time updates, and use built-in directions or Uber when needed.',
+      title: l10n.onboardingTrackingTitle,
+      description: l10n.onboardingTrackingDesc,
     ),
     _OnboardingData(
       image: ImagePath.onboarding3,
-      title: 'Ontario-Compliant\nPaperwork',
-      description:
-          'From OREA forms and leases to notices and signatures, Revun keeps everything aligned with RECO and the Residential Tenancies Act.',
+      title: l10n.onboardingPaperworkTitle,
+      description: l10n.onboardingPaperworkDesc,
     ),
     _OnboardingData(
       image: ImagePath.onboarding4,
-      title: 'Payments, Financing\n& Rent Collection',
-      description:
-          'Send and receive money, pay in installments, access financing, and get rent deposited fast without waiting.',
+      title: l10n.onboardingPaymentsTitle,
+      description: l10n.onboardingPaymentsDesc,
     ),
     _OnboardingData(
       image: ImagePath.onboarding5,
-      title: 'Your Entire Portfolio,\nSimplified',
-      description:
-          'Oversee tours, leases, & tenants effortlessly. Connect with experts directly for tenant placement, property management, legal, etc.',
+      title: l10n.onboardingPortfolioTitle,
+      description: l10n.onboardingPortfolioDesc,
     ),
     _OnboardingData(
       image: ImagePath.onboarding6,
-      title: 'Careers Across\nMultiple Brands',
-      description:
-          'Explore jobs in property management, real estate, maintenance, tech, and more across multiple companies in one place.',
+      title: l10n.onboardingCareersTitle,
+      description: l10n.onboardingCareersDesc,
     ),
   ];
 
@@ -66,7 +67,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _onNext() {
-    if (_currentPage.value < _pages.length - 1) {
+    if (_currentPage.value < _pageCount - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 350),
         curve: Curves.easeInOut,
@@ -82,6 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final pages = _pages(AppLocalizations.of(context));
     return  Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -89,10 +91,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Expanded(
             child: PageView.builder(
               controller: _pageController,
-              itemCount: _pages.length,
+              itemCount: pages.length,
               onPageChanged: (index) => _currentPage.value = index,
               itemBuilder: (context, index) {
-                final page = _pages[index];
+                final page = pages[index];
                 return _OnboardingPage(data: page);
               },
             ),

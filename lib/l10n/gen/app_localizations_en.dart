@@ -17694,4 +17694,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonLike => 'Like';
+
+  @override
+  String get onboardingDiscoverTitle => 'Discover Your Next\nHome';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'Browse real-time listings, compare market prices, and find the perfect place to live or invest.';
+
+  @override
+  String get onboardingTrackingTitle => 'Live Tracking, No\nWaiting Around';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'Track showings and maintenance visits live, get real-time updates, and use built-in directions or Uber when needed.';
+
+  @override
+  String get onboardingPaperworkTitle => 'Ontario-Compliant\nPaperwork';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'From OREA forms and leases to notices and signatures, Revun keeps everything aligned with RECO and the Residential Tenancies Act.';
+
+  @override
+  String get onboardingPaymentsTitle =>
+      'Payments, Financing\n& Rent Collection';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'Send and receive money, pay in installments, access financing, and get rent deposited fast without waiting.';
+
+  @override
+  String get onboardingPortfolioTitle => 'Your Entire Portfolio,\nSimplified';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'Oversee tours, leases, & tenants effortlessly. Connect with experts directly for tenant placement, property management, legal, etc.';
+
+  @override
+  String get onboardingCareersTitle => 'Careers Across\nMultiple Brands';
+
+  @override
+  String get onboardingCareersDesc =>
+      'Explore jobs in property management, real estate, maintenance, tech, and more across multiple companies in one place.';
+
+  @override
+  String get chooseRoleTenantTitle => 'Find a Home';
+
+  @override
+  String get chooseRoleTenantDesc => 'Browse, book, apply and pay\nrent.';
+
+  @override
+  String get chooseRoleOwnerTitle => 'Manage Property';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'Find tenants, track\nmaintenance, collect rent.';
+
+  @override
+  String get chooseRoleRealtorTitle => 'Realtor';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'Manage leads while Revun\nhandles paperwork.';
 }

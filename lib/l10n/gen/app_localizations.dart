@@ -33306,6 +33306,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Like'**
   String get commonLike;
+
+  /// No description provided for @onboardingDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Your Next\nHome'**
+  String get onboardingDiscoverTitle;
+
+  /// No description provided for @onboardingDiscoverDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse real-time listings, compare market prices, and find the perfect place to live or invest.'**
+  String get onboardingDiscoverDesc;
+
+  /// No description provided for @onboardingTrackingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Tracking, No\nWaiting Around'**
+  String get onboardingTrackingTitle;
+
+  /// No description provided for @onboardingTrackingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Track showings and maintenance visits live, get real-time updates, and use built-in directions or Uber when needed.'**
+  String get onboardingTrackingDesc;
+
+  /// No description provided for @onboardingPaperworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ontario-Compliant\nPaperwork'**
+  String get onboardingPaperworkTitle;
+
+  /// No description provided for @onboardingPaperworkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'From OREA forms and leases to notices and signatures, Revun keeps everything aligned with RECO and the Residential Tenancies Act.'**
+  String get onboardingPaperworkDesc;
+
+  /// No description provided for @onboardingPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments, Financing\n& Rent Collection'**
+  String get onboardingPaymentsTitle;
+
+  /// No description provided for @onboardingPaymentsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Send and receive money, pay in installments, access financing, and get rent deposited fast without waiting.'**
+  String get onboardingPaymentsDesc;
+
+  /// No description provided for @onboardingPortfolioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Entire Portfolio,\nSimplified'**
+  String get onboardingPortfolioTitle;
+
+  /// No description provided for @onboardingPortfolioDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversee tours, leases, & tenants effortlessly. Connect with experts directly for tenant placement, property management, legal, etc.'**
+  String get onboardingPortfolioDesc;
+
+  /// No description provided for @onboardingCareersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Careers Across\nMultiple Brands'**
+  String get onboardingCareersTitle;
+
+  /// No description provided for @onboardingCareersDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore jobs in property management, real estate, maintenance, tech, and more across multiple companies in one place.'**
+  String get onboardingCareersDesc;
+
+  /// No description provided for @chooseRoleTenantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a Home'**
+  String get chooseRoleTenantTitle;
+
+  /// No description provided for @chooseRoleTenantDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse, book, apply and pay\nrent.'**
+  String get chooseRoleTenantDesc;
+
+  /// No description provided for @chooseRoleOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Property'**
+  String get chooseRoleOwnerTitle;
+
+  /// No description provided for @chooseRoleOwnerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Find tenants, track\nmaintenance, collect rent.'**
+  String get chooseRoleOwnerDesc;
+
+  /// No description provided for @chooseRoleRealtorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Realtor'**
+  String get chooseRoleRealtorTitle;
+
+  /// No description provided for @chooseRoleRealtorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage leads while Revun\nhandles paperwork.'**
+  String get chooseRoleRealtorDesc;
 }
 
 class _AppLocalizationsDelegate

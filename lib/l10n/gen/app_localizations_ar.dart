@@ -17582,4 +17582,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonLike => 'إعجاب';
+
+  @override
+  String get onboardingDiscoverTitle => 'اكتشف منزلك\nالقادم';
+
+  @override
+  String get onboardingDiscoverDesc =>
+      'تصفّح القوائم في الوقت الفعلي، وقارن أسعار السوق، واعثر على المكان المثالي للسكن أو الاستثمار.';
+
+  @override
+  String get onboardingTrackingTitle => 'تتبّع مباشر، بلا\nانتظار';
+
+  @override
+  String get onboardingTrackingDesc =>
+      'تابع المعاينات وزيارات الصيانة مباشرةً، واحصل على تحديثات فورية، واستخدم الاتجاهات المدمجة أو Uber عند الحاجة.';
+
+  @override
+  String get onboardingPaperworkTitle => 'أوراق متوافقة\nمع Ontario';
+
+  @override
+  String get onboardingPaperworkDesc =>
+      'من نماذج OREA وعقود الإيجار إلى الإشعارات والتوقيعات، يبقي Revun كل شيء متوافقًا مع RECO و Residential Tenancies Act.';
+
+  @override
+  String get onboardingPaymentsTitle => 'المدفوعات والتمويل\nوتحصيل الإيجار';
+
+  @override
+  String get onboardingPaymentsDesc =>
+      'أرسِل الأموال واستلمها، وادفع بالأقساط، واحصل على التمويل، واستلم الإيجار بسرعة دون انتظار.';
+
+  @override
+  String get onboardingPortfolioTitle => 'محفظتك بالكامل،\nببساطة';
+
+  @override
+  String get onboardingPortfolioDesc =>
+      'أدِر الجولات وعقود الإيجار والمستأجرين بكل سهولة. تواصل مباشرةً مع الخبراء لإيجاد المستأجرين وإدارة العقارات والشؤون القانونية وما إلى ذلك.';
+
+  @override
+  String get onboardingCareersTitle => 'وظائف عبر\nعلامات تجارية متعددة';
+
+  @override
+  String get onboardingCareersDesc =>
+      'اكتشف وظائف في إدارة العقارات والعقارات والصيانة والتقنية والمزيد عبر شركات متعددة في مكان واحد.';
+
+  @override
+  String get chooseRoleTenantTitle => 'ابحث عن منزل';
+
+  @override
+  String get chooseRoleTenantDesc => 'تصفّح واحجز وقدّم\nوادفع الإيجار.';
+
+  @override
+  String get chooseRoleOwnerTitle => 'إدارة العقار';
+
+  @override
+  String get chooseRoleOwnerDesc =>
+      'ابحث عن المستأجرين، وتابع\nالصيانة، وحصّل الإيجار.';
+
+  @override
+  String get chooseRoleRealtorTitle => 'وكيل عقاري';
+
+  @override
+  String get chooseRoleRealtorDesc =>
+      'أدِر العملاء المحتملين بينما يتولّى Revun\nالأعمال الورقية.';
 }
