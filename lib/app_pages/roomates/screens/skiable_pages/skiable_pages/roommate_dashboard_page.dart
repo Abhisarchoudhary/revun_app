@@ -8,6 +8,7 @@ import 'package:revun/app_pages/roomates/screens/roommates_edit_profile2.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/manage_roommates_page.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -33,7 +34,9 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
       child: BlocBuilder<RoommateProfileCubit, RoommateProfileState>(
         builder: (context, state) {
           return Scaffold(
-            appBar: CommonAppbar(title: "Roommates"),
+            appBar: CommonAppbar(
+              title: AppLocalizations.of(context).roommatesTitle,
+            ),
             body:
                 state.isLoadingPreferences
                     ? AppLoader()
@@ -53,7 +56,10 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
                                       text: TextSpan(
                                         children: [
                                           TextSpan(
-                                            text: "Match, Manage, & Connect ",
+                                            text:
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).roommateDashboardHeadlineLead,
                                             style: AppTextStyleSU.bold20(
                                               AppColors.primaryText,
                                               textHeight: 24 / 20,
@@ -63,7 +69,9 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
                                           ),
                                           TextSpan(
                                             text:
-                                                "with the right people to share your space.",
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).roommateDashboardHeadlineTail,
                                             style: AppTextStyleSU.regular20(
                                               textHeight: 24 / 20,
                                               AppColors.primaryText,
@@ -158,7 +166,7 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Profile",
+                        AppLocalizations.of(context).roommateProfileCardTitle,
                         style: AppTextStyleSU.bold18(AppColors.primaryText),
                       ),
                       Icon(
@@ -257,7 +265,7 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
                 20.verticalSpace,
                 Center(
                   child: Text(
-                    "Update preferences",
+                    AppLocalizations.of(context).roommateUpdatePreferences,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ),
@@ -300,7 +308,7 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Manage",
+                  AppLocalizations.of(context).roommateManageCardTitle,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 ),
                 Icon(
@@ -371,7 +379,7 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
                   Padding(
                     padding: EdgeInsets.only(top: 10.h),
                     child: Text(
-                      "Matches",
+                      AppLocalizations.of(context).roommateMatchesLabel,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                   ),
@@ -433,7 +441,7 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Find a roommate",
+                    AppLocalizations.of(context).roommateFindCardTitle,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   Icon(
@@ -448,7 +456,7 @@ class _RoommateDashboardPageState extends State<RoommateDashboardPage> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.w),
               child: Text(
-                "Browse and match with tenants who share your lifestyle and budget.",
+                AppLocalizations.of(context).roommateFindCardSubtitle,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryText,
                   textHeight: 24 / 16,

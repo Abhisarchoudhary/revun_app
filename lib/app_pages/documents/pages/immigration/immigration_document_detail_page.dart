@@ -17,6 +17,7 @@ import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/custom_confirmation_dialog.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -95,9 +96,10 @@ class _ImmigrationDocumentDetailPageViewState
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace This Item?",
-            description: "Are you sure you want to replace this item?",
-            confirmText: "Replace",
+            title: AppLocalizations.of(context).immigrationReplaceItemTitle,
+            description:
+                AppLocalizations.of(context).immigrationReplaceItemMessage,
+            confirmText: AppLocalizations.of(context).immigrationReplace,
             onConfirm: () {
               Navigator.pop(context);
               context
@@ -107,7 +109,7 @@ class _ImmigrationDocumentDetailPageViewState
                     widget.immigrationDocument,
                   );
             },
-            cancelText: "Cancel",
+            cancelText: AppLocalizations.of(context).cancel,
             onCancel: () => Navigator.pop(context),
           ),
     );
@@ -130,7 +132,7 @@ class _ImmigrationDocumentDetailPageViewState
         ),
         centerTitle: true,
         title: Text(
-          "Immigration",
+          AppLocalizations.of(context).immigrationTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -167,10 +169,15 @@ class _ImmigrationDocumentDetailPageViewState
                             children: [
                               TextSpan(
                                 text:
-                                    "This letter is issued by your employer to confirm your ",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).immigrationLetterIntro,
                               ),
                               TextSpan(
-                                text: "current employment status, income,",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).immigrationLetterIntroBold,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                   textHeight: 24 / 16,
@@ -190,7 +197,9 @@ class _ImmigrationDocumentDetailPageViewState
                         ),
                         if (_isExpanded) ...[
                           Text(
-                            "and any government assistance programs, if applicable.Date — Written within the last 60 days.Employer Contact — Name, phone number, and email of HR, manager, supervisor, or any authorized person.Income — How much you earn (any format: hourly, weekly, monthly, yearly). Must show gross pay before taxes, not take-home pay.Start Date — When you began working.Employment Status — State if you are full-time or part-time. If paid hourly, include hours scheduled per week or month.",
+                            AppLocalizations.of(
+                              context,
+                            ).immigrationLetterDetails,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -206,7 +215,9 @@ class _ImmigrationDocumentDetailPageViewState
                               });
                             },
                             child: Text(
-                              _isExpanded ? "Read less" : "Read more",
+                              _isExpanded
+                                  ? AppLocalizations.of(context).immigrationReadLess
+                                  : AppLocalizations.of(context).immigrationReadMore,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryColor,
                               ).copyWith(decoration: TextDecoration.underline),
@@ -323,7 +334,9 @@ class _ImmigrationDocumentDetailPageViewState
                                     horizontal: 16.w,
                                   ),
                                   child: Text(
-                                    "Sample document",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).immigrationSampleDocument,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.textWhiteColor,
                                     ),
@@ -394,13 +407,13 @@ class _ImmigrationDocumentSection extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Upload or scan Document",
+              AppLocalizations.of(context).immigrationUploadOrScanDocument,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),
             12.verticalSpace,
             Text(
-              "PDF, JPEG or PNG only",
+              AppLocalizations.of(context).immigrationPdfJpegPngOnly,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),
@@ -627,15 +640,24 @@ class _ImmigrationDocumentSection extends StatelessWidget {
                             context: context,
                             builder:
                                 (context) => CustomConfirmDialog(
-                                  title: "Replace This Item?",
+                                  title:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).immigrationReplaceItemTitle,
                                   description:
-                                      "Are you sure you want to replace this item?",
-                                  confirmText: "Replace",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).immigrationReplaceItemMessage,
+                                  confirmText:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).immigrationReplace,
                                   onConfirm: () {
                                     Navigator.pop(context);
                                     onReplace();
                                   },
-                                  cancelText: "Cancel",
+                                  cancelText:
+                                      AppLocalizations.of(context).cancel,
                                   onCancel: () => Navigator.pop(context),
                                 ),
                           );
@@ -653,7 +675,7 @@ class _ImmigrationDocumentSection extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "Replace",
+                        AppLocalizations.of(context).immigrationReplace,
                         style: AppTextStyleSU.regular18(textColor),
                       ),
                     ],
@@ -676,7 +698,7 @@ class _ImmigrationDocumentSection extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "Upload",
+                        AppLocalizations.of(context).immigrationUpload,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),
@@ -770,7 +792,7 @@ class _DownloadImmigrationDocumentButtonState
         ], text: 'Immigration Document');
         log('✅ PDF shared successfully');
         ShowAppMessage.showToast(
-          "PDF shared successfully",
+          AppLocalizations.of(context).immigrationPdfSharedSuccessfully,
           type: ToastType.success,
         );
       } else {
@@ -780,13 +802,13 @@ class _DownloadImmigrationDocumentButtonState
         if (saved) {
           log('✅ Document saved successfully');
           ShowAppMessage.showToast(
-            "Document saved to Photos",
+            AppLocalizations.of(context).immigrationDocumentSavedToPhotos,
             type: ToastType.success,
           );
         } else {
           log('❌ Failed to save document (returned false)');
           ShowAppMessage.showToast(
-            "Unable to save the document",
+            AppLocalizations.of(context).immigrationUnableToSaveDocument,
             type: ToastType.error,
           );
         }
@@ -894,7 +916,7 @@ class _DownloadImmigrationDocumentButtonState
           ),
           8.horizontalSpace,
           Text(
-            "Download",
+            AppLocalizations.of(context).immigrationDownload,
             style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),
         ],

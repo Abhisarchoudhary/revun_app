@@ -69,6 +69,7 @@ import 'package:revun/app_pages/current_residence/add_location_view.dart';
 import 'package:revun/app_pages/current_residence/current_residence_view1.dart';
 import 'package:revun/app_pages/current_residence/current_residence_view2.dart';
 import 'package:revun/app_pages/current_residence/current_residence_view3.dart';
+import 'package:revun/app_pages/current_residence/current_residence_summary_view.dart';
 import 'package:revun/app_pages/current_residence/property-type1.dart';
 import 'package:revun/app_pages/current_residence/property-type2.dart';
 import 'package:revun/app_pages/documents/documents_view.dart';
@@ -610,6 +611,11 @@ abstract class AppPages {
       case AppRoutes.currentResidenceView3:
         return MaterialPageRoute(
           builder: (_) => CurrentResidenceView3(),
+          settings: settings,
+        );
+      case AppRoutes.currentResidenceSummary:
+        return MaterialPageRoute(
+          builder: (_) => CurrentResidenceSummaryView(),
           settings: settings,
         );
       case AppRoutes.vehiclesView:
@@ -1302,8 +1308,13 @@ abstract class AppPages {
           settings: settings,
         );
       case AppRoutes.creditReportDetailPage:
+        final args = settings.arguments;
+        final argsMap = args is Map<String, dynamic> ? args : null;
         return MaterialPageRoute(
-          builder: (_) => const CreditReportDetailPage(),
+          builder: (_) => CreditReportDetailPage(
+            htmlReportUrl: argsMap?['htmlReportUrl']?.toString(),
+            reportUrl: argsMap?['reportUrl']?.toString(),
+          ),
           settings: settings,
         );
       case AppRoutes.creditReportWidget:

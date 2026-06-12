@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -21,43 +22,51 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Accessibility'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).accessibilityTitle),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 10),
         children: [
           // 1. Accessibility Mode (Switch)
           _buildSwitchRow(
-            title: 'Accessibility mode',
-            subtitle: 'Improves overall accessibility of HomeSwipe',
+            title: AppLocalizations.of(context).accessibilityModeTitle,
+            subtitle: AppLocalizations.of(context).accessibilityModeSubtitle,
             value: _accessibilityMode,
             onChanged: (val) => setState(() => _accessibilityMode = val),
           ),
 
           // 2. Text Size (Nav)
           _buildNavRow(
-            title: 'Text size',
-            subtitle: 'Default',
+            title: AppLocalizations.of(context).accessibilityTextSize,
+            subtitle: AppLocalizations.of(context).accessibilityDefault,
             onTap: () => NavigationService.navigateTo(AppRoutes.textSizePage),
           ),
 
           // 3. Contrast (Nav)
-          _buildNavRow(title: 'Contrast', subtitle: 'Default', onTap: () {}),
+          _buildNavRow(
+            title: AppLocalizations.of(context).accessibilityContrast,
+            subtitle: AppLocalizations.of(context).accessibilityDefault,
+            onTap: () {},
+          ),
 
           // 4. Magnification (Nav)
-          _buildNavRow(title: 'Magnification', subtitle: 'Off', onTap: () {}),
+          _buildNavRow(
+            title: AppLocalizations.of(context).accessibilityMagnification,
+            subtitle: AppLocalizations.of(context).accessibilityOff,
+            onTap: () {},
+          ),
 
           // 5. In-call live caption (Nav)
           _buildNavRow(
-            title: 'In-call live caption',
-            subtitle: 'Off',
+            title: AppLocalizations.of(context).accessibilityInCallLiveCaption,
+            subtitle: AppLocalizations.of(context).accessibilityOff,
             onTap: () {},
           ),
 
           // 6. Haptic feedback (Switch)
           _buildSwitchRow(
-            title: 'Haptic feedback',
+            title: AppLocalizations.of(context).accessibilityHapticFeedback,
             subtitle:
-                'Haptic feedback uses touch-based vibrations to provide confirmation and information.',
+                AppLocalizations.of(context).accessibilityHapticFeedbackSubtitle,
             value: _hapticFeedback,
             onChanged: (val) => setState(() => _hapticFeedback = val),
           ),
@@ -71,18 +80,22 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
               vertical: 8.0,
             ),
             child: Text(
-              'Advanced',
+              AppLocalizations.of(context).accessibilityAdvanced,
               style: AppTextStyleSU.bold16(AppColors.subTextColor2),
             ),
           ),
 
           // 7. Screen reader (Nav)
-          _buildNavRow(title: 'Screen reader', subtitle: 'Off', onTap: () {}),
+          _buildNavRow(
+            title: AppLocalizations.of(context).accessibilityScreenReader,
+            subtitle: AppLocalizations.of(context).accessibilityOff,
+            onTap: () {},
+          ),
 
           // 8. Color blindness (Nav)
           _buildNavRow(
-            title: 'Color blindness',
-            subtitle: 'Normal',
+            title: AppLocalizations.of(context).accessibilityColorBlindness,
+            subtitle: AppLocalizations.of(context).accessibilityNormal,
             onTap: () {},
           ),
 

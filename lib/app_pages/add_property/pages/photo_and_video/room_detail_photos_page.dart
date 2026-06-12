@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -151,7 +152,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
               ),
               16.verticalSpace,
               Text(
-                "Move to",
+                AppLocalizations.of(context).roomDetailMoveToTitle,
                 style: AppTextStyleSU.bold18(AppColors.textBlackColor),
               ),
               16.verticalSpace,
@@ -216,7 +217,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    "Move this photo?",
+                    AppLocalizations.of(context).roomDetailMovePhotoTitle,
                     style: TextStyle(
                       fontFamily: 'Helvetica',
                       fontWeight: FontWeight.w700,
@@ -238,8 +239,11 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                         color: const Color(0xFF001D3D),
                       ),
                       children: [
-                        const TextSpan(
-                          text: "Are you sure you want to move this photo to ",
+                        TextSpan(
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).roomDetailMovePhotoConfirmPrefix,
                         ),
                         TextSpan(
                           text: "$targetCategory?",
@@ -260,7 +264,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                           decoration: BoxDecoration(color: Colors.transparent),
                           alignment: Alignment.center,
                           child: Text(
-                            "Cancel",
+                            AppLocalizations.of(context).cancel,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w400,
@@ -279,7 +283,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                           height: 50.h,
                           alignment: Alignment.center,
                           child: Text(
-                            "Move",
+                            AppLocalizations.of(context).roomDetailMoveButton,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w700,
@@ -346,13 +350,13 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    "Delete This Photo?",
+                    AppLocalizations.of(context).roomDetailDeletePhotoTitle,
                     style: AppTextStyleSU.medium18(AppColors.textBlackColor),
                     textAlign: TextAlign.center,
                   ),
                   16.verticalSpace,
                   Text(
-                    "Are you sure you want to delete this photo?",
+                    AppLocalizations.of(context).roomDetailDeletePhotoConfirm,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     textAlign: TextAlign.center,
                   ),
@@ -363,7 +367,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                       TextButton(
                         onPressed: () => Navigator.pop(context, false),
                         child: Text(
-                          "Cancel",
+                          AppLocalizations.of(context).cancel,
                           style: AppTextStyleSU.medium16(
                             AppColors.textBlackColor,
                           ),
@@ -372,7 +376,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                       TextButton(
                         onPressed: () => Navigator.pop(context, true),
                         child: Text(
-                          "Delete",
+                          AppLocalizations.of(context).roomDetailDeleteButton,
                           style: AppTextStyleSU.medium16(AppColors.errorColor),
                         ),
                       ),
@@ -451,7 +455,9 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  'Add photos',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).roomDetailAddPhotos,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.textBlackColor,
                                   ),
@@ -471,7 +477,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  'Move',
+                                  AppLocalizations.of(context).roomDetailMoveButton,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.textBlackColor,
                                   ),
@@ -491,7 +497,7 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                                 ),
                                 8.horizontalSpace,
                                 Text(
-                                  'Delete',
+                                  AppLocalizations.of(context).roomDetailDeleteButton,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.textBlackColor,
                                   ),
@@ -507,7 +513,9 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
       body: Stack(
         children: [
           _photos.isEmpty
-              ? Center(child: Text("No photos"))
+              ? Center(
+                child: Text(AppLocalizations.of(context).roomDetailNoPhotos),
+              )
               : CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -631,8 +639,8 @@ class _RoomDetailPhotosPageState extends State<RoomDetailPhotosPage> {
                             10.horizontalSpace,
                             Text(
                               _currentAction == SelectionAction.delete
-                                  ? "Delete"
-                                  : "Move",
+                                  ? AppLocalizations.of(context).roomDetailDeleteButton
+                                  : AppLocalizations.of(context).roomDetailMoveButton,
                               style: AppTextStyleSU.semiBold16(Colors.white),
                             ),
                           ],

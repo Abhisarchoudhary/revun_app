@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/chat_services.dart';
 import 'package:revun/app_pages/agent_profile_view/report_user_view.dart';
@@ -23,23 +25,23 @@ import 'package:revun/utils/navigation.dart';
 import 'package:revun/utils/svg_icon.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
-class OwnerProfileScreen extends StatefulWidget {
+class ProfileScreen extends StatefulWidget {
   final bool isReviews;
-  final String? ownerId;
-  final String? ownerName;
+  final String? userId;
+  final String? userName;
 
-  const OwnerProfileScreen({
+  const ProfileScreen({
     super.key,
     this.isReviews = false,
-    this.ownerId,
-    this.ownerName,
+    this.userId,
+    this.userName,
   });
 
   @override
-  State<OwnerProfileScreen> createState() => _OwnerProfileScreenState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _OwnerProfileScreenState extends State<OwnerProfileScreen>
+class _ProfileScreenState extends State<ProfileScreen>
     with SingleTickerProviderStateMixin {
   late TabController _controller;
   final ScrollController _scrollController = ScrollController();
@@ -49,7 +51,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
   bool _isReported = false;
   bool showMore = false;
 
-  String get _profiledUserName => widget.ownerName ?? 'Andres H';
+  String get _profiledUserName => widget.userName ?? 'Andres H';
 
   @override
   void initState() {
@@ -66,16 +68,22 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
     super.initState();
   }
 
-  Future<void> _openOwnerChat() async {
-    final ownerId = widget.ownerId;
-    if (ownerId == null || ownerId.isEmpty) {
-      ShowAppMessage.showToast('Owner unavailable', type: ToastType.error);
+  Future<void> _openProfileChat() async {
+    final userId = widget.userId;
+    if (userId == null || userId.isEmpty) {
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).profileUnavailable,
+        type: ToastType.error,
+      );
       return;
     }
 
     final chatState = context.read<ChatCubit>().state;
     if (!chatState.isConnected || chatState.client == null) {
-      ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).profileChatNotConnected,
+        type: ToastType.error,
+      );
       return;
     }
 
@@ -88,13 +96,16 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
 
     try {
       final channelResponse = await ChatService.getOrCreateOneToOneChannel(
-        otherUserId: ownerId,
+        otherUserId: userId,
         otherUserType: 'user',
       );
 
       if (channelResponse == null || channelResponse.data == null) {
         if (mounted) Navigator.of(context, rootNavigator: true).pop();
-        ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+        ShowAppMessage.showToast(
+          AppLocalizations.of(context).profileFailedToOpenChat,
+          type: ToastType.error,
+        );
         return;
       }
 
@@ -125,7 +136,10 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
     } catch (e) {
       debugPrint('Failed to open chat: $e');
       if (mounted) Navigator.of(context, rootNavigator: true).pop();
-      ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).profileFailedToOpenChat,
+        type: ToastType.error,
+      );
     }
   }
 
@@ -134,7 +148,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: 'Owner Profile',
+        title: AppLocalizations.of(context).profileTitle,
         actions: [
           GestureDetector(
             onTap: () => _showProfileMenu(context),
@@ -209,7 +223,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
               ),
               8.verticalSpace,
               GestureDetector(
-                onTap: _openOwnerChat,
+                onTap: _openProfileChat,
                 child: Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 11.w,
@@ -232,7 +246,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                       ),
                       11.horizontalSpace,
                       Text(
-                        "Chat",
+                        AppLocalizations.of(context).profileChat,
                         style: AppTextStyleSU.regular16(AppColors.primaryColor),
                       ),
                     ],
@@ -261,16 +275,19 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Please keep all communication, documents, and payments within this app. This keeps everything safe, simple, and easy to review anytime.",
+                AppLocalizations.of(context).profileKeepCommunicationDisclaimer,
                 style: AppTextStyleSU.regular14(
                   AppColors.secondaryText,
                   textHeight: 1.4,
                 ),
               ),
               12.verticalSpace,
-              Text(
-                "Learn more",
-                style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+              GestureDetector(
+                onTap: () => PrivacySecurityPage.show(context),
+                child: Text(
+                  AppLocalizations.of(context).profileLearnMore,
+                  style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
+                ),
               ),
             ],
           ),
@@ -323,7 +340,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Rating",
+                            AppLocalizations.of(context).profileRating,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -364,7 +381,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                       Padding(
                         padding: const EdgeInsets.only(top: 3.0),
                         child: Text(
-                          "Tours",
+                          AppLocalizations.of(context).profileTours,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor,
                           ),
@@ -418,7 +435,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Listings",
+                            AppLocalizations.of(context).profileListings,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -442,9 +459,9 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Introduction",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          Text(
+            AppLocalizations.of(context).profileIntroduction,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
           ),
           24.verticalSpace,
           isShowVideo
@@ -472,11 +489,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
           const SizedBox(height: 16),
 
           Text(
-            "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment."
-            "\n\n"
-            "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city."
-            "\n\n"
-            "My ideal roommate would be someone who is considerate, responsible, and easygoing—someone who understands the importance of keeping common areas tidy and who communicates openly. I believe a good roommate relationship is built on trust, respect, and the little things that make daily life smoother for both people.",
+            AppLocalizations.of(context).profileIntroductionBody,
             style: AppTextStyleSU.regular16(
               AppColors.primaryText,
               textHeight: 1.4,
@@ -492,7 +505,9 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
               });
             },
             child: Text(
-              isExpanded ? "Read less" : "Read more",
+              isExpanded
+                  ? AppLocalizations.of(context).profileReadLess
+                  : AppLocalizations.of(context).profileReadMore,
               style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
             ),
           ),
@@ -508,7 +523,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            "Tours",
+            AppLocalizations.of(context).profileTours,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
           ),
         ),
@@ -673,7 +688,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
             child: Row(
               children: [
                 Text(
-                  "Reviews",
+                  AppLocalizations.of(context).profileReviews,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 Spacer(),
@@ -752,7 +767,10 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                 AppCommonTextButton(
                   width: 180,
                   fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  text: showMore ? "Show Less" : "Show More",
+                  text:
+                      showMore
+                          ? AppLocalizations.of(context).profileShowLess
+                          : AppLocalizations.of(context).profileShowMore,
                   onPressed: () {
                     setState(() {
                       showMore = !showMore;
@@ -847,7 +865,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                     ),
                     8.verticalSpace,
                     Text(
-                      "3 days ago",
+                      AppLocalizations.of(context).profileThreeDaysAgo,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ],
@@ -862,7 +880,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
 
   void _showProfileMenu(BuildContext context) {
     showGeneralDialog(
-      barrierLabel: "Menu",
+      barrierLabel: AppLocalizations.of(context).profileMenuBarrierLabel,
       barrierDismissible: true,
       barrierColor: Colors.black.withOpacity(0.2),
       transitionDuration: Duration(milliseconds: 200),
@@ -884,15 +902,30 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _menuItem("Calls", ImagePath.callIcon),
-                    _menuItem("Events", ImagePath.ownerCalenderIcon),
-                    _menuItem("Payments", ImagePath.paymentsIcon),
                     _menuItem(
-                      "Documents & media",
+                      AppLocalizations.of(context).profileMenuCalls,
+                      ImagePath.callIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuEvents,
+                      ImagePath.ownerCalenderIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuPayments,
+                      ImagePath.paymentsIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuDocumentsMedia,
                       ImagePath.documentAndMediaIcon,
                     ),
-                    _menuItem("Mute", ImagePath.muteIcon),
-                    _menuItem("Share profile", ImagePath.shareIcon),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuMute,
+                      ImagePath.muteIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).profileMenuShareProfile,
+                      ImagePath.shareIcon,
+                    ),
                     Container(
                       height: 3.h,
                       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -939,7 +972,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                           AppRoutes.reportUserView,
                           arguments: ReportUserArgs(
                             userName: _profiledUserName,
-                            agentId: widget.ownerId,
+                            agentId: widget.userId,
                           ),
                         );
                         if (result == true && mounted) {
@@ -961,7 +994,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                             ),
                             8.horizontalSpace,
                             Text(
-                              "Report",
+                              AppLocalizations.of(context).profileReport,
                               style: AppTextStyleSU.regular16(
                                 AppColors.errorColor,
                               ),
@@ -984,7 +1017,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen>
                           child: Row(
                             children: [
                               Text(
-                                "Unblock",
+                                AppLocalizations.of(context).profileUnblock,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                 ),

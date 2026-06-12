@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -117,7 +118,7 @@ class AppCommonDialog extends StatelessWidget {
                                     horizontal: 8,
                                   ),
                                   child: Text(
-                                    "Or",
+                                    AppLocalizations.of(context).commonOr,
                                     style: AppTextStyleSU.regular12(
                                       AppColors.primaryText,
                                     ),

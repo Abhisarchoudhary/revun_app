@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_image_editor_view.dart';
@@ -360,14 +361,14 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
         context: context,
         builder:
             (dialogContext) => AlertDialog(
-              title: const Text('Error'),
-              content: const Text(
-                'An error occurred while processing the image. Please try again.',
+              title: Text(AppLocalizations.of(context).documentsErrorTitle),
+              content: Text(
+                AppLocalizations.of(context).documentsImageProcessingError,
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('OK'),
+                  child: Text(AppLocalizations.of(context).ok),
                 ),
               ],
             ),
@@ -551,7 +552,9 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Your document isn't fully visible",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsNotFullyVisible,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
                                   ),
@@ -562,14 +565,19 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
                                     children: [
                                       TextSpan(
                                         text:
-                                            "Place your document in the center of the\nframe, ensure good lighting, then ",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).documentsPlaceInCenter,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.primaryText,
                                           textHeight: 20 / 16,
                                         ),
                                       ),
                                       TextSpan(
-                                        text: "Capture",
+                                        text:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).documentsCapture,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,
                                           textHeight: 20 / 16,
@@ -602,7 +610,9 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
                                     children: [
                                       16.horizontalSpace,
                                       Text(
-                                        "Tips For Clear Photo",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).documentsTipsForClearPhoto,
                                         textAlign: TextAlign.center,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,
@@ -627,8 +637,12 @@ class _DocumentCameraViewState extends State<DocumentCameraView>
                                   ),
                                   20.verticalSpace,
                                   ...[
-                                    "Start with good lighting. Avoid glare by using a well-lit space and no flash..",
-                                    "Set your document on a flat surface- a solid color that contrasts with your document",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsTipLighting,
+                                    AppLocalizations.of(
+                                      context,
+                                    ).documentsTipFlatSurface,
                                   ].map(
                                     (tip) => Padding(
                                       padding: const EdgeInsets.only(

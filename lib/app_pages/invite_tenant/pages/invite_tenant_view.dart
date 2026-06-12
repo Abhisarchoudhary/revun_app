@@ -10,6 +10,7 @@ import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_dialog_loader.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/app_pages/invite_tenant/pages/invite_tenant_info.dart';
 import 'package:revun/app_pages/schedule_tour/widgets/credit_generating_dialog.dart';
@@ -173,7 +174,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Occupants Details",
+        title: AppLocalizations.of(context).inviteTenantOccupantsDetailsTitle,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16.0),
           child: InkWell(
@@ -239,11 +240,11 @@ class _InviteTenantViewState extends State<InviteTenantView> {
       children: [
         RichText(
           text: TextSpan(
-            text: "Number of ",
+            text: AppLocalizations.of(context).inviteTenantNumberOfPrefix,
             style: AppTextStyleSU.semiBold24(AppColors.primaryText),
             children: [
               TextSpan(
-                text: "Occupants",
+                text: AppLocalizations.of(context).inviteTenantOccupant,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
@@ -251,7 +252,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
         ),
         8.verticalSpace,
         Text(
-          "Please enter how many people, including yourself, will be living in this unit full-time.",
+          AppLocalizations.of(context).inviteTenantNumberOfOccupantsSubtitle,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
             textHeight: 20 / 16,
@@ -268,7 +269,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Add Occupants",
+          AppLocalizations.of(context).inviteTenantAddOccupantsHeading,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
 
@@ -478,7 +479,10 @@ class _InviteTenantViewState extends State<InviteTenantView> {
           ],
         ),
         8.verticalSpace,
-        Text('Add', style: AppTextStyleSU.regular16(AppColors.subTextColor)),
+        Text(
+          AppLocalizations.of(context).inviteTenantAddCardLabel,
+          style: AppTextStyleSU.regular16(AppColors.subTextColor),
+        ),
       ],
     );
   }
@@ -488,7 +492,9 @@ class _InviteTenantViewState extends State<InviteTenantView> {
       onTap: () {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("This feature is under development."),
+            content: Text(
+              AppLocalizations.of(context).inviteTenantFeatureUnderDevelopment,
+            ),
             duration: Duration(seconds: 2),
           ),
         );
@@ -513,7 +519,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             Expanded(
               child: Center(
                 child: Text(
-                  "Add matched roommates",
+                  AppLocalizations.of(context).inviteTenantAddMatchedRoommates,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryText,
@@ -552,7 +558,7 @@ class _InviteTenantViewState extends State<InviteTenantView> {
             height: 50.h,
             width: double.infinity,
             // isDisabled: numberOfOccupants <= 1 || !isAddedDetails,
-            text: "Continue",
+            text: AppLocalizations.of(context).continueButton,
             backgroundColor: AppColors.newPrimaryColor,
             borderColor: AppColors.newPrimaryColor,
             onPressed: () async {

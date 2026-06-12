@@ -7,6 +7,7 @@ import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -29,7 +30,9 @@ class _IncludedFurniturePageState extends State<IncludedFurniturePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Included Furniture'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyIncludedFurniture,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -47,9 +50,15 @@ class _IncludedFurniturePageState extends State<IncludedFurniturePage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Select furnishing '),
                         TextSpan(
-                          text: 'items',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertySelectFurnishing,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyFurnishingItems,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -86,7 +95,9 @@ class _IncludedFurniturePageState extends State<IncludedFurniturePage> {
                             children: [
                               32.horizontalSpace,
                               Text(
-                                "Items Selected",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyItemsSelected,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 24 / 18,
@@ -268,7 +279,9 @@ class _IncludedFurniturePageState extends State<IncludedFurniturePage> {
                                                   hint: Text(
                                                     item.selectedOptions[index]
                                                             .isEmpty
-                                                        ? "Select option"
+                                                        ? AppLocalizations.of(
+                                                            context,
+                                                          ).addPropertySelectOption
                                                         : item.selectedOptions[
                                                             index],
                                                     style: AppTextStyleSU
@@ -448,7 +461,7 @@ class _IncludedFurniturePageState extends State<IncludedFurniturePage> {
                     16.verticalSpace,
                     AppCommonButtonContainer(
                       height: 50.h,
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       isDisabled: state.furnitureState?.totalSelectedItems == 0,
                       onPressed: () {
                         Navigator.pop(context);

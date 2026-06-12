@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -47,7 +48,9 @@ class _PinVerificationScreenState extends State<PinVerificationScreen> {
     if (_entered == _firstPin) {
       Navigator.of(context).pop(true);
     } else {
-      ShowAppMessage.showToast("PINs don't match. Try again.");
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).pinVerificationPinsDoNotMatch,
+      );
       setState(() {
         _entered = '';
         _firstPin = '';
@@ -59,12 +62,12 @@ class _PinVerificationScreenState extends State<PinVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     final caption = _stage == _PinStage.setPin
-        ? 'Set a 4-digit PIN'
-        : 'Confirm PIN';
+        ? AppLocalizations.of(context).pinVerificationSetPin
+        : AppLocalizations.of(context).pinVerificationConfirmPin;
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Verification'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).pinVerificationTitle),
       body: SafeArea(
         child: Column(
           children: [
@@ -82,7 +85,7 @@ class _PinVerificationScreenState extends State<PinVerificationScreen> {
               padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
               child: AppCommonButton(
                 width: double.infinity,
-                text: 'Verify',
+                text: AppLocalizations.of(context).pinVerificationVerify,
                 isDisabled: !_isComplete,
                 onPressed: _onVerify,
               ),

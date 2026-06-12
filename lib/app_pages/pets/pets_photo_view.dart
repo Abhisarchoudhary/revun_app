@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/documents/pages/flexible_image_widget.dart';
 import 'package:revun/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:revun/app_pages/pets/cubit/pets_state.dart';
@@ -42,7 +43,9 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
     final success = await DeviceStorage.saveDocumentToGallery(path);
     if (!mounted) return;
     ShowAppMessage.showToast(
-      success ? "Image saved to gallery" : "Failed to save image",
+      success
+          ? AppLocalizations.of(context).petsImageSavedToGallery
+          : AppLocalizations.of(context).petsFailedToSaveImage,
       type: success ? ToastType.success : ToastType.error,
     );
   }
@@ -52,7 +55,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
     return Scaffold(
       backgroundColor: AppColors.textWhiteColor,
       appBar: CommonAppbar(
-        title: "Pets",
+        title: AppLocalizations.of(context).petsTitle,
         leading: InkWell(
           onTap: () => Navigator.of(context).pop(),
           borderRadius: BorderRadius.circular(50),
@@ -85,7 +88,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                     // Gender dropdown — only for dog/cat
                     if (isDogOrCat) ...[
                       Text(
-                        "Gender",
+                        AppLocalizations.of(context).petsGenderLabel,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor2,
                         ),
@@ -117,7 +120,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                               focusedErrorBorder: border,
                             ),
                             hint: Text(
-                              'Select',
+                              AppLocalizations.of(context).petsSelectHint,
                               style: AppTextStyleSU.regular18(
                                 AppColors.lightText,
                               ),
@@ -176,7 +179,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
 
                       // Neutered dropdown — only for dog/cat
                       Text(
-                        "Neutered",
+                        AppLocalizations.of(context).petsNeuteredLabel,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor2,
                         ),
@@ -208,7 +211,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                               focusedErrorBorder: border,
                             ),
                             hint: Text(
-                              'Select',
+                              AppLocalizations.of(context).petsSelectHint,
                               style: AppTextStyleSU.regular18(
                                 AppColors.lightText,
                               ),
@@ -270,7 +273,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
 
                     // Upload pet's photo label
                     Text(
-                      "Upload pet's photo",
+                      AppLocalizations.of(context).petsUploadPhotoLabel,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     8.verticalSpace,
@@ -308,14 +311,18 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                     ),
                                     16.verticalSpace,
                                     Text(
-                                      "Upload pet's photo",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).petsUploadPhotoLabel,
                                       style: AppTextStyleSU.semiBold16(
                                         AppColors.primaryText,
                                       ),
                                     ),
                                     8.verticalSpace,
                                     Text(
-                                      ".JPEG or .PNG only",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).petsPhotoFormatHint,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.primaryColor,
                                       ),
@@ -341,15 +348,26 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                         context: context,
                                         builder:
                                             (ctx) => CustomConfirmDialog(
-                                              title: "Replace This Item?",
+                                              title:
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  ).petsReplaceItemTitle,
                                               description:
-                                                  "Are you sure you want to replace this item?",
-                                              confirmText: "Replace",
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  ).petsReplaceItemDescription,
+                                              confirmText:
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  ).petsReplaceButton,
                                               onConfirm: () {
                                                 Navigator.pop(ctx);
                                                 _pickImage();
                                               },
-                                              cancelText: "Cancel",
+                                              cancelText:
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  ).petsCancelButton,
                                               onCancel:
                                                   () => Navigator.pop(ctx),
                                             ),
@@ -378,7 +396,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                     ),
                                     8.horizontalSpace,
                                     Text(
-                                      "Replace",
+                                      AppLocalizations.of(context).petsReplaceButton,
                                       style: AppTextStyleSU.regular18(
                                         state.petPhotoPath != null
                                             ? AppColors.primaryColor
@@ -415,7 +433,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                       ),
                                       12.horizontalSpace,
                                       Text(
-                                        "Upload",
+                                        AppLocalizations.of(context).petsUploadButton,
                                         style: AppTextStyleSU.semiBold18(
                                           AppColors.newPrimaryColor,
                                         ),
@@ -447,7 +465,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                                       ),
                                       8.horizontalSpace,
                                       Text(
-                                        "Download",
+                                        AppLocalizations.of(context).petsDownloadButton,
                                         style: AppTextStyleSU.semiBold18(
                                           AppColors.primaryColor,
                                         ),
@@ -485,9 +503,11 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                           } else {
                             context.read<PetsCubit>().checkFormValidation();
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
+                              SnackBar(
                                 content: Text(
-                                  "Please fill all required fields before adding another pet.",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).petsFillRequiredBeforeAdding,
                                 ),
                                 backgroundColor: Colors.red,
                               ),
@@ -516,7 +536,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                               ),
                               10.horizontalSpace,
                               Text(
-                                "Additional Pet",
+                                AppLocalizations.of(context).petsAdditionalPetButton,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.newPrimaryColor,
                                 ),
@@ -547,7 +567,7 @@ class _PetsPhotoViewState extends State<PetsPhotoView> {
                           state.isLoading
                               ? const LoadingIndicator()
                               : Text(
-                                "Save",
+                                AppLocalizations.of(context).petsSaveButton,
                                 style: AppTextStyleSU.semiBold16(
                                   context.read<PetsCubit>().isPhotoPageValid
                                       ? AppColors.textWhiteColor

@@ -7,6 +7,7 @@ import 'package:revun/app_pages/wallet/autopay/widgets/autopay_current_dues_dial
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -33,13 +34,13 @@ class _AutoPayAuthorizationScreenState
     extends State<AutoPayAuthorizationScreen> {
   bool _authorized = false;
 
-  String get _paymentDateLabel =>
+  String _paymentDateLabel(BuildContext context) =>
       widget.type == AutoPayType.instantly
-          ? 'AutoPay instantly'
-          : 'Custom date';
+          ? AppLocalizations.of(context).autoPayAuthInstantly
+          : AppLocalizations.of(context).autoPayAuthCustomDate;
 
-  String get _selectionLabel {
-    if (widget.allSelected) return 'All items';
+  String _selectionLabel(BuildContext context) {
+    if (widget.allSelected) return AppLocalizations.of(context).autoPayAuthAllItems;
     if (widget.selectedItemIds.length == 1) {
       return widget.selectedItemIds.first[0].toUpperCase() +
           widget.selectedItemIds.first.substring(1);
@@ -52,13 +53,16 @@ class _AutoPayAuthorizationScreenState
     if (!mounted) return;
     await PreferencesManager.setBool(PreferencesKeys.autoPayEnabled, true);
     if (!mounted) return;
+    final successMessage = AppLocalizations.of(context).autoPaySuccessMessage;
+    final successSubmessage =
+        AppLocalizations.of(context).autoPaySuccessSubmessage;
     if (widget.onComplete != null) {
       Navigator.push(
         context,
         MaterialPageRoute(
           builder: (_) => AutoPaySuccessScreen(
-            message: 'AutoPay is set up',
-            submessage: 'Now sit back, and relax!',
+            message: successMessage,
+            submessage: successSubmessage,
             paidCurrentDues: shouldPay == true,
             onComplete: widget.onComplete,
           ),
@@ -71,8 +75,8 @@ class _AutoPayAuthorizationScreenState
       MaterialPageRoute(
         builder:
             (_) => AutoPaySuccessScreen(
-              message: 'AutoPay is set up',
-              submessage: 'Now sit back, and relax!',
+              message: successMessage,
+              submessage: successSubmessage,
               paidCurrentDues: shouldPay == true,
             ),
       ),
@@ -84,7 +88,7 @@ class _AutoPayAuthorizationScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'AutoPay'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).autoPayAppBarTitle),
       body: Column(
         children: [
           Expanded(
@@ -97,11 +101,13 @@ class _AutoPayAuthorizationScreenState
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: 'AutoPay ',
+                          text:
+                              '${AppLocalizations.of(context).autoPayAppBarTitle} ',
                           style: AppTextStyleSU.bold(AppColors.primaryText, 24),
                         ),
                         TextSpan(
-                          text: 'Authorization',
+                          text:
+                              AppLocalizations.of(context).autoPayAuthAuthorizationWord,
                           style: AppTextStyleSU.bold(
                             AppColors.newPrimaryColor,
                             24,
@@ -128,7 +134,7 @@ class _AutoPayAuthorizationScreenState
                               children: [
                                 2.verticalSpace,
                                 Text(
-                                  'I authorize',
+                                  AppLocalizations.of(context).autoPayAuthIAuthorize,
                                   style: AppTextStyleSU.semiBold(
                                     AppColors.primaryText,
                                     18,
@@ -136,19 +142,23 @@ class _AutoPayAuthorizationScreenState
                                 ),
                                 16.verticalSpace,
                                 Text(
-                                  'By tapping “I authorize,” you provide Revun the ongoing authority to automatically deduct the full amount of your selected charges from your Wallet balance.',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).autoPayAuthAuthorizeParagraph,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryText,
                                   ).copyWith(height: 1.4),
                                 ),
                                 16.verticalSpace,
                                 Text(
-                                  'You understand that:',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).autoPayAuthYouUnderstandThat,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryText,
                                   ),
                                 ),
-                                ..._authPoints.asMap().entries.map(
+                                ..._authPoints(context).asMap().entries.map(
                                   (e) => Padding(
                                     padding: EdgeInsets.only(
                                       left: 16.w,
@@ -174,13 +184,22 @@ class _AutoPayAuthorizationScreenState
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Text(
-                    'Summary',
+                    AppLocalizations.of(context).autoPayAuthSummary,
                     style: AppTextStyleSU.bold(AppColors.primaryText, 20),
                   ),
                 ),
-                _summaryRow('Payment date', _paymentDateLabel),
-                _summaryRow('Selection', _selectionLabel),
-                _summaryRow('Funding Source', 'Wallet'),
+                _summaryRow(
+                  AppLocalizations.of(context).autoPayAuthPaymentDate,
+                  _paymentDateLabel(context),
+                ),
+                _summaryRow(
+                  AppLocalizations.of(context).autoPayAuthSelection,
+                  _selectionLabel(context),
+                ),
+                _summaryRow(
+                  AppLocalizations.of(context).autoPayAuthFundingSource,
+                  AppLocalizations.of(context).autoPayAuthWallet,
+                ),
                 24.verticalSpace,
               ],
             ),
@@ -189,7 +208,7 @@ class _AutoPayAuthorizationScreenState
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Continue',
+              text: AppLocalizations.of(context).continueButton,
               isDisabled: !_authorized,
               onPressed: _onContinue,
             ),
@@ -241,9 +260,9 @@ class _AutoPayAuthorizationScreenState
     );
   }
 
-  static const _authPoints = [
-    'Deductions will occur according to your\n    selected method (Bulk or Instant).',
-    'If your Wallet balance is insufficient, a\n    24-hour grace period will be granted\n    before a \$20 penalty is applied.',
-    'You can revoke this authorization at any\n    time within your Wallet settings.',
+  List<String> _authPoints(BuildContext context) => [
+    AppLocalizations.of(context).autoPayAuthPoint1,
+    AppLocalizations.of(context).autoPayAuthPoint2,
+    AppLocalizations.of(context).autoPayAuthPoint3,
   ];
 }

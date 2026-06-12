@@ -9,6 +9,7 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class ProgressPreviewPage extends StatefulWidget {
   const ProgressPreviewPage({super.key});
@@ -21,22 +22,40 @@ class _ProgressPreviewPageState extends State<ProgressPreviewPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Progress Preview"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).progressPreviewTitle,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
           children: [
             24.verticalSpace,
-            ProgressTile(title: "Property Address", progress: 1, onTap: () {}),
-            16.verticalSpace,
-            ProgressTile(title: "Property Detail", progress: 1, onTap: () {}),
-            16.verticalSpace,
-            ProgressTile(title: "Property Features", progress: 1, onTap: () {}),
-            16.verticalSpace,
-            ProgressTile(title: "Listing Info", progress: 1, onTap: () {}),
+            ProgressTile(
+              title: AppLocalizations.of(context).progressPreviewPropertyAddress,
+              progress: 1,
+              onTap: () {},
+            ),
             16.verticalSpace,
             ProgressTile(
-              title: "Property Photos & Video",
+              title: AppLocalizations.of(context).progressPreviewPropertyDetail,
+              progress: 1,
+              onTap: () {},
+            ),
+            16.verticalSpace,
+            ProgressTile(
+              title: AppLocalizations.of(context).progressPreviewPropertyFeatures,
+              progress: 1,
+              onTap: () {},
+            ),
+            16.verticalSpace,
+            ProgressTile(
+              title: AppLocalizations.of(context).progressPreviewListingInfo,
+              progress: 1,
+              onTap: () {},
+            ),
+            16.verticalSpace,
+            ProgressTile(
+              title: AppLocalizations.of(context).progressPreviewPropertyPhotosVideo,
               progress: 1,
               onTap: () {},
             ),
@@ -44,7 +63,7 @@ class _ProgressPreviewPageState extends State<ProgressPreviewPage> {
             Spacer(),
             16.verticalSpace,
             AppCommonButtonContainer(
-              text: "Save",
+              text: AppLocalizations.of(context).save,
               onPressed: () {
                 context.read<AddPropertyCubit>().progressPreviewSaveClicked();
               },

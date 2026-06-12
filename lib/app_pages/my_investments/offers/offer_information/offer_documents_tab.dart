@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -22,14 +23,12 @@ class _OfferDocumentsTabState extends State<OfferDocumentsTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Documents Required",
+                AppLocalizations.of(context).offerDocumentsRequiredTitle,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
               ),
               16.verticalSpace,
               Text(
-                """Feel free to request any documents you'd like to review the offer. Once requested, the tenant will upload them for you to review before you accept.
-
-You're in control of what you ask for and when to move forward, and you can contact the tenant or their agent anytime to chat through the offer.""",
+                AppLocalizations.of(context).offerDocumentsRequiredDescription,
                 style: AppTextStyleSU.regular16(
                   AppColors.subTextColor,
                 ).copyWith(letterSpacing: 0.52, height: 1.3),
@@ -54,7 +53,7 @@ You're in control of what you ask for and when to move forward, and you can cont
 <path d="M24.509 30.2923C24.509 29.2096 24.077 28.1723 23.3063 27.4056C22.5343 26.6378 21.4898 26.2068 20.401 26.2068C19.3122 26.2068 18.2676 26.6378 17.4956 27.4056C17.1146 27.7836 16.8122 28.2333 16.6057 28.7287C16.3993 29.2242 16.293 29.7556 16.293 30.2923M28.4223 20.8936H33.2143M28.4223 25.0016H30.4756M28.4223 29.1096H33.2143M20.401 25.1883C21.1273 25.1883 21.8239 24.8997 22.3375 24.3861C22.8511 23.8725 23.1396 23.1759 23.1396 22.4496C23.1396 21.7233 22.8511 21.0267 22.3375 20.5131C21.8239 19.9995 21.1273 19.7109 20.401 19.7109C19.6746 19.7109 18.978 19.9995 18.4644 20.5131C17.9508 21.0267 17.6623 21.7233 17.6623 22.4496C17.6623 23.1759 17.9508 23.8725 18.4644 24.3861C18.978 24.8997 19.6746 25.1883 20.401 25.1883Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "Government ID",
+          title: AppLocalizations.of(context).offerDocumentsGovernmentId,
           actionText: "View",
           actionIcon: Icons.remove_red_eye_outlined,
         ),
@@ -67,7 +66,7 @@ You're in control of what you ask for and when to move forward, and you can cont
 <path d="M25.4817 29.2267C24.9694 29.0894 24.4227 29.1643 23.9619 29.4347C23.5011 29.7052 23.164 30.1492 23.0247 30.6689C22.8854 31.1887 22.9554 31.7418 23.2192 32.2064C23.483 32.671 23.9191 33.0091 24.4314 33.1464C24.9438 33.2837 25.4905 33.2089 25.9513 32.9384C26.412 32.668 26.7491 32.224 26.8884 31.7042C27.0277 31.1844 26.9577 30.6314 26.6939 30.1668C26.4301 29.7022 25.9941 29.364 25.4817 29.2267ZM25.4817 29.2267C25.4817 29.2267 26.9503 23.7458 27.2784 22.5212" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
 </svg>
 ''',
-          title: "Credit report",
+          title: AppLocalizations.of(context).offerDocumentsCreditReport,
           actionText: "Request",
           actionIcon: Icons.notifications_none_outlined,
         ),
@@ -79,7 +78,7 @@ You're in control of what you ask for and when to move forward, and you can cont
 <path d="M23.1823 15.3333C23.1823 16.4826 22.7257 17.5848 21.9131 18.3975C21.1004 19.2101 19.9982 19.6667 18.849 19.6667C17.6997 19.6667 16.5975 19.2101 15.7848 18.3975C14.9722 17.5848 14.5156 16.4826 14.5156 15.3333C14.5156 14.1841 14.9722 13.0819 15.7848 12.2692C16.5975 11.4565 17.6997 11 18.849 11C19.9982 11 21.1004 11.4565 21.9131 12.2692C22.7257 13.0819 23.1823 14.1841 23.1823 15.3333ZM24.4803 30.4333C24.573 29.4633 25.269 28.7093 26.237 28.5927C27.321 28.4613 29.0503 28.3333 31.667 28.3333C34.2836 28.3333 36.0136 28.4613 37.097 28.5927C38.065 28.7093 38.761 29.4633 38.8536 30.4333C38.9303 31.2447 39.0003 32.3433 39.0003 33.6667C39.0003 34.99 38.9303 36.0887 38.8536 36.9C38.761 37.87 38.065 38.624 37.097 38.7407C36.013 38.872 34.2836 39 31.667 39C29.0503 39 27.3203 38.8713 26.237 38.7407C25.269 38.624 24.573 37.87 24.4803 36.9C24.3811 35.8251 24.3321 34.7461 24.3336 33.6667C24.3336 32.3433 24.4036 31.2447 24.4803 30.4333Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "Income verification letter",
+          title: AppLocalizations.of(context).offerDocumentsIncomeVerification,
           actionText: "Request",
           actionIcon: Icons.notifications_none_outlined,
         ),
@@ -93,7 +92,7 @@ You're in control of what you ask for and when to move forward, and you can cont
 <path d="M30.3346 26.3333V21M15.668 26.3333V21" stroke="#001D3D" stroke-width="2" stroke-linecap="round"/>
 </svg>
 ''',
-          title: "Pay stubs",
+          title: AppLocalizations.of(context).offerDocumentsPayStubs,
           actionText: "Request",
           actionIcon: Icons.notifications_none_outlined,
         ),
@@ -104,7 +103,7 @@ You're in control of what you ask for and when to move forward, and you can cont
 <path d="M15.6667 20.9987V31.6654M21.6667 20.9987V31.6654M28.3333 20.9987V31.6654M34.3333 20.9987V31.6654M13 33.7987L13 34.8654C13 35.6121 13 35.9855 13.1453 36.2707C13.2732 36.5216 13.4771 36.7256 13.728 36.8534C14.0132 36.9987 14.3866 36.9987 15.1333 36.9987H34.8667C35.6134 36.9987 35.9868 36.9987 36.272 36.8534C36.5229 36.7256 36.7268 36.5216 36.8547 36.2707C37 35.9855 37 35.6121 37 34.8654V33.7987C37 33.052 37 32.6786 36.8547 32.3934C36.7268 32.1425 36.5229 31.9385 36.272 31.8107C35.9868 31.6654 35.6134 31.6654 34.8667 31.6654H15.1333C14.3866 31.6654 14.0132 31.6654 13.728 31.8107C13.4771 31.9385 13.2732 32.1425 13.1453 32.3934C13 32.6786 13 33.052 13 33.7987ZM24.5372 13.1016L14.6705 15.2942C14.0745 15.4266 13.7764 15.4929 13.554 15.6531C13.3577 15.7945 13.2036 15.9866 13.1082 16.2088C13 16.4608 13 16.7661 13 17.3767L13 18.8654C13 19.6121 13 19.9855 13.1453 20.2707C13.2732 20.5216 13.4771 20.7256 13.728 20.8534C14.0132 20.9987 14.3866 20.9987 15.1333 20.9987H34.8667C35.6134 20.9987 35.9868 20.9987 36.272 20.8534C36.5229 20.7256 36.7268 20.5216 36.8547 20.2707C37 19.9855 37 19.6121 37 18.8654V17.3767C37 16.7661 37 16.4608 36.8918 16.2088C36.7964 15.9866 36.6423 15.7945 36.446 15.6531C36.2236 15.4929 35.9255 15.4266 35.3295 15.2942L25.4628 13.1016C25.2901 13.0632 25.2037 13.044 25.1165 13.0363C25.039 13.0296 24.961 13.0296 24.8835 13.0363C24.7963 13.044 24.7099 13.0632 24.5372 13.1016Z" stroke="#001D3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          title: "Bank statements",
+          title: AppLocalizations.of(context).offerDocumentsBankStatements,
           actionText: "Request",
           actionIcon: Icons.notifications_none_outlined,
         ),
@@ -140,7 +139,9 @@ You're in control of what you ask for and when to move forward, and you can cont
             ),
             6.horizontalSpace,
             Text(
-              actionText,
+              actionText == "Request"
+                  ? AppLocalizations.of(context).offerDocumentsRequest
+                  : AppLocalizations.of(context).offerDocumentsView,
               style: AppTextStyleSU.regular14(
                 actionText == "Request"
                     ? AppColors.blueSegment

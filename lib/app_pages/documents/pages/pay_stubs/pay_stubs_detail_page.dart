@@ -21,6 +21,7 @@ import 'package:revun/app_pages/documents/pages/pay_stubs/pay_stubs_dialog.dart'
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/custom_confirmation_dialog.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -43,9 +44,10 @@ class PayStubsDetailPageView extends StatelessWidget {
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace This Item?",
-            description: "Are you sure you want to replace this item?",
-            confirmText: "Replace",
+            title: AppLocalizations.of(context).payStubsReplaceItemTitle,
+            description:
+                AppLocalizations.of(context).payStubsReplaceItemDescription,
+            confirmText: AppLocalizations.of(context).payStubsReplace,
             onConfirm: () {
               Navigator.pop(context);
               context.read<DocumentsCubit>().openPayStubsCameraView(
@@ -54,7 +56,7 @@ class PayStubsDetailPageView extends StatelessWidget {
                 payStubNumber,
               );
             },
-            cancelText: "Cancel",
+            cancelText: AppLocalizations.of(context).cancel,
             onCancel: () => Navigator.pop(context),
           ),
     );
@@ -62,7 +64,8 @@ class PayStubsDetailPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = payStubs.title ?? "Pay Stub";
+    final title =
+        payStubs.title ?? AppLocalizations.of(context).payStubsSingleTitle;
 
     return Scaffold(
       appBar: AppBar(
@@ -79,7 +82,7 @@ class PayStubsDetailPageView extends StatelessWidget {
         ),
         centerTitle: true,
         title: Text(
-          "Pay Stubs",
+          AppLocalizations.of(context).payStubsTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -227,7 +230,7 @@ class _PayStubSection extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Replace",
+                          AppLocalizations.of(context).payStubsReplace,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryColor,
                           ),
@@ -331,7 +334,7 @@ class _PayStubSection extends StatelessWidget {
                 // Upload or scan pay stub text
                 Center(
                   child: Text(
-                    "Upload or scan pay stub",
+                    AppLocalizations.of(context).payStubsUploadOrScan,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
@@ -342,7 +345,7 @@ class _PayStubSection extends StatelessWidget {
                 // PDF, JPEG or PNG only text
                 Center(
                   child: Text(
-                    "PDF, JPEG or PNG only",
+                    AppLocalizations.of(context).payStubsFileTypeHint,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
@@ -381,7 +384,7 @@ class _PayStubSection extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "Replace",
+                        AppLocalizations.of(context).payStubsReplace,
                         style: AppTextStyleSU.regular18(AppColors.lightText),
                       ),
                     ],
@@ -414,7 +417,7 @@ class _PayStubSection extends StatelessWidget {
                       ),
                       8.horizontalSpace,
                       Text(
-                        "Upload",
+                        AppLocalizations.of(context).payStubsUpload,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),
@@ -626,15 +629,15 @@ class _PayStubSection extends StatelessWidget {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
+          title: AppLocalizations.of(context).payStubsDeleteItemTitle,
           subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+              AppLocalizations.of(context).payStubsDeleteItemSubtitle,
+          btn2Text: AppLocalizations.of(context).payStubsReplace,
           btn2Click: () {
             Navigator.pop(dialogContext);
             onReplace();
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).payStubsDelete,
           btn1Click: () {
             Navigator.pop(dialogContext);
             context.read<DocumentsCubit>().deletePayStubs(
@@ -719,10 +722,13 @@ class _DownloadPayStubButtonState extends State<_DownloadPayStubButton> {
 
       if (isPdf) {
         log('📄 Sharing PDF document...');
-        await Share.shareXFiles([XFile(filePath)], text: 'Pay Stub Document');
+        await Share.shareXFiles(
+          [XFile(filePath)],
+          text: AppLocalizations.of(context).payStubsShareDocumentText,
+        );
         log('✅ PDF shared successfully');
         ShowAppMessage.showToast(
-          "PDF shared successfully",
+          AppLocalizations.of(context).payStubsPdfSharedSuccess,
           type: ToastType.success,
         );
       } else {
@@ -732,13 +738,13 @@ class _DownloadPayStubButtonState extends State<_DownloadPayStubButton> {
         if (saved) {
           log('✅ Image saved successfully');
           ShowAppMessage.showToast(
-            "Image saved to Photos",
+            AppLocalizations.of(context).payStubsImageSavedSuccess,
             type: ToastType.success,
           );
         } else {
           log('❌ Failed to save image (returned false)');
           ShowAppMessage.showToast(
-            "Failed to save image",
+            AppLocalizations.of(context).payStubsImageSaveFailed,
             type: ToastType.error,
           );
         }
@@ -835,7 +841,7 @@ class _DownloadPayStubButtonState extends State<_DownloadPayStubButton> {
             ),
             12.horizontalSpace,
             Text(
-              "Download",
+              AppLocalizations.of(context).payStubsDownload,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
           ],

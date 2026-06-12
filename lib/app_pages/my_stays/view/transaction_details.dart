@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:super_tooltip/super_tooltip.dart';
@@ -150,7 +151,7 @@ class TransactionDetails extends StatelessWidget {
               ),
               8.horizontalSpace,
               Text(
-                'Download Receipt',
+                AppLocalizations.of(context).transactionDetailsDownloadReceipt,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             ],
@@ -159,7 +160,9 @@ class TransactionDetails extends StatelessWidget {
       ],
     );
     if (selected == 'download') {
-      ShowAppMessage.showToast('Receipt downloaded');
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).transactionDetailsReceiptDownloaded,
+      );
     }
   }
 
@@ -179,7 +182,7 @@ class TransactionDetails extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Transaction detail",
+          AppLocalizations.of(context).transactionDetailsTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         actions: [
@@ -244,7 +247,7 @@ class TransactionDetails extends StatelessWidget {
             top: false,
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Pay',
+              text: AppLocalizations.of(context).transactionDetailsPay,
               onPressed: onPay ?? () {},
             ),
           ),

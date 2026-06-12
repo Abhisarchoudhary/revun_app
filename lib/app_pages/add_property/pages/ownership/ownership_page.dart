@@ -10,6 +10,7 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/app_pages/add_property/pages/company_details/company_details_page.dart';
 import 'package:revun/app_pages/add_property/pages/terms_and_conditions/terms_and_conditions_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 
 class OwnershipPage extends StatefulWidget {
@@ -28,7 +29,7 @@ class _OwnershipPageState extends State<OwnershipPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Ownership",
+        title: AppLocalizations.of(context).addPropertyOwnershipTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -46,9 +47,12 @@ class _OwnershipPageState extends State<OwnershipPage> {
                     _buildImageCard(
                       index: 0,
                       imagePath: ImagePath.personallyOwnedImage,
-                      title: "Personally Owned",
-                      subtitle:
-                          "One or more individual owners (not owned by a company or corporation)",
+                      title: AppLocalizations.of(
+                        context,
+                      ).addPropertyOwnershipPersonallyOwned,
+                      subtitle: AppLocalizations.of(
+                        context,
+                      ).addPropertyOwnershipPersonallyOwnedSubtitle,
                     ),
 
                     16.verticalSpace,
@@ -57,9 +61,12 @@ class _OwnershipPageState extends State<OwnershipPage> {
                     _buildImageCard(
                       index: 1,
                       imagePath: ImagePath.companyOwnedImage,
-                      title: "Company Owned",
-                      subtitle:
-                          "Owned by a corporation, business, or legal entity",
+                      title: AppLocalizations.of(
+                        context,
+                      ).addPropertyOwnershipCompanyOwned,
+                      subtitle: AppLocalizations.of(
+                        context,
+                      ).addPropertyOwnershipCompanyOwnedSubtitle,
                     ),
                   ],
                 ),
@@ -229,7 +236,7 @@ class _OwnershipPageState extends State<OwnershipPage> {
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: () {
               final ownershipName =

@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -47,7 +48,7 @@ class CreditReportPendingDialog extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(top: 8.0),
                         child: Text(
-                          "Credit Report Pending",
+                          AppLocalizations.of(context).creditReportPendingTitle,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
@@ -89,26 +90,37 @@ class CreditReportPendingDialog extends StatelessWidget {
                           textHeight: 1.25,
                         ),
                         children: [
-                          const TextSpan(text: "Your"),
                           TextSpan(
-                            text: " credit report",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).creditReportPendingYour,
+                          ),
+                          TextSpan(
+                            text: AppLocalizations.of(
+                              context,
+                            ).creditReportPendingCreditReport,
                             style: AppTextStyleSU.semiBold16(
                               const Color(0xFF001D3D),
                             ),
                           ),
-                          const TextSpan(
-                            text:
-                                " is still Pending\nverification. It will be available in the",
+                          TextSpan(
+                            text: AppLocalizations.of(
+                              context,
+                            ).creditReportPendingStillPending,
                           ),
                           TextSpan(
-                            text: ' "My\nDetails"',
+                            text: AppLocalizations.of(
+                              context,
+                            ).creditReportPendingMyDetails,
                             style: AppTextStyleSU.semiBold16(
                               const Color(0xFF001D3D),
                             ),
                           ),
-                          const TextSpan(
-                            text:
-                                ' section. You can continue with\nproperty reservation.',
+                          TextSpan(
+                            text: AppLocalizations.of(
+                              context,
+                            ).creditReportPendingSection,
                           ),
                         ],
                       ),
@@ -128,7 +140,7 @@ class CreditReportPendingDialog extends StatelessWidget {
                     AppCommonButton(
                       height: 50,
                       width: double.infinity,
-                      text: "Continue",
+                      text: AppLocalizations.of(context).continueButton,
                       onPressed: () {
                         Navigator.of(context).pop();
                         onContinue?.call();

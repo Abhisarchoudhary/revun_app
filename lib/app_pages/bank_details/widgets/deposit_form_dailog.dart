@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -94,7 +95,11 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
                           documentFile: _selectedFile,
                           onReplace: _pickAndUpdateDepositForm,
                           onDownload: () {
-                            _showSnackBar('This feature is under development');
+                            _showSnackBar(
+                              AppLocalizations.of(
+                                context,
+                              ).bankDetailsFeatureUnderDevelopment,
+                            );
                           },
                           onDelete: _onDelete,
                         ),
@@ -117,7 +122,7 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
           CircularProgressIndicator(),
           16.verticalSpace,
           Text(
-            "Processing image...",
+            AppLocalizations.of(context).bankDetailsProcessingImage,
             style: AppTextStyleSU.semiBold16(AppColors.primaryText),
           ),
         ],
@@ -152,7 +157,9 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
             Navigator.of(context).pop(file);
           }
         } else {
-          _showSnackBar("Selected image file not found");
+          _showSnackBar(
+            AppLocalizations.of(context).bankDetailsSelectedImageNotFound,
+          );
           setState(() {
             _isLoading = false;
           });
@@ -176,15 +183,18 @@ class _DirectDepositFormDialogState extends State<DirectDepositFormDialog> {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
-          subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+          title: AppLocalizations.of(
+            context,
+          ).bankDetailsDeleteItemConfirmTitle,
+          subtitle: AppLocalizations.of(
+            context,
+          ).bankDetailsDeleteItemConfirmSubtitle,
+          btn2Text: AppLocalizations.of(context).bankDetailsReplace,
           btn2Click: () {
             Navigator.pop(dialogContext);
             _pickAndUpdateDepositForm();
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).bankDetailsDelete,
           btn1Click: () {
             Navigator.pop(dialogContext);
             // In DirectDepositFormDialog when delete button is pressed
@@ -243,7 +253,10 @@ class _DirectDepositDocCard extends StatelessWidget {
               child: AppCommonButtonContainer(
                 height: 50.h,
                 onPressed: onReplace,
-                text: hasDocument ? "Replace" : "Upload",
+                text:
+                    hasDocument
+                        ? AppLocalizations.of(context).bankDetailsReplace
+                        : AppLocalizations.of(context).bankDetailsUpload,
                 borderRadius: BorderRadius.circular(16.r),
                 backgroundColor: Colors.transparent,
                 textColor: AppColors.primaryColor,
@@ -261,7 +274,7 @@ class _DirectDepositDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onDownload,
-                    text: "Download",
+                    text: AppLocalizations.of(context).bankDetailsDownload,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor:
                         hasDocument
@@ -302,7 +315,7 @@ class _DirectDepositDocCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Direct deposit form",
+              AppLocalizations.of(context).bankDetailsDirectDepositForm,
               style: AppTextStyleSU.semiBold14(AppColors.primaryText),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -335,12 +348,14 @@ class _DirectDepositDocCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Upload Direct Deposit Form",
+                      AppLocalizations.of(
+                        context,
+                      ).bankDetailsUploadDirectDepositForm,
                       style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                     ),
                     8.verticalSpace,
                     Text(
-                      "PDF, JPEG or PNG only",
+                      AppLocalizations.of(context).bankDetailsPdfJpegOrPngOnly,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                   ],
@@ -375,7 +390,7 @@ class _DirectDepositDocCard extends StatelessWidget {
                 height: 480.h,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _buildErrorContainer(),
+                errorBuilder: (_, __, ___) => _buildErrorContainer(context),
               ),
 
             // Bottom info bar
@@ -401,7 +416,9 @@ class _DirectDepositDocCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            "Direct deposit form",
+                            AppLocalizations.of(
+                              context,
+                            ).bankDetailsDirectDepositForm,
                             style: AppTextStyleSU.semiBold14(
                               AppColors.textWhiteColor,
                             ),
@@ -429,7 +446,7 @@ class _DirectDepositDocCard extends StatelessWidget {
     );
   }
 
-  Widget _buildErrorContainer() {
+  Widget _buildErrorContainer(BuildContext context) {
     return Container(
       height: 480.h,
       width: double.infinity,
@@ -440,7 +457,7 @@ class _DirectDepositDocCard extends StatelessWidget {
           Icon(Icons.error_outline, color: Colors.grey[600]!, size: 24.sp),
           8.verticalSpace,
           Text(
-            "Image not available",
+            AppLocalizations.of(context).bankDetailsImageNotAvailable,
             style: AppTextStyleSU.regular12(Colors.grey[600]!),
           ),
         ],

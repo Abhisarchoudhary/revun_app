@@ -2,20 +2,21 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class OfferActionBottomBar extends StatelessWidget {
-  final String declineLabel;
-  final String acceptLabel;
+  final String? declineLabel;
+  final String? acceptLabel;
   final VoidCallback? onDecline;
   final VoidCallback? onAccept;
   final bool isAcceptEnabled;
 
   const OfferActionBottomBar({
     super.key,
-    this.declineLabel = 'Decline',
-    this.acceptLabel = 'Accept',
+    this.declineLabel,
+    this.acceptLabel,
     this.onDecline,
     this.onAccept,
     this.isAcceptEnabled = true,
@@ -38,9 +39,17 @@ class OfferActionBottomBar extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _Button(label: declineLabel, onTap: onDecline, filled: false),
                 _Button(
-                  label: acceptLabel,
+                  label:
+                      declineLabel ??
+                      AppLocalizations.of(context).offerActionDecline,
+                  onTap: onDecline,
+                  filled: false,
+                ),
+                _Button(
+                  label:
+                      acceptLabel ??
+                      AppLocalizations.of(context).offerActionAccept,
                   onTap: isAcceptEnabled ? onAccept : null,
                   filled: true,
                   disabled: !isAcceptEnabled,

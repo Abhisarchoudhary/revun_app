@@ -10,6 +10,7 @@ import 'package:revun/app_pages/invite_to_tour/widgets/search_result_item.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tenant_search/tenant_search_response.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -43,6 +44,25 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
   void _onSearch(String query) {
     _debounce?.cancel();
     final trimmed = query.trim();
+
+    // Phone input: hold off until the full number is entered, so we don't fire
+    // partial-number lookups on every digit.
+    if (_isPhoneInput(trimmed)) {
+      if (_nationalDigitCount(trimmed) < _fullPhoneLength) {
+        setState(() {
+          _hasSearched = false;
+          _searchResults = [];
+          _isSearching = false;
+        });
+        return;
+      }
+      _debounce = Timer(const Duration(milliseconds: 400), () {
+        _runSearch(trimmed);
+      });
+      return;
+    }
+
+    // Email (or other text) search.
     if (trimmed.length < 3) {
       setState(() {
         _hasSearched = trimmed.isNotEmpty;
@@ -54,6 +74,26 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
     _debounce = Timer(const Duration(milliseconds: 400), () {
       _runSearch(trimmed);
     });
+  }
+
+  // Canadian numbers are NANP: 10 national digits (3-digit area code + 7).
+  static const int _fullPhoneLength = 10;
+
+  // Treat input as a phone number when it has no letters and no '@'.
+  bool _isPhoneInput(String value) {
+    if (value.isEmpty) return false;
+    return !RegExp(r'[a-zA-Z@]').hasMatch(value);
+  }
+
+  // Count national digits, dropping an optional NANP country code. A leading 1
+  // is always the country code since NANP area codes start 2-9, so stripping it
+  // keeps partial numbers like "1 416 555 123" from counting as complete.
+  int _nationalDigitCount(String value) {
+    var digits = value.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('1')) {
+      digits = digits.substring(1);
+    }
+    return digits.length;
   }
 
   Future<void> _runSearch(String query) async {
@@ -74,7 +114,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
     final tourId = widget.tourId;
     if (tourId == null || tourId.isEmpty) {
       ShowAppMessage.showToast(
-        'Missing tour reference. Please go back and retry.',
+        AppLocalizations.of(context).inviteToTourMissingTourReference,
         type: ToastType.error,
       );
       return;
@@ -104,7 +144,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Invite Guest'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourInviteGuest),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -112,14 +152,14 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
           children: [
             32.verticalSpace,
             Text(
-              'Find an existing user by their email or phone number.',
+              AppLocalizations.of(context).inviteToTourFindExistingUserPrompt,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
             24.verticalSpace,
             Padding(
               padding: EdgeInsets.only(left: 4.w),
               child: Text(
-                'Email or phone number',
+                AppLocalizations.of(context).inviteToTourEmailOrPhoneLabel,
                 style: AppTextStyleSU.regular16(AppColors.textSecondary),
               ),
             ),
@@ -153,7 +193,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 16.h),
         child: Text(
-          'No users found.',
+          AppLocalizations.of(context).inviteToTourNoUsersFound,
           style: AppTextStyleSU.regular16(AppColors.subTextColor),
         ),
       );
@@ -177,7 +217,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
             SvgPicture.string(_qrCodeSvg, height: 32.h, width: 32.w),
             12.horizontalSpace,
             Text(
-              'Add via QR code',
+              AppLocalizations.of(context).inviteToTourAddViaQrCode,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],
@@ -191,7 +231,7 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Search result',
+          AppLocalizations.of(context).inviteToTourSearchResult,
           style: AppTextStyleSU.regular16(AppColors.subTextColor),
         ),
         12.verticalSpace,
@@ -202,9 +242,8 @@ class _FindExistingUserViewState extends State<FindExistingUserView> {
               name: tenant.displayName,
               imageUrl: tenant.profilePhoto,
               isVerified: tenant.isVerified,
-              onInviteTap: _invitingTenantId == null
-                  ? () => _onInviteTap(tenant)
-                  : null,
+              onInviteTap:
+                  _invitingTenantId == null ? () => _onInviteTap(tenant) : null,
             ),
           );
         }),

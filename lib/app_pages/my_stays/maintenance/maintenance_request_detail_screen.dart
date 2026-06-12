@@ -9,6 +9,7 @@ import 'package:revun/app_pages/my_stays/maintenance/maintenance_payment_screen.
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_schedule_success_sheet.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_start_date_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -116,7 +117,9 @@ class _MaintenanceRequestDetailScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Maintenance Request'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenanceRequestDetailTitle,
+      ),
       body: ValueListenableBuilder<bool>(
         valueListenable: _isAnalyzing,
         builder: (context, analyzing, _) {
@@ -126,20 +129,20 @@ class _MaintenanceRequestDetailScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: 12.h),
-                _buildStatusStepper(),
+                _buildStatusStepper(context),
                 SizedBox(height: 32.h),
                 if (analyzing) ...[
-                  _buildAnalyzingCard(),
+                  _buildAnalyzingCard(context),
                   SizedBox(height: 32.h),
-                  _buildAnalyzingReportedIssueCard(),
+                  _buildAnalyzingReportedIssueCard(context),
                 ] else ...[
-                  _buildStatusBanner(),
+                  _buildStatusBanner(context),
                   SizedBox(height: 24.h),
-                  _buildCategoryAndPriority(),
+                  _buildCategoryAndPriority(context),
                   SizedBox(height: 16.h),
                   Divider(height: 1, color: AppColors.fieldBorderColor),
                   SizedBox(height: 16.h),
-                  _buildScopeOfWork(),
+                  _buildScopeOfWork(context),
                   SizedBox(height: 24.h),
                   _buildReportedIssueCard(),
                 ],
@@ -156,7 +159,7 @@ class _MaintenanceRequestDetailScreenState
   // Analyzing State
   // ---------------------------------------------------------------------------
 
-  Widget _buildAnalyzingCard() {
+  Widget _buildAnalyzingCard(BuildContext context) {
     return Container(
       width: double.infinity,
       height: 300.h,
@@ -200,7 +203,7 @@ class _MaintenanceRequestDetailScreenState
               ),
               8.horizontalSpace,
               Text(
-                'Analyzing your input',
+                AppLocalizations.of(context).maintenanceRequestAnalyzing,
                 style: AppTextStyleSU.regular24(AppColors.primaryColor),
               ),
             ],
@@ -210,7 +213,7 @@ class _MaintenanceRequestDetailScreenState
     );
   }
 
-  Widget _buildAnalyzingReportedIssueCard() {
+  Widget _buildAnalyzingReportedIssueCard(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
@@ -225,7 +228,7 @@ class _MaintenanceRequestDetailScreenState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Reported Issue",
+                AppLocalizations.of(context).maintenanceRequestReportedIssue,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryText),
               ),
               Icon(
@@ -343,7 +346,7 @@ class _MaintenanceRequestDetailScreenState
                     ),
                     4.horizontalSpace,
                     Text(
-                      "Location",
+                      AppLocalizations.of(context).maintenanceRequestLocation,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                   ],
@@ -365,18 +368,18 @@ class _MaintenanceRequestDetailScreenState
           8.verticalSpace,
           Center(
             child: Text(
-              "Read more",
+              AppLocalizations.of(context).maintenanceRequestReadMore,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ),
           16.verticalSpace,
           // Requested by header
           Text(
-            "Requested by",
+            AppLocalizations.of(context).maintenanceRequestRequestedBy,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
           16.verticalSpace,
-          _buildRequesterInfo(),
+          _buildRequesterInfo(context),
         ],
       ),
     );
@@ -386,7 +389,7 @@ class _MaintenanceRequestDetailScreenState
   // Status Stepper
   // ---------------------------------------------------------------------------
 
-  Widget _buildStatusStepper() {
+  Widget _buildStatusStepper(BuildContext context) {
     final steps = <_StepData>[
       _StepData(
         icon:
@@ -396,7 +399,7 @@ class _MaintenanceRequestDetailScreenState
 <path d="M10 13.333H10.0083" stroke="white" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-        label: 'Submitted',
+        label: AppLocalizations.of(context).maintenanceRequestStepSubmitted,
         isActive: true,
       ),
       _StepData(
@@ -405,7 +408,7 @@ class _MaintenanceRequestDetailScreenState
 <path d="M1.6665 10.4167C1.6665 9.97464 1.8421 9.55071 2.15466 9.23815C2.46722 8.92559 2.89114 8.75 3.33317 8.75C3.99621 8.75 4.6321 9.01339 5.10094 9.48223C5.56978 9.95107 5.83317 10.587 5.83317 11.25V14.5833C5.83317 15.2464 5.56978 15.8823 5.10094 16.3511C4.6321 16.8199 3.99621 17.0833 3.33317 17.0833C2.89114 17.0833 2.46722 16.9077 2.15466 16.5952C1.8421 16.2826 1.6665 15.8587 1.6665 15.4167V10.4167ZM12.899 6.505L12.6765 7.22166C12.4948 7.80916 12.404 8.1025 12.474 8.335C12.5329 8.52364 12.657 8.6852 12.824 8.79083C13.0332 8.9225 13.349 8.9225 13.9823 8.9225H14.319C16.4607 8.9225 17.5315 8.9225 18.0373 9.55583C18.0951 9.62861 18.1465 9.70555 18.1915 9.78666C18.5807 10.4933 18.1382 11.4458 17.2532 13.3508C16.4415 15.0992 16.0348 15.9733 15.2815 16.4875C15.2082 16.5375 15.1332 16.5847 15.0565 16.6292C14.2632 17.0833 13.2798 17.0833 11.3132 17.0833H10.8873C8.504 17.0833 7.31317 17.0833 6.57317 16.3667C5.83317 15.6492 5.83317 14.495 5.83317 12.1867V11.375C5.83317 10.1625 5.83317 9.55583 6.04817 9C6.264 8.445 6.67567 7.98916 7.50067 7.07583L10.9098 3.30083C10.9957 3.20583 11.0382 3.15916 11.0765 3.12583C11.247 2.97888 11.4682 2.90453 11.6928 2.9187C11.9174 2.93288 12.1275 3.03445 12.2782 3.20166C12.3115 3.23916 12.3473 3.29166 12.4198 3.39666C12.5323 3.56 12.5882 3.64166 12.6373 3.72333C13.0773 4.44916 13.2098 5.31166 13.009 6.13166C12.9865 6.2225 12.9573 6.31666 12.899 6.505Z" stroke="#99A1AF" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-        label: 'Authorized',
+        label: AppLocalizations.of(context).maintenanceRequestStepAuthorized,
         isActive: false,
       ),
       _StepData(
@@ -414,7 +417,7 @@ class _MaintenanceRequestDetailScreenState
 <path d="M4.99984 5.00033L8.74984 8.75033M4.99984 5.00033H2.49984L1.6665 2.50033L2.49984 1.66699L4.99984 2.50033V5.00033ZM16.049 2.2845L13.8593 4.47418C13.5293 4.8042 13.3643 4.9692 13.3025 5.15948C13.2481 5.32685 13.2481 5.50714 13.3025 5.67451C13.3643 5.86478 13.5293 6.02979 13.8593 6.3598L14.057 6.55752C14.387 6.88753 14.552 7.05254 14.7423 7.11436C14.9097 7.16874 15.09 7.16874 15.2574 7.11436C15.4476 7.05254 15.6126 6.88753 15.9426 6.55752L17.9909 4.50926C18.2115 5.04606 18.3332 5.63399 18.3332 6.25033C18.3332 8.78163 16.2811 10.8337 13.7498 10.8337C13.4447 10.8337 13.1465 10.8038 12.858 10.7469C12.4528 10.667 12.2503 10.6271 12.1275 10.6393C11.9969 10.6523 11.9326 10.6719 11.8169 10.7338C11.7081 10.792 11.599 10.9012 11.3807 11.1195L5.4165 17.0836C4.72615 17.774 3.60686 17.774 2.91651 17.0836C2.22615 16.3933 2.22615 15.274 2.91651 14.5836L8.88069 8.61947C9.09898 8.40118 9.20812 8.29204 9.26635 8.18323C9.32825 8.06756 9.34783 8.00322 9.36084 7.87267C9.37307 7.74987 9.33312 7.54731 9.25322 7.14219C9.19633 6.85371 9.1665 6.5555 9.1665 6.25033C9.1665 3.71902 11.2185 1.66699 13.7498 1.66699C14.5878 1.66699 15.3732 1.89184 16.049 2.2845ZM9.99988 12.5003L14.5832 17.0836C15.2735 17.7739 16.3928 17.7739 17.0832 17.0836C17.7735 16.3932 17.7735 15.2739 17.0831 14.5836L13.3126 10.8131C13.0457 10.7878 12.7854 10.7397 12.5338 10.6706C12.2096 10.5816 11.854 10.6462 11.6162 10.8839L9.99988 12.5003Z" stroke="#99A1AF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-        label: 'In Progress',
+        label: AppLocalizations.of(context).maintenanceRequestStepInProgress,
         isActive: false,
       ),
       _StepData(
@@ -423,7 +426,7 @@ class _MaintenanceRequestDetailScreenState
 <path d="M6.24984 10.0003L8.74984 12.5003L13.7498 7.50033M18.3332 10.0003C18.3332 14.6027 14.6022 18.3337 9.99984 18.3337C5.39746 18.3337 1.6665 14.6027 1.6665 10.0003C1.6665 5.39795 5.39746 1.66699 9.99984 1.66699C14.6022 1.66699 18.3332 5.39795 18.3332 10.0003Z" stroke="#99A1AF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-        label: 'Completed',
+        label: AppLocalizations.of(context).maintenanceRequestStepCompleted,
         isActive: false,
       ),
     ];
@@ -472,7 +475,7 @@ class _MaintenanceRequestDetailScreenState
   // Status Banner
   // ---------------------------------------------------------------------------
 
-  Widget _buildStatusBanner() {
+  Widget _buildStatusBanner(BuildContext context) {
     return Row(
       children: [
         Container(
@@ -495,7 +498,7 @@ class _MaintenanceRequestDetailScreenState
         SizedBox(width: 12.w),
         Expanded(
           child: Text(
-            'Submitted \u2013 Awaiting Approval',
+            AppLocalizations.of(context).maintenanceRequestAwaitingApproval,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
           ),
         ),
@@ -507,12 +510,12 @@ class _MaintenanceRequestDetailScreenState
   // Category + Priority
   // ---------------------------------------------------------------------------
 
-  Widget _buildCategoryAndPriority() {
+  Widget _buildCategoryAndPriority(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Plumbing',
+          AppLocalizations.of(context).maintenanceRequestCategoryPlumbing,
           style: AppTextStyleSU.semiBold20(const Color(0xFF727B8C)),
         ),
         Container(
@@ -534,7 +537,7 @@ class _MaintenanceRequestDetailScreenState
               ),
               SizedBox(width: 4.w),
               Text(
-                'High Priority',
+                AppLocalizations.of(context).maintenanceRequestHighPriority,
                 style: AppTextStyleSU.semiBold14(AppColors.errorColor),
               ),
             ],
@@ -548,17 +551,17 @@ class _MaintenanceRequestDetailScreenState
   // Scope of Work
   // ---------------------------------------------------------------------------
 
-  Widget _buildScopeOfWork() {
+  Widget _buildScopeOfWork(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Scope of Work',
+          AppLocalizations.of(context).maintenanceRequestScopeOfWork,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         SizedBox(height: 12.h),
         Text(
-          'Description',
+          AppLocalizations.of(context).maintenanceRequestDescription,
           style: AppTextStyleSU.regular18(AppColors.primaryText),
         ),
         SizedBox(height: 8.h),
@@ -570,29 +573,29 @@ class _MaintenanceRequestDetailScreenState
           ),
         ),
         SizedBox(height: 16.h),
-        _buildInfoCards(),
+        _buildInfoCards(context),
         SizedBox(height: 12.h),
-        _buildInfoNote(),
+        _buildInfoNote(context),
       ],
     );
   }
 
-  Widget _buildInfoCards() {
+  Widget _buildInfoCards(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: _buildInfoCard(
             icon: Icons.access_time,
-            label: 'Estimated time',
+            label: AppLocalizations.of(context).maintenanceRequestEstimatedTime,
             value: '1.5 - 2',
-            unit: 'hours',
+            unit: AppLocalizations.of(context).maintenanceRequestHours,
           ),
         ),
         SizedBox(width: 12.w),
         Expanded(
           child: _buildInfoCard(
             icon: Icons.attach_money,
-            label: 'Cost',
+            label: AppLocalizations.of(context).maintenanceRequestCost,
             value: '\$150.00',
             unit: '+ HST',
           ),
@@ -651,14 +654,14 @@ class _MaintenanceRequestDetailScreenState
     );
   }
 
-  Widget _buildInfoNote() {
+  Widget _buildInfoNote(BuildContext context) {
     return Row(
       children: [
         Icon(Icons.info_outline, color: AppColors.subTextColor, size: 16.w),
         SizedBox(width: 6.w),
         Expanded(
           child: Text(
-            'Price based on similar jobs in your area',
+            AppLocalizations.of(context).maintenanceRequestPriceNote,
             style: AppTextStyleSU.regular14(AppColors.subTextColor),
           ),
         ),
@@ -692,7 +695,9 @@ class _MaintenanceRequestDetailScreenState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Reported Issue',
+                      AppLocalizations.of(
+                        context,
+                      ).maintenanceRequestReportedIssue,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                     ),
                     Icon(
@@ -711,7 +716,7 @@ class _MaintenanceRequestDetailScreenState
                   _buildIssuePhotosGrid(),
                   24.verticalSpace,
                 ],
-                _buildIssueAddressRow(),
+                _buildIssueAddressRow(context),
                 24.verticalSpace,
                 Text(
                   widget.description,
@@ -725,18 +730,18 @@ class _MaintenanceRequestDetailScreenState
                 8.verticalSpace,
                 Center(
                   child: Text(
-                    "Read more",
+                    AppLocalizations.of(context).maintenanceRequestReadMore,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ),
                 16.verticalSpace,
                 Text(
-                  "Requested by",
+                  AppLocalizations.of(context).maintenanceRequestRequestedBy,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
               ],
               16.verticalSpace,
-              _buildRequesterInfo(),
+              _buildRequesterInfo(context),
             ],
           ),
         );
@@ -814,7 +819,7 @@ class _MaintenanceRequestDetailScreenState
     );
   }
 
-  Widget _buildIssueAddressRow() {
+  Widget _buildIssueAddressRow(BuildContext context) {
     return Row(
       children: [
         Expanded(
@@ -844,7 +849,7 @@ class _MaintenanceRequestDetailScreenState
               ),
               4.horizontalSpace,
               Text(
-                "Location",
+                AppLocalizations.of(context).maintenanceRequestLocation,
                 style: AppTextStyleSU.regular14(AppColors.primaryText),
               ),
             ],
@@ -854,7 +859,7 @@ class _MaintenanceRequestDetailScreenState
     );
   }
 
-  Widget _buildRequesterInfo() {
+  Widget _buildRequesterInfo(BuildContext context) {
     return Row(
       children: [
         CircleAvatar(
@@ -896,7 +901,7 @@ class _MaintenanceRequestDetailScreenState
               ),
               SizedBox(height: 2.h),
               Text(
-                'Tenant',
+                AppLocalizations.of(context).maintenanceRequestTenant,
                 style: AppTextStyleSU.regular14(AppColors.subTextColor),
               ),
             ],
@@ -906,7 +911,7 @@ class _MaintenanceRequestDetailScreenState
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'Created',
+              AppLocalizations.of(context).maintenanceRequestCreated,
               style: AppTextStyleSU.regular14(AppColors.subTextColor),
             ),
             SizedBox(height: 2.h),
@@ -920,7 +925,7 @@ class _MaintenanceRequestDetailScreenState
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  '1 hr. ago',
+                  AppLocalizations.of(context).maintenanceRequestOneHourAgo,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 ),
               ],

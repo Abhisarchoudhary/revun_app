@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -26,13 +27,15 @@ class PetInfoDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final infoRows = <Map<String, String>>[
-      {"label": "Name", "value": name},
-      {"label": "Type", "value": type},
-      if (breed.isNotEmpty) {"label": "Breed", "value": breed},
-      if (weight.isNotEmpty) {"label": "Weight", "value": weight},
-      if (gender.isNotEmpty) {"label": "Gender", "value": gender},
-      if (neutered.isNotEmpty) {"label": "Neutered", "value": neutered},
+      {"label": l10n.petInfoName, "value": name},
+      {"label": l10n.petInfoType, "value": type},
+      if (breed.isNotEmpty) {"label": l10n.petInfoBreed, "value": breed},
+      if (weight.isNotEmpty) {"label": l10n.petInfoWeight, "value": weight},
+      if (gender.isNotEmpty) {"label": l10n.petInfoGender, "value": gender},
+      if (neutered.isNotEmpty)
+        {"label": l10n.petInfoNeutered, "value": neutered},
     ];
 
     return Scaffold(
@@ -44,7 +47,7 @@ class PetInfoDetailView extends StatelessWidget {
           children: [
             32.verticalSpace,
             Text(
-              "Pets Info",
+              l10n.petInfoPetsInfo,
               style: AppTextStyleSU.semiBold20(AppColors.primaryText),
             ),
             24.verticalSpace,

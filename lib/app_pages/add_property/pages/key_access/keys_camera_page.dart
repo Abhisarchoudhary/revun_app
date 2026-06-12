@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/pages/key_access/upload_image_for_keys_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
@@ -141,7 +142,7 @@ class _KeysCameraPageState extends State<KeysCameraPage>
                     ),
                     const Spacer(),
                     Text(
-                      'Add Photo',
+                      AppLocalizations.of(context).addPropertyAddPhoto,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,

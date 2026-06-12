@@ -8,6 +8,7 @@ import 'package:revun/app_pages/settings/privacy_and_security/authenticate_page.
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -114,7 +115,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     // Validation: From date required
     if (fromDateController.text.trim().isEmpty) {
       ShowAppMessage.showToast(
-        'Please select a From date',
+        AppLocalizations.of(context).settingsExportSelectFromDate,
         type: ToastType.error,
       );
       return;
@@ -122,7 +123,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     // Validation: To date required
     if (toDateController.text.trim().isEmpty) {
       ShowAppMessage.showToast(
-        'Please select a To date',
+        AppLocalizations.of(context).settingsExportSelectToDate,
         type: ToastType.error,
       );
       return;
@@ -130,12 +131,15 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     final fromDate = _parseDate(fromDateController.text);
     final toDate = _parseDate(toDateController.text);
     if (fromDate == null || toDate == null) {
-      ShowAppMessage.showToast('Invalid date format', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).settingsExportInvalidDateFormat,
+        type: ToastType.error,
+      );
       return;
     }
     if (toDate.isBefore(fromDate)) {
       ShowAppMessage.showToast(
-        'To date must be on or after From date',
+        AppLocalizations.of(context).settingsExportToDateAfterFromDate,
         type: ToastType.error,
       );
       return;
@@ -143,7 +147,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     final include = _getIncludeList();
     if (include.isEmpty) {
       ShowAppMessage.showToast(
-        'Please select at least one option to export',
+        AppLocalizations.of(context).settingsExportSelectAtLeastOne,
         type: ToastType.error,
       );
       return;
@@ -167,7 +171,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Export data"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).settingsExportDataTitle),
       // Use Column + Expanded to push the button to the bottom
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
@@ -176,12 +180,12 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
           children: [
             // 1. Header & Description
             Text(
-              'Request data archive',
+              AppLocalizations.of(context).settingsExportRequestArchive,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             24.verticalSpace,
             Text(
-              'Download a copy of your personal information, financial records, and documents stored on HomeSwipe.',
+              AppLocalizations.of(context).settingsExportDescription,
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor2,
               ).copyWith(height: 1.5),
@@ -197,7 +201,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
                       SizedBox(
                         width: 60,
                         child: Text(
-                          "From",
+                          AppLocalizations.of(context).settingsExportFrom,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryColor,
                           ),
@@ -211,7 +215,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
                           labelWidget: SizedBox.shrink(),
                           labelSpace: 0.verticalSpace,
                           readOnly: true,
-                          hintText: "--/--/----",
+                          hintText: AppLocalizations.of(context).settingsExportDateHint,
                           suffixIcon: SizedBox(
                             height: 24.h,
                             width: 24.w,
@@ -256,7 +260,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
                       SizedBox(
                         width: 60,
                         child: Text(
-                          "To",
+                          AppLocalizations.of(context).settingsExportTo,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryColor,
                           ),
@@ -270,7 +274,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
                           labelWidget: SizedBox.shrink(),
                           labelSpace: 0.verticalSpace,
                           readOnly: true,
-                          hintText: "--/--/----",
+                          hintText: AppLocalizations.of(context).settingsExportDateHint,
                           suffixIcon: SizedBox(
                             height: 24.h,
                             width: 24.w,
@@ -338,7 +342,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
             Padding(
               padding: EdgeInsets.fromLTRB(0, 12, 0, 20),
               child: AppCommonButtonContainer(
-                text: "Next",
+                text: AppLocalizations.of(context).next,
                 onPressed: _onNext,
                 isDisabled: false,
                 height: 50.h,
@@ -404,6 +408,23 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
     );
   }
 
+  // Maps an export option logic key to its localized display label.
+  String _localizedOptionLabel(BuildContext context, String key) {
+    final l10n = AppLocalizations.of(context);
+    switch (key) {
+      case 'Profile & account info':
+        return l10n.settingsExportOptionProfileAccountInfo;
+      case 'Financial records':
+        return l10n.settingsExportOptionFinancialRecords;
+      case 'Documents':
+        return l10n.settingsExportOptionDocuments;
+      case 'Chat history and media':
+        return l10n.settingsExportOptionChatHistoryMedia;
+      default:
+        return key;
+    }
+  }
+
   // Widget for Custom Checkbox Row
   Widget _buildCheckboxOption({
     required String label,
@@ -446,7 +467,7 @@ class _ExportDataScreenState extends State<ExportDataScreen> {
             ),
             const SizedBox(width: 12),
             Text(
-              label,
+              _localizedOptionLabel(context, label),
               style: AppTextStyleSU.regular16(AppColors.primaryColor).copyWith(
                 fontWeight: FontWeight.w400, // Slightly lighter than headers
               ),

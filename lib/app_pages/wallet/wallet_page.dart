@@ -21,6 +21,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/common_widget/wallet_tutorial_coach.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -128,23 +129,35 @@ class _WalletPageState extends State<WalletPage>
       barrierColor: Colors.black.withValues(alpha: 0.45),
       builder:
           (_) => DueBreakdownDialog(
-            title: 'Due Breakdown',
+            title: AppLocalizations.of(context).walletDueBreakdown,
             rows: [
               DueBreakdownRow(
-                label: 'Previous due',
+                label: AppLocalizations.of(context).walletPreviousDue,
                 amount: 2000.00,
                 onInfoTap: () => _openPreviousDueBreakdown(),
               ),
-              const DueBreakdownRow(label: 'Rent - Dec 2025', amount: 2000.00),
-              const DueBreakdownRow(
-                label: 'Parking - Dec 2025',
+              DueBreakdownRow(
+                label: AppLocalizations.of(context).walletRentDec2025,
+                amount: 2000.00,
+              ),
+              DueBreakdownRow(
+                label: AppLocalizations.of(context).walletParkingDec2025,
                 amount: 130.00,
               ),
-              const DueBreakdownRow(label: 'Water bill', amount: 150.00),
-              const DueBreakdownRow(label: 'Late fee', amount: 20.00),
-              const DueBreakdownRow(label: 'Tax (HST 13%)', amount: 2.60),
+              DueBreakdownRow(
+                label: AppLocalizations.of(context).walletWaterBill,
+                amount: 150.00,
+              ),
+              DueBreakdownRow(
+                label: AppLocalizations.of(context).walletLateFee,
+                amount: 20.00,
+              ),
+              DueBreakdownRow(
+                label: AppLocalizations.of(context).walletTaxHst13,
+                amount: 2.60,
+              ),
             ],
-            totalLabel: 'Total due',
+            totalLabel: AppLocalizations.of(context).walletTotalDue,
             totalAmount: 4302.60,
           ),
     );
@@ -223,7 +236,7 @@ class _WalletPageState extends State<WalletPage>
     if (!mounted) return;
     final isEnabled = _autoPayEnabled;
     if (wasEnabled && !isEnabled) {
-      ShowAppMessage.showToast('AutoPay disabled');
+      ShowAppMessage.showToast(AppLocalizations.of(context).walletAutoPayDisabled);
     }
     setState(() {});
   }
@@ -241,32 +254,37 @@ class _WalletPageState extends State<WalletPage>
   void _onPayNow() {
     if (_dues.isEmpty) return;
     final due = _dues.first;
+    final l10n = AppLocalizations.of(context);
     final items = [
       PayableItem(
         id: 'previous-due',
-        label: 'Previous due',
+        label: l10n.walletPreviousDue,
         originalAmount: 2000.00,
       ),
       PayableItem(
         id: 'rent-dec-2025',
-        label: 'Rent - Dec 2025',
+        label: l10n.walletRentDec2025,
         originalAmount: 2000.00,
       ),
       PayableItem(
         id: 'parking-dec-2025',
-        label: 'Parking - Dec 2025',
+        label: l10n.walletParkingDec2025,
         originalAmount: 130.00,
       ),
       PayableItem(
         id: 'water-bill',
-        label: 'Water bill',
+        label: l10n.walletWaterBill,
         originalAmount: 150.00,
       ),
-      PayableItem(id: 'late-fee', label: 'Late fee', originalAmount: 20.00),
+      PayableItem(
+        id: 'late-fee',
+        label: l10n.walletLateFee,
+        originalAmount: 20.00,
+      ),
       // Tax is auto-calculated (13% HST) on the payment screen; not selectable.
       PayableItem(
         id: 'tax-hst',
-        label: 'Tax (HST 13%)',
+        label: l10n.walletTaxHst13,
         originalAmount: 0.0,
         selectable: false,
       ),
@@ -292,10 +310,15 @@ class _WalletPageState extends State<WalletPage>
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.45),
       builder:
-          (_) => const DueBreakdownDialog(
-            title: 'Previous Due Breakdown',
-            rows: [DueBreakdownRow(label: 'Rent - Dec 2025', amount: 2000.00)],
-            totalLabel: 'Total Previous due',
+          (_) => DueBreakdownDialog(
+            title: AppLocalizations.of(context).walletPreviousDueBreakdown,
+            rows: [
+              DueBreakdownRow(
+                label: AppLocalizations.of(context).walletRentDec2025,
+                amount: 2000.00,
+              ),
+            ],
+            totalLabel: AppLocalizations.of(context).walletTotalPreviousDue,
             totalAmount: 2000.00,
           ),
     );
@@ -339,7 +362,7 @@ class _WalletPageState extends State<WalletPage>
 <path d="M11.9009 4.59836C10.9062 4.59836 10.1006 5.20324 10.1006 5.94853C10.1006 6.69383 10.9062 7.29871 11.9009 7.29871C12.8956 7.29871 13.7013 7.90359 13.7013 8.64888C13.7013 9.39418 12.8956 9.99906 11.9009 9.99906M11.9009 4.59836C12.6841 4.59836 13.352 4.97371 13.5986 5.49848M11.9009 4.59836V3.69824M11.9009 9.99906C11.1178 9.99906 10.4499 9.62371 10.2032 9.09894M11.9009 9.99906V10.8992" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round"/>
 <path d="M2 11.7988H4.15591C4.42056 11.7988 4.68161 11.8582 4.91835 11.9735L6.7565 12.8628C6.99324 12.9771 7.25429 13.0365 7.51984 13.0365H8.45782C9.36519 13.0365 10.1015 13.7485 10.1015 14.627C10.1015 14.663 10.0772 14.6936 10.0421 14.7035L7.75479 15.3363C7.34436 15.4497 6.90671 15.41 6.52335 15.2247L4.55828 14.2741M10.1015 14.0491L14.236 12.7791C14.596 12.6686 14.9816 12.6747 15.3379 12.7964C15.6941 12.9181 16.0029 13.1493 16.22 13.4568C16.5522 13.9159 16.4171 14.5748 15.9328 14.8538L9.16805 18.7576C8.95653 18.88 8.7223 18.958 8.47964 18.987C8.23698 19.0159 7.99096 18.9952 7.75659 18.926L2 17.2175" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-            label: 'Fund requests',
+            label: AppLocalizations.of(context).walletFundRequests,
           ),
         ),
         PopupMenuItem<String>(
@@ -350,7 +373,7 @@ class _WalletPageState extends State<WalletPage>
                 '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3.33366 9.58333L2.92949 9.68417C2.56893 9.77429 2.24883 9.98235 2.02008 10.2753C1.79133 10.5682 1.66705 10.9292 1.66699 11.3008V12.865C1.66705 13.2367 1.79133 13.5976 2.02008 13.8906C2.24883 14.1835 2.56893 14.3915 2.92949 14.4817L4.37949 14.8442C4.45317 14.8625 4.53006 14.8638 4.60433 14.848C4.6786 14.8323 4.7483 14.7998 4.80814 14.753C4.86797 14.7063 4.91638 14.6465 4.94968 14.5783C4.98298 14.51 5.0003 14.4351 5.00033 14.3592V9.80667C5.00033 9.73064 4.983 9.65562 4.94965 9.58731C4.9163 9.51899 4.86782 9.45918 4.80788 9.41242C4.74794 9.36566 4.67813 9.33318 4.60375 9.31745C4.52938 9.30173 4.45239 9.30317 4.37866 9.32167L3.33366 9.58333ZM3.33366 9.58333V9.16667C3.33366 7.39856 4.03604 5.70286 5.28628 4.45262C6.53652 3.20238 8.23222 2.5 10.0003 2.5C11.7684 2.5 13.4641 3.20238 14.7144 4.45262C15.9646 5.70286 16.667 7.39856 16.667 9.16667V9.58333M16.667 14.5833L15.6212 14.8442C15.5475 14.8625 15.4706 14.8638 15.3963 14.848C15.322 14.8323 15.2523 14.7998 15.1925 14.753C15.1327 14.7063 15.0843 14.6465 15.051 14.5783C15.0177 14.51 15.0004 14.4351 15.0003 14.3592V9.80667C15.0004 9.73073 15.0177 9.65581 15.051 9.58757C15.0843 9.51933 15.1327 9.45957 15.1925 9.41283C15.2523 9.36608 15.322 9.33358 15.3963 9.31778C15.4706 9.30199 15.5475 9.30332 15.6212 9.32167L16.667 9.58333L17.0712 9.68417C17.4317 9.77429 17.7518 9.98235 17.9806 10.2753C18.2093 10.5682 18.3336 10.9292 18.3337 11.3008V12.865C18.3336 13.2367 18.2093 13.5976 17.9806 13.8906C17.7518 14.1835 17.4317 14.3915 17.0712 14.4817L16.667 14.5833ZM16.667 14.5833V15.4167C16.667 15.8587 16.4914 16.2826 16.1788 16.5952C15.8663 16.9077 15.4424 17.0833 15.0003 17.0833H12.5003M12.5003 17.0833C12.5003 16.7518 12.3686 16.4339 12.1342 16.1994C11.8998 15.965 11.5818 15.8333 11.2503 15.8333H8.75033C8.4188 15.8333 8.10086 15.965 7.86644 16.1994C7.63202 16.4339 7.50033 16.7518 7.50033 17.0833C7.50033 17.4149 7.63202 17.7328 7.86644 17.9672C8.10086 18.2016 8.4188 18.3333 8.75033 18.3333H11.2503C11.5818 18.3333 11.8998 18.2016 12.1342 17.9672C12.3686 17.7328 12.5003 17.4149 12.5003 17.0833Z" stroke="#001D3D" stroke-width="1.25"/>
 </svg>''',
-            label: 'Get help',
+            label: AppLocalizations.of(context).walletGetHelp,
           ),
         ),
       ],
@@ -364,7 +387,9 @@ class _WalletPageState extends State<WalletPage>
         );
         break;
       case 'get_help':
-        ShowAppMessage.showToast('Help coming soon');
+        ShowAppMessage.showToast(
+          AppLocalizations.of(this.context).walletHelpComingSoon,
+        );
         break;
     }
   }
@@ -383,7 +408,7 @@ class _WalletPageState extends State<WalletPage>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: 'My Finances',
+        title: AppLocalizations.of(context).walletMyFinances,
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 8.w),
@@ -427,7 +452,12 @@ class _WalletPageState extends State<WalletPage>
   }
 
   Widget _buildTabBar() {
-    const labels = ['Wallet & Dues', 'My Stays', 'My Investments'];
+    final l10n = AppLocalizations.of(context);
+    final labels = [
+      l10n.walletTabWalletDues,
+      l10n.walletTabMyStays,
+      l10n.walletTabMyInvestments,
+    ];
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: SizedBox(
@@ -476,7 +506,7 @@ class _WalletPageState extends State<WalletPage>
         _walletBalanceCard(),
         24.verticalSpace,
         Text(
-          'Wallet Transactions',
+          AppLocalizations.of(context).walletTransactions,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         16.verticalSpace,
@@ -491,7 +521,7 @@ class _WalletPageState extends State<WalletPage>
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             ),
             child: Text(
-              'Load more',
+              AppLocalizations.of(context).walletLoadMore,
               style: AppTextStyleSU.semiBold14(AppColors.secondaryText),
             ),
           ),
@@ -504,7 +534,7 @@ class _WalletPageState extends State<WalletPage>
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        'Amount Due',
+        AppLocalizations.of(context).walletAmountDue,
         style: AppTextStyleSU.regular14(AppColors.secondaryText),
       ),
       6.verticalSpace,
@@ -535,7 +565,7 @@ class _WalletPageState extends State<WalletPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Amount Due',
+                  AppLocalizations.of(context).walletAmountDue,
                   style: AppTextStyleSU.regular14(AppColors.secondaryText),
                 ),
                 12.verticalSpace,
@@ -592,7 +622,7 @@ class _WalletPageState extends State<WalletPage>
             ),
             8.horizontalSpace,
             Text(
-              'AutoPay is enabled',
+              AppLocalizations.of(context).walletAutoPayEnabled,
               style: AppTextStyleSU.regular14(AppColors.secondaryText),
             ),
           ],
@@ -607,7 +637,7 @@ class _WalletPageState extends State<WalletPage>
 
   Widget _payNowButton() => AppCommonButton(
     width: double.infinity,
-    text: "Pay Now",
+    text: AppLocalizations.of(context).walletPayNow,
     onPressed: _onPayNow,
   );
 
@@ -685,7 +715,7 @@ class _WalletPageState extends State<WalletPage>
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'Wallet Balance',
+                    AppLocalizations.of(context).walletBalance,
                     style: AppTextStyleSU.regular16(AppColors.secondaryText),
                   ),
                   Text(
@@ -707,7 +737,7 @@ class _WalletPageState extends State<WalletPage>
 <path d="M28.651 3.32422L23.0844 8.89355M21.9844 4.01889L22.143 8.14022C22.143 9.11222 22.723 9.71755 23.779 9.79355L27.9444 9.98955" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                      'Request',
+                      AppLocalizations.of(context).walletActionRequest,
                     ),
                   ),
                   GestureDetector(
@@ -718,7 +748,7 @@ class _WalletPageState extends State<WalletPage>
 <path d="M18.0002 3.3347H16.0002C10.0295 3.3347 7.04283 3.3347 5.18816 5.18936C3.3335 7.04403 3.3335 10.0294 3.3335 16.0014C3.3335 21.972 3.3335 24.9574 5.18816 26.8134C7.04283 28.6667 10.0282 28.6667 16.0002 28.6667C21.9708 28.6667 24.9575 28.6667 26.8122 26.812C28.6668 24.9574 28.6668 21.9734 28.6668 16V14M22.0002 9.9987L27.5682 4.42803M28.6668 9.3027L28.5095 5.18136C28.5095 4.20936 27.9295 3.60403 26.8722 3.52803L22.7068 3.33203" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                      'Send',
+                      AppLocalizations.of(context).walletActionSend,
                     ),
                   ),
                   GestureDetector(
@@ -728,7 +758,7 @@ class _WalletPageState extends State<WalletPage>
 <path d="M18.0392 11.1356C17.2759 11.6798 16.3419 11.9998 15.3332 11.9998C12.7558 11.9998 10.6665 9.9105 10.6665 7.33317C10.6665 4.75584 12.7558 2.6665 15.3332 2.6665C17.0038 2.6665 18.4694 3.54439 19.2938 4.86403M7.99984 26.7827H11.4802C11.934 26.7827 12.385 26.8367 12.8249 26.9447L16.5024 27.8383C17.3003 28.0327 18.1315 28.0516 18.9378 27.895L23.0038 27.104C24.0779 26.8947 25.0659 26.3804 25.8403 25.6272L28.717 22.8288C29.5385 22.031 29.5385 20.7364 28.717 19.9373C27.9774 19.2177 26.8061 19.1368 25.9693 19.7469L22.6166 22.193C22.1365 22.544 21.5523 22.7329 20.9514 22.7329H17.7138L19.7746 22.7329C20.9361 22.7329 21.877 21.8176 21.877 20.6877V20.2787C21.877 19.3405 21.2206 18.5225 20.2853 18.2957L17.1046 17.5222C16.587 17.3966 16.0569 17.3332 15.524 17.3332C14.2376 17.3332 11.909 18.3983 11.909 18.3983L7.99984 20.033M26.6665 8.6665C26.6665 11.2438 24.5772 13.3332 21.9998 13.3332C19.4225 13.3332 17.3332 11.2438 17.3332 8.6665C17.3332 6.08917 19.4225 3.99984 21.9998 3.99984C24.5772 3.99984 26.6665 6.08917 26.6665 8.6665ZM2.6665 19.4665L2.6665 27.1998C2.6665 27.9466 2.6665 28.3199 2.81183 28.6052C2.93966 28.856 3.14363 29.06 3.39452 29.1878C3.67973 29.3332 4.0531 29.3332 4.79984 29.3332H5.8665C6.61324 29.3332 6.98661 29.3332 7.27182 29.1878C7.52271 29.06 7.72668 28.856 7.85451 28.6052C7.99984 28.3199 7.99984 27.9466 7.99984 27.1998V19.4665C7.99984 18.7198 7.99984 18.3464 7.85451 18.0612C7.72668 17.8103 7.52271 17.6063 7.27182 17.4785C6.98661 17.3332 6.61324 17.3332 5.8665 17.3332L4.79984 17.3332C4.0531 17.3332 3.67973 17.3332 3.39452 17.4785C3.14363 17.6063 2.93966 17.8103 2.81183 18.0612C2.6665 18.3464 2.6665 18.7198 2.6665 19.4665Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                      'Withdraw',
+                      AppLocalizations.of(context).walletActionWithdraw,
                     ),
                   ),
                   GestureDetector(
@@ -739,7 +769,7 @@ class _WalletPageState extends State<WalletPage>
 <path d="M26.6665 20V28M22.6665 24H30.6665" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                      'Add',
+                      AppLocalizations.of(context).walletActionAdd,
                     ),
                   ),
                 ],
@@ -757,7 +787,7 @@ class _WalletPageState extends State<WalletPage>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'AutoPay',
+                  AppLocalizations.of(context).walletAutoPay,
                   style: AppTextStyleSU.regular18(AppColors.primaryText),
                 ),
                 Icon(
@@ -771,7 +801,7 @@ class _WalletPageState extends State<WalletPage>
         ),
         12.verticalSpace,
         Text(
-          'Send or request money with anyone, anywhere in the world. Pay bills, cover rent, or withdraw funds,\nall from your Wallet.',
+          AppLocalizations.of(context).walletDescription,
           textAlign: TextAlign.center,
           style: AppTextStyleSU.regular14(
             AppColors.secondaryText,
@@ -823,7 +853,7 @@ class _WalletPageState extends State<WalletPage>
                   controller: _searchController,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                   decoration: InputDecoration(
-                    hintText: 'Search',
+                    hintText: AppLocalizations.of(context).search,
                     hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor),
                     border: InputBorder.none,
                     isCollapsed: true,

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/auth_services.dart';
 import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -78,7 +79,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text(
-          "Job Board",
+          AppLocalizations.of(context).jobBoardTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         leading: null,
@@ -108,14 +109,14 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Revun Careers Marketplace',
+            AppLocalizations.of(context).jobBoardMarketplaceTitle,
             style: AppTextStyleSU.regular18(
               AppColors.primaryText,
             ).copyWith(fontSize: 32.sp, height: 1.2, letterSpacing: -0.5),
           ),
           8.verticalSpace,
           Text(
-            'Find career opportunities with property management companies, real estate brokerages, and maintenance providers across the Revun network.',
+            AppLocalizations.of(context).jobBoardMarketplaceSubtitle,
             style: AppTextStyleSU.regular14(
               AppColors.secondaryText,
             ).copyWith(letterSpacing: 0.384, height: 1.36),
@@ -142,7 +143,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Why work through Revun',
+              AppLocalizations.of(context).jobBoardWhyWorkTitle,
               style: AppTextStyleSU.regular18(
                 AppColors.primaryText,
               ).copyWith(fontSize: 20.sp),
@@ -161,7 +162,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
 </defs>
 </svg>
 ''',
-              'Access jobs from verified property management companies and brokerages',
+              AppLocalizations.of(context).jobBoardBenefitVerifiedJobs,
             ),
             16.verticalSpace,
             _buildBulletPoint(
@@ -170,7 +171,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
 <path d="M7.49935 10.4167C6.94681 10.4167 6.41691 10.1972 6.02621 9.80647C5.63551 9.41577 5.41602 8.88587 5.41602 8.33333C5.41602 7.7808 5.63551 7.25089 6.02621 6.86019C6.41691 6.46949 6.94681 6.25 7.49935 6.25C8.05188 6.25 8.58179 6.46949 8.97249 6.86019C9.36319 7.25089 9.58268 7.7808 9.58268 8.33333C9.58268 8.88587 9.36319 9.41577 8.97249 9.80647C8.58179 10.1972 8.05188 10.4167 7.49935 10.4167ZM7.49935 10.4167C8.3834 10.4167 9.23125 10.7679 9.85637 11.393C10.4815 12.0181 10.8327 12.8659 10.8327 13.75M7.49935 10.4167C6.61529 10.4167 5.76745 10.7679 5.14233 11.393C4.5172 12.0181 4.16602 12.8659 4.16602 13.75M12.4993 7.5H15.8327M12.4993 10H15.8327" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-              'Apply once and use your profile across multiple companies',
+              AppLocalizations.of(context).jobBoardBenefitApplyOnce,
             ),
             16.verticalSpace,
             _buildBulletPoint(
@@ -180,11 +181,11 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
 <path d="M11.25 15V16.795C11.25 17.2033 11.5133 17.595 11.9825 17.8825C12.4508 18.1708 13.0867 18.3333 13.75 18.3333C14.4133 18.3333 15.0492 18.1708 15.5175 17.8833C15.9867 17.5942 16.25 17.2025 16.25 16.795V15" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-              'Track interviews, offers, and applications in one place',
+              AppLocalizations.of(context).jobBoardBenefitTrackApplications,
             ),
             16.verticalSpace,
             Text(
-              'Trusted by property management companies, real estate brokerages, and maintenance companies managing and servicing thousands of rental homes across North America.',
+              AppLocalizations.of(context).jobBoardTrustedBy,
               style: AppTextStyleSU.regular14(
                 AppColors.secondaryText,
               ).copyWith(letterSpacing: 0.384, height: 1.36),
@@ -195,7 +196,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 8.h),
                 child: Text(
-                  'Learn how Revun careers work',
+                  AppLocalizations.of(context).jobBoardLearnHowCareersWork,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.newPrimaryColor,
                   ).copyWith(letterSpacing: 0.32),
@@ -248,12 +249,12 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Dashboard',
+                  AppLocalizations.of(context).jobBoardDashboardTitle,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 8.verticalSpace,
                 Text(
-                  'Track your job applications, interviews, and offers.',
+                  AppLocalizations.of(context).jobBoardDashboardSubtitle,
                   style: AppTextStyleSU.regular14(
                     AppColors.secondaryText,
                   ).copyWith(letterSpacing: 0.384, height: 1.43),
@@ -279,7 +280,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
       alignment: Alignment.center,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.r)),
       child: Text(
-        'View dashboard',
+        AppLocalizations.of(context).jobBoardViewDashboard,
         style: AppTextStyleSU.semiBold18(AppColors.newPrimaryColor),
       ),
     );
@@ -292,14 +293,14 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Open Opportunities',
+            AppLocalizations.of(context).jobBoardOpenOpportunitiesTitle,
             style: AppTextStyleSU.semiBold18(
               AppColors.primaryText,
             ).copyWith(fontSize: 20.sp),
           ),
           16.verticalSpace,
           Text(
-            '126 open positions across 4 companies',
+            AppLocalizations.of(context).jobBoardOpenPositionsCount,
             style: AppTextStyleSU.regular16(
               AppColors.secondaryText,
             ).copyWith(letterSpacing: 0.32),
@@ -332,7 +333,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
                   8.horizontalSpace,
                   Expanded(
                     child: Text(
-                      'Search jobs, companies, or locations',
+                      AppLocalizations.of(context).jobBoardSearchHint,
                       style: AppTextStyleSU.regular14(
                         AppColors.secondaryText,
                       ).copyWith(letterSpacing: 0.32),
@@ -359,37 +360,35 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
   }
 
   List<Widget> _buildJobCards() {
+    final l10n = AppLocalizations.of(context);
     final jobs = [
       _JobData(
-        title: 'Property Manager',
-        company: 'Single Property Management',
-        salary: 'Base + commission',
-        location: 'Toronto \u2022 Hybrid',
-        type: 'Full-time',
-        description:
-            'Oversee residential rental properties, coordinate maintenance, and support both tenants and property owners.',
-        timeAgo: 'Posted 2 days ago',
+        title: l10n.jobBoardJobPropertyManagerTitle,
+        company: l10n.jobBoardJobPropertyManagerCompany,
+        salary: l10n.jobBoardSalaryBasePlusCommission,
+        location: l10n.jobBoardLocationTorontoHybrid,
+        type: l10n.jobBoardTypeFullTime,
+        description: l10n.jobBoardJobPropertyManagerDescription,
+        timeAgo: l10n.jobBoardPosted2DaysAgo,
       ),
       _JobData(
-        title: 'Regional Manager',
-        company: 'MoveSmart Rentals',
-        salary: '65k - 85k',
-        location: 'Toronto \u2022 Hybrid',
-        type: 'Full-time',
-        description:
-            'Lead multiple property management teams, ensuring strong performance and excellent service across the region.',
-        timeAgo: 'Applied 2h ago',
+        title: l10n.jobBoardJobRegionalManagerTitle,
+        company: l10n.jobBoardJobRegionalManagerCompany,
+        salary: l10n.jobBoardSalary65kTo85k,
+        location: l10n.jobBoardLocationTorontoHybrid,
+        type: l10n.jobBoardTypeFullTime,
+        description: l10n.jobBoardJobRegionalManagerDescription,
+        timeAgo: l10n.jobBoardApplied2hAgo,
         isApplied: true,
       ),
       _JobData(
-        title: 'Real Estate Agent',
-        company: 'Remax - MoveSmart Team',
-        salary: 'Commission-based',
-        location: 'Remote \u2022 Worldwide',
-        type: 'Part-time',
-        description:
-            'Help clients rent or purchase properties while managing showings, negotiations, and closing transactions.',
-        timeAgo: 'Posted 2 days ago',
+        title: l10n.jobBoardJobRealEstateAgentTitle,
+        company: l10n.jobBoardJobRealEstateAgentCompany,
+        salary: l10n.jobBoardSalaryCommissionBased,
+        location: l10n.jobBoardLocationRemoteWorldwide,
+        type: l10n.jobBoardTypePartTime,
+        description: l10n.jobBoardJobRealEstateAgentDescription,
+        timeAgo: l10n.jobBoardPosted2DaysAgo,
       ),
     ];
 
@@ -505,7 +504,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 8.h),
                     child: Text(
-                      'View status',
+                      AppLocalizations.of(context).jobBoardViewStatus,
                       style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                     ),
                   ),
@@ -522,7 +521,7 @@ class _ResumeJobBoardState extends State<ResumeJobBoard> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'Apply',
+                      AppLocalizations.of(context).jobBoardApply,
                       style: AppTextStyleSU.semiBold16(Colors.white),
                     ),
                   ),

@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/identity_verification/widgets/tour_confirm_dialog_widget.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
@@ -18,6 +18,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/common_overlay_icon.dart';
 import 'package:revun/common_widget/tour_status_stepper.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/models/tour_details_model.dart';
@@ -74,7 +75,7 @@ class _EvenPinViewState extends State<EvenPinView> {
     final address = addressParts.join(', ');
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Event",
+        title: AppLocalizations.of(context).scheduleTourEventTitle,
         actions: [
           GestureDetector(
             onTap: () {
@@ -96,7 +97,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                 ),
                 4.horizontalSpace,
                 Text(
-                  "Safety",
+                  AppLocalizations.of(context).scheduleTourSafety,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
                 16.horizontalSpace,
@@ -129,7 +130,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Thank you for attending the tour! ",
+                              AppLocalizations.of(
+                                context,
+                              ).scheduleTourThankYouForAttending,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.textWhiteColor,
                               ),
@@ -165,7 +168,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                "Your experience",
+                                AppLocalizations.of(
+                                  context,
+                                ).scheduleTourYourExperience,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textWhiteColor,
                                 ),
@@ -204,8 +209,10 @@ class _EvenPinViewState extends State<EvenPinView> {
                   24.verticalSpace,
                   Text(
                     widget.isRatingEnable
-                        ? "Tell us what you think!"
-                        : "Start your tour the safe way!",
+                        ? AppLocalizations.of(context).scheduleTourTellUsWhatYouThink
+                        : AppLocalizations.of(
+                          context,
+                        ).scheduleTourStartTourSafeWay,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   20.verticalSpace,
@@ -217,7 +224,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                             borderRadius: BorderRadius.circular(16),
                             borderColor: AppColors.newPrimaryColor,
                             textColor: AppColors.newPrimaryColor,
-                            text: "Not interested",
+                            text: AppLocalizations.of(
+                              context,
+                            ).scheduleTourNotInterested,
                             onPressed: () {
                               NavigationService.navigateToAndRemoveAll(
                                 AppRoutes.bottomNavigationBarView,
@@ -228,7 +237,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                         15.horizontalSpace,
                         Expanded(
                           child: AppCommonButton(
-                            text: "Reserve",
+                            text: AppLocalizations.of(
+                              context,
+                            ).scheduleTourReserve,
                             borderColor: AppColors.newPrimaryColor,
                             backgroundColor: AppColors.newPrimaryColor,
                             onPressed: () {
@@ -261,7 +272,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                           child: Column(
                             children: [
                               Text(
-                                "For everyone's safety, share your PIN only after your host asks.",
+                                AppLocalizations.of(
+                                  context,
+                                ).scheduleTourSharePinAfterHostAsks,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                   textHeight: 25 / 16,
@@ -276,7 +289,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                                 fontStyle: AppTextStyleSU.semiBold20(
                                   AppColors.primaryText,
                                 ),
-                                text: "PIN: 9568",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).scheduleTourPinLabel,
                                 onPressed: () {},
                               ),
                             ],
@@ -286,7 +301,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                     ),
                   32.verticalSpace,
                   Text(
-                    "Tour Details",
+                    AppLocalizations.of(context).scheduleTourTourDetails,
                     style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                   ),
                   24.verticalSpace,
@@ -303,8 +318,10 @@ class _EvenPinViewState extends State<EvenPinView> {
                       8.horizontalSpace,
                       Text(
                         widget.tourData.status == TourType.inPerson.name
-                            ? "In Person Tour"
-                            : "Virtual Tour",
+                            ? AppLocalizations.of(
+                              context,
+                            ).scheduleTourInPersonTour
+                            : AppLocalizations.of(context).scheduleTourVirtualTour,
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                     ],
@@ -392,7 +409,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                           Expanded(
                             child: Center(
                               child: Text(
-                                "Property details",
+                                AppLocalizations.of(
+                                  context,
+                                ).scheduleTourPropertyDetails,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryText,
                                 ),
@@ -414,7 +433,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Meet The Owner",
+                        AppLocalizations.of(context).scheduleTourMeetTheOwner,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.primaryColor,
                         ),
@@ -427,7 +446,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => OwnerProfileScreen(),
+                                  builder: (context) => ProfileScreen(),
                                 ),
                               );
                             },
@@ -496,7 +515,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                                     ),
                                     11.horizontalSpace,
                                     Text(
-                                      "Chat",
+                                      AppLocalizations.of(context).scheduleTourChat,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.primaryColor,
                                       ),
@@ -520,7 +539,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                                     context,
                                     MaterialPageRoute(
                                       builder:
-                                          (context) => OwnerProfileScreen(
+                                          (context) => ProfileScreen(
                                             isReviews: true,
                                           ),
                                     ),
@@ -553,7 +572,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                                             top: 3.0,
                                           ),
                                           child: Text(
-                                            "Rating",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).scheduleTourRating,
                                             style: AppTextStyleSU.regular16(
                                               AppColors.lightText,
                                             ),
@@ -596,7 +617,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                                           top: 3.0,
                                         ),
                                         child: Text(
-                                          "Points",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).scheduleTourPoints,
                                           style: AppTextStyleSU.regular16(
                                             AppColors.lightText,
                                           ),
@@ -639,7 +662,9 @@ class _EvenPinViewState extends State<EvenPinView> {
                                           top: 3.0,
                                         ),
                                         child: Text(
-                                          "Properties",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).scheduleTourProperties,
                                           style: AppTextStyleSU.regular16(
                                             AppColors.lightText,
                                           ),
@@ -655,7 +680,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                       ),
                       32.verticalSpace,
                       Text(
-                        "Timeline",
+                        AppLocalizations.of(context).scheduleTourTimeline,
                         style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -689,7 +714,7 @@ class _EvenPinViewState extends State<EvenPinView> {
                         child: Align(
                           alignment: AlignmentGeometry.centerLeft,
                           child: Text(
-                            "Similar units",
+                            AppLocalizations.of(context).scheduleTourSimilarUnits,
                             style: AppTextStyleSU.semiBold20(
                               AppColors.primaryText,
                             ),

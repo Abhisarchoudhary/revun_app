@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/change_password_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -13,7 +14,7 @@ class IdentityPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -24,13 +25,15 @@ class IdentityPage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Getting Started & Account > ",
+                    text:
+                        AppLocalizations.of(context).identityBreadcrumbPrefix,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text: "How do I\nverify my identity?",
+                    text:
+                        AppLocalizations.of(context).identityBreadcrumbCurrent,
                     style: AppTextStyleSU.regular14(
                       AppColors.blueSegment,
                     ).copyWith(height: 1.4),
@@ -41,14 +44,14 @@ class IdentityPage extends StatelessWidget {
             20.verticalSpace,
             // --- MAIN TITLE ---
             Text(
-              "How do I verify my identity?",
+              AppLocalizations.of(context).identityTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
 
             // --- INTRO PARAGRAPHS ---
             Text(
-              "To ensure the security of our community and comply with Canadian financial regulations, all users must complete a Know Your Customer (KYC) verification.",
+              AppLocalizations.of(context).identityIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -62,7 +65,7 @@ class IdentityPage extends StatelessWidget {
 
             // --- TO CHANGE PASSWORD SECTION ---
             Text(
-              "Steps to verify your identity",
+              AppLocalizations.of(context).identityStepsTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
@@ -81,32 +84,30 @@ class IdentityPage extends StatelessWidget {
             //   ),
             // ]),
             _buildNumberedStep(1, [
-              const TextSpan(text: "Go to your "),
+              TextSpan(text: AppLocalizations.of(context).identityStep1Part1),
               TextSpan(
-                text: "Profile",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).identityProfile,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: " and select Get Verified."),
+              TextSpan(text: AppLocalizations.of(context).identityStep1Part2),
             ]),
             _buildNumberedStep(2, [
-              const TextSpan(text: "Upload a clear photo of a "),
+              TextSpan(text: AppLocalizations.of(context).identityStep2Part1),
               TextSpan(
-                text: "government-issued ID ",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).identityGovIssuedId,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const TextSpan(text: "(Driver's License, Passport, or PR Card)."),
+              TextSpan(text: AppLocalizations.of(context).identityStep2Part2),
             ]),
 
             _buildNumberedStep(3, [
-              const TextSpan(
-                text:
-                    "Take your selfie and complete. Your data is encrypted and processed securely via our verification partners. Most verifications are completed within",
+              TextSpan(
+                text: AppLocalizations.of(context).identityStep3Part1,
               ),
               TextSpan(
-                text: " 30-45 minutes.",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).identityStep3Duration,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              // const TextSpan(text: ", confirm it, and tap Save."),
             ]),
             20.verticalSpace,
 
@@ -162,19 +163,20 @@ class IdentityPage extends StatelessWidget {
             // const SizedBox(height: 16),
 
             // Change Email Link
-            _buildActionLink("Get verified"),
+            _buildActionLink(AppLocalizations.of(context).identityGetVerified),
 
             const SizedBox(height: 32),
 
             // --- RELATED TOPICS ---
             Text(
-              "Related topics",
+              AppLocalizations.of(context).relatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             20.verticalSpace,
-            _buildRelatedLink("How do I change my password or email?", () {
+            _buildRelatedLink(
+                AppLocalizations.of(context).identityRelatedChangePassword, () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => ChangePasswordPage()),
@@ -189,7 +191,7 @@ class IdentityPage extends StatelessWidget {
 
             // --- FOOTER SUPPORT SECTION ---
             Text(
-              "Did not find your answer? Write to us",
+              AppLocalizations.of(context).helpCenterDidNotFindAnswerWriteToUs,
               style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
             ),
             23.verticalSpace,
@@ -201,7 +203,7 @@ class IdentityPage extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Could not find your answer?",
+              AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -225,7 +227,7 @@ class IdentityPage extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Raise a ticket",
+                  AppLocalizations.of(context).helpCenterRaiseATicket,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                   ).copyWith(fontSize: 16), // Bold Navy text

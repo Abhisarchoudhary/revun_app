@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -49,7 +50,10 @@ class ChooseUserType extends StatefulWidget {
 }
 
 class _ChooseUserTypeState extends State<ChooseUserType> {
-  static final List<_RoleData> _roles = [
+  /// Role cards built from [AppLocalizations] at render time so the
+  /// titles/descriptions follow the active locale. Can't be static-const
+  /// (no `BuildContext` at static-init); the SVG icons stay inline.
+  List<_RoleData> _roles(AppLocalizations l10n) => [
     _RoleData(
       icon:
           '''<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -70,8 +74,8 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
 </g>
 </svg>
 ''',
-      title: "Find a Home",
-      description: 'Browse, book, apply and pay\nrent.',
+      title: l10n.chooseRoleTenantTitle,
+      description: l10n.chooseRoleTenantDesc,
     ),
     _RoleData(
       icon:
@@ -81,8 +85,8 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
 <path d="M21.18 17.3672H26.388M21.18 22.1899H26.388M30.9093 20.3805H31.8253C32.7847 20.3805 33.7048 20.7616 34.3831 21.44C35.0615 22.1184 35.4426 23.0385 35.4426 23.9979V35.4512M13.476 35.4512V26.4085M13.476 26.4085C13.2385 26.4085 13.0039 26.3624 12.7845 26.2715C12.5651 26.1806 12.3657 26.0474 12.1977 25.8794C12.0298 25.7115 11.8965 25.5121 11.8056 25.2927C11.7148 25.0732 11.668 24.838 11.668 24.6005V22.7925C11.668 22.555 11.7148 22.3198 11.8056 22.1004C11.8965 21.8809 12.0298 21.6816 12.1977 21.5136C12.3657 21.3456 12.5651 21.2124 12.7845 21.1215C13.0039 21.0306 13.2391 20.9839 13.4766 20.9839C13.7142 20.9839 13.9493 21.0306 14.1688 21.1215C14.3882 21.2124 14.5876 21.3456 14.7556 21.5136C14.9235 21.6816 15.0567 21.8809 15.1476 22.1004C15.2385 22.3198 15.2853 22.555 15.2853 22.7925V24.6005C15.2853 24.838 15.2385 25.0732 15.1476 25.2927C15.0567 25.5121 14.9235 25.7115 14.7556 25.8794C14.5876 26.0474 14.3882 26.1806 14.1688 26.2715C13.9493 26.3624 13.7135 26.4085 13.476 26.4085ZM23.592 27.0112H24.0253C24.2628 27.0112 24.4981 27.058 24.7175 27.1489C24.9369 27.2399 25.1363 27.3732 25.3042 27.5412C25.4721 27.7092 25.6053 27.9087 25.6961 28.1282C25.7868 28.3477 25.8335 28.583 25.8333 28.8205V35.4512H21.7826V28.8205C21.7825 28.5829 21.8291 28.3475 21.92 28.1279C22.0109 27.9083 22.1441 27.7088 22.3122 27.5407C22.4802 27.3727 22.6798 27.2394 22.8994 27.1486C23.119 27.0577 23.3543 27.011 23.592 27.0112Z" stroke="#0047B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-      title: 'Manage Property',
-      description: 'Find tenants, track\nmaintenance, collect rent.',
+      title: l10n.chooseRoleOwnerTitle,
+      description: l10n.chooseRoleOwnerDesc,
     ),
     _RoleData(
       icon:
@@ -92,8 +96,8 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
     <path d="M19.667 28C18.8563 28.924 18.1697 29.3333 17.667 29.3333C17.0203 29.3333 15.8577 27.7067 15.3417 26.5267C15.1003 25.9747 14.979 25.6973 15.003 25.348C15.027 24.9973 15.1857 24.7427 15.503 24.2307C17.2963 21.3373 20.3523 18.6933 22.3337 16" stroke="#0047B3" stroke-width="2" stroke-linejoin="round"/>
     </svg>
     ''',
-      title: "Realtor",
-      description: 'Manage leads while Revun\nhandles paperwork.',
+      title: l10n.chooseRoleRealtorTitle,
+      description: l10n.chooseRoleRealtorDesc,
     ),
   ];
 
@@ -107,6 +111,7 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
 
   @override
   Widget build(BuildContext context) {
+    final roles = _roles(AppLocalizations.of(context));
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -123,7 +128,7 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
               _buildTitle(),
               SizedBox(height: 20.h),
               Text(
-                "We'll personalize your experience based on what you want to do in Revun.",
+                AppLocalizations.of(context).chooseUserTypeSubtitle,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryColor,
                   textHeight: 1.375,
@@ -133,11 +138,11 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
               ListView.separated(
                 shrinkWrap: true,
                 primary: false,
-                itemCount: _roles.length,
+                itemCount: roles.length,
                 separatorBuilder: (_, __) => SizedBox(height: 16.h),
                 itemBuilder: (context, index) {
                   return _RoleCard(
-                    data: _roles[index],
+                    data: roles[index],
                     onTap: () => _onRoleSelected(index),
                   );
                 },
@@ -196,7 +201,7 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
             colors: [AppColors.primaryColor, AppColors.newPrimaryColor],
           ).createShader(bounds),
       child: Text(
-        'Choose your role',
+        AppLocalizations.of(context).chooseUserTypeTitle,
         style: AppTextStyleSU.bold32(Colors.white, textHeight: 1.375),
       ),
     );
@@ -209,9 +214,11 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
         text: TextSpan(
           style: AppTextStyleSU.regular14(AppColors.secondaryText),
           children: [
-            const TextSpan(text: 'By continuing, you agree to our '),
             TextSpan(
-              text: 'Terms of Service',
+              text: AppLocalizations.of(context).chooseUserTypeAgreementPrefix,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).chooseUserTypeTermsOfService,
               style: AppTextStyleSU.regular12(AppColors.newPrimaryColor),
               recognizer:
                   TapGestureRecognizer()
@@ -219,9 +226,11 @@ class _ChooseUserTypeState extends State<ChooseUserType> {
                       // TODO: Open Terms of Service
                     },
             ),
-            const TextSpan(text: ' and\n'),
             TextSpan(
-              text: 'Privacy Policy',
+              text: AppLocalizations.of(context).chooseUserTypeAgreementAnd,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).chooseUserTypePrivacyPolicy,
               style: AppTextStyleSU.regular12(AppColors.newPrimaryColor),
               recognizer:
                   TapGestureRecognizer()

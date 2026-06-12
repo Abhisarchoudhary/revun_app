@@ -103,7 +103,11 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
     // Validate step 2 fields
     if (!context.read<SourceOfIncomeCubit>().validateStep2()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill all required fields")),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).sourcePleaseFillAllRequiredFields,
+          ),
+        ),
       );
       return;
     }
@@ -152,7 +156,11 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Failed to save data. Please try again.")),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).sourceFailedToSaveDataTryAgain,
+          ),
+        ),
       );
     }
   }
@@ -224,7 +232,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                     // ),
                     // 12.verticalSpace,
                     Text(
-                      "Source of income",
+                      AppLocalizations.of(context).sourceSourceOfIncomeLabel,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     8.verticalSpace,
@@ -267,7 +275,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                                   focusedErrorBorder: border,
                                 ),
                                 hint: Text(
-                                  'Select',
+                                  AppLocalizations.of(context).sourceSelectHint,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.lightText,
                                   ),
@@ -300,7 +308,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                                         .toList(),
                                 validator: (value) {
                                   if (value == null) {
-                                    return 'Please select source of income.';
+                                    return AppLocalizations.of(
+                                      context,
+                                    ).sourcePleaseSelectSourceOfIncome;
                                   }
                                   return null;
                                 },
@@ -399,7 +409,13 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                       onPressed: () {
                         if (isFormDisabled(state)) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text("Fill all required fields")),
+                            SnackBar(
+                              content: Text(
+                                AppLocalizations.of(
+                                  context,
+                                ).sourceFillAllRequiredFields,
+                              ),
+                            ),
                           );
                           return;
                         }
@@ -409,7 +425,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                             .addAdditionalButtonClicked(context);
                       },
                       borderRadius: BorderRadius.circular(16.r),
-                      text: 'Additional Income',
+                      text: AppLocalizations.of(context).sourceAdditionalIncome,
 
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
@@ -446,7 +462,12 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         (state.isLoading == true)
                             ? LoadingIndicator()
                             : Text(
-                              'Next',
+                              // Employed users continue to step 3 (additional
+                              // info); all other income types finish here.
+                              state.sourceOfIncomeType ==
+                                      SourceOfIncomeType.employed
+                                  ? AppLocalizations.of(context).sourceNext
+                                  : AppLocalizations.of(context).sourceSave,
                               style: AppTextStyleSU.semiBold16(
                                 context
                                         .read<SourceOfIncomeCubit>()
@@ -524,9 +545,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
             }),
           ],
 
-          labelText: "Monthly income",
+          labelText: AppLocalizations.of(context).sourceMonthlyIncome,
           labelTextSize: 16.sp,
-          hintText: "\$0",
+          hintText: AppLocalizations.of(context).sourceMonthlyIncomeHint,
           textInputAction:
               isLastField ? TextInputAction.done : TextInputAction.next,
           onSubmitted: (_) {
@@ -541,7 +562,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
 
         8.verticalSpace,
         Text(
-          "Gross income (before tax) CAD",
+          AppLocalizations.of(context).sourceGrossIncomeBeforeTaxCad,
           style: AppTextStyleSU.regular14(AppColors.subTextColor2),
         ),
       ],
@@ -565,7 +586,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
           // hasError: hasAttemptedSubmit &&   state.schoolName != null,
           controller: schoolNameController,
           focusNode: schoolNameFocusNode,
-          labelText: "School Name",
+          labelText: AppLocalizations.of(context).sourceSchoolName,
           labelTextSize: 16.sp,
           textInputAction:
               hasIncomeField ? TextInputAction.next : TextInputAction.done,
@@ -596,7 +617,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
         // ),
         // 12.verticalSpace,
         Text(
-          "Occupation",
+          AppLocalizations.of(context).sourceOccupation,
           style: AppTextStyleSU.regular16(AppColors.subTextColor2),
         ),
         8.verticalSpace,
@@ -641,7 +662,8 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                           horizontal: 10,
                           vertical: 8,
                         ),
-                        hintText: 'Search occupation...',
+                        hintText:
+                            AppLocalizations.of(context).sourceSearchOccupation,
                         hintStyle: AppTextStyleSU.regular14(
                           AppColors.lightText,
                         ),
@@ -684,7 +706,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                   focusedErrorBorder: border,
                 ),
                 hint: Text(
-                  'Select',
+                  AppLocalizations.of(context).sourceSelectHint,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
                 selectedItemBuilder: (context) {
@@ -719,7 +741,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         .toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select occupation.';
+                    return AppLocalizations.of(
+                      context,
+                    ).sourcePleaseSelectOccupation;
                   }
                   return null;
                 },
@@ -763,7 +787,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
               hasAttemptedSubmit && state.currentRoleError?.isError == true,
           controller: currentRoleController,
           focusNode: currentRoleFocusNode,
-          labelText: "Position/ Title",
+          labelText: AppLocalizations.of(context).sourcePositionTitle,
           labelTextSize: 16.sp,
           textInputAction: TextInputAction.next,
           onSubmitted: (_) {
@@ -799,8 +823,8 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
               ),
             ),
           ),
-          hintText: "Choose date",
-          labelText: "Start date",
+          hintText: AppLocalizations.of(context).sourceChooseDate,
+          labelText: AppLocalizations.of(context).sourceStartDate,
           labelTextSize: 16.sp,
           initialValue:
               state.startDate != null
@@ -825,7 +849,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
         // ),
         // 12.verticalSpace,
         Text(
-          "Service provided",
+          AppLocalizations.of(context).sourceServiceProvided,
           style: AppTextStyleSU.regular16(AppColors.subTextColor2),
         ),
         4.verticalSpace,
@@ -869,7 +893,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                           horizontal: 10,
                           vertical: 8,
                         ),
-                        hintText: 'Search..',
+                        hintText: AppLocalizations.of(context).sourceSearchHint,
                         hintStyle: AppTextStyleSU.regular14(
                           AppColors.lightText,
                         ),
@@ -920,7 +944,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         ? state.serviceProvider
                         : null,
                 hint: Text(
-                  'Select',
+                  AppLocalizations.of(context).sourceSelectHint,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
                 selectedItemBuilder: (context) {
@@ -969,7 +993,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         .toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select service provider.';
+                    return AppLocalizations.of(
+                      context,
+                    ).sourcePleaseSelectServiceProvider;
                   }
                   return null;
                 },
@@ -1014,7 +1040,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Government assistant programs",
+          AppLocalizations.of(context).sourceGovernmentAssistantPrograms,
           style: AppTextStyleSU.regular16(AppColors.subTextColor2),
         ),
         // 12.verticalSpace,
@@ -1051,7 +1077,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                   focusedErrorBorder: border,
                 ),
                 hint: Text(
-                  'Select',
+                  AppLocalizations.of(context).sourceSelectHint,
                   style: AppTextStyleSU.regular16(AppColors.lightText),
                 ),
                 selectedItemBuilder: (context) {
@@ -1092,7 +1118,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         .toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select government assistance program.';
+                    return AppLocalizations.of(
+                      context,
+                    ).sourcePleaseSelectGovernmentAssistanceProgram;
                   }
                   return null;
                 },
@@ -1218,7 +1246,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                 Padding(
                   padding: const EdgeInsets.all(20),
                   child: Text(
-                    "Additional Business Information",
+                    AppLocalizations.of(
+                      context,
+                    ).sourceAdditionalBusinessInformation,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                 ),
@@ -1230,7 +1260,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Business registration number (if applicable)",
+                          AppLocalizations.of(
+                            context,
+                          ).sourceBusinessRegistrationNumberIfApplicable,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -1238,7 +1270,10 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         16.verticalSpace,
                         MyAccountTextField(
                           focusNode: businessRegFocusNode,
-                          labelText: "Business registration number",
+                          labelText:
+                              AppLocalizations.of(
+                                context,
+                              ).sourceBusinessRegistrationNumber,
                           textInputAction: TextInputAction.next,
                           onSubmitted: (_) {
                             FocusScope.of(
@@ -1251,7 +1286,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         ),
                         20.verticalSpace,
                         Text(
-                          "Business name",
+                          AppLocalizations.of(context).sourceBusinessName,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -1259,7 +1294,10 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         16.verticalSpace,
                         MyAccountTextField(
                           focusNode: businessNameFocusNode,
-                          labelText: "Enter your business name",
+                          labelText:
+                              AppLocalizations.of(
+                                context,
+                              ).sourceEnterYourBusinessName,
                           textInputAction: TextInputAction.next,
                           onSubmitted: (_) {
                             FocusScope.of(
@@ -1272,7 +1310,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         ),
                         20.verticalSpace,
                         Text(
-                          "Years in business",
+                          AppLocalizations.of(context).sourceYearsInBusiness,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -1281,7 +1319,9 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         MyAccountTextField(
                           focusNode: yearsInBusinessFocusNode,
                           labelText:
-                              "How many years have you been in business?",
+                              AppLocalizations.of(
+                                context,
+                              ).sourceHowManyYearsInBusiness,
                           keyboardType: TextInputType.number,
                           textInputAction: TextInputAction.next,
                           onSubmitted: (_) {
@@ -1295,7 +1335,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         ),
                         20.verticalSpace,
                         Text(
-                          "Business address",
+                          AppLocalizations.of(context).sourceBusinessAddress,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -1303,7 +1343,10 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                         16.verticalSpace,
                         MyAccountTextField(
                           focusNode: businessAddressFocusNode,
-                          labelText: "Enter your business address",
+                          labelText:
+                              AppLocalizations.of(
+                                context,
+                              ).sourceEnterYourBusinessAddress,
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) {
                             // Submit the bottom sheet form
@@ -1336,7 +1379,7 @@ class _Step2SourceOfIncomeViewState extends State<Step2SourceOfIncomeView> {
                                 .read<SourceOfIncomeCubit>()
                                 .showAdditionalIncomeDialog(context);
                           },
-                          text: "Save & Continue",
+                          text: AppLocalizations.of(context).sourceSaveContinue,
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                       ),

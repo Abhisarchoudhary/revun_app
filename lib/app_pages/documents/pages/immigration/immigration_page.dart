@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/immigration/immigration_document_detail_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
@@ -32,7 +33,10 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Immigration", fontSize: 16.sp),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).immigrationTitle,
+        fontSize: 16.sp,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: BlocBuilder<DocumentsCubit, DocumentsState>(
@@ -42,7 +46,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
               children: [
                 12.verticalSpace,
                 Text(
-                  "Document Issuing Country",
+                  AppLocalizations.of(context).immigrationDocumentIssuingCountry,
                   style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                 ),
                 24.verticalSpace,
@@ -76,8 +80,11 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                         ),
                         //Optional. Styles the search field.
                         inputDecoration: InputDecoration(
-                          labelText: 'Search',
-                          hintText: 'Start typing to search',
+                          labelText: AppLocalizations.of(context).search,
+                          hintText:
+                              AppLocalizations.of(
+                                context,
+                              ).immigrationStartTypingToSearch,
                           prefixIcon: const Icon(Icons.search),
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
@@ -117,7 +124,9 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                           child: Text(
                             state.immigrationSelectedCountry.isNotEmpty
                                 ? state.immigrationSelectedCountry
-                                : "Select Country",
+                                : AppLocalizations.of(
+                                  context,
+                                ).immigrationSelectCountry,
                             style: AppTextStyleSU.regular16(
                               state.immigrationSelectedCountry.isNotEmpty
                                   ? AppColors.primaryText
@@ -133,7 +142,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                 40.verticalSpace,
                 if (state.immigrationSelectedCountry.isNotEmpty)
                   Text(
-                    "Select Document Type",
+                    AppLocalizations.of(context).immigrationSelectDocumentType,
                     style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                   ),
                 if (state.immigrationSelectedCountry.isNotEmpty)
@@ -245,7 +254,7 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                 if (state.immigrationSelectedCountry.isEmpty) Spacer(),
                 12.verticalSpace,
                 AppCommonButton(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).continueButton,
                   height: 50.h,
                   isDisabled: state.immigrationSelectedIdCardIndex == -1,
                   backgroundColor: AppColors.newPrimaryColor,
@@ -255,7 +264,9 @@ class _ImmigrationPageState extends State<ImmigrationPage> {
                   onPressed: () {
                     if (state.immigrationSelectedIdCardIndex == -1) {
                       ShowAppMessage.showToast(
-                        "Please select id to upload.",
+                        AppLocalizations.of(
+                          context,
+                        ).immigrationSelectIdToUpload,
                         type: ToastType.error,
                       );
                     } else {

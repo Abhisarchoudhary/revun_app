@@ -6,6 +6,7 @@ import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dar
 import 'package:revun/app_pages/my_stays/give_notice/move_out_reason_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -70,7 +71,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Select Termination Date",
+                  AppLocalizations.of(context).noticeDateSelectTerminationDate,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
@@ -166,12 +167,12 @@ class _NoticeDateViewState extends State<NoticeDateView> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Give Notice"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).noticeDateGiveNotice),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButton(
-            text: "Continue",
+            text: AppLocalizations.of(context).continueButton,
             backgroundColor: AppColors.newPrimaryColor,
             isDisabled: _selectedDate == null,
             onPressed: () {
@@ -202,11 +203,16 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                 padding: EdgeInsets.only(top: 24.h),
                 child: RichText(
                   text: TextSpan(
-                    text: isN8 ? "Standard Notice " : "Mutual Agreement ",
+                    text: isN8
+                        ? AppLocalizations.of(context).noticeDateStandardNotice
+                        : AppLocalizations.of(context)
+                            .noticeDateMutualAgreement,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
-                        text: isN8 ? "(Form N8)" : "(Form N11)",
+                        text: isN8
+                            ? AppLocalizations.of(context).noticeDateFormN9
+                            : AppLocalizations.of(context).noticeDateFormN11,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.newPrimaryColor,
                         ),
@@ -230,7 +236,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                 children: [
                   8.verticalSpace,
                   Text(
-                    "Your termination date",
+                    AppLocalizations.of(context).noticeDateYourTerminationDate,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor),
                   ),
                   8.verticalSpace,
@@ -255,7 +261,8 @@ class _NoticeDateViewState extends State<NoticeDateView> {
                           Text(
                             _selectedDate != null
                                 ? _formatShort(_selectedDate!)
-                                : "Select date",
+                                : AppLocalizations.of(context)
+                                    .noticeDateSelectDate,
                             style:
                                 _selectedDate != null
                                     ? AppTextStyleSU.regular16(
@@ -308,8 +315,8 @@ class _NoticeDateViewState extends State<NoticeDateView> {
     final bool isN8 = widget.noticeType == NoticeType.n8;
     final descriptionText =
         isN8
-            ? "Based on the minimum required notice, your earliest legal termination date is"
-            : "Based on the extended notice, your legal earliest termination date is";
+            ? AppLocalizations.of(context).noticeDateLegalDescriptionN9
+            : AppLocalizations.of(context).noticeDateLegalDescriptionN11;
 
     return Container(
       width: double.infinity,
@@ -328,7 +335,7 @@ class _NoticeDateViewState extends State<NoticeDateView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Legal Termination Date:",
+                  AppLocalizations.of(context).noticeDateLegalTerminationDate,
                   style: AppTextStyleSU.regular18(AppColors.primaryText),
                 ),
                 10.verticalSpace,

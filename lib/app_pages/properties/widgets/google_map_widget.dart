@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/map_state.dart';
 import 'package:revun/app_pages/properties/widgets/map_toggle_button.dart';
@@ -648,8 +649,10 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                               8.horizontalSpace,
                               Text(
                                 state.circlePolygons.isEmpty
-                                    ? "Exit Draw Mode"
-                                    : "Remove Boundary",
+                                    ? AppLocalizations.of(context).mapExitDrawMode
+                                    : AppLocalizations.of(
+                                      context,
+                                    ).mapRemoveBoundary,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.textWhiteColor,
                                   textHeight: 16 / 10,
@@ -695,7 +698,7 @@ class _GoogleMapWidgetState extends State<GoogleMapWidget> {
                             borderRadius: BorderRadius.circular(24.r),
                           ),
                           child: Text(
-                            "No Properties Found",
+                            AppLocalizations.of(context).mapNoPropertiesFound,
                             style: AppTextStyleSU.semiBold14(
                               AppColors.textWhiteColor,
                               textHeight: 16 / 10,

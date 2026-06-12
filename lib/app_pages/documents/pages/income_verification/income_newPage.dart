@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/income_verification/income_verification_detail_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/documents/pages/pay_stubs/pay_stubs_image_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -47,7 +48,9 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
             (context) => IncomeVerificationDetailPageView(
               incomeVerificationIndex: index,
               incomeVerification: incomeVerification,
-              title: incomeVerification.title ?? "Income Verification",
+              title:
+                  incomeVerification.title ??
+                  AppLocalizations.of(context).incomeVerificationTitle,
             ),
       ),
     );
@@ -64,7 +67,9 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Income verification Letter"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).incomeVerificationLetterTitle,
+        ),
         body: Center(child: AppLoader()),
       );
     }
@@ -87,7 +92,7 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Income Verification Letter",
+              AppLocalizations.of(context).incomeVerificationLetterTitle,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
             // SizedBox(width: 8),
@@ -113,7 +118,7 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
           if (incomeVerificationList.isEmpty) {
             return Center(
               child: Text(
-                'No income verification sources found',
+                AppLocalizations.of(context).incomeVerificationNoSourcesFound,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );
@@ -190,14 +195,20 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
                       children: [
                         if (_isExpanded) ...[
                           TextSpan(
-                            text: "your ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterExpandedPrefix,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: " current employment status, income, ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterEmploymentHighlight,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -205,7 +216,9 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
                           ),
                           TextSpan(
                             text:
-                                "and any government assistance programs, if applicable. Date — Written within the last 60 days. Employer Contact — Name, phone number, and email of HR, manager, supervisor, or any authorized person.Income — How much you earn (any format: hourly, weekly, monthly, yearly). Must show gross pay before taxes, not take-home pay.Start Date — When you began working. Employment Status — State if you are full-time or part-time. If paid hourly, include hours scheduled per week or month.",
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterRequirements,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -214,21 +227,28 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
                         ] else ...[
                           TextSpan(
                             text:
-                                "This letter is issued by your employer to confirm ",
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterCollapsedIntro,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: " your",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterCollapsedYour,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: " current employment status, income, a",
+                            text: AppLocalizations.of(
+                                  context,
+                                ).incomeVerificationLetterCollapsedHighlight,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
@@ -256,7 +276,13 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
                       child: Padding(
                         padding: EdgeInsets.only(top: 8.h),
                         child: Text(
-                          _isExpanded ? "Read less" : "Read more",
+                          _isExpanded
+                              ? AppLocalizations.of(
+                                context,
+                              ).incomeVerificationReadLess
+                              : AppLocalizations.of(
+                                context,
+                              ).incomeVerificationReadMore,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             isUnderline: true,
@@ -274,7 +300,9 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  "Please select the company below for which you want to upload your proof of income.",
+                  AppLocalizations.of(
+                    context,
+                  ).incomeVerificationSelectCompanyPrompt,
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 24 / 16,
@@ -288,7 +316,9 @@ class _IncomeNewPageViewState extends State<IncomeNewPageView> {
               ...incomeVerificationList.asMap().entries.map((entry) {
                 final index = entry.key;
                 final incomeVerification = entry.value;
-                final title = incomeVerification.title ?? "Income Verification";
+                final title =
+                    incomeVerification.title ??
+                    AppLocalizations.of(context).incomeVerificationTitle;
                 final progress = _calculateProgress(incomeVerification);
 
                 return InkWell(

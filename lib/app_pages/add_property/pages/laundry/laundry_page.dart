@@ -8,6 +8,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -35,7 +36,7 @@ class _LaundryPageState extends State<LaundryPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Detailed Info",
+        title: AppLocalizations.of(context).addPropertyDetailedInfo,
         onBackPressed: () {
           context.read<AddPropertyCubit>().laundryBackPressed();
           Navigator.pop(context);
@@ -64,9 +65,13 @@ class _LaundryPageState extends State<LaundryPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Tell us more in '),
                         TextSpan(
-                          text: 'detail',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyTellUsMoreIn,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyDetail,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -103,7 +108,9 @@ class _LaundryPageState extends State<LaundryPage> {
                             children: [
                               32.horizontalSpace,
                               Text(
-                                "Laundry & HVAC",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyLaundryHvac,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 24 / 18,
@@ -267,7 +274,9 @@ class _LaundryPageState extends State<LaundryPage> {
                                                 child: DropdownButton<String>(
                                                   isExpanded: true,
                                                   hint: Text(
-                                                    "Brand",
+                                                    AppLocalizations.of(
+                                                      context,
+                                                    ).addPropertyBrand,
                                                     style:
                                                         AppTextStyleSU.regular14(
                                                           const Color(
@@ -336,7 +345,9 @@ class _LaundryPageState extends State<LaundryPage> {
                                                 child: DropdownButton<String>(
                                                   isExpanded: true,
                                                   hint: Text(
-                                                    "Option",
+                                                    AppLocalizations.of(
+                                                      context,
+                                                    ).addPropertyOption,
                                                     style:
                                                         AppTextStyleSU.regular14(
                                                           const Color(
@@ -404,7 +415,7 @@ class _LaundryPageState extends State<LaundryPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context.read<AddPropertyCubit>().laundrySkipClicked(
                               isEditMode: widget.isEditMode,
@@ -422,7 +433,10 @@ class _LaundryPageState extends State<LaundryPage> {
                         Expanded(
                           child: AppCommonButtonContainer(
                             height: 50.h,
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text:
+                                widget.isEditMode
+                                    ? AppLocalizations.of(context).save
+                                    : AppLocalizations.of(context).next,
                             // Enabled if any item is selected
                             isDisabled:
                                 (state.laundryInfoState?.totalSelectedItems ??

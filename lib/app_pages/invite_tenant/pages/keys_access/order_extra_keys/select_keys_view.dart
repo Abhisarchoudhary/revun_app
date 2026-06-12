@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/key_location_view.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class SelectKeysView extends StatefulWidget {
@@ -31,7 +32,7 @@ class _SelectKeysViewState extends State<SelectKeysView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Select Keys",
+          AppLocalizations.of(context).selectKeysTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -46,7 +47,7 @@ class _SelectKeysViewState extends State<SelectKeysView> {
                   children: [
                     Expanded(
                       child: Text(
-                        "Selected Keys",
+                        AppLocalizations.of(context).selectKeysSelectedKeys,
                         style: AppTextStyleSU.semiBold20(_primary),
                       ),
                     ),
@@ -67,7 +68,7 @@ class _SelectKeysViewState extends State<SelectKeysView> {
                 ),
                 16.verticalSpace,
                 Text(
-                  "Choose which keys you need and how many copies you would like for each access point.",
+                  AppLocalizations.of(context).selectKeysSubtitle,
                   style: AppTextStyleSU.regular16(
                     _subtext,
                   ).copyWith(height: 20 / 14),
@@ -198,7 +199,7 @@ class _SelectKeysViewState extends State<SelectKeysView> {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Next",
+              AppLocalizations.of(context).next,
               style: AppTextStyleSU.semiBold18(enabled ? Colors.white : _muted),
             ),
           ),

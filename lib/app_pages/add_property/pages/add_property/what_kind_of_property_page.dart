@@ -6,6 +6,7 @@ import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -29,7 +30,7 @@ class _WhatKindOfPropertyPageState extends State<WhatKindOfPropertyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Property"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).addPropertyTitle),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -43,7 +44,9 @@ class _WhatKindOfPropertyPageState extends State<WhatKindOfPropertyPage> {
                       Padding(
                         padding: EdgeInsets.only(right: 30),
                         child: Text(
-                          "What kind of Property are you Listing?",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyWhatKindOfPropertyTitle,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryColor,
                             textHeight: 32 / 24,
@@ -92,7 +95,7 @@ class _WhatKindOfPropertyPageState extends State<WhatKindOfPropertyPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AppCommonButtonContainer(
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       onPressed: () {
                         context
                             .read<AddPropertyCubit>()

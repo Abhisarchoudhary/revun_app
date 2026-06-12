@@ -7,6 +7,8 @@ import 'package:revun/app_pages/wishlist/widgets/rename_wishlist_dialog.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart' as sfpdf;
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
+
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/pages/document_capture/document_capture_config.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
@@ -82,10 +84,11 @@ class _DocumentPdfPreviewViewState extends State<DocumentPdfPreviewView> {
       context: context,
       builder: (dialogContext) {
         return DeleteDialog(
-          title: "Discard this item?",
-          subtitle: "Are you sure you want to discard this document?",
-          btn2Text: "Discard",
-          btn1Text: "Cancel",
+          title: AppLocalizations.of(context).documentPdfPreviewDiscardTitle,
+          subtitle:
+              AppLocalizations.of(context).documentPdfPreviewDiscardSubtitle,
+          btn2Text: AppLocalizations.of(context).documentPdfPreviewDiscard,
+          btn1Text: AppLocalizations.of(context).cancel,
           btn2Click: () {
             Navigator.of(dialogContext).pop(); // close dialog
             Navigator.of(context).pop(); // back to camera view
@@ -103,9 +106,10 @@ class _DocumentPdfPreviewViewState extends State<DocumentPdfPreviewView> {
       builder: (dialogContext) {
         return RenameWishlistDialog(
           wishlistName: _fileName,
-          dialogTitle: "Rename Document",
-          hintText: "Document name",
-          emptyErrorText: "Please enter document name",
+          dialogTitle: AppLocalizations.of(context).documentPdfPreviewRenameTitle,
+          hintText: AppLocalizations.of(context).documentPdfPreviewNameHint,
+          emptyErrorText:
+              AppLocalizations.of(context).documentPdfPreviewNameEmptyError,
           onCreatePressed: (value) {
             Navigator.of(dialogContext).pop();
             if (value != null && value.trim().isNotEmpty) {
@@ -148,14 +152,14 @@ class _DocumentPdfPreviewViewState extends State<DocumentPdfPreviewView> {
         Navigator.pop(context); // pop the camera view -> back to detail page
       } else {
         ShowAppMessage.showToast(
-          "Failed to upload document. Please try again.",
+          AppLocalizations.of(context).documentPdfPreviewUploadFailed,
           type: ToastType.error,
         );
       }
     } catch (e) {
       if (mounted) {
         ShowAppMessage.showToast(
-          "An error occurred while uploading the document.",
+          AppLocalizations.of(context).documentPdfPreviewUploadError,
           type: ToastType.error,
         );
       }
@@ -286,7 +290,7 @@ class _DocumentPdfPreviewViewState extends State<DocumentPdfPreviewView> {
                   _isLoading
                       ? const LoadingIndicator()
                       : Text(
-                        "Upload",
+                        AppLocalizations.of(context).documentPdfPreviewUpload,
                         style: AppTextStyleSU.semiBold16(Colors.white),
                       ),
             ),

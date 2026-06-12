@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/vehicles/cubit/vehicles_cubit.dart';
 import 'package:revun/app_pages/vehicles/cubit/vehicles_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -74,13 +75,13 @@ class _VehicleListViewState extends State<VehicleListView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      "Delete Selected Vehicle?",
+                      AppLocalizations.of(context).vehiclesDeleteSelectedTitle,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
                     16.verticalSpace,
                     Text(
-                      "Are you sure you want to Delete selected\nVehicle?",
+                      AppLocalizations.of(context).vehiclesDeleteSelectedMessage,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 1.25,
@@ -93,7 +94,7 @@ class _VehicleListViewState extends State<VehicleListView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: "Cancel",
+                            text: AppLocalizations.of(context).vehiclesCancel,
                             onPressed: () {
                               Navigator.of(context).pop();
                             },
@@ -109,7 +110,7 @@ class _VehicleListViewState extends State<VehicleListView> {
                         Expanded(
                           child: AppCommonButton(
                             height: 50,
-                            text: "Delete",
+                            text: AppLocalizations.of(context).vehiclesDelete,
                             onPressed: () {
                               Navigator.pop(context);
                               deleteSelectedItems();
@@ -182,7 +183,9 @@ class _VehicleListViewState extends State<VehicleListView> {
                   },
                 ),
         title: Text(
-          isSelectionMode ? '' : 'Vehicles',
+          isSelectionMode
+              ? ''
+              : AppLocalizations.of(context).vehiclesTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         centerTitle: isSelectionMode ? false : true,
@@ -490,7 +493,7 @@ class _VehicleListViewState extends State<VehicleListView> {
                         // );
                       },
                       borderRadius: BorderRadius.circular(16.r),
-                      text: 'Delete Vehicle',
+                      text: AppLocalizations.of(context).vehiclesDeleteVehicle,
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
                         AppColors.errorColor,
@@ -524,7 +527,8 @@ class _VehicleListViewState extends State<VehicleListView> {
                         );
                       },
                       borderRadius: BorderRadius.circular(16.r),
-                      text: 'Additional Vehicle',
+                      text:
+                          AppLocalizations.of(context).vehiclesAdditionalVehicle,
                       borderWidth: 1.5,
                       fontStyle: AppTextStyleSU.semiBold14(
                         AppColors.newPrimaryColor,

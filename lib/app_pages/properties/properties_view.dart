@@ -18,6 +18,7 @@ import 'package:revun/common_widget/property_list_widget.dart';
 import 'package:revun/common_widget/search_with_actions.dart';
 import 'package:revun/common_widget/voice_search_button.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -250,7 +251,7 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
                                 state.isLoadingMore == false) {
                               return Center(
                                 child: Text(
-                                  "No data available.",
+                                  AppLocalizations.of(context).propertiesNoDataAvailable,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
                                   ),
@@ -302,6 +303,7 @@ class _PropertiesViewState extends State<PropertiesView> with RouteAware {
 
                                       return PropertyListWidget(
                                         key: PageStorageKey(index),
+                                        propertyId: property?.id,
                                         price:
                                             (property?.price ?? 0).toDouble(),
                                         onTap: () {

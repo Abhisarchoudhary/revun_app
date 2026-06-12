@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+289
+version: 1.0.0+296
 
 environment:
   sdk: ^3.7.2
@@ -39,6 +39,8 @@ dependencies:
   flutter_bloc: ^9.1.1
   equatable: ^2.0.5
   intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
   fluttertoast: ^8.2.12
   flutter_svg: ^2.2.0
   animated_notch_bottom_bar: ^1.0.3
@@ -87,6 +89,7 @@ dependencies:
   dropdown_button2: ^2.3.9
   google_places_flutter: ^2.1.0
   share_plus: ^11.1.0
+  flutter_branch_sdk: ^9.3.1
   public_ip_address: ^1.2.1
   path_provider: ^2.1.5
   flutter_secure_storage: ^9.2.2
@@ -117,7 +120,9 @@ dependencies:
   mobile_scanner: ^7.2.0
   tutorial_coach_mark: ^1.3.3
   super_tooltip: ^2.1.1
-  flutter_contacts: ^2.2.0
+  webview_flutter: ^4.13.1
+  flutter_contacts: ^2.1.0
+  persona_flutter: ^4.0.1
 
 dependency_overrides:
   # twilio_voice requires js ^0.7.1 but flutter_secure_storage_web requires js ^0.6.3
@@ -140,6 +145,9 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Enables flutter gen-l10n localization code generation (see l10n.yaml).
+  generate: true
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -186,6 +194,7 @@ flutter:
     - assets/tutorial/settings/
     - assets/tutorial/wishlist/
     - assets/onboarding/
+    - assets/map_pin_icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

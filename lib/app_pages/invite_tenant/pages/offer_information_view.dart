@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -25,6 +25,7 @@ import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/lease/lease_document.dart';
 import 'package:revun/models/lease/lease_model.dart';
 import 'package:revun/models/lease/pet_info.dart';
@@ -294,7 +295,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Lease Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).offerInfoLeaseInformation,
+      ),
       extendBody: widget.buttonshow == true,
       bottomNavigationBar: widget.buttonshow == true ? _buildActionBar() : null,
       body: Column(
@@ -324,7 +327,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         child: Padding(
                           padding: const EdgeInsets.only(top: 8.0),
                           child: Text(
-                            ['Information', 'Documents', 'People & Pets'][index],
+                            [
+                              AppLocalizations.of(context).offerInfoTabInformation,
+                              AppLocalizations.of(context).offerInfoTabDocuments,
+                              AppLocalizations.of(context).offerInfoTabPeoplePets,
+                            ][index],
                             style: _tabController.index == index
                                 ? AppTextStyleSU.semiBold16(AppColors.primaryText)
                                 : AppTextStyleSU.regular16(AppColors.primaryText),
@@ -1076,9 +1083,10 @@ class _OfferInformationViewState extends State<OfferInformationView>
               ),
               if (showRequired) ...[
                 Text(
-                  "Required",
-                  style: AppTextStyleSU.regular12(AppColors.errorTextColor)
-                      .copyWith(fontStyle: FontStyle.italic),
+                  AppLocalizations.of(context).offerInfoRequired,
+                  style: AppTextStyleSU.regular12(
+                    AppColors.errorTextColor,
+                  ).copyWith(fontStyle: FontStyle.italic),
                 ),
                 8.horizontalSpace,
               ],
@@ -1325,9 +1333,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           borderRadius: BorderRadius.circular(16.r),
                         ),
                         alignment: Alignment.center,
-                        child: Text("Decline",
-                            style: AppTextStyleSU.semiBold18(
-                                AppColors.textWhiteColor)),
+                        child: Text(
+                          AppLocalizations.of(context).offerInfoDecline,
+                          style: AppTextStyleSU.semiBold18(
+                            AppColors.textWhiteColor,
+                          ),
+                        ),
                       ),
                     ),
                   ),

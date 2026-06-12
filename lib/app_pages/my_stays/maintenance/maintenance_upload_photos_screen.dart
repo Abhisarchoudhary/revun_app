@@ -8,6 +8,7 @@ import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -137,7 +138,7 @@ class _MaintenanceUploadPhotosScreenState
         return Scaffold(
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
-            title: "Add Photos",
+            title: AppLocalizations.of(context).maintenanceUploadPhotosAppBarTitle,
             actions:
                 images.isNotEmpty
                     ? [
@@ -157,7 +158,7 @@ class _MaintenanceUploadPhotosScreenState
             builder: (context, loading, _) => Padding(
               padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 42.h),
               child: AppCommonButton(
-                text: loading ? "Submitting..." : "Submit",
+                text: loading ? "Submitting..." : AppLocalizations.of(context).maintenanceUploadPhotosSubmit,
                 isDisabled: images.isEmpty || loading,
                 onPressed: _onSubmit,
               ),
@@ -189,11 +190,12 @@ class _MaintenanceUploadPhotosScreenState
   Widget _buildTitle() {
     return RichText(
       text: TextSpan(
-        text: "Upload ",
+        text: AppLocalizations.of(context).maintenanceUploadPhotosTitlePrefix,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
         children: [
           TextSpan(
-            text: "Photos & Videos",
+            text:
+                AppLocalizations.of(context).maintenanceUploadPhotosTitleHighlight,
             style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
           ),
         ],
@@ -203,7 +205,7 @@ class _MaintenanceUploadPhotosScreenState
 
   Widget _buildSubtitle() {
     return Text(
-      "Helps us assess the issue and provide an instant quote.",
+      AppLocalizations.of(context).maintenanceUploadPhotosSubtitle,
       style: AppTextStyleSU.regular14(const Color(0xFF99A1AF)),
     );
   }
@@ -240,7 +242,7 @@ class _MaintenanceUploadPhotosScreenState
             ),
             16.verticalSpace,
             Text(
-              "Upload your photos & videos\nin .jpg or .png",
+              AppLocalizations.of(context).maintenanceUploadPhotosUploadHint,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               textAlign: TextAlign.center,
             ),

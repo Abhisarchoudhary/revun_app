@@ -112,7 +112,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: " Pet Type",
+                    text: AppLocalizations.of(context).petsPetTypeLabel,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                   TextSpan(
@@ -149,7 +149,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                     focusedErrorBorder: border,
                   ),
                   hint: Text(
-                    'Select',
+                    AppLocalizations.of(context).petsSelectHint,
                     style: AppTextStyleSU.regular18(AppColors.lightText),
                   ),
                   selectedItemBuilder: (context) {
@@ -182,7 +182,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                           .toList(),
                   validator: (value) {
                     if (value == null) {
-                      return 'Please select gender.';
+                      return AppLocalizations.of(context).petsSelectGender;
                     }
                     return null;
                   },
@@ -222,7 +222,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
               24.verticalSpace,
               MyAccountTextField(
                 hasError: state.petNameError?.isError == true,
-                labelText: "Name",
+                labelText: AppLocalizations.of(context).petsNameLabel,
                 labelTextSize: 16.sp,
                 controller: petNameController,
                 focusNode: petNameFocusNode,
@@ -242,7 +242,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                 24.verticalSpace,
                 MyAccountTextField(
                   hasError: state.petBreedError?.isError == true,
-                  labelText: "Breed / Type",
+                  labelText: AppLocalizations.of(context).petsBreedTypeLabel,
                   labelTextSize: 16.sp,
                   controller: petBreedController,
                   focusNode: petBreedFocusNode,
@@ -261,7 +261,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
                 MyAccountTextField(
                   labelTextSize: 16.sp,
                   hasError: state.petOtherTypeError?.isError == true,
-                  labelText: "Animal Description",
+                  labelText: AppLocalizations.of(context).petsAnimalDescriptionLabel,
                   controller: petOtherTypeController,
                   focusNode: petOtherTypeFocusNode,
                   textInputAction: TextInputAction.next,
@@ -282,7 +282,7 @@ class _HavePetWidgetState extends State<HavePetWidget> {
               // 12.verticalSpace,
               MyAccountTextField(
                 hasError: state.petWeightError?.isError == true,
-                labelText: "Weight (lbs)",
+                labelText: AppLocalizations.of(context).petsWeightLbsLabel,
                 labelTextSize: 16.sp,
                 keyboardType: TextInputType.number,
                 controller: petWeightController,

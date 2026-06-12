@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -40,13 +41,13 @@ class _PeoplePetsTabState extends State<PeoplePetsTab> {
     children: [
       RichText(
         text: TextSpan(
-          text: "Tenants  ",
+          text: "${AppLocalizations.of(context).peoplePetsTenantsTitle}  ",
           style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
         ),
       ),
       16.verticalSpace,
       Text(
-        "On the lease. Responsible for rent.",
+        AppLocalizations.of(context).peoplePetsTenantsDescription,
         style: AppTextStyleSU.regular16(AppColors.subTextColor),
       ),
       24.verticalSpace,
@@ -143,13 +144,13 @@ class _PeoplePetsTabState extends State<PeoplePetsTab> {
     children: [
       RichText(
         text: TextSpan(
-          text: "Occupants  ",
+          text: "${AppLocalizations.of(context).peoplePetsOccupantsTitle}  ",
           style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
         ),
       ),
       16.verticalSpace,
       Text(
-        "Live in the home. Not on the lease. Do not pay rent.",
+        AppLocalizations.of(context).peoplePetsOccupantsDescription,
         style: AppTextStyleSU.regular16(AppColors.subTextColor),
       ),
       24.verticalSpace,
@@ -216,13 +217,13 @@ class _PeoplePetsTabState extends State<PeoplePetsTab> {
     children: [
       RichText(
         text: TextSpan(
-          text: "Pets  ",
+          text: "${AppLocalizations.of(context).peoplePetsPetsTitle}  ",
           style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
         ),
       ),
       16.verticalSpace,
       Text(
-        "Animals that will live in the home.",
+        AppLocalizations.of(context).peoplePetsPetsDescription,
         style: AppTextStyleSU.regular16(AppColors.subTextColor),
       ),
       24.verticalSpace,

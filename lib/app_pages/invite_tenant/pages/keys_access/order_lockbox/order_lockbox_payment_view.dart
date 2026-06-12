@@ -6,6 +6,7 @@ import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_lockbox/order_lockbox_detail_view.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_method_svgs.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -42,7 +43,7 @@ class _OrderLockboxPaymentViewState extends State<OrderLockboxPaymentView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Payment",
+          AppLocalizations.of(context).orderLockboxPaymentTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -55,14 +56,14 @@ class _OrderLockboxPaymentViewState extends State<OrderLockboxPaymentView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Price Breakdown",
+                    AppLocalizations.of(context).orderLockboxPaymentPriceBreakdown,
                     style: AppTextStyleSU.semiBold20(_primary),
                   ),
                   16.verticalSpace,
                   _priceCard(),
                   24.verticalSpace,
                   Text(
-                    "Payment Methods",
+                    AppLocalizations.of(context).orderLockboxPaymentPaymentMethods,
                     style: AppTextStyleSU.semiBold20(_primary),
                   ),
                   16.verticalSpace,
@@ -86,13 +87,26 @@ class _OrderLockboxPaymentViewState extends State<OrderLockboxPaymentView> {
       ),
       child: Column(
         children: [
-          _priceRow("Lockbox price", "\$${_lockboxPrice.toStringAsFixed(2)}"),
+          _priceRow(
+            AppLocalizations.of(context).orderLockboxPaymentLockboxPrice,
+            "\$${_lockboxPrice.toStringAsFixed(2)}",
+          ),
           12.verticalSpace,
-          _priceRow("Delivery fees", "\$${_deliveryFee.toStringAsFixed(2)}"),
+          _priceRow(
+            AppLocalizations.of(context).orderLockboxPaymentDeliveryFees,
+            "\$${_deliveryFee.toStringAsFixed(2)}",
+          ),
           12.verticalSpace,
-          _priceRow("Tax (13% HST)", "\$${_tax.toStringAsFixed(2)}"),
+          _priceRow(
+            AppLocalizations.of(context).orderLockboxPaymentTaxHst,
+            "\$${_tax.toStringAsFixed(2)}",
+          ),
           12.verticalSpace,
-          _priceRow("Total", "\$${_total.toStringAsFixed(2)}", bold: true),
+          _priceRow(
+            AppLocalizations.of(context).orderLockboxPaymentTotal,
+            "\$${_total.toStringAsFixed(2)}",
+            bold: true,
+          ),
         ],
       ),
     );
@@ -219,7 +233,7 @@ class _OrderLockboxPaymentViewState extends State<OrderLockboxPaymentView> {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Complete Payment",
+              AppLocalizations.of(context).orderLockboxPaymentCompletePayment,
               style: AppTextStyleSU.semiBold18(Colors.white),
             ),
           ),

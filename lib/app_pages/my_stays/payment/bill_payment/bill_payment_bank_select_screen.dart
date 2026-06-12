@@ -7,6 +7,7 @@ import 'package:revun/app_pages/my_stays/payment/bill_payment/bill_payment_model
 import 'package:revun/app_pages/my_stays/payment/bill_payment/canadian_bank_logos.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -36,7 +37,7 @@ class _BillPaymentBankSelectScreenState
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          'Payment method',
+          AppLocalizations.of(context).billPaymentMethodTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -51,7 +52,7 @@ class _BillPaymentBankSelectScreenState
                   Padding(
                     padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 32.h),
                     child: Text(
-                      'Select bank',
+                      AppLocalizations.of(context).billPaymentSelectBank,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                     ),
                   ),
@@ -64,7 +65,7 @@ class _BillPaymentBankSelectScreenState
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Continue',
+              text: AppLocalizations.of(context).continueButton,
               isDisabled: !hasSelection,
               onPressed: hasSelection ? _onContinue : () {},
             ),
@@ -141,7 +142,7 @@ class _BillPaymentBankSelectScreenState
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 24.w),
                     child: Text(
-                      'You will be redirected to a trusted online banking website to make the payment.\n\nOnce the payment is successful, you will be brought back here',
+                      AppLocalizations.of(context).billPaymentRedirectMessage,
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
@@ -159,7 +160,7 @@ class _BillPaymentBankSelectScreenState
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 14.h),
                               child: Text(
-                                'Cancel',
+                                AppLocalizations.of(context).cancel,
                                 textAlign: TextAlign.center,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
@@ -174,7 +175,7 @@ class _BillPaymentBankSelectScreenState
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 14.h),
                               child: Text(
-                                'Pay',
+                                AppLocalizations.of(context).billPaymentPay,
                                 textAlign: TextAlign.center,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,

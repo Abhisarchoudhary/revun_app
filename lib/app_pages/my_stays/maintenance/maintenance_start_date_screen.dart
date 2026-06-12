@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -96,7 +97,9 @@ class _MaintenanceStartDateScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: "Start Date"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenanceStartDateTitle,
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,11 +136,11 @@ class _MaintenanceStartDateScreenState
   Widget _buildTitle() {
     return RichText(
       text: TextSpan(
-        text: "Earliest Start ",
+        text: AppLocalizations.of(context).maintenanceStartDateTitlePrefix,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
         children: [
           TextSpan(
-            text: "Date",
+            text: AppLocalizations.of(context).maintenanceStartDateTitleHighlight,
             style: AppTextStyleSU.semiBold24(const Color(0xFF176FEB)),
           ),
         ],
@@ -156,7 +159,7 @@ class _MaintenanceStartDateScreenState
 
   Widget _buildDescription() {
     return Text(
-      "Select a start date for your work order, So that we can deliver the best service as soon as possible.",
+      AppLocalizations.of(context).maintenanceStartDateDescription,
       style: AppTextStyleSU.regular16(
         AppColors.secondaryText,
       ).copyWith(height: 1.2),
@@ -165,7 +168,7 @@ class _MaintenanceStartDateScreenState
 
   Widget _buildDateLabel() {
     return Text(
-      "Earliest Start Date",
+      AppLocalizations.of(context).maintenanceStartDateLabel,
       style: AppTextStyleSU.semiBold18(AppColors.primaryText),
     );
   }
@@ -177,7 +180,7 @@ class _MaintenanceStartDateScreenState
         final String displayText =
             date != null
                 ? DateFormat('EEEE, MMMM d, yyyy').format(date)
-                : "Select date";
+                : AppLocalizations.of(context).maintenanceStartDateSelectDate;
         return GestureDetector(
           onTap: _pickDate,
           child: Container(
@@ -237,7 +240,7 @@ class _MaintenanceStartDateScreenState
                 disabledBackgroundColor: AppColors.disableButtonColor,
               ),
               child: Text(
-                "Next",
+                AppLocalizations.of(context).next,
                 style: AppTextStyleSU.semiBold18(
                   isEnabled
                       ? AppColors.textWhiteColor

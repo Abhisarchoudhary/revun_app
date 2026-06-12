@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -18,7 +19,7 @@ class FeedbackHistoryScreen extends StatelessWidget {
           onPressed: () {},
         ),
         title: Text(
-          "Send feedback",
+          AppLocalizations.of(context).feedbackTimelineSendFeedback,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         centerTitle: true,
@@ -30,12 +31,12 @@ class FeedbackHistoryScreen extends StatelessWidget {
           children: [
             // Header
             Text(
-              "Your answers",
+              AppLocalizations.of(context).feedbackTimelineYourAnswers,
               style: AppTextStyleSU.semiBold24(AppColors.primaryText),
             ),
             const SizedBox(height: 8),
             Text(
-              "4/4 answered",
+              AppLocalizations.of(context).feedbackTimelineAnsweredCount,
               style: AppTextStyleSU.regular14(AppColors.subTextColor),
             ),
             const SizedBox(height: 32),
@@ -47,7 +48,10 @@ class FeedbackHistoryScreen extends StatelessWidget {
                   _buildTimelineItem(
                     isLast: false,
                     isFilled: true,
-                    title: "How is your experience with HomeSwipe?",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).feedbackTimelineExperienceQuestion,
                     content: Row(
                       children: [
                         ...List.generate(
@@ -76,9 +80,14 @@ class FeedbackHistoryScreen extends StatelessWidget {
                   _buildTimelineItem(
                     isLast: false,
                     isFilled: true,
-                    title: "Which feature do you find most helpful?",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).feedbackTimelineHelpfulFeatureQuestion,
                     content: Text(
-                      "Roommate search & management",
+                      AppLocalizations.of(
+                        context,
+                      ).feedbackTimelineRoommateSearchManagement,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ),
@@ -87,12 +96,17 @@ class FeedbackHistoryScreen extends StatelessWidget {
                     isFilled: false, // Grey dot
                     // We make this line fade out to indicate missing/upcoming content
                     shouldFadeLine: true,
-                    title: "What should we improve on our app?",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).feedbackTimelineImproveQuestion,
                     content: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Not answered",
+                          AppLocalizations.of(
+                            context,
+                          ).feedbackTimelineNotAnswered,
                           style: AppTextStyleSU.regular14(
                             AppColors.subTextColor,
                           ),
@@ -102,7 +116,9 @@ class FeedbackHistoryScreen extends StatelessWidget {
                           child: Row(
                             children: [
                               Text(
-                                "Answer",
+                                AppLocalizations.of(
+                                  context,
+                                ).feedbackTimelineAnswer,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.primaryColor,
                                 ),
@@ -122,9 +138,12 @@ class FeedbackHistoryScreen extends StatelessWidget {
                   _buildTimelineItem(
                     isLast: true, // Stops the line
                     isFilled: true,
-                    title: "How likely are you to recommend us?",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).feedbackTimelineRecommendQuestion,
                     content: Text(
-                      "Very likely (5)",
+                      AppLocalizations.of(context).feedbackTimelineVeryLikely5,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ),

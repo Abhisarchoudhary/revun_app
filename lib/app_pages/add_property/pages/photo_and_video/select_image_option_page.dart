@@ -7,6 +7,7 @@ import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -29,7 +30,9 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Photo & Video"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyAddPhotoAndVideo,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Padding(
@@ -39,7 +42,7 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
               children: [
                 8.verticalSpace,
                 Text(
-                  "Select your Image option",
+                  AppLocalizations.of(context).addPropertySelectImageOption,
                   style: AppTextStyleSU.semiBold24(
                     AppColors.primaryColor,
                     textHeight: 32 / 24,
@@ -175,7 +178,9 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
                                         Column(
                                           children: [
                                             Text(
-                                              "Hire A Pro",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).addPropertyHireAPro,
                                               style: AppTextStyleSU.semiBold18(
                                                 AppColors.textWhiteColor,
                                                 textHeight: 1.2,
@@ -183,7 +188,9 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
                                             ),
                                             2.verticalSpace,
                                             Text(
-                                              "Recommended",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).addPropertyRecommended,
                                               style: AppTextStyleSU.semiBold12(
                                                 AppColors.warningColor,
                                                 textHeight: 1.2,
@@ -214,7 +221,9 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
                                             ),
                                             12.horizontalSpace,
                                             Text(
-                                              "High-Quality\nPhotos",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).addPropertyHighQualityPhotos,
                                               style: AppTextStyleSU.regular14(
                                                 AppColors.textWhiteColor,
                                                 textHeight: 16 / 14,
@@ -232,7 +241,9 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
                                             ),
                                             12.horizontalSpace,
                                             Text(
-                                              "Video Tour &\nWalkthrough",
+                                              AppLocalizations.of(
+                                                context,
+                                              ).addPropertyVideoTourWalkthrough,
                                               style: AppTextStyleSU.regular14(
                                                 AppColors.textWhiteColor,
                                                 textHeight: 16 / 14,
@@ -377,7 +388,9 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
                                       16,
                                     ),
                                     child: Text(
-                                      "Do it yourself",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).addPropertyDoItYourself,
                                       style: AppTextStyleSU.semiBold18(
                                         AppColors.textWhiteColor,
                                         textHeight: 1.2,
@@ -404,7 +417,7 @@ class _SelectImageOptionPageState extends State<SelectImageOptionPage> {
                     }
 
                     return AppCommonButtonContainer(
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       isDisabled: isDisabled(),
                       onPressed: () {
                         context

@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/gif_loading_dialog_widget.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -34,7 +35,7 @@ class _MeetYourWayViewState extends State<MeetYourWayView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Schedule Event",
+        titleText: AppLocalizations.of(context).eventSchedulingScheduleEventTitle,
         iconHeight: 40,
       ),
       body: Padding(
@@ -71,11 +72,13 @@ class _MeetYourWayViewState extends State<MeetYourWayView> {
             16.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Let's meet – ",
+                text: AppLocalizations.of(context).eventSchedulingLetsMeet,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "your way",
+                    text: AppLocalizations.of(
+                      context,
+                    ).eventSchedulingYourWayHighlight,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
                   ),
                 ],
@@ -96,7 +99,7 @@ class _MeetYourWayViewState extends State<MeetYourWayView> {
             BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
               builder: (context, state) {
                 return AppCommonButtonContainer(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).eventSchedulingContinueButton,
                   onPressed: () async {
                     if(state.selectedMeetType == MeetType.virtual) {
                       Future.delayed(Duration(seconds: 3), () => NavigationService.goBack,);

@@ -134,7 +134,7 @@ List localInfoList = [
         "subway_station|bus_station|transit_station|train_station|light_rail_station",
     "keyWords":
         "bus stop|bus terminal|public transport|transit|bus stand|intercity bus|local bus station|subway|metro|underground|train|rapid transit|tube|railway|commuter rail|subway|metro|underground|train|rapid transit|tube|railway|commuter rail",
-    "mapPinIcon": ImagePath.transitPinImage,
+    "mapPinIcon": "assets/map_pin_icons/transit.png",
   },
   {
     "title": "Schools & Education",
@@ -143,7 +143,7 @@ List localInfoList = [
     "searchText": "school|secondary_school|university|library|academy",
     "keyWords":
         "primary school|elementary school|high school|college|university|campus|education|language school|driving school|training center",
-    "mapPinIcon": ImagePath.mapEducationPinImage,
+    "mapPinIcon": "assets/map_pin_icons/school.png",
   },
   {
     "title": "Grocery Stores & Shopping",
@@ -153,7 +153,7 @@ List localInfoList = [
         "supermarket|grocery_or_supermarket|convenience_store|shopping_mall|store|department_store",
     "keyWords":
         "grocery|supermarket|hypermarket|organic market|convenience store|fresh produce|local market|24/7 store|indian grocery|asian market|ethnic food store|mall|shopping center",
-    "mapPinIcon": ImagePath.mapGroceryStoresPinImage,
+    "mapPinIcon": "assets/map_pin_icons/grocery.png",
   },
   {
     "title": "Restaurants",
@@ -162,7 +162,7 @@ List localInfoList = [
     "searchText": "restaurant|meal_delivery|meal_takeaway|food_court",
     "keyWords":
         "restaurant|fine dining|casual dining|vegetarian|non-veg|indian food|italian food|chinese restaurant|thai food|fast food|delivery|takeaway|grill|steakhouse|pizzeria|buffet",
-    "mapPinIcon": ImagePath.mapRestaurantPinImage,
+    "mapPinIcon": "assets/map_pin_icons/restaurant.png",
   },
   {
     "title": "Cafes",
@@ -171,7 +171,7 @@ List localInfoList = [
     "searchText": "cafe|coffee_shop|tea_house|bakery|dessert_shop",
     "keyWords":
         "coffee|espresso bar|tea|cafe|desserts|pastry shop|donut shop|coffee roastery|breakfast|brunch|snack bar",
-    "mapPinIcon": ImagePath.mapRestaurantPinImage,
+    "mapPinIcon": "assets/map_pin_icons/cafes.png",
   },
   {
     "title": "Bars & Lounges",
@@ -180,7 +180,7 @@ List localInfoList = [
     "searchText": "bar|night_club|liquor_store|pub|lounge",
     "keyWords":
         "bar|cocktail lounge|night club|pub|wine bar|beer garden|sports bar|karaoke|hookah lounge|dance club",
-    "mapPinIcon": ImagePath.mapRestaurantPinImage,
+    "mapPinIcon": "assets/map_pin_icons/bar.png",
   },
   {
     "title": "Healthcare",
@@ -189,7 +189,7 @@ List localInfoList = [
     "searchText": "hospital|doctor|pharmacy|dentist|clinic|physiotherapist",
     "keyWords":
         "hospital|medical center|family physician|general practitioner|pediatrician|dental clinic|orthodontist|pharmacy|chemist|urgent care|wellness clinic|healthcare|eye hospital",
-    "mapPinIcon": ImagePath.mapHealthCarePinImage,
+    "mapPinIcon": "assets/map_pin_icons/healthcare.png",
   },
   {
     "title": "Fitness",
@@ -198,7 +198,7 @@ List localInfoList = [
     "searchText": "gym|fitness_center|spa|yoga_studio|stadium|physiotherapist",
     "keyWords":
         "gym|fitness club|yoga|pilates|crossfit|zumba|wellness spa|massage|relaxation|sports center|rehabilitation|personal trainer|boxing club",
-    "mapPinIcon": ImagePath.mapFitnessPinImage,
+    "mapPinIcon": "assets/map_pin_icons/fitness.png",
   },
 ];
 

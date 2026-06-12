@@ -16,6 +16,7 @@ import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/custom_confirmation_dialog.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -35,9 +36,9 @@ class VehicleDetailPage extends StatelessWidget {
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace This Item?",
-            description: "Are you sure you want to replace this item?",
-            confirmText: "Replace",
+            title: AppLocalizations.of(context).vehicleReplaceItemTitle,
+            description: AppLocalizations.of(context).vehicleReplaceItemMessage,
+            confirmText: AppLocalizations.of(context).vehicleReplace,
             onConfirm: () {
               Navigator.pop(context);
               context.read<DocumentsCubit>().onClickVehicleDocUploadIcon(
@@ -45,7 +46,7 @@ class VehicleDetailPage extends StatelessWidget {
                 vehicle,
               );
             },
-            cancelText: "Cancel",
+            cancelText: AppLocalizations.of(context).cancel,
             onCancel: () => Navigator.pop(context),
           ),
     );
@@ -68,7 +69,7 @@ class VehicleDetailPage extends StatelessWidget {
         ),
         centerTitle: true,
         title: Text(
-          "Ownership of Vehicle",
+          AppLocalizations.of(context).vehicleOwnershipTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -78,7 +79,7 @@ class VehicleDetailPage extends StatelessWidget {
           if (vehicle == null) {
             return Center(
               child: Text(
-                'No document found',
+                AppLocalizations.of(context).vehicleNoDocumentFound,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );
@@ -174,7 +175,7 @@ class _VehicleSection extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Replace",
+                          AppLocalizations.of(context).vehicleReplace,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryColor,
                           ),
@@ -233,7 +234,7 @@ class _VehicleSection extends StatelessWidget {
                 // Upload or scan text
                 Center(
                   child: Text(
-                    "Upload or scan verification letter",
+                    AppLocalizations.of(context).vehicleUploadOrScanLetter,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
@@ -244,7 +245,7 @@ class _VehicleSection extends StatelessWidget {
                 // PDF, JPEG or PNG only text
                 Center(
                   child: Text(
-                    "PDF, JPEG or PNG only",
+                    AppLocalizations.of(context).vehicleFileTypesAllowed,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
@@ -283,7 +284,7 @@ class _VehicleSection extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Replace",
+                          AppLocalizations.of(context).vehicleReplace,
                           style: AppTextStyleSU.regular18(AppColors.lightText),
                         ),
                       ],
@@ -315,7 +316,7 @@ class _VehicleSection extends StatelessWidget {
                       ),
                       12.horizontalSpace,
                       Text(
-                        "Upload",
+                        AppLocalizations.of(context).vehicleUpload,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),
@@ -915,15 +916,14 @@ class _VehicleSection extends StatelessWidget {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
-          subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+          title: AppLocalizations.of(context).vehicleDeleteConfirmTitle,
+          subtitle: AppLocalizations.of(context).vehicleDeleteConfirmSubtitle,
+          btn2Text: AppLocalizations.of(context).vehicleReplace,
           btn2Click: () {
             Navigator.pop(dialogContext);
             onReplace();
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).vehicleDelete,
           btn1Click: () {
             Navigator.pop(dialogContext);
             context.read<DocumentsCubit>().deleteVehicleDocs(context, vehicle);
@@ -976,15 +976,19 @@ class _DownloadVehicleDocButtonState extends State<_DownloadVehicleDocButton> {
 
       final ext = filePath.toLowerCase().split('.').last;
       if (ext == 'pdf') {
-        await Share.shareXFiles([XFile(filePath)], text: 'Vehicle Document');
+        await Share.shareXFiles([
+          XFile(filePath),
+        ], text: AppLocalizations.of(context).vehicleShareDocumentText);
         ShowAppMessage.showToast(
-          "PDF shared successfully",
+          AppLocalizations.of(context).vehiclePdfSharedSuccess,
           type: ToastType.success,
         );
       } else {
         final saved = await DeviceStorage.saveDocumentToGallery(filePath);
         ShowAppMessage.showToast(
-          saved ? "Image saved to Photos" : "Failed to save image",
+          saved
+              ? AppLocalizations.of(context).vehicleImageSavedToPhotos
+              : AppLocalizations.of(context).vehicleImageSaveFailed,
           type: saved ? ToastType.success : ToastType.error,
         );
       }
@@ -1039,7 +1043,7 @@ class _DownloadVehicleDocButtonState extends State<_DownloadVehicleDocButton> {
             ),
             12.horizontalSpace,
             Text(
-              "Download",
+              AppLocalizations.of(context).vehicleDownload,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
           ],

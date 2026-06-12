@@ -12,6 +12,7 @@ import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/reserve/add_occupant_request.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -139,7 +140,7 @@ class _ContactsListViewState extends State<ContactsListView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Contacts"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteTenantContacts),
       body: Column(
         children: [
           // Search bar
@@ -153,7 +154,7 @@ class _ContactsListViewState extends State<ContactsListView> {
                 });
               },
               decoration: InputDecoration(
-                hintText: 'Search',
+                hintText: AppLocalizations.of(context).search,
                 hintStyle: AppTextStyleSU.regular16(AppColors.lightText),
                 prefixIcon: Icon(Icons.search, color: AppColors.lightText),
                 filled: true,
@@ -189,7 +190,7 @@ class _ContactsListViewState extends State<ContactsListView> {
               ? Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButton(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).continueButton,
                   isLoading: _isSubmitting,
                   backgroundColor: AppColors.newPrimaryColor,
                   onPressed: _onContinue,
@@ -297,10 +298,14 @@ class _ContactsListViewState extends State<ContactsListView> {
         return _buildDeniedState();
       case _ContactsState.loaded:
         if (_allContacts.isEmpty) {
-          return _buildEmptyState("No contacts found on this device.");
+          return _buildEmptyState(
+            AppLocalizations.of(context).inviteTenantNoContactsFound,
+          );
         }
         if (_filteredContacts.isEmpty) {
-          return _buildEmptyState("No contacts match your search.");
+          return _buildEmptyState(
+            AppLocalizations.of(context).inviteTenantNoContactsMatch,
+          );
         }
         return ListView(
           children: [
@@ -326,7 +331,7 @@ class _ContactsListViewState extends State<ContactsListView> {
             ),
             16.verticalSpace,
             Text(
-              "Contacts permission is required to show your contacts.",
+              AppLocalizations.of(context).inviteTenantContactsPermissionRequired,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(AppColors.secondaryText),
             ),
@@ -334,7 +339,7 @@ class _ContactsListViewState extends State<ContactsListView> {
             TextButton(
               onPressed: () => FlutterContacts.permissions.openSettings(),
               child: Text(
-                "Open Settings",
+                AppLocalizations.of(context).inviteTenantOpenSettings,
                 style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
               ),
             ),

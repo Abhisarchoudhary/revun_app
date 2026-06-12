@@ -2,20 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
-import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 
-class ViewProfileView extends StatelessWidget {
+class ViewProfileView extends StatefulWidget {
   const ViewProfileView({super.key});
+
+  @override
+  State<ViewProfileView> createState() => _ViewProfileViewState();
+}
+
+class _ViewProfileViewState extends State<ViewProfileView> {
+  bool _isExpanded = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Profile"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).profileTitle),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -28,7 +35,7 @@ class ViewProfileView extends StatelessWidget {
             24.verticalSpace,
 
             24.verticalSpace,
-            _buildIntroductionSection(context),
+            _buildIntroductionSection(),
             40.verticalSpace,
             _buildReviewsSection(),
             40.verticalSpace,
@@ -129,7 +136,7 @@ class ViewProfileView extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(top: 4),
                     child: Text(
-                      "Rating",
+                      AppLocalizations.of(context).profileRating,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                   ),
@@ -172,7 +179,7 @@ class ViewProfileView extends StatelessWidget {
                   ),
                   4.horizontalSpace,
                   Text(
-                    "Points",
+                    AppLocalizations.of(context).viewProfilePoints,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                 ],
@@ -184,12 +191,12 @@ class ViewProfileView extends StatelessWidget {
     );
   }
 
-  Widget _buildIntroductionSection(BuildContext context) {
+  Widget _buildIntroductionSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Introduction",
+          AppLocalizations.of(context).viewProfileIntroduction,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
         16.verticalSpace,
@@ -224,20 +231,22 @@ class ViewProfileView extends StatelessWidget {
         16.verticalSpace,
         // Bio text
         Text(
-          "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appre....",
+          AppLocalizations.of(context).viewProfileBio,
           style: AppTextStyleSU.regular16(
             AppColors.primaryText,
             textHeight: 24 / 16,
           ).copyWith(letterSpacing: 0.3),
           textAlign: TextAlign.justify,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
+          maxLines: _isExpanded ? null : 3,
+          overflow: _isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
         ),
         8.verticalSpace,
         GestureDetector(
-          onTap: () => PrivacySecurityPage.show(context),
+          onTap: () => setState(() => _isExpanded = !_isExpanded),
           child: Text(
-            "Read more",
+            _isExpanded
+                ? AppLocalizations.of(context).viewProfileReadLess
+                : AppLocalizations.of(context).viewProfileReadMore,
             style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
           ),
         ),
@@ -253,7 +262,7 @@ class ViewProfileView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Reviews",
+              AppLocalizations.of(context).viewProfileReviews,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
             _buildStarRating(4.5),
@@ -270,10 +279,9 @@ class ViewProfileView extends StatelessWidget {
                 height: 190.h,
                 child: _buildReviewCard(
                   name: "James C",
-                  role: "Landlord",
+                  role: AppLocalizations.of(context).viewProfileRoleLandlord,
                   timeAgo: "3 days ago",
-                  review:
-                      "John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.",
+                  review: AppLocalizations.of(context).viewProfileReviewSample1,
                   imageAsset: ImagePath.tenantFrame,
                 ),
               ),
@@ -283,10 +291,9 @@ class ViewProfileView extends StatelessWidget {
                 height: 190.h,
                 child: _buildReviewCard(
                   name: "Sarah M",
-                  role: "Landlord",
+                  role: AppLocalizations.of(context).viewProfileRoleLandlord,
                   timeAgo: "2 weeks ago",
-                  review:
-                      "John was a great tenant. He was always communicative and professional throughout the tenancy.",
+                  review: AppLocalizations.of(context).viewProfileReviewSample2,
                   imageAsset: ImagePath.tenantFrame,
                 ),
               ),

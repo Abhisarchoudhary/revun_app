@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -72,30 +73,62 @@ class FeatureOnboardingOverlay extends StatefulWidget {
 }
 
 class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
-  final ValueNotifier<bool> _showOnboarding = ValueNotifier<bool>(false);
   final PageController _pageController = PageController();
   final ValueNotifier<int> _currentPage = ValueNotifier<int>(0);
+
+  /// Inserted into the root [Overlay] so the onboarding renders above
+  /// everything — including a parent shell's bottom navigation bar — on every
+  /// screen that uses this widget.
+  OverlayEntry? _overlayEntry;
 
   @override
   void initState() {
     super.initState();
-    _showOnboarding.value =
+    final shouldShow =
         widget.allowDismiss
             ? !PreferencesManager.getBool(widget.preferencesKey)
             : true;
+    if (shouldShow) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _insertOverlay();
+      });
+    }
+  }
+
+  void _insertOverlay() {
+    if (_overlayEntry != null) return;
+    _overlayEntry = OverlayEntry(builder: (_) => _buildOverlayContent());
+    Overlay.of(context, rootOverlay: true).insert(_overlayEntry!);
+  }
+
+  void _removeOverlay() {
+    _overlayEntry?.remove();
+    _overlayEntry = null;
   }
 
   @override
   void dispose() {
+    _removeOverlay();
     _pageController.dispose();
-    _showOnboarding.dispose();
     _currentPage.dispose();
     super.dispose();
   }
 
   void _dismiss() {
     PreferencesManager.setBool(widget.preferencesKey, true);
-    _showOnboarding.value = false;
+    _removeOverlay();
+  }
+
+  void _onCta() {
+    if (widget.onCtaPressed != null) {
+      // Remove first — the root overlay would otherwise float above whatever
+      // the CTA navigates to (e.g. a login screen).
+      _removeOverlay();
+      widget.onCtaPressed!();
+    } else {
+      _dismiss();
+    }
   }
 
   void _skipToEnd() {
@@ -107,13 +140,12 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: _showOnboarding,
-      builder: (context, show, _) {
-        if (!show) return widget.child;
+  Widget build(BuildContext context) => widget.child;
 
-        return Stack(
+  Widget _buildOverlayContent() {
+    return Material(
+      color: Colors.white,
+      child: Stack(
           children: [
             // Semi-transparent background
             GestureDetector(child: Container(color: Colors.white)),
@@ -159,7 +191,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                             return GestureDetector(
                               onTap: widget.allowDismiss ? _dismiss : _skipToEnd,
                               child: Text(
-                                'Skip',
+                                AppLocalizations.of(context).commonSkip,
                                 style: AppTextStyleSU.regular16(Colors.grey),
                               ),
                             );
@@ -244,7 +276,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                     width: double.infinity,
                     height: 50.h,
                     child: ElevatedButton(
-                      onPressed: widget.onCtaPressed ?? _dismiss,
+                      onPressed: _onCta,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.blueSegment,
                         elevation: 0,
@@ -263,9 +295,8 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
               ),
             ),
           ],
-        );
-      },
-    );
+        ),
+      );
   }
 
   Widget _buildDotIndicators(int currentPage) {
@@ -355,7 +386,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Text(
-                          'Skip',
+                          AppLocalizations.of(context).commonSkip,
                           style: AppTextStyleSU.regular16(Colors.grey),
                         ),
                       ),
@@ -440,7 +471,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                         ),
                       ),
                       child: Text(
-                        'Get Started',
+                        AppLocalizations.of(context).commonGetStarted,
                         style: AppTextStyleSU.semiBold18(Colors.white),
                       ),
                     ),

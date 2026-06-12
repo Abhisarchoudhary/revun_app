@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -52,12 +53,12 @@ class FlexLoanPromoCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Repay with a loan',
+                    AppLocalizations.of(context).flexLoanRepayWithLoan,
                     style: AppTextStyleSU.regular(AppColors.primaryText, 18),
                   ),
                   8.verticalSpace,
                   Text(
-                    'No repayment limit!',
+                    AppLocalizations.of(context).flexLoanNoRepaymentLimit,
                     style: AppTextStyleSU.regular14(AppColors.secondaryText),
                   ),
                   const Spacer(),
@@ -67,7 +68,7 @@ class FlexLoanPromoCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'Get Flex Loan',
+                          AppLocalizations.of(context).flexLoanGetFlexLoan,
                           style: AppTextStyleSU.semiBold18(_ctaBlue),
                         ),
                         6.horizontalSpace,

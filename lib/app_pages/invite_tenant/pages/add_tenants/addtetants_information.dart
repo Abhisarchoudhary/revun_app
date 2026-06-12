@@ -7,6 +7,7 @@ import 'package:revun/app_pages/invite_tenant/cubit/addtetant_information1_cubit
 import 'package:revun/app_pages/invite_tenant/cubit/addtetant_information1_state.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:revun/app_pages/invite_tenant/pages/add_tenants/personal_information_tetants.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../../../common_widget/app_common_button_container.dart';
 // import '../../../../common_widget/common_appbar.dart';
@@ -250,7 +251,7 @@ class _AddTenantPersonalInformation1State
                 children: [
                   20.verticalSpace,
                   Text(
-                    "Legal name",
+                    AppLocalizations.of(context).inviteTenantLegalName,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -261,7 +262,10 @@ class _AddTenantPersonalInformation1State
                     onSubmitted: (value) {
                       _middleNameFocusNode.requestFocus();
                     },
-                    labelText: "First name (as per ID)",
+                    labelText:
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantFirstNameAsPerId,
                     labelTextSize: 14.sp,
                     hasError:
                         (state.firstNameError != null &&
@@ -283,7 +287,10 @@ class _AddTenantPersonalInformation1State
                     onSubmitted: (value) {
                       _surnameFocusNode.requestFocus();
                     },
-                    labelText: "Middle name on ID",
+                    labelText:
+                        AppLocalizations.of(
+                          context,
+                        ).inviteTenantMiddleNameOnId,
                     labelTextSize: 14.sp,
                     onChanged: (value) {
                       context
@@ -302,7 +309,8 @@ class _AddTenantPersonalInformation1State
                     onSubmitted: (value) {
                       _emailFocusNode.requestFocus();
                     },
-                    labelText: "Surname (as per ID)",
+                    labelText:
+                        AppLocalizations.of(context).inviteTenantSurnameAsPerId,
                     labelTextSize: 14.sp,
                     onChanged: (value) {
                       context
@@ -312,7 +320,9 @@ class _AddTenantPersonalInformation1State
                   ),
                   4.verticalSpace,
                   Text(
-                    "Make sure this matches the name on your government - issued ID",
+                    AppLocalizations.of(
+                      context,
+                    ).inviteTenantMatchGovernmentIssuedId,
 
                     style: AppTextStyleSU.regular14(
                       AppColors.lightText,
@@ -320,7 +330,7 @@ class _AddTenantPersonalInformation1State
                   ),
                   24.verticalSpace,
                   Text(
-                    "Email",
+                    AppLocalizations.of(context).email,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -337,13 +347,19 @@ class _AddTenantPersonalInformation1State
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: "Valid email ID ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).inviteTenantValidEmailId,
                             style: AppTextStyleSU.regular14(
                               AppColors.lightText,
                             ),
                           ),
                           TextSpan(
-                            text: "(e.g.example@email.com)",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).inviteTenantEmailExample,
                             style: AppTextStyleSU.regular14(
                               AppColors.lightText,
                             ).copyWith(fontStyle: FontStyle.italic),
@@ -359,7 +375,7 @@ class _AddTenantPersonalInformation1State
                   ),
                   24.verticalSpace,
                   Text(
-                    "Mobile number",
+                    AppLocalizations.of(context).inviteTenantMobileNumber,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                   12.verticalSpace,
@@ -367,11 +383,17 @@ class _AddTenantPersonalInformation1State
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Registered Mobile Number ",
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantRegisteredMobileNumber,
                           style: AppTextStyleSU.regular14(AppColors.lightText),
                         ),
                         TextSpan(
-                          text: "(e.g.+1 (416) 123-4567)",
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantMobileExample,
                           style: AppTextStyleSU.regular14(
                             AppColors.lightText,
                           ).copyWith(fontStyle: FontStyle.italic),
@@ -432,12 +454,17 @@ class _AddTenantPersonalInformation1State
                                 phone: phoneNumber,
                                 showError:
                                     isTenDigits && !isValid
-                                        ? 'Invalid mobile number'
+                                        ? AppLocalizations.of(
+                                          context,
+                                        ).inviteTenantInvalidMobileNumber
                                         : null,
                               );
                         },
                         decoration: InputDecoration(
-                          hintText: 'Phone Number',
+                          hintText:
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantPhoneNumber,
                           hintStyle: AppTextStyleSU.regular14(
                             AppColors.lightText,
                           ),
@@ -508,7 +535,7 @@ class _AddTenantPersonalInformation1State
                   state.isLoading
                       ? LoadingIndicator()
                       : Text(
-                        'Save & Next',
+                        AppLocalizations.of(context).inviteTenantSaveAndNext,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.textWhiteColor,
                         ),

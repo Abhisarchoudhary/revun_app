@@ -10,6 +10,7 @@ import 'package:revun/app_pages/add_property/pages/essential_info/essential_info
 import 'package:revun/app_pages/add_property/pages/set_monthly_rent/set_monthly_rent_page.dart';
 import 'package:revun/app_pages/add_property/pages/utility_info/utility_info_new_page.dart';
 import 'package:revun/app_pages/add_property/pages/key_access/key_access_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -173,7 +174,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
                         Icon(Icons.edit, color: Colors.white, size: 16.sp),
                         8.horizontalSpace,
                         Text(
-                          "Edit",
+                          AppLocalizations.of(context).addPropertyEdit,
                           style: AppTextStyleSU.regular16(Colors.white),
                         ),
                       ],
@@ -269,7 +270,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
         children: [
           24.verticalSpace,
           Text(
-            "Keep your unit details accurate to attract the right tenants and reduce follow-up questions.",
+            AppLocalizations.of(context).editPropertyDetailsIntro,
             style: AppTextStyleSU.regular16(
               const Color(0xFF6A7282),
             ).copyWith(height: 1.4),
@@ -278,8 +279,9 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Unit address
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.unitAddressIcon,
-            title: "Unit address",
+            title: AppLocalizations.of(context).editPropertyDetailsUnitAddress,
             isFilled: _isAddressFilled(state),
             onTap: () {
               Navigator.push(
@@ -294,8 +296,9 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Essential info
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.essentialInfoIcon,
-            title: "Essential info",
+            title: AppLocalizations.of(context).editPropertyDetailsEssentialInfo,
             isFilled: _isEssentialInfoFilled(state),
             onTap: () {
               Navigator.push(
@@ -310,8 +313,9 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Unit pricing
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.unitPricingIcon,
-            title: "Unit pricing",
+            title: AppLocalizations.of(context).editPropertyDetailsUnitPricing,
             isFilled: _isPricingFilled(state),
             onTap: () {
               Navigator.push(
@@ -326,8 +330,10 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Included utilities
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.includedUtilityIcon,
-            title: "Included utilities",
+            title:
+                AppLocalizations.of(context).editPropertyDetailsIncludedUtilities,
             isFilled: _isUtilitiesFilled(state),
             onTap: () {
               Navigator.push(
@@ -342,8 +348,9 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Unit features
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.unitFeatureIcon,
-            title: "Unit features",
+            title: AppLocalizations.of(context).editPropertyDetailsUnitFeatures,
             isFilled: _isUnitFeaturesFilled(state),
             onTap: () {
               Navigator.pushNamed(
@@ -356,8 +363,9 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Building feature
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.buildingFeatureIcon,
-            title: "Building feature",
+            title: AppLocalizations.of(context).editPropertyDetailsBuildingFeature,
             isFilled: _isBuildingFeaturesFilled(state),
             onTap: () {
               Navigator.pushNamed(
@@ -370,8 +378,9 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           // Key location
           _buildMenuRow(
+            context: context,
             iconPath: ImagePath.keyLocationIcon,
-            title: "Key location",
+            title: AppLocalizations.of(context).editPropertyDetailsKeyLocation,
             isFilled: _isKeyLocationFilled(state),
             onTap: () {
               Navigator.push(
@@ -385,7 +394,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
 
           16.verticalSpace,
           Text(
-            "You can update these details anytime.",
+            AppLocalizations.of(context).editPropertyDetailsUpdateAnytime,
             style: AppTextStyleSU.regular16(const Color(0xFF9AA2B0)),
           ),
           30.verticalSpace,
@@ -395,6 +404,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
   }
 
   Widget _buildMenuRow({
+    required BuildContext context,
     required String iconPath,
     required String title,
     bool isFilled = false,
@@ -421,7 +431,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
               ),
             ),
             isFilled
-                ? _buildEditTrailing()
+                ? _buildEditTrailing(context)
                 : Icon(
                   Icons.chevron_right,
                   color: const Color(0xFF6A7282),
@@ -433,7 +443,7 @@ class EditPropertyDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildEditTrailing() {
+  Widget _buildEditTrailing(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -444,7 +454,10 @@ class EditPropertyDetailsPage extends StatelessWidget {
           color: const Color(0xFF005CE6),
         ),
         6.horizontalSpace,
-        Text("Edit", style: AppTextStyleSU.regular16(const Color(0xFF005CE6))),
+        Text(
+          AppLocalizations.of(context).addPropertyEdit,
+          style: AppTextStyleSU.regular16(const Color(0xFF005CE6)),
+        ),
       ],
     );
   }

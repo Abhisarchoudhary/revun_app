@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -64,7 +65,9 @@ class _MaintenanceIssueDetailsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "New Request"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenanceIssueNewRequest,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -75,12 +78,12 @@ class _MaintenanceIssueDetailsScreenState
                   24.verticalSpace,
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: _buildTitle(),
+                    child: _buildTitle(context),
                   ),
                   24.verticalSpace,
                   _buildHeroImage(),
                   16.verticalSpace,
-                  _buildDescriptionSection(),
+                  _buildDescriptionSection(context),
                   24.verticalSpace,
                 ],
               ),
@@ -96,7 +99,7 @@ class _MaintenanceIssueDetailsScreenState
                 builder: (context, count, _) {
                   return AppCommonButton(
                     width: double.infinity,
-                    text: "Next",
+                    text: AppLocalizations.of(context).next,
                     isDisabled: count == 0,
                     onPressed: () {
                       Navigator.push(
@@ -121,14 +124,14 @@ class _MaintenanceIssueDetailsScreenState
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(BuildContext context) {
     return RichText(
       text: TextSpan(
-        text: "Issue ",
+        text: AppLocalizations.of(context).maintenanceIssueTitlePrefix,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
         children: [
           TextSpan(
-            text: "Details",
+            text: AppLocalizations.of(context).maintenanceIssueTitleSuffix,
             style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
           ),
         ],
@@ -148,7 +151,7 @@ class _MaintenanceIssueDetailsScreenState
     );
   }
 
-  Widget _buildDescriptionSection() {
+  Widget _buildDescriptionSection(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.w),
@@ -160,12 +163,12 @@ class _MaintenanceIssueDetailsScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Description",
+            AppLocalizations.of(context).maintenanceIssueDescriptionLabel,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
           ),
           12.verticalSpace,
           Text(
-            "Please submit one issue per request so we can send the right technician.",
+            AppLocalizations.of(context).maintenanceIssueDescriptionHelper,
             style: AppTextStyleSU.semiBold16(
               const Color(0xFF6E7787),
               textHeight: 22 / 16,
@@ -173,7 +176,7 @@ class _MaintenanceIssueDetailsScreenState
           ),
           16.verticalSpace,
           Text(
-            "Describe what's going on. We'll take care of the rest.",
+            AppLocalizations.of(context).maintenanceIssueDescribePrompt,
             style: AppTextStyleSU.regular14(const Color(0xFF6E7787)),
           ),
           4.verticalSpace,
@@ -193,7 +196,7 @@ class _MaintenanceIssueDetailsScreenState
                     }) => const SizedBox.shrink(),
                 decoration: InputDecoration(
                   hintText:
-                      " \u2022 Heat or AC not working\n \u2022 Electrical or appliance issue\n \u2022 Repair, damage, or cleaning needed",
+                      AppLocalizations.of(context).maintenanceIssueDescriptionHint,
                   hintStyle: AppTextStyleSU.regular16(
                     const Color(0xFF9AA2B0),
                   ).copyWith(height: 1.3),

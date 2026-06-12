@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -84,7 +85,7 @@ class _ReportMessagePageState extends State<ReportMessagePage> {
         ),
         centerTitle: true,
         title: Text(
-          'Report',
+          AppLocalizations.of(context).chatReportTitle,
           style: AppTextStyleSU.semiBold18(AppColors.primaryText),
         ),
       ),
@@ -98,12 +99,12 @@ class _ReportMessagePageState extends State<ReportMessagePage> {
                 children: [
                   SizedBox(height: 16.h),
                   Text(
-                    'Report Message',
+                    AppLocalizations.of(context).chatReportMessageHeading,
                     style: AppTextStyleSU.bold20(AppColors.primaryText),
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'Your report is confidential. It takes us approximately 7-10 days to inspect and resolve a report.',
+                    AppLocalizations.of(context).chatReportConfidentialNotice,
                     style: AppTextStyleSU.regular16(AppColors.secondaryText),
                   ),
                   SizedBox(height: 16.h),
@@ -150,7 +151,7 @@ class _ReportMessagePageState extends State<ReportMessagePage> {
                     elevation: 0,
                   ),
                   child: Text(
-                    'Submit report',
+                    AppLocalizations.of(context).chatSubmitReport,
                     style: AppTextStyleSU.semiBold16(
                       canSubmit
                           ? Colors.white
@@ -201,7 +202,9 @@ class _ReportMessagePageState extends State<ReportMessagePage> {
                         Padding(
                           padding: EdgeInsets.only(top: 4.h),
                           child: Text(
-                            'You need to provide more information for this option.',
+                            AppLocalizations.of(
+                              context,
+                            ).chatReportMoreInfoRequired,
                             style: AppTextStyleSU.regular12(
                               AppColors.secondaryText,
                             ),
@@ -238,7 +241,7 @@ class _ReportMessagePageState extends State<ReportMessagePage> {
               onChanged: (_) => setState(() {}),
               style: AppTextStyleSU.regular14(AppColors.primaryText),
               decoration: InputDecoration(
-                hintText: 'Add more details',
+                hintText: AppLocalizations.of(context).chatReportAddMoreDetails,
                 hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
                 filled: true,
                 fillColor: Colors.white,

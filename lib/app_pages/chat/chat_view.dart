@@ -8,6 +8,7 @@ import 'package:revun/app_pages/chat/widgets/chat/channel_list_page.dart';
 import 'package:revun/app_pages/your_tour/your_tour_view.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
@@ -39,7 +40,8 @@ class ChatViewBody extends StatelessWidget {
             // If user is not logged in show login screen
             if (state.userId == null) {
               return NeedToLoginWidget(
-                description: 'You need to be logged in to access chat.',
+                description:
+                    AppLocalizations.of(context).chatNeedLoginDescription,
               );
             }
 
@@ -59,7 +61,7 @@ class ChatViewBody extends StatelessWidget {
                         onPressed: () {
                           context.read<ChatCubit>().initializeChat(context);
                         },
-                        child: const Text('Retry'),
+                        child: Text(AppLocalizations.of(context).retry),
                       ),
                     ],
                   ),
@@ -73,7 +75,6 @@ class ChatViewBody extends StatelessWidget {
               child: FeatureOnboardingOverlay(
                 preferencesKey: PreferencesKeys.chatOnboardingSeen,
                 pages: _chatOnboardingPages(),
-                bottomPadding: 126.h,
                 child: const ChannelListPage(),
               ),
             );

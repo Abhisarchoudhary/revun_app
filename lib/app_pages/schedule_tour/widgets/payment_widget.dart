@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -29,7 +30,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Payment",
+        titleText: AppLocalizations.of(context).scheduleTourPaymentTitle,
         iconHeight: 40,
       ),
       body: Padding(
@@ -39,7 +40,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
           children: [
             24.verticalSpace,
             Text(
-              "Price Breakdown",
+              AppLocalizations.of(context).scheduleTourPriceBreakdownTitle,
               style: AppTextStyleSU.semiBold20(AppColors.primaryText),
             ),
             24.verticalSpace,
@@ -58,7 +59,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Credit Report",
+                        AppLocalizations.of(context).scheduleTourCreditReportLineItem,
                         style: AppTextStyleSU.regular18(
                           AppColors.secondaryText,
                         ),
@@ -74,7 +75,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Tax (13% HST)",
+                        AppLocalizations.of(context).scheduleTourTaxLineItem,
                         style: AppTextStyleSU.regular18(
                           AppColors.secondaryText,
                         ),
@@ -90,7 +91,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Total",
+                        AppLocalizations.of(context).scheduleTourTotalLineItem,
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                       Text(
@@ -104,7 +105,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
             ),
             24.verticalSpace,
             Text(
-              "Payment Methods",
+              AppLocalizations.of(context).scheduleTourPaymentMethodsLabel,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
             16.verticalSpace,
@@ -419,7 +420,7 @@ class _PaymentWidgetState extends State<PaymentWidget> {
             const Spacer(),
             Center(
               child: Text(
-                "Secure payment. One-time charge. No subscription.",
+                AppLocalizations.of(context).scheduleTourSecurePaymentNote,
                 style: AppTextStyleSU.regular15(AppColors.secondaryText),
                 textAlign: TextAlign.center,
               ),
@@ -428,13 +429,19 @@ class _PaymentWidgetState extends State<PaymentWidget> {
             AppCommonButton(
               height: 50.h,
               width: double.infinity,
-              text: "Complete Payment",
+              text: AppLocalizations.of(context).scheduleTourCompletePaymentButton,
               backgroundColor: AppColors.newPrimaryColor,
               borderColor: Colors.transparent,
               onPressed: () {
-                NavigationService.navigateTo(
+                // Replace payment with the success screen so the intermediate
+                // payment step collapses into a single slot above the credit
+                // report screen (and isn't re-entered via back).
+                NavigationService.navigateToReplacement(
                   AppRoutes.paymentSuccessWidget,
-                  arguments: {"isRoommate": widget.arguments?['isRoommate']},
+                  argument: {
+                    "isRoommate": widget.arguments?['isRoommate'],
+                    "creditReportFor": widget.arguments?['creditReportFor'],
+                  },
                 );
               },
             ),

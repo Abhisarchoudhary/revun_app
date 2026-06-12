@@ -4,13 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_cubit.dart';
 import 'package:revun/app_pages/schedule_tour/cubit/schedule_tour_state.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_overlay_icon.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -39,7 +40,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text("Your experience", style: AppTextStyleSU.semiBold16(AppColors.primaryText)),
+        title: Text(AppLocalizations.of(context).scheduleTourYourExperienceTitle, style: AppTextStyleSU.semiBold16(AppColors.primaryText)),
         actions: [
           GestureDetector(
             onTap: () => Navigator.pop(context,rating),
@@ -68,7 +69,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerProfileScreen(),));
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => ProfileScreen(),));
                     },
                     child: Stack(
                       children: [
@@ -122,7 +123,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                               ),
                             ),
                             11.horizontalSpace,
-                            Text("Chat",style: AppTextStyleSU.regular16(AppColors.primaryColor),),
+                            Text(AppLocalizations.of(context).scheduleTourChat,style: AppTextStyleSU.regular16(AppColors.primaryColor),),
                           ],
                         ),
                       ),
@@ -141,7 +142,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => OwnerProfileScreen(isReviews: true,),));
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => ProfileScreen(isReviews: true,),));
                         },
                         child: Column(
                           children: [
@@ -159,7 +160,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                                 4.horizontalSpace,
                                 Padding(
                                   padding: const EdgeInsets.only(top: 3.0),
-                                  child: Text("Rating",style: AppTextStyleSU.regular16(AppColors.lightText),),
+                                  child: Text(AppLocalizations.of(context).scheduleTourRating,style: AppTextStyleSU.regular16(AppColors.lightText),),
                                 )
                               ],
                             )
@@ -188,7 +189,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                               4.horizontalSpace,
                               Padding(
                                 padding: const EdgeInsets.only(top: 3.0),
-                                child: Text("Points",style: AppTextStyleSU.regular16(AppColors.lightText),),
+                                child: Text(AppLocalizations.of(context).scheduleTourPoints,style: AppTextStyleSU.regular16(AppColors.lightText),),
                               )
                             ],
                           )
@@ -218,7 +219,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                               4.horizontalSpace,
                               Padding(
                                 padding: const EdgeInsets.only(top: 3.0),
-                                child: Text("Properties",style: AppTextStyleSU.regular16(AppColors.lightText),),
+                                child: Text(AppLocalizations.of(context).scheduleTourProperties,style: AppTextStyleSU.regular16(AppColors.lightText),),
                               )
                             ],
                           )
@@ -234,24 +235,24 @@ class _YourExperienceViewState extends State<YourExperienceView> {
               children: isReviewSubmitted ? [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text("Reserve this property",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
+                  child: Text(AppLocalizations.of(context).scheduleTourReserveThisProperty,style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
                 ),
                 12.verticalSpace,
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text("Lock in your interest and start the next steps.",style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),),
+                  child: Text(AppLocalizations.of(context).scheduleTourLockInInterest,style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),),
                 ),
                 16.verticalSpace,
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: AppCommonButton(
-                    text: "Reserve",
+                    text: AppLocalizations.of(context).scheduleTourReserve,
                     width: double.infinity,
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            "This will be work after Api integration",
+                            AppLocalizations.of(context).scheduleTourWorkAfterApiIntegration,
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -266,7 +267,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                       if(state.similarPropertiesResponse?.data?.similarProperties?.length != 0)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                          child: Align(alignment: AlignmentGeometry.centerLeft,child: Text("Similar units",style: AppTextStyleSU.semiBold20(AppColors.primaryText),)),
+                          child: Align(alignment: AlignmentGeometry.centerLeft,child: Text(AppLocalizations.of(context).scheduleTourSimilarUnits,style: AppTextStyleSU.semiBold20(AppColors.primaryText),)),
                         ),
                       if(state.similarPropertiesResponse?.data?.similarProperties?.length != 0)
                         24.verticalSpace,
@@ -484,12 +485,12 @@ class _YourExperienceViewState extends State<YourExperienceView> {
               ] : [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text("Tell us your experience!",style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
+                  child: Text(AppLocalizations.of(context).scheduleTourTellUsYourExperience,style: AppTextStyleSU.semiBold20(AppColors.primaryText),),
                 ),
                 12.verticalSpace,
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text("Was the owner polite, respectful, and professionally presented?",style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),),
+                  child: Text(AppLocalizations.of(context).scheduleTourOwnerPoliteQuestion,style: AppTextStyleSU.regular14(AppColors.subTextColor,textHeight: 20/14),),
                 ),
                 24.verticalSpace,
                 Padding(
@@ -544,7 +545,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
                         color: isSelected ? AppColors.selectedBGColor : null,
                         border: isSelected ? Border.all(color: AppColors.activeBorderColor,width: 2) : Border.all(color: AppColors.fieldBorderColor,width: 1.5),
                       ),
-                      child: Text("Friendly & Helpful",style: AppTextStyleSU.regular14(AppColors.primaryText,textHeight: 20/14),),
+                      child: Text(AppLocalizations.of(context).scheduleTourFriendlyHelpful,style: AppTextStyleSU.regular14(AppColors.primaryText,textHeight: 20/14),),
                     ),
                   );
                 },)
@@ -557,7 +558,7 @@ class _YourExperienceViewState extends State<YourExperienceView> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 42),
         child: AppCommonButton(
           isDisabled: selectedReviews.isEmpty,
-          text: "Submit your review", onPressed: () {
+          text: AppLocalizations.of(context).scheduleTourSubmitYourReview, onPressed: () {
             setState(() {
               isReviewSubmitted = true;
             });
@@ -595,7 +596,7 @@ class _ThankReviewDialog extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Expanded(child: Text("Thanks for sharing your feedback!",style: AppTextStyleSU.semiBold20(AppColors.primaryText,textHeight: 24/20),)),
+                      Expanded(child: Text(AppLocalizations.of(context).scheduleTourThanksForFeedback,style: AppTextStyleSU.semiBold20(AppColors.primaryText,textHeight: 24/20),)),
                       70.horizontalSpace,
                       GestureDetector(
                         onTap: () {
@@ -614,7 +615,7 @@ class _ThankReviewDialog extends StatelessWidget {
                     ],
                   ),
                   16.verticalSpace,
-                  Text("Your ratings help us connect tenants with better hosts and properties.",style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 24/16),)
+                  Text(AppLocalizations.of(context).scheduleTourRatingsHelpConnect,style: AppTextStyleSU.regular16(AppColors.primaryText,textHeight: 24/16),)
                 ],
               ),
             )

@@ -7,6 +7,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/common_dropdown.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/models/offer/offer.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -76,14 +77,14 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Give Notice"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).moveOutReasonGiveNotice),
       bottomNavigationBar: _isKeyboardVisible
           ? KeyboardToolbar(focusNodes: [_otherFocusNode])
           : SafeArea(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
                 child: AppCommonButton(
-                  text: "Next",
+                  text: AppLocalizations.of(context).next,
                   isDisabled: _isNextDisabled,
                   onPressed: () {
                     Navigator.push(
@@ -112,11 +113,11 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
               8.verticalSpace,
               RichText(
                 text: TextSpan(
-                  text: "Reason For ",
+                  text: AppLocalizations.of(context).moveOutReasonReasonFor,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Moving-Out",
+                      text: AppLocalizations.of(context).moveOutReasonMovingOut,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -126,7 +127,7 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
               ),
               24.verticalSpace,
               Text(
-                "Help us improve tenant experience",
+                AppLocalizations.of(context).moveOutReasonImproveExperience,
                 style: AppTextStyleSU.regular16(
                   AppColors.subTextColor,
                 ).copyWith(letterSpacing: 0.32),
@@ -135,7 +136,7 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
               CommonDropdown(
                 options: _reasons,
                 selectedValue: _selectedReason,
-                hintText: "Select",
+                hintText: AppLocalizations.of(context).moveOutReasonSelectHint,
                 height: 50.h,
                 spacer: true,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -151,7 +152,7 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
               if (_selectedReason == "Other") ...[
                 24.verticalSpace,
                 Text(
-                  "Write your reason to move out",
+                  AppLocalizations.of(context).moveOutReasonWriteReason,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                   ).copyWith(letterSpacing: 0.32),
@@ -163,7 +164,7 @@ class _MoveOutReasonViewState extends State<MoveOutReasonView> {
                   maxLines: 1,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                   decoration: InputDecoration(
-                    hintText: "Write here",
+                    hintText: AppLocalizations.of(context).moveOutReasonWriteHere,
                     hintStyle: AppTextStyleSU.regular16(AppColors.subTextColor),
                     contentPadding: EdgeInsets.symmetric(
                       horizontal: 16.w,

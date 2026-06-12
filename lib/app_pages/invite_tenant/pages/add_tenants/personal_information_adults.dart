@@ -15,6 +15,7 @@ import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/model/request_models/signup_model.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/models/reserve/add_occupant_request.dart';
@@ -263,7 +264,9 @@ class PersonalInformationAdultsView extends StatelessWidget {
       create: (_) => PersonalInformationAdultsCubit(),
       child: Scaffold(
         resizeToAvoidBottomInset: false,
-        appBar: CommonAppbar(title: "Personal Information"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).inviteTenantPersonalInformation,
+        ),
         body: PersonalInformationAdultsForm(
           isFromAddAdult: isFromAddAdult,
           hasNoIncome: hasNoIncome,
@@ -361,7 +364,7 @@ class _PersonalInformationAdultsFormState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Gender",
+                              AppLocalizations.of(context).inviteTenantGender,
                               style: AppTextStyleSU.regular16(
                                 AppColors.secondaryText,
                               ),
@@ -375,7 +378,9 @@ class _PersonalInformationAdultsFormState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Marital Status",
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantMaritalStatus,
                               style: AppTextStyleSU.regular16(
                                 AppColors.secondaryText,
                               ),
@@ -400,13 +405,13 @@ class _PersonalInformationAdultsFormState
                           },
                           keyboardType: TextInputType.emailAddress,
                           controller: emailController,
-                          labelText: "Email",
+                          labelText: AppLocalizations.of(context).email,
                           labelTextSize: 16.sp,
                         ),
                         24.verticalSpace,
                         // Mobile number
                         Text(
-                          "Mobile number",
+                          AppLocalizations.of(context).inviteTenantMobileNumber,
                           style: AppTextStyleSU.regular16(
                             AppColors.secondaryText,
                           ),
@@ -432,14 +437,18 @@ class _PersonalInformationAdultsFormState
                             onChanged: (value) {},
                             keyboardType: TextInputType.number,
                             controller: monthlyIncomeController,
-                            labelText: "Monthly income",
+                            labelText: AppLocalizations.of(
+                              context,
+                            ).inviteTenantMonthlyIncome,
                             labelTextSize: 16.sp,
                           ),
                         if (widget.isFromAddAdult && !widget.hasNoIncome)
                           4.verticalSpace,
                         if (widget.isFromAddAdult && !widget.hasNoIncome)
                           Text(
-                            "Gross income (before tax) CAD",
+                            AppLocalizations.of(
+                              context,
+                            ).inviteTenantGrossIncomeCad,
                             style: AppTextStyleSU.regular14(
                               AppColors.secondaryText,
                             ),
@@ -447,7 +456,7 @@ class _PersonalInformationAdultsFormState
                         if (!widget.isFromAddAdult && !widget.hasNoIncome)
                           // Credit Score
                           Text(
-                            "Credit score",
+                            AppLocalizations.of(context).inviteTenantCreditScore,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryText,
                             ),
@@ -456,7 +465,9 @@ class _PersonalInformationAdultsFormState
                           12.verticalSpace,
                         if (!widget.isFromAddAdult && !widget.hasNoIncome)
                           Text(
-                            "Select your current credit score",
+                            AppLocalizations.of(
+                              context,
+                            ).inviteTenantSelectCreditScore,
                             style: AppTextStyleSU.regular14(
                               AppColors.lightText,
                             ),
@@ -494,7 +505,9 @@ class _PersonalInformationAdultsFormState
                                     focusedErrorBorder: border,
                                   ),
                                   hint: Text(
-                                    'Select',
+                                    AppLocalizations.of(
+                                      context,
+                                    ).inviteTenantSelect,
                                     style: AppTextStyleSU.regular18(
                                       AppColors.lightText,
                                     ),
@@ -516,7 +529,9 @@ class _PersonalInformationAdultsFormState
                                           .toList(),
                                   validator: (value) {
                                     if (value == null && !creditcard) {
-                                      return 'Please select credit score or order credit report.';
+                                      return AppLocalizations.of(
+                                        context,
+                                      ).inviteTenantSelectCreditScoreOrOrder;
                                     }
                                     return null;
                                   },
@@ -605,7 +620,9 @@ class _PersonalInformationAdultsFormState
                                   Row(
                                     children: [
                                       Text(
-                                        "Credit report",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).inviteTenantCreditReport,
                                         style: AppTextStyleSU.regular18(
                                           AppColors.primaryText,
                                         ),
@@ -616,7 +633,9 @@ class _PersonalInformationAdultsFormState
                                       ? Row(
                                         children: [
                                           Text(
-                                            "Pending",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).inviteTenantPending,
                                             style: AppTextStyleSU.regular12(
                                               AppColors.lightText,
                                             ).copyWith(
@@ -668,7 +687,9 @@ class _PersonalInformationAdultsFormState
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  "Order Report",
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  ).inviteTenantOrderReport,
                                                   style:
                                                       AppTextStyleSU.semiBold14(
                                                         AppColors
@@ -732,8 +753,12 @@ class _PersonalInformationAdultsFormState
                           16.verticalSpace,
                           Text(
                             widget.isFromAddAdult
-                                ? "This occupant will receive a link to securely fill out their details. We'll notify you once the occupant completes their information."
-                                : "Unlock your full report today and discover where you stand—your report is 100% yours to use anytime.",
+                                ? AppLocalizations.of(
+                                  context,
+                                ).inviteTenantOccupantLinkInfo
+                                : AppLocalizations.of(
+                                  context,
+                                ).inviteTenantUnlockReportInfo,
                             style: AppTextStyleSU.regular16(
                               AppColors.lightText,
                               textHeight: 1.4,
@@ -776,7 +801,7 @@ class _PersonalInformationAdultsFormState
                     },
                     backgroundColor: AppColors.newPrimaryColor,
                     isDisabled: _isButtonEnable(state),
-                    text: 'Continue',
+                    text: AppLocalizations.of(context).continueButton,
                     isLoading: state.isLoading,
                     borderRadius: BorderRadius.circular(16.r),
                   ),
@@ -925,7 +950,7 @@ class _PersonalInformationAdultsFormState
         contentPadding: EdgeInsets.only(right: 12.w, top: 0.h),
       ),
       hint: Text(
-        'Select',
+        AppLocalizations.of(context).inviteTenantSelect,
         style: AppTextStyleSU.regular16(AppColors.lightText),
       ),
       items:
@@ -938,7 +963,11 @@ class _PersonalInformationAdultsFormState
       onChanged: (value) {
         context.read<PersonalInformationAdultsCubit>().onGenderChanged(value);
       },
-      validator: (value) => value == null ? 'Please select gender' : null,
+      validator:
+          (value) =>
+              value == null
+                  ? AppLocalizations.of(context).inviteTenantPleaseSelectGender
+                  : null,
       iconStyleData: const IconStyleData(
         icon: Icon(Icons.keyboard_arrow_down, color: AppColors.primaryColor),
         iconSize: 24,
@@ -993,7 +1022,7 @@ class _PersonalInformationAdultsFormState
         contentPadding: EdgeInsets.only(right: 12.w, top: 0.h),
       ),
       hint: Text(
-        'Select',
+        AppLocalizations.of(context).inviteTenantSelect,
         style: AppTextStyleSU.regular16(AppColors.lightText),
       ),
       items:
@@ -1019,7 +1048,12 @@ class _PersonalInformationAdultsFormState
         }).toList();
       },
       validator:
-          (value) => value == null ? 'Please select marital status' : null,
+          (value) =>
+              value == null
+                  ? AppLocalizations.of(
+                    context,
+                  ).inviteTenantPleaseSelectMaritalStatus
+                  : null,
       iconStyleData: const IconStyleData(
         icon: Icon(Icons.keyboard_arrow_down, color: AppColors.primaryColor),
         iconSize: 24,
@@ -1131,7 +1165,7 @@ class _PersonalInformationAdultsFormState
                           child: Padding(
                             padding: const EdgeInsets.only(top: 8.0),
                             child: Text(
-                              "Generating....!",
+                              AppLocalizations.of(context).inviteTenantGenerating,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
@@ -1174,24 +1208,37 @@ class _PersonalInformationAdultsFormState
                               textHeight: 1.25,
                             ),
                             children: [
-                              const TextSpan(text: "Your"),
                               TextSpan(
-                                text: " credit report",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantYour,
+                              ),
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantCreditReportSpan,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(
-                                text:
-                                    " is being generated. This may take a few moments. You can proceed, and once ready, it will be available in the ",
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantReportGeneratingSpan,
                               ),
                               TextSpan(
-                                text: '"My Details"',
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantMyDetailsSpan,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(text: ' page.'),
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantPageSpan,
+                              ),
                             ],
                           ),
                         ),
@@ -1210,7 +1257,7 @@ class _PersonalInformationAdultsFormState
                         AppCommonButton(
                           height: 50,
                           width: double.infinity,
-                          text: "Continue",
+                          text: AppLocalizations.of(context).continueButton,
                           onPressed: () {
                             setState(() {
                               creditcard = true;
@@ -1270,7 +1317,9 @@ class _PersonalInformationAdultsFormState
                           child: Padding(
                             padding: const EdgeInsets.only(top: 8.0),
                             child: Text(
-                              "Credit Report Pending",
+                              AppLocalizations.of(
+                                context,
+                              ).inviteTenantCreditReportPending,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
@@ -1313,26 +1362,36 @@ class _PersonalInformationAdultsFormState
                               textHeight: 1.25,
                             ),
                             children: [
-                              const TextSpan(text: "Your"),
                               TextSpan(
-                                text: " credit report",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantYour,
+                              ),
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantCreditReportSpan,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(
-                                text:
-                                    " is still Pending\nverification. It will be available in the",
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantReportPendingSpan,
                               ),
                               TextSpan(
-                                text: ' "My\nDetails"',
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantMyDetailsSpanPending,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                 ), // bold
                               ),
-                              const TextSpan(
-                                text:
-                                    ' section. You can continue with\nproperty reservation.',
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).inviteTenantReportPendingSectionSpan,
                               ),
                             ],
                           ),
@@ -1352,7 +1411,7 @@ class _PersonalInformationAdultsFormState
                         AppCommonButton(
                           height: 50,
                           width: double.infinity,
-                          text: "Continue",
+                          text: AppLocalizations.of(context).continueButton,
                           onPressed: () {
                             Navigator.of(context).pop();
                           },

@@ -7,6 +7,8 @@ import 'package:intl/intl.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/config/static_function.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/services/branch_service.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -19,6 +21,7 @@ class PropertyListWidget extends StatefulWidget {
   final GestureTapCallback? onCompareTap;
 
   final bool myProperty;
+  final String? propertyId;
   final double price;
   final String image;
   final String address;
@@ -46,6 +49,7 @@ class PropertyListWidget extends StatefulWidget {
     this.onHeartTap,
     this.onCompareTap,
     this.myProperty = false,
+    this.propertyId,
   });
 
   @override
@@ -152,9 +156,17 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
               child: GestureDetector(
                 onTap:
                     widget.onCompareTap ??
-                    () => SharePlus.instance.share(
-                      ShareParams(text: "http://google.com"),
-                    ),
+                    () async {
+                      final link = await BranchService.createPropertyLink(
+                        propertyId: widget.propertyId ?? '',
+                        title: widget.address,
+                        imageUrl: widget.image,
+                        price: widget.price.toStringAsFixed(0),
+                      );
+                      await SharePlus.instance.share(
+                        ShareParams(text: link),
+                      );
+                    },
                 child: overlayIcon(iconPath: ImagePath.propertyShareIcon),
               ),
             ),
@@ -271,7 +283,7 @@ class _PropertyListWidgetState extends State<PropertyListWidget> {
                   style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
                   children: [
                     TextSpan(
-                      text: "/month",
+                      text: AppLocalizations.of(context).commonPerMonthSuffix,
                       style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
                     ),
                   ],

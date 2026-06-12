@@ -6,6 +6,7 @@ import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload
 import 'package:revun/app_pages/wallet/request_funds/widgets/lacking_funds_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -166,12 +167,13 @@ class _RequestFundTransactionDetailsScreenState
         32.verticalSpace,
         if (payload.repayBy != null)
           _summaryRow(
-            label: 'Repay by',
+            label: AppLocalizations.of(context).requestFundDetailsRepayBy,
             value: _formatRepayDateTime(payload.repayBy!),
           ),
         if (_displayNote.isNotEmpty)
           _summaryRow(
-            label: '${requesterName.split(" ").first}’s note',
+            label:
+                '${requesterName.split(" ").first}${AppLocalizations.of(context).requestFundDetailsNoteSuffix}',
             valueWidget: Container(
               constraints: BoxConstraints(maxWidth: 189),
               padding: const EdgeInsets.only(left: 12),
@@ -204,7 +206,7 @@ class _RequestFundTransactionDetailsScreenState
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          'Transaction detail',
+          AppLocalizations.of(context).requestFundDetailsTransactionDetail,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         actions: [
@@ -261,7 +263,7 @@ class _RequestFundTransactionDetailsScreenState
           SizedBox(
             width: 240.w,
             child: Text(
-              'All payments are processed in Canadian dollars (CAD).',
+              AppLocalizations.of(context).requestFundDetailsPaymentsInCad,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
                 AppColors.subTextColor,
@@ -296,27 +298,29 @@ class _RequestFundTransactionDetailsScreenState
         Padding(
           padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
           child: Text(
-            'Summary',
+            AppLocalizations.of(context).requestFundDetailsSummary,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
         10.verticalSpace,
         _summaryAvatarRow(
-          label: 'Requested by',
+          label: AppLocalizations.of(context).requestFundDetailsRequestedBy,
           value: requesterName,
           avatarUrl: requesterAvatarUrl ?? ImagePath.profileImage2,
         ),
         _summaryAvatarRow(
-          label: 'Requested from',
+          label: AppLocalizations.of(context).requestFundDetailsRequestedFrom,
           value: payload.recipientName,
           avatarUrl: payload.recipientAvatarUrl ?? ImagePath.profileImage1,
         ),
         _summaryRow(
-          label: 'Reference ID',
+          label: AppLocalizations.of(context).requestFundDetailsReferenceId,
           valueWidget: GestureDetector(
             onTap: () async {
               await Clipboard.setData(ClipboardData(text: referenceId));
-              ShowAppMessage.showToast('Copied to clipboard');
+              ShowAppMessage.showToast(
+                AppLocalizations.of(context).requestFundDetailsCopiedToClipboard,
+              );
             },
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -337,7 +341,7 @@ class _RequestFundTransactionDetailsScreenState
         ),
         if (_displayNote.isNotEmpty)
           _summaryRow(
-            label: 'Your note',
+            label: AppLocalizations.of(context).requestFundDetailsYourNote,
             valueWidget: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisAlignment: MainAxisAlignment.end,
@@ -453,7 +457,7 @@ class _RequestFundTransactionDetailsScreenState
         Padding(
           padding: EdgeInsets.fromLTRB(16.w, 24.h, 16.w, 16.h),
           child: Text(
-            'Payment Timeline',
+            AppLocalizations.of(context).requestFundDetailsPaymentTimeline,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -609,42 +613,44 @@ class _RequestFundTransactionDetailsScreenState
   }
 
   String _statusLabel(RequestFundStatus s) {
+    final l = AppLocalizations.of(context);
     switch (s) {
       case RequestFundStatus.pending:
-        return 'Requested';
+        return l.requestFundDetailsStatusRequested;
       case RequestFundStatus.accepted:
-        return 'Accepted';
+        return l.requestFundDetailsStatusAccepted;
       case RequestFundStatus.paid:
-        return 'Completed';
+        return l.requestFundDetailsStatusCompleted;
       case RequestFundStatus.repaid:
-        return 'Repaid';
+        return l.requestFundDetailsStatusRepaid;
       case RequestFundStatus.declined:
-        return 'Declined';
+        return l.requestFundDetailsStatusDeclined;
       case RequestFundStatus.cancelled:
-        return 'Cancelled';
+        return l.requestFundDetailsStatusCancelled;
       case RequestFundStatus.inProcess:
-        return 'In process';
+        return l.requestFundDetailsStatusInProcess;
     }
   }
 
   String _timelineFooter(RequestFundStatus s) {
     if (s == RequestFundStatus.paid) {
-      return 'Funds are processed after payment completion and may take 1–3 business days to settle.';
+      return AppLocalizations.of(context).requestFundDetailsFooterProcessing;
     }
     if (s == RequestFundStatus.cancelled || s == RequestFundStatus.declined) {
       return 'This request has been ${_statusLabel(s).toLowerCase()} and will not be processed.';
     }
-    return 'Funds are processed after payment completion and may take 1–3 business days to settle.';
+    return AppLocalizations.of(context).requestFundDetailsFooterProcessing;
   }
 
   List<_TimelineStep> _stepsFor(RequestFundStatus s) {
+    final l = AppLocalizations.of(context);
     final time = _formatTime(payload.postedAt);
     final date = _formatDate(payload.postedAt);
     switch (s) {
       case RequestFundStatus.pending:
         return [
           _TimelineStep(
-            title: 'Requested',
+            title: l.requestFundDetailsStepRequested,
             icon: _editIcon,
             isCurrent: true,
             isActive: true,
@@ -652,13 +658,13 @@ class _RequestFundTransactionDetailsScreenState
             date: date,
           ),
           _TimelineStep(
-            title: 'In Process',
+            title: l.requestFundDetailsStepInProcess,
             icon: _clockIcon,
             isCurrent: false,
             isActive: false,
           ),
           _TimelineStep(
-            title: 'Completed',
+            title: l.requestFundDetailsStepCompleted,
             icon: _billIcon,
             isCurrent: false,
             isActive: false,
@@ -667,7 +673,7 @@ class _RequestFundTransactionDetailsScreenState
       case RequestFundStatus.accepted:
         return [
           _TimelineStep(
-            title: 'Requested',
+            title: l.requestFundDetailsStepRequested,
             icon: _editIcon,
             isCurrent: false,
             isActive: true,
@@ -675,13 +681,13 @@ class _RequestFundTransactionDetailsScreenState
             date: date,
           ),
           _TimelineStep(
-            title: 'In process',
+            title: l.requestFundDetailsStepInProcess,
             icon: _clockIcon,
             isCurrent: true,
             isActive: true,
           ),
           _TimelineStep(
-            title: 'Completed',
+            title: l.requestFundDetailsStepCompleted,
             icon: _billIcon,
             isCurrent: false,
             isActive: false,
@@ -690,7 +696,7 @@ class _RequestFundTransactionDetailsScreenState
       case RequestFundStatus.paid:
         return [
           _TimelineStep(
-            title: 'Requested',
+            title: l.requestFundDetailsStepRequested,
             icon: _editIcon,
             isCurrent: false,
             isActive: true,
@@ -698,13 +704,13 @@ class _RequestFundTransactionDetailsScreenState
             date: date,
           ),
           _TimelineStep(
-            title: 'In process',
+            title: l.requestFundDetailsStepInProcess,
             icon: _clockIcon,
             isCurrent: false,
             isActive: true,
           ),
           _TimelineStep(
-            title: 'Completed',
+            title: l.requestFundDetailsStepCompleted,
             icon: _billIcon,
             isCurrent: true,
             isActive: true,
@@ -715,7 +721,7 @@ class _RequestFundTransactionDetailsScreenState
       case RequestFundStatus.cancelled:
         return [
           _TimelineStep(
-            title: 'Requested',
+            title: l.requestFundDetailsStepRequested,
             icon: _editIcon,
             isCurrent: false,
             isActive: true,
@@ -732,7 +738,7 @@ class _RequestFundTransactionDetailsScreenState
       case RequestFundStatus.inProcess:
         return [
           _TimelineStep(
-            title: 'Requested',
+            title: l.requestFundDetailsStepRequested,
             icon: _editIcon,
             isCurrent: false,
             isActive: true,
@@ -740,13 +746,13 @@ class _RequestFundTransactionDetailsScreenState
             date: date,
           ),
           _TimelineStep(
-            title: 'In process',
+            title: l.requestFundDetailsStepInProcess,
             icon: _clockIcon,
             isCurrent: true,
             isActive: true,
           ),
           _TimelineStep(
-            title: 'Completed',
+            title: l.requestFundDetailsStepCompleted,
             icon: _billIcon,
             isCurrent: false,
             isActive: false,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -41,17 +42,17 @@ class AccountCreatedDialogWidget extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text("Your Account has been created successfully!",style: AppTextStyleSU.semiBold20(AppColors.primaryText,textHeight: 1.5),textAlign: TextAlign.center,),
+                  Text(AppLocalizations.of(context).authAccountCreatedSuccess,style: AppTextStyleSU.semiBold20(AppColors.primaryText,textHeight: 1.5),textAlign: TextAlign.center,),
                   20.verticalSpace,
                   Image.asset(ImagePath.splashImage, height: 110, width: 91,color: AppColors.primaryColor,),
                   16.verticalSpace,
-                  Text("Log in to Revun",style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
+                  Text(AppLocalizations.of(context).authLoginToRevun,style: AppTextStyleSU.semiBold24(AppColors.primaryText),),
                   24.verticalSpace,
                   AppCommonButton(
                     width: double.infinity,
                     height: 50.h,
                     fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
-                    text: "Log in now", onPressed: () {
+                    text: AppLocalizations.of(context).authLoginNow, onPressed: () {
                     // NavigationService.goBack;
                     // NavigationService.navigatePopUntil(AppRoutes.loginView);
                     NavigationService.navigateToReplacementAndRemove(AppRoutes.loginWithEmailView,untilRouteName: AppRoutes.loginView,argument: {
@@ -63,7 +64,7 @@ class AccountCreatedDialogWidget extends StatelessWidget {
                   GestureDetector(onTap: () {
                     NavigationService.navigatePopUntil(AppRoutes.loginView);
                     NavigationService.navigateTo(AppRoutes.bottomNavigationBarView);
-                  },child: Text("Skip",style: AppTextStyleSU.semiBold18(AppColors.primaryText),))
+                  },child: Text(AppLocalizations.of(context).skip,style: AppTextStyleSU.semiBold18(AppColors.primaryText),))
                 ],
               ),
             ),

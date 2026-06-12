@@ -14,6 +14,7 @@ import 'package:revun/app_pages/add_property/pages/terms_and_conditions/terms_an
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -201,7 +202,7 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Company detail",
+        title: AppLocalizations.of(context).addPropertyCompanyDetail,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Stack(
@@ -215,12 +216,15 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       24.verticalSpace,
-                      _buildLabel("Company Location"),
+                      _buildLabel(
+                        AppLocalizations.of(context).addPropertyCompanyLocation,
+                      ),
                       8.verticalSpace,
                       _buildSearchField(),
                       4.verticalSpace,
                       _buildHelperText(
-                        "Address registered on the company documents",
+                        AppLocalizations.of(context)
+                            .addPropertyCompanyAddressHelper,
                       ),
                       16.verticalSpace,
                       Expanded(child: _buildMap()),
@@ -395,7 +399,7 @@ class _CompanyLocationPageState extends State<CompanyLocationPage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: isEnabled ? _onNext : () {},
             isDisabled: !isEnabled,

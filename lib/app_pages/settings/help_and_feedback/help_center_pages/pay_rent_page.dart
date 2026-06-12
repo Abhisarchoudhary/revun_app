@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/autopay_setup_cancel_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -13,7 +14,7 @@ class PayRentPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -24,13 +25,13 @@ class PayRentPage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Stays & Maintenance > ",
+                    text: AppLocalizations.of(context).maintenanceBreadcrumbPrefix,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text: "How do I pay my rent online?",
+                    text: AppLocalizations.of(context).payRentTitle,
                     style: AppTextStyleSU.regular14(
                       AppColors.blueSegment,
                     ).copyWith(height: 1.4),
@@ -42,14 +43,14 @@ class PayRentPage extends StatelessWidget {
 
             // --- MAIN TITLE ---
             Text(
-              "How do I pay my rent online?",
+              AppLocalizations.of(context).payRentTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
 
             // --- INTRO PARAGRAPH ---
             Text(
-              "Paying rent on HomeSwipe is designed to be seamless. Follow the simple steps below.",
+              AppLocalizations.of(context).payRentIntroParagraph,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -57,108 +58,106 @@ class PayRentPage extends StatelessWidget {
             20.verticalSpace,
 
             // --- PRIMARY ACTION LINK ---
-            _buildActionLink("Go to My Finances"),
+            _buildActionLink(AppLocalizations.of(context).payRentGoToMyFinances),
             32.verticalSpace,
 
             // --- DIRECT WAY SECTION ---
             Text(
-              "The direct way to pay due",
+              AppLocalizations.of(context).payRentDirectWayTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Tap the "),
+            _buildNumberedStep(1, [
+              TextSpan(text: AppLocalizations.of(context).payRentStepTapProfilePrefix),
               TextSpan(
-                text: "Profile",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentProfile,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " icon in the bottom navigation bar."),
+              TextSpan(text: AppLocalizations.of(context).payRentStepTapProfileSuffix),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Select "),
+            _buildNumberedStep(2, [
+              TextSpan(text: AppLocalizations.of(context).payRentStepSelectPrefix),
               TextSpan(
-                text: "My Finances",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentMyFinances,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: "."),
+              TextSpan(text: AppLocalizations.of(context).payRentPeriod),
             ]),
             _buildNumberedStep(3, [
-              const TextSpan(text: "Find the pending dues and tap on the "),
+              TextSpan(text: AppLocalizations.of(context).payRentDirectStep3Prefix),
               TextSpan(
-                text: "Pay full",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentPayFull,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text:
-                    " button to pay for the rent or any dues. If you need financial help paying for the dues, you can find ",
+                text: AppLocalizations.of(context).payRentDirectStep3Middle,
               ),
               TextSpan(
-                text: "loan",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentLoan,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " options on the same page."),
+              TextSpan(text: AppLocalizations.of(context).payRentDirectStep3Suffix),
             ]),
             32.verticalSpace,
 
             // --- FINDING SPECIFIC ITEM SECTION ---
             Text(
-              "Finding specific item",
+              AppLocalizations.of(context).payRentFindingSpecificItem,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             20.verticalSpace,
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Tap the "),
+            _buildNumberedStep(1, [
+              TextSpan(text: AppLocalizations.of(context).payRentStepTapProfilePrefix),
               TextSpan(
-                text: "Profile",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentProfile,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " icon in the bottom navigation bar."),
+              TextSpan(text: AppLocalizations.of(context).payRentStepTapProfileSuffix),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Select "),
+            _buildNumberedStep(2, [
+              TextSpan(text: AppLocalizations.of(context).payRentStepSelectPrefix),
               TextSpan(
-                text: "My Finances",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentMyFinances,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: "."),
+              TextSpan(text: AppLocalizations.of(context).payRentPeriod),
             ]),
-            _buildNumberedStep(3, const [
-              TextSpan(text: "Switch to the "),
+            _buildNumberedStep(3, [
+              TextSpan(text: AppLocalizations.of(context).payRentFindStep3Prefix),
               TextSpan(
-                text: "My Stays",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentMyStays,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text: " tab where you can find all the items to pay against.",
+                text: AppLocalizations.of(context).payRentFindStep3Suffix,
               ),
             ]),
             _buildNumberedStep(4, [
-              const TextSpan(text: "Find the unpaid rent and tap on the "),
+              TextSpan(text: AppLocalizations.of(context).payRentFindStep4Prefix),
               TextSpan(
-                text: "Pay",
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-              const TextSpan(
-                text:
-                    " button to pay for the rent or any dues. If you need financial help paying for the dues, you can find ",
+                text: AppLocalizations.of(context).payRentPay,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text: "loan",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).payRentFindStep4Middle,
               ),
-              const TextSpan(text: " options on the same screen."),
+              TextSpan(
+                text: AppLocalizations.of(context).payRentLoan,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(text: AppLocalizations.of(context).payRentFindStep4Suffix),
             ]),
             const SizedBox(height: 32),
 
             // --- RELATED TOPICS ---
             Text(
-              "Related topics",
+              AppLocalizations.of(context).listPropertyRelatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
             ),
             20.verticalSpace,
-            _buildRelatedLink("How do I set up AutoPay?", () {
+            _buildRelatedLink(AppLocalizations.of(context).payRentRelatedAutoPay, () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -171,7 +170,7 @@ class PayRentPage extends StatelessWidget {
 
             // --- FOOTER SUPPORT SECTION ---
             Text(
-              "Did not find your answer? Write to us",
+              AppLocalizations.of(context).helpWriteToUs,
               style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
             ),
             23.verticalSpace,
@@ -183,7 +182,7 @@ class PayRentPage extends StatelessWidget {
             ),
             24.verticalSpace,
             Text(
-              "Could not find your answer?",
+              AppLocalizations.of(context).helpCouldNotFindAnswer,
               style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -206,7 +205,7 @@ class PayRentPage extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Raise a ticket",
+                  AppLocalizations.of(context).helpRaiseATicket,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                   ).copyWith(fontSize: 16),

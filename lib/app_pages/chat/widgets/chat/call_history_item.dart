@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/chat/model/call_log_entry.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 
 class CallHistoryItem extends StatelessWidget {
@@ -14,6 +15,7 @@ class CallHistoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final otherUser = call.otherParticipant;
     final isMissed = call.isMissed;
     final isRejected = call.isRejected;
@@ -29,7 +31,7 @@ class CallHistoryItem extends StatelessWidget {
         child: Row(
           children: [
             // Avatar with call type indicator
-            _buildAvatar(otherUser, isVideo),
+            _buildAvatar(l10n, otherUser, isVideo),
             SizedBox(width: 12.w),
 
             // Call info
@@ -39,7 +41,7 @@ class CallHistoryItem extends StatelessWidget {
                 children: [
                   // Name
                   Text(
-                    otherUser?.name ?? 'Unknown',
+                    otherUser?.name ?? l10n.chatCallUnknown,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
@@ -66,6 +68,7 @@ class CallHistoryItem extends StatelessWidget {
                       SizedBox(width: 6.w),
                       Text(
                         _getStatusText(
+                          l10n,
                           isMissed,
                           isRejected,
                           isOngoing,
@@ -116,7 +119,7 @@ class CallHistoryItem extends StatelessWidget {
 
             // Time
             Text(
-              _formatCallTime(call.createdAt),
+              _formatCallTime(l10n, call.createdAt),
               style: TextStyle(fontSize: 12.sp, color: AppColors.secondaryText),
             ),
           ],
@@ -125,8 +128,12 @@ class CallHistoryItem extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatar(CallLogParticipant? participant, bool isVideo) {
-    final name = participant?.name ?? 'Unknown';
+  Widget _buildAvatar(
+    AppLocalizations l10n,
+    CallLogParticipant? participant,
+    bool isVideo,
+  ) {
+    final name = participant?.name ?? l10n.chatCallUnknown;
     final imageUrl = participant?.image;
     final initials = getInitials(name);
 
@@ -208,6 +215,7 @@ class CallHistoryItem extends StatelessWidget {
   }
 
   String _getStatusText(
+    AppLocalizations l10n,
     bool isMissed,
     bool isRejected,
     bool isOngoing,
@@ -217,18 +225,18 @@ class CallHistoryItem extends StatelessWidget {
     // debugPrint(
     //   'isMissed: $isMissed, isRejected: $isRejected, isOngoing: $isOngoing, isCompleted: $isCompleted, isOutgoing: $isOutgoing',
     // );
-    if (isOngoing) return 'Ongoing';
-    if (isMissed) return 'Missed call';
-    if (isRejected) return 'Declined';
+    if (isOngoing) return l10n.chatCallOngoing;
+    if (isMissed) return l10n.chatCallMissed;
+    if (isRejected) return l10n.chatCallDeclined;
 
     if (call.isCompleted) {
       if (call.isVideo) {
-        return call.isOutgoing ? 'Video call' : 'Video call';
+        return call.isOutgoing ? l10n.chatCallVideo : l10n.chatCallVideo;
       }
-      return call.isOutgoing ? 'Voice call' : 'Voice call';
+      return call.isOutgoing ? l10n.chatCallVoice : l10n.chatCallVoice;
     }
 
-    return call.isOutgoing ? 'Outgoing' : 'Incoming';
+    return call.isOutgoing ? l10n.chatCallOutgoing : l10n.chatCallIncoming;
   }
 
   Color _getStatusColor(
@@ -245,7 +253,7 @@ class CallHistoryItem extends StatelessWidget {
     return AppColors.secondaryText;
   }
 
-  String _formatCallTime(DateTime date) {
+  String _formatCallTime(AppLocalizations l10n, DateTime date) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final callDate = DateTime(date.year, date.month, date.day);
@@ -256,7 +264,7 @@ class CallHistoryItem extends StatelessWidget {
       // Today - show time
       return DateFormat('h:mm a').format(date);
     } else if (diffDays == 1) {
-      return 'Yesterday';
+      return l10n.chatCallYesterday;
     } else if (diffDays < 7) {
       // This week - show day name
       return DateFormat('EEEE').format(date);

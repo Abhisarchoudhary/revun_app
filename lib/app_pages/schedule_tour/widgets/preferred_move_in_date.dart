@@ -551,10 +551,10 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: MyAccountTextField(
                 labelTextSize: 16,
-                labelText: "Select a date",
+                labelText: AppLocalizations.of(context).scheduleTourSelectADate,
                 labelSpace: 16.verticalSpace,
                 readOnly: true,
-                hintText: "Choose date",
+                hintText: AppLocalizations.of(context).scheduleTourChooseDate,
                 hasError:
                     state.moveInDateError != null &&
                     state.moveInDateError!.isError == true,
@@ -593,59 +593,8 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
                 return Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   child: AppCommonButtonContainer(
-                    onPressed: () async {
-                      // final isEnabled = context.read<ScheduleTourCubit>().isFormValid;
-                      final isEnabled = state.preferredMoveInDate != null;
-                      context.read<ScheduleTourCubit>().validateAndShowError();
-                      if (isEnabled) {
-                        try {
-                          // AppDialogLoader.show();
-                          AccountInfoResponse? data =
-                              await AccountDetailsService.getAccountInformation();
-                          if (data != null) {
-                            // AppDialogLoader.hide();
-
-                            if (data.data?.sourceOfIncome?.isNotEmpty == true) {
-                              context
-                                  .read<ScheduleTourCubit>()
-                                  .continueToNextStep3(false);
-                            } else {
-                              // AppDialogLoader.hide();
-                              bool? isShowSuccess =
-                                  await NavigationService.navigateTo(
-                                    AppRoutes.creditReportWidget,
-                                    arguments: {
-                                      "isRoommate": false,
-                                      "creditReportFor": "tours",
-                                    },
-                                  );
-                              if (isShowSuccess == true) {
-                                CreditGeneratingDialog.show(
-                                  context,
-                                  onDonePressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder:
-                                            (context) =>
-                                                const ScheduleSourceOfIncome(),
-                                      ),
-                                    );
-                                  },
-                                );
-                              }
-                            }
-                          }
-                        } finally {
-                          // AppDialogLoader.hide();
-                        }
-                      } else {
-                        ShowAppMessage.showToast(
-                          "Please select a move-in date.",
-                        );
-                      }
-                    },
-                    text: "Continue",
+                    onPressed: () => _proceedAfterMoveInDate(context),
+                    text: AppLocalizations.of(context).scheduleTourContinue,
                     backgroundColor: AppColors.newPrimaryColor,
                     isDisabled: !isEnabled,
                     borderRadius: BorderRadius.circular(16.r),
@@ -656,6 +605,79 @@ class _YourDetailsWidgetState extends State<YourDetailsWidget> {
           ],
         );
       },
+    );
+  }
+}
+
+/// Shared "Continue" action for the move-in date step. Invoked by the step's
+/// button, and also directly from the calendar step when the move-in page is
+/// skipped because a usable saved date already exists. Routes to step 4 when
+/// the user has a source of income on file, otherwise into the credit report
+/// flow.
+Future<void> _proceedAfterMoveInDate(BuildContext context) async {
+  final cubit = context.read<ScheduleTourCubit>();
+  cubit.validateAndShowError();
+  if (cubit.state.preferredMoveInDate == null) {
+    ShowAppMessage.showToast(
+      AppLocalizations.of(context).scheduleTourPleaseSelectMoveInDate,
+    );
+    return;
+  }
+
+  // Once the credit report has been generated or skipped on a previous tour,
+  // don't show it again — continue straight on.
+  final bool creditReportHandled = PreferencesManager.getBool(
+    PreferencesKeys.tourCreditReportHandled,
+  );
+
+  bool? isShowSuccess;
+  if (!creditReportHandled) {
+    if (!context.mounted) return;
+    isShowSuccess = await NavigationService.navigateTo(
+      AppRoutes.creditReportWidget,
+      arguments: {"isRoommate": false, "creditReportFor": "tours"},
+    );
+  }
+
+  final AccountInfoResponse? data =
+      await AccountDetailsService.getAccountInformation();
+  if (data == null) return;
+  final bool hasIncome = data.data?.sourceOfIncome?.isNotEmpty == true;
+
+  if (isShowSuccess == true && context.mounted) {
+    // Credit report generated this time — remember it so it isn't shown again.
+    await PreferencesManager.setBool(
+      PreferencesKeys.tourCreditReportHandled,
+      true,
+    );
+    CreditGeneratingDialog.show(
+      context,
+      onDonePressed: () {
+        ///if no income source added add it first before going to step 4
+        if (!hasIncome) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ScheduleSourceOfIncome(),
+            ),
+          );
+        }
+      },
+    );
+    if (hasIncome) {
+      cubit.continueToStep4();
+    }
+    return;
+  }
+
+  // Credit report was skipped, already handled before, or generation cancelled.
+  if (hasIncome) {
+    cubit.continueToStep4();
+  } else if (context.mounted) {
+    ///if no income source added add it first before going to step 4
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const ScheduleSourceOfIncome()),
     );
   }
 }

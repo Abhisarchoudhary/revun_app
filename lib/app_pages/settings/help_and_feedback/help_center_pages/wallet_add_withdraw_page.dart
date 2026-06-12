@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -10,112 +11,107 @@ class WalletAddWithdrawPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: l10n.walletWithdrawFaqsTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildBreadcrumb(
-              "Help center > Wallet & Payments > ",
-              "How do I add or withdraw money from my Wallet?",
+              l10n.walletWithdrawBreadcrumbPrefix,
+              l10n.walletWithdrawTitle,
             ),
             const SizedBox(height: 20),
             Text(
-              "How do I add or withdraw money from my Wallet?",
+              l10n.walletWithdrawTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             const SizedBox(height: 28),
             Text(
-              "To add money to Wallet",
+              l10n.walletWithdrawAddHeading,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Navigate to "),
+            _buildNumberedStep(1, [
+              TextSpan(text: l10n.walletWithdrawNavigateTo),
               TextSpan(
-                text: "My Finances.",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawMyFinancesBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Scroll down to the "),
+            _buildNumberedStep(2, [
+              TextSpan(text: l10n.walletWithdrawScrollDownTo),
               TextSpan(
-                text: "Wallet",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawWalletBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " section."),
+              TextSpan(text: l10n.walletWithdrawSectionSuffix),
             ]),
-            _buildNumberedStep(3, const [
-              TextSpan(text: "Tap on the "),
+            _buildNumberedStep(3, [
+              TextSpan(text: l10n.walletWithdrawTapOnThe),
               TextSpan(
-                text: "Add",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawAddBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " button to start adding money to wallet."),
+              TextSpan(text: l10n.walletWithdrawAddButtonSuffix),
             ]),
-            _buildNumberedStep(4, const [
-              TextSpan(
-                  text:
-                      "Enter the amount, choose payment method, and pay from your bank account to Wallet."),
+            _buildNumberedStep(4, [
+              TextSpan(text: l10n.walletWithdrawAddStep4),
             ]),
             const SizedBox(height: 20),
-            _buildActionLink("Go to My Finances"),
+            _buildActionLink(l10n.walletWithdrawGoToMyFinances),
             const SizedBox(height: 28),
             Text(
-              "To withdraw money from Wallet",
+              l10n.walletWithdrawWithdrawHeading,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Navigate to "),
+            _buildNumberedStep(1, [
+              TextSpan(text: l10n.walletWithdrawNavigateTo),
               TextSpan(
-                text: "My Finances.",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawMyFinancesBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Scroll down to the "),
+            _buildNumberedStep(2, [
+              TextSpan(text: l10n.walletWithdrawScrollDownTo),
               TextSpan(
-                text: "Wallet",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawWalletBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " section."),
+              TextSpan(text: l10n.walletWithdrawSectionSuffix),
             ]),
-            _buildNumberedStep(3, const [
-              TextSpan(text: "Tap on the "),
+            _buildNumberedStep(3, [
+              TextSpan(text: l10n.walletWithdrawTapOnThe),
               TextSpan(
-                text: "Withdraw",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawWithdrawBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " button to start withdrawing money from wallet."),
+              TextSpan(text: l10n.walletWithdrawWithdrawButtonSuffix),
             ]),
-            _buildNumberedStep(4, const [
-              TextSpan(
-                  text:
-                      "Enter the amount, and make sure that you have added your bank account details and uploaded the Direct Deposit Form (otherwise withdrawal cannot be processed)."),
+            _buildNumberedStep(4, [
+              TextSpan(text: l10n.walletWithdrawWithdrawStep4),
             ]),
-            _buildNumberedStep(5, const [
-              TextSpan(text: "Lastly, enter "),
+            _buildNumberedStep(5, [
+              TextSpan(text: l10n.walletWithdrawLastlyEnter),
               TextSpan(
-                text: "password",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: l10n.walletWithdrawPasswordBold,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(
-                  text:
-                      " for verification. Once successfully verified, you will get the refund in your bank account."),
+              TextSpan(text: l10n.walletWithdrawVerificationSuffix),
             ]),
             const SizedBox(height: 20),
-            _buildActionLink("Go to My Finances"),
+            _buildActionLink(l10n.walletWithdrawGoToMyFinances),
             const SizedBox(height: 40),
             Text(
-              "Related topics",
+              l10n.walletWithdrawRelatedTopics,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2)
                   .copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 16),
-            _buildRelatedLink("How do I set up or cancel AutoPay for my rent?"),
+            _buildRelatedLink(l10n.walletWithdrawAutopayRelatedLink),
             const SizedBox(height: 40),
             _buildFooterSupport(context),
             const SizedBox(height: 30),
@@ -204,11 +200,12 @@ class WalletAddWithdrawPage extends StatelessWidget {
   }
 
   Widget _buildFooterSupport(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          l10n.walletWithdrawWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -222,7 +219,7 @@ class WalletAddWithdrawPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          l10n.walletWithdrawCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -244,7 +241,7 @@ class WalletAddWithdrawPage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              l10n.walletWithdrawRaiseTicket,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor)
                   .copyWith(fontSize: 16),
             ),

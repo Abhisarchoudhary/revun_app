@@ -110,11 +110,11 @@ class CalendarWidget extends StatelessWidget {
             if (state.selectedDate != null)
               RichText(
                 text: TextSpan(
-                  text: "Choose Your Tour ",
+                  text: AppLocalizations.of(context).scheduleTourChooseYourTour,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Time",
+                      text: AppLocalizations.of(context).scheduleTourTimeWord,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -180,11 +180,11 @@ class CalendarWidget extends StatelessWidget {
             ),
             12.verticalSpace,
             AppCommonButtonContainer(
-              onPressed: () {
+              onPressed: () async {
                 if (state.selectedDate == null ||
                     state.selectedTimeSlot == null) {
                   ShowAppMessage.showToast(
-                    "Please select date and time.",
+                    AppLocalizations.of(context).scheduleTourSelectDateAndTime,
                     type: ToastType.error,
                   );
                 } else {
@@ -193,16 +193,20 @@ class CalendarWidget extends StatelessWidget {
                       useThreeStep,
                     );
                   } else {
-                    context.read<ScheduleTourCubit>().continueToNextStep2(
-                      context,
-                    );
+                    // Skips the move-in page when a usable saved date exists.
+                    final skip = await context
+                        .read<ScheduleTourCubit>()
+                        .continueToNextStep2(context);
+                    if (skip && context.mounted) {
+                      await _proceedAfterMoveInDate(context);
+                    }
                   }
                 }
               },
               backgroundColor: AppColors.newPrimaryColor,
               isDisabled:
                   state.selectedDate == null || state.selectedTimeSlot == null,
-              text: "Continue",
+              text: AppLocalizations.of(context).scheduleTourContinue,
               borderRadius: BorderRadius.circular(16.r),
             ),
           ],

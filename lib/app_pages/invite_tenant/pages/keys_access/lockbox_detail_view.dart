@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/keys_photos_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
@@ -20,7 +21,7 @@ class LockboxDetailView extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Lockbox Detail",
+          AppLocalizations.of(context).lockboxDetailTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -33,12 +34,12 @@ class LockboxDetailView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Lockbox Code",
+                    AppLocalizations.of(context).lockboxDetailCode,
                     style: AppTextStyleSU.semiBold20(_primary),
                   ),
                   10.verticalSpace,
                   Text(
-                    "Lockbox Number #13233",
+                    AppLocalizations.of(context).lockboxDetailNumber,
                     style: AppTextStyleSU.regular16(_subtext),
                   ),
                   16.verticalSpace,
@@ -86,7 +87,7 @@ class LockboxDetailView extends StatelessWidget {
                         ),
                         16.verticalSpace,
                         Text(
-                          "Enter code in order shown above. Do not\nshare this code with unauthorized parties.",
+                          AppLocalizations.of(context).lockboxDetailCodeNotice,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular14(
                             _subtext,
@@ -97,7 +98,7 @@ class LockboxDetailView extends StatelessWidget {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Lockbox Location",
+                    AppLocalizations.of(context).lockboxDetailLocation,
                     style: AppTextStyleSU.semiBold20(_primary),
                   ),
                   16.verticalSpace,
@@ -118,12 +119,16 @@ class LockboxDetailView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Building Entrance • East Side Wall",
+                              AppLocalizations.of(
+                                context,
+                              ).lockboxDetailLocationPlace,
                               style: AppTextStyleSU.regular16(_primary),
                             ),
                             4.verticalSpace,
                             Text(
-                              "234 Portland St, Mississauga, ON",
+                              AppLocalizations.of(
+                                context,
+                              ).lockboxDetailLocationAddress,
                               style: AppTextStyleSU.regular16(_subtext),
                             ),
                           ],
@@ -148,7 +153,7 @@ class LockboxDetailView extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              "Key and Lockbox Photos",
+                              AppLocalizations.of(context).lockboxDetailPhotos,
                               style: AppTextStyleSU.semiBold20(_primary),
                             ),
                           ),
@@ -230,7 +235,7 @@ class LockboxDetailView extends StatelessWidget {
                       behavior: HitTestBehavior.opaque,
                       child: Center(
                         child: Text(
-                          "Learn more",
+                          AppLocalizations.of(context).lockboxDetailLearnMore,
                           style: AppTextStyleSU.semiBold16(_blue),
                         ),
                       ),
@@ -248,7 +253,7 @@ class LockboxDetailView extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Text(
-                          "Order New Lockbox",
+                          AppLocalizations.of(context).lockboxDetailOrderNew,
                           style: AppTextStyleSU.semiBold16(Colors.white),
                         ),
                       ),

@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dar
 import 'package:revun/app_pages/my_stays/give_notice/forward_mail_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -73,12 +74,12 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Give Notice"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).noticeTermsGiveNotice),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
           child: AppCommonButton(
-            text: "Click to Sign",
+            text: AppLocalizations.of(context).noticeTermsClickToSign,
             backgroundColor: AppColors.newPrimaryColor,
             borderColor: AppColors.newPrimaryColor,
             width: double.infinity,
@@ -89,7 +90,7 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                 MaterialPageRoute(
                   builder:
                       (context) => SignatureScreen(
-                        submitText: "Submit",
+                        submitText: AppLocalizations.of(context).noticeTermsSubmit,
                         showSteps: false,
                         onSubmit: (String signature, String signatureType) {
                           if (!mounted) return;
@@ -129,7 +130,7 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                 24.verticalSpace,
                 RichText(
                   text: TextSpan(
-                    text: "Terms & Conditions for ",
+                    text: AppLocalizations.of(context).noticeTermsTitle,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
@@ -202,7 +203,9 @@ class _NoticeTermsViewState extends State<NoticeTermsView> {
                     color: Colors.white,
                     alignment: Alignment.center,
                     child: Text(
-                      isExpanded ? "Show Less" : "Show more",
+                      isExpanded
+                          ? AppLocalizations.of(context).noticeTermsShowLess
+                          : AppLocalizations.of(context).noticeTermsShowMore,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                   ),

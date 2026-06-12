@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -43,7 +44,7 @@ class RoommateLoadingDialog extends StatelessWidget {
                   const AppLoader(),
                   24.verticalSpace,
                   Text(
-                    message ?? "Please wait...",
+                    message ?? AppLocalizations.of(context).commonPleaseWait,
                     style: AppTextStyleSU.regular18(AppColors.primaryText),
                   ),
                 ],

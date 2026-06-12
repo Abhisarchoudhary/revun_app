@@ -12,6 +12,7 @@ import 'package:revun/app_pages/documents/pages/document_capture/document_captur
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -34,10 +35,9 @@ class _PayStubsPreviewPageViewState extends State<PayStubsPreviewPageView> {
       builder: (context) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want to delete this item?",
-          subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+          title: AppLocalizations.of(context).payStubsDeleteConfirmTitle,
+          subtitle: AppLocalizations.of(context).payStubsDeleteConfirmSubtitle,
+          btn2Text: AppLocalizations.of(context).payStubsReplace,
           btn2Click: () {
             Navigator.pop(context); // Close the dialog first
             context.read<DocumentsCubit>().onOkayClickOfPayStubsPreview(
@@ -57,7 +57,7 @@ class _PayStubsPreviewPageViewState extends State<PayStubsPreviewPageView> {
               ),
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).payStubsDelete,
           btn1Click: () {
             context.read<DocumentsCubit>().deletePayStubs(
               context,
@@ -75,7 +75,7 @@ class _PayStubsPreviewPageViewState extends State<PayStubsPreviewPageView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Pay Stubs",
+        title: AppLocalizations.of(context).payStubsTitle,
         leading: InkWell(
           onTap: () {
             context.read<DocumentsCubit>().onOkayClickOfPayStubsPreview(
@@ -189,7 +189,13 @@ class _PayStubsPreviewPageViewState extends State<PayStubsPreviewPageView> {
                               },
                               onDownload: () {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text('Under development')),
+                                  SnackBar(
+                                    content: Text(
+                                      AppLocalizations.of(
+                                        context,
+                                      ).payStubsUnderDevelopment,
+                                    ),
+                                  ),
                                 );
                                 // Handle download action
                               },
@@ -215,7 +221,7 @@ class _PayStubsPreviewPageViewState extends State<PayStubsPreviewPageView> {
                             .read<DocumentsCubit>()
                             .onOkayClickOfPayStubsPreview(context);
                       },
-                      text: "Done",
+                      text: AppLocalizations.of(context).done,
                       fontStyle: AppTextStyleSU.semiBold18(
                         AppColors.textWhiteColor,
                       ),

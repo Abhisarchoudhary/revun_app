@@ -7,6 +7,7 @@ import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/lodgeDi
 import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/logged_case_details.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/dispute/dispute_case_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -35,7 +36,9 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
     return BlocProvider.value(
       value: context.read<CreateDisputeCubit>(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Dispute case"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).disputeIntroAppBarTitle,
+        ),
         body: BlocConsumer<CreateDisputeCubit, CreateDisputeState>(
           listener: (context, state) {
             if (state.cases.isEmpty) {
@@ -73,12 +76,20 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
                           ).copyWith(height: 1.2),
                           children: [
                             TextSpan(
-                              text: 'Resolve disputes ',
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).disputeIntroHeadingHighlight,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.blueSegment,
                               ),
                             ),
-                            const TextSpan(text: 'with\nprofessional clarity'),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).disputeIntroHeadingRest,
+                            ),
                           ],
                         ),
                       ),
@@ -98,7 +109,7 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
                       ),
                       const SizedBox(height: 30),
                       Text(
-                        'Fair, Fast, Transparent',
+                        AppLocalizations.of(context).disputeIntroTagline,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.subTextColor2,
                         ),
@@ -109,7 +120,9 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
                         children: [
                           AnimatedCrossFade(
                             firstChild: Text(
-                              'Whether it\'s an unresolved maintenance issue, a security deposit discrepancy, or a lease violation, HomeSwipe is here to help you navigate the formal process.',
+                              AppLocalizations.of(
+                                context,
+                              ).disputeIntroDescriptionIntro,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                                 textHeight: 1.4,
@@ -121,7 +134,9 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Whether it\'s an unresolved maintenance issue, a security deposit discrepancy, or a lease violation, HomeSwipe is here to help you navigate the formal process.',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).disputeIntroDescriptionIntro,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                     textHeight: 1.4,
@@ -129,7 +144,9 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'Use this tool to lodge a formal dispute, organize your evidence, and prepare the necessary documentation for provincial regulatory bodies (like the LTB). We\'ll guide you step-by-step to ensure your case is compliant, professional, and ready for a fair resolution.',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).disputeIntroDescriptionDetail,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                     textHeight: 1.4,
@@ -157,8 +174,12 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
                                   },
                                   child: Text(
                                     _isDescriptionExpanded
-                                        ? 'Read less'
-                                        : 'Read more',
+                                        ? AppLocalizations.of(
+                                          context,
+                                        ).disputeIntroReadLess
+                                        : AppLocalizations.of(
+                                          context,
+                                        ).disputeIntroReadMore,
                                     textAlign: TextAlign.center,
                                     style: AppTextStyleSU.medium16(
                                       AppColors.primaryColor,
@@ -184,7 +205,7 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
           child: AppCommonButton(
             width: double.infinity,
             height: 50.h,
-            text: "Lodge a case",
+            text: AppLocalizations.of(context).disputeIntroLodgeCase,
             onPressed: () {
               Navigator.push(
                 context,
@@ -226,7 +247,7 @@ class _DisputeCaseScreenState extends State<DisputeCaseScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Your cases',
+          AppLocalizations.of(context).disputeIntroYourCases,
           style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
         ),
         const SizedBox(height: 12),
@@ -307,7 +328,8 @@ class _CaseCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    item.coreIssue ?? 'Dispute case',
+                    item.coreIssue ??
+                        AppLocalizations.of(context).disputeIntroDefaultCaseTitle,
                     style: AppTextStyleSU.regular18(AppColors.primaryColor),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,

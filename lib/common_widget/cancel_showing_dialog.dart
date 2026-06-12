@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -51,7 +52,7 @@ class CancelShowingDialog extends StatelessWidget {
                     children: [
                       20.horizontalSpace,
                       Text(
-                        "Reschedule instead?",
+                        AppLocalizations.of(context).commonRescheduleInstead,
                         textAlign: TextAlign.center,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.primaryText,
@@ -78,7 +79,9 @@ class CancelShowingDialog extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      "Would you like to reschedule this tour instead of canceling?",
+                      AppLocalizations.of(
+                        context,
+                      ).commonRescheduleTourInsteadOfCanceling,
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
@@ -91,7 +94,7 @@ class CancelShowingDialog extends StatelessWidget {
                     children: [
                       Expanded(
                         child: AppCommonTextButton(
-                          text: "Cancel Anyway",
+                          text: AppLocalizations.of(context).commonCancelAnyway,
                           onPressed: cancelAnywayTap,
                           fontStyle: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
@@ -104,7 +107,7 @@ class CancelShowingDialog extends StatelessWidget {
                             horizontal: 15.w,
                             vertical: 13.h,
                           ),
-                          text: "Reschedule Tour",
+                          text: AppLocalizations.of(context).commonRescheduleTour,
                           onPressed: rescheduleTap,
                           fontStyle: AppTextStyleSU.semiBold16(
                             AppColors.newPrimaryColor,

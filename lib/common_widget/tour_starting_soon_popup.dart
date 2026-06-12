@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -40,7 +41,7 @@ class TourStartingSoonPopup extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_buildHeader(), 16.verticalSpace, _buildContent()],
+            children: [_buildHeader(), 16.verticalSpace, _buildContent(context)],
           ),
         ),
       ),
@@ -69,7 +70,7 @@ class TourStartingSoonPopup extends StatelessWidget {
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -88,11 +89,11 @@ class TourStartingSoonPopup extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildTourType(),
+              _buildTourType(context),
               18.verticalSpace,
-              _buildRunningLateButton(),
+              _buildRunningLateButton(context),
               16.verticalSpace,
-              _buildOnTheWayButton(),
+              _buildOnTheWayButton(context),
             ],
           ),
         ),
@@ -100,7 +101,7 @@ class TourStartingSoonPopup extends StatelessWidget {
     );
   }
 
-  Widget _buildTourType() {
+  Widget _buildTourType(BuildContext context) {
     final isInPerson = tour.typeOfTour == 'in_person';
     return Row(
       children: [
@@ -111,14 +112,16 @@ class TourStartingSoonPopup extends StatelessWidget {
         ),
         8.horizontalSpace,
         Text(
-          isInPerson ? 'In Person Event' : 'Video Call',
+          isInPerson
+              ? AppLocalizations.of(context).commonInPersonEvent
+              : AppLocalizations.of(context).commonVideoCall,
           style: AppTextStyleSU.regular18(Colors.white),
         ),
       ],
     );
   }
 
-  Widget _buildRunningLateButton() {
+  Widget _buildRunningLateButton(BuildContext context) {
     return SizedBox(
       height: 36.h,
       child: OutlinedButton(
@@ -130,14 +133,14 @@ class TourStartingSoonPopup extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Running Late?',
+          AppLocalizations.of(context).commonRunningLate,
           style: AppTextStyleSU.bold16(Colors.white),
         ),
       ),
     );
   }
 
-  Widget _buildOnTheWayButton() {
+  Widget _buildOnTheWayButton(BuildContext context) {
     return SizedBox(
       height: 36.h,
       child: ElevatedButton(
@@ -149,7 +152,10 @@ class TourStartingSoonPopup extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.r),
           ),
         ),
-        child: Text('On The Way', style: AppTextStyleSU.bold16(Colors.white)),
+        child: Text(
+          AppLocalizations.of(context).commonOnTheWay,
+          style: AppTextStyleSU.bold16(Colors.white),
+        ),
       ),
     );
   }

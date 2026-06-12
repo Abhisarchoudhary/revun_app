@@ -2,6 +2,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/app_pages/pets/cubit/pets_cubit.dart';
 import 'package:revun/app_pages/pets/cubit/pets_state.dart';
@@ -66,7 +67,7 @@ class _PetsViewState extends State<PetsView> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
-        title: "Pets",
+        title: AppLocalizations.of(context).petsTitle,
         leading: InkWell(
           onTap: () {
             if (_showSecondPage) {
@@ -253,7 +254,7 @@ class _PetsViewState extends State<PetsView> {
                   children: [
                     24.verticalSpace,
                     Text(
-                      "Do you have a pet ?",
+                      AppLocalizations.of(context).petsDoYouHaveAPetQuestion,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     8.verticalSpace,
@@ -283,7 +284,7 @@ class _PetsViewState extends State<PetsView> {
                             focusedErrorBorder: border,
                           ),
                           hint: Text(
-                            'Select',
+                            AppLocalizations.of(context).petsSelectHint,
                             style: AppTextStyleSU.regular18(
                               AppColors.lightText,
                             ),
@@ -320,7 +321,9 @@ class _PetsViewState extends State<PetsView> {
                                   .toList(),
                           validator: (value) {
                             if (value == null) {
-                              return 'Please select whether you have pets.';
+                              return AppLocalizations.of(
+                                context,
+                              ).petsSelectWhetherYouHavePets;
                             }
                             return null;
                           },
@@ -367,7 +370,8 @@ class _PetsViewState extends State<PetsView> {
                               AppRoutes.petsPhotoView,
                             );
                           } else {
-                            Navigator.of(context).pop();
+                            // "No pets" — persist the selection before exiting.
+                            context.read<PetsCubit>().onNoPets(context);
                           }
                         } else {
                           context.read<PetsCubit>().checkFormValidation();
@@ -380,7 +384,7 @@ class _PetsViewState extends State<PetsView> {
                       text: "",
                       borderRadius: BorderRadius.circular(16.r),
                       child: Text(
-                        "Next",
+                        AppLocalizations.of(context).petsNextButton,
                         style: AppTextStyleSU.semiBold16(
                           context.read<PetsCubit>().isPetDetailsValid
                               ? AppColors.textWhiteColor

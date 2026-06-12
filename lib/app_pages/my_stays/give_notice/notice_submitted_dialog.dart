@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/my_stays/current_stay_view.dart';
 import 'package:revun/app_pages/my_stays/give_notice/choose_notice_type_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -39,13 +40,13 @@ class NoticeSubmittedDialog {
                 SizedBox(
                   width: 315.w,
                   child: Text(
-                    "Notice Submitted",
+                    AppLocalizations.of(context).noticeSubmittedTitle,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
                 ),
                 24.verticalSpace,
-                if (isN8) _buildN8Body(dateStr) else _buildN11Body(dateStr),
+                if (isN8) _buildN8Body(context, dateStr) else _buildN11Body(context, dateStr),
                 24.verticalSpace,
                 SizedBox(
                   width: double.infinity,
@@ -85,7 +86,7 @@ class NoticeSubmittedDialog {
                       );
                     },
                     child: Text(
-                      "Done",
+                      AppLocalizations.of(context).done,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.newPrimaryColor,
                       ),
@@ -100,7 +101,7 @@ class NoticeSubmittedDialog {
     );
   }
 
-  static Widget _buildN8Body(String dateStr) {
+  static Widget _buildN8Body(BuildContext context, String dateStr) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -110,9 +111,8 @@ class NoticeSubmittedDialog {
               AppColors.primaryText,
             ).copyWith(height: 20 / 16),
             children: [
-              const TextSpan(
-                text:
-                    "Your Form N8 has been sent to the property owner. Your official tenancy termination date is set for ",
+              TextSpan(
+                text: AppLocalizations.of(context).noticeSubmittedN9Intro,
               ),
               TextSpan(
                 text: dateStr,
@@ -126,7 +126,7 @@ class NoticeSubmittedDialog {
         ),
         16.verticalSpace,
         Text(
-          "You can review your notice details and move-out instructions anytime in Revun.",
+          AppLocalizations.of(context).noticeSubmittedN9Review,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
           ).copyWith(height: 20 / 16),
@@ -135,7 +135,7 @@ class NoticeSubmittedDialog {
     );
   }
 
-  static Widget _buildN11Body(String dateStr) {
+  static Widget _buildN11Body(BuildContext context, String dateStr) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -145,8 +145,8 @@ class NoticeSubmittedDialog {
               AppColors.primaryText,
             ).copyWith(height: 20 / 16),
             children: [
-              const TextSpan(
-                text: "Your Form N11 request for an early move-out on ",
+              TextSpan(
+                text: AppLocalizations.of(context).noticeSubmittedN11Intro,
               ),
               TextSpan(
                 text: dateStr,
@@ -154,7 +154,9 @@ class NoticeSubmittedDialog {
                   AppColors.primaryText,
                 ).copyWith(height: 20 / 16),
               ),
-              const TextSpan(text: ", has been submitted."),
+              TextSpan(
+                text: AppLocalizations.of(context).noticeSubmittedN11IntroEnd,
+              ),
             ],
           ),
         ),
@@ -165,24 +167,27 @@ class NoticeSubmittedDialog {
               AppColors.subTextColor,
             ).copyWith(height: 20 / 16),
             children: [
-              const TextSpan(text: "Note: This date is "),
               TextSpan(
-                text: "not finalized",
+                text: AppLocalizations.of(context).noticeSubmittedN11NotePrefix,
+              ),
+              TextSpan(
+                text: AppLocalizations.of(context).noticeSubmittedN11NotFinalized,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.subTextColor,
                 ).copyWith(height: 20 / 16),
               ),
-              const TextSpan(
-                text:
-                    " until the owner reviews and signs the agreement. We will ",
+              TextSpan(
+                text: AppLocalizations.of(context).noticeSubmittedN11NoteMiddle,
               ),
               TextSpan(
-                text: "notify",
+                text: AppLocalizations.of(context).noticeSubmittedN11Notify,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.subTextColor,
                 ).copyWith(height: 20 / 16),
               ),
-              const TextSpan(text: " you as soon as they respond."),
+              TextSpan(
+                text: AppLocalizations.of(context).noticeSubmittedN11NoteSuffix,
+              ),
             ],
           ),
         ),

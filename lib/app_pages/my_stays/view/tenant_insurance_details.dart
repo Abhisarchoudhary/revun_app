@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/view/insurance_payment_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -19,12 +20,12 @@ class TenantInsuranceDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Tenant's Insurance"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).myStaysTenantsInsurance),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.fromLTRB(16, 12, 16, 42),
         child: AppCommonButton(
           width: double.infinity,
-          text: "Proceed to Payment",
+          text: AppLocalizations.of(context).myStaysProceedToPayment,
           onPressed: () {
             Navigator.push(
               context,
@@ -42,7 +43,7 @@ class TenantInsuranceDetails extends StatelessWidget {
           children: [
             24.verticalSpace,
             Text(
-              "Summary",
+              AppLocalizations.of(context).myStaysSummary,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryText,
                 textHeight: 32 / 24,
@@ -54,7 +55,7 @@ class TenantInsuranceDetails extends StatelessWidget {
               child: Column(
                 children: [
                   _expandableHeader(
-                    title: "Property Details",
+                    title: AppLocalizations.of(context).myStaysPropertyDetails,
                     notifier: _propertyExpanded,
                   ),
                   ValueListenableBuilder<bool>(
@@ -65,13 +66,13 @@ class TenantInsuranceDetails extends StatelessWidget {
                         padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
                         child: Column(
                           children: [
-                            _detailRow("Property type", "Apartment"),
+                            _detailRow(AppLocalizations.of(context).myStaysPropertyType, AppLocalizations.of(context).myStaysApartment),
                             24.verticalSpace,
-                            _detailRow("Unit type", "2 Bedrooms"),
+                            _detailRow(AppLocalizations.of(context).myStaysUnitType, "2 Bedrooms"),
                             24.verticalSpace,
-                            _detailRow("Address", "123 King St W, Toronto"),
+                            _detailRow(AppLocalizations.of(context).myStaysAddress, "123 King St W, Toronto"),
                             24.verticalSpace,
-                            _detailRow("Province", "Ontario"),
+                            _detailRow(AppLocalizations.of(context).myStaysProvince, "Ontario"),
                             8.verticalSpace,
                           ],
                         ),
@@ -79,7 +80,7 @@ class TenantInsuranceDetails extends StatelessWidget {
                     },
                   ),
                   _expandableHeader(
-                    title: "Tenants Detail",
+                    title: AppLocalizations.of(context).myStaysTenantsDetail,
                     notifier: _tenantExpanded,
                   ),
                   ValueListenableBuilder<bool>(
@@ -90,15 +91,15 @@ class TenantInsuranceDetails extends StatelessWidget {
                         padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
                         child: Column(
                           children: [
-                            _detailRow("Policy holder name", "John Doe"),
+                            _detailRow(AppLocalizations.of(context).myStaysPolicyHolderName, "John Doe"),
                             24.verticalSpace,
-                            _detailRow("Number of tenants", "1"),
+                            _detailRow(AppLocalizations.of(context).myStaysNumberOfTenants, "1"),
                             24.verticalSpace,
-                            _detailRow("Tenant type", "Individual"),
+                            _detailRow(AppLocalizations.of(context).myStaysTenantType, AppLocalizations.of(context).myStaysIndividual),
                             24.verticalSpace,
-                            _detailRow("Employment status", "Employed"),
+                            _detailRow(AppLocalizations.of(context).myStaysEmploymentStatus, AppLocalizations.of(context).myStaysEmployed),
                             24.verticalSpace,
-                            _detailRow("Pets", "No"),
+                            _detailRow(AppLocalizations.of(context).myStaysPets, AppLocalizations.of(context).no),
                             8.verticalSpace,
                           ],
                         ),
@@ -114,7 +115,7 @@ class TenantInsuranceDetails extends StatelessWidget {
               child: Column(
                 children: [
                   _expandableHeader(
-                    title: "Insurance Details",
+                    title: AppLocalizations.of(context).myStaysInsuranceDetails,
                     notifier: _insuranceExpanded,
                   ),
                   ValueListenableBuilder<bool>(
@@ -125,13 +126,13 @@ class TenantInsuranceDetails extends StatelessWidget {
                         padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
                         child: Column(
                           children: [
-                            _detailRow("Property Coverage", "\$10k"),
+                            _detailRow(AppLocalizations.of(context).myStaysPropertyCoverage, "\$10k"),
                             24.verticalSpace,
-                            _detailRow("Bodily Injury Liability", "\$1M"),
+                            _detailRow(AppLocalizations.of(context).myStaysBodilyInjuryLiability, "\$1M"),
                             24.verticalSpace,
-                            _detailRow("Property Damage Liability", "\$100k"),
+                            _detailRow(AppLocalizations.of(context).myStaysPropertyDamageLiability, "\$100k"),
                             24.verticalSpace,
-                            _detailRow("Deductible", "\$500"),
+                            _detailRow(AppLocalizations.of(context).myStaysDeductible, "\$500"),
                             16.verticalSpace,
                             _editQuoteButton(context),
                             8.verticalSpace,
@@ -152,22 +153,22 @@ class TenantInsuranceDetails extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Monthly Price Breakdown",
+                      AppLocalizations.of(context).myStaysMonthlyPriceBreakdown,
                       style: AppTextStyleSU.semiBold18(
                         AppColors.primaryText,
                         textHeight: 40 / 18,
                       ),
                     ),
                     16.verticalSpace,
-                    _detailRow("Monthly Premium", "\$27.00"),
+                    _detailRow(AppLocalizations.of(context).myStaysMonthlyPremium, "\$27.00"),
                     24.verticalSpace,
-                    _detailRow("Tax (13% HST) ", "\$1.99"),
+                    _detailRow(AppLocalizations.of(context).myStaysTaxHst, "\$1.99"),
                     24.verticalSpace,
                     Row(
                       children: [
                         Expanded(
                           child: Text(
-                            "Total",
+                            AppLocalizations.of(context).myStaysTotal,
                             style: AppTextStyleSU.regular18(
                               AppColors.primaryText,
                               textHeight: 20 / 18,
@@ -297,7 +298,7 @@ class TenantInsuranceDetails extends StatelessWidget {
           ),
           4.horizontalSpace,
           Text(
-            "Edit quote",
+            AppLocalizations.of(context).myStaysEditQuote,
             style: AppTextStyleSU.regular16(
               AppColors.blueSegment,
               textHeight: 20 / 16,

@@ -8,6 +8,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -78,7 +79,6 @@ class _ToursViewState extends State<ToursView> {
   @override
   Widget build(BuildContext context) {
     return FeatureOnboardingOverlay(
-      bottomPadding: 120.h,
       preferencesKey: PreferencesKeys.toursOnboardingScreen,
       pages: _toursOnboardingPages(),
       child: Scaffold(
@@ -92,7 +92,7 @@ class _ToursViewState extends State<ToursView> {
                       if (_showFilter.value) return SizedBox.shrink();
                       return RichText(
                         text: TextSpan(
-                          text: "Tours   ",
+                          text: "${AppLocalizations.of(context).toursTitle}   ",
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -129,7 +129,7 @@ class _ToursViewState extends State<ToursView> {
                                       ),
                                       5.horizontalSpace,
                                       Text(
-                                        "Clear",
+                                        AppLocalizations.of(context).toursClear,
                                         style: AppTextStyleSU.regular18(
                                           AppColors.activeBorderColor,
                                         ),
@@ -152,7 +152,7 @@ class _ToursViewState extends State<ToursView> {
                                       ),
                                       5.horizontalSpace,
                                       Text(
-                                        "Apply",
+                                        AppLocalizations.of(context).toursApply,
                                         style: AppTextStyleSU.semiBold18(
                                           AppColors.primaryText,
                                         ),
@@ -262,7 +262,7 @@ class _ToursViewState extends State<ToursView> {
                             width: 20,
                           ),
                         ),
-                        hintText: "From",
+                        hintText: AppLocalizations.of(context).toursFrom,
                         hintStyle: AppTextStyleSU.regular18(
                           AppColors.subTextColor,
                         ),
@@ -327,7 +327,7 @@ class _ToursViewState extends State<ToursView> {
                             width: 20,
                           ),
                         ),
-                        hintText: "To",
+                        hintText: AppLocalizations.of(context).toursTo,
                         hintStyle: AppTextStyleSU.regular18(
                           AppColors.subTextColor,
                         ),
@@ -346,12 +346,17 @@ class _ToursViewState extends State<ToursView> {
   }
 
   Widget _tabBars() {
-    final tabs = [" All", " Scheduled", " Completed", " Declined"];
     final tabValues = [tours.length, 0, 0, 0];
 
     return ValueListenableBuilder<int>(
       valueListenable: _selectedIndex,
       builder: (context, value, _) {
+        final tabs = [
+          " ${AppLocalizations.of(context).toursTabAll}",
+          " ${AppLocalizations.of(context).toursTabScheduled}",
+          " ${AppLocalizations.of(context).toursTabCompleted}",
+          " ${AppLocalizations.of(context).toursTabDeclined}",
+        ];
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -571,7 +576,7 @@ class _ToursViewState extends State<ToursView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _menuItem(
-                      "Filter",
+                      AppLocalizations.of(context).toursMenuFilter,
                       ImagePath.filterIcon,
                       onTap: () {
                         _showFilter.value = true;
@@ -579,7 +584,7 @@ class _ToursViewState extends State<ToursView> {
                       },
                     ),
                     _menuItem(
-                      "Tour Settings",
+                      AppLocalizations.of(context).toursMenuTourSettings,
                       ImagePath.settingsIcon2,
                       onTap: () async {
                         Navigator.of(context).pop();

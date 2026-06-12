@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
 import 'package:revun/common_widget/app_textfield.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/text_field_storage.dart';
@@ -117,7 +118,7 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Price",
+                  AppLocalizations.of(context).roommatePrice,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 ),
                 16.verticalSpace,
@@ -151,7 +152,7 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Min ",
+                                text: AppLocalizations.of(context).roommateMin,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                 ),
@@ -235,7 +236,9 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text(
-                                          'Minimum price must be between \$1500 and \$9999',
+                                          AppLocalizations.of(
+                                            context,
+                                          ).roommateMinPriceRangeError,
                                           style: AppTextStyleSU.regular14(
                                             Colors.white,
                                           ),
@@ -255,7 +258,7 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
 
                     12.horizontalSpace,
                     Text(
-                      "to",
+                      AppLocalizations.of(context).roommatePriceTo,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                     12.horizontalSpace,
@@ -287,7 +290,7 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                text: "Max ",
+                                text: AppLocalizations.of(context).roommateMax,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                 ),
@@ -371,7 +374,9 @@ class _PriceSectionWidgetState extends State<PropertyPriceWidget> {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text(
-                                          'Maximum price must be between \$1500 and \$9999',
+                                          AppLocalizations.of(
+                                            context,
+                                          ).roommateMaxPriceRangeError,
                                           style: AppTextStyleSU.regular14(
                                             Colors.white,
                                           ),

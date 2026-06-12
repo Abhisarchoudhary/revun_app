@@ -7,6 +7,7 @@ import 'package:revun/api/api_service/maintenance_service.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.dart';
 import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -37,7 +38,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: "Schedule"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).maintenanceSchedule),
       body: BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
         builder: (context, state) {
           return SingleChildScrollView(
@@ -46,15 +47,15 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 24.verticalSpace,
-                _buildTitle(),
+                _buildTitle(context),
                 24.verticalSpace,
-                _buildDetailRows(state),
+                _buildDetailRows(context, state),
                 24.verticalSpace,
                 _buildPropertyImage(),
                 24.verticalSpace,
-                _buildLocationDetails(),
+                _buildLocationDetails(context),
                 24.verticalSpace,
-                _buildMeetingWith(),
+                _buildMeetingWith(context),
                 32.verticalSpace,
               ],
             ),
@@ -65,14 +66,14 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(BuildContext context) {
     return RichText(
       text: TextSpan(
-        text: "Review & Confirm Your ",
+        text: AppLocalizations.of(context).maintenanceReviewConfirmYourPrefix,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
         children: [
           TextSpan(
-            text: "Event",
+            text: AppLocalizations.of(context).maintenanceEvent,
             style: AppTextStyleSU.semiBold24(const Color(0xFF176FEB)),
           ),
         ],
@@ -80,17 +81,17 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRows(EventSchedulingState state) {
+  Widget _buildDetailRows(BuildContext context, EventSchedulingState state) {
     final selectedDate = state.selectedDateTime;
     final selectedTime = state.selectedTimeSlot;
     final dateText =
         selectedDate != null
             ? DateFormat('EEEE, MMMM d, y').format(selectedDate)
-            : "Select date";
+            : AppLocalizations.of(context).maintenanceSelectDate;
     final timeText =
         selectedTime != null
             ? "${DateFormat('h:mm a').format(selectedTime)} (Local time)"
-            : "Select time";
+            : AppLocalizations.of(context).maintenanceSelectTime;
     return Column(
       children: [
         _buildDetailRow(
@@ -100,7 +101,9 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
 <path d="M8.99989 9C10.8638 9 12.3749 7.48896 12.3749 5.625C12.3749 3.76104 10.8638 2.25 8.99989 2.25C7.13593 2.25 5.62489 3.76104 5.62489 5.625C5.62489 7.48896 7.13593 9 8.99989 9Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-          text: state.selectedConsultationType?.title ?? "Plumbing work order",
+          text:
+              state.selectedConsultationType?.title ??
+              AppLocalizations.of(context).maintenancePlumbingWorkOrder,
         ),
         12.verticalSpace,
         _buildDetailRow(
@@ -168,12 +171,12 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLocationDetails() {
+  Widget _buildLocationDetails(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Location Details:",
+          AppLocalizations.of(context).maintenanceLocationDetails,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -204,12 +207,12 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMeetingWith() {
+  Widget _buildMeetingWith(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Meeting With:",
+          AppLocalizations.of(context).maintenanceMeetingWith,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -245,7 +248,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
                 ),
                 4.verticalSpace,
                 Text(
-                  "Handy worker",
+                  AppLocalizations.of(context).maintenanceHandyWorker,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 ),
               ],
@@ -279,7 +282,7 @@ class MaintenanceScheduleReviewScreen extends StatelessWidget {
             ),
           ),
           child: Text(
-            "Confirm Event",
+            AppLocalizations.of(context).maintenanceConfirmEvent,
             style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
           ),
         ),

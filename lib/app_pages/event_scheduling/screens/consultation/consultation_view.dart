@@ -8,6 +8,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.da
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -32,7 +33,7 @@ class _State extends State<ConsultationView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Schedule Event",
+        titleText: AppLocalizations.of(context).eventSchedulingScheduleEventTitle,
         iconHeight: 40,
       ),
       body: Padding(
@@ -69,11 +70,13 @@ class _State extends State<ConsultationView> {
             16.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Pick a ",
+                text: AppLocalizations.of(context).eventSchedulingPickA,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "Consultation!",
+                    text: AppLocalizations.of(
+                      context,
+                    ).eventSchedulingConsultationHighlight,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment2),
                   ),
                 ],
@@ -101,7 +104,7 @@ class _State extends State<ConsultationView> {
             BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
               builder: (context, state) {
                 return AppCommonButtonContainer(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).eventSchedulingContinueButton,
                   onPressed: () {
                     context
                         .read<EventSchedulingCubit>()

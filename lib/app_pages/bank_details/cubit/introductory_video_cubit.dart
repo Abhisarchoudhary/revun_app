@@ -7,6 +7,7 @@ import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart
 import '../../../../api/api_service/account_details.dart';
 import '../../../../api/base_service.dart';
 import 'introductory_video_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:video_compress/video_compress.dart';
 
 class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
@@ -211,12 +212,19 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
 
   Future<File?> _compressVideo(File file) async {
     try {
+      // Don't kick off a second compression while one is already running —
+      // concurrent VideoCompress jobs can crash the native MediaCodec layer.
+      if (VideoCompress.isCompressing) {
+        log("Compression already in progress, uploading original file");
+        return file;
+      }
       final info = await VideoCompress.compressVideo(
         file.path,
         quality: VideoQuality.MediumQuality,
         deleteOrigin: false,
       );
-      return info?.file;
+      // Fall back to the original file if compression yields nothing.
+      return info?.file ?? file;
     } catch (e) {
       log("Compression error: $e");
       return file;
@@ -249,7 +257,8 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
           state.copyWith(
             isLoading: false,
             hasError: true,
-            errorMessage: "Failed to upload video. Please try again.",
+            errorMessage:
+                AppLocalizations.of(context).bankDetailsVideoUploadFailed,
           ),
         );
       }
@@ -259,7 +268,8 @@ class IntroductoryVideoCubit extends Cubit<IntroductoryVideoState> {
         state.copyWith(
           isLoading: false,
           hasError: true,
-          errorMessage: "An error occurred while uploading. Please try again.",
+          errorMessage:
+              AppLocalizations.of(context).bankDetailsVideoUploadError,
         ),
       );
     }

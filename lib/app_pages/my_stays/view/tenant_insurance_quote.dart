@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/view/insurance_information_screen.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_insurance_details.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -31,7 +32,7 @@ class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Tenant's Insurance",
+        title: AppLocalizations.of(context).tenantInsuranceTitle,
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 12.w),
@@ -79,7 +80,10 @@ class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
                           ),
                           children: [
                             TextSpan(
-                              text: " / month",
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).tenantInsurancePerMonth,
                               style: AppTextStyleSU.regular14(
                                 AppColors.primaryText,
                               ),
@@ -91,7 +95,7 @@ class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
                     Expanded(
                       flex: 2,
                       child: AppCommonButton(
-                        text: "Next",
+                        text: AppLocalizations.of(context).next,
                         onPressed: () {
                           Navigator.push(
                             context,
@@ -118,11 +122,12 @@ class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: RichText(
                 text: TextSpan(
-                  text: "Your Insurance ",
+                  text:
+                      AppLocalizations.of(context).tenantInsuranceYourInsurance,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Quote",
+                      text: AppLocalizations.of(context).tenantInsuranceQuote,
                       style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                     ),
                   ],
@@ -144,21 +149,30 @@ class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
                   children: [
                     RichText(
                       text: TextSpan(
-                        text: "Select your ",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).tenantInsuranceSelectYour,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                           textHeight: 20 / 16,
                         ),
                         children: [
                           TextSpan(
-                            text: "Personal Property Coverage",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).tenantInsurancePersonalPropertyCoverage,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.subTextColor,
                               textHeight: 20 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: " limit.",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).tenantInsuranceLimit,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                               textHeight: 20 / 16,
@@ -337,17 +351,27 @@ class _TenantInsuranceQuoteState extends State<TenantInsuranceQuote> {
                   textHeight: 20 / 14,
                 ),
                 children: [
-                  const TextSpan(text: "A standard "),
                   TextSpan(
-                    text: "\$500 deductible",
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceDeductibleStandard,
+                  ),
+                  TextSpan(
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceDeductibleAmount,
                     style: AppTextStyleSU.semiBold14(
                       AppColors.subTextColor,
                       textHeight: 20 / 14,
                     ),
                   ),
-                  const TextSpan(
+                  TextSpan(
                     text:
-                        " applies only to personal property claims.\nNo deductible for liability or medical claims.",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantInsuranceDeductibleApplies,
                   ),
                 ],
               ),

@@ -11,6 +11,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -162,15 +163,17 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
       return false;
     }
 
-    // Check if all required fields are filled and valid
-    bool firstNameValid = firstNameController.text.trim().isNotEmpty;
-    bool lastNameValid = lastNameController.text.trim().isNotEmpty;
-    bool emailValid =
-        emailController.text.trim().isNotEmpty && !state.showEmailError;
-    bool phoneValid =
-        phoneController.text.trim().isNotEmpty && !state.showPhoneError;
+    // First name is mandatory; at least one of email/phone is mandatory (not
+    // both). Last name is optional. Any provided contact must be valid.
+    final hasFirstName = firstNameController.text.trim().isNotEmpty;
+    final hasEmail = emailController.text.trim().isNotEmpty;
+    final hasPhone = phoneController.text.trim().isNotEmpty;
 
-    final isValid = firstNameValid && lastNameValid && emailValid && phoneValid;
+    final isValid =
+        hasFirstName &&
+        (hasEmail || hasPhone) &&
+        (!hasEmail || !state.showEmailError) &&
+        (!hasPhone || !state.showPhoneError);
 
     return isValid;
   }
@@ -223,7 +226,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(
-            title: "Current Residence",
+            title: AppLocalizations.of(context).currentResidenceTitle,
             leading: InkWell(
               onTap: () {
                 NavigationService.goBack();
@@ -268,8 +271,15 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   state.firstNameError!.isError,
                               controller: firstNameController,
                               focusNode: firstNameFocusNode,
-                              labelText: "Landlord first name",
-                              labelTextSize: 16.sp,
+                              // Figma label spec: Helvetica 400, 16px,
+                              // text-secondary (#6E7787). Use labelWidget so the
+                              // color matches the phone/email labels.
+                              labelWidget: Text(
+                                AppLocalizations.of(context).currentResidenceLandlordFirstName,
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.textSecondary,
+                                ),
+                              ),
                               textInputAction: TextInputAction.next,
                               onChanged: (value) {
                                 context
@@ -288,8 +298,14 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   state.lastNameError!.isError,
                               controller: lastNameController,
                               focusNode: lastNameFocusNode,
-                              labelText: "Landlord last name",
-                              labelTextSize: 16.sp,
+                              // Figma label spec: Helvetica 400, 16px,
+                              // text-secondary (#6E7787).
+                              labelWidget: Text(
+                                AppLocalizations.of(context).currentResidenceLandlordLastName,
+                                style: AppTextStyleSU.regular16(
+                                  AppColors.textSecondary,
+                                ),
+                              ),
                               textInputAction: TextInputAction.next,
                               onChanged: (value) {
                                 context
@@ -313,9 +329,9 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Landlord's phone number",
+                                    text: AppLocalizations.of(context).currentResidenceLandlordPhoneNumber,
                                     style: AppTextStyleSU.regular16(
-                                      AppColors.subTextColor2,
+                                      AppColors.textSecondary,
                                     ),
                                   ),
                                   TextSpan(
@@ -384,7 +400,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                     emailFocusNode.requestFocus();
                                   },
                                   decoration: InputDecoration(
-                                    hintText: '(XXX) XXX-XXXX',
+                                    hintText: AppLocalizations.of(context).currentResidencePhoneHint,
                                     hintStyle: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
@@ -421,9 +437,9 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                 text: TextSpan(
                                   children: [
                                     TextSpan(
-                                      text: "Landlord's email",
+                                      text: AppLocalizations.of(context).currentResidenceLandlordEmail,
                                       style: AppTextStyleSU.regular16(
-                                        AppColors.subTextColor2,
+                                        AppColors.textSecondary,
                                       ),
                                     ),
                                     TextSpan(
@@ -519,7 +535,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   state.isLoading
                                       ? LoadingIndicator()
                                       : Text(
-                                        'Save',
+                                        AppLocalizations.of(context).currentResidenceSave,
                                         style: AppTextStyleSU.semiBold18(
                                           _isFormValid(state)
                                               ? AppColors.textWhiteColor

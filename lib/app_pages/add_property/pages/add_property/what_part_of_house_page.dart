@@ -7,6 +7,7 @@ import 'package:revun/app_pages/add_property/pages/add_property/what_kind_of_pro
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -27,7 +28,9 @@ class _WhatPartOfHousePageState extends State<WhatPartOfHousePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Property"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -41,7 +44,7 @@ class _WhatPartOfHousePageState extends State<WhatPartOfHousePage> {
                       Padding(
                         padding: EdgeInsets.only(right: 30),
                         child: Text(
-                          "What part of the house are you listing?",
+                          AppLocalizations.of(context).addPropertyWhatPartOfHouse,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryColor,
                             textHeight: 32 / 24,
@@ -85,7 +88,7 @@ class _WhatPartOfHousePageState extends State<WhatPartOfHousePage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AppCommonButtonContainer(
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       onPressed: () {
                         context
                             .read<AddPropertyCubit>()

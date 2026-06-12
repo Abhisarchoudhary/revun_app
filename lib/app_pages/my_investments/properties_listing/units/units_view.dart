@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/multi_status_request_indicator.dart';
 import 'package:revun/app_pages/my_investments/properties_listing/units/unit_detail_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -44,7 +45,7 @@ class _UnitsViewState extends State<UnitsView> {
                     ),
                     8.horizontalSpace,
                     Text(
-                      "Units",
+                      AppLocalizations.of(context).unitsTitle,
                       style: AppTextStyleSU.regular20(AppColors.primaryText),
                     ),
                   ],
@@ -98,7 +99,7 @@ class _UnitsViewState extends State<UnitsView> {
               ],
             ),
           ),
-          label: "Occupied",
+          label: AppLocalizations.of(context).unitsOccupied,
         ),
       ),
       16.horizontalSpace,
@@ -108,14 +109,14 @@ class _UnitsViewState extends State<UnitsView> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             _buildPropertyTypeChip(
-              "Occupied",
+              AppLocalizations.of(context).unitsOccupied,
               occupiedUnits,
               isSelected: false,
               bgColor: AppColors.blueSegment,
             ),
             12.verticalSpace,
             _buildPropertyTypeChip(
-              "Vacant",
+              AppLocalizations.of(context).unitsVacant,
               vacantUnits,
               bgColor: AppColors.subTextColor,
             ),

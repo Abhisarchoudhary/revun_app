@@ -7,6 +7,7 @@ import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/schedule_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -68,7 +69,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Keys Access",
+          AppLocalizations.of(context).keyLocationKeysAccess,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -94,11 +95,15 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                             ),
                             children: [
                               TextSpan(
-                                text: "Please tell us the key ",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).keyLocationPleaseTellUsTheKey,
                                 style: TextStyle(color: _primary),
                               ),
                               TextSpan(
-                                text: "location",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).keyLocationLocation,
                                 style: TextStyle(color: _blue),
                               ),
                             ],
@@ -106,7 +111,9 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                         ),
                         16.verticalSpace,
                         Text(
-                          "Please select where the key is located for this property.",
+                          AppLocalizations.of(
+                            context,
+                          ).keyLocationSelectWhereKeyIsLocated,
                           style: AppTextStyleSU.regular16(
                             _subtext,
                           ).copyWith(height: 20 / 16),
@@ -119,7 +126,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
 <path d="M23.8461 11.0589C23.8443 11.8366 23.5338 12.5818 22.9827 13.1306C22.4316 13.6794 21.6852 13.9869 20.9074 13.9855C20.1297 13.9869 19.3832 13.6794 18.8321 13.1306C18.2811 12.5818 17.9705 11.8366 17.9688 11.0589C17.9694 10.6737 18.046 10.2924 18.1941 9.93673C18.3421 9.58111 18.5588 9.25814 18.8317 8.98625C19.1046 8.71436 19.4283 8.49887 19.7845 8.35211C20.1406 8.20534 20.5222 8.13016 20.9074 8.13086C21.2926 8.13016 21.6742 8.20534 22.0304 8.35211C22.3865 8.49887 22.7103 8.71436 22.9832 8.98625C23.256 9.25814 23.4727 9.58111 23.6208 9.93673C23.7688 10.2924 23.8454 10.6737 23.8461 11.0589Z" stroke="#001D3D" stroke-width="1.6"/>
 </svg>
 ''',
-                    label: "Keys location",
+                    label: AppLocalizations.of(context).keyLocationKeysLocation,
                     trailing: _locationDropdown(),
                   ),
                   if (widget.data.location == KeyLocation.lockbox) ...[
@@ -131,7 +138,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
 <path d="M15.9987 14.6654C16.7059 14.6654 17.3842 14.3844 17.8843 13.8843C18.3844 13.3842 18.6654 12.7059 18.6654 11.9987C18.6654 11.2915 18.3844 10.6132 17.8843 10.1131C17.3842 9.61298 16.7059 9.33203 15.9987 9.33203C15.2915 9.33203 14.6132 9.61298 14.1131 10.1131C13.613 10.6132 13.332 11.2915 13.332 11.9987C13.332 12.7059 13.613 13.3842 14.1131 13.8843C14.6132 14.3844 15.2915 14.6654 15.9987 14.6654ZM15.9987 14.6654V17.9987M15.9987 17.9987V19.9987C15.9987 20.3523 16.1392 20.6915 16.3892 20.9415C16.6393 21.1916 16.9784 21.332 17.332 21.332H18.6654M15.9987 17.9987H17.9987" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                      label: "Code",
+                      label: AppLocalizations.of(context).keyLocationCode,
                       trailing: _codeField(),
                     ),
                   ],
@@ -191,7 +198,8 @@ class _KeyLocationViewState extends State<KeyLocationView> {
           children: [
             Expanded(
               child: Text(
-                widget.data.location?.label ?? "Select",
+                widget.data.location?.label ??
+                    AppLocalizations.of(context).keyLocationSelect,
                 style: AppTextStyleSU.regular16(
                   widget.data.location == null ? _muted : _primary,
                 ),
@@ -227,7 +235,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
           isCollapsed: true,
           border: InputBorder.none,
           focusedBorder: InputBorder.none,
-          hintText: "Enter the code",
+          hintText: AppLocalizations.of(context).keyLocationEnterTheCode,
           hintStyle: AppTextStyleSU.regular16(_muted),
         ),
       ),
@@ -249,7 +257,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
             children: [
               16.verticalSpace,
               Text(
-                "Property keys location",
+                AppLocalizations.of(context).keyLocationPropertyKeysLocation,
                 style: AppTextStyleSU.semiBold18(_primary),
               ),
               16.verticalSpace,
@@ -289,7 +297,10 @@ class _KeyLocationViewState extends State<KeyLocationView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Need a lockbox?", style: AppTextStyleSU.semiBold20(_primary)),
+          Text(
+            AppLocalizations.of(context).keyLocationNeedALockbox,
+            style: AppTextStyleSU.semiBold20(_primary),
+          ),
           16.verticalSpace,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,13 +322,15 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                       _primary,
                     ).copyWith(height: 18 / 14),
                     children: [
-                      const TextSpan(
-                        text:
-                            "Order a lockbox to avoid waiting for a technician.\n",
+                      TextSpan(
+                        text: AppLocalizations.of(
+                          context,
+                        ).keyLocationOrderLockboxToAvoidWaiting,
                       ),
                       TextSpan(
-                        text:
-                            "Simply place the key inside, and we will retrieve it and return the original and duplicate keys to the lockbox.",
+                        text: AppLocalizations.of(
+                          context,
+                        ).keyLocationPlaceKeyInsideRetrieve,
                         style: AppTextStyleSU.regular14(
                           _subtext,
                         ).copyWith(height: 18 / 14),
@@ -346,7 +359,9 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Text(
-                widget.data.addLockboxToOrder ? "Added" : "Add to Order",
+                widget.data.addLockboxToOrder
+                    ? AppLocalizations.of(context).keyLocationAdded
+                    : AppLocalizations.of(context).keyLocationAddToOrder,
                 style: AppTextStyleSU.semiBold16(
                   widget.data.addLockboxToOrder ? Colors.white : _blue,
                 ),
@@ -629,7 +644,9 @@ class _KeyLocationViewState extends State<KeyLocationView> {
                 ),
                 26.verticalSpace,
                 Text(
-                  "Finding the best technician in your area...",
+                  AppLocalizations.of(
+                    context,
+                  ).keyLocationFindingBestTechnician,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.semiBold16(_primary),
                 ),
@@ -677,7 +694,7 @@ class _KeyLocationViewState extends State<KeyLocationView> {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Next",
+              AppLocalizations.of(context).next,
               style: AppTextStyleSU.semiBold18(enabled ? Colors.white : _muted),
             ),
           ),

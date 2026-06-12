@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -246,7 +247,7 @@ Support: [SUPPORT EMAIL] Company: [COMPANY LEGAL NAME] Address: [COMPANY ADDRESS
                 children: [
                   Center(
                     child: Text(
-                      'USER AGREEMENT & TERMS\nOF USE',
+                      AppLocalizations.of(context).walletAgreementTitle,
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.semiBold18(
                         AppColors.primaryText,
@@ -256,7 +257,7 @@ Support: [SUPPORT EMAIL] Company: [COMPANY LEGAL NAME] Address: [COMPANY ADDRESS
                   ),
                   16.verticalSpace,
                   Text(
-                    'Last updated: 21/02/2026',
+                    AppLocalizations.of(context).walletAgreementLastUpdated,
                     style: AppTextStyleSU.regular16(AppColors.secondaryText),
                   ),
                   16.verticalSpace,
@@ -301,7 +302,7 @@ Support: [SUPPORT EMAIL] Company: [COMPANY LEGAL NAME] Address: [COMPANY ADDRESS
                           ),
                           12.horizontalSpace,
                           Text(
-                            'I Agree',
+                            AppLocalizations.of(context).walletAgreementIAgree,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                             ),
@@ -317,7 +318,7 @@ Support: [SUPPORT EMAIL] Company: [COMPANY LEGAL NAME] Address: [COMPANY ADDRESS
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(false),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).cancel,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                           ),
@@ -329,7 +330,7 @@ Support: [SUPPORT EMAIL] Company: [COMPANY LEGAL NAME] Address: [COMPANY ADDRESS
                                 ? () => Navigator.of(context).pop(true)
                                 : null,
                         child: Text(
-                          'Proceed',
+                          AppLocalizations.of(context).walletAgreementProceed,
                           style: AppTextStyleSU.semiBold16(
                             _agreed
                                 ? AppColors.primaryText

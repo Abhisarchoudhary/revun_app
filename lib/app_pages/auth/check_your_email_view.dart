@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../common_widget/app_bar_common.dart';
 import '../../theme/app_colors.dart';
@@ -67,13 +68,13 @@ class _CheckYourEmailViewState extends State<CheckYourEmailView> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: 'Check your ',
+                          text: AppLocalizations.of(context).authCheckYour,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
                         ),
                         TextSpan(
-                          text: 'Email',
+                          text: AppLocalizations.of(context).authEmail,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ),
@@ -93,8 +94,7 @@ class _CheckYourEmailViewState extends State<CheckYourEmailView> {
                   24.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text:
-                          'We sent you an email with a link that will log you in at ',
+                      text: AppLocalizations.of(context).authMagicLinkSentPrefix,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                       ).copyWith(height: 1.25),
@@ -115,7 +115,7 @@ class _CheckYourEmailViewState extends State<CheckYourEmailView> {
                         width: double.infinity,
                         height: 50.h,
                         child: AppCommonButton(
-                          text: 'Open email',
+                          text: AppLocalizations.of(context).authOpenEmail,
                           fontStyle: AppTextStyleSU.semiBold18(
                             AppColors.textWhiteColor,
                           ),
@@ -144,11 +144,11 @@ class _CheckYourEmailViewState extends State<CheckYourEmailView> {
       barrierDismissible: false,
       barrierColor: Colors.black.withOpacity(0.4),
       builder: (dialogCtx) => AppCommonDialog(
-        title: 'Link expired',
+        title: AppLocalizations.of(context).authLinkExpiredTitle,
         titleStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
-        description: 'This link has expired',
-        primaryButtonText: 'Send new link',
-        bottomText: 'Close',
+        description: AppLocalizations.of(context).authLinkExpiredDescription,
+        primaryButtonText: AppLocalizations.of(context).authSendNewLink,
+        bottomText: AppLocalizations.of(context).authClose,
         isDivider: false,
         bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
         onPrimaryPressed: () async {

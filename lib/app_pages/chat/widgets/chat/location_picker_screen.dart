@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -82,7 +83,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       if (!serviceEnabled) {
         setState(() {
           _isLoading = false;
-          _errorMessage = 'Location services are disabled';
+          _errorMessage =
+              AppLocalizations.of(context).locationPickerServicesDisabled;
         });
         return;
       }
@@ -94,7 +96,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
         if (permission == LocationPermission.denied) {
           setState(() {
             _isLoading = false;
-            _errorMessage = 'Location permission denied';
+            _errorMessage =
+                AppLocalizations.of(context).locationPickerPermissionDenied;
           });
           return;
         }
@@ -103,7 +106,9 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       if (permission == LocationPermission.deniedForever) {
         setState(() {
           _isLoading = false;
-          _errorMessage = 'Location permissions are permanently denied';
+          _errorMessage = AppLocalizations.of(
+            context,
+          ).locationPickerPermissionPermanentlyDenied;
         });
         return;
       }
@@ -172,9 +177,13 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   void _sendLiveLocation() {
     final position = _selectedPosition;
     if (position == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Unable to get location')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).locationPickerUnableToGetLocation,
+          ),
+        ),
+      );
       return;
     }
 
@@ -191,9 +200,13 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   void _sendCurrentLocation() {
     final position = _selectedPosition;
     if (position == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Unable to get location')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).locationPickerUnableToGetLocation,
+          ),
+        ),
+      );
       return;
     }
 
@@ -345,7 +358,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                     SizedBox(height: 16.h),
                     ElevatedButton(
                       onPressed: _getCurrentLocation,
-                      child: const Text('Retry'),
+                      child: Text(AppLocalizations.of(context).retry),
                     ),
                   ],
                 ),
@@ -468,14 +481,15 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
               // Live location option
               _buildLocationOption(
                 icon: Icons.wifi_tethering,
-                title: 'Live location',
+                title: AppLocalizations.of(context).locationPickerLiveLocation,
                 onTap: _sendLiveLocation,
               ),
 
               // Current location option
               _buildLocationOption(
                 icon: Icons.location_on_outlined,
-                title: 'Current location',
+                title:
+                    AppLocalizations.of(context).locationPickerCurrentLocation,
                 onTap: _sendCurrentLocation,
               ),
 
@@ -520,9 +534,12 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Row(
         children: [
-          _buildTab('Upcoming Events', 0),
+          _buildTab(
+            AppLocalizations.of(context).locationPickerUpcomingEvents,
+            0,
+          ),
           SizedBox(width: 24.w),
-          _buildTab('My Properties', 1),
+          _buildTab(AppLocalizations.of(context).locationPickerMyProperties, 1),
         ],
       ),
     );
@@ -569,7 +586,9 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
             ),
             child: Center(
               child: Text(
-                _selectedTabIndex == 0 ? 'No upcoming events' : 'No properties',
+                _selectedTabIndex == 0
+                    ? AppLocalizations.of(context).locationPickerNoUpcomingEvents
+                    : AppLocalizations.of(context).locationPickerNoProperties,
                 style: AppTextStyleSU.regular14(AppColors.secondaryText),
               ),
             ),

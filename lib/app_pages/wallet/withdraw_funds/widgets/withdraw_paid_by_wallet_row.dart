@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -27,7 +28,10 @@ class WithdrawPaidByWalletRow extends StatelessWidget {
           ),
         ),
         8.horizontalSpace,
-        Text('Wallet', style: AppTextStyleSU.regular16(AppColors.primaryText)),
+        Text(
+          AppLocalizations.of(context).withdrawWallet,
+          style: AppTextStyleSU.regular16(AppColors.primaryText),
+        ),
       ],
     );
   }

@@ -12,6 +12,7 @@ import 'package:revun/app_pages/my_investments/offers/offer_information/people_p
 import 'package:revun/app_pages/my_investments/offers/t_and_c_pages/t_and_c_offer_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -68,7 +69,9 @@ class _OfferInformationState extends State<OfferInformation> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Offer Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).offerInformationTitle,
+      ),
       body: Stack(
         children: [
           Column(children: [_tabBars(), 32.verticalSpace, _body()]),
@@ -109,13 +112,20 @@ class _OfferInformationState extends State<OfferInformation> {
                                           onNextPressed: () {
                                             Navigator.of(context).push(
                                               TAndCOfferView.route(
-                                                "Offer to Lease",
-                                                submitText: "Next",
+                                                AppLocalizations.of(
+                                                  context,
+                                                ).offerInformationOfferToLease,
+                                                submitText:
+                                                    AppLocalizations.of(
+                                                      context,
+                                                    ).next,
                                                 then: MaterialPageRoute(
                                                   builder:
                                                       (ctx) => SignatureScreen(
                                                         submitText:
-                                                            "Send counter offer",
+                                                            AppLocalizations.of(
+                                                              context,
+                                                            ).offerInformationSendCounterOffer,
                                                         onSubmit:
                                                             (
                                                               String signature,
@@ -144,7 +154,9 @@ class _OfferInformationState extends State<OfferInformation> {
                                   ),
                                   alignment: Alignment.center,
                                   child: Text(
-                                    "Decline",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).offerInformationDecline,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.textWhiteColor,
                                     ),
@@ -158,15 +170,28 @@ class _OfferInformationState extends State<OfferInformation> {
                                 onTap: () {
                                   Navigator.of(context).push(
                                     TAndCOfferView.route(
-                                      "Offer to Lease",
-                                      submitText: "Agree",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).offerInformationOfferToLease,
+                                      submitText:
+                                          AppLocalizations.of(
+                                            context,
+                                          ).offerInformationAgree,
                                       then: TAndCOfferView.route(
-                                        "Lease Agreement",
-                                        submitText: "Agree",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).offerInformationLeaseAgreement,
+                                        submitText:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).offerInformationAgree,
                                         then: MaterialPageRoute(
                                           builder:
                                               (ctx) => SignatureScreen(
-                                                submitText: "Done",
+                                                submitText:
+                                                    AppLocalizations.of(
+                                                      context,
+                                                    ).done,
                                                 onSubmit: (String signature, String signatureType) {},
                                               ),
                                         ),
@@ -182,7 +207,9 @@ class _OfferInformationState extends State<OfferInformation> {
                                   ),
                                   alignment: Alignment.center,
                                   child: Text(
-                                    "Accept",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).offerInformationAccept,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.textWhiteColor,
                                     ),
@@ -205,7 +232,11 @@ class _OfferInformationState extends State<OfferInformation> {
   }
 
   Widget _tabBars() {
-    final tabs = [" Information ", " Documents ", " People & Pets "];
+    final tabs = [
+      " ${AppLocalizations.of(context).offerInformationTabInformation} ",
+      " ${AppLocalizations.of(context).offerInformationTabDocuments} ",
+      " ${AppLocalizations.of(context).offerInformationTabPeoplePets} ",
+    ];
 
     return ValueListenableBuilder<int>(
       valueListenable: _selectedIndex,

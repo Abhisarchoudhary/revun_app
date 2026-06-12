@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -14,7 +15,7 @@ class FeedbackListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Send feedback"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).feedbackSendFeedbackTitle),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Column(
@@ -22,14 +23,14 @@ class FeedbackListPage extends StatelessWidget {
           children: [
             // --- Header Section ---
             Text(
-              "We are working on your response",
+              AppLocalizations.of(context).feedbackWorkingOnResponse,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryColor,
               ).copyWith(height: 1.2),
             ),
             12.verticalSpace,
             Text(
-              "Every answer counts! We appreciate your efforts in answering our survey questions.",
+              AppLocalizations.of(context).feedbackEveryAnswerCounts,
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor2,
               ).copyWith(height: 1.4),
@@ -42,9 +43,9 @@ class FeedbackListPage extends StatelessWidget {
             _buildSurveyItem(
               iconPath: ImagePath.fallSurveyIcon,
               // Snowflake
-              title: "Winter Survey (2026)",
+              title: AppLocalizations.of(context).feedbackWinterSurvey2026,
               date: "11/01/2026",
-              metaText: "4 questions",
+              metaText: AppLocalizations.of(context).feedbackFourQuestions,
               isNew: true,
               showStartButton: true,
             ),
@@ -54,9 +55,9 @@ class FeedbackListPage extends StatelessWidget {
             _buildSurveyItem(
               iconPath: ImagePath.fallSurveyIcon,
               // Leaf
-              title: "Fall Survey (2025)",
+              title: AppLocalizations.of(context).feedbackFallSurvey2025,
               date: "02/11/2025",
-              statusText: "5/5 answered",
+              statusText: AppLocalizations.of(context).feedbackFiveOfFiveAnswered,
               statusColor: AppColors.verifyColor,
             ),
             24.verticalSpace,
@@ -65,9 +66,9 @@ class FeedbackListPage extends StatelessWidget {
             _buildSurveyItem(
               iconPath: ImagePath.fallSurveyIcon,
               // Leaf
-              title: "Early Fall Survey (2025)",
+              title: AppLocalizations.of(context).feedbackEarlyFallSurvey2025,
               date: "09/09/2025",
-              statusText: "0/5 answered",
+              statusText: AppLocalizations.of(context).feedbackZeroOfFiveAnswered,
               statusColor: AppColors.errorColor,
             ),
           ],

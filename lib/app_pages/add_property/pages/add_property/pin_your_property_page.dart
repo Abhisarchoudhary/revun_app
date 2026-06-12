@@ -13,6 +13,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -135,7 +136,9 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
             icon: BitmapDescriptor.bytes(markerIcon),
             position: newPosition,
             anchor: const Offset(0.5, 1.0),
-            infoWindow: const InfoWindow(title: "Selected Location"),
+            infoWindow: InfoWindow(
+              title: AppLocalizations.of(context).addPropertySelectedLocation,
+            ),
             draggable: true,
             onDragEnd: (LatLng newPos) async {
               debugPrint("Marker dragged to: $newPos");
@@ -279,7 +282,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: 'Add Property',
+        titleText: AppLocalizations.of(context).addPropertyTitle,
       ),
       body: BlocConsumer<AddPropertyCubit, AddPropertyState>(
         listenWhen: (previous, current) {
@@ -331,14 +334,17 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Let's pin your ",
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyLetsPinYourPrefix,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                             textHeight: 32 / 24,
                           ),
                         ),
                         TextSpan(
-                          text: "property",
+                          text: AppLocalizations.of(context).addPropertyProperty,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.blueSegment,
                             textHeight: 32 / 24,
@@ -349,7 +355,7 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                   ),
                   16.verticalSpace,
                   Text(
-                    "Your location",
+                    AppLocalizations.of(context).addPropertyYourLocation,
                     style: AppTextStyleSU.regular14(AppColors.lightText),
                   ),
                   4.verticalSpace,
@@ -436,7 +442,9 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                                 children: [
                                   16.verticalSpace,
                                   Text(
-                                    "Apt/Unit number",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).addPropertyAptUnitNumber,
                                     style: AppTextStyleSU.regular14(
                                       AppColors.lightText,
                                     ),
@@ -589,7 +597,10 @@ class _PinYourPropertyPageState extends State<PinYourPropertyPage> {
                           }
 
                           return AppCommonButtonContainer(
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text:
+                                widget.isEditMode
+                                    ? AppLocalizations.of(context).save
+                                    : AppLocalizations.of(context).next,
                             isDisabled: isDisabled(),
                             onPressed: () {
                               context.read<AddPropertyCubit>().onAddPropertySave(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -25,7 +26,7 @@ class MapViewToggle extends StatelessWidget {
         if (selectedView != MapType.none)
           _MapToggleButton(
             iconPath: ImagePath.threeDMapIcon,
-            label: '3D',
+            label: AppLocalizations.of(context).propertiesMapView3D,
             selected: selectedView == MapType.none,
             onTap: () => onChanged(MapType.none),
           ),
@@ -33,7 +34,7 @@ class MapViewToggle extends StatelessWidget {
         if (selectedView != MapType.normal)
           _MapToggleButton(
             iconPath: ImagePath.mapIcon,
-            label: 'Map',
+            label: AppLocalizations.of(context).propertiesMapViewMap,
             selected: selectedView == MapType.normal,
             onTap: () => onChanged(MapType.normal),
           ),
@@ -41,7 +42,7 @@ class MapViewToggle extends StatelessWidget {
         if (selectedView != MapType.satellite)
           _MapToggleButton(
             iconPath: ImagePath.satelliteMapIcon,
-            label: 'Satellite',
+            label: AppLocalizations.of(context).propertiesMapViewSatellite,
             selected: selectedView == MapType.satellite,
             onTap: () => onChanged(MapType.satellite),
           ),

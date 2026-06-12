@@ -8,6 +8,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.da
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -39,7 +40,7 @@ class _PickDateViewState extends State<PickDateView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Schedule",
+        titleText: AppLocalizations.of(context).eventSchedulingScheduleTitle,
         iconHeight: 40,
       ),
       body: BlocBuilder<EventSchedulingCubit, EventSchedulingState>(
@@ -78,11 +79,11 @@ class _PickDateViewState extends State<PickDateView> {
                 8.verticalSpace,
                 RichText(
                   text: TextSpan(
-                    text: "Ready? Pick a ",
+                    text: AppLocalizations.of(context).eventSchedulingReadyPickA,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
-                        text: "date!",
+                        text: AppLocalizations.of(context).eventSchedulingDateExclaim,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.blueSegment2,
                         ),
@@ -119,13 +120,13 @@ class _PickDateViewState extends State<PickDateView> {
                         ) {
                           final dayName =
                               [
-                                'Mon',
-                                'Tue',
-                                'Wed',
-                                'Thu',
-                                'Fri',
-                                'Sat',
-                                'Sun',
+                                AppLocalizations.of(context).eventSchedulingDayMon,
+                                AppLocalizations.of(context).eventSchedulingDayTue,
+                                AppLocalizations.of(context).eventSchedulingDayWed,
+                                AppLocalizations.of(context).eventSchedulingDayThu,
+                                AppLocalizations.of(context).eventSchedulingDayFri,
+                                AppLocalizations.of(context).eventSchedulingDaySat,
+                                AppLocalizations.of(context).eventSchedulingDaySun,
                               ][date.weekday - 1];
                           return InkResponse(
                             onTap: onTap,
@@ -188,17 +189,17 @@ class _PickDateViewState extends State<PickDateView> {
                 if (state.selectedDateTime != null)
                   RichText(
                     text: TextSpan(
-                      text: "Pick a ",
+                      text: AppLocalizations.of(context).eventSchedulingPickA,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "time",
+                          text: AppLocalizations.of(context).eventSchedulingTime,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.blueSegment,
                           ),
                         ),
                         TextSpan(
-                          text: " for your event.",
+                          text: AppLocalizations.of(context).eventSchedulingForYourEvent,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
@@ -253,7 +254,7 @@ class _PickDateViewState extends State<PickDateView> {
                 ),
                 // const Spacer(),
                 AppCommonButtonContainer(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).eventSchedulingContinue,
                   onPressed: () {
                     context
                         .read<EventSchedulingCubit>()

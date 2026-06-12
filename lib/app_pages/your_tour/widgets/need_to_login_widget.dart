@@ -2,6 +2,7 @@ part of '../your_tour_view.dart';
 
 class NeedToLoginWidget extends StatelessWidget {
   final String? description;
+
   const NeedToLoginWidget({super.key, this.description});
 
   @override
@@ -10,14 +11,10 @@ class NeedToLoginWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgIcon(
-            assetPath: ImagePath.logoIcon,
-            color: AppColors.primaryColor,
-            height: 110.h,
-          ),
+          SvgIcon(assetPath: ImagePath.logoIcon, height: 110.h),
           24.verticalSpace,
           Text(
-            "Log in to Revun",
+            AppLocalizations.of(context).tourLoginToRevunTitle,
             style: AppTextStyleSU.semiBold18(AppColors.textBlackColor),
           ),
           16.verticalSpace,
@@ -25,7 +22,7 @@ class NeedToLoginWidget extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 74.w),
             child: Text(
               description ??
-                  "You need to be logged in to see your scheduled tours and consultations.",
+                  AppLocalizations.of(context).tourLoginRequiredDescription,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
                 AppColors.lightText,
@@ -40,11 +37,11 @@ class NeedToLoginWidget extends StatelessWidget {
               onPressed: () {
                 NavigationService.navigateTo(AppRoutes.loginView);
               },
-              text: "Log in to continue",
+              text: AppLocalizations.of(context).tourLoginToContinueButton,
               borderRadius: BorderRadius.circular(16.r),
             ),
           ),
-          40.verticalSpace,
+          32.verticalSpace,
           RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
@@ -53,9 +50,11 @@ class NeedToLoginWidget extends StatelessWidget {
                 textHeight: 20 / 14,
               ),
               children: [
-                const TextSpan(text: "Don't have an account? "),
                 TextSpan(
-                  text: "Sign up",
+                  text: AppLocalizations.of(context).tourNoAccountPrompt,
+                ),
+                TextSpan(
+                  text: AppLocalizations.of(context).tourSignUpLink,
                   style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
                   recognizer:
                       TapGestureRecognizer()

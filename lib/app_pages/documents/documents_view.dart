@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,6 +25,7 @@ import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -48,12 +52,105 @@ class DocumentsView extends StatefulWidget {
 
 class _DocumentsViewState extends State<DocumentsView> {
   bool _isLoading = true;
-  bool _hasCreditReport = false;
+
+  /// SingleKey screening polling state.
+  Timer? _screeningPollTimer;
+  bool _screeningComplete = false;
+  String? _reportUrl;
+  String? _pdfReportUrl;
+
+  /// tenant_form_url of a PENDING screening (form not finished yet).
+  String? _pendingFormUrl;
+
+  static const _screeningPollInterval = Duration(seconds: 5);
 
   @override
   void initState() {
     super.initState();
     _initializeDocuments();
+    _checkScreeningStatus();
+  }
+
+  @override
+  void dispose() {
+    _screeningPollTimer?.cancel();
+    super.dispose();
+  }
+
+  /// After payment we continuously poll the screenings list until a COMPLETE
+  /// BACKGROUND_CHECK with an HTML report appears. Until then the screening is
+  /// treated as pending (tapping Credit Report shows the generating dialog);
+  /// once complete, tapping opens the report in a new page.
+  void _startScreeningPolling() {
+    _screeningPollTimer?.cancel();
+
+    _screeningPollTimer = Timer.periodic(
+      _screeningPollInterval,
+      (_) => _checkScreeningStatus(),
+    );
+  }
+
+  Future<void> _checkScreeningStatus() async {
+    print("Polling screenings list for status...");
+    final response = await SingleKeyService.getScreenings();
+    if (!mounted) return;
+
+    final completed = response?.completedWithReport;
+    if (completed != null) {
+      _screeningPollTimer?.cancel();
+      _screeningPollTimer = null;
+      setState(() {
+        _screeningComplete = true;
+        _reportUrl = completed.reportData?.htmlReportUrl;
+        _pdfReportUrl = completed.reportData?.reportUrl;
+        _pendingFormUrl = null;
+      });
+      return;
+    }
+
+    // Not complete yet — remember the pending screening's form url (if any)
+    // so the user can resume it from the Credit Report tab.
+    setState(() => _pendingFormUrl = response?.pendingWithForm?.tenantFormUrl);
+  }
+
+  /// Decides what the Credit Report tab does based on the current screening:
+  /// - COMPLETE  → open the report page.
+  /// - PENDING   → reopen the screening form (tenant_form_url) in a WebView,
+  ///               which auto-closes once the screening completes.
+  /// - otherwise → "report is generating" dialog.
+  Future<void> _openCreditReportOrPending() async {
+    final reportUrl = _reportUrl;
+    if (_screeningComplete && reportUrl != null && reportUrl.isNotEmpty) {
+      NavigationService.navigateTo(
+        AppRoutes.creditReportDetailPage,
+        arguments: {"htmlReportUrl": reportUrl, "reportUrl": _pdfReportUrl},
+      );
+      return;
+    }
+
+    final formUrl = _pendingFormUrl;
+    if (formUrl != null && formUrl.isNotEmpty) {
+      final completed = await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder:
+              (_) =>
+                  ScreeningWebViewPage(url: formUrl, pollForCompletion: true),
+        ),
+      );
+      if (!mounted) return;
+      // Form finished → refresh and open the report if it's ready.
+      if (completed == true) {
+        await _checkScreeningStatus();
+        if (mounted) _openCreditReportOrPending();
+      }
+      return;
+    }
+
+    CreditGeneratingDialog.show(
+      context,
+      showunderline: false,
+      onDonePressed: () {},
+    );
   }
 
   Future<void> _initializeDocuments() async {
@@ -72,7 +169,9 @@ class _DocumentsViewState extends State<DocumentsView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Documents Vault"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).documentsVaultTitle,
+        ),
         body: Center(child: AppLoader()),
       );
     }
@@ -80,7 +179,9 @@ class _DocumentsViewState extends State<DocumentsView> {
       preferencesKey: PreferencesKeys.documentsOnboardingSeen,
       pages: _documentsOnboardingPages(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Documents Vault"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).documentsVaultTitle,
+        ),
         body: BlocBuilder<DocumentsCubit, DocumentsState>(
           builder: (context, state) {
             // Calculate document counts
@@ -111,7 +212,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Personal",
+                          AppLocalizations.of(context).documentsPersonal,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
@@ -130,7 +231,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Government ID",
+                          title: AppLocalizations.of(context).documentsGovernmentId,
                           onTileTap: () {
                             showDownloadOption = true;
                             isGovernmentIdTileTapped = true;
@@ -153,7 +254,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Immigration",
+                          title: AppLocalizations.of(context).documentsImmigration,
                           onTileTap: () {
                             NavigationService.navigateTo(
                               AppRoutes.immigrationPage,
@@ -186,14 +287,19 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Credit Report",
+                          title: AppLocalizations.of(context).documentsCreditReport,
                           onTileTap: () async {
-                            if (_hasCreditReport) {
-                              NavigationService.navigateTo(
-                                AppRoutes.creditReportDetailPage,
-                              );
+                            // A screening already exists (from the init poll):
+                            // COMPLETE → open the report, PENDING → reopen the
+                            // screening form (tenant_form_url) in a WebView.
+                            if (_screeningComplete ||
+                                (_pendingFormUrl != null &&
+                                    _pendingFormUrl!.isNotEmpty)) {
+                              _openCreditReportOrPending();
                               return;
                             }
+                            // No screening yet → run the payment / screening
+                            // flow. Its form WebView auto-closes once complete.
                             final result = await NavigationService.navigateTo(
                               AppRoutes.creditReportWidget,
                               arguments: {
@@ -202,17 +308,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                               },
                             );
                             if (result == true && mounted) {
-                              setState(() => _hasCreditReport = true);
-                              CreditGeneratingDialog.show(
-                                showunderline: false,
-                                context,
-
-                                onDonePressed: () {
-                                  NavigationService.navigateTo(
-                                    AppRoutes.creditReportDetailPage,
-                                  );
-                                },
-                              );
+                              // After the form, poll until the report is ready
+                              // and show the current state.
+                              _checkScreeningStatus();
+                              _startScreeningPolling();
+                              _openCreditReportOrPending();
                             }
                           },
                           onIconTap: () {},
@@ -230,7 +330,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               incomeVerificationCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Income Verification Letter",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsIncomeVerificationLetter,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -270,7 +372,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               payStubsCount == 6
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Pay Stubs",
+                          title: AppLocalizations.of(context).documentsPayStubs,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -311,7 +413,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               vehicleCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Ownership of Vehicle",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsOwnershipOfVehicle,
                           onIconTap: () {
                             // Navigator.push(
                             //   context,
@@ -352,7 +456,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Bank Statements",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsBankStatements,
                           onTileTap: () {
                             // Navigator.push(
                             //   context,
@@ -392,7 +498,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Direct Deposit Form",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsDirectDepositForm,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -427,7 +535,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                           children: [
                             RichText(
                               text: TextSpan(
-                                text: "Corporate",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).documentsCorporate,
                                 style: AppTextStyleSU.semiBold24(
                                   AppColors.activeBorderColor,
                                 ),
@@ -560,13 +670,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                               AppColors.activeBorderColor,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: " Articles of Incorporation",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsArticlesOfIncorporation,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -581,9 +695,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -610,13 +726,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 1,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: " HST/Tax Number",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsHstTaxNumber,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -631,9 +751,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -660,13 +782,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 2,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: "Financial Statements",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsFinancialStatements,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -681,9 +807,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -710,14 +838,18 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 3,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: " Bank Statements",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsBankStatementsCorporate,
                           onIconTap: () {},
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color

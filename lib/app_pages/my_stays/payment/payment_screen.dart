@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/payment/payment_success_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -161,7 +162,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
       final selectedCount =
           _items.where((i) => i.selectable && i.selected).length;
       if (selectedCount <= 1) {
-        ShowAppMessage.showToast('You need at least one charge selected');
+        ShowAppMessage.showToast(
+          AppLocalizations.of(context).paymentAtLeastOneCharge,
+        );
         return;
       }
     }
@@ -230,7 +233,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Payment",
+          AppLocalizations.of(context).paymentTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -263,7 +266,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   keyboardOpen
                       ? MediaQuery.of(context).viewInsets.bottom + 60.h
                       : 108.h,
-              child: _toast("Amount updated"),
+              child: _toast(AppLocalizations.of(context).paymentAmountUpdated),
             ),
           if (keyboardOpen)
             Positioned(
@@ -328,7 +331,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               child: Text(
-                isEditing ? "Confirm" : "Edit Amount",
+                isEditing
+                    ? AppLocalizations.of(context).confirm
+                    : AppLocalizations.of(context).paymentEditAmount,
                 style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
               ),
             ),
@@ -415,7 +420,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   List<Widget> _multiHero() {
     return [
       Text(
-        "Total Due",
+        AppLocalizations.of(context).paymentTotalDue,
         style: AppTextStyleSU.semiBold18(AppColors.subTextColor),
       ),
       16.verticalSpace,
@@ -449,12 +454,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
-              "Summary",
+              AppLocalizations.of(context).paymentSummary,
               style: AppTextStyleSU.semiBold20(AppColors.primaryText),
             ),
           ),
           _summaryRow(
-            label: "Type",
+            label: AppLocalizations.of(context).paymentType,
             valueWidget: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -472,15 +477,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
               ],
             ),
           ),
-          _summaryRow(label: "Lease no.", value: widget.leaseNo),
           _summaryRow(
-            label: "Reference ID",
+            label: AppLocalizations.of(context).paymentLeaseNo,
+            value: widget.leaseNo,
+          ),
+          _summaryRow(
+            label: AppLocalizations.of(context).paymentReferenceId,
             valueWidget: GestureDetector(
               onTap: () async {
                 await Clipboard.setData(
                   ClipboardData(text: widget.referenceId),
                 );
-                ShowAppMessage.showToast("Copied to clipboard");
+                ShowAppMessage.showToast(
+                  AppLocalizations.of(context).paymentCopiedToClipboard,
+                );
               },
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -501,7 +511,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ),
           ),
           _summaryRow(
-            label: "Posted",
+            label: AppLocalizations.of(context).paymentPosted,
             value: _formatPostedDate(widget.postedAt),
           ),
         ],
@@ -569,13 +579,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
             child: Container(height: 1, color: AppColors.fieldBorderColor),
           ),
           _walletInlineRow(
-            "Total",
+            AppLocalizations.of(context).paymentTotal,
             _money(_selectedTotal),
             valueColor: AppColors.primaryText,
           ),
           if (_includeWallet)
             _walletInlineRow(
-              "Wallet balance",
+              AppLocalizations.of(context).paymentWalletBalance,
               "- ${_money(_walletApplied)}",
               valueColor: const Color(0xFF5EA500),
             ),
@@ -637,7 +647,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               child: Text(
-                "Edit Amount",
+                AppLocalizations.of(context).paymentEditAmount,
                 style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
               ),
             ),
@@ -704,8 +714,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 ),
                 6.horizontalSpace,
                 Tooltip(
-                  message:
-                      'HST (13%) is calculated automatically on the selected charges.',
+                  message: AppLocalizations.of(context).paymentHstTooltip,
                   triggerMode: TooltipTriggerMode.tap,
                   showDuration: const Duration(seconds: 3),
                   preferBelow: false,
@@ -809,7 +818,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 12.horizontalSpace,
                 Expanded(
                   child: Text(
-                    "Include Wallet balance",
+                    AppLocalizations.of(context).paymentIncludeWalletBalance,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ),
@@ -822,7 +831,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 4.w),
               child: Text(
-                "Your Wallet covers the whole amount",
+                AppLocalizations.of(context).paymentWalletCoversWholeAmount,
                 style: AppTextStyleSU.regular14(
                   AppColors.subTextColor,
                 ).copyWith(height: 19.6 / 14),

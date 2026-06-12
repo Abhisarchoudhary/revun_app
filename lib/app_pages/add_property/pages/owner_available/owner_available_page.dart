@@ -9,6 +9,7 @@ import 'package:revun/app_pages/add_property/pages/pick_date_time/pick_date_time
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -60,10 +61,10 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
     _doorCodeFocusNode.addListener(_updateKeyboardVisibility);
   }
 
-  String get _appBarTitle {
+  String _appBarTitle(BuildContext context) {
     return widget.assessmentType == AssessmentType.tenantPlacement
-        ? 'Tenant Placement'
-        : 'Property Assessment';
+        ? AppLocalizations.of(context).ownerAvailableTenantPlacement
+        : AppLocalizations.of(context).ownerAvailablePropertyAssessment;
   }
 
   bool get _isFormValid {
@@ -92,7 +93,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: _appBarTitle,
+        title: _appBarTitle(context),
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Stack(
@@ -146,15 +147,19 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
           textHeight: 1.2,
         ),
         children: [
-          const TextSpan(text: "Will the owner be present at the "),
           TextSpan(
-            text: "property",
+            text: AppLocalizations.of(context).ownerAvailableTitlePrefix,
+          ),
+          TextSpan(
+            text: AppLocalizations.of(context).ownerAvailableTitleHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5),
               textHeight: 1.2,
             ),
           ),
-          const TextSpan(text: "?"),
+          TextSpan(
+            text: AppLocalizations.of(context).ownerAvailableTitleSuffix,
+          ),
         ],
       ),
     );
@@ -174,7 +179,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
         child: DropdownButton2<bool>(
           isExpanded: true,
           hint: Text(
-            'Select',
+            AppLocalizations.of(context).ownerAvailableSelectHint,
             style: AppTextStyleSU.regular16(
               const Color(0xFF9AA2B0),
             ),
@@ -184,14 +189,14 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
             DropdownMenuItem<bool>(
               value: true,
               child: Text(
-                'Yes',
+                AppLocalizations.of(context).yes,
                 style: AppTextStyleSU.regular16(AppColors.primaryColor),
               ),
             ),
             DropdownMenuItem<bool>(
               value: false,
               child: Text(
-                'No',
+                AppLocalizations.of(context).no,
                 style: AppTextStyleSU.regular16(AppColors.primaryColor),
               ),
             ),
@@ -231,7 +236,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Property keys location",
+          AppLocalizations.of(context).ownerAvailableKeysLocationHeader,
           style: AppTextStyleSU.semiBold18(
             AppColors.primaryColor,
             textHeight: 1.0,
@@ -261,7 +266,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
         ),
         12.horizontalSpace,
         Text(
-          "Keys location",
+          AppLocalizations.of(context).ownerAvailableKeysLocationLabel,
           style: AppTextStyleSU.regular16(
             AppColors.primaryColor,
           ),
@@ -282,7 +287,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
             child: DropdownButton2<String>(
               isExpanded: true,
               hint: Text(
-                'Select',
+                AppLocalizations.of(context).ownerAvailableSelectHint,
                 style: AppTextStyleSU.regular14(
                   const Color(0xFF9AA2B0),
                 ),
@@ -341,7 +346,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
         ),
         12.horizontalSpace,
         Text(
-          "Door Code",
+          AppLocalizations.of(context).ownerAvailableDoorCodeLabel,
           style: AppTextStyleSU.regular16(
             AppColors.primaryColor,
           ),
@@ -385,7 +390,7 @@ class _OwnerAvailablePageState extends State<OwnerAvailablePage> {
         color: Colors.white,
       ),
       child: AppCommonButtonContainer(
-        text: "Save",
+        text: AppLocalizations.of(context).save,
         height: 50.h,
         onPressed: () {
           if (_isFormValid) {

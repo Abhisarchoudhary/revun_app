@@ -72,9 +72,10 @@ class CanadianIdUploadDialog extends StatelessWidget {
                       // Front Side
                       _buildDocumentSide(
                         context: context,
-                        title: "Front Side",
+                        title: AppLocalizations.of(context).documentsFrontSideTitle,
                         subtitle1: "Upload $title",
-                        subtitle2: "PDF, JPEG or PNG only",
+                        subtitle2:
+                            AppLocalizations.of(context).documentsPdfJpegPngOnly,
                         iconPath: ImagePath.identityCardIcon,
                         documentUrl: frontUrl,
                         documentSide: DocumentSide.front,
@@ -96,9 +97,10 @@ class CanadianIdUploadDialog extends StatelessWidget {
                       // Back Side
                       _buildDocumentSide(
                         context: context,
-                        title: "Back Side",
+                        title: AppLocalizations.of(context).documentsBackSideTitle,
                         subtitle1: "Upload $title",
-                        subtitle2: "PDF, JPEG or PNG only",
+                        subtitle2:
+                            AppLocalizations.of(context).documentsPdfJpegPngOnly,
                         iconPath: ImagePath.uploadBackIcon,
                         documentUrl: backUrl,
                         documentSide: DocumentSide.back,
@@ -156,7 +158,7 @@ class CanadianIdUploadDialog extends StatelessWidget {
                     ),
                   );
                 },
-                text: "Replace",
+                text: AppLocalizations.of(context).documentsReplace,
                 borderRadius: BorderRadius.circular(16.r),
                 backgroundColor:
                     hasDocument
@@ -193,7 +195,7 @@ class CanadianIdUploadDialog extends StatelessWidget {
                     _downloadDocument(context, documentUrl);
                   }
                 },
-                text: "Download",
+                text: AppLocalizations.of(context).documentsDownload,
                 borderRadius: BorderRadius.circular(16.r),
                 backgroundColor:
                     hasDocument
@@ -427,10 +429,10 @@ class CanadianIdUploadDialog extends StatelessWidget {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
+          title: AppLocalizations.of(context).documentsDeleteItemConfirmTitle,
           subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+              AppLocalizations.of(context).documentsDeleteItemConfirmSubtitle,
+          btn2Text: AppLocalizations.of(context).documentsReplace,
           btn2Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             Navigator.pop(context); // Close upload dialog
@@ -445,7 +447,7 @@ class CanadianIdUploadDialog extends StatelessWidget {
               ),
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).documentsDelete,
           btn1Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             context.read<DocumentsCubit>().deleteGovernmentId(
@@ -466,7 +468,7 @@ class CanadianIdUploadDialog extends StatelessWidget {
     ).showSnackBar(
       SnackBar(
         content: Text(
-          'This feature is under development',
+          AppLocalizations.of(context).documentsFeatureUnderDevelopment,
           style: TextStyle(color: Colors.white),
         ),
         backgroundColor: AppColors.blackColor,

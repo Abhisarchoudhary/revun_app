@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/my_investments/transactions/transactions_graph.dart';
 import 'package:revun/app_pages/my_stays/transaction.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -184,8 +185,10 @@ class _MyInvestmentsTabState extends State<MyInvestmentsTab> {
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
     final txDate = DateTime(date.year, date.month, date.day);
-    if (txDate == today) return 'Today';
-    if (txDate == yesterday) return 'Yesterday';
+    if (txDate == today) return AppLocalizations.of(context).myInvestmentsToday;
+    if (txDate == yesterday) {
+      return AppLocalizations.of(context).myInvestmentsYesterday;
+    }
     return DateFormat('d MMM y').format(date);
   }
 

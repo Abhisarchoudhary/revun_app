@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -23,7 +24,7 @@ class _RentManagePageState extends State<RentManagePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Listing purpose",
+        title: AppLocalizations.of(context).addPropertyListingPurpose,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -43,15 +44,18 @@ class _RentManagePageState extends State<RentManagePage> {
                     // Rent Option
                     _buildOptionCard(
                       index: 0,
-                      title: "Rent",
-                      subtitle: " – Find a tenant and sign a lease",
+                      title: AppLocalizations.of(context).addPropertyRent,
+                      subtitle:
+                          AppLocalizations.of(context).addPropertyRentSubtitle,
                     ),
                     16.verticalSpace,
                     // Manage Option
                     _buildOptionCard(
                       index: 1,
-                      title: "Manage",
-                      subtitle: " – Track residents & collect rent",
+                      title: AppLocalizations.of(context).addPropertyManage,
+                      subtitle: AppLocalizations.of(
+                        context,
+                      ).addPropertyManageSubtitle,
                     ),
                   ],
                 ),
@@ -67,7 +71,7 @@ class _RentManagePageState extends State<RentManagePage> {
   Widget _buildTitleSection() {
     // Figma: font-size: 24px, font-weight: 700, line-height: 32px, color: #001D3D
     return Text(
-      "Want to rent the unit today?",
+      AppLocalizations.of(context).addPropertyRentUnitTodayQuestion,
       style: AppTextStyleSU.semiBold24(
         AppColors.primaryColor, // #001D3D - all same color as per Figma
         textHeight: 1.2, // 120% as per Figma
@@ -78,7 +82,7 @@ class _RentManagePageState extends State<RentManagePage> {
   Widget _buildSubtitle() {
     // Figma: font-size: 16px, font-weight: 400, color: #99A1AF
     return Text(
-      "Select whether you want to rent or manage",
+      AppLocalizations.of(context).addPropertyRentOrManagePrompt,
       style: AppTextStyleSU.regular16(
         const Color(0xFF99A1AF),
         textHeight: 16 / 16,
@@ -197,7 +201,7 @@ class _RentManagePageState extends State<RentManagePage> {
           12.verticalSpace,
           // Save Button - CSS: height 50px, border-radius 16px
           AppCommonButtonContainer(
-            text: "Save",
+            text: AppLocalizations.of(context).save,
             height: 50.h,
             onPressed: () {
               if (isValid) {
@@ -214,8 +218,10 @@ class _RentManagePageState extends State<RentManagePage> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const WorkInProgressPage(
-                        title: 'Property Management',
+                      builder: (context) => WorkInProgressPage(
+                        title: AppLocalizations.of(
+                          context,
+                        ).addPropertyPropertyManagement,
                       ),
                     ),
                   );

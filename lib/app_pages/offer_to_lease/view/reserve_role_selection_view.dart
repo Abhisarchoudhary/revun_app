@@ -6,6 +6,7 @@ import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -47,7 +48,7 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Reserve",
+        titleText: AppLocalizations.of(context).reserveRoleAppBarTitle,
         iconHeight: 40,
       ),
       body: Column(
@@ -61,11 +62,13 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                 24.verticalSpace,
                 RichText(
                   text: TextSpan(
-                    text: "Reserve This ",
+                    text: AppLocalizations.of(context).reserveRoleTitlePrefix,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
-                        text: "Property",
+                        text: AppLocalizations.of(
+                          context,
+                        ).reserveRoleTitleProperty,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.newPrimaryColor,
                         ),
@@ -75,7 +78,7 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                 ),
                 16.verticalSpace,
                 Text(
-                  "Choose your role to continue with the correct reservation process.",
+                  AppLocalizations.of(context).reserveRoleSubtitle,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor),
                 ),
               ],
@@ -88,9 +91,11 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
               child: Column(
                 children: [
                   _RoleCard(
-                    title: "I'm a Tenant",
+                    title: AppLocalizations.of(context).reserveRoleTenantTitle,
                     image: "assets/images/im_tenant.png",
-                    description: "I'm reserving this property for myself.",
+                    description: AppLocalizations.of(
+                      context,
+                    ).reserveRoleTenantDescription,
                     isSelected: selectedRole == 'tenant',
                     onTap: () {
                       setState(() => selectedRole = 'tenant');
@@ -99,10 +104,11 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                   ),
                   16.verticalSpace,
                   _RoleCard(
-                    title: "I'm an Agent",
+                    title: AppLocalizations.of(context).reserveRoleAgentTitle,
                     image: "assets/images/im_agent.png",
-                    description:
-                        "I'm reserving this property on behalf of a tenant.",
+                    description: AppLocalizations.of(
+                      context,
+                    ).reserveRoleAgentDescription,
                     isSelected: selectedRole == 'agent',
                     onTap: () {
                       setState(() => selectedRole = 'agent');
@@ -124,7 +130,7 @@ class _ReserveRoleSelectionViewState extends State<ReserveRoleSelectionView> {
                   arguments: {'userRole': selectedRole},
                 );
               },
-              text: "Continue",
+              text: AppLocalizations.of(context).reserveRoleContinueButton,
               isDisabled: selectedRole == null,
               borderRadius: BorderRadius.circular(16.r),
               height: 50.h,

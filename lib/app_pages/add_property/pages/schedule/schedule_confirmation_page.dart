@@ -8,6 +8,7 @@ import 'package:revun/app_pages/add_property/pages/property_dashboard/property_d
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -37,7 +38,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Schedule",
+        title: AppLocalizations.of(context).addPropertyScheduleTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -50,15 +51,15 @@ class ScheduleConfirmationPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     24.verticalSpace,
-                    _buildTitle(),
+                    _buildTitle(context),
                     24.verticalSpace,
                     _buildInfoRows(),
                     24.verticalSpace,
                     _buildImageCard(),
                     24.verticalSpace,
-                    _buildMeetingDetails(),
+                    _buildMeetingDetails(context),
                     32.verticalSpace,
-                    _buildMeetingWith(),
+                    _buildMeetingWith(context),
                     24.verticalSpace,
                   ],
                 ),
@@ -71,20 +72,20 @@ class ScheduleConfirmationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(BuildContext context) {
     // CSS: "Almost done—just check!" with "check!" in blue
     return RichText(
       text: TextSpan(
         children: [
           TextSpan(
-            text: 'Almost done—just ',
+            text: AppLocalizations.of(context).addPropertyAlmostDonePrefix,
             style: AppTextStyleSU.semiBold24(
               AppColors.primaryColor,
               textHeight: 24 / 24,
             ),
           ),
           TextSpan(
-            text: 'check!',
+            text: AppLocalizations.of(context).addPropertyAlmostDoneCheck,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF005CE6),
               textHeight: 24 / 24,
@@ -184,13 +185,13 @@ class ScheduleConfirmationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildMeetingDetails() {
+  Widget _buildMeetingDetails(BuildContext context) {
     // CSS: "Meeting details:" bold 18px, then body text 16px
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Meeting details:',
+          AppLocalizations.of(context).addPropertyMeetingDetailsLabel,
           style: AppTextStyleSU.semiBold18(
             AppColors.primaryColor,
             textHeight: 18 / 18,
@@ -204,15 +205,23 @@ class ScheduleConfirmationPage extends StatelessWidget {
               textHeight: 20 / 16,
             ),
             children: [
-              const TextSpan(text: "We'll contact you through the "),
               TextSpan(
-                text: 'in-app chat',
+                text: AppLocalizations.of(
+                  context,
+                ).addPropertyContactThroughPrefix,
+              ),
+              TextSpan(
+                text: AppLocalizations.of(context).addPropertyInAppChat,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.primaryColor,
                   textHeight: 20 / 16,
                 ),
               ),
-              const TextSpan(text: ' at the scheduled time.'),
+              TextSpan(
+                text: AppLocalizations.of(
+                  context,
+                ).addPropertyAtScheduledTimeSuffix,
+              ),
             ],
           ),
         ),
@@ -220,13 +229,13 @@ class ScheduleConfirmationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildMeetingWith() {
+  Widget _buildMeetingWith(BuildContext context) {
     // CSS: "Meeting with:" bold 18px, avatar + name + role
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Meeting with:',
+          AppLocalizations.of(context).addPropertyMeetingWithLabel,
           style: AppTextStyleSU.semiBold18(
             AppColors.primaryColor,
             textHeight: 18 / 18,
@@ -281,7 +290,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
                 ),
                 6.verticalSpace,
                 Text(
-                  'Sales Specialist',
+                  AppLocalizations.of(context).addPropertySalesSpecialist,
                   style: AppTextStyleSU.regular14(
                     const Color(0xFF6A7282),
                     textHeight: 14 / 14,
@@ -304,7 +313,7 @@ class ScheduleConfirmationPage extends StatelessWidget {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Schedule",
+            text: AppLocalizations.of(context).addPropertyScheduleButton,
             height: 50.h,
             onPressed: () async {
               try {
@@ -320,8 +329,20 @@ class ScheduleConfirmationPage extends StatelessWidget {
                             initialIndex: 4,
                             pages: [
                               PropertiesView(),
-                              Center(child: Text("Page in under build...")),
-                              Center(child: Text("Page in under build...")),
+                              Center(
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyPageUnderBuild,
+                                ),
+                              ),
+                              Center(
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).addPropertyPageUnderBuild,
+                                ),
+                              ),
                               ChatView(),
                               PropertyDashboardPage(),
                             ],
@@ -338,7 +359,13 @@ class ScheduleConfirmationPage extends StatelessWidget {
                 log("Error scheduling property: $e");
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Failed to submit property.")),
+                    SnackBar(
+                      content: Text(
+                        AppLocalizations.of(
+                          context,
+                        ).addPropertySubmitFailed,
+                      ),
+                    ),
                   );
                 }
               }

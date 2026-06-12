@@ -15,6 +15,7 @@ import 'package:revun/app_pages/properties/widgets/nearby_list_widget.dart';
 import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -180,7 +181,7 @@ class _MyPropertiesMapViewState extends State<MyPropertiesMapView> {
                 child: TextField(
                   controller: _searchController,
                   decoration: InputDecoration(
-                    hintText: "Search Property",
+                    hintText: AppLocalizations.of(context).propertiesSearchProperty,
                     hintStyle: AppTextStyleSU.regular16(
                       AppColors.textWhiteColor,
                     ),

@@ -48,6 +48,12 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
   ScheduleTourCubit() : super(ScheduleTourState());
 
   void init(String propertyId) async {
+    // Reuse the move-in date saved on a previous visit, if any.
+    final String? savedMoveIn = PreferencesManager.getString(
+      PreferencesKeys.preferredMoveInDate,
+    );
+    final DateTime? savedMoveInDate =
+        savedMoveIn != null ? DateTime.tryParse(savedMoveIn) : null;
     emit(
       ScheduleTourState(
         propertyId: propertyId,
@@ -55,6 +61,7 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
         selectedTourType: null,
         selectedDate: null,
         selectedTimeSlot: null,
+        preferredMoveInDate: savedMoveInDate,
         availableCreditScores: creditScoreList,
         availableOccupations: occupationList,
         availableSourcesOfIncome: sourceOfIncomeOptions,
@@ -126,14 +133,27 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
     );
   }
 
-  void continueToNextStep2(BuildContext context) async {
+  // True when a previously saved move-in date can be reused as-is (present and
+  // not in the past), so the move-in date page can be skipped this time.
+  bool get shouldSkipMoveInDatePage {
+    final saved = state.preferredMoveInDate;
+    if (saved == null) return false;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    return !saved.isBefore(today);
+  }
+
+  /// Advances from the calendar step. Returns `true` when the move-in date page
+  /// should be skipped (a usable saved date exists) so the caller can proceed
+  /// past it directly; in that case the step is NOT advanced here.
+  Future<bool> continueToNextStep2(BuildContext context) async {
     if (token == null) {
       bool? result = await NavigationService.navigateTo(
         AppRoutes.loginView,
         arguments: {"isFromScheduleTour": true},
       );
       if (result == false) {
-        return;
+        return false;
       } else {
         showDialog(
           context: context,
@@ -173,7 +193,13 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
     //     Navigator.of(context).pop();
     //   }
     // }
+    // A usable saved move-in date means we don't render the move-in page; signal
+    // the caller to proceed past it without advancing to that step.
+    if (shouldSkipMoveInDatePage) {
+      return true;
+    }
     emit(state.copyWith(stepOfBooking: state.stepOfBooking + 1));
+    return false;
   }
 
   void validateAndShowError() {
@@ -312,7 +338,13 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
       emit(state.copyWith(stepOfBooking: 1));
       return;
     }
-    emit(state.copyWith(stepOfBooking: state.stepOfBooking - 1));
+    int target = state.stepOfBooking - 1;
+    // The move-in page (step 3) was skipped forward when a usable saved date
+    // exists, so going back from step 4 should skip it too.
+    if (target == 3 && shouldSkipMoveInDatePage) {
+      target = 2;
+    }
+    emit(state.copyWith(stepOfBooking: target));
   }
 
   void selectTimeSlot(AvailableTimeSlot? availableTimeSlot) {
@@ -375,6 +407,11 @@ class ScheduleTourCubit extends Cubit<ScheduleTourState> {
       },
     )*/ .then((selectedDate) {
       if (selectedDate != null) {
+        // Persist locally so it prefills on the next visit until changed.
+        PreferencesManager.setString(
+          PreferencesKeys.preferredMoveInDate,
+          selectedDate.toIso8601String(),
+        );
         emit(state.copyWith(preferredMoveInDate: selectedDate));
       }
     });

@@ -6,6 +6,7 @@ import 'package:circle_nav_bar/circle_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -132,7 +133,13 @@ class CustomBottomNavBar extends StatelessWidget {
                       ),
                       _profileNavIcon(isActive: true),
                     ],
-                    levels: ["Homes", "Services", "Tours", "Chat", "Profile"],
+                    levels: [
+                      AppLocalizations.of(context).commonNavHomes,
+                      AppLocalizations.of(context).commonNavServices,
+                      AppLocalizations.of(context).commonNavTours,
+                      AppLocalizations.of(context).commonNavChat,
+                      AppLocalizations.of(context).commonNavProfile,
+                    ],
                     inactiveIcons: [
                       SvgPicture.asset(ImagePath.homeBottomIcon),
                       SvgPicture.asset(ImagePath.homeServicesIcon),

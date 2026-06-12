@@ -33,6 +33,13 @@ class PreferencesKeys {
   static const String autoPayEnabled = 'autoPayEnabled';
 
   static const String preferredLanguage = 'preferredLanguage';
+
+  // Last move-in date chosen in Schedule Tour, persisted so it prefills next time.
+  static const String preferredMoveInDate = 'preferredMoveInDate';
+
+  // Set once the tour credit report has been generated or skipped, so the
+  // credit report screen isn't shown again on later tour scheduling.
+  static const String tourCreditReportHandled = 'tourCreditReportHandled';
 }
 
 class PreferencesManager {

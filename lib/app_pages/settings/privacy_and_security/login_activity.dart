@@ -6,6 +6,7 @@ import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activi
 import 'package:revun/app_pages/settings/privacy_and_security/cubit/login_activity_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/settings/session_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -70,7 +71,10 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(cubit.state.errorMessage ?? 'Logout failed'),
+          content: Text(
+            cubit.state.errorMessage ??
+                AppLocalizations.of(context).settingsLoginActivityLogoutFailed,
+          ),
           backgroundColor: Colors.red,
         ),
       );
@@ -80,7 +84,9 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Login activity"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).settingsLoginActivityTitle,
+      ),
       body: BlocConsumer<LoginActivityCubit, LoginActivityState>(
         listener: (context, state) {
           if (state.errorMessage != null) {
@@ -107,7 +113,10 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      state.errorMessage ?? 'Failed to load sessions',
+                      state.errorMessage ??
+                          AppLocalizations.of(
+                            context,
+                          ).settingsLoginActivityFailedToLoad,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                       textAlign: TextAlign.center,
                     ),
@@ -118,7 +127,7 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                               context
                                   .read<LoginActivityCubit>()
                                   .fetchSessions(),
-                      child: const Text('Retry'),
+                      child: Text(AppLocalizations.of(context).retry),
                     ),
                   ],
                 ),
@@ -140,12 +149,14 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                 children: [
                   18.verticalSpace,
                   Text(
-                    'Login activity',
+                    AppLocalizations.of(context).settingsLoginActivityTitle,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                   ),
                   18.verticalSpace,
                   Text(
-                    "You've logged on this device within the last 30 days. You might see multiple logins.",
+                    AppLocalizations.of(
+                      context,
+                    ).settingsLoginActivityDescription,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.4),
@@ -165,7 +176,9 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                           () =>
                               showLogoutDialog2(context, _onLogoutAllConfirmed),
                       child: Text(
-                        'Log out of all devices',
+                        AppLocalizations.of(
+                          context,
+                        ).settingsLoginActivityLogoutAllDevices,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.subTextColor2,
                         ),
@@ -185,7 +198,8 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
     final deviceName =
         session.deviceName?.isNotEmpty == true
             ? session.deviceName!
-            : (session.deviceType ?? 'Unknown device');
+            : (session.deviceType ??
+                AppLocalizations.of(context).settingsLoginActivityUnknownDevice);
     final lastLogin = _formatLastLogin(session);
     final location =
         session.location?.isNotEmpty == true ? session.location! : '—';
@@ -237,7 +251,9 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                       if (session.isCurrent == true) ...[
                         SizedBox(width: 8.w),
                         Text(
-                          '(This device)',
+                          AppLocalizations.of(
+                            context,
+                          ).settingsLoginActivityThisDevice,
                           style: AppTextStyleSU.regular14(
                             AppColors.subTextColor2,
                           ),
@@ -265,7 +281,10 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                   () => showLogoutDialog(
                     context,
                     session,
-                    session.deviceName ?? 'Unknown device',
+                    session.deviceName ??
+                        AppLocalizations.of(
+                          context,
+                        ).settingsLoginActivityUnknownDevice,
                   ),
               style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
@@ -274,7 +293,7 @@ class _LoginActivityScreenState extends State<LoginActivityScreen> {
                 alignment: Alignment.topRight,
               ),
               child: Text(
-                'Logout',
+                AppLocalizations.of(context).settingsLoginActivityLogout,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryColor,
                 ).copyWith(fontWeight: FontWeight.w700),
@@ -401,7 +420,7 @@ void showLogoutDialog(
                         foregroundColor: AppColors.primaryColor,
                       ),
                       child: Text(
-                        'Cancel',
+                        AppLocalizations.of(context).cancel,
                         style: AppTextStyleSU.medium16(AppColors.primaryColor),
                       ),
                     ),
@@ -413,7 +432,7 @@ void showLogoutDialog(
                         foregroundColor: AppColors.primaryColor,
                       ),
                       child: Text(
-                        'Logout',
+                        AppLocalizations.of(context).settingsLoginActivityLogout,
                         style: AppTextStyleSU.medium16(AppColors.primaryColor),
                       ),
                     ),
@@ -447,13 +466,17 @@ void showLogoutDialog2(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Logout from all devices?',
+                AppLocalizations.of(
+                  context,
+                ).settingsLoginActivityLogoutAllTitle,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
               ),
               const SizedBox(height: 16),
               Text(
-                'You will be logged out from this device too. You can still access your information by logging in.',
+                AppLocalizations.of(
+                  context,
+                ).settingsLoginActivityLogoutAllMessage,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryColor,
@@ -470,7 +493,7 @@ void showLogoutDialog2(
                         foregroundColor: AppColors.primaryColor,
                       ),
                       child: Text(
-                        'Cancel',
+                        AppLocalizations.of(context).cancel,
                         style: AppTextStyleSU.medium16(AppColors.primaryColor),
                       ),
                     ),
@@ -482,7 +505,7 @@ void showLogoutDialog2(
                         foregroundColor: AppColors.primaryColor,
                       ),
                       child: Text(
-                        'Logout',
+                        AppLocalizations.of(context).settingsLoginActivityLogout,
                         style: AppTextStyleSU.medium16(AppColors.primaryColor),
                       ),
                     ),

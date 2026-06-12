@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -22,7 +23,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "2-Factor Authentication"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).twoFactorAuthTitle),
       // AppBar(
       //   backgroundColor: Colors.white,
       //   elevation: 0,
@@ -52,14 +53,16 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           // Conditionally render the view based on state
           child:
-              _showInstructions ? _buildInstructionsView() : _buildIntroView(),
+              _showInstructions
+                  ? _buildInstructionsView(context)
+                  : _buildIntroView(context),
         ),
       ),
     );
   }
 
   // --- VIEW 1: The Initial "Enable" Screen ---
-  Widget _buildIntroView() {
+  Widget _buildIntroView(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -69,9 +72,9 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
           text: TextSpan(
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
-              const TextSpan(text: 'Enable '),
+              TextSpan(text: AppLocalizations.of(context).twoFactorEnablePrefix),
               TextSpan(
-                text: '2-Factor Authentication',
+                text: AppLocalizations.of(context).twoFactorAuthName,
                 style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
               ),
             ],
@@ -79,7 +82,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
         ),
         20.verticalSpace,
         Text(
-          '2FA adds an extra layer of security to avoid unauthorized access to your account.',
+          AppLocalizations.of(context).twoFactorIntroDescription,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
             textHeight: 1.4,
@@ -92,7 +95,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
         Padding(
           padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
           child: AppCommonButtonContainer(
-            text: "Enable",
+            text: AppLocalizations.of(context).twoFactorEnableButton,
             fontStyle: AppTextStyleSU.semiBold18(Colors.white),
             onPressed: () {
               setState(() {
@@ -131,13 +134,13 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
   }
 
   // --- VIEW 2: The Instructions Screen ---
-  Widget _buildInstructionsView() {
+  Widget _buildInstructionsView(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         16.verticalSpace,
         Text(
-          'Instructions',
+          AppLocalizations.of(context).twoFactorInstructions,
           style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
         ),
         40.verticalSpace,
@@ -158,7 +161,11 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _secretKey));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Key copied to clipboard!')),
+                    SnackBar(
+                      content: Text(
+                        AppLocalizations.of(context).twoFactorKeyCopied,
+                      ),
+                    ),
                   );
                 },
                 style: OutlinedButton.styleFrom(
@@ -177,7 +184,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
                   ),
                 ),
                 child: Text(
-                  'Copy Key',
+                  AppLocalizations.of(context).twoFactorCopyKey,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                 ),
               ),
@@ -188,7 +195,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
         40.verticalSpace,
 
         Text(
-          'Steps to set up 2FA',
+          AppLocalizations.of(context).twoFactorStepsToSetup,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
           ).copyWith(fontWeight: FontWeight.w600),
@@ -197,12 +204,12 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
 
         _buildStep(
           1,
-          'Get an authenticator app on your phone (eg. Duo, Google Authenticator, Microsoft Authenticator).',
+          AppLocalizations.of(context).twoFactorStep1,
         ),
-        _buildStep(2, 'Add the above key to the authenticator app.'),
+        _buildStep(2, AppLocalizations.of(context).twoFactorStep2),
         _buildStep(
           3,
-          'Enter the 6-digit code your authenticator app generates in the last step.',
+          AppLocalizations.of(context).twoFactorStep3,
         ),
 
         const Spacer(),
@@ -211,7 +218,7 @@ class _TwoFAScreenState extends State<TwoFAScreen> {
          Padding(
           padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
           child: AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             fontStyle: AppTextStyleSU.semiBold18(Colors.white),
             onPressed: () {
               // setState(() {

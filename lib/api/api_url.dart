@@ -1,6 +1,6 @@
 class ApiUrl {
   const ApiUrl._();
-  static String domain = 'https://apis.royalyorkpropertymanagement.ca';
+  static String domain = 'https://api.revun.com';
   // static String imageBaseUrl = 'https://tenantportal.royalyorkpropertymanagement.ca/';
   static String midUrl = '/api/v2';
 
@@ -94,6 +94,9 @@ class ApiUrl {
   /// -------------------------  Notification Settings -------------------------
   static String get notificationSettingsUrl => '/notification-settings';
 
+  /// -------------------------  Push Notifications -------------------------
+  static String get deviceTokenUrl => '/notifications/device-token';
+
   /// -------------------------  Media Settings -------------------------
   static String get mediaSettingsUrl => '/media-settings';
 
@@ -160,6 +163,18 @@ class ApiUrl {
 
   /// -------------------------  Tenants (search) -------------------------
   static String get tenantsUrl => '/tenants';
+
+  /// -------------------------  SingleKey Screening -------------------------
+  static String get screeningStartUrl => '/singlekey/screening/start';
+  static String get screeningsListUrl => '/singlekey/screenings';
+  static String screeningReportUrl(String screeningId) =>
+      '/singlekey/screening/$screeningId/report-url';
+
+  /// -------------------------  Persona Identity Verification -------------------------
+  /// Starts a Persona inquiry on the backend and returns the [inquiry_id] +
+  /// [session_token] used to launch the native Persona SDK.
+  static String get personaStartUrl =>
+      '/account-information/identity-verification/persona/start';
 
   /// -------------------------  My Stays / Reserve -------------------------
   static String get reserveUrl => '/my-stays/reserve';

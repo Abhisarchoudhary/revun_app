@@ -8,6 +8,7 @@ import 'package:revun/app_pages/add_property/pages/parking_storage/parking_stora
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/app_toast.dart';
@@ -114,7 +115,9 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Essential Info"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyEssentialInfo,
+      ),
       body: Stack(
         children: [
           Column(
@@ -167,9 +170,9 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
             textHeight: 1.2, // 120% as per Figma
           ),
           children: [
-            const TextSpan(text: "Basic info of "),
+            TextSpan(text: AppLocalizations.of(context).addPropertyBasicInfoOf),
             TextSpan(
-              text: "property",
+              text: AppLocalizations.of(context).addPropertyProperty,
               style: AppTextStyleSU.semiBold24(
                 AppColors.blueSegment,
                 textHeight: 1.2, // 120% as per Figma
@@ -214,7 +217,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "You will add more details later.",
+                AppLocalizations.of(context).addPropertyAddMoreDetailsLater,
                 style: AppTextStyleSU.regular16(
                   const Color(0xFF6A7282),
                   textHeight: 16 / 16,
@@ -224,10 +227,10 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               // Bedrooms
               _buildFormField(
                 iconPath: ImagePath.unitBedIcon,
-                label: "Bedrooms",
+                label: AppLocalizations.of(context).addPropertyBedrooms,
                 child: _buildDropdown(
                   value: _selectedBedrooms,
-                  hint: "Select",
+                  hint: AppLocalizations.of(context).addPropertySelect,
                   items: _bedroomOptions,
                   onChanged: (value) {
                     setState(() {
@@ -240,10 +243,10 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               // Bathrooms
               _buildFormField(
                 iconPath: ImagePath.unitBathroomIcon,
-                label: "Bathrooms",
+                label: AppLocalizations.of(context).addPropertyBathrooms,
                 child: _buildDropdown(
                   value: _selectedBathrooms,
-                  hint: "Select",
+                  hint: AppLocalizations.of(context).addPropertySelect,
                   items: _bathroomOptions,
                   onChanged: (value) {
                     setState(() {
@@ -256,13 +259,13 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               // Square Feet
               _buildFormField(
                 iconPath: ImagePath.squareFeetIcon,
-                label: "Square feet",
+                label: AppLocalizations.of(context).addPropertySquareFeet,
                 child: _buildTextField(
                   controller: _squareFeetController,
                   focusNode: _squareFeetFocusNode,
                   textInputAction: TextInputAction.done,
-                  hint: "Enter",
-                  suffix: "sqft.",
+                  hint: AppLocalizations.of(context).addPropertyEnter,
+                  suffix: AppLocalizations.of(context).addPropertySqft,
                   keyboardType: TextInputType.number,
                 ),
               ),
@@ -270,7 +273,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               // Available Date
               _buildFormField(
                 iconPath: ImagePath.availableDateIcon,
-                label: "Available Date",
+                label: AppLocalizations.of(context).addPropertyAvailableDate,
                 child: _buildDatePicker(),
               ),
             ],
@@ -490,7 +493,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
               child: Text(
                 _selectedDate != null
                     ? DateFormat('dd/MM/yyyy').format(_selectedDate!)
-                    : "Choose date",
+                    : AppLocalizations.of(context).addPropertyChooseDate,
                 style: AppTextStyleSU.regular16(
                   _selectedDate != null
                       ? AppColors.primaryColor
@@ -519,7 +522,10 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: widget.isEditMode ? "Save" : "Next",
+            text:
+                widget.isEditMode
+                    ? AppLocalizations.of(context).save
+                    : AppLocalizations.of(context).next,
             height: 50.h,
             onPressed:
                 _isFormValid
@@ -554,7 +560,7 @@ class _EssentialInfoPageState extends State<EssentialInfoPage> {
                     }
                     : () {
                       ToastUtil.showToast(
-                        "Please fill all fields",
+                        AppLocalizations.of(context).addPropertyPleaseFillAllFields,
                         type: ToastType.info,
                       );
                     },

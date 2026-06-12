@@ -12,6 +12,7 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:stream_video_flutter/stream_video_flutter.dart' as stream_video;
 
@@ -115,11 +116,15 @@ class _ChannelPageState extends State<ChannelPage> {
       try {
         await channel.unmute();
         if (mounted) {
-          Fluttertoast.showToast(msg: 'Channel unmuted');
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context).chatChannelUnmuted,
+          );
         }
       } catch (e) {
         if (mounted) {
-          Fluttertoast.showToast(msg: 'Failed to unmute channel');
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context).chatFailedToUnmuteChannel,
+          );
         }
       }
       return;
@@ -138,13 +143,15 @@ class _ChannelPageState extends State<ChannelPage> {
         Fluttertoast.showToast(
           msg:
               result == MuteDuration.forever
-                  ? 'Channel muted'
+                  ? AppLocalizations.of(context).chatChannelMuted
                   : 'Channel muted for ${result.label}',
         );
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to mute channel');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToMuteChannel,
+        );
       }
     }
   }
@@ -162,12 +169,16 @@ class _ChannelPageState extends State<ChannelPage> {
     try {
       await channel.hide(clearHistory: true);
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Chat deleted');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatChatDeleted,
+        );
         Navigator.pop(context);
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to delete chat');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToDeleteChat,
+        );
       }
     }
   }
@@ -236,7 +247,9 @@ class _ChannelPageState extends State<ChannelPage> {
         .catchError((e) {
           if (mounted) {
             setState(() => _isBlocked = false);
-            Fluttertoast.showToast(msg: 'Failed to block user');
+            Fluttertoast.showToast(
+              msg: AppLocalizations.of(context).chatFailedToBlockUser,
+            );
           }
         });
 
@@ -258,7 +271,9 @@ class _ChannelPageState extends State<ChannelPage> {
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to unblock user');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToUnblockUser,
+        );
       }
     }
   }
@@ -299,17 +314,23 @@ class _ChannelPageState extends State<ChannelPage> {
             .catchError((e) {
               if (mounted) {
                 setState(() => _isBlocked = false);
-                Fluttertoast.showToast(msg: 'Failed to block user');
+                Fluttertoast.showToast(
+                  msg: AppLocalizations.of(context).chatFailedToBlockUser,
+                );
               }
             });
       }
 
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Report submitted');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatReportSubmitted,
+        );
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to submit report');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToSubmitReport,
+        );
       }
     }
   }
@@ -327,7 +348,9 @@ class _ChannelPageState extends State<ChannelPage> {
         builder:
             (_) => ReportMessagePage(
               messageText:
-                  previewText.isNotEmpty ? previewText : 'Attachment message',
+                  previewText.isNotEmpty
+                      ? previewText
+                      : AppLocalizations.of(context).chatAttachmentMessage,
             ),
       ),
     );
@@ -342,11 +365,15 @@ class _ChannelPageState extends State<ChannelPage> {
       }
 
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Report submitted');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatReportSubmitted,
+        );
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to submit report');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).chatFailedToSubmitReport,
+        );
       }
     }
   }
@@ -577,7 +604,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 ListTile(
                   leading: Icon(Icons.reply, color: AppColors.primaryColor),
                   title: Text(
-                    'Reply',
+                    AppLocalizations.of(context).chatReply,
                     style: AppTextStyleSU.medium16(AppColors.primaryText),
                   ),
                   onTap: () {
@@ -590,7 +617,7 @@ class _ChannelPageState extends State<ChannelPage> {
                   ListTile(
                     leading: Icon(Icons.copy, color: AppColors.primaryColor),
                     title: Text(
-                      'Copy',
+                      AppLocalizations.of(context).chatCopy,
                       style: AppTextStyleSU.medium16(AppColors.primaryText),
                     ),
                     onTap: () {
@@ -598,7 +625,9 @@ class _ChannelPageState extends State<ChannelPage> {
                       // Copy message text to clipboard
                       if (message.text != null) {
                         Clipboard.setData(ClipboardData(text: message.text!));
-                        Fluttertoast.showToast(msg: 'Message copied');
+                        Fluttertoast.showToast(
+                          msg: AppLocalizations.of(context).chatMessageCopied,
+                        );
                       }
                     },
                   ),
@@ -607,7 +636,7 @@ class _ChannelPageState extends State<ChannelPage> {
                   ListTile(
                     leading: Icon(Icons.edit, color: AppColors.primaryColor),
                     title: Text(
-                      'Edit',
+                      AppLocalizations.of(context).chatEdit,
                       style: AppTextStyleSU.medium16(AppColors.primaryText),
                     ),
                     onTap: () {
@@ -620,7 +649,7 @@ class _ChannelPageState extends State<ChannelPage> {
                   ListTile(
                     leading: Icon(Icons.delete, color: AppColors.errorColor),
                     title: Text(
-                      'Delete',
+                      AppLocalizations.of(context).chatDelete,
                       style: AppTextStyleSU.medium16(AppColors.errorColor),
                     ),
                     onTap: () async {
@@ -630,19 +659,25 @@ class _ChannelPageState extends State<ChannelPage> {
                         context: context,
                         builder:
                             (ctx) => AlertDialog(
-                              title: const Text('Delete Message'),
-                              content: const Text(
-                                'Are you sure you want to delete this message?',
+                              title: Text(
+                                AppLocalizations.of(context).chatDeleteMessage,
+                              ),
+                              content: Text(
+                                AppLocalizations.of(
+                                  context,
+                                ).chatDeleteMessageConfirm,
                               ),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(ctx, false),
-                                  child: const Text('Cancel'),
+                                  child: Text(
+                                    AppLocalizations.of(context).cancel,
+                                  ),
                                 ),
                                 TextButton(
                                   onPressed: () => Navigator.pop(ctx, true),
                                   child: Text(
-                                    'Delete',
+                                    AppLocalizations.of(context).chatDelete,
                                     style: TextStyle(
                                       color: AppColors.errorColor,
                                     ),
@@ -741,7 +776,7 @@ class _ChannelPageState extends State<ChannelPage> {
             ),
             SizedBox(height: 8.h),
             Text(
-              'Send a message or tap the greeting below',
+              AppLocalizations.of(context).chatSendMessagePrompt,
               style: AppTextStyleSU.regular14(AppColors.primaryButtonColor),
               textAlign: TextAlign.center,
             ),
@@ -758,7 +793,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               ),
               child: Text(
-                "Wave \"Hey there 👋\"",
+                AppLocalizations.of(context).chatWaveHello,
                 style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
               ),
             ),
@@ -815,13 +850,13 @@ class _ChannelPageState extends State<ChannelPage> {
               (context) => [
                 _buildPopupItem(
                   icon: Icons.delete_outline,
-                  label: 'Delete',
+                  label: AppLocalizations.of(context).chatDelete,
                   value: 'delete',
                   color: AppColors.errorColor,
                 ),
                 _buildPopupItem(
                   icon: Icons.flag_outlined,
-                  label: 'Report',
+                  label: AppLocalizations.of(context).chatReport,
                   value: 'report',
                   color: AppColors.errorColor,
                 ),
@@ -841,7 +876,9 @@ class _ChannelPageState extends State<ChannelPage> {
                 .toList();
         if (texts.isNotEmpty) {
           Clipboard.setData(ClipboardData(text: texts.join('\n')));
-          Fluttertoast.showToast(msg: 'Copied to clipboard');
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context).chatCopiedToClipboard,
+          );
         }
         _exitSelectionMode();
       case 'delete':
@@ -851,26 +888,28 @@ class _ChannelPageState extends State<ChannelPage> {
                 .where((m) => m.user?.id == currentUserId)
                 .toList();
         if (ownMessages.isEmpty) {
-          Fluttertoast.showToast(msg: 'You can only delete your own messages');
+          Fluttertoast.showToast(
+            msg: AppLocalizations.of(context).chatCanOnlyDeleteOwnMessages,
+          );
           return;
         }
         final confirm = await showDialog<bool>(
           context: context,
           builder:
               (ctx) => AlertDialog(
-                title: const Text('Delete Messages'),
+                title: Text(AppLocalizations.of(context).chatDeleteMessages),
                 content: Text(
                   'Delete ${ownMessages.length} message${ownMessages.length > 1 ? 's' : ''}?',
                 ),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx, false),
-                    child: const Text('Cancel'),
+                    child: Text(AppLocalizations.of(context).cancel),
                   ),
                   TextButton(
                     onPressed: () => Navigator.pop(ctx, true),
                     child: Text(
-                      'Delete',
+                      AppLocalizations.of(context).chatDelete,
                       style: TextStyle(color: AppColors.errorColor),
                     ),
                   ),
@@ -897,12 +936,17 @@ class _ChannelPageState extends State<ChannelPage> {
           if (mounted) {
             final allPinned = messagesToPin.every((m) => m.pinned);
             Fluttertoast.showToast(
-              msg: allPinned ? 'Messages unstarred' : 'Messages starred',
+              msg:
+                  allPinned
+                      ? AppLocalizations.of(context).chatMessagesUnstarred
+                      : AppLocalizations.of(context).chatMessagesStarred,
             );
           }
         } catch (e) {
           if (mounted) {
-            Fluttertoast.showToast(msg: 'Failed to update starred messages');
+            Fluttertoast.showToast(
+              msg: AppLocalizations.of(context).chatFailedToUpdateStarred,
+            );
           }
         }
       case 'report':
@@ -935,7 +979,7 @@ class _ChannelPageState extends State<ChannelPage> {
             children: [
               _buildBottomAction(
                 svg: ImagePath.copy,
-                label: 'Copy',
+                label: AppLocalizations.of(context).chatCopy,
                 onTap:
                     () => _handleSelectionAction(
                       'copy',
@@ -948,7 +992,7 @@ class _ChannelPageState extends State<ChannelPage> {
                   _selectedMessages.first.text?.isNotEmpty == true)
                 _buildBottomAction(
                   svg: ImagePath.edit03,
-                  label: 'Edit',
+                  label: AppLocalizations.of(context).chatEdit,
                   onTap: () {
                     final msg = _selectedMessages.first;
                     _exitSelectionMode();
@@ -965,7 +1009,10 @@ class _ChannelPageState extends State<ChannelPage> {
                         allPinned
                             ? ImagePath.starFilledIcon
                             : ImagePath.starOutLineIcon,
-                    label: allPinned ? 'Unstar' : 'Star',
+                    label:
+                        allPinned
+                            ? AppLocalizations.of(context).chatUnstar
+                            : AppLocalizations.of(context).chatStar,
                     onTap:
                         () => _handleSelectionAction(
                           'star',
@@ -976,7 +1023,7 @@ class _ChannelPageState extends State<ChannelPage> {
               ),
               _buildBottomAction(
                 svg: ImagePath.cornerUpLeft,
-                label: 'Reply',
+                label: AppLocalizations.of(context).chatReply,
                 onTap: () {
                   if (_selectedMessages.isNotEmpty) {
                     _setQuotedMessage(_selectedMessages.last);
@@ -986,9 +1033,11 @@ class _ChannelPageState extends State<ChannelPage> {
               ),
               _buildBottomAction(
                 svg: ImagePath.cornerUpRight,
-                label: 'Forward',
+                label: AppLocalizations.of(context).chatForward,
                 onTap: () {
-                  Fluttertoast.showToast(msg: 'Coming soon');
+                  Fluttertoast.showToast(
+                    msg: AppLocalizations.of(context).chatComingSoon,
+                  );
                   _exitSelectionMode();
                 },
               ),
@@ -1034,7 +1083,7 @@ class _ChannelPageState extends State<ChannelPage> {
       ),
       centerTitle: true,
       title: Text(
-        'Edit message',
+        AppLocalizations.of(context).chatEditMessage,
         style: TextStyle(
           fontSize: 16.sp,
           fontWeight: FontWeight.w600,
@@ -1089,7 +1138,7 @@ class _ChannelPageState extends State<ChannelPage> {
         onChanged: (value) => setState(() => _searchQuery = value.trim()),
         style: AppTextStyleSU.regular14(AppColors.primaryText),
         decoration: InputDecoration(
-          hintText: 'Search Term',
+          hintText: AppLocalizations.of(context).chatSearchTerm,
           hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
           prefixIcon: Icon(
             Icons.search,
@@ -1155,7 +1204,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 ),
                 if (isOnline)
                   Text(
-                    'Online',
+                    AppLocalizations.of(context).chatOnline,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.verifyColor,
@@ -1221,12 +1270,12 @@ class _ChannelPageState extends State<ChannelPage> {
               (context) => [
                 _buildPopupItem(
                   svgPath: ImagePath.copy,
-                  label: 'Search',
+                  label: AppLocalizations.of(context).search,
                   value: 'search',
                 ),
                 _buildPopupItem(
                   icon: Icons.description_outlined,
-                  label: 'Documents & media',
+                  label: AppLocalizations.of(context).chatDocumentsAndMedia,
                   value: 'documents',
                 ),
                 _buildPopupItem(
@@ -1234,12 +1283,15 @@ class _ChannelPageState extends State<ChannelPage> {
                       channel.isMuted
                           ? Icons.notifications_outlined
                           : Icons.notifications_off_outlined,
-                  label: channel.isMuted ? 'Unmute' : 'Mute',
+                  label:
+                      channel.isMuted
+                          ? AppLocalizations.of(context).chatUnmute
+                          : AppLocalizations.of(context).chatMute,
                   value: 'mute',
                 ),
                 _buildPopupItem(
                   icon: Icons.delete_outline,
-                  label: 'Delete chat',
+                  label: AppLocalizations.of(context).chatDeleteChat,
                   value: 'delete',
                 ),
                 PopupMenuDivider(
@@ -1248,13 +1300,16 @@ class _ChannelPageState extends State<ChannelPage> {
                 ),
                 _buildPopupItem(
                   icon: _isBlocked ? Icons.check_circle_outline : Icons.block,
-                  label: _isBlocked ? 'Unblock' : 'Block',
+                  label:
+                      _isBlocked
+                          ? AppLocalizations.of(context).chatUnblock
+                          : AppLocalizations.of(context).chatBlock,
                   value: 'block',
                   color: _isBlocked ? null : AppColors.errorColor,
                 ),
                 _buildPopupItem(
                   icon: Icons.flag_outlined,
-                  label: 'Report',
+                  label: AppLocalizations.of(context).chatReport,
                   value: 'report',
                   color: AppColors.errorColor,
                 ),
@@ -1300,7 +1355,7 @@ class _ChannelPageState extends State<ChannelPage> {
                 elevation: 0,
               ),
               child: Text(
-                'Unblock',
+                AppLocalizations.of(context).chatUnblock,
                 style: AppTextStyleSU.medium14(Colors.white),
               ),
             ),
@@ -1458,12 +1513,12 @@ class _ChannelPageState extends State<ChannelPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Call in progress',
+                    AppLocalizations.of(context).chatCallInProgress,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    'You answered',
+                    AppLocalizations.of(context).chatYouAnswered,
                     style: AppTextStyleSU.regular14(AppColors.secondaryText),
                   ),
                 ],
@@ -1552,12 +1607,12 @@ class _ChannelPageState extends State<ChannelPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Incoming voice call',
+                  AppLocalizations.of(context).chatIncomingVoiceCall,
                   style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  'Not answered yet',
+                  AppLocalizations.of(context).chatNotAnsweredYet,
                   style: AppTextStyleSU.regular14(AppColors.secondaryText),
                 ),
               ],
@@ -1629,7 +1684,7 @@ class _ChannelPageState extends State<ChannelPage> {
       videoClient = stream_video.StreamVideo.instance;
     } catch (e) {
       Fluttertoast.showToast(
-        msg: 'Call service not available',
+        msg: AppLocalizations.of(context).chatCallServiceNotAvailable,
         toastLength: Toast.LENGTH_SHORT,
       );
       return;

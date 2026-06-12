@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_sign_agreement_page.dart';
 import 'package:revun/app_pages/invite_tenant/pages/signed_document_viewer.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -72,7 +73,9 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
     final signers = _signaturesData?.signatures ?? [];
 
     return Scaffold(
-      appBar: CommonAppbar(title: "Lease Agreements"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).inviteTenantLeaseAgreementsTitle,
+      ),
       bottomNavigationBar:
           _isApproved
               ? null
@@ -91,14 +94,27 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                             AppColors.primaryText,
                           ),
                           children: [
-                            TextSpan(text: "Click "),
                             TextSpan(
-                              text: "Send Reminder",
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantClickPrefix,
+                            ),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantSendReminder,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.primaryText,
                               ),
                             ),
-                            TextSpan(text: " to remind all parties to sign."),
+                            TextSpan(
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).inviteTenantRemindAllPartiesSuffix,
+                            ),
                           ],
                         ),
                       ),
@@ -127,7 +143,9 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                               ),
                               12.horizontalSpace,
                               Text(
-                                "Send reminder",
+                                AppLocalizations.of(
+                                  context,
+                                ).inviteTenantSendReminderButton,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.newPrimaryColor,
                                 ),
@@ -155,29 +173,41 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                 // Document Overview
                 32.verticalSpace,
                 Text(
-                  "Document Overview",
+                  AppLocalizations.of(context).inviteTenantDocumentOverview,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
                 26.verticalSpace,
-                _buildInfoRow("Document name", "Lease Agreements"),
-                26.verticalSpace,
-                _buildInfoRow("Document ID", _document?.id ?? '-'),
+                _buildInfoRow(
+                  AppLocalizations.of(context).inviteTenantDocumentName,
+                  AppLocalizations.of(context).inviteTenantLeaseAgreementsTitle,
+                ),
                 26.verticalSpace,
                 _buildInfoRow(
-                  "No. of signers",
+                  AppLocalizations.of(context).inviteTenantDocumentId,
+                  _document?.id ?? '-',
+                ),
+                26.verticalSpace,
+                _buildInfoRow(
+                  AppLocalizations.of(context).inviteTenantNoOfSigners,
                   _signaturesData != null
                       ? _signaturesData!.totalSigners.toString()
                       : '-',
                 ),
                 26.verticalSpace,
-                _buildInfoRow("Created", _formatDate(_document?.createdAt)),
+                _buildInfoRow(
+                  AppLocalizations.of(context).inviteTenantDocumentCreated,
+                  _formatDate(_document?.createdAt),
+                ),
                 26.verticalSpace,
-                _buildInfoRow("Completed", _formatDate(_document?.updatedAt)),
+                _buildInfoRow(
+                  AppLocalizations.of(context).inviteTenantDocumentCompleted,
+                  _formatDate(_document?.updatedAt),
+                ),
 
                 // Signers
                 42.verticalSpace,
                 Text(
-                  "Signers",
+                  AppLocalizations.of(context).inviteTenantSigners,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
                 24.verticalSpace,
@@ -302,7 +332,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Preview Document",
+          AppLocalizations.of(context).inviteTenantPreviewDocument,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         16.verticalSpace,
@@ -340,7 +370,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
                 12.horizontalSpace,
                 Expanded(
                   child: Text(
-                    "Lease Agreements",
+                    AppLocalizations.of(context).inviteTenantLeaseAgreementsTitle,
                     style: AppTextStyleSU.regular18(AppColors.primaryText),
                   ),
                 ),
@@ -376,7 +406,7 @@ class _LeaseAgreementsDetailViewState extends State<LeaseAgreementsDetailView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Signed Documents",
+          AppLocalizations.of(context).inviteTenantSignedDocuments,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         16.verticalSpace,

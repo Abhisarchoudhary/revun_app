@@ -59,17 +59,30 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
   TourDetailsData? get tourDetailsData => _tourDetailsNotifier.value;
 
+  // Share-location button hides once permission is granted.
+  final ValueNotifier<bool> _showShareLocationNotifier = ValueNotifier(false);
+
   @override
   void initState() {
     super.initState();
     _sheetController.addListener(_onSheetChanged);
     fetchSimilarProperties();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _ensureLocationPermission();
+      _refreshShareLocationVisibility();
     });
   }
 
-  Future<void> _ensureLocationPermission() async {
+  // Check-only: decides whether to show the Share location button. The actual
+  // permission request happens on tap (_onShareLocationTap).
+  Future<void> _refreshShareLocationVisibility() async {
+    final permission = await Geolocator.checkPermission();
+    final granted =
+        permission == LocationPermission.whileInUse ||
+        permission == LocationPermission.always;
+    _showShareLocationNotifier.value = !granted;
+  }
+
+  Future<void> _onShareLocationTap() async {
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       await Geolocator.openLocationSettings();
@@ -78,7 +91,13 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) return;
+      if (permission == LocationPermission.denied) {
+        ShowAppMessage.showToast(
+          AppLocalizations.of(context).scheduleTourLocationPermissionDenied,
+          type: ToastType.error,
+        );
+        return;
+      }
     }
     if (permission == LocationPermission.deniedForever) {
       if (!mounted) return;
@@ -86,7 +105,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         context: NavigationService.context,
         builder: (_) => LocationPermissionWidget(),
       );
+      return;
     }
+    // Permission granted — hide the button.
+    _showShareLocationNotifier.value = false;
+    // TODO: send shared location to backend.
   }
 
   void _onSheetChanged() {
@@ -104,7 +127,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   Future<void> _openChatWithAgent() async {
     final chatState = context.read<ChatCubit>().state;
     if (!chatState.isConnected || chatState.client == null) {
-      ShowAppMessage.showToast('Chat is not connected', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).scheduleTourChatNotConnected,
+        type: ToastType.error,
+      );
       return;
     }
 
@@ -123,7 +149,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
       if (channelResponse == null || channelResponse.data == null) {
         if (mounted) Navigator.of(context, rootNavigator: true).pop();
-        ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+        ShowAppMessage.showToast(
+          AppLocalizations.of(context).scheduleTourFailedToOpenChat,
+          type: ToastType.error,
+        );
         return;
       }
 
@@ -154,7 +183,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     } catch (e) {
       debugPrint('Failed to open chat: $e');
       if (mounted) Navigator.of(context, rootNavigator: true).pop();
-      ShowAppMessage.showToast('Failed to open chat', type: ToastType.error);
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).scheduleTourFailedToOpenChat,
+        type: ToastType.error,
+      );
     }
   }
 
@@ -223,7 +255,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         (tourDetailsData?.property?.thumbnailUrl != null)
             ? NetworkImage(tourDetailsData?.property?.thumbnailUrl!)
             : AssetImage(ImagePath.tempHomeIcon) as ImageProvider;
-    final ImageProvider agentImage = AssetImage(ImagePath.person3);
+    final ImageProvider agentImage = AssetImage(
+      tourDetailsData?.agent?.profilePhoto ?? ImagePath.person3,
+    );
     final tenantPhoto = tourDetailsData?.tenant?.profilePhoto;
     final ImageProvider tenantImage =
         (tenantPhoto != null && tenantPhoto is String && tenantPhoto.isNotEmpty)
@@ -284,21 +318,6 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 
     // Agent marker (only if tour within 24 hours)
     if (showPeopleMarkers) {
-      var agentIcon = await Container(
-        clipBehavior: Clip.hardEdge,
-        height: 32.h,
-        width: 32.w,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.primaryColor, width: 2.w),
-          color: AppColors.primaryColor,
-          image: DecorationImage(image: agentImage, fit: BoxFit.cover),
-        ),
-      ).toBitmapDescriptor(
-        logicalSize: const Size(50, 50),
-        imageSize: const Size(150, 150),
-      );
-
       final double propertyLat = double.parse(
         tourDetailsData?.property?.latitude ?? "0.0",
       );
@@ -306,13 +325,29 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         tourDetailsData?.property?.longitude ?? "0.0",
       );
 
-      newMarkers.add(
-        Marker(
-          markerId: MarkerId('agent_location'),
-          position: LatLng(propertyLat - 0.0015, propertyLng - 0.002),
-          icon: agentIcon,
-        ),
-      );
+      ///to be shown after revun agent is done
+      // var agentIcon = await Container(
+      //   clipBehavior: Clip.hardEdge,
+      //   height: 32.h,
+      //   width: 32.w,
+      //   decoration: BoxDecoration(
+      //     shape: BoxShape.circle,
+      //     border: Border.all(color: AppColors.primaryColor, width: 2.w),
+      //     color: AppColors.primaryColor,
+      //     image: DecorationImage(image: agentImage, fit: BoxFit.cover),
+      //   ),
+      // ).toBitmapDescriptor(
+      //   logicalSize: const Size(50, 50),
+      //   imageSize: const Size(150, 150),
+      // );
+      //
+      // newMarkers.add(
+      //   Marker(
+      //     markerId: MarkerId('agent_location'),
+      //     position: LatLng(propertyLat - 0.0015, propertyLng - 0.002),
+      //     icon: agentIcon,
+      //   ),
+      // );
 
       /// User/Tenant marker to be shown in in_person only
       if (tourDetailsData?.typeOfTour == "in_person") {
@@ -355,6 +390,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
     _isCompareActiveNotifier.dispose();
     _comparePropertyNotifier.dispose();
     _tourDetailsNotifier.dispose();
+    _showShareLocationNotifier.dispose();
     _mapController?.dispose();
     _markerIconCache.clear();
     super.dispose();
@@ -379,7 +415,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                               PropertyScheduleStatus.completed)
                       ? AppBar(
                         title: Text(
-                          "Event",
+                          AppLocalizations.of(context).scheduleTourEventTitle,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ),
@@ -421,7 +457,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                 ),
                                 4.horizontalSpace,
                                 Text(
-                                  'Safety',
+                                  AppLocalizations.of(context).scheduleTourSafety,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                   ),
@@ -640,12 +676,20 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   Positioned(
                     top: 500.h,
                     right: 16.w,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24.r),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-                        child: SvgPicture.string(
-                          '''<svg width="159" height="40" viewBox="0 0 159 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: _showShareLocationNotifier,
+                      builder: (context, showShareLocation, _) {
+                        if (!showShareLocation) {
+                          return const SizedBox.shrink();
+                        }
+                        return GestureDetector(
+                          onTap: _onShareLocationTap,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(24.r),
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                              child: SvgPicture.string(
+                                '''<svg width="159" height="40" viewBox="0 0 159 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-4" y="-4" width="167" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_22220_102010_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_ii_22220_102010)" data-figma-bg-blur-radius="4">
 <path d="M0 20C0 8.95431 8.95431 0 20 0H139C150.046 0 159 8.95431 159 20C159 31.0457 150.046 40 139 40H20C8.95431 40 0 31.0457 0 20Z" fill="#3D6195" fill-opacity="0.3"/>
 <path d="M21.9997 15.3333C21.0767 15.3333 20.1744 15.6069 19.407 16.1197C18.6396 16.6325 18.0414 17.3613 17.6882 18.2141C17.335 19.0668 17.2426 20.0051 17.4227 20.9103C17.6027 21.8156 18.0472 22.6471 18.6998 23.2998C19.3525 23.9524 20.184 24.3969 21.0893 24.5769C21.9945 24.757 22.9328 24.6646 23.7855 24.3114C24.6383 23.9581 25.3671 23.36 25.8799 22.5926C26.3926 21.8252 26.6663 20.9229 26.6663 19.9999C26.6649 18.7627 26.1727 17.5766 25.2979 16.7017C24.423 15.8269 23.2369 15.3347 21.9997 15.3333Z" fill="white"/>
@@ -673,8 +717,11 @@ class _TourDetailsViewState extends State<TourDetailsView> {
 </clipPath></defs>
 </svg>
 ''',
-                        ),
-                      ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   DraggableScrollableSheet(
@@ -692,37 +739,35 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                             top: Radius.circular(16.r),
                           ),
                         ),
-                        child: Column(
-                          children: [
-                            10.verticalSpace,
-                            Center(
-                              child: Container(
-                                height: 3.h,
-                                width: 70.w,
-                                decoration: BoxDecoration(
-                                  color: AppColors.textClayColor,
-                                  borderRadius: BorderRadius.circular(8.r),
+                        child: Expanded(
+                          child: SingleChildScrollView(
+                            controller: scrollController,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                10.verticalSpace,
+                                Center(
+                                  child: Container(
+                                    height: 3.h,
+                                    width: 70.w,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.textClayColor,
+                                      borderRadius: BorderRadius.circular(8.r),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                            24.verticalSpace,
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16.0,
-                              ),
-                              child: _actionItems(),
-                            ),
-                            24.verticalSpace,
-                            Expanded(
-                              child: SingleChildScrollView(
-                                controller: scrollController,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [_commonDetailView()],
+                                24.verticalSpace,
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0,
+                                  ),
+                                  child: _actionItems(),
                                 ),
-                              ),
+                                24.verticalSpace,
+                                _commonDetailView(),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       );
                     },
@@ -873,7 +918,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
   Widget _arrivalPinView() => Column(
     children: [
       Text(
-        "Start Your Property Tour Safely",
+        AppLocalizations.of(context).scheduleTourStartPropertyTourSafely,
         style: AppTextStyleSU.semiBold24(AppColors.primaryText),
       ),
       20.verticalSpace,
@@ -901,7 +946,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
             child: Column(
               children: [
                 Text(
-                  "For security, only provide your PIN to the agent when they ask for it.",
+                  AppLocalizations.of(context).scheduleTourPinSecurityNote,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                     textHeight: 25 / 16,
@@ -938,7 +983,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            "Tour Details",
+            AppLocalizations.of(context).scheduleTourDetailsTitle,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -958,8 +1003,8 @@ class _TourDetailsViewState extends State<TourDetailsView> {
               8.horizontalSpace,
               Text(
                 tourDetailsData?.typeOfTour == "in_person"
-                    ? "In Person Tour"
-                    : "Virtual Tour",
+                    ? AppLocalizations.of(context).scheduleTourInPersonTour
+                    : AppLocalizations.of(context).scheduleTourVirtualTour,
                 style: AppTextStyleSU.regular18(AppColors.primaryText),
               ),
             ],
@@ -1063,7 +1108,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                 Expanded(
                   child: Center(
                     child: Text(
-                      "Property details",
+                      AppLocalizations.of(context).scheduleTourPropertyDetails,
                       style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                     ),
                   ),
@@ -1096,7 +1141,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     child: Align(
                       alignment: AlignmentGeometry.centerLeft,
                       child: Text(
-                        "Similar units",
+                        AppLocalizations.of(context).scheduleTourSimilarUnits,
                         style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       ),
                     ),
@@ -1130,7 +1175,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Meet The Agent",
+          AppLocalizations.of(context).scheduleTourMeetTheAgent,
           style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
         ),
         24.verticalSpace,
@@ -1142,9 +1187,9 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   context,
                   MaterialPageRoute(
                     builder:
-                        (context) => AgentProfileScreen(
-                          agentId: tourDetailsData?.agent?.id,
-                          agentName: tourDetailsData?.agent?.name,
+                        (context) => ProfileScreen(
+                          userId: tourDetailsData?.agent?.id,
+                          userName: tourDetailsData?.agent?.name,
                         ),
                   ),
                 );
@@ -1208,7 +1253,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         ),
                         11.horizontalSpace,
                         Text(
-                          "Chat",
+                          AppLocalizations.of(context).scheduleTourChat,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                           ),
@@ -1232,8 +1277,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder:
-                            (context) => OwnerProfileScreen(isReviews: true),
+                        builder: (context) => ProfileScreen(isReviews: true),
                       ),
                     );
                   },
@@ -1259,7 +1303,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                           Padding(
                             padding: const EdgeInsets.only(top: 3.0),
                             child: Text(
-                              "Rating",
+                              AppLocalizations.of(context).scheduleTourRating,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor,
                               ),
@@ -1300,7 +1344,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Tours",
+                            AppLocalizations.of(context).scheduleTourTours,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -1337,7 +1381,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Listings",
+                            AppLocalizations.of(context).scheduleTourListings,
                             style: AppTextStyleSU.regular16(
                               AppColors.lightText,
                             ),
@@ -1433,7 +1477,10 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                                       ),
                                       children: [
                                         TextSpan(
-                                          text: "/month",
+                                          text:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).scheduleTourPerMonthSuffix,
                                           style: AppTextStyleSU.regular14(
                                             AppColors.textWhiteColor,
                                           ),
@@ -1637,7 +1684,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'How was the tour?',
+          AppLocalizations.of(context).scheduleTourHowWasTheTour,
           style: AppTextStyleSU.bold24(AppColors.primaryColor),
         ),
         16.verticalSpace,
@@ -1656,7 +1703,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Not Interested',
+                    AppLocalizations.of(context).scheduleTourNotInterested,
                     style: AppTextStyleSU.regular18(AppColors.newPrimaryColor),
                   ),
                 ),
@@ -1679,7 +1726,7 @@ class _TourDetailsViewState extends State<TourDetailsView> {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    'Reserve',
+                    AppLocalizations.of(context).scheduleTourReserve,
                     style: AppTextStyleSU.bold18(Colors.white),
                   ),
                 ),
@@ -1719,12 +1766,12 @@ class _TourDetailsViewState extends State<TourDetailsView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Thanks for attending the tour.',
+          AppLocalizations.of(context).scheduleTourThanksForAttending,
           style: AppTextStyleSU.bold20(AppColors.primaryText),
         ),
         12.verticalSpace,
         Text(
-          'How was your experience?',
+          AppLocalizations.of(context).scheduleTourHowWasYourExperience,
           style: AppTextStyleSU.regular18(AppColors.primaryText),
         ),
         24.verticalSpace,
@@ -1887,7 +1934,7 @@ class BottomTourButton extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           borderColor: Colors.white,
                           textColor: AppColors.textWhiteColor,
-                          text: "On The Way",
+                          text: AppLocalizations.of(context).scheduleTourOnTheWay,
                           onPressed: () {
                             // on the way
                           },
@@ -1895,7 +1942,8 @@ class BottomTourButton extends StatelessWidget {
                       ),
                       16.horizontalSpace,
                       AppCommonButton(
-                        text: "Running Late",
+                        text:
+                            AppLocalizations.of(context).scheduleTourRunningLate,
                         textColor: AppColors.textWhiteColor,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -1930,7 +1978,10 @@ class BottomTourButton extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                         borderColor: Colors.transparent,
                         textColor: AppColors.textWhiteColor,
-                        text: "Running late",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).scheduleTourRunningLateLower,
                         onPressed: () {
                           final tour = Tour(
                             id: tourDetails.id,
@@ -1956,7 +2007,7 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonButton(
-                          text: "Join meeting",
+                          text: AppLocalizations.of(context).scheduleTourJoinMeeting,
                           textColor: AppColors.newPrimaryColor,
                           backgroundColor: AppColors.textWhiteColor,
                           borderColor: Colors.transparent,
@@ -1996,14 +2047,14 @@ class BottomTourButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Your tour has started",
+                        AppLocalizations.of(context).scheduleTourYourTourStarted,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textWhiteColor,
                         ),
                       ),
                       8.verticalSpace,
                       Text(
-                        "Hope you have an amazing tour.",
+                        AppLocalizations.of(context).scheduleTourHopeAmazingTour,
                         style: AppTextStyleSU.regular16(
                           AppColors.textWhiteColor,
                         ),
@@ -2038,7 +2089,7 @@ class BottomTourButton extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                           borderColor: Colors.white,
                           textColor: AppColors.textWhiteColor,
-                          text: "On The Way",
+                          text: AppLocalizations.of(context).scheduleTourOnTheWay,
                           onPressed: () {
                             // on the way
                           },
@@ -2046,7 +2097,8 @@ class BottomTourButton extends StatelessWidget {
                       ),
                       16.horizontalSpace,
                       AppCommonButton(
-                        text: "Running Late",
+                        text:
+                            AppLocalizations.of(context).scheduleTourRunningLate,
                         textColor: AppColors.textWhiteColor,
                         backgroundColor: Colors.transparent,
                         borderColor: Colors.transparent,
@@ -2081,7 +2133,10 @@ class BottomTourButton extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                         borderColor: Colors.transparent,
                         textColor: AppColors.textWhiteColor,
-                        text: "Running late",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).scheduleTourRunningLateLower,
                         onPressed: () {
                           final tour = Tour(
                             id: tourDetails.id,
@@ -2107,7 +2162,7 @@ class BottomTourButton extends StatelessWidget {
                       16.horizontalSpace,
                       Expanded(
                         child: AppCommonButton(
-                          text: "Join meeting",
+                          text: AppLocalizations.of(context).scheduleTourJoinMeeting,
                           textColor: AppColors.newPrimaryColor,
                           backgroundColor: AppColors.textWhiteColor,
                           borderColor: Colors.transparent,
@@ -2218,7 +2273,7 @@ class BottomTourButton extends StatelessWidget {
                   16.horizontalSpace,
                   Expanded(
                     child: AppCommonButton(
-                      text: "Reserve",
+                      text: AppLocalizations.of(context).scheduleTourReserve,
                       backgroundColor: Colors.transparent,
                       borderColor: Colors.white,
                       onPressed: () async {
@@ -2302,12 +2357,11 @@ class BottomTourButton extends StatelessWidget {
                 final timeDifference = tourDetails.date?.difference(
                   DateTime.now(),
                 );
-                if (isUserFaceVerified == false) {
+                if (!isUserFaceVerified) {
                   await showDialog(
                     context: NavigationService.context,
                     builder: (context) => VerifyIdentityDialogWidget(),
                   );
-                  return;
                 }
                 if (timeDifference!.inHours >= 24 ||
                     timeDifference.inHours <= 4) {
@@ -2332,10 +2386,9 @@ class BottomTourButton extends StatelessWidget {
                   ),
                   // propertyScheduleStatus: PropertyScheduleStatus.confirmed,
                 );
-                NavigationService.context.read<YourTourCubit>().confirmTour(
-                  tour,
-                  NavigationService.context,
-                );
+                (NavigationService.context as BuildContext)
+                    .read<YourTourCubit>()
+                    .confirmTour(tour, NavigationService.context);
               },
             ),
           ),
@@ -2418,9 +2471,9 @@ class BottomTourButton extends StatelessWidget {
       }
       final propertyId = tourDetails.propertyId;
       if (propertyId != null) {
-        NavigationService.context.read<PropertyDetailCubit>().loadProperty(
-          propertyId,
-        );
+        (NavigationService.context as BuildContext)
+            .read<PropertyDetailCubit>()
+            .loadProperty(propertyId);
       }
       NavigationService.navigateTo(AppRoutes.offerMoveInSelectionView);
     },

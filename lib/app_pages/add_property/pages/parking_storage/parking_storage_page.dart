@@ -11,6 +11,7 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 import 'package:revun/app_pages/add_property/pages/listing_option/listing_option_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class ParkingStoragePage extends StatefulWidget {
   /// When true, shows manual input fields (Enter Level + Parking spot) instead of dropdown
@@ -74,7 +75,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Essential Info",
+        title: AppLocalizations.of(context).addPropertyEssentialInfoTitle,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -117,9 +118,15 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
           textHeight: 1.2, // 120% as per Figma
         ),
         children: [
-          const TextSpan(text: "Parking & storage "),
           TextSpan(
-            text: "info",
+            text: AppLocalizations.of(
+              context,
+            ).addPropertyParkingStorageHeadingPrefix,
+          ),
+          TextSpan(
+            text: AppLocalizations.of(
+              context,
+            ).addPropertyParkingStorageHeadingHighlight,
             style: AppTextStyleSU.semiBold24(
               AppColors.blueSegment, // Blue color for "info"
               textHeight: 1.2, // 120% as per Figma
@@ -170,10 +177,10 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
               // Parking Section - Figma: dropdown "Select" with options 1–10
               _buildFormField(
                 iconPath: ImagePath.unitParkingIcon,
-                label: "Parking Spaces",
+                label: AppLocalizations.of(context).addPropertyParkingSpaces,
                 child: _buildCountDropdown(
                   value: _selectedParkingSpaces,
-                  hint: "Select",
+                  hint: AppLocalizations.of(context).addPropertySelectHint,
                   onChanged: (val) {
                     setState(() {
                       _selectedParkingSpaces = val;
@@ -188,10 +195,10 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
               // Storage Section - Figma: dropdown "Select" with options 1–10
               _buildFormField(
                 iconPath: ImagePath.unitLockerIcon,
-                label: "Locker/Storage",
+                label: AppLocalizations.of(context).addPropertyLockerStorage,
                 child: _buildCountDropdown(
                   value: _selectedLockerStorage,
-                  hint: "Select",
+                  hint: AppLocalizations.of(context).addPropertySelectHint,
                   onChanged: (val) {
                     setState(() {
                       _selectedLockerStorage = val;
@@ -210,7 +217,7 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
   Widget _buildHelperText() {
     // CSS: font-size: 16px, line-height: 16px, color: #6A7282
     return Text(
-      "You will add more details later.",
+      AppLocalizations.of(context).addPropertyAddDetailsLaterHelper,
       style: AppTextStyleSU.regular16(
         const Color(0xFF6A7282),
         textHeight: 16 / 16,
@@ -340,7 +347,9 @@ class _ParkingStoragePageState extends State<ParkingStoragePage> {
           12.verticalSpace,
           // Button - CSS: height: 50px, border-radius: 16px
           AppCommonButtonContainer(
-            text: widget.isEditMode ? "Save" : "Next",
+            text: widget.isEditMode
+                ? AppLocalizations.of(context).save
+                : AppLocalizations.of(context).next,
             height: 50.h,
             onPressed:
                 _isFormValid

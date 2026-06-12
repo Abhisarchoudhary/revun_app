@@ -7,11 +7,13 @@ import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:revun/app_pages/current_residence/cubit/current_residence_state.dart';
+import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' show googleApiKey;
@@ -143,11 +145,64 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
     final isFromAddLocationView =
         routeArgs is Map<String, dynamic> &&
         routeArgs['fromAddLocationView'] == true;
+    // Edit mode: opened from the address summary to update an existing address.
+    // We must NOT reset the cubit (state is already pre-filled) and we want the
+    // fields editable and populated.
+    final isEditMode =
+        routeArgs is Map<String, dynamic> && routeArgs['isEditMode'] == true;
 
-    // Only init (reset) if NOT coming from AddLocationView
+    // Only init (reset) if NOT coming from AddLocationView and NOT editing.
     // If coming from AddLocationView, state is already set with the location data
-    if (!isFromAddLocationView) {
+    if (!isFromAddLocationView && !isEditMode) {
       context.read<CurrentResidenceCubit>().init();
+    }
+
+    // Edit mode: pull saved data, pre-fill controllers, keep fields editable.
+    if (isEditMode) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final cubit = context.read<CurrentResidenceCubit>();
+        final saved =
+            context.read<AccountDetailsCubit>().getCurrentResidence();
+        if (saved != null) {
+          cubit.autoFillCurrentResidence(saved);
+        }
+        final s = cubit.state;
+        if (s.streetAddress?.isNotEmpty == true) {
+          streetAddressController.text = s.streetAddress!;
+        }
+        if (s.aptOrUnit?.isNotEmpty == true) {
+          aptOrUnitController.text = s.aptOrUnit!;
+        }
+        if (s.city?.isNotEmpty == true) cityController.text = s.city!;
+        if (s.province?.isNotEmpty == true) {
+          provinceController.text = s.province!;
+        }
+        if (s.postalCode?.isNotEmpty == true) {
+          postalCodeController.text = s.postalCode!;
+        }
+        if (s.country?.isNotEmpty == true) countryController.text = s.country!;
+
+        // Build the location search field text from the saved components.
+        final searchParts = <String>[
+          if (s.streetAddress?.isNotEmpty == true) s.streetAddress!,
+          if (s.city?.isNotEmpty == true) s.city!,
+          if (s.province?.isNotEmpty == true) s.province!,
+          if (s.country?.isNotEmpty == true) s.country!,
+        ];
+        if (searchParts.isNotEmpty) {
+          controller.text = searchParts.join(', ');
+        }
+
+        // Keep all fields editable so the user can update existing info.
+        streetAddressEnabled = true;
+        cityEnabled = true;
+        provinceEnabled = true;
+        postalCodeEnabled = true;
+        countryEnabled = true;
+
+        if (mounted) setState(() {});
+      });
+      return;
     }
 
     // Check for passed location data from AddLocationView and update from state
@@ -757,7 +812,9 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
 
         return Scaffold(
           resizeToAvoidBottomInset: false,
-          appBar: CommonAppbar(title: "Current Residence"),
+          appBar: CommonAppbar(
+            title: AppLocalizations.of(context).currentResidenceTitle,
+          ),
           // appBar: CommonAppbar(
           //   titleWidget: Text(
           //     "Current Residence",
@@ -799,7 +856,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                               // ),
                               // 16.verticalSpace,
                               Text(
-                                "Your location",
+                                AppLocalizations.of(context).currentResidenceYourLocation,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor2,
                                 ),
@@ -949,7 +1006,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                                 },
                                 labelWidget: RichText(
                                   text: TextSpan(
-                                    text: "Street address",
+                                    text: AppLocalizations.of(context).currentResidenceStreetAddress,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor2,
                                     ),
@@ -989,7 +1046,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                                       },
                                       labelWidget: RichText(
                                         text: TextSpan(
-                                          text: "Apt/Unit number",
+                                          text: AppLocalizations.of(context).currentResidenceAptUnitNumber,
                                           style: AppTextStyleSU.regular16(
                                             AppColors.subTextColor2,
                                           ),
@@ -1024,7 +1081,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                                       controller: cityController,
                                       focusNode: cityFocusNode,
                                       isEnabled: cityEnabled,
-                                      labelText: " City",
+                                      labelText: AppLocalizations.of(context).currentResidenceCityLabel,
                                       backgroundColor: AppColors.dividerColor,
                                       borderColor: AppColors.dividerColor,
                                       labelTextSize: 16.sp,
@@ -1079,7 +1136,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                                 borderColor: AppColors.dividerColor,
                                 labelWidget: RichText(
                                   text: TextSpan(
-                                    text: "Postal/Zip Code (Format: A1A 1A1)",
+                                    text: AppLocalizations.of(context).currentResidencePostalZipCode,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.subTextColor2,
                                     ),
@@ -1111,7 +1168,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                                       controller: provinceController,
                                       focusNode: provinceFocusNode,
                                       isEnabled: provinceEnabled,
-                                      labelText: "Province / Territory",
+                                      labelText: AppLocalizations.of(context).currentResidenceProvinceTerritory,
                                       labelTextSize: 16.sp,
                                       backgroundColor: AppColors.dividerColor,
                                       borderColor: AppColors.dividerColor,
@@ -1144,7 +1201,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                                       controller: countryController,
                                       focusNode: countryFocusNode,
                                       isEnabled: countryEnabled,
-                                      labelText: "Country",
+                                      labelText: AppLocalizations.of(context).currentResidenceCountry,
                                       labelTextSize: 16.sp,
                                       backgroundColor: AppColors.dividerColor,
                                       borderColor: AppColors.dividerColor,
@@ -1239,7 +1296,7 @@ class _CurrentResidenceView1State extends State<CurrentResidenceView1> {
                               state.isLoading
                                   ? LoadingIndicator()
                                   : Text(
-                                    'Next',
+                                    AppLocalizations.of(context).currentResidenceNext,
                                     style: AppTextStyleSU.semiBold18(
                                       context
                                                   .read<CurrentResidenceCubit>()

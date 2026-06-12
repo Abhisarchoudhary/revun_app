@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -85,7 +86,9 @@ class _ListPropertyPageState extends State<ListPropertyPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "List a property"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyListAProperty,
+      ),
       body: Column(
         children: [
           24.verticalSpace,
@@ -135,9 +138,11 @@ class _ListPropertyPageState extends State<ListPropertyPage> {
             textHeight: 1.2,
           ),
           children: [
-            const TextSpan(text: "List fast & get noticed "),
             TextSpan(
-              text: "faster.",
+              text: AppLocalizations.of(context).addPropertyListFastGetNoticed,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).addPropertyFaster,
               style: AppTextStyleSU.semiBold24(
                 AppColors.blueSegment,
                 textHeight: 1.2,
@@ -294,7 +299,7 @@ class _ListPropertyPageState extends State<ListPropertyPage> {
   /// Get Started button
   Widget _buildGetStartedButton() {
     return AppCommonButtonContainer(
-      text: "Get Started",
+      text: AppLocalizations.of(context).addPropertyGetStarted,
       height: 50.h,
       onPressed: () {
         Navigator.push(

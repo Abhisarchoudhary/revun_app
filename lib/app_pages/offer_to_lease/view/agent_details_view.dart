@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -27,7 +28,7 @@ class _AgentDetailsViewState extends State<AgentDetailsView> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Agent Details",
+        titleText: AppLocalizations.of(context).offerToLeaseAgentDetailsTitle,
         iconHeight: 40,
       ),
       body: Column(
@@ -42,13 +43,17 @@ class _AgentDetailsViewState extends State<AgentDetailsView> {
                   24.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text: "Are You Working With An ",
+                      text: AppLocalizations.of(
+                        context,
+                      ).offerToLeaseAreYouWorkingWithAnPrefix,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.primaryText,
                       ).copyWith(height: 1.3),
                       children: [
                         TextSpan(
-                          text: "Agent?",
+                          text: AppLocalizations.of(
+                            context,
+                          ).offerToLeaseAgentHighlight,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ).copyWith(height: 1.3),
@@ -58,22 +63,30 @@ class _AgentDetailsViewState extends State<AgentDetailsView> {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Let us know if an agent is helping you with this reservation.",
+                    AppLocalizations.of(
+                      context,
+                    ).offerToLeaseAgentDetailsSubtitle,
                     style: AppTextStyleSU.regular16(AppColors.textSecondary),
                   ),
                   32.verticalSpace,
                   _OptionCard(
-                    title: "Yes, I'm working with an agent",
-                    description:
-                        "Search for your agent and add them to this reservation.",
+                    title: AppLocalizations.of(
+                      context,
+                    ).offerToLeaseWorkingWithAgentYesTitle,
+                    description: AppLocalizations.of(
+                      context,
+                    ).offerToLeaseWorkingWithAgentYesDescription,
                     isSelected: selectedOption == 'yes',
                     onTap: () => setState(() => selectedOption = 'yes'),
                   ),
                   16.verticalSpace,
                   _OptionCard(
-                    title: "No, I'm not working with an agent",
-                    description:
-                        "No problem. We'll guide you through the reservation and application process step by step.",
+                    title: AppLocalizations.of(
+                      context,
+                    ).offerToLeaseWorkingWithAgentNoTitle,
+                    description: AppLocalizations.of(
+                      context,
+                    ).offerToLeaseWorkingWithAgentNoDescription,
                     isSelected: selectedOption == 'no',
                     onTap: () => setState(() => selectedOption = 'no'),
                   ),
@@ -100,7 +113,7 @@ class _AgentDetailsViewState extends State<AgentDetailsView> {
                   );
                 }
               },
-              text: "Continue",
+              text: AppLocalizations.of(context).offerToLeaseContinue,
               isDisabled: selectedOption == null,
               borderRadius: BorderRadius.circular(16.r),
               height: 50.h,

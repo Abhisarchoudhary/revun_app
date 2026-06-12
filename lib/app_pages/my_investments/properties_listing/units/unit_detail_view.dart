@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/my_investments/properties_listing/stays/stays_view.dart';
 import 'package:revun/app_pages/my_investments/transactions/transactions_screen.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -789,7 +789,7 @@ class _UnitDetailViewState extends State<UnitDetailView> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => OwnerProfileScreen()),
+          MaterialPageRoute(builder: (context) => ProfileScreen()),
         );
       },
       child: Column(

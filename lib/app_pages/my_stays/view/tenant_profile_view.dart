@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/photos_and_videos/photo_details_view.dart';
+import 'package:revun/app_pages/profile/widgets/privacy_security_sheet.dart';
 import 'package:revun/app_pages/property_details/video_details_view.dart';
 import 'package:revun/app_pages/property_details/widgets/review_dialog_widget.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -49,7 +51,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: 'Profile',
+        title: AppLocalizations.of(context).tenantProfileTitle,
         actions: [
           GestureDetector(
             onTap: () => _showProfileMenu(context),
@@ -91,7 +93,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                       height: 50.h,
                       child: Center(
                         child: Text(
-                          "Remove",
+                          AppLocalizations.of(context).tenantProfileRemove,
                           style: AppTextStyleSU.regular16(
                             AppColors.errorTextColor,
                           ),
@@ -124,7 +126,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Send reminder",
+                          AppLocalizations.of(context).tenantProfileSendReminder,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.newPrimaryColor,
                           ),
@@ -167,7 +169,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                             Padding(
                               padding: EdgeInsets.only(right: 24.w),
                               child: Text(
-                                "Please keep all communication, documents, and payments within this app. This keeps everything safe, simple, and easy to review anytime.",
+                                AppLocalizations.of(
+                                  context,
+                                ).tenantProfileKeepCommunicationNotice,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.secondaryText,
                                 ).copyWith(height: 19.6 / 14),
@@ -175,9 +179,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                             ),
                             10.verticalSpace,
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () => PrivacySecurityPage.show(context),
                               child: Text(
-                                "Learn more",
+                                AppLocalizations.of(context).tenantProfileLearnMore,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.newPrimaryColor,
                                 ).copyWith(letterSpacing: 0.32),
@@ -326,7 +330,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 3.0),
                           child: Text(
-                            "Rating",
+                            AppLocalizations.of(context).tenantProfileRating,
                             style: AppTextStyleSU.regular16(
                               AppColors.lightText,
                             ),
@@ -365,7 +369,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                       Padding(
                         padding: const EdgeInsets.only(top: 3.0),
                         child: Text(
-                          "Points",
+                          AppLocalizations.of(context).tenantProfilePoints,
                           style: AppTextStyleSU.regular16(AppColors.lightText),
                         ),
                       ),
@@ -389,9 +393,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Introduction",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          Text(
+            AppLocalizations.of(context).tenantProfileIntroduction,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
           ),
           24.verticalSpace,
           isShowVideo
@@ -419,11 +423,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
           const SizedBox(height: 16),
 
           Text(
-            "I'm 27 years old and work full-time as a bank teller with a steady 9-to-5 schedule. Since my weekdays are usually structured, I really appreciate coming home to a space that feels calm, clean, and welcoming. I'm looking for a long-term living arrangement (12+ months) with a roommate who values mutual respect and a comfortable home environment."
-            "\n\n"
-            "I'd describe myself as more on the introverted side, but I enjoy occasional conversations, shared meals, or movie nights. I also value personal space and quiet time, so I'm respectful of boundaries. On weekends, I usually like to relax, catch up on reading, or explore new cafés around the city."
-            "\n\n"
-            "My ideal roommate would be someone who is considerate, responsible, and easygoing—someone who understands the importance of keeping common areas tidy and who communicates openly. I believe a good roommate relationship is built on trust, respect, and the little things that make daily life smoother for both people.",
+            AppLocalizations.of(context).tenantProfileIntroductionBody,
             style: AppTextStyleSU.regular16(
               AppColors.primaryText,
               textHeight: 1.4,
@@ -439,7 +439,9 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
               });
             },
             child: Text(
-              isExpanded ? "Read less" : "Read more",
+              isExpanded
+                  ? AppLocalizations.of(context).tenantProfileReadLess
+                  : AppLocalizations.of(context).tenantProfileReadMore,
               style: AppTextStyleSU.semiBold16(AppColors.secondaryText),
             ),
           ),
@@ -462,7 +464,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
             child: Row(
               children: [
                 Text(
-                  "Reviews",
+                  AppLocalizations.of(context).tenantProfileReviews,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 Spacer(),
@@ -483,68 +485,88 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
               children: [
                 _reviewItem(
                   name: "James C",
-                  title: "Landlord",
+                  title: AppLocalizations.of(context).tenantProfileRoleLandlord,
                   avatar: ImagePath.ownerTempImage2,
                   text:
-                      "“John took great care of the property and was easy to communicate with. Very reliable and low-maintenance tenant.”",
+                      AppLocalizations.of(context).tenantProfileReviewGreatCare,
                 ),
 
                 _reviewItem(
                   name: "Olivia B",
-                  title: "Plumber",
+                  title: AppLocalizations.of(context).tenantProfileRolePlumber,
                   avatar: ImagePath.ownerTempImage3,
                   text:
-                      "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                      AppLocalizations.of(
+                        context,
+                      ).tenantProfileReviewResponsible,
                 ),
 
                 _reviewItem(
                   name: "James C",
-                  title: "Manager",
+                  title: AppLocalizations.of(context).tenantProfileRoleManager,
                   avatar: ImagePath.profileImage1,
-                  text: "John took great care of the property...",
+                  text:
+                      AppLocalizations.of(
+                        context,
+                      ).tenantProfileReviewGreatCareShort,
                 ),
 
                 _reviewItem(
                   name: "Olivia B",
-                  title: "Tenant",
+                  title: AppLocalizations.of(context).tenantProfileRoleTenant,
                   avatar: ImagePath.ownerTempImage2,
                   text:
-                      "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                      AppLocalizations.of(
+                        context,
+                      ).tenantProfileReviewResponsible,
                 ),
                 _reviewItem(
                   name: "James C",
-                  title: "Agent",
+                  title: AppLocalizations.of(context).tenantProfileRoleAgent,
                   avatar: ImagePath.ownerTempImage3,
                   text:
-                      "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                      AppLocalizations.of(
+                        context,
+                      ).tenantProfileReviewResponsible,
                 ),
                 if (showMore)
                   _reviewItem(
                     name: "James C",
-                    title: "Server",
+                    title: AppLocalizations.of(context).tenantProfileRoleServer,
                     avatar: ImagePath.ownerTempImage2,
-                    text: "John took great care of the property...",
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).tenantProfileReviewGreatCareShort,
                   ),
                 if (showMore)
                   _reviewItem(
                     name: "Olivia B",
-                    title: "Driver",
+                    title: AppLocalizations.of(context).tenantProfileRoleDriver,
                     avatar: ImagePath.ownerTempImage3,
                     text:
-                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantProfileReviewResponsible,
                   ),
                 if (showMore)
                   _reviewItem(
                     name: "James C",
-                    title: "Gardener",
+                    title:
+                        AppLocalizations.of(context).tenantProfileRoleGardener,
                     avatar: ImagePath.profileImage1,
                     text:
-                        "“John was a responsible tenant who paid rent on time. He kept the unit clean and followed all house rules.”",
+                        AppLocalizations.of(
+                          context,
+                        ).tenantProfileReviewResponsible,
                   ),
                 AppCommonTextButton(
                   width: 180,
                   fontStyle: AppTextStyleSU.semiBold16(AppColors.primaryText),
-                  text: showMore ? "Show Less" : "Show More",
+                  text:
+                      showMore
+                          ? AppLocalizations.of(context).tenantProfileShowLess
+                          : AppLocalizations.of(context).tenantProfileShowMore,
                   onPressed: () {
                     setState(() {
                       showMore = !showMore;
@@ -641,7 +663,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                     ),
                     8.verticalSpace,
                     Text(
-                      "3 days ago",
+                      AppLocalizations.of(context).tenantProfileThreeDaysAgo,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                   ],
@@ -678,15 +700,32 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _menuItem("Calls", ImagePath.callIcon),
-                    _menuItem("Events", ImagePath.ownerCalenderIcon),
-                    _menuItem("Payments", ImagePath.paymentsIcon),
                     _menuItem(
-                      "Documents & media",
+                      AppLocalizations.of(context).tenantProfileMenuCalls,
+                      ImagePath.callIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).tenantProfileMenuEvents,
+                      ImagePath.ownerCalenderIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).tenantProfileMenuPayments,
+                      ImagePath.paymentsIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(
+                        context,
+                      ).tenantProfileMenuDocumentsMedia,
                       ImagePath.documentAndMediaIcon,
                     ),
-                    _menuItem("Mute", ImagePath.muteIcon),
-                    _menuItem("Share profile", ImagePath.shareIcon),
+                    _menuItem(
+                      AppLocalizations.of(context).tenantProfileMenuMute,
+                      ImagePath.muteIcon,
+                    ),
+                    _menuItem(
+                      AppLocalizations.of(context).tenantProfileMenuShareProfile,
+                      ImagePath.shareIcon,
+                    ),
                     Container(
                       height: 3.h,
                       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -746,7 +785,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                             ),
                             8.horizontalSpace,
                             Text(
-                              "Report",
+                              AppLocalizations.of(context).tenantProfileReport,
                               style: AppTextStyleSU.regular16(
                                 AppColors.errorColor,
                               ),
@@ -798,7 +837,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      "Remove Tenant",
+                      AppLocalizations.of(context).tenantProfileRemoveTenant,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
@@ -812,24 +851,33 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                         children: [
                           TextSpan(
                             text:
-                                "If you continue, this person will be removed from this ",
+                                AppLocalizations.of(
+                                  context,
+                                ).tenantProfileRemoveDialogPrefix,
                           ),
                           TextSpan(
-                            text: "Offer to Lease",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).tenantProfileOfferToLease,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ).copyWith(height: 20 / 16),
                           ),
                           TextSpan(
                             text:
-                                ". They will not be listed on the lease and will not be responsible for any lease terms (including rent, utilities, or other obligations).",
+                                AppLocalizations.of(
+                                  context,
+                                ).tenantProfileRemoveDialogSuffix,
                           ),
                         ],
                       ),
                     ),
                     16.verticalSpace,
                     Text(
-                      "The owner will no longer see their name or information on the offer/lease.",
+                      AppLocalizations.of(
+                        context,
+                      ).tenantProfileRemoveDialogOwnerNote,
                       style: AppTextStyleSU.regular16(
                         AppColors.subTextColor,
                       ).copyWith(height: 20 / 16),
@@ -845,7 +893,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                               height: 50.h,
                               child: Center(
                                 child: Text(
-                                  "Cancel",
+                                  AppLocalizations.of(context).cancel,
                                   style: AppTextStyleSU.regular18(
                                     AppColors.primaryText,
                                   ),
@@ -865,7 +913,7 @@ class _TenantProfileScreenState extends State<TenantProfileScreen>
                               height: 50.h,
                               child: Center(
                                 child: Text(
-                                  "Remove",
+                                  AppLocalizations.of(context).tenantProfileRemove,
                                   style: AppTextStyleSU.semiBold18(
                                     AppColors.errorTextColor,
                                   ),

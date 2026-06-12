@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/emergency_in_home_page.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/how_to_report_harassment_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -13,7 +14,7 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -24,14 +25,13 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Safety & Security > ",
+                    text: AppLocalizations.of(context).helpCenterSafetySecurityBreadcrumb,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text:
-                        "How can I stay safe when meeting a potential roommate?",
+                    text: AppLocalizations.of(context).staySafeRoommateTitle,
                     style: AppTextStyleSU.regular14(
                       AppColors.blueSegment,
                     ).copyWith(height: 1.4),
@@ -43,7 +43,7 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
 
             // --- MAIN TITLE ---
             Text(
-              "How can I stay safe when meeting a potential roommate?",
+              AppLocalizations.of(context).staySafeRoommateTitle,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryColor,
               ).copyWith(height: 1.4),
@@ -52,7 +52,7 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
 
             // --- INTRO PARAGRAPH ---
             Text(
-              "Meeting a stranger can be intimidating, so we recommend following these \"Safety First\" steps:",
+              AppLocalizations.of(context).staySafeRoommateIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -62,33 +62,33 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
             // --- NUMBERED STEPS ---
             _buildNumberedStep(
               1,
-              "Stay on the Platform",
-              "Keep your conversations within the Revun chat until you have met in person. This allows our security systems to protect you from potential scams.",
+              AppLocalizations.of(context).staySafeStep1Title,
+              AppLocalizations.of(context).staySafeStep1Body,
             ),
             _buildNumberedStep(
               2,
-              "Public Meetups",
-              "Always arrange your first meeting in a busy, public place like a coffee shop. Never go to a private residence for the first meeting.",
+              AppLocalizations.of(context).staySafeStep2Title,
+              AppLocalizations.of(context).staySafeStep2Body,
             ),
             _buildNumberedStep(
               3,
-              "Share Your Plans",
-              "Use the \"Share Location\" feature in the Revun app to let a friend or family member know where you are going and who you are meeting.",
+              AppLocalizations.of(context).staySafeStep3Title,
+              AppLocalizations.of(context).staySafeStep3Body,
             ),
             _buildNumberedStep(
               4,
-              "Trust Your Instincts",
-              "If a match pressures you for money or personal financial details (like your SIN or bank password) before meeting, report them to us immediately.",
+              AppLocalizations.of(context).staySafeStep4Title,
+              AppLocalizations.of(context).staySafeStep4Body,
             ),
             const SizedBox(height: 24),
 
-            _buildActionLink(context, "Lodge legal dispute case"),
+            _buildActionLink(context, AppLocalizations.of(context).staySafeLodgeDispute),
 
             const SizedBox(height: 40),
 
             // --- RELATED TOPICS ---
             Text(
-              "Related topics",
+              AppLocalizations.of(context).relatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
@@ -96,12 +96,14 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
             const SizedBox(height: 16),
             _buildRelatedLink(
               context,
-              "What should I do in case of an emergency in my home?",
+              AppLocalizations.of(context).staySafeRelatedEmergency,
+              _RelatedDestination.emergency,
             ),
             const SizedBox(height: 12),
             _buildRelatedLink(
               context,
-              "How do I report harassment or inappropriate behavior?",
+              AppLocalizations.of(context).staySafeRelatedHarassment,
+              _RelatedDestination.harassment,
             ),
 
             const SizedBox(height: 40),
@@ -174,17 +176,21 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
     );
   }
 
-  Widget _buildRelatedLink(BuildContext context, String text) {
+  Widget _buildRelatedLink(
+    BuildContext context,
+    String text,
+    _RelatedDestination destination,
+  ) {
     return GestureDetector(
       onTap: () {
-        if (text.contains("emergency")) {
+        if (destination == _RelatedDestination.emergency) {
           Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => const EmergencyInHomePage(),
             ),
           );
-        } else if (text.contains("harassment")) {
+        } else if (destination == _RelatedDestination.harassment) {
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -210,7 +216,7 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpCenterWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -225,7 +231,7 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -244,7 +250,7 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpCenterRaiseTicket,
               style: AppTextStyleSU.semiBold16(
                 AppColors.primaryColor,
               ).copyWith(fontSize: 16),
@@ -255,3 +261,5 @@ class StaySafeMeetingRoommatePage extends StatelessWidget {
     );
   }
 }
+
+enum _RelatedDestination { emergency, harassment }

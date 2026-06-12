@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -40,7 +41,7 @@ class ExtraPaymentDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Extra Payment Goes To Wallet',
+              AppLocalizations.of(context).extraPaymentTitle,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold(AppColors.primaryText, 18),
             ),
@@ -54,7 +55,7 @@ class ExtraPaymentDialog extends StatelessWidget {
             ),
             12.verticalSpace,
             Text(
-              'We will add it to your wallet after\nverifying your Bank Deposit.',
+              AppLocalizations.of(context).extraPaymentWalletNote,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
@@ -67,7 +68,7 @@ class ExtraPaymentDialog extends StatelessWidget {
                 padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 24.w),
               ),
               child: Text(
-                'Okay',
+                AppLocalizations.of(context).extraPaymentOkay,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
             ),

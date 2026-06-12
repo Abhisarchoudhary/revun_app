@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -103,7 +104,9 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Send feeback"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).userFeedbackSendFeedback,
+      ),
       body: Stack(
         children: [
           SafeArea(
@@ -117,12 +120,12 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                 children: [
                   16.verticalSpace,
                   Text(
-                    'Winter Survey (2026)', // Kept text exactly as in image
+                    AppLocalizations.of(context).userFeedbackWinterSurveyTitle,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                   ),
                   16.verticalSpace,
                   Text(
-                    'Your invaluable feedback will help us improve the product experience.',
+                    AppLocalizations.of(context).userFeedbackSubtitle,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.4),
@@ -167,8 +170,12 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                     borderWidth: 1.5,
                     text:
                         _currentStep == _totalSteps - 1
-                            ? 'Submit feedback'
-                            : 'End feedback form',
+                            ? AppLocalizations.of(
+                              context,
+                            ).userFeedbackSubmitFeedback
+                            : AppLocalizations.of(
+                              context,
+                            ).userFeedbackEndFeedbackForm,
                     onPressed: () {
                       _nextStep();
                     },
@@ -271,13 +278,13 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
-              'What your heart says?',
+              AppLocalizations.of(context).userFeedbackWhatYourHeartSays,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
             ),
             16.verticalSpace,
             Text(
-              'How is your experience with HomeSwipe?',
+              AppLocalizations.of(context).userFeedbackExperienceQuestion,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryColor,
@@ -309,7 +316,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'What did you like the most?',
+                AppLocalizations.of(context).userFeedbackWhatDidYouLikeMost,
                 style: AppTextStyleSU.regular18(AppColors.subTextColor),
               ),
             ),
@@ -377,13 +384,13 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
-              'What your heart says?',
+              AppLocalizations.of(context).userFeedbackWhatYourHeartSays,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
             ),
             16.verticalSpace,
             Text(
-              'Which feature do you find most helpful?',
+              AppLocalizations.of(context).userFeedbackHelpfulFeatureQuestion,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryColor,
@@ -418,7 +425,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                   focusedErrorBorder: InputBorder.none,
                 ),
                 hint: Text(
-                  '-- Select --',
+                  AppLocalizations.of(context).userFeedbackSelectHint,
                   style: AppTextStyleSU.regular18(
                     AppColors.buttonDisabledColor,
                   ),
@@ -433,7 +440,9 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                     }).toList(),
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select feature.';
+                    return AppLocalizations.of(
+                      context,
+                    ).userFeedbackPleaseSelectFeature;
                   }
                   return null;
                 },
@@ -515,7 +524,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
               textInputAction: TextInputAction.done,
               maxLines: 4,
               decoration: InputDecoration(
-                hintText: 'Add more details (optional)',
+                hintText: AppLocalizations.of(context).userFeedbackAddMoreDetails,
                 hintStyle: AppTextStyleSU.regular18(
                   AppColors.buttonDisabledColor,
                 ),
@@ -554,13 +563,13 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
-              'What your heart says?',
+              AppLocalizations.of(context).userFeedbackWhatYourHeartSays,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
             ),
             16.verticalSpace,
             Text(
-              'What should we improve on our app?',
+              AppLocalizations.of(context).userFeedbackImproveQuestion,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
@@ -572,7 +581,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
               textInputAction: TextInputAction.done,
               maxLines: 3,
               decoration: InputDecoration(
-                hintText: 'Specific features, design, services,...',
+                hintText: AppLocalizations.of(context).userFeedbackImproveHint,
                 hintStyle: AppTextStyleSU.regular18(
                   AppColors.buttonDisabledColor,
                 ),
@@ -611,13 +620,13 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
         child: Column(
           children: [
             Text(
-              'What your heart says?',
+              AppLocalizations.of(context).userFeedbackWhatYourHeartSays,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular16(AppColors.primaryColor),
             ),
             16.verticalSpace,
             Text(
-              'How likely are you to recommend us?',
+              AppLocalizations.of(context).userFeedbackRecommendQuestion,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
@@ -687,11 +696,11 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Not likely',
+                        AppLocalizations.of(context).userFeedbackNotLikely,
                         style: AppTextStyleSU.regular14(AppColors.subTextColor),
                       ),
                       Text(
-                        'Very likely',
+                        AppLocalizations.of(context).userFeedbackVeryLikely,
                         style: AppTextStyleSU.regular14(AppColors.subTextColor),
                       ),
                     ],
@@ -702,7 +711,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
 
             30.verticalSpace,
             Text(
-              'And the last one!',
+              AppLocalizations.of(context).userFeedbackAndTheLastOne,
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             20.verticalSpace,
@@ -721,7 +730,7 @@ class _FeedbackWizardScreenState extends State<FeedbackWizardScreen> {
       width: 80.w,
       borderRadius: BorderRadius.circular(12),
       borderWidth: 1.5,
-      text: 'Skip',
+      text: AppLocalizations.of(context).skip,
       onPressed: () {
         _nextStep();
       },

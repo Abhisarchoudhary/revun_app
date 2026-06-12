@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -36,7 +37,7 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
       child: Scaffold(
         appBar: AppBarCommon(
           assetPath: ImagePath.backThemeIcon,
-          titleText: "Offer to lease",
+          titleText: AppLocalizations.of(context).offerToLeaseTitle,
           iconHeight: 40,
         ),
         body: SafeArea(
@@ -48,11 +49,11 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
                 padding: EdgeInsets.all(16),
                 child: RichText(
                   text: TextSpan(
-                    text: "Reserve your new",
+                    text: AppLocalizations.of(context).offerToLeaseReserveYourNew,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                     children: [
                       TextSpan(
-                        text: " Home!",
+                        text: AppLocalizations.of(context).offerToLeaseHomeSuffix,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.newPrimaryColor,
                         ),
@@ -73,13 +74,14 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
                 child: MyAccountTextField(
                   labelTextSize: 16,
                   labelWidget: Text(
-                    "Choose your move-in date.",
+                    AppLocalizations.of(context).offerToLeaseChooseMoveInDate,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
-                  labelText: "Choose your move-in date.",
+                  labelText:
+                      AppLocalizations.of(context).offerToLeaseChooseMoveInDate,
                   labelSpace: 16.verticalSpace,
                   readOnly: true,
-                  hintText: "Choose date",
+                  hintText: AppLocalizations.of(context).offerToLeaseChooseDate,
                   suffixIcon: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                     child: SvgPicture.asset(
@@ -132,7 +134,7 @@ class _OfferMoveInSelectionState extends State<OfferMoveInSelection> {
                       AppRoutes.offerRentSelectionView,
                     );
                   },
-                  text: "Continue",
+                  text: AppLocalizations.of(context).offerToLeaseContinue,
                   isDisabled: preferredMoveInDate == null,
                   borderRadius: BorderRadius.circular(16.r),
                 ),

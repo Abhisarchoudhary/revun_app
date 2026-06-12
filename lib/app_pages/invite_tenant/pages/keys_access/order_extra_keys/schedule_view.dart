@@ -5,6 +5,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_cubit.da
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/review_event_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class ScheduleView extends StatefulWidget {
@@ -58,7 +59,7 @@ class _ScheduleViewState extends State<ScheduleView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Schedule",
+          AppLocalizations.of(context).orderKeysScheduleTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -80,11 +81,11 @@ class _ScheduleViewState extends State<ScheduleView> {
                       ),
                       children: [
                         TextSpan(
-                          text: "Select a ",
+                          text: AppLocalizations.of(context).orderKeysSelectA,
                           style: TextStyle(color: _primary),
                         ),
                         TextSpan(
-                          text: "Date",
+                          text: AppLocalizations.of(context).orderKeysDate,
                           style: TextStyle(color: _blue),
                         ),
                       ],
@@ -96,13 +97,15 @@ class _ScheduleViewState extends State<ScheduleView> {
                       style: AppTextStyleSU.regular16(_subtext)
                           .copyWith(height: 22 / 16),
                       children: [
-                        const TextSpan(
-                          text:
-                              "Choose a date and time for your appointment. ",
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).orderKeysChooseDateTime,
                         ),
                         TextSpan(
-                          text:
-                              "All times are shown in your local time zone.",
+                          text: AppLocalizations.of(
+                            context,
+                          ).orderKeysAllTimesLocalZone,
                           style: AppTextStyleSU.semiBold16(_primary)
                               .copyWith(height: 22 / 16),
                         ),
@@ -133,11 +136,11 @@ class _ScheduleViewState extends State<ScheduleView> {
                         ),
                         children: [
                           TextSpan(
-                            text: "Pick a ",
+                            text: AppLocalizations.of(context).orderKeysPickA,
                             style: TextStyle(color: _primary),
                           ),
                           TextSpan(
-                            text: "time",
+                            text: AppLocalizations.of(context).orderKeysTime,
                             style: TextStyle(color: _blue),
                           ),
                         ],
@@ -266,7 +269,7 @@ class _ScheduleViewState extends State<ScheduleView> {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Next",
+              AppLocalizations.of(context).next,
               style: AppTextStyleSU.semiBold18(
                 canNext ? Colors.white : _muted,
               ),

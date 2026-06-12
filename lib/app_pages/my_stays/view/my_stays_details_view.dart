@@ -3,7 +3,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revun/app_pages/property_details/owner_profile_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
+import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
@@ -51,7 +52,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
       },
       child: Scaffold(
         appBar: CommonAppbar(
-          title: "Offer/reservation",
+          title: AppLocalizations.of(context).myStaysOfferReservation,
           leading: GestureDetector(
             onTap: () {
               NavigationService.navigateToAndRemoveAll(
@@ -134,7 +135,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                               borderRadius: BorderRadius.circular(16.r),
                             ),
                             child: Text(
-                              isCancelled ? "Rejected" : "Pending",
+                              isCancelled
+                                  ? AppLocalizations.of(context).myStaysRejected
+                                  : AppLocalizations.of(context).myStaysPending,
                               style: AppTextStyleSU.semiBold14(
                                 AppColors.textWhiteColor,
                               ),
@@ -250,13 +253,14 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: "Tenants ",
+                            text: AppLocalizations.of(context).myStaysTenants,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryText,
                             ),
                           ),
                           TextSpan(
-                            text: "Total- 2 Tenant",
+                            text:
+                                AppLocalizations.of(context).myStaysTotalTenant,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ).copyWith(fontStyle: FontStyle.italic),
@@ -357,7 +361,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                       ),
                                       8.verticalSpace,
                                       Text(
-                                        "Lease Info",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).myStaysLeaseInfo,
                                         style: AppTextStyleSU.regular13(
                                           AppColors.primaryText,
                                         ),
@@ -414,7 +420,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                   ),
                                   8.verticalSpace,
                                   Text(
-                                    "Transactions",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysTransactions,
                                     style: AppTextStyleSU.regular14(
                                       AppColors.primaryText,
                                     ),
@@ -449,7 +457,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                 ),
                                 8.verticalSpace,
                                 Text(
-                                  "Services",
+                                  AppLocalizations.of(context).myStaysServices,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.primaryText,
                                   ),
@@ -468,7 +476,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => OwnerProfileScreen(),
+                                builder: (context) => ProfileScreen(),
                               ),
                             );
                           },
@@ -535,7 +543,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                   ),
                                   11.horizontalSpace,
                                   Text(
-                                    "Chat",
+                                    AppLocalizations.of(context).myStaysChat,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.primaryColor,
                                     ),
@@ -560,7 +568,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                   MaterialPageRoute(
                                     builder:
                                         (context) =>
-                                            OwnerProfileScreen(isReviews: true),
+                                            ProfileScreen(isReviews: true),
                                   ),
                                 );
                               },
@@ -590,7 +598,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                           top: 3.0,
                                         ),
                                         child: Text(
-                                          "Rating",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).myStaysRating,
                                           style: AppTextStyleSU.regular16(
                                             AppColors.lightText,
                                           ),
@@ -630,7 +640,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                     Padding(
                                       padding: const EdgeInsets.only(top: 3.0),
                                       child: Text(
-                                        "Points",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).myStaysPoints,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.lightText,
                                         ),
@@ -671,7 +683,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                     Padding(
                                       padding: const EdgeInsets.only(top: 3.0),
                                       child: Text(
-                                        "Properties",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).myStaysProperties,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.lightText,
                                         ),
@@ -687,7 +701,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                     ),
                     24.verticalSpace,
                     Text(
-                      "The owner has two (2) business days to accept or decline your offer. If the owner does not respond within this time, your offer will automatically expire and the deposit you paid will be fully refunded to your account.",
+                      AppLocalizations.of(context).myStaysOwnerResponseNotice,
                       style: AppTextStyleSU.regular16(
                         AppColors.subTextColor,
                         textHeight: 22 / 16,
@@ -727,7 +741,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                         height: 50.h,
                         padding: EdgeInsets.symmetric(horizontal: 16.w),
                         borderRadius: BorderRadius.circular(16),
-                        text: "Cancel offer",
+                        text: AppLocalizations.of(context).myStaysCancelOffer,
                         onPressed: () {
                           _showCancelOfferDialog();
                         },
@@ -743,7 +757,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                       child: AppCommonButton(
                         height: 50.h,
                         padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        text: "Edit offer",
+                        text: AppLocalizations.of(context).myStaysEditOffer,
                         borderRadius: BorderRadius.circular(16),
                         onPressed: () {},
                         fontStyle: AppTextStyleSU.semiBold16(
@@ -758,7 +772,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                       child: AppCommonButton(
                         height: 50.h,
                         padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        text: "Reserve",
+                        text: AppLocalizations.of(context).myStaysReserve,
                         borderRadius: BorderRadius.circular(16),
                         onPressed: () {
                           NavigationService.navigateTo(AppRoutes.myStaysView);
@@ -803,13 +817,13 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                   children: [
                     8.verticalSpace,
                     Text(
-                      "Cancel Reservation?",
+                      AppLocalizations.of(context).myStaysCancelReservation,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       textAlign: TextAlign.center,
                     ),
                     16.verticalSpace,
                     Text(
-                      "If you cancel this reservation, the deposit will not be refunded. Do you want to continue?",
+                      AppLocalizations.of(context).myStaysCancelReservationBody,
                       style: AppTextStyleSU.regular16(
                         Color(0xFF001D3D),
                         textHeight: 1.25,
@@ -823,7 +837,8 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                           flex: 3,
                           child: AppCommonTextButton(
                             height: 50,
-                            text: "Cancel Reserve",
+                            text:
+                                AppLocalizations.of(context).myStaysCancelReserve,
                             onPressed: () {
                               Navigator.of(context).pop();
                               _showCancellationConfirmation();
@@ -838,7 +853,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                           flex: 2,
                           child: AppCommonTextButton(
                             height: 50,
-                            text: "Go Back",
+                            text: AppLocalizations.of(context).myStaysGoBack,
                             onPressed: () {
                               Navigator.of(context).pop();
                             },
@@ -886,7 +901,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                       left: 16.w,
                     ),
                     child: Text(
-                      "Reserve Cancelled!",
+                      AppLocalizations.of(context).myStaysReserveCancelled,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       textAlign: TextAlign.center, // centers text in Expanded
                     ),
@@ -906,10 +921,16 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                         // ),
                         RichText(
                           text: TextSpan(
-                            text: "Your reservation has been",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).myStaysYourReservationHasBeen,
                             children: [
                               TextSpan(
-                                text: "cancelled",
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysCancelledLower,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                   textHeight: 1.25,
@@ -961,7 +982,9 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                                         ),
                                       ),
                                       child: Text(
-                                        "Cancelled",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).myStaysCancelled,
                                         style: AppTextStyleSU.semiBold14(
                                           AppColors.textWhiteColor,
                                         ),
@@ -1055,7 +1078,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                         AppCommonTextButton(
                           height: 50,
                           width: double.infinity,
-                          text: "Done",
+                          text: AppLocalizations.of(context).done,
                           onPressed: () {
                             setState(() {
                               isCancelled = true; // update status
@@ -1104,7 +1127,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                       left: 16.w,
                     ),
                     child: Text(
-                      "Reserved!",
+                      AppLocalizations.of(context).myStaysReserved,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       textAlign: TextAlign.center, // centers text in Expanded
                     ),
@@ -1123,9 +1146,11 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             ),
 
                             children: [
-                              const TextSpan(
+                              TextSpan(
                                 text:
-                                    "The owner will review your offer, and you'll be notified once accepted.",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysOwnerWillReview,
                               ),
                               // TextSpan(
                               //   text: '"My Stays."',
@@ -1245,12 +1270,17 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             ),
 
                             children: [
-                              const TextSpan(
+                              TextSpan(
                                 text:
-                                    "You may edit your offer before the owner reviews it, but not after. You can manage this reservation anytime in ",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysEditOfferNotice,
                               ),
                               TextSpan(
-                                text: '"My Stays."',
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysMyStaysQuoted,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.subTextColor,
                                   textHeight: 1.25,
@@ -1266,7 +1296,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                               child: AppCommonTextButton(
                                 height: 50,
                                 width: double.infinity,
-                                text: "My Stays",
+                                text: AppLocalizations.of(context).myStaysMyStays,
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                   NavigationService.navigateTo(
@@ -1283,7 +1313,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                               child: AppCommonTextButton(
                                 height: 50,
                                 width: double.infinity,
-                                text: "Done",
+                                text: AppLocalizations.of(context).done,
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                   _showCompleteDialog();
@@ -1333,7 +1363,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                       left: 16.w,
                     ),
                     child: Text(
-                      "Fill-out your details",
+                      AppLocalizations.of(context).myStaysFillOutDetails,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       textAlign: TextAlign.center, // centers text in Expanded
                     ),
@@ -1352,28 +1382,42 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                             ),
 
                             children: [
-                              const TextSpan(text: "Please fill-in "),
                               TextSpan(
-                                text: 'My Details',
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysPleaseFillIn,
+                              ),
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(context).myStaysMyDetails,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                   textHeight: 20 / 16,
                                 ), // bold
                               ),
 
-                              const TextSpan(
-                                text: " and upload your documents in the ",
+                              TextSpan(
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysAndUploadDocuments,
                               ),
                               TextSpan(
-                                text: 'Documents Vault ',
+                                text:
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysDocumentsVault,
                                 style: AppTextStyleSU.semiBold16(
                                   const Color(0xFF001D3D),
                                   textHeight: 20 / 16,
                                 ), // bold
                               ),
-                              const TextSpan(
+                              TextSpan(
                                 text:
-                                    "so the owner can review your offer. You only have to do this one time, and it will stay saved for \nany future offers.",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).myStaysReviewOfferOneTime,
                               ),
                             ],
                           ),
@@ -1396,7 +1440,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                               child: AppCommonTextButton(
                                 height: 50,
                                 width: double.infinity,
-                                text: "Later",
+                                text: AppLocalizations.of(context).myStaysLater,
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
@@ -1409,7 +1453,7 @@ class _MyStaysDetailsViewState extends State<MyStaysDetailsView> {
                               child: AppCommonTextButton(
                                 height: 50,
                                 width: double.infinity,
-                                text: "Fill Now!",
+                                text: AppLocalizations.of(context).myStaysFillNow,
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                   NavigationService.navigateTo(

@@ -420,6 +420,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:revun/app_pages/pets/cubit/pets_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../../api/api_service/account_details.dart';
 import '../../../api/base_service.dart';
@@ -507,7 +508,9 @@ class PetsCubit extends Cubit<PetsState> {
   void onNextStep(BuildContext context) async {
     if (!validatePetForm()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill all required fields")),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).petsFillAllRequiredFields),
+        ),
       );
       return;
     }
@@ -526,7 +529,11 @@ class PetsCubit extends Cubit<PetsState> {
         Navigator.of(context).pop();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Failed to save pet data. Please try again.")),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).petsFailedToSavePetData,
+            ),
+          ),
         );
       }
     } catch (e) {
@@ -534,6 +541,45 @@ class PetsCubit extends Cubit<PetsState> {
       // ScaffoldMessenger.of(context).showSnackBar(
       //   const SnackBar(content: Text("Something went wrong, please try again.")),
       // );
+    } finally {
+      emit(state.copyWith(isLoading: false));
+    }
+  }
+
+  /// Persists a "No pets" selection (has_pet: false) and exits the flow.
+  /// Without this the "No" choice was never saved — the user just popped back.
+  Future<void> onNoPets(BuildContext context) async {
+    try {
+      emit(state.copyWith(isLoading: true));
+
+      final Map<String, dynamic> requestData = {
+        'type': 'PETS',
+        'data': [
+          {'has_pet': false},
+        ],
+      };
+      log("Saving no-pets: $requestData");
+
+      final response = await _apiService.post(
+        '/account-information',
+        data: requestData,
+      );
+
+      final success = response != null && response['success'] == true;
+      if (success) {
+        if (context.mounted) {
+          context.read<AccountDetailsCubit>().fetchAccountInformation();
+          Navigator.of(context).pop();
+        }
+      } else if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).petsFailedToSave),
+          ),
+        );
+      }
+    } catch (e) {
+      log("Error saving no-pets: $e");
     } finally {
       emit(state.copyWith(isLoading: false));
     }
@@ -897,7 +943,7 @@ class PetsCubit extends Cubit<PetsState> {
         context.read<AccountDetailsCubit>().fetchAccountInformation();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("Data added successfully ✅"),
+            content: Text(AppLocalizations.of(context).petsDataAddedSuccessfully),
             backgroundColor: Colors.green,
           ),
         );

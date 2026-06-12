@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -41,13 +42,13 @@ class TourConfirmDialogWidget extends StatelessWidget {
                     24.horizontalSpace,
                     RichText(
                       text: TextSpan(
-                        text: "Tour ",
+                        text: AppLocalizations.of(context).identityVerificationTourPrefix,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.primaryColor,
                         ),
                         children: [
                           TextSpan(
-                            text: "Confirmed",
+                            text: AppLocalizations.of(context).identityVerificationTourConfirmed,
                             style: AppTextStyleSU.semiBold24(
                               AppColors.newPrimaryColor,
                             ),
@@ -75,7 +76,7 @@ class TourConfirmDialogWidget extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.0),
                   child: Text(
-                    "Your tour has been confirmed. We\nlook forward to meeting you.",
+                    AppLocalizations.of(context).identityVerificationTourConfirmedMessage,
                     style: AppTextStyleSU.regular16(
                       AppColors.textBlackColor,
                       textHeight: 20 / 16,
@@ -202,14 +203,22 @@ class TourConfirmDialogWidget extends StatelessWidget {
                 ),
                 24.verticalSpace,
                 AppCommonTextButton(
-                  text: "Done",
+                  text: AppLocalizations.of(context).identityVerificationDone,
                   onPressed: () {
+                    final tourId = tour?.id;
+                    if (tourId == null) {
+                      Navigator.of(context).popUntil(
+                        (route) =>
+                            route.settings.name == AppRoutes.yourTourView,
+                      );
+                      return;
+                    }
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
                         builder:
                             (context) => TourDetailsView(
-                              tourId: tour!.id!,
+                              tourId: tourId,
                               tourStatus: tour!.propertyScheduleStatus.name,
                               propertyId: tour!.propertyId,
                               imagePath: tour?.property?.thumbnailImage,

@@ -13,6 +13,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -132,7 +133,9 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Error processing image. Please try again.'),
+          content: Text(
+            AppLocalizations.of(context).uploadPictureProcessingError,
+          ),
           backgroundColor: Colors.red,
           duration: Duration(seconds: 2),
         ),
@@ -172,7 +175,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Failed to upload profile photo. Please try again.',
+                AppLocalizations.of(context).uploadPicturePhotoUploadFailed,
               ),
               backgroundColor: Colors.red,
               duration: Duration(seconds: 2),
@@ -215,7 +218,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
 
         return Scaffold(
           appBar: CommonAppbar(
-            title: "Roommate profile",
+            title: AppLocalizations.of(context).uploadPictureRoommateProfile,
             leading:
                 isEditMode
                     ? InkWell(
@@ -233,7 +236,9 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
 
                 // Upload Picture heading
                 Text(
-                  isEditMode ? "Edit Your Picture" : "Upload Picture",
+                  isEditMode
+                      ? AppLocalizations.of(context).uploadPictureEditTitle
+                      : AppLocalizations.of(context).uploadPictureTitle,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
 
@@ -241,7 +246,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
 
                 // Subtitle
                 Text(
-                  "You can upload your profile picture here.",
+                  AppLocalizations.of(context).uploadPictureSubtitle,
                   style: AppTextStyleSU.regular14(AppColors.lightText),
                 ),
                 4.verticalSpace,
@@ -285,7 +290,10 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
                     isEditMode
                         ? AppCommonButton(
                           width: double.infinity,
-                          text: isProcessing ? "" : "Done",
+                          text:
+                              isProcessing
+                                  ? ""
+                                  : AppLocalizations.of(context).done,
                           onPressed: _saveCroppedImage,
                           borderColor: AppColors.primaryColor,
                           backgroundColor: AppColors.primaryColor,
@@ -303,7 +311,12 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
                         )
                         : AppCommonButton(
                           width: double.infinity,
-                          text: isUploading ? "" : "Save & Preview",
+                          text:
+                              isUploading
+                                  ? ""
+                                  : AppLocalizations.of(
+                                    context,
+                                  ).uploadPictureSaveAndPreview,
                           onPressed:
                               hasImage && !isUploading
                                   ? () {
@@ -574,7 +587,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
 
           // Upload text
           Text(
-            "Upload your Photos",
+            AppLocalizations.of(context).uploadPicturePlaceholder,
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
 
@@ -582,7 +595,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
 
           // File format text
           Text(
-            "in .jpg or .png",
+            AppLocalizations.of(context).uploadPictureFileFormat,
             style: AppTextStyleSU.regular14(AppColors.lightText),
           ),
         ],
@@ -690,7 +703,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                "Edit Photo",
+                AppLocalizations.of(context).uploadPictureEditPhoto,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               ),
               20.verticalSpace,
@@ -700,7 +713,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
                   // Crop option
                   _buildImageOption(
                     icon: Icons.crop,
-                    title: "Crop",
+                    title: AppLocalizations.of(context).uploadPictureCrop,
                     onTap: () {
                       Navigator.pop(context);
                       // TODO: Implement network image download and crop
@@ -710,7 +723,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
                   // Rotate option
                   _buildImageOption(
                     icon: Icons.rotate_right,
-                    title: "Rotate",
+                    title: AppLocalizations.of(context).uploadPictureRotate,
                     onTap: () {
                       Navigator.pop(context);
                       // TODO: Implement rotation for network images
@@ -720,7 +733,7 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
                   // Delete option
                   _buildImageOption(
                     icon: Icons.delete_outline,
-                    title: "Delete",
+                    title: AppLocalizations.of(context).uploadPictureDelete,
                     onTap: () {
                       Navigator.pop(context);
                       // Show delete confirmation
@@ -773,10 +786,11 @@ class _UploadPicturePageState extends State<UploadPicturePage> {
       context: context,
       builder:
           (context) => DeleteDialog(
-            title: "Delete This Photo?",
-            subtitle: "Are you sure you want to Delete This Photo?",
-            btn2Text: "Delete",
-            btn1Text: "Cancel",
+            title: AppLocalizations.of(context).uploadPictureDeletePhotoTitle,
+            subtitle:
+                AppLocalizations.of(context).uploadPictureDeletePhotoSubtitle,
+            btn2Text: AppLocalizations.of(context).uploadPictureDelete,
+            btn1Text: AppLocalizations.of(context).cancel,
             btn2Click: () {
               // Close the dialog
               Navigator.of(context).pop();

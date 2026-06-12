@@ -7,6 +7,7 @@ import 'package:revun/api/api_service/tenant_account_service.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_underline_text.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -101,7 +102,8 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
         resetToken ??= response['reset_token'] as String?;
         if (resetToken == null || resetToken.isEmpty) {
           setState(() {
-            _otpMessage = 'Unable to verify OTP. Please try again.';
+            _otpMessage =
+                AppLocalizations.of(context).forgotPasswordVerifyOtpFailed;
             _otpTextColor = AppColors.errorTextColor;
           });
           return;
@@ -114,13 +116,13 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
       } else {
         setState(() {
           _otpMessage = (response?['message'] as String?) ??
-              'This code is invalid. Please check and try again.';
+              AppLocalizations.of(context).otpInvalidCode;
           _otpTextColor = AppColors.errorTextColor;
         });
       }
     } catch (_) {
       setState(() {
-        _otpMessage = 'Something went wrong. Please try again.';
+        _otpMessage = AppLocalizations.of(context).somethingWentWrongTryAgain;
         _otpTextColor = AppColors.errorTextColor;
       });
     } finally {
@@ -150,13 +152,13 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
       } else {
         setState(() {
           _otpMessage = (response?['message'] as String?) ??
-              'Failed to resend OTP. Please try again.';
+              AppLocalizations.of(context).forgotPasswordResendOtpFailed;
           _otpTextColor = AppColors.errorTextColor;
         });
       }
     } catch (_) {
       setState(() {
-        _otpMessage = 'Something went wrong. Please try again.';
+        _otpMessage = AppLocalizations.of(context).somethingWentWrongTryAgain;
         _otpTextColor = AppColors.errorTextColor;
       });
     } finally {
@@ -174,7 +176,7 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: 'Enter code',
+        titleText: AppLocalizations.of(context).otpEnterCodeTitle,
       ),
       resizeToAvoidBottomInset: true,
       body: Padding(
@@ -240,7 +242,7 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
                   width: double.infinity,
                   height: 50.h,
                   child: AppCommonButton(
-                    text: 'Verify',
+                    text: AppLocalizations.of(context).otpVerifyButton,
                     isLoading: _isVerifying,
                     onPressed: _verifyOtp,
                     isDisabled: !_isOtpButtonEnabled,
@@ -264,7 +266,8 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
                             child: Row(
                               children: [
                                 AppUnderlinedText(
-                                  text: 'Resend code',
+                                  text: AppLocalizations.of(context)
+                                      .otpResendCode,
                                   style: AppTextStyleSU.semiBold14(
                                     AppColors.lightText,
                                     isUnderline: true,
@@ -289,7 +292,8 @@ class _ForgotPasswordOtpViewState extends State<ForgotPasswordOtpView> {
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 8.0.r),
                               child: AppUnderlinedText(
-                                text: 'Resend code',
+                                text: AppLocalizations.of(context)
+                                    .otpResendCode,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.primaryText,
                                   isUnderline: true,

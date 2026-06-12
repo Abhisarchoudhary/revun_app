@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
@@ -33,7 +34,7 @@ class HomeTutorialCoach {
     if (!shouldShow) return;
 
     _tutorialCoachMark = TutorialCoachMark(
-      targets: _createTargets(),
+      targets: _createTargets(context),
       colorShadow: AppColors.primaryColor,
       opacityShadow: 0.85,
       imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
@@ -51,15 +52,15 @@ class HomeTutorialCoach {
     _tutorialCoachMark.show(context: context);
   }
 
-  List<TargetFocus> _createTargets() {
+  List<TargetFocus> _createTargets(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return [
       _buildTarget(
         key: homesTabKey,
         index: 1,
-        titlePrefix: 'Find ',
-        titleHighlight: 'Homes',
-        description:
-            'Browse listings picked for you. Tap any home to view details, check availability, or book a showing.',
+        titlePrefix: l10n.commonTutorialFindPrefix,
+        titleHighlight: l10n.commonTutorialHomesHighlight,
+        description: l10n.commonTutorialFindHomesDescription,
         contentAlign: ContentAlign.top,
         shape: ShapeLightFocus.RRect,
         alignment: Alignment.centerLeft,
@@ -67,10 +68,9 @@ class HomeTutorialCoach {
       _buildTarget(
         key: toursTabKey,
         index: 2,
-        titlePrefix: 'Watch Property ',
-        titleHighlight: 'Tours',
-        description:
-            'Watch video tours from owners to get a real feel for the home before you visit.',
+        titlePrefix: l10n.commonTutorialWatchPropertyPrefix,
+        titleHighlight: l10n.commonTutorialToursHighlight,
+        description: l10n.commonTutorialWatchToursDescription,
         contentAlign: ContentAlign.top,
         shape: ShapeLightFocus.RRect,
         alignment: Alignment.bottomCenter,
@@ -78,10 +78,9 @@ class HomeTutorialCoach {
       _buildTarget(
         key: mapButtonKey,
         index: 3,
-        titlePrefix: 'Homes on ',
-        titleHighlight: 'Map',
-        description:
-            'Use the interactive map to find homes near your work, favorite schools, or local hotspots.',
+        titlePrefix: l10n.commonTutorialHomesOnPrefix,
+        titleHighlight: l10n.commonTutorialMapHighlight,
+        description: l10n.commonTutorialMapDescription,
         contentAlign: ContentAlign.bottom,
         shape: ShapeLightFocus.RRect,
         alignment: Alignment.topLeft,
@@ -89,10 +88,9 @@ class HomeTutorialCoach {
       _buildTarget(
         key: filterButtonKey,
         index: 4,
-        titlePrefix: 'Rental ',
-        titleHighlight: 'Preferences',
-        description:
-            'Set your budget, home type, and must-have features to see homes that fit your needs.',
+        titlePrefix: l10n.commonTutorialRentalPrefix,
+        titleHighlight: l10n.commonTutorialPreferencesHighlight,
+        description: l10n.commonTutorialPreferencesDescription,
         contentAlign: ContentAlign.bottom,
         shape: ShapeLightFocus.RRect,
         alignment: Alignment.topRight,
@@ -100,11 +98,10 @@ class HomeTutorialCoach {
       _buildTarget(
         key: wishlistButtonKey,
         index: 5,
-        titlePrefix: 'View ',
-        titleHighlight: 'Saved',
-        titleSuffix: ' Homes',
-        description:
-            'Save homes you love to compare later, revisit details, or share with others.',
+        titlePrefix: l10n.commonTutorialViewPrefix,
+        titleHighlight: l10n.commonTutorialSavedHighlight,
+        titleSuffix: l10n.commonTutorialSavedHomesSuffix,
+        description: l10n.commonTutorialSavedDescription,
         contentAlign: ContentAlign.bottom,
         shape: ShapeLightFocus.RRect,
         alignment: Alignment.topCenter,
@@ -112,10 +109,9 @@ class HomeTutorialCoach {
       _buildTarget(
         key: calendarButtonKey,
         index: 6,
-        titlePrefix: 'Your Events ',
-        titleHighlight: 'Calendar',
-        description:
-            'Track tours, maintenance visits, consultations, move-ins, and live arrival updates so you\u2019re never left waiting.',
+        titlePrefix: l10n.commonTutorialYourEventsPrefix,
+        titleHighlight: l10n.commonTutorialCalendarHighlight,
+        description: l10n.commonTutorialCalendarDescription,
         contentAlign: ContentAlign.bottom,
         isLast: true,
         shape: ShapeLightFocus.RRect,
@@ -266,7 +262,7 @@ class _TutorialTooltip extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Center(
                           child: Text(
-                            'Skip',
+                            AppLocalizations.of(context).commonSkip,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                             ),
@@ -283,7 +279,7 @@ class _TutorialTooltip extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Center(
                           child: Text(
-                            'Next',
+                            AppLocalizations.of(context).commonNext,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.newPrimaryColor,
                             ),
@@ -300,7 +296,7 @@ class _TutorialTooltip extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: Center(
                           child: Text(
-                            'Done',
+                            AppLocalizations.of(context).commonDone,
                             style: AppTextStyleSU.bold16(
                               AppColors.newPrimaryColor,
                             ),

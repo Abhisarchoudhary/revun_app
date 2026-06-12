@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/current_roommates_page.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/disliked_list_page.dart';
 import 'package:revun/app_pages/roomates/screens/skiable_pages/skiable_pages/liked_list_page.dart';
@@ -41,7 +42,9 @@ class _ManageRoommatesPageState extends State<ManageRoommatesPage>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Manage Roommates"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).manageRoommatesTitle,
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +88,7 @@ class _ManageRoommatesPageState extends State<ManageRoommatesPage>
                           ),
                           15.verticalSpace,
                           Text(
-                            "Liked",
+                            AppLocalizations.of(context).manageRoommatesLiked,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -124,7 +127,9 @@ class _ManageRoommatesPageState extends State<ManageRoommatesPage>
                           ),
                           15.verticalSpace,
                           Text(
-                            "Disliked",
+                            AppLocalizations.of(
+                              context,
+                            ).manageRoommatesDisliked,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -161,7 +166,7 @@ class _ManageRoommatesPageState extends State<ManageRoommatesPage>
                           ),
                           15.verticalSpace,
                           Text(
-                            "Search",
+                            AppLocalizations.of(context).search,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -204,7 +209,9 @@ class _ManageRoommatesPageState extends State<ManageRoommatesPage>
                           Padding(
                             padding: EdgeInsets.only(left: 10.h),
                             child: Text(
-                              "Matched roommates",
+                              AppLocalizations.of(
+                                context,
+                              ).manageRoommatesMatchedTitle,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -357,7 +364,9 @@ class _ManageRoommatesPageState extends State<ManageRoommatesPage>
                           Padding(
                             padding: EdgeInsets.only(left: 10.h),
                             child: Text(
-                              "Current roommates",
+                              AppLocalizations.of(
+                                context,
+                              ).manageRoommatesCurrentTitle,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),

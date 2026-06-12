@@ -10,6 +10,7 @@ import 'package:revun/app_pages/offer_to_lease/cubit/document_sign_cubit.dart';
 import 'package:revun/app_pages/offer_to_lease/cubit/document_sign_state.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/my_stays/document_signatures.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -93,7 +94,7 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
       context,
       MaterialPageRoute(
         builder: (_) => SignatureScreen(
-          submitText: "Submit",
+          submitText: AppLocalizations.of(context).offerToLeaseSubmit,
           showSteps: false,
           onSubmit: (String signature, String signatureType) async {
             if (!widget._useApi) {
@@ -126,7 +127,7 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
       child: Scaffold(
         appBar: CommonAppbar(
           titleWidget: Text(
-            "Agreement to Lease",
+            AppLocalizations.of(context).offerToLeaseAgreementToLease,
             style: AppTextStyleSU.semiBold16(AppColors.primaryText),
           ),
           leading: Padding(
@@ -163,12 +164,14 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Review ",
+                          text:
+                              "${AppLocalizations.of(context).offerToLeaseReview} ",
                           style:
                               AppTextStyleSU.semiBold24(AppColors.primaryText),
                         ),
                         TextSpan(
-                          text: "Agreement to Lease",
+                          text: AppLocalizations.of(context)
+                              .offerToLeaseAgreementToLease,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ),
@@ -202,7 +205,7 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
               return AppCommonButton(
                 backgroundColor: AppColors.newPrimaryColor,
                 borderColor: AppColors.newPrimaryColor,
-                text: 'Click to sign',
+                text: AppLocalizations.of(context).offerToLeaseClickToSign,
                 borderRadius: BorderRadius.circular(16.r),
                 width: double.infinity,
                 height: 50.h,
@@ -341,7 +344,9 @@ class _OfferToLeaseViewState extends State<OfferToLeaseView> {
                     color: Colors.white,
                     alignment: Alignment.center,
                     child: Text(
-                      isExpanded ? "Show Less" : "Show more",
+                      isExpanded
+                          ? AppLocalizations.of(context).offerToLeaseShowLess
+                          : AppLocalizations.of(context).offerToLeaseShowMore,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                   ),

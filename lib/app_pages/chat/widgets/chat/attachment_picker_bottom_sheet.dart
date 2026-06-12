@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -62,42 +63,45 @@ class AttachmentPickerBottomSheet extends StatelessWidget {
   }
 
   /// Default attachment options
-  List<AttachmentOption> get _defaultOptions => [
-    const AttachmentOption(
-      type: ChatAttachmentType.events,
-      label: 'Events',
-      icon: ImagePath.events,
-    ),
-    const AttachmentOption(
-      type: ChatAttachmentType.meeting,
-      label: 'Meeting',
-      icon: ImagePath.meeting,
-    ),
-    const AttachmentOption(
-      type: ChatAttachmentType.payment,
-      label: 'Payment',
-      icon: ImagePath.payment,
-    ),
-    const AttachmentOption(
-      type: ChatAttachmentType.location,
-      label: 'Location',
-      icon: ImagePath.location,
-    ),
-    const AttachmentOption(
-      type: ChatAttachmentType.media,
-      label: 'Media',
-      icon: ImagePath.media,
-    ),
-    const AttachmentOption(
-      type: ChatAttachmentType.documents,
-      label: 'Documents',
-      icon: ImagePath.document,
-    ),
-  ];
+  List<AttachmentOption> _defaultOptions(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return [
+      AttachmentOption(
+        type: ChatAttachmentType.events,
+        label: l10n.chatAttachmentEvents,
+        icon: ImagePath.events,
+      ),
+      AttachmentOption(
+        type: ChatAttachmentType.meeting,
+        label: l10n.chatAttachmentMeeting,
+        icon: ImagePath.meeting,
+      ),
+      AttachmentOption(
+        type: ChatAttachmentType.payment,
+        label: l10n.chatAttachmentPayment,
+        icon: ImagePath.payment,
+      ),
+      AttachmentOption(
+        type: ChatAttachmentType.location,
+        label: l10n.chatAttachmentLocation,
+        icon: ImagePath.location,
+      ),
+      AttachmentOption(
+        type: ChatAttachmentType.media,
+        label: l10n.chatAttachmentMedia,
+        icon: ImagePath.media,
+      ),
+      AttachmentOption(
+        type: ChatAttachmentType.documents,
+        label: l10n.chatAttachmentDocuments,
+        icon: ImagePath.document,
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
-    final options = customOptions ?? _defaultOptions;
+    final options = customOptions ?? _defaultOptions(context);
     final bottomPadding = MediaQuery.of(context).padding.bottom;
 
     return Container(

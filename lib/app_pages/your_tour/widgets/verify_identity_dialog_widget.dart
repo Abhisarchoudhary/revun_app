@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -39,7 +40,8 @@ class VerifyIdentityDialogWidget extends StatelessWidget {
                   RichText(
                     textAlign: TextAlign.center,
                     text: TextSpan(
-                      text: "Verify Your Identity To Continue\n\n",
+                      text:
+                          "${AppLocalizations.of(context).yourTourVerifyIdentityTitle}\n\n",
                       style: AppTextStyleSU.semiBold20(
                         AppColors.primaryText,
                         textHeight: 1.20,
@@ -47,7 +49,9 @@ class VerifyIdentityDialogWidget extends StatelessWidget {
                       children: [
                         TextSpan(
                           text:
-                              "For everyone's safety, identity verification is required.",
+                              AppLocalizations.of(
+                                context,
+                              ).yourTourVerifyIdentitySubtitle,
                           style: AppTextStyleSU.regular20(
                             AppColors.primaryText,
                             textHeight: 1.20,
@@ -67,7 +71,7 @@ class VerifyIdentityDialogWidget extends StatelessWidget {
                     children: [
                       Expanded(
                         child: AppCommonTextButton(
-                          text: "Back",
+                          text: AppLocalizations.of(context).yourTourBack,
                           onPressed: () => NavigationService.goBack,
                           fontStyle: AppTextStyleSU.regular18(
                             AppColors.primaryText,
@@ -78,7 +82,7 @@ class VerifyIdentityDialogWidget extends StatelessWidget {
                       Expanded(
                         child: AppCommonTextButton(
                           borderRadius: BorderRadius.circular(16.r),
-                          text: "Verify Now",
+                          text: AppLocalizations.of(context).yourTourVerifyNow,
                           onPressed: () async {
                             final prefs = await SharedPreferences.getInstance();
                             if (isFromPropertyDetails) {

@@ -14,6 +14,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -69,7 +70,6 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
     return FeatureOnboardingOverlay(
       preferencesKey: PreferencesKeys.investmentsOnboardingScreen,
       pages: _investmentOnboardingPages(),
-      bottomPadding: 18.h,
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar:
@@ -80,7 +80,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                   centerTitle: false,
                   titleSpacing: 16,
                   title: Text(
-                    "My Investments",
+                    AppLocalizations.of(context).myInvestmentsTitle,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   actions: [
@@ -105,7 +105,9 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                       return _isCollapsed.value
                           ? RichText(
                             text: TextSpan(
-                              text: "Portfolio No . ",
+                              text: AppLocalizations.of(
+                                context,
+                              ).myInvestmentsPortfolioNoPrefix,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.primaryText,
                               ),
@@ -120,7 +122,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                             ),
                           )
                           : Text(
-                            "My Investments",
+                            AppLocalizations.of(context).myInvestmentsTitle,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                             ),
@@ -229,7 +231,9 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           child: Text(
-                            'Start Building Your Portfolio',
+                            AppLocalizations.of(
+                              context,
+                            ).myInvestmentsStartBuildingPortfolio,
                             style: AppTextStyleSU.semiBold20(Colors.white),
                           ),
                         ),
@@ -240,7 +244,9 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                             vertical: 8.h,
                           ),
                           child: Text(
-                            'Add your first property to track offers/tours, income & expenses, maintenance requests, all in one place.',
+                            AppLocalizations.of(
+                              context,
+                            ).myInvestmentsAddFirstPropertyDescription,
                             style: AppTextStyleSU.regular14(
                               Colors.white.withValues(alpha: 0.9),
                               textHeight: 1.3,
@@ -265,7 +271,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   child: Text(
-                    'Learn more',
+                    AppLocalizations.of(context).myInvestmentsLearnMore,
                     style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
                   ),
                 ),
@@ -284,7 +290,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'List a Property',
+                      AppLocalizations.of(context).myInvestmentsListAProperty,
                       style: AppTextStyleSU.semiBold16(Colors.white),
                     ),
                   ),
@@ -307,22 +313,26 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Your ',
+            text: AppLocalizations.of(context).myInvestmentsOnboardingGlanceTitleYour,
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             children: [
               TextSpan(
-                text: 'Investment',
+                text: AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingGlanceTitleInvestment,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ', At a Glance',
+                text: AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingGlanceTitleAtAGlance,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'See all your properties in one place. Track occupancy, activity, and performance.',
+            AppLocalizations.of(context).myInvestmentsOnboardingGlanceDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
@@ -332,18 +342,22 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Edit',
+            text: AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingEditTitleEdit,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: ' Your Unit, Anytime',
+                text: AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingEditTitleYourUnit,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Update your unit details, pricing, features, and information whenever you need.',
+            AppLocalizations.of(context).myInvestmentsOnboardingEditUnitDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
@@ -353,18 +367,18 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Scheduled',
+            text: AppLocalizations.of(context).myInvestmentsOnboardingToursTitleScheduled,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: ' Tours',
+                text: AppLocalizations.of(context).myInvestmentsOnboardingToursTitleTours,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'View upcoming showings, who is attending, and when each tour is happening.',
+            AppLocalizations.of(context).myInvestmentsOnboardingToursDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
@@ -374,12 +388,12 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Offers & Approvals',
+            text: AppLocalizations.of(context).myInvestmentsOnboardingOffersTitle,
             style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
           ),
         ),
         description:
-            'Review new offers, see their status, and respond before they expire.',
+            AppLocalizations.of(context).myInvestmentsOnboardingOffersDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
@@ -389,18 +403,22 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
         title: RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            text: 'Maintenance',
+            text: AppLocalizations.of(
+              context,
+            ).myInvestmentsOnboardingMaintenanceTitleMaintenance,
             style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
             children: [
               TextSpan(
-                text: ' Overview',
+                text: AppLocalizations.of(
+                  context,
+                ).myInvestmentsOnboardingMaintenanceTitleOverview,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Track all maintenance requests by priority and status, from submission to completion.',
+            AppLocalizations.of(context).myInvestmentsOnboardingMaintenanceDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
@@ -425,7 +443,7 @@ class _MyInvestmentsViewState extends State<MyInvestmentsView> {
           ),
         ),
         description:
-            'See how much you earned, what was spent, and what remains. Tap a month for details.',
+            AppLocalizations.of(context).myInvestmentsOnboardingFinancialDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/settings/media/cubit/media_settings_cubit.dart';
 import 'package:revun/app_pages/settings/media/cubit/media_settings_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/settings/media_settings.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -15,8 +16,23 @@ class MediaAutoDownloadOptionsPage extends StatelessWidget {
 
   const MediaAutoDownloadOptionsPage({super.key, required this.isWifi});
 
-  static const _options = ['Photos', 'Audio', 'Videos', 'Documents'];
   static const _keys = ['photos', 'audio', 'videos', 'documents'];
+
+  String _labelForKey(BuildContext context, String key) {
+    final l10n = AppLocalizations.of(context);
+    switch (key) {
+      case 'photos':
+        return l10n.mediaAutoDownloadPhotos;
+      case 'audio':
+        return l10n.mediaAutoDownloadAudio;
+      case 'videos':
+        return l10n.mediaAutoDownloadVideos;
+      case 'documents':
+        return l10n.mediaAutoDownloadDocuments;
+      default:
+        return key;
+    }
+  }
 
   AutoDownloadOptions? _optionsFromSettings(MediaSettingsData? s) {
     return isWifi ? s?.autoDownloadWifi : s?.autoDownloadMobileData;
@@ -35,7 +51,10 @@ class MediaAutoDownloadOptionsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = isWifi ? 'Over wi-fi' : 'Over mobile data';
+    final title =
+        isWifi
+            ? AppLocalizations.of(context).mediaAutoDownloadOverWifi
+            : AppLocalizations.of(context).mediaAutoDownloadOverMobileData;
 
     return Scaffold(
       appBar: CommonAppbar(title: title),
@@ -45,11 +64,11 @@ class MediaAutoDownloadOptionsPage extends StatelessWidget {
 
           return ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-            itemCount: _options.length,
+            itemCount: _keys.length,
             separatorBuilder: (_, __) => const SizedBox(height: 30),
             itemBuilder: (context, index) {
-              final label = _options[index];
               final key = _keys[index];
+              final label = _labelForKey(context, key);
               final value = _valueForKey(opts, key);
 
               return InkWell(

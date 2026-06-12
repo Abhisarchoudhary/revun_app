@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -48,7 +49,7 @@ class _MatchedRoommatesPageState extends State<CurrentRoommatesPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Current roommates",
+        title: AppLocalizations.of(context).roommateCurrentRoommatesTitle,
         actions: [
           Container(
             margin: EdgeInsets.only(right: 16.w),
@@ -150,7 +151,9 @@ class _MatchedRoommatesPageState extends State<CurrentRoommatesPage> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                "This feature is under development.",
+                                AppLocalizations.of(
+                                  context,
+                                ).roommateFeatureUnderDevelopment,
                               ),
                               duration: Duration(seconds: 2),
                             ),
@@ -233,7 +236,9 @@ class _MatchedRoommatesPageState extends State<CurrentRoommatesPage> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                "This feature is under development.",
+                                AppLocalizations.of(
+                                  context,
+                                ).roommateFeatureUnderDevelopment,
                               ),
                               duration: Duration(seconds: 2),
                             ),
@@ -265,7 +270,7 @@ class _MatchedRoommatesPageState extends State<CurrentRoommatesPage> {
           Icon(Icons.people_outline, size: 64.w, color: AppColors.lightText),
           16.verticalSpace,
           Text(
-            "No matched roommates yet",
+            AppLocalizations.of(context).roommateNoMatchedRoommates,
             style: AppTextStyleSU.regular16(AppColors.lightText),
           ),
         ],

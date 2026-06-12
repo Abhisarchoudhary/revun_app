@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/app_pages/add_property/pages/included_furniture/included_furniture_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -24,7 +25,9 @@ class _KitchenAppliancesPageState extends State<KitchenAppliancesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Appliance Details'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyApplianceDetails,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -42,9 +45,13 @@ class _KitchenAppliancesPageState extends State<KitchenAppliancesPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Select kitchen '),
                         TextSpan(
-                          text: 'appliance',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertySelectKitchen,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyAppliance,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -80,7 +87,9 @@ class _KitchenAppliancesPageState extends State<KitchenAppliancesPage> {
                             children: [
                               32.horizontalSpace,
                               Text(
-                                "Kitchen appliances",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyKitchenAppliances,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryColor,
                                   textHeight: 24 / 18,
@@ -205,7 +214,7 @@ class _KitchenAppliancesPageState extends State<KitchenAppliancesPage> {
                     16.verticalSpace,
                     AppCommonButtonContainer(
                       height: 50.h,
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       isDisabled:
                           state.kitchenInfoState?.totalSelectedItems == 0,
                       onPressed: () {
@@ -252,7 +261,7 @@ class _KitchenAppliancesPageState extends State<KitchenAppliancesPage> {
           focusedBorder: border,
         ),
         hint: Text(
-          item.selectedBrand ?? "Brand",
+          item.selectedBrand ?? AppLocalizations.of(context).addPropertyBrand,
           style: AppTextStyleSU.regular14(
             const Color(0xFF99A1AF),
           ),
@@ -313,7 +322,7 @@ class _KitchenAppliancesPageState extends State<KitchenAppliancesPage> {
           focusedBorder: border,
         ),
         hint: Text(
-          item.selectedColor ?? "Color",
+          item.selectedColor ?? AppLocalizations.of(context).addPropertyColor,
           style: AppTextStyleSU.regular14(
             const Color(0xFF99A1AF),
           ),

@@ -4,6 +4,7 @@ import 'package:percent_indicator/flutter_percent_indicator.dart';
 import 'package:revun/app_pages/property_details/widgets/custom_expandable_widget.dart';
 import 'package:revun/app_pages/property_details/widgets/features_listtile_widget.dart';
 import 'package:revun/app_pages/property_details/widgets/unit_feature_widget.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -143,7 +144,7 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         includedUtilities = value;
                       });
                     },
-                    title: "Included Utilities",
+                    title: AppLocalizations.of(context).propertyDetailsIncludedUtilities,
                     trailing: Container(
                       height: 40.h,
                       width: 40.w,
@@ -163,8 +164,8 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         children: [
                           Expanded(
                             child: FeaturesListTileWidget(
-                              title: "Electricity",
-                              subTitle: "Provider Name",
+                              title: AppLocalizations.of(context).propertyDetailsElectricity,
+                              subTitle: AppLocalizations.of(context).propertyDetailsProviderName,
                               iconPath: ImagePath.unitElectricityIcon,
                             ),
                           ),
@@ -187,8 +188,8 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         children: [
                           Expanded(
                             child: FeaturesListTileWidget(
-                              title: "Water",
-                              subTitle: "Provider Name",
+                              title: AppLocalizations.of(context).propertyDetailsWater,
+                              subTitle: AppLocalizations.of(context).propertyDetailsProviderName,
                               iconPath: ImagePath.unitWaterIcon,
                             ),
                           ),
@@ -211,8 +212,8 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         children: [
                           Expanded(
                             child: FeaturesListTileWidget(
-                              title: "Gas",
-                              subTitle: "Provider Name",
+                              title: AppLocalizations.of(context).propertyDetailsGas,
+                              subTitle: AppLocalizations.of(context).propertyDetailsProviderName,
                               iconPath: ImagePath.unitGasIcon,
                             ),
                           ),
@@ -235,8 +236,8 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         children: [
                           Expanded(
                             child: FeaturesListTileWidget(
-                              title: "Hot water tank",
-                              subTitle: "Provider Name",
+                              title: AppLocalizations.of(context).propertyDetailsHotWaterTank,
+                              subTitle: AppLocalizations.of(context).propertyDetailsProviderName,
                               iconPath: ImagePath.unitHotWaterTankIcon,
                             ),
                           ),
@@ -259,8 +260,8 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         children: [
                           Expanded(
                             child: FeaturesListTileWidget(
-                              title: "Internet",
-                              subTitle: "Provider Name",
+                              title: AppLocalizations.of(context).propertyDetailsInternet,
+                              subTitle: AppLocalizations.of(context).propertyDetailsProviderName,
                               iconPath: ImagePath.unitInternetIcon,
                             ),
                           ),
@@ -283,8 +284,8 @@ class _BuildingFeatureWidgetState extends State<BuildingFeatureWidget> {
                         children: [
                           Expanded(
                             child: FeaturesListTileWidget(
-                              title: "Cable TV",
-                              subTitle: "Provider Name",
+                              title: AppLocalizations.of(context).propertyDetailsCableTv,
+                              subTitle: AppLocalizations.of(context).propertyDetailsProviderName,
                               iconPath: ImagePath.unitCableTVIcon,
                             ),
                           ),

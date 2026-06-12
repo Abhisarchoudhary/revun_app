@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/my_stays/view/tenant_insurance_details.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
@@ -47,7 +48,9 @@ class OptionalAddonsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Tenant's Insurance",),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).myStaysTenantInsurance,
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
@@ -55,17 +58,17 @@ class OptionalAddonsScreen extends StatelessWidget {
           children: [
             24.verticalSpace,
             RichText(text: TextSpan(
-                text: "Optional ",
+                text: AppLocalizations.of(context).myStaysOptional,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                      text: "add-ons",
+                      text: AppLocalizations.of(context).myStaysAddOns,
                       style: AppTextStyleSU.semiBold24(AppColors.blueSegment)
                   )
                 ]
             ),),
             28.verticalSpace,
-            Text("Enhance your coverage with these optional protections",style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 24/16),),
+            Text(AppLocalizations.of(context).myStaysEnhanceCoverage,style: AppTextStyleSU.regular16(AppColors.subTextColor,textHeight: 24/16),),
             24.verticalSpace,
             ListView.separated(
               shrinkWrap: true,
@@ -108,7 +111,7 @@ class OptionalAddonsScreen extends StatelessWidget {
                   child: AppCommonOutlineButton(
                     borderRadius: BorderRadius.circular(16.r),
                     fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),
-                    text: "Skip", onPressed: () {
+                    text: AppLocalizations.of(context).skip, onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => TenantInsuranceDetails()),
@@ -119,7 +122,7 @@ class OptionalAddonsScreen extends StatelessWidget {
                 Expanded(
                   child: ValueListenableBuilder(valueListenable: selectedIndex, builder: (context, value, child) => AppCommonButton(
                     isDisabled: value == null,
-                    text: "Next", onPressed: () {
+                    text: AppLocalizations.of(context).next, onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => TenantInsuranceDetails()),

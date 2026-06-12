@@ -87,46 +87,50 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
       setState(() {});
     });
 
-    // Single delayed check for auto-fill (reduced from multiple checks)
-    Future.delayed(Duration(milliseconds: 500), () {
+    // Initial sync from whatever data the cubit already holds (e.g. when the
+    // API auto-fill emitted before this widget was built). Subsequent emits are
+    // handled by the BlocListener in build().
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-
-      final cubit = context.read<PersonalInformationCubit>();
-      final state = cubit.state;
-
-      // Auto-fill only if controllers are empty and state has data
-      if (state.firstName != null &&
-          state.firstName!.isNotEmpty &&
-          firstNameController.text.isEmpty) {
-        firstNameController.text = state.firstName!;
-        setState(() {});
-      }
-      if (state.middleName != null &&
-          state.middleName!.isNotEmpty &&
-          middleNameController.text.isEmpty) {
-        middleNameController.text = state.middleName!;
-        setState(() {});
-      }
-      if (state.surname != null &&
-          state.surname!.isNotEmpty &&
-          surnameController.text.isEmpty) {
-        surnameController.text = state.surname!;
-        setState(() {});
-      }
-      if (state.email != null &&
-          state.email!.isNotEmpty &&
-          emailController.text.isEmpty) {
-        emailController.text = state.email!;
-        setState(() {});
-      }
-      if (state.phone != null &&
-          state.phone!.isNotEmpty &&
-          phoneController.text.isEmpty) {
-        phoneController.text = state.phone!;
-        _applyPhoneFormatting();
-        setState(() {});
-      }
+      _syncControllersFromState(context.read<PersonalInformationCubit>().state);
     });
+  }
+
+  /// Reliably mirror the cubit state into the text controllers. Skips a field
+  /// while it is focused so we never disrupt the user mid-typing, and only
+  /// writes when the value actually differs to avoid cursor jumps.
+  void _syncControllersFromState(PersonalInformationState state) {
+    if (state.firstName != null &&
+        state.firstName != firstNameController.text &&
+        !firstNameFocusNode.hasFocus) {
+      firstNameController.text = state.firstName!;
+    }
+    if (state.middleName != null &&
+        state.middleName != middleNameController.text &&
+        !middleNameFocusNode.hasFocus) {
+      middleNameController.text = state.middleName!;
+    }
+    if (state.surname != null &&
+        state.surname != surnameController.text &&
+        !surnameFocusNode.hasFocus) {
+      surnameController.text = state.surname!;
+    }
+    if (state.email != null &&
+        state.email != emailController.text &&
+        !emailFocusNode.hasFocus) {
+      emailController.text = state.email!;
+    }
+    if (state.phone != null &&
+        state.phone!.isNotEmpty &&
+        !phoneFocusNode.hasFocus) {
+      final formatted = phoneMaskFormatter.formatEditUpdate(
+        TextEditingValue.empty,
+        TextEditingValue(text: state.phone!),
+      );
+      if (phoneController.text != formatted.text) {
+        phoneController.value = formatted;
+      }
+    }
   }
 
   void _applyPhoneFormatting() {
@@ -246,7 +250,12 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PersonalInformationCubit, PersonalInformationState>(
+    return BlocConsumer<PersonalInformationCubit, PersonalInformationState>(
+      listener: (context, state) {
+        // Keep the text controllers in sync with API auto-fill data so the
+        // pre-population is reliable regardless of when the emit lands.
+        _syncControllersFromState(state);
+      },
       builder: (context, state) {
         // Get API data to check which fields should be disabled
         final accountDetailsCubit = context.read<AccountDetailsCubit>();
@@ -270,7 +279,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                   MyAccountTextField(
                     controller: firstNameController,
                     focusNode: firstNameFocusNode,
-                    labelText: "First name (as per ID)",
+                    labelText: AppLocalizations.of(
+                      context,
+                    ).personalInformationFirstNameLabel,
 
                     labelTextSize: 16.sp,
                     textInputAction: TextInputAction.next,
@@ -297,7 +308,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                     controller: middleNameController,
                     focusNode: middleNameFocusNode,
                     textCapitalization: TextCapitalization.words,
-                    labelText: "Middle name on ID",
+                    labelText: AppLocalizations.of(
+                      context,
+                    ).personalInformationMiddleNameLabel,
                     labelTextSize: 16.sp,
                     textInputAction: TextInputAction.next,
                     // isEnabled: !middleNameHasApi,
@@ -318,7 +331,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                             state.surnameError?.isError == true),
                     controller: surnameController,
                     focusNode: surnameFocusNode,
-                    labelText: "Last name (as per ID)",
+                    labelText: AppLocalizations.of(
+                      context,
+                    ).personalInformationLastNameLabel,
                     textCapitalization: TextCapitalization.words,
                     labelTextSize: 16.sp,
                     textInputAction: TextInputAction.next,
@@ -335,7 +350,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                   ),
                   8.verticalSpace,
                   Text(
-                    "Make sure it matches with your government ID name",
+                    AppLocalizations.of(
+                      context,
+                    ).personalInformationNameMatchIdHint,
                     style: AppTextStyleSU.regular15(
                       AppColors.subTextColor2,
                     ).copyWith(height: 14 / 14, letterSpacing: 0.0),
@@ -357,7 +374,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: "Email",
+                            text: AppLocalizations.of(
+                              context,
+                            ).personalInformationEmailLabel,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor2,
                             ),
@@ -377,7 +396,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "Mobile number",
+                          text: AppLocalizations.of(
+                            context,
+                          ).personalInformationMobileNumberLabel,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -459,7 +480,9 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                                   );
                                 },
                         decoration: InputDecoration(
-                          hintText: 'Phone Number',
+                          hintText: AppLocalizations.of(
+                            context,
+                          ).personalInformationPhoneNumberHint,
                           hintStyle: AppTextStyleSU.regular14(
                             AppColors.lightText,
                           ),
@@ -504,15 +527,18 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                 padding: const EdgeInsets.symmetric(horizontal: 14.0),
                 child: RichText(
                   text: TextSpan(
-                    text:
-                        "For security reasons, email and phone number updates can only be done in your  ",
+                    text: AppLocalizations.of(
+                      context,
+                    ).personalInformationSecurityUpdateNotice,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.4, letterSpacing: -0.48),
 
                     children: [
                       TextSpan(
-                        text: "Account Settings.",
+                        text: AppLocalizations.of(
+                          context,
+                        ).personalInformationAccountSettingsLink,
                         style: AppTextStyleSU.regular16(
                           AppColors.newPrimaryColor,
                           textHeight: 1.2,
@@ -545,7 +571,7 @@ class _Step1PersonalInformationState extends State<Step1PersonalInformation> {
                       state.isLoading
                           ? LoadingIndicator()
                           : Text(
-                            'Next',
+                            AppLocalizations.of(context).personalInformationNextButton,
                             style: AppTextStyleSU.semiBold18(
                               context
                                       .read<PersonalInformationCubit>()

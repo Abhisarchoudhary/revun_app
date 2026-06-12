@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:revun/app_pages/my_stays/view/service_category_list_page.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -16,7 +17,9 @@ class MaintenanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Maintenance",),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).enhancedMaintenanceTitle,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -28,7 +31,7 @@ class MaintenanceScreen extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'High Priority',
+                      AppLocalizations.of(context).enhancedMaintenanceHighPriority,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                     6.horizontalSpace,
@@ -38,7 +41,7 @@ class MaintenanceScreen extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Filter',
+                      AppLocalizations.of(context).enhancedMaintenanceFilter,
                       style: AppTextStyleSU.regular16(AppColors.primaryText),
                     ),
                     const SizedBox(width: 8),
@@ -65,10 +68,10 @@ class MaintenanceScreen extends StatelessWidget {
                           valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
                         ),
                       ),
-                      const Column(
+                      Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
+                          const Text(
                             '0',
                             style: TextStyle(
                               fontSize: 48,
@@ -76,8 +79,13 @@ class MaintenanceScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Requests',
-                            style: TextStyle(fontSize: 16, color: Colors.grey),
+                            AppLocalizations.of(
+                              context,
+                            ).enhancedMaintenanceRequests,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Colors.grey,
+                            ),
                           ),
                         ],
                       ),
@@ -90,9 +98,21 @@ class MaintenanceScreen extends StatelessWidget {
                     spacing: 12,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _buildStatusChip('Completed', 00, AppColors.primaryColor),
-                      _buildStatusChip('Pending', 00, AppColors.activeBorderColor),
-                      _buildStatusChip('Canceled', 00, AppColors.errorColor),
+                      _buildStatusChip(
+                        AppLocalizations.of(context).enhancedMaintenanceCompleted,
+                        00,
+                        AppColors.primaryColor,
+                      ),
+                      _buildStatusChip(
+                        AppLocalizations.of(context).enhancedMaintenancePending,
+                        00,
+                        AppColors.activeBorderColor,
+                      ),
+                      _buildStatusChip(
+                        AppLocalizations.of(context).enhancedMaintenanceCanceled,
+                        00,
+                        AppColors.errorColor,
+                      ),
                     ],
                   ),
                 ),
@@ -101,7 +121,7 @@ class MaintenanceScreen extends StatelessWidget {
             const SizedBox(height: 32),
             AppCommonOutlineButton(
               borderRadius: BorderRadius.circular(12),
-              text: "New Request", onPressed: () {
+              text: AppLocalizations.of(context).enhancedMaintenanceNewRequest, onPressed: () {
                 Navigator.push(context, MaterialPageRoute(builder: (context) => ServiceCategoryListPage(),));
             },
               child: Row(
@@ -110,7 +130,7 @@ class MaintenanceScreen extends StatelessWidget {
                   SvgIcon(assetPath: ImagePath.addIcon,color: AppColors.primaryText,height: 24.h,width: 24.w,),
                   10.horizontalSpace,
                   Text(
-                    "New Request",
+                    AppLocalizations.of(context).enhancedMaintenanceNewRequest,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                   ),
                 ],

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/api/api_service/singlekey_service.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/credit_report_widget.dart';
+import 'package:revun/app_pages/schedule_tour/widgets/screening_webview_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
-import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
-import 'package:revun/utils/image_path.dart';
 
 class PaymentSuccessWidget extends StatefulWidget {
   final Map<String, dynamic>? arguments;
@@ -15,23 +17,66 @@ class PaymentSuccessWidget extends StatefulWidget {
 }
 
 class _PaymentSuccessWidgetState extends State<PaymentSuccessWidget> {
+  @override
   void initState() {
     super.initState();
-    print("widget.LLLL ==> ${widget.arguments?['isRoommate']}");
+    _startScreeningFlow();
+  }
+
+  /// After the dummy payment succeeds we kick off the SingleKey screening,
+  /// then open the returned `tenant_form_url` in an in-app WebView. Once the
+  /// user closes the form we continue the original navigation flow.
+  ///
+  /// The screening only belongs to the Documents-Vault credit report flow.
+  /// When the payment came from anywhere else (tours / stays / roommate), we
+  /// skip the screening entirely and just return back.
+  Future<void> _startScreeningFlow() async {
+    // Let the success state stay visible briefly.
+    await Future.delayed(const Duration(seconds: 2));
+    if (!mounted) return;
+
+    final isDocumentVault =
+        widget.arguments?['creditReportFor'] ==
+        CreditReportFor.documentVault.name;
+    if (!isDocumentVault) {
+      _continueFlow();
+      return;
+    }
+
+    final response = await SingleKeyService.startScreening();
+    if (!mounted) return;
+
+    final formUrl = response?.data?.tenantFormUrl;
+    if (formUrl != null && formUrl.isNotEmpty) {
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => ScreeningWebViewPage(
+            url: formUrl,
+            pollForCompletion: true,
+          ),
+        ),
+      );
+      if (!mounted) return;
+    }
+
+    _continueFlow();
+  }
+
+  void _continueFlow() {
+    // The credit-report sub-flow (credit report → payment → success) collapses
+    // back to the screen that spawned it. payment → success was a replacement,
+    // so popping until the credit report route — then once more — returns to
+    // the original spawner regardless of how many screens were shown in between
+    // (no brittle fixed pop count).
+    Navigator.of(context).popUntil(
+      (route) => route.settings.name == AppRoutes.creditReportWidget,
+    );
     if (widget.arguments?['isRoommate'] == true) {
-      Future.delayed(const Duration(seconds: 3), () {
-        Navigator.pop(context);
-        Navigator.pop(context);
-        Navigator.pop(context);
-        Navigator.of(context).pushNamed(AppRoutes.roommateSourceOfIncomeView);
-      });
+      Navigator.of(context).pop();
+      Navigator.of(context).pushNamed(AppRoutes.roommateSourceOfIncomeView);
     } else {
-      Future.delayed(const Duration(seconds: 3), () {
-        Navigator.pop(context, true);
-        Navigator.pop(context, true);
-        Navigator.pop(context,true);
-        // context.read<ScheduleTourCubit>().continueToNextStep3(false);
-      });
+      // Deliver success to the awaiting spawner so it can start the next flow.
+      Navigator.of(context).pop(true);
     }
   }
 
@@ -48,13 +93,13 @@ class _PaymentSuccessWidgetState extends State<PaymentSuccessWidget> {
 '''),
             20.verticalSpace,
             Text(
-              "The payment is complete",
+              AppLocalizations.of(context).scheduleTourPaymentComplete,
               style: AppTextStyleSU.semiBold20(Color(0xFF5EA500)),
               textAlign: TextAlign.center,
             ),
             12.verticalSpace,
             Text(
-              "No further action is required from you.",
+              AppLocalizations.of(context).scheduleTourPaymentNoFurtherAction,
               style: AppTextStyleSU.regular16(Color(0xFF5EA500)),
               textAlign: TextAlign.center,
             ),
