@@ -15,6 +15,7 @@ import 'package:revun/app_pages/my_stays/payment/bank_deposit/bank_deposit_paylo
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -161,22 +162,22 @@ class _BankDepositDetailsScreenState extends State<BankDepositDetailsScreen> {
               padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
               children: [
                 Text(
-                  'Payment Details',
+                  AppLocalizations.of(context).bankDepositPaymentDetails,
                   style: AppTextStyleSU.semiBold(
                     AppColors.primaryText,
                     24,
                   ).copyWith(height: 32 / 24, letterSpacing: -0.32),
                 ),
                 20.verticalSpace,
-                _label('Amount'),
+                _label(AppLocalizations.of(context).bankDepositAmount),
                 8.verticalSpace,
                 _amountField(),
                 24.verticalSpace,
-                _label('Payment date'),
+                _label(AppLocalizations.of(context).bankDepositPaymentDate),
                 8.verticalSpace,
                 _dateField(),
                 24.verticalSpace,
-                _label('Reference ID'),
+                _label(AppLocalizations.of(context).bankDepositReferenceId),
                 8.verticalSpace,
                 _refField(),
                 32.verticalSpace,
@@ -316,7 +317,7 @@ class _BankDepositDetailsScreenState extends State<BankDepositDetailsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Bank Receipt',
+              AppLocalizations.of(context).bankDepositBankReceipt,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
             20.verticalSpace,
@@ -333,14 +334,14 @@ class _BankDepositDetailsScreenState extends State<BankDepositDetailsScreen> {
             16.verticalSpace,
             Center(
               child: Text(
-                'Upload or scan bank receipt',
+                AppLocalizations.of(context).bankDepositUploadOrScanReceipt,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
             ),
             8.verticalSpace,
             Center(
               child: Text(
-                'PDF, JPEG or PNG only',
+                AppLocalizations.of(context).bankDepositFileTypeHint,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             ),
@@ -460,7 +461,7 @@ class _BankDepositDetailsScreenState extends State<BankDepositDetailsScreen> {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
       child: AppCommonButton(
         width: double.infinity,
-        text: 'Continue',
+        text: AppLocalizations.of(context).continueButton,
         isDisabled: !_canContinue,
         onPressed: _onContinue,
       ),

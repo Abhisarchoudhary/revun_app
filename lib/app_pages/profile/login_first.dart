@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -33,18 +34,18 @@ class LoginToContinue extends StatelessWidget {
             SvgIcon(assetPath: ImagePath.logoIcon, width: 91.w, height: 110.h),
             16.verticalSpace,
             Text(
-              'Log in to Revun',
+              AppLocalizations.of(context).loginFirstTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryText),
             ),
             16.verticalSpace,
             Text(
-              'You need to be logged in to see your',
+              AppLocalizations.of(context).loginFirstSubtitleLine1,
               style: AppTextStyleSU.regular14(AppColors.lightText),
               textAlign: TextAlign.center,
             ),
             5.verticalSpace,
             Text(
-              'Account details.',
+              AppLocalizations.of(context).loginFirstSubtitleLine2,
               style: AppTextStyleSU.regular14(AppColors.lightText),
               textAlign: TextAlign.center,
             ),
@@ -59,7 +60,7 @@ class LoginToContinue extends StatelessWidget {
                   NavigationService.navigateToAndRemoveAll(AppRoutes.loginView);
                 },
                 child: Text(
-                  'Log in to continue',
+                  AppLocalizations.of(context).loginFirstButton,
                   style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
                 ),
               ),
@@ -70,7 +71,7 @@ class LoginToContinue extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  "Don't have an account?",
+                  AppLocalizations.of(context).loginFirstNoAccount,
                   style: AppTextStyleSU.regular12(AppColors.primaryText),
                 ),
                 GestureDetector(
@@ -80,7 +81,7 @@ class LoginToContinue extends StatelessWidget {
                     );
                   },
                   child: Text(
-                    " Sign up",
+                    " ${AppLocalizations.of(context).loginFirstSignUp}",
                     style: AppTextStyleSU.bold12(AppColors.primaryText),
                   ),
                 ),

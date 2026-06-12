@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_cubit.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_state.dart';
 import 'package:revun/common_widget/app_common_button.dart';
@@ -38,7 +39,10 @@ class _IdSelectionViewState extends State<IdSelectionView> {
       preferencesKey: PreferencesKeys.getVerifiedOnboardingSeen,
       pages: _getVerifiedOnboardingPages(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Identity Verification", fontSize: 16.sp),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).identityVerificationTitle,
+          fontSize: 16.sp,
+        ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: BlocBuilder<IdentityCubit, IdentityState>(
@@ -49,7 +53,7 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                 children: [
                   12.verticalSpace,
                   Text(
-                    "ID Issuing Country",
+                    AppLocalizations.of(context).identityVerificationIdIssuingCountry,
                     style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                   ),
                   24.verticalSpace,
@@ -73,8 +77,8 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                           ),
                           //Optional. Styles the search field.
                           inputDecoration: InputDecoration(
-                            labelText: 'Search',
-                            hintText: 'Start typing to search',
+                            labelText: AppLocalizations.of(context).identityVerificationSearch,
+                            hintText: AppLocalizations.of(context).identityVerificationStartTypingToSearch,
                             prefixIcon: const Icon(Icons.search),
                             border: OutlineInputBorder(
                               borderSide: BorderSide(
@@ -113,7 +117,7 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                             child: Text(
                               state.selectedCountry.isNotEmpty
                                   ? state.selectedCountry
-                                  : "Select Country",
+                                  : AppLocalizations.of(context).identityVerificationSelectCountry,
                               style: AppTextStyleSU.regular16(
                                 state.selectedCountry.isNotEmpty
                                     ? AppColors.primaryText
@@ -149,8 +153,8 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                   if (state.selectedCountry.isNotEmpty)
                     Text(
                       state.selectedCountry == "Canada"
-                          ? "Select ID Type"
-                          : "Select document Type",
+                          ? AppLocalizations.of(context).identityVerificationSelectIdType
+                          : AppLocalizations.of(context).identityVerificationSelectDocumentType,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.textBlackColor,
                       ),
@@ -224,7 +228,7 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                   if (state.selectedCountry.isEmpty) Spacer(),
                   12.verticalSpace,
                   AppCommonButton(
-                    text: "Continue",
+                    text: AppLocalizations.of(context).identityVerificationContinue,
                     height: 50.h,
                     backgroundColor: AppColors.newPrimaryColor,
                     borderColor: Colors.transparent,
@@ -235,7 +239,7 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                     onPressed: () {
                       if (state.selectedIdCardIndex == -1) {
                         ShowAppMessage.showToast(
-                          "Please select id to upload.",
+                          AppLocalizations.of(context).identityVerificationSelectIdToUpload,
                           type: ToastType.error,
                         );
                       } else {
@@ -297,7 +301,7 @@ class _IdSelectionViewState extends State<IdSelectionView> {
                 spacing: 10,
                 children: [
                   Text(
-                    "Sample ID",
+                    AppLocalizations.of(context).identityVerificationSampleId,
                     style: AppTextStyleSU.regular16(AppColors.textWhiteColor),
                   ),
                 ],
@@ -318,18 +322,18 @@ class _IdSelectionViewState extends State<IdSelectionView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Verify',
+                text: AppLocalizations.of(context).identityVerificationOnboardingVerify,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' Your Identity',
+                text: AppLocalizations.of(context).identityVerificationOnboardingYourIdentity,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Verification helps keep our community safe and allows you to access all features in the app.',
+            AppLocalizations.of(context).identityVerificationOnboardingVerifyDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
@@ -341,18 +345,18 @@ class _IdSelectionViewState extends State<IdSelectionView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Upload',
+                text: AppLocalizations.of(context).identityVerificationOnboardingUpload,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' Your ID',
+                text: AppLocalizations.of(context).identityVerificationOnboardingYourId,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Choose your ID type and take a clear photo. We\'ll guide you step by step.',
+            AppLocalizations.of(context).identityVerificationOnboardingUploadDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
@@ -364,18 +368,18 @@ class _IdSelectionViewState extends State<IdSelectionView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Take a ',
+                text: AppLocalizations.of(context).identityVerificationOnboardingTakeA,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Selfie',
+                text: AppLocalizations.of(context).identityVerificationOnboardingSelfie,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Take a quick selfie so we can confirm it matches your ID.',
+            AppLocalizations.of(context).identityVerificationOnboardingSelfieDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
@@ -387,18 +391,18 @@ class _IdSelectionViewState extends State<IdSelectionView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Verification',
+                text: AppLocalizations.of(context).identityVerificationOnboardingVerification,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' Check',
+                text: AppLocalizations.of(context).identityVerificationOnboardingCheck,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Your ID and selfie are securely checked for accuracy and authenticity.',
+            AppLocalizations.of(context).identityVerificationOnboardingCheckDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
@@ -410,18 +414,18 @@ class _IdSelectionViewState extends State<IdSelectionView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'You\'re ',
+                text: AppLocalizations.of(context).identityVerificationOnboardingYoure,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Verified',
+                text: AppLocalizations.of(context).identityVerificationOnboardingVerified,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Your identity is confirmed. You\'re now ready to use the app and move forward with confidence.',
+            AppLocalizations.of(context).identityVerificationOnboardingVerifiedDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),

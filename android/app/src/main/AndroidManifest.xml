@@ -68,6 +68,21 @@
                 <action android:name="${applicationId}.intent.action.STREAM_CALL"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
+            <!-- Branch App Links (verified https links) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="18xvs.app.link" />
+                <data android:scheme="https" android:host="18xvs-alternate.app.link" />
+            </intent-filter>
+            <!-- Branch custom URI scheme fallback -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="revun" android:host="open" />
+            </intent-filter>
         </activity>
 
         <meta-data
@@ -78,6 +93,12 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- Branch.io -->
+        <meta-data android:name="io.branch.sdk.BranchKey" android:value="key_live_lxsQmv1HTO8wH0FVuQgDUedgzriiDQEi" />
+        <meta-data android:name="io.branch.sdk.TestMode" android:value="false" />
+        <!-- Let Branch (not Flutter's built-in handler) process incoming deep links -->
+        <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

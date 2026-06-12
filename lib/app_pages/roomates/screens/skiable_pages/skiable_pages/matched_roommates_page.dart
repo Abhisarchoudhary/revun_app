@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -48,7 +49,7 @@ class _MatchedRoommatesPageState extends State<MatchedRoommatesPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Matched roommates",
+        title: AppLocalizations.of(context).matchedRoommatesTitle,
         actions: [
           Container(
             margin: EdgeInsets.only(right: 16.w),
@@ -147,7 +148,11 @@ class _MatchedRoommatesPageState extends State<MatchedRoommatesPage> {
                       onTap: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text("This feature is under development."),
+                            content: Text(
+                              AppLocalizations.of(
+                                context,
+                              ).matchedRoommatesFeatureUnderDevelopment,
+                            ),
                             duration: Duration(seconds: 2),
                           ),
                         );

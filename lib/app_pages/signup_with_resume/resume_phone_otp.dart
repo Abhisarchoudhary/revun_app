@@ -8,6 +8,7 @@ import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/auth/cubit/auth_state.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_underline_text.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -110,7 +111,7 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: 'Enter code',
+        titleText: AppLocalizations.of(context).signupResumeEnterCode,
       ),
       resizeToAvoidBottomInset: true,
       body: Padding(
@@ -222,7 +223,7 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
                         ),
                       )
                     : Text(
-                        'Verify',
+                        AppLocalizations.of(context).signupResumeVerify,
                         style: AppTextStyleSU.semiBold18(
                           enabled
                               ? Colors.white
@@ -256,7 +257,7 @@ class _ResumePhoneOtpState extends State<ResumePhoneOtp> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         AppUnderlinedText(
-                          text: 'Resend code',
+                          text: AppLocalizations.of(context).signupResumeResendCode,
                           style: AppTextStyleSU.semiBold14(
                             tappable
                                 ? AppColors.primaryText

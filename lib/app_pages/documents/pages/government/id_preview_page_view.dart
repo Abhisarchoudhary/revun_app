@@ -12,6 +12,7 @@ import 'package:revun/app_pages/documents/pages/government/government_image_edit
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -34,10 +35,9 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
       builder: (context) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
-          subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+          title: AppLocalizations.of(context).documentsDeleteItemTitle,
+          subtitle: AppLocalizations.of(context).documentsDeleteItemSubtitle,
+          btn2Text: AppLocalizations.of(context).documentsReplace,
           btn2Click: () {
             Navigator.pop(context);
             Navigator.pop(context);
@@ -54,7 +54,7 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
               ),
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).documentsDelete,
           btn1Click: () {
             Navigator.pop(context);
             context.read<DocumentsCubit>().deleteGovernmentId(
@@ -74,7 +74,7 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
       builder: (context, state) {
         return Scaffold(
           appBar: CommonAppbar(
-            title: "Government ID",
+            title: AppLocalizations.of(context).documentsGovernmentId,
             leading: InkWell(
               onTap: () {
                 if (state.governmentIds?.canadianIdFront != null ||
@@ -150,10 +150,14 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
                       widget.documentType == GovernmentDocumentType.canadianId
                           ? state.governmentIds?.canadianIdFront
                           : state.governmentIds?.secondaryIdFront,
-                  title: "Government ID (FRONT SIDE)",
+                  title: AppLocalizations.of(context).documentsGovernmentIdFront,
                   onDownload: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Under development')),
+                      SnackBar(
+                        content: Text(
+                          AppLocalizations.of(context).documentsUnderDevelopment,
+                        ),
+                      ),
                     );
                     // Implement download functionality
                   },
@@ -192,7 +196,7 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
                 ),
                 16.verticalSpace,
                 Text(
-                  "Back Side",
+                  AppLocalizations.of(context).documentsBackSide,
                   style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                 ),
                 16.verticalSpace,
@@ -202,7 +206,7 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
                       widget.documentType == GovernmentDocumentType.canadianId
                           ? state.governmentIds?.canadianIdBack
                           : state.governmentIds?.secondaryIdBack,
-                  title: "Government ID (Back side)",
+                  title: AppLocalizations.of(context).documentsGovernmentIdBack,
                   onDownload: () {
                     // Implement download functionality
                   },
@@ -243,7 +247,8 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
                 const Spacer(),
                 RichText(
                   text: TextSpan(
-                    text: 'Your info is handled according to our ',
+                    text:
+                        AppLocalizations.of(context).documentsInfoHandledPrefix,
                     style: AppTextStyleSU.regular14(
                       AppColors.primaryText,
                       textHeight: 22 / 14,
@@ -251,7 +256,10 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
 
                     children: [
                       TextSpan(
-                        text: 'Privacy Policy.\n',
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).documentsPrivacyPolicyLink,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.primaryColor,
                           isUnderline: true,
@@ -263,9 +271,15 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
                                 // Implement navigation to Privacy Policy
                               },
                       ),
-                      TextSpan(text: 'learn more about '),
                       TextSpan(
-                        text: 'Identity Verification.',
+                        text:
+                            AppLocalizations.of(context).documentsLearnMoreAbout,
+                      ),
+                      TextSpan(
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).documentsIdentityVerificationLink,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.primaryColor,
                           isUnderline: true,
@@ -308,7 +322,7 @@ class _IdPreviewPageViewState extends State<IdPreviewPageView> {
                         );
                       },
                       isDisabled: isDisabled(),
-                      text: "Continue",
+                      text: AppLocalizations.of(context).continueButton,
                       borderRadius: BorderRadius.circular(16.r),
                     );
                   },
@@ -361,7 +375,9 @@ class IdWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                documentSide == DocumentSide.front ? "Front side" : "Back side",
+                documentSide == DocumentSide.front
+                    ? AppLocalizations.of(context).documentsFrontSide
+                    : AppLocalizations.of(context).documentsBackSide,
                 style: AppTextStyleSU.semiBold14(AppColors.primaryText),
               ),
               40.verticalSpace,
@@ -394,12 +410,12 @@ class IdWidget extends StatelessWidget {
                   Column(
                     children: [
                       Text(
-                        "Upload or scan Government ID",
+                        AppLocalizations.of(context).documentsUploadOrScanId,
                         style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                       ),
                       8.verticalSpace,
                       Text(
-                        "PDF, JPEG or PNG only",
+                        AppLocalizations.of(context).documentsFileFormatsHint,
                         style: AppTextStyleSU.regular14(AppColors.primaryText),
                       ),
                     ],
@@ -474,7 +490,7 @@ class IdWidget extends StatelessWidget {
                                 ),
                                 4.horizontalSpace,
                                 Text(
-                                  "Replace",
+                                  AppLocalizations.of(context).documentsReplace,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.textWhiteColor,
                                   ),
@@ -494,7 +510,7 @@ class IdWidget extends StatelessWidget {
                               ),
                               4.horizontalSpace,
                               Text(
-                                "Download",
+                                AppLocalizations.of(context).documentsDownload,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.textWhiteColor,
                                 ),

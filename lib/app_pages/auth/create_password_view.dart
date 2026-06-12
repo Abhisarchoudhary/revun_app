@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 import '../../common_widget/app_common_button.dart';
 import '../../common_widget/app_textfield.dart';
@@ -82,13 +83,13 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                     children: [
                       24.verticalSpace,
                       RichText(text: TextSpan(children: [
-                        TextSpan(text: 'Create New ', style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
-                        TextSpan(text: 'Password', style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
+                        TextSpan(text: AppLocalizations.of(context).authCreateNew, style: AppTextStyleSU.semiBold24(AppColors.primaryText)),
+                        TextSpan(text: AppLocalizations.of(context).authPassword, style: AppTextStyleSU.semiBold24(AppColors.blueSegment)),
                       ],
                       ),
                       ),
                       32.verticalSpace,
-                      Text("New password",style: AppTextStyleSU.regular16(AppColors.secondaryText),),
+                      Text(AppLocalizations.of(context).authNewPassword,style: AppTextStyleSU.regular16(AppColors.secondaryText),),
                       8.verticalSpace,
                       SizedBox(
                         height: 50.h,
@@ -122,32 +123,32 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                         runSpacing: 8.h,
                         children: [
                           _buildValidationRow(
-                            '8-25 Characters only',
+                            AppLocalizations.of(context).authPasswordRuleLength,
                             state.hasValidLength,
                             state.password.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            '1 Number',
+                            AppLocalizations.of(context).authPasswordRuleNumber,
                             state.hasNumber,
                             state.password.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            '1 Uppercase',
+                            AppLocalizations.of(context).authPasswordRuleUppercase,
                             state.hasUppercase,
                             state.password.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            'Special character',
+                            AppLocalizations.of(context).authPasswordRuleSpecialChar,
                             state.hasSpecialCharacter,
                             state.password.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            'No Space',
+                            AppLocalizations.of(context).authPasswordRuleNoSpace,
                             state.hasNoSpace,
                             state.password.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            '1 Lowercase',
+                            AppLocalizations.of(context).authPasswordRuleLowercase,
                             state.hasLowercase,
                             state.password.isNotEmpty,
                           ),
@@ -155,7 +156,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                       ),
 
                       32.verticalSpace,
-                      Text("Confirm password",style: AppTextStyleSU.regular16(AppColors.secondaryText),),
+                      Text(AppLocalizations.of(context).authConfirmPassword,style: AppTextStyleSU.regular16(AppColors.secondaryText),),
                       8.verticalSpace,
                       SizedBox(
                         height: 50.h,
@@ -185,7 +186,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                       Visibility(
                         visible: state.showMismatchError,
                         child: Text(
-                          'Passwords do not match.',
+                          AppLocalizations.of(context).authPasswordsDoNotMatch,
                           textAlign: TextAlign.left,
                           style: AppTextStyleSU.regular14(
                             AppColors.errorTextColor,
@@ -199,7 +200,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                         width: double.infinity,
                         height: 50,
                         child: AppCommonButton(
-                          text: 'Confirm',
+                          text: AppLocalizations.of(context).authConfirm,
                           isLoading: state.isLoading,
                           onPressed: () async {
                             print('----');

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
+
 import '../../common_widget/app_bar_common.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/app_textstyle_su.dart';
 import '../../utils/image_path.dart';
-import '../../utils/strings.dart';
 
 class KnowThePlace extends StatelessWidget {
   const KnowThePlace({super.key});
@@ -17,7 +18,7 @@ class KnowThePlace extends StatelessWidget {
       AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
         iconHeight: 40,
-        titleText: Strings.knowThePlace,
+        titleText: AppLocalizations.of(context).knowThePlace,
       ),
 
       body: SingleChildScrollView(
@@ -25,7 +26,7 @@ class KnowThePlace extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(Strings.knowThePlaceDesc, style: AppTextStyleSU.regular16(AppColors.primaryText,).copyWith(height: 1.4)),
+            Text(AppLocalizations.of(context).knowThePlaceDesc, style: AppTextStyleSU.regular16(AppColors.primaryText,).copyWith(height: 1.4)),
           ],
         ),
       ),

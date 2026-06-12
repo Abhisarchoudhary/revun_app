@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/maintenance/maintenance_schedule_succes
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/maintenance_request_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -75,7 +76,9 @@ class _MaintenanceRequestStatusScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: 'Maintenance Request'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).maintenanceRequestTitle,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -150,7 +153,7 @@ class _MaintenanceRequestStatusScreenState
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Text(
-                        'The Technician',
+                        AppLocalizations.of(context).maintenanceTheTechnician,
                         style: AppTextStyleSU.regular18(AppColors.primaryText),
                       ),
                     ),
@@ -200,7 +203,7 @@ class _MaintenanceRequestStatusScreenState
                                 ),
                                 2.verticalSpace,
                                 Text(
-                                  'Plumber',
+                                  AppLocalizations.of(context).maintenancePlumber,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.subTextColor,
                                   ),
@@ -255,7 +258,7 @@ class _MaintenanceRequestStatusScreenState
         SizedBox(
           width: 329,
           child: Text(
-            'Waiting for Owner Approval',
+            AppLocalizations.of(context).maintenanceWaitingForOwnerApproval,
             style: TextStyle(
               color: const Color(0xFF001D3D) /* Primary */,
               fontSize: 18,
@@ -268,7 +271,7 @@ class _MaintenanceRequestStatusScreenState
         SizedBox(
           width: 329,
           child: Text(
-            'The technician has submitted the inspection details and repair cost to the owner for approval. Work can begin once the owner confirms the repair.',
+            AppLocalizations.of(context).maintenanceInspectionSubmittedNote,
             style: TextStyle(
               color: const Color(0xFF6A7282) /* Subtext */,
               fontSize: 16,
@@ -281,7 +284,7 @@ class _MaintenanceRequestStatusScreenState
         SizedBox(
           width: 329,
           child: Text(
-            'Please allow up to 15 minutes while the technician remains on site awaiting approval.',
+            AppLocalizations.of(context).maintenanceAllow15MinutesNote,
             style: TextStyle(
               color: const Color(0xFF6A7282) /* Subtext */,
               fontSize: 16,
@@ -323,7 +326,10 @@ class _MaintenanceRequestStatusScreenState
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Technician on site for ',
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).maintenanceTechnicianOnSiteFor,
                               style: TextStyle(
                                 color: const Color(0xFF001D3D) /* Primary */,
                                 fontSize: 16,
@@ -343,7 +349,10 @@ class _MaintenanceRequestStatusScreenState
                               ),
                             ),
                             TextSpan(
-                              text: ' more minutes',
+                              text:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).maintenanceMoreMinutes,
                               style: TextStyle(
                                 color: const Color(0xFF001D3D) /* Primary */,
                                 fontSize: 16,
@@ -513,7 +522,8 @@ class _MaintenanceRequestStatusScreenState
 <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#5EA500" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''';
-        statusText = 'Work Approved For Repair';
+        statusText =
+            AppLocalizations.of(context).maintenanceWorkApprovedForRepair;
         break;
       case MaintenanceTimelineStatus.declined:
         statusColor = const Color(0xFFE7000B);
@@ -522,7 +532,8 @@ class _MaintenanceRequestStatusScreenState
 <path d="M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#EB1C26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''';
-        statusText = 'Work Declined For Repair';
+        statusText =
+            AppLocalizations.of(context).maintenanceWorkDeclinedForRepair;
         break;
       case MaintenanceTimelineStatus.inProgress:
         statusColor = const Color(0xFFE7B506).withValues(alpha: 0.1);
@@ -533,7 +544,8 @@ class _MaintenanceRequestStatusScreenState
 <path d="M12 16H12.01" stroke="#E8B931" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''';
-        statusText = 'Submitted – Awaiting Approval';
+        statusText =
+            AppLocalizations.of(context).maintenanceSubmittedAwaitingApproval;
         break;
       default:
         break;
@@ -571,7 +583,7 @@ class _MaintenanceRequestStatusScreenState
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          widget.request.title ?? 'Plumbing',
+          widget.request.title ?? AppLocalizations.of(context).maintenancePlumbing,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         Container(
@@ -637,7 +649,7 @@ class _MaintenanceRequestStatusScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Work Order Update',
+            AppLocalizations.of(context).maintenanceWorkOrderUpdate,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
           ),
           12.verticalSpace,
@@ -648,14 +660,19 @@ class _MaintenanceRequestStatusScreenState
                 children: [
                   TextSpan(
                     text:
-                        'The property owner has reviewed your maintenance request and has chosen ',
+                        AppLocalizations.of(
+                          context,
+                        ).maintenanceWorkOrderUpdatePrefix,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                       textHeight: 22 / 16,
                     ),
                   ),
                   TextSpan(
-                    text: 'not to approve',
+                    text:
+                        AppLocalizations.of(
+                          context,
+                        ).maintenanceNotToApprove,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.subTextColor,
                       textHeight: 22 / 16,
@@ -663,7 +680,9 @@ class _MaintenanceRequestStatusScreenState
                   ),
                   TextSpan(
                     text:
-                        ' the repair at this time.\n\nIf you would still like the issue to be fixed, you may schedule a technician privately through the app at your own expense.\n\nOnce booked, the technician can visit the property and complete the work, and all service charges will be billed directly to you.',
+                        AppLocalizations.of(
+                          context,
+                        ).maintenanceWorkOrderUpdateSuffix,
                     style: AppTextStyleSU.regular16(
                       AppColors.subTextColor,
                       textHeight: 22 / 16,
@@ -687,7 +706,7 @@ class _MaintenanceRequestStatusScreenState
                 backgroundColor: Colors.white,
               ),
               child: Text(
-                'Raise A Dispute Ticket',
+                AppLocalizations.of(context).maintenanceRaiseDisputeTicket,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
             ),
@@ -705,7 +724,7 @@ class _MaintenanceRequestStatusScreenState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            'Scope of Work',
+            AppLocalizations.of(context).maintenanceScopeOfWork,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -715,7 +734,7 @@ class _MaintenanceRequestStatusScreenState
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
-              'Plumber Photos',
+              AppLocalizations.of(context).maintenancePlumberPhotos,
               style: AppTextStyleSU.regular18(AppColors.primaryText),
             ),
           ),
@@ -729,8 +748,8 @@ class _MaintenanceRequestStatusScreenState
             _status == MaintenanceTimelineStatus.submitted ||
                     _status == MaintenanceTimelineStatus.authorized ||
                     _status == MaintenanceTimelineStatus.declined
-                ? "Description"
-                : 'Issue',
+                ? AppLocalizations.of(context).maintenanceDescription
+                : AppLocalizations.of(context).maintenanceIssue,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
           ),
         ),
@@ -739,7 +758,7 @@ class _MaintenanceRequestStatusScreenState
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
             widget.request.description ??
-                'The kitchen faucet has been leaking consistently for the past week. Water drips from the base of the handle when turned on, causing water pooling around the sink area.',
+                AppLocalizations.of(context).maintenanceSampleDescription,
             style: AppTextStyleSU.regular16(
               AppColors.subTextColor,
               textHeight: 20 / 16,
@@ -751,7 +770,7 @@ class _MaintenanceRequestStatusScreenState
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
-              'Resolution',
+              AppLocalizations.of(context).maintenanceResolution,
               style: AppTextStyleSU.regular18(AppColors.primaryText),
             ),
           ),
@@ -760,7 +779,7 @@ class _MaintenanceRequestStatusScreenState
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
               widget.request.description ??
-                  'Snaking the toilet is required to remove the clog and fully clear the blockage.',
+                  AppLocalizations.of(context).maintenanceSampleResolution,
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor,
                 textHeight: 20 / 16,
@@ -785,9 +804,9 @@ class _MaintenanceRequestStatusScreenState
 <path d="M9.99996 4.99935V9.99935L13.3333 11.666M18.3333 9.99935C18.3333 14.6017 14.6023 18.3327 9.99996 18.3327C5.39759 18.3327 1.66663 14.6017 1.66663 9.99935C1.66663 5.39698 5.39759 1.66602 9.99996 1.66602C14.6023 1.66602 18.3333 5.39698 18.3333 9.99935Z" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                label: 'Estimated time',
+                label: AppLocalizations.of(context).maintenanceEstimatedTime,
                 value: '1.5 - 2',
-                unit: 'hours',
+                unit: AppLocalizations.of(context).maintenanceHours,
               ),
             ),
             12.horizontalSpace,
@@ -806,9 +825,9 @@ class _MaintenanceRequestStatusScreenState
 </defs>
 </svg>
 ''',
-                label: 'Cost',
+                label: AppLocalizations.of(context).maintenanceCost,
                 value: '\$150.00',
-                unit: '+ HST',
+                unit: AppLocalizations.of(context).maintenancePlusHst,
               ),
             ),
           ],
@@ -833,7 +852,7 @@ class _MaintenanceRequestStatusScreenState
             8.horizontalSpace,
             Expanded(
               child: Text(
-                'Price based on similar jobs in your area',
+                AppLocalizations.of(context).maintenancePriceBasedOnArea,
                 style: AppTextStyleSU.regular14(AppColors.subTextColor),
               ),
             ),
@@ -910,7 +929,7 @@ class _MaintenanceRequestStatusScreenState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Reported Issue',
+                      AppLocalizations.of(context).maintenanceReportedIssue,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                     ),
                     Icon(
@@ -932,7 +951,7 @@ class _MaintenanceRequestStatusScreenState
                 _buildIssueAddressRow(),
                 24.verticalSpace,
                 Text(
-                  "The toilet in the bathroom is severely clogged and overflowing, creating a messy situation that requires immediate attention. Additionally, the screen door leading to the patio is damaged and needs to be replaced to ensure proper functionality and security. Both issues need to be addressed promptly to maintain a safe and comfortable living environment.",
+                  AppLocalizations.of(context).maintenanceSampleIssueDetails,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                     textHeight: 20 / 16,
@@ -943,13 +962,13 @@ class _MaintenanceRequestStatusScreenState
                 8.verticalSpace,
                 Center(
                   child: Text(
-                    "Read more",
+                    AppLocalizations.of(context).maintenanceReadMore,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ),
                 16.verticalSpace,
                 Text(
-                  "Requested by",
+                  AppLocalizations.of(context).maintenanceRequestedBy,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                 ),
               ],
@@ -1059,7 +1078,7 @@ class _MaintenanceRequestStatusScreenState
               ),
               4.horizontalSpace,
               Text(
-                "Location",
+                AppLocalizations.of(context).maintenanceLocation,
                 style: AppTextStyleSU.regular14(AppColors.primaryText),
               ),
             ],
@@ -1111,7 +1130,7 @@ class _MaintenanceRequestStatusScreenState
               ),
               SizedBox(height: 2.h),
               Text(
-                'Tenant',
+                AppLocalizations.of(context).maintenanceTenant,
                 style: AppTextStyleSU.regular14(AppColors.subTextColor),
               ),
             ],
@@ -1121,7 +1140,7 @@ class _MaintenanceRequestStatusScreenState
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'Created',
+              AppLocalizations.of(context).maintenanceCreated,
               style: AppTextStyleSU.regular14(AppColors.subTextColor),
             ),
             SizedBox(height: 2.h),
@@ -1135,7 +1154,7 @@ class _MaintenanceRequestStatusScreenState
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  '1 hr. ago',
+                  AppLocalizations.of(context).maintenanceOneHourAgo,
                   style: AppTextStyleSU.regular14(AppColors.subTextColor),
                 ),
               ],
@@ -1154,7 +1173,7 @@ class _MaintenanceRequestStatusScreenState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            'Scope of Work',
+            AppLocalizations.of(context).maintenanceScopeOfWork,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
         ),
@@ -1162,7 +1181,7 @@ class _MaintenanceRequestStatusScreenState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            'Before',
+            AppLocalizations.of(context).maintenanceBefore,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
           ),
         ),
@@ -1172,7 +1191,7 @@ class _MaintenanceRequestStatusScreenState
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Text(
-            'After',
+            AppLocalizations.of(context).maintenanceAfter,
             style: AppTextStyleSU.regular18(AppColors.primaryText),
           ),
         ),
@@ -1223,13 +1242,13 @@ class _MaintenanceRequestStatusScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Closing Notes',
+          AppLocalizations.of(context).maintenanceClosingNotes,
           style: AppTextStyleSU.regular18(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
           widget.request.closingNotes ??
-              'The issue has been successfully resolved. The toilet was snaked to clear the blockage and restore proper drainage. Before and after photos have been provided for reference. No further issues were observed at this time. If additional concerns arise, please submit a new request through the app.',
+              AppLocalizations.of(context).maintenanceSampleClosingNotes,
           style: AppTextStyleSU.regular16(
             AppColors.subTextColor,
             textHeight: 20 / 16,
@@ -1252,7 +1271,7 @@ class _MaintenanceRequestStatusScreenState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Rate this service',
+            AppLocalizations.of(context).maintenanceRateThisService,
             style: AppTextStyleSU.semiBold20(AppColors.primaryText),
           ),
           16.verticalSpace,
@@ -1331,7 +1350,7 @@ class _MaintenanceRequestStatusScreenState
               child: TextButton(
                 onPressed: () {},
                 child: Text(
-                  'Decline',
+                  AppLocalizations.of(context).maintenanceDecline,
                   style: AppTextStyleSU.semiBold16(AppColors.newPrimaryColor),
                 ),
               ),
@@ -1351,7 +1370,7 @@ class _MaintenanceRequestStatusScreenState
                     elevation: 0,
                   ),
                   child: Text(
-                    'Approve & Pay',
+                    AppLocalizations.of(context).maintenanceApproveAndPay,
                     style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
                   ),
                 ),
@@ -1373,7 +1392,7 @@ class _MaintenanceRequestStatusScreenState
               elevation: 0,
             ),
             child: Text(
-              'Schedule Service',
+              AppLocalizations.of(context).maintenanceScheduleService,
               style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
             ),
           ),
@@ -1392,7 +1411,7 @@ class _MaintenanceRequestStatusScreenState
               elevation: 0,
             ),
             child: Text(
-              'Schedule & Pay',
+              AppLocalizations.of(context).maintenanceScheduleAndPay,
               style: AppTextStyleSU.semiBold16(AppColors.textWhiteColor),
             ),
           ),
@@ -1417,7 +1436,7 @@ class _MaintenanceRequestStatusScreenState
                 ),
               );
             },
-            text: "Event Details",
+            text: AppLocalizations.of(context).maintenanceEventDetails,
             fontStyle: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),
         );

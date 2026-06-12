@@ -9,6 +9,7 @@ import 'package:revun/app_pages/properties/cubit/map_state.dart';
 import 'package:revun/app_pages/properties/widgets/destination_tile.dart';
 import 'package:revun/common_widget/voice_search_button.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/debouncer.dart';
@@ -150,7 +151,10 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                     decoration: InputDecoration(
                                       isDense: true,
                                       contentPadding: EdgeInsets.zero,
-                                      hintText: 'Search Here',
+                                      hintText:
+                                          AppLocalizations.of(
+                                            context,
+                                          ).searchHere,
                                       hintStyle: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
@@ -186,7 +190,9 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                             children: [
                               if (recentSearches.isNotEmpty)
                                 Text(
-                                  "Recent Searches",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).propertySearchRecentSearches,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.textWhiteColor,
                                   ),
@@ -212,13 +218,18 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                       },
                                       iconPath: ImagePath.whiteMapPinIcon,
                                       title: recentSearches[index],
-                                      subtitle: "City",
+                                      subtitle:
+                                          AppLocalizations.of(
+                                            context,
+                                          ).propertySearchCity,
                                     );
                                   },
                                 ),
                               if (recentSearches.isNotEmpty) 8.verticalSpace,
                               Text(
-                                "Suggested destinations",
+                                AppLocalizations.of(
+                                  context,
+                                ).propertySearchSuggestedDestinations,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.textWhiteColor,
                                 ),
@@ -237,16 +248,27 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                         onTap: widget.onNearbyTap,
                                         iconPath:
                                             ImagePath.nearbySuggestionIcon,
-                                        title: 'Nearby',
-                                        subtitle: "Find what's nearby you",
+                                        title:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchNearby,
+                                        subtitle:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchNearbySubtitle,
                                       ),
                                       DestinationTile(
                                         onTap: widget.onLocalInfoTap,
                                         iconPath:
                                             ImagePath.localInfoSuggestionIcon,
-                                        title: 'Local Information',
+                                        title:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchLocalInformation,
                                         subtitle:
-                                            'Looking for grocery stores or schools?',
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchLocalInformationSubtitle,
                                       ),
                                       DestinationTile(
                                         onTap:
@@ -257,7 +279,9 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                         iconPath: ImagePath.newYorkLogo,
                                         title: 'New York, USA',
                                         subtitle:
-                                            'Find your next home in the heart of the city.',
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchNewYorkSubtitle,
                                       ),
                                       DestinationTile(
                                         onTap:
@@ -268,7 +292,9 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                         iconPath: ImagePath.tokyoLogo,
                                         title: 'Tokyo, Japan',
                                         subtitle:
-                                            'Live closer to everything that matters.',
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchTokyoSubtitle,
                                       ),
                                       DestinationTile(
                                         onTap:
@@ -279,7 +305,9 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                         iconPath: ImagePath.parisLogo,
                                         title: 'Paris, France',
                                         subtitle:
-                                            'Move-in ready homes in top locations.',
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchParisSubtitle,
                                       ),
                                       DestinationTile(
                                         onTap:
@@ -290,7 +318,9 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                         iconPath: ImagePath.torontoLogo,
                                         title: 'Toronto, Canada',
                                         subtitle:
-                                            'From studios to villas—find it all here.',
+                                            AppLocalizations.of(
+                                              context,
+                                            ).propertySearchTorontoSubtitle,
                                       ),
                                     ],
                                   )
@@ -314,7 +344,10 @@ class _PropertySearchOverlayState extends State<PropertySearchOverlay> {
                                         },
                                         iconPath: ImagePath.whiteMapPinIcon,
                                         title: city['description'],
-                                        subtitle: "City",
+                                        subtitle:
+                                          AppLocalizations.of(
+                                            context,
+                                          ).propertySearchCity,
                                         highlightText: widget.controller.text,
                                       );
                                     },

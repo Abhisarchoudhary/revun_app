@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -31,7 +32,7 @@ class RepresentationStatusView extends StatelessWidget {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Representation Status",
+        titleText: AppLocalizations.of(context).representationStatusAppBarTitle,
         iconHeight: 40,
       ),
       body: Column(
@@ -45,17 +46,23 @@ class RepresentationStatusView extends StatelessWidget {
                   24.verticalSpace,
                   RichText(
                     text: TextSpan(
-                      text: "Are You Legally ",
+                      text: AppLocalizations.of(
+                        context,
+                      ).representationStatusTitlePrefix,
                       style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "Represented",
+                          text: AppLocalizations.of(
+                            context,
+                          ).representationStatusTitleRepresented,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.newPrimaryColor,
                           ),
                         ),
                         TextSpan(
-                          text: "?",
+                          text: AppLocalizations.of(
+                            context,
+                          ).representationStatusTitleQuestionMark,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
@@ -70,7 +77,7 @@ class RepresentationStatusView extends StatelessWidget {
                     phone: agentPhone,
                   ),
                   24.verticalSpace,
-                  _buildInfoContent(),
+                  _buildInfoContent(context),
                 ],
               ),
             ),
@@ -81,7 +88,7 @@ class RepresentationStatusView extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoContent() {
+  Widget _buildInfoContent(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -91,54 +98,73 @@ class RepresentationStatusView extends StatelessWidget {
               AppColors.primaryText,
             ).copyWith(height: 1.3),
             children: [
-              TextSpan(text: 'Select "'),
               TextSpan(
-                text: "I Am Represented",
+                text: AppLocalizations.of(
+                  context,
+                ).representationStatusSelectPrefix,
+              ),
+              TextSpan(
+                text: AppLocalizations.of(
+                  context,
+                ).representationStatusIAmRepresentedLabel,
                 style: AppTextStyleSU.semiBold14(
                   AppColors.primaryText,
                 ).copyWith(height: 1.3),
               ),
               TextSpan(
-                text:
-                    '" only if you have signed a representation agreement with a licensed real estate brokerage for this transaction.',
+                text: AppLocalizations.of(
+                  context,
+                ).representationStatusSelectSuffix,
               ),
             ],
           ),
         ),
         16.verticalSpace,
         Text(
-          "If you have not signed any agreement, you may continue without selecting representation.",
+          AppLocalizations.of(context).representationStatusNoAgreementNotice,
           style: AppTextStyleSU.regular14(
             AppColors.primaryText,
           ).copyWith(height: 1.3),
         ),
         24.verticalSpace,
         Text(
-          "Select I Am Represented if:",
+          AppLocalizations.of(context).representationStatusSelectRepresentedIf,
           style: AppTextStyleSU.semiBold16(
             AppColors.primaryText,
           ).copyWith(height: 1.3),
         ),
         8.verticalSpace,
         _BulletPoint(
-          text: "you signed a representation agreement with a brokerage",
+          text: AppLocalizations.of(
+            context,
+          ).representationStatusRepresentedBullet1,
         ),
         4.verticalSpace,
         _BulletPoint(
-          text: "an agent is officially representing you in this lease",
+          text: AppLocalizations.of(
+            context,
+          ).representationStatusRepresentedBullet2,
         ),
         24.verticalSpace,
         Text(
-          "Select Not Represented if:",
+          AppLocalizations.of(
+            context,
+          ).representationStatusSelectNotRepresentedIf,
           style: AppTextStyleSU.semiBold16(
             AppColors.primaryText,
           ).copyWith(height: 1.3),
         ),
         8.verticalSpace,
-        _BulletPoint(text: "you have not signed any representation agreement"),
+        _BulletPoint(
+          text: AppLocalizations.of(
+            context,
+          ).representationStatusNotRepresentedBullet1,
+        ),
         4.verticalSpace,
         _BulletPoint(
-          text: "you only spoke with an agent and did not sign anything",
+          text: AppLocalizations.of(
+            context,
+          ).representationStatusNotRepresentedBullet2,
         ),
         24.verticalSpace,
       ],
@@ -167,11 +193,15 @@ class RepresentationStatusView extends StatelessWidget {
                   RichText(
                     textAlign: TextAlign.center,
                     text: TextSpan(
-                      text: "You Are Already ",
+                      text: AppLocalizations.of(
+                        context,
+                      ).representationStatusAlreadyRepresentedTitlePrefix,
                       style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                       children: [
                         TextSpan(
-                          text: "Represented",
+                          text: AppLocalizations.of(
+                            context,
+                          ).representationStatusAlreadyRepresentedTitleRepresented,
                           style: AppTextStyleSU.semiBold20(
                             AppColors.newPrimaryColor,
                           ),
@@ -186,31 +216,41 @@ class RepresentationStatusView extends StatelessWidget {
                         AppColors.primaryText,
                       ).copyWith(height: 1.3),
                       children: [
-                        TextSpan(text: "Because "),
                         TextSpan(
-                          text:
-                              "you are legally represented by an agent or brokerage",
+                          text: AppLocalizations.of(
+                            context,
+                          ).representationStatusAlreadyRepresentedBecause,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).representationStatusAlreadyRepresentedLegallyRepresented,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                           ).copyWith(height: 1.3),
                         ),
                         TextSpan(
-                          text:
-                              ", you cannot continue this application directly through us.",
+                          text: AppLocalizations.of(
+                            context,
+                          ).representationStatusAlreadyRepresentedCannotContinue,
                         ),
                       ],
                     ),
                   ),
                   16.verticalSpace,
                   Text(
-                    "Please ask your agent to complete the application and offer process on your behalf.",
+                    AppLocalizations.of(
+                      context,
+                    ).representationStatusAlreadyRepresentedAskAgent,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
                     ).copyWith(height: 1.3),
                   ),
                   16.verticalSpace,
                   Text(
-                    "If your agent already started this process, ask them to send you the secure link they received so you can complete your portion and submit your offer for this property.",
+                    AppLocalizations.of(
+                      context,
+                    ).representationStatusAlreadyRepresentedSecureLink,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
                     ).copyWith(height: 1.3),
@@ -223,7 +263,9 @@ class RepresentationStatusView extends StatelessWidget {
                         AppRoutes.bottomNavigationBarView,
                       );
                     },
-                    text: "Explore More Properties",
+                    text: AppLocalizations.of(
+                      context,
+                    ).representationStatusExploreMoreProperties,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.primaryText,
                     borderColor: Colors.transparent,
@@ -256,14 +298,24 @@ class RepresentationStatusView extends StatelessWidget {
                   AppColors.subTextColor,
                 ).copyWith(height: 1.3),
                 children: [
-                  TextSpan(text: "If you are represented, your agent must "),
                   TextSpan(
-                    text: "prepare and submit the offer on your behalf",
+                    text: AppLocalizations.of(
+                      context,
+                    ).representationStatusFooterPrefix,
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(
+                      context,
+                    ).representationStatusFooterPrepareSubmit,
                     style: AppTextStyleSU.semiBold14(
                       AppColors.subTextColor,
                     ).copyWith(height: 1.3),
                   ),
-                  TextSpan(text: "."),
+                  TextSpan(
+                    text: AppLocalizations.of(
+                      context,
+                    ).representationStatusFooterPeriod,
+                  ),
                 ],
               ),
             ),
@@ -276,7 +328,9 @@ class RepresentationStatusView extends StatelessWidget {
                   onPressed: () {
                     _showAlreadyRepresentedDialog(context);
                   },
-                  text: "I Am Represented",
+                  text: AppLocalizations.of(
+                    context,
+                  ).representationStatusIAmRepresentedButton,
                   backgroundColor: Colors.transparent,
                   textColor: AppColors.newPrimaryColor,
                   borderColor: Colors.transparent,
@@ -296,7 +350,9 @@ class RepresentationStatusView extends StatelessWidget {
                       arguments: {'userRole': userRole},
                     );
                   },
-                  text: "Not Represented",
+                  text: AppLocalizations.of(
+                    context,
+                  ).representationStatusNotRepresentedButton,
                   borderRadius: BorderRadius.circular(16.r),
                   height: 50.h,
                 ),

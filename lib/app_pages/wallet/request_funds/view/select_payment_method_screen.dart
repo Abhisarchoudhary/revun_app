@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_method_svgs.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -35,16 +36,16 @@ class SelectPaymentMethodScreen extends StatefulWidget {
 class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
   WalletPaymentMethod _selected = WalletPaymentMethod.applePay;
 
-  String _label(WalletPaymentMethod m) {
+  String _label(BuildContext context, WalletPaymentMethod m) {
     switch (m) {
       case WalletPaymentMethod.applePay:
-        return 'Apple Pay';
+        return AppLocalizations.of(context).selectPaymentMethodApplePay;
       case WalletPaymentMethod.stripe:
-        return 'Stripe';
+        return AppLocalizations.of(context).selectPaymentMethodStripe;
       case WalletPaymentMethod.bankDeposit:
-        return 'Bank deposit';
+        return AppLocalizations.of(context).selectPaymentMethodBankDeposit;
       case WalletPaymentMethod.billPayment:
-        return 'Bill payment';
+        return AppLocalizations.of(context).selectPaymentMethodBillPayment;
     }
   }
 
@@ -90,7 +91,9 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                         type: WalletPaymentMethod.bankDeposit,
                         svg: PaymentMethodSvgs.bankDeposit,
                         trailing: Text(
-                          'Cheque, cash',
+                          AppLocalizations.of(
+                            context,
+                          ).selectPaymentMethodChequeCash,
                           style: AppTextStyleSU.regular14(
                             AppColors.secondaryText,
                           ),
@@ -112,7 +115,8 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
             child: AppCommonButton(
               width: double.infinity,
               text: widget.ctaText,
-              onPressed: () => Navigator.of(context).pop(_label(_selected)),
+              onPressed:
+                  () => Navigator.of(context).pop(_label(context, _selected)),
             ),
           ),
         ],

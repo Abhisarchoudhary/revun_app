@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../theme/app_colors.dart';
@@ -41,7 +42,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
 
   void _onShareQrCode() {
     SharePlus.instance.share(
-      ShareParams(text: 'Scan my QR code to add me as a contact on Revun.'),
+      ShareParams(text: AppLocalizations.of(context).qrCodeShareMessage),
     );
   }
 
@@ -54,7 +55,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
     return Scaffold(
       backgroundColor: AppColors.textWhiteColor,
       appBar: CommonAppbar(
-        title: "My QR code",
+        title: AppLocalizations.of(context).qrCodeMyQrCodeTitle,
         actions: [
           IconButton(
             padding: EdgeInsets.zero,
@@ -138,7 +139,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
           Expanded(
             child: Center(
               child: Text(
-                'My QR code',
+                AppLocalizations.of(context).qrCodeMyQrCodeTitle,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.bold16(
                   AppColors.primaryText,
@@ -225,7 +226,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
       child: Column(
         children: [
           Text(
-            'Please keep your QR code private as anyone can scan it to add you to their contact',
+            AppLocalizations.of(context).qrCodePrivacyNote,
             textAlign: TextAlign.center,
             style: AppTextStyleSU.regular16(
               AppColors.textSecondary,
@@ -240,7 +241,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
               alignment: Alignment.center,
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
               child: Text(
-                'Reset QR code',
+                AppLocalizations.of(context).qrCodeResetButton,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.bold16(
                   AppColors.primaryColor,
@@ -270,7 +271,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Text(
-            'Scan a QR code',
+            AppLocalizations.of(context).qrCodeScanButton,
             textAlign: TextAlign.center,
             style: AppTextStyleSU.bold16(
               AppColors.primaryColor,
@@ -313,7 +314,7 @@ class _MyQrCodeViewState extends State<MyQrCodeView> {
                     8.horizontalSpace,
                     Flexible(
                       child: Text(
-                        'Your QR code has been reset to a new one',
+                        AppLocalizations.of(context).qrCodeResetSuccess,
                         textAlign: TextAlign.center,
                         style: AppTextStyleSU.regular14(
                           AppColors.textWhiteColor,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -26,7 +27,7 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: "Listing option",
+        title: AppLocalizations.of(context).addPropertyListingOption,
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -52,10 +53,16 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
                         _buildImageCard(
                           index: 0,
                           imagePath: ImagePath.listingMlsImage,
-                          title: "List on MLS & other platforms",
-                          subtitle: "Fastest way to get live.",
+                          title:
+                              AppLocalizations.of(context).addPropertyListOnMls,
+                          subtitle:
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyFastestWayToGetLive,
                           description:
-                              "Enter your details and we'll publish it right away.",
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyMlsDescription,
                           isRecommended: true,
                           height: cardHeight,
                         ),
@@ -66,10 +73,18 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
                         _buildImageCard(
                           index: 1,
                           imagePath: ImagePath.listingConsultationImage,
-                          title: "Book a consultation",
-                          subtitle: "Want extra guidance?",
+                          title:
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyBookAConsultation,
+                          subtitle:
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyWantExtraGuidance,
                           description:
-                              "We'll help you set everything up together.",
+                              AppLocalizations.of(
+                                context,
+                              ).addPropertyConsultationDescription,
                           isRecommended: false,
                           height: cardHeight,
                         ),
@@ -169,7 +184,7 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
                       borderRadius: BorderRadius.circular(9999.r), // pill shape
                     ),
                     child: Text(
-                      "Recommended",
+                      AppLocalizations.of(context).addPropertyRecommended,
                       style: AppTextStyleSU.semiBold12(
                         const Color(0xFF005CE6), // blue text from CSS
                         textHeight: 16 / 12,
@@ -263,7 +278,7 @@ class _ListingOptionPageState extends State<ListingOptionPage> {
           12.verticalSpace,
           // Next Button
           AppCommonButtonContainer(
-            text: "Next",
+            text: AppLocalizations.of(context).next,
             height: 50.h,
             onPressed: () {
               final listingType = _selectedOption == 0 ? "List on MLS & other platforms" : "Book a consultation";

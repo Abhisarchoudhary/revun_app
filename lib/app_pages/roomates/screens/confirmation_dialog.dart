@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -43,7 +44,7 @@ class ConfirmationDialog extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "Confirm your details",
+                    AppLocalizations.of(context).confirmationDialogTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                   ),
@@ -83,7 +84,7 @@ class ConfirmationDialog extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  "Please review your information carefully.",
+                  AppLocalizations.of(context).confirmationDialogReviewInfo,
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 20 / 16,
@@ -94,21 +95,30 @@ class ConfirmationDialog extends StatelessWidget {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: "Once ",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).confirmationDialogOnce,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 20 / 16,
                         ),
                       ),
                       TextSpan(
-                        text: "confirmed, \n",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).confirmationDialogConfirmed,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.primaryText,
                           textHeight: 20 / 16,
                         ),
                       ),
                       TextSpan(
-                        text: "you won't be able to edit it later.",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).confirmationDialogCannotEdit,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 20 / 16,
@@ -139,7 +149,7 @@ class ConfirmationDialog extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          "Edit",
+                          AppLocalizations.of(context).confirmationDialogEdit,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryColor,
                           ),
@@ -160,7 +170,7 @@ class ConfirmationDialog extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          "Confirm",
+                          AppLocalizations.of(context).confirm,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.textWhiteColor,
                           ),

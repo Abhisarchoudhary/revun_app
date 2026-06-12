@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -104,12 +105,14 @@ class WishlistAuthenticationBottomSheet extends StatelessWidget {
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: 'Saved',
+                      text: AppLocalizations.of(context).wishlistSavedHighlight,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
                     ),
-                    const TextSpan(text: ' Properties & Tours'),
+                    TextSpan(
+                      text: AppLocalizations.of(context).wishlistSavedRest,
+                    ),
                   ],
                 ),
               ),
@@ -118,12 +121,16 @@ class WishlistAuthenticationBottomSheet extends StatelessWidget {
                 text: TextSpan(
                   style: AppTextStyleSU.regular16(AppColors.subTextColor),
                   children: [
-                    const TextSpan(text: 'Your Wishlist is just a '),
                     TextSpan(
-                      text: 'Sign In',
+                      text: AppLocalizations.of(context).wishlistSignInPrefix,
+                    ),
+                    TextSpan(
+                      text: AppLocalizations.of(context).wishlistSignInHighlight,
                       style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
                     ),
-                    const TextSpan(text: ' away -'),
+                    TextSpan(
+                      text: AppLocalizations.of(context).wishlistSignInSuffix,
+                    ),
                   ],
                 ),
               ),
@@ -150,7 +157,7 @@ class WishlistAuthenticationBottomSheet extends StatelessWidget {
                         width: double.infinity,
                         height: 50.h,
                         child: AppCommonButton(
-                          text: 'Sign In',
+                          text: AppLocalizations.of(context).wishlistSignIn,
                           elevation: 0,
                           onPressed: () => _onSignIn(context),
                           backgroundColor: AppColors.newPrimaryColor,
@@ -159,7 +166,7 @@ class WishlistAuthenticationBottomSheet extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16.r),
                           borderColor: AppColors.newPrimaryColor,
                           child: Text(
-                            'Sign In',
+                            AppLocalizations.of(context).wishlistSignIn,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),

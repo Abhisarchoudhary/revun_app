@@ -12,6 +12,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -29,41 +30,44 @@ class SettingsPage extends StatelessWidget {
       preferencesKey: PreferencesKeys.settingsOnboardingSeen,
       pages: _settingsOnboardingPages(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Settings"),
+        appBar: CommonAppbar(title: AppLocalizations.of(context).settingsTitle),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _menuItem(
-              "Account",
+              AppLocalizations.of(context).settingsAccount,
               ImagePath.settingsAccountIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.accountDetailPage);
               },
             ),
             _menuItem(
-              "Notifications",
+              AppLocalizations.of(context).settingsNotifications,
               ImagePath.settingsNotificationIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.notificationPage);
               },
             ),
             _menuItem(
-              "Security",
+              AppLocalizations.of(context).settingsSecurity,
               ImagePath.settingsSecurityIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.privacyPage);
               },
             ),
-            _menuItem("Wallet", ImagePath.settingsWalletIcon),
             _menuItem(
-              "Media",
+              AppLocalizations.of(context).settingsWallet,
+              ImagePath.settingsWalletIcon,
+            ),
+            _menuItem(
+              AppLocalizations.of(context).settingsMedia,
               ImagePath.settingsMediaIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.mediaSettingsPage);
               },
             ),
             _menuItem(
-              "Help & feedback",
+              AppLocalizations.of(context).settingsHelpFeedback,
               ImagePath.settingsSupportIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.helpAndFeedbackPage);
@@ -77,14 +81,14 @@ class SettingsPage extends StatelessWidget {
             //   },
             // ),
             _menuItem(
-              "About Revun",
+              AppLocalizations.of(context).settingsAboutRevun,
               ImagePath.logoIcon,
               onTap: () {
                 NavigationService.navigateTo(AppRoutes.aboutPage);
               },
             ),
             _menuItem(
-              "Invite a Friend",
+              AppLocalizations.of(context).settingsInviteFriend,
               ImagePath.settingsReferIcon,
               onTap: () {
                 showDialog(
@@ -100,7 +104,7 @@ class SettingsPage extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 child: Text(
-                  "Logout",
+                  AppLocalizations.of(context).settingsLogout,
                   style: AppTextStyleSU.regular18(AppColors.errorColor),
                 ),
               ),
@@ -261,18 +265,18 @@ class SettingsPage extends StatelessWidget {
       builder: (dialogContext) {
         return AlertDialog(
           title: Text(
-            'Logout',
+            AppLocalizations.of(context).settingsLogout,
             style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
           ),
           content: Text(
-            'Are you sure you want to logout?',
+            AppLocalizations.of(context).settingsLogoutConfirm,
             style: AppTextStyleSU.regular16(AppColors.primaryText),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: Text(
-                'Cancel',
+                AppLocalizations.of(context).cancel,
                 style: AppTextStyleSU.medium14(AppColors.primaryColor),
               ),
             ),
@@ -285,7 +289,7 @@ class SettingsPage extends StatelessWidget {
                 backgroundColor: AppColors.errorColor,
               ),
               child: Text(
-                'Logout',
+                AppLocalizations.of(context).settingsLogout,
                 style: AppTextStyleSU.medium14(Colors.white),
               ),
             ),
@@ -323,7 +327,7 @@ class SettingsPage extends StatelessWidget {
       debugPrint('Logout error: $e');
       if (context.mounted) {
         ShowAppMessage.showToast(
-          'Failed to logout. Please try again.',
+          AppLocalizations.of(context).settingsLogoutFailed,
           type: ToastType.error,
         );
       }
@@ -383,14 +387,14 @@ class ReferEarnDialog extends StatelessWidget {
             children: [
               // Title
               Text(
-                "Refer & earn",
+                AppLocalizations.of(context).settingsReferEarn,
                 style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
               ),
               16.verticalSpace,
 
               // Body Text
               Text(
-                "Send your unique referral link to your friend and you both earn 10% discount on your first month rent and 100 points.",
+                AppLocalizations.of(context).settingsReferEarnBody,
                 textAlign: TextAlign.center,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryColor,
@@ -432,7 +436,7 @@ class ReferEarnDialog extends StatelessWidget {
                           ClipboardData(text: "https://join.homeswipe/re..."),
                         );
                         ShowAppMessage.showToast(
-                          "Link copied",
+                          AppLocalizations.of(context).settingsLinkCopied,
                           type: ToastType.success,
                         );
                         // Handle Copy Action
@@ -447,7 +451,7 @@ class ReferEarnDialog extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          "Copy",
+                          AppLocalizations.of(context).settingsCopy,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                           ),

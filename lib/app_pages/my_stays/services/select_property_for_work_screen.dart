@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/maintenance/maintenance_issue_details_screen.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -36,13 +37,17 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
                         padding: EdgeInsets.only(bottom: 16.h),
                         child: Text.rich(
                           TextSpan(
-                            text: 'Select Property for ',
+                            text: AppLocalizations.of(
+                              context,
+                            ).selectPropertyForWorkPrefix,
                             style: AppTextStyleSU.semiBold24(
                               AppColors.primaryText,
                             ),
                             children: [
                               TextSpan(
-                                text: 'work',
+                                text: AppLocalizations.of(
+                                  context,
+                                ).selectPropertyForWorkHighlight,
                                 style: AppTextStyleSU.semiBold24(
                                   const Color(0xFF176FEB),
                                 ),
@@ -100,7 +105,7 @@ class SelectPropertyForWorkScreen extends StatelessWidget {
                   ),
                   8.horizontalSpace,
                   Text(
-                    'Search Property',
+                    AppLocalizations.of(context).selectPropertySearchHint,
                     style: AppTextStyleSU.regular16(
                       AppColors.activeBorderColor,
                     ),

@@ -121,6 +121,7 @@ class _SelectFromLikedBottomSheetState
                         final property = (state.likedPropertiesList?.where((element) => !(state.wishlistDetailsModel?.properties?.any((subElement) => subElement.id == element.id) ?? false)).toList() ?? [])[index];
                         // final property = state.likedPropertiesList?[index];
                         return PropertyListWidget(
+                          propertyId: property.id,
                           price: (property.price ?? 0).toDouble(),
                           onTap: () {},
                           image: property.thumbnailUrl ?? '',

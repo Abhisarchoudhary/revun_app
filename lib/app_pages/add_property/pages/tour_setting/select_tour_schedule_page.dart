@@ -7,6 +7,7 @@ import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -29,7 +30,9 @@ class _SelectTourSchedulePageState extends State<SelectTourSchedulePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Listing Info"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyListingInfo,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: BlocBuilder<AddPropertyCubit, AddPropertyState>(
@@ -48,9 +51,11 @@ class _SelectTourSchedulePageState extends State<SelectTourSchedulePage> {
                             textHeight: 32 / 24,
                           ),
                           children: [
-                            const TextSpan(text: 'Select Tour '),
                             TextSpan(
-                              text: 'schedule',
+                              text: AppLocalizations.of(context).addPropertySelectTourPrefix,
+                            ),
+                            TextSpan(
+                              text: AppLocalizations.of(context).addPropertyScheduleHighlight,
                               style: AppTextStyleSU.semiBold24(
                                 const Color(0xFF0055FF),
                                 textHeight: 32 / 24,
@@ -80,7 +85,7 @@ class _SelectTourSchedulePageState extends State<SelectTourSchedulePage> {
                                   children: [
                                     if (showLabels) ...[
                                       Text(
-                                        "Select open time",
+                                        AppLocalizations.of(context).addPropertySelectOpenTime,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.lightText,
                                           textHeight: 14 / 16,
@@ -113,7 +118,7 @@ class _SelectTourSchedulePageState extends State<SelectTourSchedulePage> {
                                   children: [
                                     if (showLabels) ...[
                                       Text(
-                                        "Select close time",
+                                        AppLocalizations.of(context).addPropertySelectCloseTime,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.lightText,
                                           textHeight: 14 / 16,
@@ -182,7 +187,7 @@ class _SelectTourSchedulePageState extends State<SelectTourSchedulePage> {
                 16.verticalSpace,
                 AppCommonButtonContainer(
                   height: 50.h,
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   onPressed: () {
                     context.read<AddPropertyCubit>().onTapSaveTourSchedule();
                   },

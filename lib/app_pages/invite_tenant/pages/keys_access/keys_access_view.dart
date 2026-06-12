@@ -13,6 +13,7 @@ import 'package:revun/app_pages/invite_tenant/pages/keys_access/report_issue/rep
 import 'package:revun/app_pages/my_stays/payment/payment_method_screen.dart';
 import 'package:revun/app_pages/my_stays/view/transaction_details.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -64,7 +65,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Keys Access",
+          AppLocalizations.of(context).keysAccessTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
         actions:
@@ -144,21 +145,21 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                         granted
                             ? [
                               TextSpan(
-                                text: "Key Access ",
+                                text: AppLocalizations.of(context).keysAccessGrantedHeadingPrefix,
                                 style: TextStyle(color: _primary),
                               ),
                               TextSpan(
-                                text: "Granted",
+                                text: AppLocalizations.of(context).keysAccessGrantedHeadingHighlight,
                                 style: TextStyle(color: _blue),
                               ),
                             ]
                             : [
                               TextSpan(
-                                text: "Pre-Move-In ",
+                                text: AppLocalizations.of(context).keysAccessPreMoveInHeadingPrefix,
                                 style: TextStyle(color: _primary),
                               ),
                               TextSpan(
-                                text: "Key Access",
+                                text: AppLocalizations.of(context).keysAccessPreMoveInHeadingHighlight,
                                 style: TextStyle(color: _blue),
                               ),
                             ],
@@ -172,23 +173,32 @@ class _KeysAccessViewState extends State<KeysAccessView> {
           12.verticalSpace,
           if (_state == KeysAccessState.locked)
             Text(
-              "Complete the required payments below to unlock access to your keys.",
+              AppLocalizations.of(context).keysAccessLockedSubtitle,
               style: AppTextStyleSU.regular16(
                 _subtext,
               ).copyWith(height: 22 / 16),
             )
           else if (_state == KeysAccessState.retrieved) ...[
-            _kvRow("Key Status", "Retrieved"),
-            _kvRow("Return Deadline", "12:00 PM, April 30, 2027"),
+            _kvRow(
+              AppLocalizations.of(context).keysAccessKeyStatusLabel,
+              AppLocalizations.of(context).keysAccessKeyStatusRetrieved,
+            ),
+            _kvRow(
+              AppLocalizations.of(context).keysAccessReturnDeadlineLabel,
+              "12:00 PM, April 30, 2027",
+            ),
           ] else
-            _kvRow("Access Time", "After 9:00 AM April 1, 2026"),
+            _kvRow(
+              AppLocalizations.of(context).keysAccessAccessTimeLabel,
+              "After 9:00 AM April 1, 2026",
+            ),
           if (granted) ...[
             12.verticalSpace,
             _keysIncludedPill(
               label:
                   _state == KeysAccessState.retrieved
-                      ? "Keys Retrieved"
-                      : "Keys Included",
+                      ? AppLocalizations.of(context).keysAccessKeysRetrievedPill
+                      : AppLocalizations.of(context).keysAccessKeysIncludedPill,
               count: 12,
               showBg: true,
               onTap: _openKeysList,
@@ -196,7 +206,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
             if (_state == KeysAccessState.retrieved) ...[
               4.verticalSpace,
               _keysIncludedPill(
-                label: "Lockbox Detail",
+                label: AppLocalizations.of(context).keysAccessLockboxDetailPill,
                 count: null,
                 showBg: false,
                 onTap: _openLockboxDetail,
@@ -307,17 +317,18 @@ class _KeysAccessViewState extends State<KeysAccessView> {
   Widget _paymentRequirements() {
     final items = [
       _PaymentReqItem(
-        title: "First Month's Rent",
+        title: AppLocalizations.of(context).keysAccessFirstMonthRent,
         amount: "\$2,400.00",
         status: _PaymentReqStatus.paid,
       ),
       _PaymentReqItem(
-        title: "Last Month's Rent",
+        title: AppLocalizations.of(context).keysAccessLastMonthRent,
         amount: "\$2,400.00",
         status: _PaymentReqStatus.paid,
+        isCurrent: true,
       ),
       _PaymentReqItem(
-        title: "Key Deposit",
+        title: AppLocalizations.of(context).keysAccessKeyDeposit,
         amount: "\$250.00",
         status: _PaymentReqStatus.pending,
       ),
@@ -328,7 +339,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Payment Requirements",
+            AppLocalizations.of(context).keysAccessPaymentRequirementsTitle,
             style: AppTextStyleSU.semiBold20(_primary),
           ),
           16.verticalSpace,
@@ -392,7 +403,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
   Widget _paymentReqRow(_PaymentReqItem item, {required bool isLast}) {
     final paid = item.status == _PaymentReqStatus.paid;
     final isCurrent =
-        item.status == _PaymentReqStatus.paid && item.title.startsWith("Last");
+        item.status == _PaymentReqStatus.paid && item.isCurrent;
     final pending = item.status == _PaymentReqStatus.pending;
 
     final iconBg =
@@ -459,7 +470,10 @@ class _KeysAccessViewState extends State<KeysAccessView> {
           color: _blue.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(100.r),
         ),
-        child: Text("Paid", style: AppTextStyleSU.semiBold12(_blue)),
+        child: Text(
+          AppLocalizations.of(context).keysAccessStatusPaid,
+          style: AppTextStyleSU.semiBold12(_blue),
+        ),
       );
     }
     return Container(
@@ -468,7 +482,10 @@ class _KeysAccessViewState extends State<KeysAccessView> {
         color: _pendingFg.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16.r),
       ),
-      child: Text("Pending", style: AppTextStyleSU.semiBold12(_pendingFg)),
+      child: Text(
+        AppLocalizations.of(context).keysAccessStatusPending,
+        style: AppTextStyleSU.semiBold12(_pendingFg),
+      ),
     );
   }
 
@@ -479,7 +496,10 @@ class _KeysAccessViewState extends State<KeysAccessView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Lockbox Code", style: AppTextStyleSU.semiBold20(_primary)),
+          Text(
+            AppLocalizations.of(context).keysAccessLockboxCodeTitle,
+            style: AppTextStyleSU.semiBold20(_primary),
+          ),
           10.verticalSpace,
           Text(
             "Lockbox Number #13233",
@@ -499,8 +519,8 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                 16.verticalSpace,
                 Text(
                   blurred
-                      ? "Code available during your access window"
-                      : "Enter code in order shown above. Do not\nshare this code with unauthorized parties.",
+                      ? AppLocalizations.of(context).keysAccessCodeBlurredHint
+                      : AppLocalizations.of(context).keysAccessCodeRevealedHint,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(
                     _subtext,
@@ -522,7 +542,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
-                        "View Code",
+                        AppLocalizations.of(context).keysAccessViewCodeButton,
                         style: AppTextStyleSU.semiBold16(_blue),
                       ),
                     ),
@@ -579,7 +599,10 @@ class _KeysAccessViewState extends State<KeysAccessView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Lockbox Location", style: AppTextStyleSU.semiBold20(_primary)),
+          Text(
+            AppLocalizations.of(context).keysAccessLockboxLocationTitle,
+            style: AppTextStyleSU.semiBold20(_primary),
+          ),
           16.verticalSpace,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -637,7 +660,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                 children: [
                   Expanded(
                     child: Text(
-                      "Key and Lockbox Photos",
+                      AppLocalizations.of(context).keysAccessKeyLockboxPhotosTitle,
                       style: AppTextStyleSU.semiBold20(_primary),
                     ),
                   ),
@@ -707,13 +730,13 @@ class _KeysAccessViewState extends State<KeysAccessView> {
           style: AppTextStyleSU.regular14(_subtext).copyWith(height: 20 / 14),
           children: [
             TextSpan(
-              text: "Important Note: ",
+              text: AppLocalizations.of(context).keysAccessImportantNoteLabel,
               style: AppTextStyleSU.semiBold14(
                 _subtext,
               ).copyWith(height: 20 / 14),
             ),
-            const TextSpan(
-              text: "You must confirm key pickup during your access window.",
+            TextSpan(
+              text: AppLocalizations.of(context).keysAccessImportantNoteBody,
             ),
           ],
         ),
@@ -737,14 +760,14 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Extra Physical Key",
+                        AppLocalizations.of(context).keysAccessExtraPhysicalKeyTitle,
                         style: AppTextStyleSU.semiBold18(
                           _primary,
                         ).copyWith(height: 24 / 18),
                       ),
                       8.verticalSpace,
                       Text(
-                        "Securely cut and prepared key",
+                        AppLocalizations.of(context).keysAccessSecurelyCutKey,
                         style: AppTextStyleSU.regular14(
                           _subtext,
                         ).copyWith(height: 20 / 14),
@@ -756,15 +779,17 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                             _subtext,
                           ).copyWith(height: 20 / 16),
                           children: [
-                            const TextSpan(text: "A service fee of "),
+                            TextSpan(
+                              text: AppLocalizations.of(context).keysAccessServiceFeePrefix,
+                            ),
                             TextSpan(
                               text: "\$149.99 + HST",
                               style: AppTextStyleSU.semiBold16(
                                 _subtext,
                               ).copyWith(height: 20 / 16),
                             ),
-                            const TextSpan(
-                              text: " applies for each key request.",
+                            TextSpan(
+                              text: AppLocalizations.of(context).keysAccessServiceFeeSuffix,
                             ),
                           ],
                         ),
@@ -788,7 +813,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                   behavior: HitTestBehavior.opaque,
                   child: Center(
                     child: Text(
-                      "Learn more",
+                      AppLocalizations.of(context).keysAccessLearnMore,
                       style: AppTextStyleSU.semiBold16(_blue),
                     ),
                   ),
@@ -806,7 +831,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Text(
-                      "Order Extra Keys",
+                      AppLocalizations.of(context).keysAccessOrderExtraKeys,
                       style: AppTextStyleSU.semiBold16(Colors.white),
                     ),
                   ),
@@ -852,7 +877,10 @@ class _KeysAccessViewState extends State<KeysAccessView> {
             ),
           ),
           4.verticalSpace,
-          Text("per key", style: AppTextStyleSU.regular14(_subtext)),
+          Text(
+            AppLocalizations.of(context).keysAccessPerKey,
+            style: AppTextStyleSU.regular14(_subtext),
+          ),
         ],
       ),
     );
@@ -871,7 +899,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                 children: [
                   Expanded(
                     child: Text(
-                      "Outstanding Balance",
+                      AppLocalizations.of(context).keysAccessOutstandingBalance,
                       style: AppTextStyleSU.regular18(
                         _primary,
                       ).copyWith(height: 20 / 18),
@@ -896,14 +924,14 @@ class _KeysAccessViewState extends State<KeysAccessView> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Payment is required before keys can be released.",
+                  AppLocalizations.of(context).keysAccessPaymentRequiredNote,
                   style: AppTextStyleSU.regular14(_subtext),
                 ),
               ),
             ),
             16.verticalSpace,
             _primaryButton(
-              "Pay Now to Unlock Keys",
+              AppLocalizations.of(context).keysAccessPayNowToUnlock,
               onTap: () {
                 Navigator.push(
                   context,
@@ -937,7 +965,10 @@ class _KeysAccessViewState extends State<KeysAccessView> {
       case KeysAccessState.revealedCode:
         body = Column(
           children: [
-            _primaryButton("Keys Retrieved", onTap: _onKeysRetrievedTap),
+            _primaryButton(
+              AppLocalizations.of(context).keysAccessKeysRetrievedButton,
+              onTap: _onKeysRetrievedTap,
+            ),
           ],
         );
         break;
@@ -963,10 +994,13 @@ class _KeysAccessViewState extends State<KeysAccessView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Legal Acknowledgment", style: AppTextStyleSU.semiBold16(_red)),
+          Text(
+            AppLocalizations.of(context).keysLegalAcknowledgmentTitle,
+            style: AppTextStyleSU.semiBold16(_red),
+          ),
           4.verticalSpace,
           Text(
-            "Unauthorized key duplication is strictly forbidden & may lead to lease termination & legal consequences.",
+            AppLocalizations.of(context).keysLegalAcknowledgmentBody,
             style: AppTextStyleSU.regular14(_subtext).copyWith(height: 20 / 14),
           ),
         ],
@@ -1044,7 +1078,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
 
   void _showMenu(BuildContext context) {
     showGeneralDialog(
-      barrierLabel: "Menu",
+      barrierLabel: AppLocalizations.of(context).keysAccessMenuBarrierLabel,
       barrierDismissible: true,
       barrierColor: Colors.black.withValues(alpha: 0.2),
       transitionDuration: const Duration(milliseconds: 200),
@@ -1069,7 +1103,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _menuItem(
-                      title: "Order Keys",
+                      title: AppLocalizations.of(context).keysAccessMenuOrderKeys,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M14.5007 4.00098L13.5007 5.07137M12.7429 10.3521C13.6803 10.3518 14.5925 10.0482 15.343 9.48654C16.0936 8.92492 16.6423 8.1355 16.9071 7.23625C17.1719 6.33699 17.1386 5.37619 16.8122 4.49743C16.4858 3.61866 15.8838 2.86912 15.0961 2.36081C14.3084 1.8525 13.3774 1.61273 12.4422 1.67731C11.507 1.7419 10.6178 2.10738 9.90753 2.71914C9.19722 3.3309 8.70394 4.15608 8.50142 5.07137C8.29889 5.98667 8.39799 6.94293 8.7839 7.79724L3.33398 13.2472V15.4184H5.50526V13.9709H6.95279V12.5234H8.40031L10.9552 9.96852C11.5009 10.2146 12.106 10.3521 12.7429 10.3521Z" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1081,7 +1115,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                       },
                     ),
                     _menuItem(
-                      title: "Order Lockbox",
+                      title: AppLocalizations.of(context).keysAccessMenuOrderLockbox,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_31007_128790)">
@@ -1102,7 +1136,7 @@ class _KeysAccessViewState extends State<KeysAccessView> {
                       },
                     ),
                     _menuItem(
-                      title: "Report an Issue",
+                      title: AppLocalizations.of(context).keysAccessMenuReportIssue,
                       color: _red,
                       icon:
                           '''<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1160,11 +1194,13 @@ class _PaymentReqItem {
   final String title;
   final String amount;
   final _PaymentReqStatus status;
+  final bool isCurrent;
 
   _PaymentReqItem({
     required this.title,
     required this.amount,
     required this.status,
+    this.isCurrent = false,
   });
 }
 

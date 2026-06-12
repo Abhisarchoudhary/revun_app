@@ -14,6 +14,7 @@ import 'package:revun/app_pages/property_details/cubit/property_detail_cubit.dar
 import 'package:revun/app_pages/property_details/cubit/property_detail_state.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/num_extension.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/property_details_model.dart';
@@ -288,7 +289,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
               border: Border.all(color: AppColors.blueSegment, width: 1.5),
             ),
             child: Text(
-              "For Rent",
+              AppLocalizations.of(context).propertyListingForRent,
               style: AppTextStyleSU.regular14(AppColors.textWhiteColor),
             ),
           ),
@@ -339,7 +340,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
                     ),
                     8.horizontalSpace,
                     Text(
-                      "Property Transactions",
+                      AppLocalizations.of(context).propertyListingPropertyTransactions,
                       style: AppTextStyleSU.regular20(AppColors.primaryText),
                     ),
                   ],
@@ -353,7 +354,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
             Padding(
               padding: const EdgeInsets.only(left: 8.0),
               child: Text(
-                "Transactions will appear once rent or expenses are processed.",
+                AppLocalizations.of(context).propertyListingTransactionsEmpty,
                 style: AppTextStyleSU.regular14(
                   AppColors.subTextColor,
                   textHeight: 20 / 16,
@@ -364,7 +365,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
           Padding(
             padding: const EdgeInsets.only(left: 8.0),
             child: Text(
-              "Net income",
+              AppLocalizations.of(context).propertyListingNetIncome,
               style: AppTextStyleSU.regular14(AppColors.subTextColor),
             ),
           ),
@@ -385,7 +386,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Income",
+                      AppLocalizations.of(context).propertyListingIncome,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                     8.verticalSpace,
@@ -401,7 +402,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Expenses",
+                      AppLocalizations.of(context).propertyListingExpenses,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor),
                     ),
                     8.verticalSpace,
@@ -439,7 +440,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Meet The Team",
+            AppLocalizations.of(context).propertyListingMeetTheTeam,
             style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
           ),
           28.verticalSpace,
@@ -478,7 +479,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
                   ),
                   8.verticalSpace,
                   Text(
-                    "Property Manager",
+                    AppLocalizations.of(context).propertyListingPropertyManager,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
                 ],
@@ -517,7 +518,7 @@ class _PropertyListingDetailState extends State<PropertyListingDetail> {
                   ),
                   8.verticalSpace,
                   Text(
-                    "Listing Agent",
+                    AppLocalizations.of(context).propertyListingListingAgent,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor),
                   ),
                 ],

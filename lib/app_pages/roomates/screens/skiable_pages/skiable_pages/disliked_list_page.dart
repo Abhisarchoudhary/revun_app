@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/custom_dialogs.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -46,7 +47,7 @@ class _LikedListPageState extends State<DislikedListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Disliked list"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).roommateDislikedListTitle),
       body:
           _dislikedProfiles.isEmpty ? _buildEmptyState() : _buildDislikedList(),
     );
@@ -153,7 +154,10 @@ class _LikedListPageState extends State<DislikedListPage> {
                   ),
                   // Icon(Icons.star, color: Colors.white, size: 20.w),
                   8.horizontalSpace,
-                  Text("Like", style: AppTextStyleSU.semiBold16(Colors.white)),
+                  Text(
+                    AppLocalizations.of(context).roommateLikeButton,
+                    style: AppTextStyleSU.semiBold16(Colors.white),
+                  ),
                 ],
               ),
             ),
@@ -166,10 +170,10 @@ class _LikedListPageState extends State<DislikedListPage> {
   void _showLikeDialog(Map<String, dynamic> profile, int index) {
     CustomDialogs.showLikeDialog(
       context: context,
-      title1: "Swiped right",
-      title2: "Interested",
-      leftButtonText: "Liked List",
-      rightButtonText: "Like",
+      title1: AppLocalizations.of(context).roommateSwipedRight,
+      title2: AppLocalizations.of(context).roommateInterested,
+      leftButtonText: AppLocalizations.of(context).roommateLikedListButton,
+      rightButtonText: AppLocalizations.of(context).roommateLikeButton,
       onLeftButtonTap: () {
         // Navigate to liked list
         print("Navigate to liked list");
@@ -188,7 +192,7 @@ class _LikedListPageState extends State<DislikedListPage> {
     // Show success message
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text("Moved to liked list"),
+        content: Text(AppLocalizations.of(context).roommateMovedToLikedList),
         backgroundColor: AppColors.primaryColor,
         duration: Duration(seconds: 2),
       ),
@@ -202,7 +206,7 @@ class _LikedListPageState extends State<DislikedListPage> {
         children: [
           16.verticalSpace,
           Text(
-            "No disliked profiles yet",
+            AppLocalizations.of(context).roommateNoDislikedProfiles,
             style: AppTextStyleSU.regular14(AppColors.lightText),
           ),
         ],

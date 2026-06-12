@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/pages/add_property/pin_your_property_page.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
@@ -34,7 +35,9 @@ class _RoomPropertyTypePageState extends State<RoomPropertyTypePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "List a property"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyListAProperty,
+      ),
       body: Column(
         children: [
           Padding(
@@ -76,9 +79,11 @@ class _RoomPropertyTypePageState extends State<RoomPropertyTypePage> {
             textHeight: 1.2,
           ),
           children: [
-            const TextSpan(text: "Room property "),
             TextSpan(
-              text: "type",
+              text: AppLocalizations.of(context).addPropertyRoomPropertyPrefix,
+            ),
+            TextSpan(
+              text: AppLocalizations.of(context).addPropertyTypeWord,
               style: AppTextStyleSU.semiBold24(
                 AppColors.blueSegment,
                 textHeight: 1.2,
@@ -234,7 +239,7 @@ class _RoomPropertyTypePageState extends State<RoomPropertyTypePage> {
         children: [
           12.verticalSpace,
           AppCommonButtonContainer(
-            text: "Save",
+            text: AppLocalizations.of(context).save,
             height: 50.h,
             onPressed: isValid
                 ? () {
@@ -251,7 +256,9 @@ class _RoomPropertyTypePageState extends State<RoomPropertyTypePage> {
                   }
                 : () {
                     ToastUtil.showToast(
-                      "Please select a property type",
+                      AppLocalizations.of(
+                        context,
+                      ).addPropertySelectPropertyType,
                       type: ToastType.info,
                     );
                   },

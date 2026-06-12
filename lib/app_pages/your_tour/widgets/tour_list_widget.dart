@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/your_tour/widgets/tour_status_label.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart' show Tour;
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -265,7 +266,7 @@ class TourListWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(16.r),
                             ),
                             child: Text(
-                              "Tour",
+                              AppLocalizations.of(context).tourLabel,
                               style: AppTextStyleSU.semiBold16(
                                 AppColors.textWhiteColor,
                               ),

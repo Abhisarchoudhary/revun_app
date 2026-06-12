@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class CustomPhoneField extends StatefulWidget {
   const CustomPhoneField({super.key});
@@ -56,8 +57,8 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
           child: TextFormField(
             controller: _phoneController,
             keyboardType: TextInputType.phone,
-            decoration: const InputDecoration(
-              hintText: 'Phone number',
+            decoration: InputDecoration(
+              hintText: AppLocalizations.of(context).commonPhoneNumber,
             ),
           ),
         ),

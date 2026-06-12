@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/chat/cubit/twilio_voice/twilio_voice_cubit.dart';
 import 'package:revun/app_pages/chat/cubit/twilio_voice/twilio_voice_state.dart';
 import 'package:revun/app_pages/chat/widgets/twilio_voice/twilio_call_screen.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -153,7 +154,7 @@ class _DialerScreenState extends State<DialerScreen> {
                 ),
                 SizedBox(width: 6.w),
                 Text(
-                  'Add',
+                  AppLocalizations.of(context).chatAdd,
                   style: AppTextStyleSU.medium16(AppColors.primaryColor),
                 ),
               ],

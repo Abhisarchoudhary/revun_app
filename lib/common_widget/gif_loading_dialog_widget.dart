@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -42,7 +43,8 @@ class GifLoadingDialogWidget extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.fromLTRB(24, 0, 24, 24),
                     child: Text(
-                      "Good homes deserve great intros. We’re matching you with the best.",
+                      AppLocalizations.of(context)
+                          .commonMatchingYouWithBestHomes,
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.semiBold14(
                         AppColors.primaryText,

@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -96,7 +97,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Add Video"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).addVideoTitle),
       // Use Column for layout: Title, Upload Card, Link Input, Spacing, Bottom Buttons
       body: Stack(
         children: [
@@ -117,9 +118,11 @@ class _AddVideoPageState extends State<AddVideoPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Add a Video '),
                         TextSpan(
-                          text: 'tour',
+                          text: AppLocalizations.of(context).addVideoTitlePrefix,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addVideoTitleTour,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF0055FF),
                             textHeight: 32 / 24,
@@ -131,7 +134,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
                   12.verticalSpace,
                   // Subtitle
                   Text(
-                    "Please upload your property tour video here",
+                    AppLocalizations.of(context).addVideoSubtitle,
                     style: AppTextStyleSU.regular14(
                       AppColors.lightText,
                       textHeight: 1.2,
@@ -146,7 +149,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
 
                   // Link Input Section
                   Text(
-                    "Or you can paste a video link here",
+                    AppLocalizations.of(context).addVideoPasteLinkLabel,
                     style: AppTextStyleSU.regular14(AppColors.lightText),
                   ),
                   8.verticalSpace,
@@ -160,13 +163,15 @@ class _AddVideoPageState extends State<AddVideoPage> {
                         if (value != null &&
                             value.isNotEmpty &&
                             !_isValidYoutubeUrl(value)) {
-                          return 'Please enter a valid YouTube URL';
+                          return AppLocalizations.of(
+                            context,
+                          ).addVideoInvalidYoutubeUrl;
                         }
                         return null;
                       },
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration: InputDecoration(
-                        hintText: "Enter link",
+                        hintText: AppLocalizations.of(context).addVideoEnterLinkHint,
                         // ... rest of details
                         hintStyle: AppTextStyleSU.regular16(
                           AppColors.lightText,
@@ -217,7 +222,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
@@ -238,7 +243,10 @@ class _AddVideoPageState extends State<AddVideoPage> {
                         Expanded(
                           child: AppCommonButtonContainer(
                             height: 50.h,
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text:
+                                widget.isEditMode
+                                    ? AppLocalizations.of(context).save
+                                    : AppLocalizations.of(context).next,
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 context
@@ -431,7 +439,7 @@ class _AddVideoPageState extends State<AddVideoPage> {
                   ),
                   16.verticalSpace,
                   Text(
-                    "Upload your video\nin .mp4 only",
+                    AppLocalizations.of(context).addVideoUploadMp4Only,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.primaryColor,

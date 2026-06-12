@@ -6,6 +6,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -117,17 +118,19 @@ class _ForgotPasswordNewPasswordViewState
           (response['success'] == true || response['status'] == true);
       if (success) {
         if (!mounted) return;
-        ShowAppMessage.showToast('Password reset successfully');
+        ShowAppMessage.showToast(
+          AppLocalizations.of(context).forgotPasswordResetSuccess,
+        );
         NavigationService.navigateToAndRemoveAll(AppRoutes.loginView);
       } else {
         setState(() {
           _errorText = (response?['message'] as String?) ??
-              'Failed to reset password. Please try again.';
+              AppLocalizations.of(context).forgotPasswordResetFailed;
         });
       }
     } catch (_) {
       setState(() {
-        _errorText = 'Something went wrong. Please try again.';
+        _errorText = AppLocalizations.of(context).somethingWentWrongTryAgain;
       });
     } finally {
       if (mounted) {
@@ -166,13 +169,15 @@ class _ForgotPasswordNewPasswordViewState
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Create New ',
+                              text: AppLocalizations.of(context)
+                                  .createNewPasswordTitlePrefix,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.primaryText,
                               ),
                             ),
                             TextSpan(
-                              text: 'Password',
+                              text: AppLocalizations.of(context)
+                                  .createNewPasswordTitleHighlight,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.blueSegment,
                               ),
@@ -182,7 +187,7 @@ class _ForgotPasswordNewPasswordViewState
                       ),
                       32.verticalSpace,
                       Text(
-                        "New password",
+                        AppLocalizations.of(context).newPasswordLabel,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -214,32 +219,34 @@ class _ForgotPasswordNewPasswordViewState
                         runSpacing: 8.h,
                         children: [
                           _buildValidationRow(
-                            '8-25 Characters only',
+                            AppLocalizations.of(context)
+                                .passwordRuleCharacters,
                             _hasValidLength,
                             _passwordController.text.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            '1 Number',
+                            AppLocalizations.of(context).passwordRuleNumber,
                             _hasNumber,
                             _passwordController.text.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            '1 Uppercase',
+                            AppLocalizations.of(context).passwordRuleUppercase,
                             _hasUppercase,
                             _passwordController.text.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            'Special character',
+                            AppLocalizations.of(context)
+                                .passwordRuleSpecialCharacter,
                             _hasSpecialCharacter,
                             _passwordController.text.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            'No Space',
+                            AppLocalizations.of(context).passwordRuleNoSpace,
                             _hasNoSpace,
                             _passwordController.text.isNotEmpty,
                           ),
                           _buildValidationRow(
-                            '1 Lowercase',
+                            AppLocalizations.of(context).passwordRuleLowercase,
                             _hasLowercase,
                             _passwordController.text.isNotEmpty,
                           ),
@@ -247,7 +254,7 @@ class _ForgotPasswordNewPasswordViewState
                       ),
                       32.verticalSpace,
                       Text(
-                        "Confirm password",
+                        AppLocalizations.of(context).confirmPasswordLabel,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -278,7 +285,8 @@ class _ForgotPasswordNewPasswordViewState
                         child: Padding(
                           padding: EdgeInsets.only(top: 8.h),
                           child: Text(
-                            'Passwords do not match.',
+                            AppLocalizations.of(context)
+                                .passwordsDoNotMatch,
                             textAlign: TextAlign.left,
                             style: AppTextStyleSU.regular14(
                               AppColors.errorTextColor,
@@ -306,7 +314,7 @@ class _ForgotPasswordNewPasswordViewState
                         width: double.infinity,
                         height: 50,
                         child: AppCommonButton(
-                          text: 'Confirm',
+                          text: AppLocalizations.of(context).confirmButton,
                           isLoading: _isSubmitting,
                           onPressed: _submit,
                           isDisabled: !(_isValid && _isMatch),

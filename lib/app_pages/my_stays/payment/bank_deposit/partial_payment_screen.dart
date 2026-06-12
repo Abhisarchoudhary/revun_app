@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/payment/payment_method_screen.dart';
 import 'package:revun/app_pages/my_stays/payment/payment_method_svgs.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -74,7 +75,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Payment'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).partialPaymentTitle),
       body: Column(
         children: [
           Expanded(
@@ -90,7 +91,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Remaining Payable Amount',
+                          AppLocalizations.of(context).partialPaymentRemainingPayableAmount,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.subTextColor,
                           ),
@@ -104,7 +105,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
                   ),
                   32.verticalSpace,
                   Text(
-                    'Select A Payment Method',
+                    AppLocalizations.of(context).partialPaymentSelectPaymentMethod,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   24.verticalSpace,
@@ -135,7 +136,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
                           type: PaymentMethod.bankDeposit,
                           svg: PaymentMethodSvgs.bankDeposit,
                           trailing: Text(
-                            'Cheque, cash',
+                            AppLocalizations.of(context).partialPaymentChequeCash,
                             style: AppTextStyleSU.regular14(
                               AppColors.secondaryText,
                             ),
@@ -166,7 +167,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
                     ),
                   ),
                   child: Text(
-                    'Skip',
+                    AppLocalizations.of(context).skip,
                     style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                   ),
                 ),
@@ -174,7 +175,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
                 Expanded(
                   child: AppCommonButton(
                     width: double.infinity,
-                    text: 'Pay Now',
+                    text: AppLocalizations.of(context).partialPaymentPayNow,
                     onPressed: _onPayNow,
                   ),
                 ),
@@ -206,7 +207,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Payment date',
+                  AppLocalizations.of(context).partialPaymentPaymentDate,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor),
                 ),
               ),
@@ -221,7 +222,7 @@ class _PartialPaymentScreenState extends State<PartialPaymentScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Reference ID',
+                  AppLocalizations.of(context).partialPaymentReferenceId,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor),
                 ),
               ),

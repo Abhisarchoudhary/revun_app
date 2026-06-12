@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/api/api_service/tour_and_task_services.dart';
 import 'package:revun/app_pages/safety/widgets/safety_confirmation_sheet.dart';
 import 'package:revun/common_widget/app_loader.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/agent_report_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -52,7 +53,7 @@ class ReportSafetyIssueView extends StatelessWidget {
         ),
         centerTitle: true,
         title: Text(
-          "Report",
+          AppLocalizations.of(context).safetyReportTitle,
           style: AppTextStyleSU.bold18(AppColors.primaryText),
         ),
       ),
@@ -65,11 +66,11 @@ class ReportSafetyIssueView extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Report safety ",
+                    text: AppLocalizations.of(context).safetyReportSafetyTitlePrefix,
                     style: AppTextStyleSU.bold24(AppColors.primaryText),
                   ),
                   TextSpan(
-                    text: "issue",
+                    text: AppLocalizations.of(context).safetyReportSafetyTitleSuffix,
                     style: AppTextStyleSU.bold24(AppColors.errorTextColor),
                   ),
                 ],
@@ -77,7 +78,7 @@ class ReportSafetyIssueView extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             Text(
-              "Your safety is our priority.\nDon't hesitate to act if something feels wrong.",
+              AppLocalizations.of(context).safetyReportSubtitle,
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor,
                 textHeight: 1.5,

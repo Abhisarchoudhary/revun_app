@@ -10,6 +10,7 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 import 'package:revun/app_pages/add_property/pages/assessment_payment/assessment_payment_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class ScheduleTourPage extends StatelessWidget {
   final AssessmentType assessmentType;
@@ -33,26 +34,23 @@ class ScheduleTourPage extends StatelessWidget {
     this.locationAddress,
   });
 
-  String get _appBarTitle {
+  String _appBarTitle(BuildContext context) {
     // After payment or for tenant placement, show 'Schedule'
-    if (isPaid || assessmentType == AssessmentType.tenantPlacement) {
-      return 'Property Assessment';
-    }
-    return 'Property Assessment';
+    return AppLocalizations.of(context).scheduleTourPropertyAssessment;
   }
 
-  String get _buttonText {
+  String _buttonText(BuildContext context) {
     // After payment or for tenant placement, show 'Schedule'
     if (isPaid || assessmentType == AssessmentType.tenantPlacement) {
-      return 'Schedule';
+      return AppLocalizations.of(context).scheduleTourSchedule;
     }
-    return 'Pay & Schedule';
+    return AppLocalizations.of(context).scheduleTourPayAndSchedule;
   }
 
-  String get _assessmentLabel {
+  String _assessmentLabel(BuildContext context) {
     return assessmentType == AssessmentType.tenantPlacement
-        ? 'Tenant placement'
-        : 'Property Assessment';
+        ? AppLocalizations.of(context).scheduleTourTenantPlacement
+        : AppLocalizations.of(context).scheduleTourPropertyAssessment;
   }
 
   String get _heroImage {
@@ -75,7 +73,7 @@ class ScheduleTourPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
-        title: _appBarTitle,
+        title: _appBarTitle(context),
         onBackPressed: () => Navigator.pop(context),
       ),
       body: Column(
@@ -89,19 +87,19 @@ class ScheduleTourPage extends StatelessWidget {
                   children: [
                     24.verticalSpace,
                     // Title
-                    _buildTitleSection(),
+                    _buildTitleSection(context),
                     24.verticalSpace,
                     // Appointment Details
-                    _buildAppointmentDetails(),
+                    _buildAppointmentDetails(context),
                     24.verticalSpace,
                     // Hero Image
-                    _buildHeroImage(),
+                    _buildHeroImage(context),
                     24.verticalSpace,
                     // Location Details
-                    _buildLocationSection(),
+                    _buildLocationSection(context),
                     24.verticalSpace,
                     // Meeting With
-                    _buildMeetingSection(),
+                    _buildMeetingSection(context),
                     24.verticalSpace,
                   ],
                 ),
@@ -114,7 +112,7 @@ class ScheduleTourPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTitleSection() {
+  Widget _buildTitleSection(BuildContext context) {
     return RichText(
       text: TextSpan(
         style: AppTextStyleSU.semiBold24(
@@ -122,9 +120,10 @@ class ScheduleTourPage extends StatelessWidget {
           textHeight: 1.0,
         ),
         children: [
-          const TextSpan(text: "Almost done—just "),
           TextSpan(
-            text: "check!",
+              text: AppLocalizations.of(context).scheduleTourTitlePrefix),
+          TextSpan(
+            text: AppLocalizations.of(context).scheduleTourTitleHighlight,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5),
               textHeight: 1.0,
@@ -135,14 +134,14 @@ class ScheduleTourPage extends StatelessWidget {
     );
   }
 
-  Widget _buildAppointmentDetails() {
+  Widget _buildAppointmentDetails(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // In Person - Consultation
         _buildInfoRow(
           icon: ImagePath.personIcon,
-          text: "In Person - Consultation",
+          text: AppLocalizations.of(context).scheduleTourInPersonConsultation,
         ),
         8.verticalSpace,
         // Date
@@ -189,7 +188,7 @@ class ScheduleTourPage extends StatelessWidget {
     );
   }
 
-  Widget _buildHeroImage() {
+  Widget _buildHeroImage(BuildContext context) {
     return Container(
       width: double.infinity,
       height: 256.h,
@@ -222,7 +221,7 @@ class ScheduleTourPage extends StatelessWidget {
                     ),
                     child: Center(
                       child: Text(
-                        _assessmentLabel,
+                        _assessmentLabel(context),
                         style: AppTextStyleSU.semiBold18(
                           Colors.white,
                           textHeight: 1.0,
@@ -239,12 +238,12 @@ class ScheduleTourPage extends StatelessWidget {
     );
   }
 
-  Widget _buildLocationSection() {
+  Widget _buildLocationSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Location details:",
+          AppLocalizations.of(context).scheduleTourLocationDetails,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -260,7 +259,8 @@ class ScheduleTourPage extends StatelessWidget {
             8.horizontalSpace,
             Expanded(
               child: Text(
-                locationAddress ?? "Location not set",
+                locationAddress ??
+                    AppLocalizations.of(context).scheduleTourLocationNotSet,
                 style: AppTextStyleSU.regular18(
                   AppColors.primaryColor,
                   textHeight: 24 / 18,
@@ -273,12 +273,12 @@ class ScheduleTourPage extends StatelessWidget {
     );
   }
 
-  Widget _buildMeetingSection() {
+  Widget _buildMeetingSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Meeting with:",
+          AppLocalizations.of(context).scheduleTourMeetingWith,
           style: AppTextStyleSU.semiBold18(
             AppColors.primaryColor,
             textHeight: 1.0,
@@ -327,7 +327,7 @@ class ScheduleTourPage extends StatelessWidget {
                 ),
                 4.verticalSpace,
                 Text(
-                  "Specialist",
+                  AppLocalizations.of(context).scheduleTourSpecialist,
                   style: AppTextStyleSU.regular14(
                     const Color(0xFF6A7282),
                     textHeight: 1.0,
@@ -348,7 +348,7 @@ class ScheduleTourPage extends StatelessWidget {
         color: Colors.white,
       ),
       child: AppCommonButtonContainer(
-        text: _buttonText,
+        text: _buttonText(context),
         height: 50.h,
         onPressed: () {
           if (assessmentType == AssessmentType.propertyAssessment && !isPaid) {
@@ -402,7 +402,7 @@ class ScheduleTourPage extends StatelessWidget {
               children: [
                 // Title: Woohoo!!!
                 Text(
-                  "Woohoo!!!",
+                  AppLocalizations.of(context).scheduleSuccessTitle,
                   style: AppTextStyleSU.semiBold24(
                     AppColors.primaryColor,
                     textHeight: 1.0,
@@ -412,7 +412,7 @@ class ScheduleTourPage extends StatelessWidget {
                 10.verticalSpace,
                 // Subtitle: Event scheduled successfully
                 Text(
-                  "Event scheduled successfully",
+                  AppLocalizations.of(context).scheduleSuccessSubtitle,
                   style: AppTextStyleSU.semiBold18(
                     AppColors.primaryColor,
                     textHeight: 20 / 18,
@@ -433,7 +433,7 @@ class ScheduleTourPage extends StatelessWidget {
                 16.verticalSpace,
                 // Confirmation Text (bold)
                 Text(
-                  "Confirm your event within 24 hours of your scheduled appointment.",
+                  AppLocalizations.of(context).scheduleTourConfirmWithin24Hours,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                     textHeight: 20 / 16,
@@ -450,7 +450,9 @@ class ScheduleTourPage extends StatelessWidget {
                       textHeight: 20 / 16,
                     ),
                     children: [
-                      const TextSpan(text: "Starting "),
+                      TextSpan(
+                          text: AppLocalizations.of(context)
+                              .scheduleSuccessStarting),
                       TextSpan(
                         text: _formattedDate,
                         style: AppTextStyleSU.semiBold16(
@@ -458,8 +460,9 @@ class ScheduleTourPage extends StatelessWidget {
                           textHeight: 20 / 16,
                         ),
                       ),
-                      const TextSpan(
-                        text: ", you'll receive a push notification and a text reminder—based on your app settings—to make sure you're all set!",
+                      TextSpan(
+                        text: AppLocalizations.of(context)
+                            .scheduleTourReminderSuffix,
                       ),
                     ],
                   ),
@@ -469,7 +472,7 @@ class ScheduleTourPage extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: AppCommonTextButton(
-                    text: "Done",
+                    text: AppLocalizations.of(context).done,
                     height: 44.h,
                     onPressed: () {
                       // Close dialog and navigate back to home

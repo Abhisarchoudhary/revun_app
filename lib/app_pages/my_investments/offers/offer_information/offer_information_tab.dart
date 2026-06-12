@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/add_property/pages/listing_property/feature_accordion_item.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -24,62 +25,70 @@ class _OfferInformationTabState extends State<OfferInformationTab> {
         primary: true,
         child: Column(
           children: [
-            _getDetailView("Offer Summary", {
-              "Monthly rent": "CA \$2,000",
-              "Additional prepaid rent": "CA \$6,000",
-              "Monthly rent due": "On the 1st",
-              "Move-in-date": "15/05/2024",
-              "Lease end date": "01/05/2025",
-              "Renewable terms": "Month to month",
+            _getDetailView(AppLocalizations.of(context).offerInfoSummaryTitle, {
+              AppLocalizations.of(context).offerInfoMonthlyRent: "CA \$2,000",
+              AppLocalizations.of(context).offerInfoAdditionalPrepaidRent:
+                  "CA \$6,000",
+              AppLocalizations.of(context).offerInfoMonthlyRentDue:
+                  AppLocalizations.of(context).offerInfoOnThe1st,
+              AppLocalizations.of(context).offerInfoMoveInDate: "15/05/2024",
+              AppLocalizations.of(context).offerInfoLeaseEndDate: "01/05/2025",
+              AppLocalizations.of(context).offerInfoRenewableTerms:
+                  AppLocalizations.of(context).offerInfoMonthToMonth,
             }),
             42.verticalSpace,
-            _getDetailView("Deposits & Pre-Payments", {
-              "Last months rent": "CA \$2,200.00",
-              "Key Deposit": "CA \$250.00",
-              "Pre-payment of Rent": "CA \$6,000.00",
-            }),
+            _getDetailView(
+              AppLocalizations.of(context).offerInfoDepositsPrePaymentsTitle,
+              {
+                AppLocalizations.of(context).offerInfoLastMonthsRent:
+                    "CA \$2,200.00",
+                AppLocalizations.of(context).offerInfoKeyDeposit: "CA \$250.00",
+                AppLocalizations.of(context).offerInfoPrePaymentOfRent:
+                    "CA \$6,000.00",
+              },
+            ),
             42.verticalSpace,
             _parkingAndStorage(),
             16.verticalSpace,
             FeatureAccordionItem(
-              title: "Included Utilities",
+              title: AppLocalizations.of(context).offerInfoIncludedUtilities,
               isExpanded: true,
               showExpandedIcon: false,
               children: [
                 UtilityRow(
                   iconPath: ImagePath.unitElectricityIcon,
-                  title: "Electricity",
-                  subtitle: "Provider Name",
+                  title: AppLocalizations.of(context).offerInfoUtilityElectricity,
+                  subtitle: AppLocalizations.of(context).offerInfoProviderName,
                   percentage: 0.85,
                 ),
                 UtilityRow(
                   iconPath: ImagePath.unitWaterIcon,
-                  title: "Water",
-                  subtitle: "Provider Name",
+                  title: AppLocalizations.of(context).offerInfoUtilityWater,
+                  subtitle: AppLocalizations.of(context).offerInfoProviderName,
                   percentage: 0.50,
                 ),
                 UtilityRow(
                   iconPath: ImagePath.unitGasIcon,
-                  title: "Gas",
-                  subtitle: "Provider Name",
+                  title: AppLocalizations.of(context).offerInfoUtilityGas,
+                  subtitle: AppLocalizations.of(context).offerInfoProviderName,
                   percentage: 0.60,
                 ),
                 UtilityRow(
                   iconPath: ImagePath.unitHotWaterTankIcon,
-                  title: "Hot water tank",
-                  subtitle: "Provider Name",
+                  title: AppLocalizations.of(context).offerInfoUtilityHotWaterTank,
+                  subtitle: AppLocalizations.of(context).offerInfoProviderName,
                   percentage: 0.80,
                 ),
                 UtilityRow(
                   iconPath: ImagePath.unitInternetIcon,
-                  title: "Internet",
-                  subtitle: "Provider Name",
+                  title: AppLocalizations.of(context).offerInfoUtilityInternet,
+                  subtitle: AppLocalizations.of(context).offerInfoProviderName,
                   percentage: 1.0,
                 ),
                 UtilityRow(
                   iconPath: ImagePath.unitCableTVIcon,
-                  title: "Cable TV",
-                  subtitle: "Provider Name",
+                  title: AppLocalizations.of(context).offerInfoUtilityCableTv,
+                  subtitle: AppLocalizations.of(context).offerInfoProviderName,
                   percentage: 0.0,
                   isLast: true,
                 ),
@@ -141,7 +150,7 @@ class _OfferInformationTabState extends State<OfferInformationTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Parking and Storage",
+            AppLocalizations.of(context).offerInfoParkingAndStorage,
             style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
           ),
           24.verticalSpace,
@@ -170,7 +179,7 @@ class _OfferInformationTabState extends State<OfferInformationTab> {
 </g>
 </svg>
 ''',
-                title: "Parking",
+                title: AppLocalizations.of(context).offerInfoParking,
                 value: "2",
               ),
               16.verticalSpace,
@@ -183,7 +192,7 @@ class _OfferInformationTabState extends State<OfferInformationTab> {
 <path d="M20.0373 26.1015C20.0746 25.544 20.4573 25.1284 21.0136 25.0686C21.469 25.0188 22.141 24.9778 23.1092 24.9778C24.0774 24.9778 24.7494 25.0195 25.2048 25.0686C25.7611 25.1284 26.1444 25.544 26.1817 26.1015C26.2035 26.4344 26.2203 26.8799 26.2203 27.4667C26.2203 28.0534 26.2035 28.4989 26.1811 28.8318C26.1438 29.3893 25.7611 29.805 25.2048 29.8647C24.7494 29.9145 24.0774 29.9556 23.1092 29.9556C22.141 29.9556 21.469 29.9139 21.0136 29.8647C20.4573 29.805 20.074 29.3893 20.0367 28.8318C20.0087 28.3773 19.9958 27.922 19.9981 27.4667C19.9981 26.8799 20.0149 26.4344 20.0373 26.1015ZM16.9262 21.1237C16.9635 20.5662 17.3462 20.1506 17.9024 20.0908C18.3579 20.0411 19.0299 20 19.9981 20C20.9663 20 21.6383 20.0417 22.0937 20.0908C22.65 20.1506 23.0333 20.5662 23.0706 21.1237C23.0924 21.4566 23.1092 21.9021 23.1092 22.4889C23.1092 23.0756 23.0924 23.5212 23.07 23.854C23.0327 24.4116 22.65 24.8272 22.0937 24.8869C21.6383 24.9367 20.9663 24.9778 19.9981 24.9778C19.0299 24.9778 18.3579 24.9361 17.9024 24.8869C17.3462 24.8272 16.9629 24.4116 16.9256 23.854C16.8976 23.3995 16.8847 22.9442 16.887 22.4889C16.887 21.9021 16.9038 21.4566 16.9262 21.1237Z" stroke="#001D3D" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>
 ''',
-                title: "Storage/locker",
+                title: AppLocalizations.of(context).offerInfoStorageLocker,
                 value: "1",
               ),
             ],
@@ -218,12 +227,12 @@ class _OfferInformationTabState extends State<OfferInformationTab> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Contingencies",
+          AppLocalizations.of(context).offerInfoContingencies,
           style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
         ),
         24.verticalSpace,
         Text(
-          "Blinds must be installed in all rooms, and the property should be professionally cleaned.",
+          AppLocalizations.of(context).offerInfoContingenciesDescription,
           style: AppTextStyleSU.regular16(AppColors.subTextColor),
         ),
       ],

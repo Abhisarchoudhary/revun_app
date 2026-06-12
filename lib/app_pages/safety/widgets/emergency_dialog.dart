@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -25,12 +26,12 @@ class EmergencyDialog {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Need Emergency Assistance?",
+                    AppLocalizations.of(context).safetyNeedEmergencyAssistance,
                     style: AppTextStyleSU.bold20(AppColors.primaryText),
                   ),
                   SizedBox(height: 12.h),
                   Text(
-                    "If you feel unsafe or in danger, we'll connect you to emergency services (911) right away.",
+                    AppLocalizations.of(context).safetyEmergencyConnectMessage,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
                       textHeight: 1.5,
@@ -50,7 +51,7 @@ class EmergencyDialog {
                             ),
                           ),
                           child: Text(
-                            "Cancel",
+                            AppLocalizations.of(context).safetyCancel,
                             style: AppTextStyleSU.bold16(
                               AppColors.primaryText,
                             ),
@@ -89,7 +90,7 @@ class EmergencyDialog {
                                 ),
                               ),
                               child: Text(
-                                "Call 911",
+                                AppLocalizations.of(context).safetyCall911,
                                 style: AppTextStyleSU.bold16(
                                   AppColors.textWhiteColor,
                                 ),

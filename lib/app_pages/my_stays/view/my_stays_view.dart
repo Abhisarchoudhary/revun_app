@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
@@ -66,7 +67,11 @@ class _MyStaysViewState extends State<MyStaysView>
     });
   }
 
-  List<String> tabList = ["Current Stay", "Offers", "Moved-Out"];
+  List<String> _tabList(BuildContext context) => [
+    AppLocalizations.of(context).myStaysCurrentStay,
+    AppLocalizations.of(context).myStaysOffers,
+    AppLocalizations.of(context).myStaysMovedOut,
+  ];
 
   final List<Map<String, String>> userData = [
     {"image": "assets/my_stays/profile1.png", "name": "John D"},
@@ -237,8 +242,9 @@ class _MyStaysViewState extends State<MyStaysView>
 
   @override
   Widget build(BuildContext context) {
+    final tabList = _tabList(context);
     return Scaffold(
-      appBar: CommonAppbar(title: "My Stays"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).myStaysTitle),
       body: Column(
         children: [
           SizedBox(
@@ -314,8 +320,8 @@ class _MyStaysViewState extends State<MyStaysView>
             Center(
               child: Text(
                 _reservesState == ApiResponseState.error
-                    ? "Couldn't load your offers."
-                    : "No offers yet.",
+                    ? AppLocalizations.of(context).myStaysCouldntLoadOffers
+                    : AppLocalizations.of(context).myStaysNoOffersYet,
                 style: AppTextStyleSU.regular16(AppColors.secondaryText),
               ),
             ),
@@ -390,7 +396,7 @@ class _MyStaysViewState extends State<MyStaysView>
                         borderRadius: BorderRadius.circular(16.r),
                       ),
                       child: Text(
-                        "Moved out",
+                        AppLocalizations.of(context).myStaysMovedOutBadge,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.textWhiteColor,
                         ),
@@ -431,7 +437,10 @@ class _MyStaysViewState extends State<MyStaysView>
                                       ),
                                       children: [
                                         TextSpan(
-                                          text: "/month",
+                                          text:
+                                              AppLocalizations.of(
+                                                context,
+                                              ).myStaysPerMonth,
                                           style: AppTextStyleSU.regular12(
                                             AppColors.textWhiteColor,
                                           ),
@@ -560,7 +569,10 @@ class _MyStaysViewState extends State<MyStaysView>
                                 ),
                                 children: [
                                   TextSpan(
-                                    text: "/month",
+                                    text:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).myStaysPerMonth,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.textWhiteColor,
                                     ),

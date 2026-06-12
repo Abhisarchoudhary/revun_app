@@ -9,6 +9,7 @@ import 'package:revun/app_pages/settings/accounts_detail/reset_password_page.dar
 import 'package:revun/app_pages/settings/accounts_detail/update_phone_number.dart';
 import 'package:revun/app_pages/settings/common_authentication_screen.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/ios_date_formatter.dart';
@@ -83,7 +84,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
             (context) => BlocProvider.value(
               value: cubit,
               child: AuthenticationScreen(
-                title: 'Verification',
+                title: AppLocalizations.of(context).accountPhoneVerification,
                 onPasswordVerifiedWithPassword: (password) {
                   Navigator.pop(context);
                   if (mounted) _navigateToChangePhone(password);
@@ -110,7 +111,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Phone Number"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).accountPhonePhoneNumber),
       body: BlocBuilder<AccountDetailCubit, AccountDetailState>(
         builder: (context, state) {
           if (state.isLoading) {
@@ -140,7 +141,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Registered number',
+                  AppLocalizations.of(context).accountPhoneRegisteredNumber,
                   style: AppTextStyleSU.regular18(AppColors.primaryColor),
                 ),
                 SizedBox(height: 8.h),
@@ -161,7 +162,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       child: Text(
-                        'Change',
+                        AppLocalizations.of(context).accountPhoneChange,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.primaryColor,
                         ),
@@ -183,7 +184,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Recovery number',
+                                AppLocalizations.of(context).accountPhoneRecoveryNumber,
                                 style: AppTextStyleSU.regular18(
                                   AppColors.primaryColor,
                                 ),
@@ -208,7 +209,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                                                     state.recoveryPhoneNumberFromApi !=
                                                         null
                                                 ? recoveryDisplay
-                                                : 'Not set',
+                                                : AppLocalizations.of(context).accountPhoneNotSet,
                                             style: AppTextStyleSU.regular16(
                                               AppColors.subTextColor2,
                                             ),
@@ -244,7 +245,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                 ),
                 const SizedBox(height: 30),
                 Text(
-                  'History',
+                  AppLocalizations.of(context).accountPhoneHistory,
                   style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
                 ),
                 // : SizedBox.shrink(),
@@ -254,7 +255,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                   Padding(
                     padding: EdgeInsets.only(bottom: 30.h),
                     child: Text(
-                      'No history yet',
+                      AppLocalizations.of(context).accountPhoneNoHistoryYet,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                   )
@@ -271,7 +272,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                           e.countryCode,
                         ),
                         date: e.date ?? '',
-                        label: e.label ?? 'Updated to',
+                        label: e.label ?? AppLocalizations.of(context).accountPhoneUpdatedTo,
                       ),
                     ),
                 ],

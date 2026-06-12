@@ -6,6 +6,7 @@ import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -123,7 +124,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           resizeToAvoidBottomInset: false,
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
-            title: "Utilities info",
+            title: AppLocalizations.of(context).addPropertyUtilitiesInfo,
             onBackPressed: () => Navigator.pop(context),
           ),
           body: Stack(
@@ -134,14 +135,14 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                     alignment: Alignment.centerLeft,
                     child: Padding(
                       padding: EdgeInsets.only(left: 16.w, top: 16.h),
-                      child: _buildTitle(),
+                      child: _buildTitle(context),
                     ),
                   ),
                   8.verticalSpace,
-                  _buildHeroImageWithOverlay(),
+                  _buildHeroImageWithOverlay(context),
                   Expanded(
                     child: SingleChildScrollView(
-                      child: _buildUtilitiesContent(utilities),
+                      child: _buildUtilitiesContent(context, utilities),
                     ),
                   ),
                   _buildBottomSection(),
@@ -163,7 +164,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(BuildContext context) {
     return RichText(
       text: TextSpan(
         style: AppTextStyleSU.semiBold24(
@@ -171,9 +172,9 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           textHeight: 32 / 24,
         ),
         children: [
-          const TextSpan(text: "Tell us more in "),
+          TextSpan(text: AppLocalizations.of(context).addPropertyTellUsMoreIn),
           TextSpan(
-            text: "detail",
+            text: AppLocalizations.of(context).addPropertyDetail,
             style: AppTextStyleSU.semiBold24(
               const Color(0xFF2972F5),
               textHeight: 32 / 24,
@@ -184,7 +185,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildHeroImageWithOverlay() {
+  Widget _buildHeroImageWithOverlay(BuildContext context) {
     return Stack(
       alignment: Alignment.bottomCenter,
       children: [
@@ -218,7 +219,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           alignment: Alignment.bottomCenter,
           padding: EdgeInsets.only(bottom: 12.h),
           child: Text(
-            "Property utilities",
+            AppLocalizations.of(context).addPropertyPropertyUtilities,
             style: AppTextStyleSU.semiBold18(
               AppColors.primaryColor,
               textHeight: 16 / 18,
@@ -230,25 +231,26 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildUtilitiesContent(List<Utilities> utilities) {
+  Widget _buildUtilitiesContent(
+      BuildContext context, List<Utilities> utilities) {
     return Container(
       padding: EdgeInsets.all(16.w),
       color: Colors.white,
       child: Column(
         children: [
           // Info Card
-          _buildInfoCard(),
+          _buildInfoCard(context),
           16.verticalSpace,
           // Utilities List
           ...utilities.asMap().entries.map(
-            (entry) => _buildUtilityItem(entry.value, entry.key),
+            (entry) => _buildUtilityItem(context, entry.value, entry.key),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildInfoCard() {
+  Widget _buildInfoCard(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       decoration: BoxDecoration(
@@ -258,7 +260,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
       child: Column(
         children: [
           Text(
-            "Let's make it clear for your tenants!",
+            AppLocalizations.of(context).addPropertyMakeItClearForTenants,
             style: AppTextStyleSU.semiBold16(
               AppColors.primaryColor,
               textHeight: 20 / 16,
@@ -274,17 +276,20 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                 textHeight: 20 / 16,
               ),
               children: [
-                const TextSpan(text: "Tick only the utility bills "),
                 TextSpan(
-                  text: "not included in the rent,",
+                    text: AppLocalizations.of(context)
+                        .addPropertyTickOnlyUtilityBills),
+                TextSpan(
+                  text: AppLocalizations.of(context)
+                      .addPropertyNotIncludedInRentComma,
                   style: AppTextStyleSU.semiBold16(
                     AppColors.primaryColor,
                     textHeight: 20 / 16,
                   ),
                 ),
-                const TextSpan(
-                  text:
-                      " so tenants know exactly which ones they are responsible for.",
+                TextSpan(
+                  text: AppLocalizations.of(context)
+                      .addPropertyTenantsResponsibleSuffix,
                 ),
               ],
             ),
@@ -294,7 +299,8 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildUtilityItem(Utilities utility, int index) {
+  Widget _buildUtilityItem(
+      BuildContext context, Utilities utility, int index) {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: AnimatedContainer(
@@ -354,7 +360,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
               curve: Curves.easeInOut,
               child:
                   utility.isSelected
-                      ? _buildExpandedSection(utility, index)
+                      ? _buildExpandedSection(context, utility, index)
                       : const SizedBox.shrink(),
             ),
           ],
@@ -382,7 +388,8 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
     );
   }
 
-  Widget _buildExpandedSection(Utilities utility, int index) {
+  Widget _buildExpandedSection(
+      BuildContext context, Utilities utility, int index) {
     return Container(
       margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
       child: Row(
@@ -401,7 +408,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                 child: DropdownButton<String>(
                   value: utility.provider,
                   hint: Text(
-                    "Provider",
+                    AppLocalizations.of(context).addPropertyProvider,
                     style: AppTextStyleSU.regular14(const Color(0xFF9AA2B0)),
                   ),
                   isExpanded: true,
@@ -477,9 +484,10 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
                           MaxValueFormatter(100),
                         ],
                         style: AppTextStyleSU.regular14(AppColors.primaryColor),
-                        decoration: const InputDecoration(
-                          hintText: "Included",
-                          hintStyle: TextStyle(
+                        decoration: InputDecoration(
+                          hintText:
+                              AppLocalizations.of(context).addPropertyIncluded,
+                          hintStyle: const TextStyle(
                             fontFamily: 'Helvetica',
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
@@ -524,7 +532,7 @@ class _UtilityInfoNewPageState extends State<UtilityInfoNewPage> {
           12.verticalSpace,
           // Save Button
           AppCommonButtonContainer(
-            text: "Save",
+            text: AppLocalizations.of(context).save,
             height: 50.h,
             onPressed:
                 _isFormValid

@@ -44,6 +44,7 @@ import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/config/static_function.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/models/properties_list_model.dart';
@@ -154,7 +155,9 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
                               Padding(
                                 padding: EdgeInsets.fromLTRB(24, 0, 24, 24),
                                 child: Text(
-                                  "Good homes deserve great intros. We're matching you with the best.",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).scheduleTourMatchingLoadingMessage,
                                   textAlign: TextAlign.center,
                                   style: AppTextStyleSU.semiBold14(
                                     AppColors.primaryText,
@@ -178,7 +181,7 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
         child: Scaffold(
           appBar: AppBarCommon(
             assetPath: ImagePath.backThemeIcon,
-            titleText: "Schedule",
+            titleText: AppLocalizations.of(context).scheduleTourScheduleTitle,
             iconHeight: 40,
             onBack: () {
               context.read<ScheduleTourCubit>().state.stepOfBooking == 1
@@ -245,18 +248,18 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Personalize tour ',
+                text: AppLocalizations.of(context).scheduleTourOnboardingPersonalizeTourPrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Mode',
+                text: AppLocalizations.of(context).scheduleTourOnboardingModeHighlight,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Choose between an in-person tour or a virtual tour, based on what works best for you.',
+            AppLocalizations.of(context).scheduleTourOnboardingPersonalizeTourDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/1.png', fit: BoxFit.contain),
@@ -268,22 +271,22 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'We\'ll ',
+                text: AppLocalizations.of(context).scheduleTourOnboardingWellPrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Match',
+                text: AppLocalizations.of(context).scheduleTourOnboardingMatchHighlight,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' You',
+                text: AppLocalizations.of(context).scheduleTourOnboardingYouSuffix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'We\'ll match you with the right agent to make your tour smooth and easy.',
+            AppLocalizations.of(context).scheduleTourOnboardingMatchDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/2.png', fit: BoxFit.contain),
@@ -295,18 +298,18 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Pick a ',
+                text: AppLocalizations.of(context).scheduleTourOnboardingPickAPrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Date',
+                text: AppLocalizations.of(context).scheduleTourOnboardingDateHighlight,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Select a date and time that works best for your schedule.',
+            AppLocalizations.of(context).scheduleTourOnboardingPickDateDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/3.png', fit: BoxFit.contain),
@@ -318,18 +321,18 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Review',
+                text: AppLocalizations.of(context).scheduleTourOnboardingReviewHighlight,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' Your Tour',
+                text: AppLocalizations.of(context).scheduleTourOnboardingYourTourSuffix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'Review the location, time, and tour details before confirming your booking.',
+            AppLocalizations.of(context).scheduleTourOnboardingReviewDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/4.png', fit: BoxFit.contain),
@@ -341,18 +344,18 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Navigate ',
+                text: AppLocalizations.of(context).scheduleTourOnboardingNavigatePrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'the Best Route',
+                text: AppLocalizations.of(context).scheduleTourOnboardingBestRouteHighlight,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
             ],
           ),
         ),
         description:
-            'View directions, share your location, and stay coordinated so everyone arrives on time.',
+            AppLocalizations.of(context).scheduleTourOnboardingNavigateDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/5.png', fit: BoxFit.contain),
@@ -364,22 +367,22 @@ class _ScheduleTourViewState extends State<ScheduleTourView> {
           text: TextSpan(
             children: [
               TextSpan(
-                text: 'Your ',
+                text: AppLocalizations.of(context).scheduleTourOnboardingYourPrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
               TextSpan(
-                text: 'Scheduled',
+                text: AppLocalizations.of(context).scheduleTourOnboardingScheduledHighlight,
                 style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
               ),
               TextSpan(
-                text: ' Tours',
+                text: AppLocalizations.of(context).scheduleTourOnboardingToursSuffix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
               ),
             ],
           ),
         ),
         description:
-            'View all your scheduled tours and easily reschedule or cancel if needed.',
+            AppLocalizations.of(context).scheduleTourOnboardingScheduledToursDescription,
         content: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
           child: Image.asset('$assetPath/6.png', fit: BoxFit.contain),

@@ -9,6 +9,7 @@ import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 
 class PaymentPage extends StatefulWidget {
   const PaymentPage({super.key});
@@ -21,7 +22,7 @@ class _PaymentPageState extends State<PaymentPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Payment"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).paymentTitle),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -29,7 +30,7 @@ class _PaymentPageState extends State<PaymentPage> {
           children: [
             8.verticalSpace,
             Text(
-              "Selected plan",
+              AppLocalizations.of(context).paymentSelectedPlan,
               style: AppTextStyleSU.semiBold18(
                 AppColors.primaryText,
                 textHeight: 1.2,
@@ -66,7 +67,7 @@ class _PaymentPageState extends State<PaymentPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Hire A Pro",
+                          AppLocalizations.of(context).paymentHireAPro,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.textWhiteColor,
                             textHeight: 1.2,
@@ -74,7 +75,7 @@ class _PaymentPageState extends State<PaymentPage> {
                         ),
                         RichText(
                           text: TextSpan(
-                            text: "For ",
+                            text: AppLocalizations.of(context).paymentForPrefix,
                             style: AppTextStyleSU.regular16(
                               AppColors.textWhiteColor,
                               textHeight: 22 / 16,
@@ -93,7 +94,7 @@ class _PaymentPageState extends State<PaymentPage> {
                       ],
                     ),
                     Text(
-                      "Let a professional assess your property for you, ensuring accuracy, appeal, & maximum market value.",
+                      AppLocalizations.of(context).paymentHireAProDescription,
                       style: AppTextStyleSU.regular14(
                         AppColors.textWhiteColor,
                         textHeight: 16 / 14,
@@ -119,7 +120,7 @@ class _PaymentPageState extends State<PaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Professional\nphotos ",
+                          AppLocalizations.of(context).paymentFeatureProfessionalPhotos,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -139,7 +140,7 @@ class _PaymentPageState extends State<PaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Comparative\nMarket Analysis",
+                          AppLocalizations.of(context).paymentFeatureComparativeMarketAnalysis,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -167,7 +168,7 @@ class _PaymentPageState extends State<PaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Virtual\nTour",
+                          AppLocalizations.of(context).paymentFeatureVirtualTour,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -187,7 +188,7 @@ class _PaymentPageState extends State<PaymentPage> {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Property\nAssessment",
+                          AppLocalizations.of(context).paymentFeaturePropertyAssessment,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryText,
                             textHeight: 16 / 14,
@@ -217,11 +218,11 @@ class _PaymentPageState extends State<PaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Description",
+                        AppLocalizations.of(context).paymentDescription,
                         style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                       ),
                       Text(
-                        "Amount",
+                        AppLocalizations.of(context).paymentAmount,
                         style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                       ),
                     ],
@@ -237,7 +238,7 @@ class _PaymentPageState extends State<PaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Property Assessment",
+                        AppLocalizations.of(context).paymentRowPropertyAssessment,
                         style: AppTextStyleSU.regular14(AppColors.primaryText),
                       ),
                       Text(
@@ -257,7 +258,7 @@ class _PaymentPageState extends State<PaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Tax (13% HST)",
+                        AppLocalizations.of(context).paymentTaxHst,
                         style: AppTextStyleSU.regular14(AppColors.primaryText),
                       ),
                       Text(
@@ -277,7 +278,7 @@ class _PaymentPageState extends State<PaymentPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Total",
+                        AppLocalizations.of(context).paymentTotal,
                         style: AppTextStyleSU.bold14(AppColors.primaryText),
                       ),
                       Text(
@@ -292,7 +293,7 @@ class _PaymentPageState extends State<PaymentPage> {
             Spacer(),
             16.verticalSpace,
             AppCommonButtonContainer(
-              text: "Make Payment",
+              text: AppLocalizations.of(context).paymentMakePayment,
               onPressed: () {
                 context.read<AddPropertyCubit>().payForPropertyAssessment(
                   context,

@@ -6,6 +6,7 @@ import 'package:revun/common_widget/app_loader.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/agent_report_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -114,7 +115,7 @@ class _ReportUserViewState extends State<ReportUserView> {
     Navigator.of(context, rootNavigator: true).pop();
     if (success) {
       ShowAppMessage.showToast(
-        'Reported Successfully',
+        AppLocalizations.of(context).reportUserReportedSuccessfully,
         type: ToastType.success,
       );
     }
@@ -126,7 +127,7 @@ class _ReportUserViewState extends State<ReportUserView> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
-      appBar: const CommonAppbar(title: 'Report'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).reportUserTitle),
       body: Stack(
         children: [
           SafeArea(
@@ -173,7 +174,7 @@ class _ReportUserViewState extends State<ReportUserView> {
           ),
           16.verticalSpace,
           Text(
-            'Your report is confidential. It takes us approximately 7-10 days to inspect and resolve a report.',
+            AppLocalizations.of(context).reportUserConfidentialNotice,
             style: AppTextStyleSU.regular16(
               AppColors.textSecondary,
               textHeight: 1.4,
@@ -300,7 +301,10 @@ class _ReportUserViewState extends State<ReportUserView> {
           isCollapsed: true,
           border: InputBorder.none,
           focusedBorder: InputBorder.none,
-          hintText: required ? 'Tell us what happened' : 'Add more details',
+          hintText:
+              required
+                  ? AppLocalizations.of(context).reportUserTellUsWhatHappened
+                  : AppLocalizations.of(context).reportUserAddMoreDetails,
           hintStyle: AppTextStyleSU.regular16(
             AppColors.buttonDisabledColor,
             textHeight: 1.4,
@@ -325,7 +329,7 @@ class _ReportUserViewState extends State<ReportUserView> {
             12.horizontalSpace,
             Expanded(
               child: Text(
-                'Block the user',
+                AppLocalizations.of(context).reportUserBlockTheUser,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryText,
                   textHeight: 1.4,
@@ -360,7 +364,7 @@ class _ReportUserViewState extends State<ReportUserView> {
       child: SizedBox(
         width: 360.w,
         child: AppCommonButton(
-          text: 'Submit Report',
+          text: AppLocalizations.of(context).reportUserSubmitReport,
           height: 50.h,
           isDisabled: !_canSubmit,
           backgroundColor: AppColors.newPrimaryColor,

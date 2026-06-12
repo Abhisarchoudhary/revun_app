@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_cubit.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/lodge_dispute/create_dispute/cubit/create_dispute_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/dispute/dispute_case_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -34,7 +35,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Dispute case"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).loggedCaseAppBarTitle),
       body: BlocBuilder<CreateDisputeCubit, CreateDisputeState>(
         builder: (context, state) {
           if (state.isLoadingCaseDetail && state.caseDetail == null) {
@@ -58,7 +59,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                           () => context
                               .read<CreateDisputeCubit>()
                               .fetchCaseById(widget.caseId),
-                      child: const Text('Retry'),
+                      child: Text(AppLocalizations.of(context).retry),
                     ),
                   ],
                 ),
@@ -76,12 +77,22 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                   text: TextSpan(
                     style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                     children: [
-                      const TextSpan(text: 'Lodge legal '),
                       TextSpan(
-                        text: 'dispute',
+                        text: AppLocalizations.of(
+                          context,
+                        ).loggedCaseHeaderPrefix,
+                      ),
+                      TextSpan(
+                        text: AppLocalizations.of(
+                          context,
+                        ).loggedCaseHeaderHighlight,
                         style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                       ),
-                      const TextSpan(text: ' case'),
+                      TextSpan(
+                        text: AppLocalizations.of(
+                          context,
+                        ).loggedCaseHeaderSuffix,
+                      ),
                     ],
                   ),
                 ),
@@ -91,7 +102,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                 _buildStatusBadge(detail.statusDisplay),
                 30.verticalSpace,
                 Text(
-                  'Timeline',
+                  AppLocalizations.of(context).loggedCaseTimeline,
                   style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
                 ),
                 12.verticalSpace,
@@ -99,9 +110,12 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                 30.verticalSpace,
                 _buildInspectorSection(detail.assignedUser),
                 30.verticalSpace,
-                const Text(
-                  'Incidents',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                Text(
+                  AppLocalizations.of(context).loggedCaseIncidents,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 16.verticalSpace,
                 Row(
@@ -156,7 +170,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
     return Row(
       children: [
         Text(
-          'Dispute Case ID: ',
+          AppLocalizations.of(context).loggedCaseDisputeCaseIdLabel,
           style: AppTextStyleSU.regular16(AppColors.subTextColor2),
         ),
         Expanded(
@@ -173,9 +187,11 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
           ),
           onPressed: () {
             Clipboard.setData(ClipboardData(text: caseNumber));
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Copied ID')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(AppLocalizations.of(context).loggedCaseCopiedId),
+              ),
+            );
           },
         ),
       ],
@@ -194,7 +210,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
         text: TextSpan(
           children: [
             TextSpan(
-              text: 'Status: ',
+              text: AppLocalizations.of(context).loggedCaseStatusLabel,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontSize: 14),
@@ -218,7 +234,7 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Meet the inspector',
+              AppLocalizations.of(context).loggedCaseMeetInspector,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 16),
@@ -249,14 +265,14 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
                         '$name is your Case Manager and he will reach out to you within ',
                   ),
                   TextSpan(
-                    text: '48 hours',
+                    text: AppLocalizations.of(context).loggedCase48Hours,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.subTextColor2,
                     ).copyWith(fontSize: 14),
                   ),
-                  const TextSpan(
+                  TextSpan(
                     text:
-                        ' via the in-app chats. Please monitor your notifications for updates and official requests for information.',
+                        AppLocalizations.of(context).loggedCaseInspectorSuffix,
                   ),
                 ],
               ),
@@ -271,17 +287,16 @@ class _LoggedCaseDetailsScreenState extends State<LoggedCaseDetailsScreen> {
             children: [
               TextSpan(
                 text:
-                    'A Case Manager will be assigned and will reach out to you within ',
+                    AppLocalizations.of(context).loggedCaseManagerAssignedPrefix,
               ),
               TextSpan(
-                text: '48 hours',
+                text: AppLocalizations.of(context).loggedCase48Hours,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.subTextColor2,
                 ).copyWith(fontSize: 14),
               ),
-              const TextSpan(
-                text:
-                    ' via the in-app chats. Please monitor your notifications for updates and official requests for information.',
+              TextSpan(
+                text: AppLocalizations.of(context).loggedCaseInspectorSuffix,
               ),
             ],
           ),
@@ -371,7 +386,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Dispute case"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).loggedCaseAppBarTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(
@@ -382,12 +397,17 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
               text: TextSpan(
                 style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
                 children: [
-                  const TextSpan(text: 'Lodge legal '),
                   TextSpan(
-                    text: 'dispute',
+                    text: AppLocalizations.of(context).loggedCaseHeaderPrefix,
+                  ),
+                  TextSpan(
+                    text:
+                        AppLocalizations.of(context).loggedCaseHeaderHighlight,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                   ),
-                  const TextSpan(text: ' case'),
+                  TextSpan(
+                    text: AppLocalizations.of(context).loggedCaseHeaderSuffix,
+                  ),
                 ],
               ),
             ),
@@ -397,7 +417,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
             Row(
               children: [
                 Text(
-                  'Dispute Case ID: ',
+                  AppLocalizations.of(context).loggedCaseDisputeCaseIdLabel,
                   style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                 ),
                 Expanded(
@@ -416,9 +436,13 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                     Clipboard.setData(
                       const ClipboardData(text: 'DPC-REVUN-2025-4789'),
                     );
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('Copied ID')));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          AppLocalizations.of(context).loggedCaseCopiedId,
+                        ),
+                      ),
+                    );
                   },
                 ),
               ],
@@ -436,13 +460,14 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: 'Status: ',
+                      text: AppLocalizations.of(context).loggedCaseStatusLabel,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.subTextColor2,
                       ).copyWith(fontSize: 14),
                     ),
                     TextSpan(
-                      text: 'Case submitted',
+                      text:
+                          AppLocalizations.of(context).loggedCaseStatusSubmitted,
                       style: AppTextStyleSU.regular14(AppColors.subTextColor2),
                     ),
                   ],
@@ -454,7 +479,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
 
             // --- TIMELINE SECTION ---
             Text(
-              'Timeline',
+              AppLocalizations.of(context).loggedCaseTimeline,
               style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
@@ -464,7 +489,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
 
             // --- INSPECTOR SECTION ---
             Text(
-              'Meet the inspector',
+              AppLocalizations.of(context).loggedCaseMeetInspector,
               style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             const SizedBox(height: 16),
@@ -496,14 +521,14 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
                         'Mark A is your Case Manager and he will reach out to you within ',
                   ),
                   TextSpan(
-                    text: '48 hours',
+                    text: AppLocalizations.of(context).loggedCase48Hours,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.subTextColor2,
                     ).copyWith(fontSize: 14),
                   ),
-                  const TextSpan(
+                  TextSpan(
                     text:
-                        ' via the in-app chats. Please monitor your notifications for updates and official requests for information.',
+                        AppLocalizations.of(context).loggedCaseInspectorSuffix,
                   ),
                 ],
               ),
@@ -513,7 +538,7 @@ class _DisputeDetailScreenState extends State<DisputeDetailScreen> {
 
             // --- INCIDENTS SECTION ---
             Text(
-              'Incidents',
+              AppLocalizations.of(context).loggedCaseIncidents,
               style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
@@ -634,33 +659,65 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
           }).toList();
 
       // Append remaining static stages so they appear when "Show more" is used
+      final l10n = AppLocalizations.of(context);
       events.addAll([
         TimelineEvent(
-          'Fact Review',
-          'TBD',
-          'TBD',
+          l10n.loggedCaseStageFactReview,
+          l10n.loggedCaseTbd,
+          l10n.loggedCaseTbd,
           false,
           ImagePath.locationIcon,
         ),
-        TimelineEvent('Mediation', 'TBD', 'TBD', false, ImagePath.techIcon),
-        TimelineEvent('Resolved', 'TBD', 'TBD', false, ImagePath.techIcon),
+        TimelineEvent(
+          l10n.loggedCaseStageMediation,
+          l10n.loggedCaseTbd,
+          l10n.loggedCaseTbd,
+          false,
+          ImagePath.techIcon,
+        ),
+        TimelineEvent(
+          l10n.loggedCaseStageResolved,
+          l10n.loggedCaseTbd,
+          l10n.loggedCaseTbd,
+          false,
+          ImagePath.techIcon,
+        ),
       ]);
 
       return events;
     }
 
     // Fallback to static timeline when no API data
+    final l10n = AppLocalizations.of(context);
     return [
       TimelineEvent(
-        'Case Submitted',
+        l10n.loggedCaseStageCaseSubmitted,
         '9:55 AM',
         '10/02/24',
         true,
         ImagePath.calendarIcon,
       ),
-      TimelineEvent('Fact Review', 'TBD', 'TBD', false, ImagePath.locationIcon),
-      TimelineEvent('Mediation', 'TBD', 'TBD', false, ImagePath.techIcon),
-      TimelineEvent('Resolved', 'TBD', 'TBD', false, ImagePath.techIcon),
+      TimelineEvent(
+        l10n.loggedCaseStageFactReview,
+        l10n.loggedCaseTbd,
+        l10n.loggedCaseTbd,
+        false,
+        ImagePath.locationIcon,
+      ),
+      TimelineEvent(
+        l10n.loggedCaseStageMediation,
+        l10n.loggedCaseTbd,
+        l10n.loggedCaseTbd,
+        false,
+        ImagePath.techIcon,
+      ),
+      TimelineEvent(
+        l10n.loggedCaseStageResolved,
+        l10n.loggedCaseTbd,
+        l10n.loggedCaseTbd,
+        false,
+        ImagePath.techIcon,
+      ),
     ];
   }
 
@@ -818,7 +875,9 @@ class _ExpandableTimelineState extends State<ExpandableTimeline> {
           GestureDetector(
             onTap: () => setState(() => _isExpanded = !_isExpanded),
             child: Text(
-              _isExpanded ? 'Show less' : 'Show more',
+              _isExpanded
+                  ? AppLocalizations.of(context).loggedCaseShowLess
+                  : AppLocalizations.of(context).loggedCaseShowMore,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
             ),
           ),

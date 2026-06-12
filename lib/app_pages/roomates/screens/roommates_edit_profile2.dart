@@ -8,6 +8,7 @@ import 'package:revun/app_pages/roomates/screens/roommate_detailed_profile_page.
 import 'package:revun/app_pages/roomates/screens/roommates_edit_profile.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/roommate_preferences_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -37,7 +38,7 @@ class _RoommateProfilePreviewPageState extends State<EditProfile2Page> {
     return BlocProvider(
       create: (context) => RoommateProfileCubit(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Profile"),
+        appBar: CommonAppbar(title: AppLocalizations.of(context).roommateProfileTitle),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -241,7 +242,9 @@ class _RoommateProfilePreviewPageState extends State<EditProfile2Page> {
                                           ),
                                           10.horizontalSpace,
                                           Text(
-                                            "Single Occupant",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).roommateSingleOccupant,
                                             style: AppTextStyleSU.regular16(
                                               Colors.white,
                                             ),
@@ -646,7 +649,7 @@ class _RoommateProfilePreviewPageState extends State<EditProfile2Page> {
               child: AppCommonButton(
                 width: double.infinity,
                 height: 50.h,
-                text: "Edit",
+                text: AppLocalizations.of(context).roommateEditButton,
                 onPressed: () {
                   // Navigate to dashboard page
                   Navigator.push(

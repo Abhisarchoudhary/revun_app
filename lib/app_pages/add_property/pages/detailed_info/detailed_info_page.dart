@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -36,7 +37,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Detailed Info"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyDetailedInfo,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -60,9 +63,11 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Tell us more in '),
                         TextSpan(
-                          text: 'detail',
+                          text: AppLocalizations.of(context).addPropertyTellUsMoreIn,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyDetail,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -95,7 +100,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                         children: [
                           16.verticalSpace,
                           Text(
-                            "Living Room",
+                            AppLocalizations.of(context).addPropertyLivingRoom,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                               textHeight: 16 / 18,
@@ -127,7 +132,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 ),
                                 12.horizontalSpace,
                                 Text(
-                                  "Flooring",
+                                  AppLocalizations.of(context).addPropertyFlooring,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                     textHeight: 1.6,
@@ -179,7 +184,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                               .detailedInfo
                                               ?.flooringType
                                               ?.displayName ??
-                                          "Select",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).addPropertySelect,
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
@@ -217,7 +224,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return 'Please select flooring type';
+                                        return AppLocalizations.of(
+                                          context,
+                                        ).addPropertyPleaseSelectFlooringType;
                                       }
                                       return null;
                                     },
@@ -260,7 +269,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 ),
                                 12.horizontalSpace,
                                 Text(
-                                  "Fireplace",
+                                  AppLocalizations.of(context).addPropertyFireplace,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                     textHeight: 1.6,
@@ -314,7 +323,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                               .detailedInfo
                                               ?.fireplaceType
                                               ?.displayName ??
-                                          "Select",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).addPropertySelect,
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
@@ -352,7 +363,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return 'Please select flooring type';
+                                        return AppLocalizations.of(
+                                          context,
+                                        ).addPropertyPleaseSelectFlooringType;
                                       }
                                       return null;
                                     },
@@ -395,7 +408,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 ),
                                 12.horizontalSpace,
                                 Text(
-                                  "Balcony",
+                                  AppLocalizations.of(context).addPropertyBalcony,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                     textHeight: 1.6,
@@ -447,7 +460,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                               .detailedInfo
                                               ?.balconyType
                                               ?.displayName ??
-                                          "Select",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).addPropertySelect,
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
@@ -485,7 +500,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return 'Please select flooring type';
+                                        return AppLocalizations.of(
+                                          context,
+                                        ).addPropertyPleaseSelectFlooringType;
                                       }
                                       return null;
                                     },
@@ -528,7 +545,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 ),
                                 12.horizontalSpace,
                                 Text(
-                                  "Windows",
+                                  AppLocalizations.of(context).addPropertyWindows,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                     textHeight: 1.6,
@@ -580,7 +597,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                               .detailedInfo
                                               ?.hasWindow
                                               ?.displayName ??
-                                          "Select",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).addPropertySelect,
                                       style: AppTextStyleSU.regular14(
                                         AppColors.lightText,
                                       ),
@@ -618,7 +637,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return 'Please select flooring type';
+                                        return AppLocalizations.of(
+                                          context,
+                                        ).addPropertyPleaseSelectFlooringType;
                                       }
                                       return null;
                                     },
@@ -662,7 +683,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                   ),
                                   12.horizontalSpace,
                                   Text(
-                                    "Window covering",
+                                    AppLocalizations.of(context).addPropertyWindowCovering,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.primaryColor,
                                       textHeight: 1.6,
@@ -716,7 +737,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                                 .detailedInfo
                                                 ?.windowCovering
                                                 ?.displayName ??
-                                            "Select",
+                                            AppLocalizations.of(
+                                              context,
+                                            ).addPropertySelect,
                                         style: AppTextStyleSU.regular14(
                                           AppColors.lightText,
                                         ),
@@ -756,7 +779,9 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                               .toList(),
                                       validator: (value) {
                                         if (value == null) {
-                                          return 'Please select flooring type';
+                                          return AppLocalizations.of(
+                                            context,
+                                          ).addPropertyPleaseSelectFlooringType;
                                         }
                                         return null;
                                       },
@@ -802,7 +827,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 ),
                                 12.horizontalSpace,
                                 Text(
-                                  "Included furniture",
+                                  AppLocalizations.of(context).addPropertyIncludedFurniture,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                     textHeight: 1.6,
@@ -875,7 +900,7 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
@@ -900,7 +925,10 @@ class _DetailedInfoPageState extends State<DetailedInfoPage> {
                                 state.detailedInfo?.fireplaceType == null ||
                                 state.detailedInfo?.balconyType == null ||
                                 state.detailedInfo?.hasWindow == null,
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text:
+                                widget.isEditMode
+                                    ? AppLocalizations.of(context).save
+                                    : AppLocalizations.of(context).next,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()

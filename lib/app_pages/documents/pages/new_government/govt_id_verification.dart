@@ -12,6 +12,7 @@ import 'package:revun/app_pages/identity_verification/id_verification_view.dart'
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -34,7 +35,10 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Identity Verification", fontSize: 16.sp),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).documentsIdentityVerification,
+        fontSize: 16.sp,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: BlocBuilder<DocumentsCubit, DocumentsState>(
@@ -44,7 +48,7 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
               children: [
                 24.verticalSpace,
                 Text(
-                  "ID Issuing Country",
+                  AppLocalizations.of(context).documentsIdIssuingCountry,
                   style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                 ),
                 24.verticalSpace,
@@ -78,8 +82,11 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                         ),
                         //Optional. Styles the search field.
                         inputDecoration: InputDecoration(
-                          labelText: 'Search',
-                          hintText: 'Start typing to search',
+                          labelText: AppLocalizations.of(context).search,
+                          hintText:
+                              AppLocalizations.of(
+                                context,
+                              ).documentsStartTypingToSearch,
                           prefixIcon: const Icon(Icons.search),
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
@@ -119,7 +126,9 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                           child: Text(
                             state.selectedCountry.isNotEmpty
                                 ? state.selectedCountry
-                                : "Select Country",
+                                : AppLocalizations.of(
+                                  context,
+                                ).documentsSelectCountry,
                             style: AppTextStyleSU.regular16(
                               state.selectedCountry.isNotEmpty
                                   ? AppColors.primaryText
@@ -222,7 +231,9 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                                       spacing: 10,
                                       children: [
                                         Text(
-                                          "Sample ID",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).documentsSampleId,
                                           style: AppTextStyleSU.regular16(
                                             AppColors.textWhiteColor,
                                           ),
@@ -251,8 +262,10 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                 if (state.selectedCountry.isNotEmpty)
                   Text(
                     state.selectedCountry == "Canada"
-                        ? "Select ID Type"
-                        : "Select document Type",
+                        ? AppLocalizations.of(context).documentsSelectIdType
+                        : AppLocalizations.of(
+                          context,
+                        ).documentsSelectDocumentType,
                     style: AppTextStyleSU.semiBold24(AppColors.textBlackColor),
                   ),
                 if (state.selectedCountry.isNotEmpty) 24.verticalSpace,
@@ -358,7 +371,7 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                 if (state.selectedCountry.isEmpty) Spacer(),
                 24.verticalSpace,
                 AppCommonButton(
-                  text: "Continue",
+                  text: AppLocalizations.of(context).continueButton,
                   height: 50.h,
                   isDisabled: state.selectedIdCardIndex == -1,
                   backgroundColor:
@@ -373,7 +386,9 @@ class _GovtIdSelectionViewState extends State<GovtIdSelectionView> {
                   onPressed: () {
                     if (state.selectedIdCardIndex == -1) {
                       ShowAppMessage.showToast(
-                        "Please select id to upload.",
+                        AppLocalizations.of(
+                          context,
+                        ).documentsPleaseSelectIdToUpload,
                         type: ToastType.error,
                       );
                     } else {

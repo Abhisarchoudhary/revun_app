@@ -7,6 +7,7 @@ import 'package:revun/app_pages/settings/cubit/validate_password_state.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -104,7 +105,8 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                   children: [
                     30.verticalSpace,
                     Text(
-                      widget.titleText ?? 'Enter password',
+                      widget.titleText ??
+                          AppLocalizations.of(context).authEnterPassword,
                       style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                     ),
                     10.verticalSpace,
@@ -181,7 +183,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         child: Text(
-                          'Forgot password?',
+                          AppLocalizations.of(context).authForgotPassword,
                           style: AppTextStyleSU.regular14(
                             AppColors.primaryColor,
                           ).copyWith(fontWeight: FontWeight.w700),
@@ -197,7 +199,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                         return Padding(
                           padding: EdgeInsets.fromLTRB(0, 12, 0, 0),
                           child: AppCommonButton(
-                            text: 'Verify',
+                            text: AppLocalizations.of(context).authVerify,
                             onPressed: _handleVerify,
                             isDisabled:
                                 state.isPasswordLoading ||

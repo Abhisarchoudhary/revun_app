@@ -84,7 +84,7 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
         isButtonEnabled: true,
         showError:
             false
-                ? 'Invalid mobile number. Please enter a valid 10-digit phone number.'
+                ? AppLocalizations.of(context).sourceInvalidMobileNumber
                 : null,
         countryCode: state.countryCode,
       );
@@ -118,7 +118,11 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
     // Validate step 3 fields
     if (!context.read<SourceOfIncomeCubit>().validateStep3()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill all required fields")),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).sourcePleaseFillAllRequiredFields,
+          ),
+        ),
       );
       return;
     }
@@ -153,7 +157,11 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Failed to save data. Please try again.")),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).sourceFailedToSaveDataTryAgain,
+          ),
+        ),
       );
     }
   }
@@ -273,7 +281,10 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                   },
                                   labelWidget: RichText(
                                     text: TextSpan(
-                                      text: "Employer (Who you work for?)",
+                                      text:
+                                          AppLocalizations.of(
+                                            context,
+                                          ).sourceEmployerWhoYouWorkFor,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.subTextColor2,
                                       ),
@@ -300,7 +311,10 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                           state.manager!.isEmpty),
                                   controller: managerNameController,
                                   focusNode: managerNameFocusNode,
-                                  labelText: "Manager's name",
+                                  labelText:
+                                      AppLocalizations.of(
+                                        context,
+                                      ).sourceManagersName,
                                   labelTextSize: 16.sp,
                                   textInputAction: TextInputAction.next,
                                   onSubmitted: (_) {
@@ -330,7 +344,10 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                     ),
                                     children: [
                                       TextSpan(
-                                        text: "Manager's phone number",
+                                        text:
+                                            AppLocalizations.of(
+                                              context,
+                                            ).sourceManagersPhoneNumber,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.subTextColor2,
                                         ),
@@ -386,7 +403,9 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                               isTenDigits && isValid,
                                           showError:
                                               isTenDigits && !isValid
-                                                  ? 'Invalid mobile number. Please enter a valid 10-digit phone number.'
+                                                  ? AppLocalizations.of(
+                                                    context,
+                                                  ).sourceInvalidMobileNumber
                                                   : null,
                                           countryCode: phone.countryCode,
                                         );
@@ -436,7 +455,10 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                                   },
                                   labelWidget: RichText(
                                     text: TextSpan(
-                                      text: "Manager's email",
+                                      text:
+                                          AppLocalizations.of(
+                                            context,
+                                          ).sourceManagersEmail,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.subTextColor2,
                                       ),
@@ -484,7 +506,11 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                   if (!context.read<SourceOfIncomeCubit>().validateStep3()) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text("Please fill all required fields"),
+                        content: Text(
+                          AppLocalizations.of(
+                            context,
+                          ).sourcePleaseFillAllRequiredFields,
+                        ),
                       ),
                     );
                     return;
@@ -514,7 +540,7 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                   }
                 },
                 borderRadius: BorderRadius.circular(16.r),
-                text: 'Additional Income',
+                text: AppLocalizations.of(context).sourceAdditionalIncome,
                 height: 40.h,
                 width: 188.w,
                 borderWidth: 1.5,
@@ -556,7 +582,7 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
                     (state.isLoading == true)
                         ? LoadingIndicator()
                         : Text(
-                          'Save',
+                          AppLocalizations.of(context).sourceSave,
                           style: AppTextStyleSU.semiBold18(
                             context.read<SourceOfIncomeCubit>().validateStep3()
                                 ? AppColors.textWhiteColor
@@ -583,23 +609,25 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Business Information",
+          AppLocalizations.of(context).sourceBusinessInformation,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Additional details about your business",
+          AppLocalizations.of(context).sourceAdditionalDetailsAboutBusiness,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
         Text(
-          "Business registration number (if applicable)",
+          AppLocalizations.of(
+            context,
+          ).sourceBusinessRegistrationNumberIfApplicable,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         MyAccountTextField(
           focusNode: businessRegFocusNode,
-          labelText: "Business registration number",
+          labelText: AppLocalizations.of(context).sourceBusinessRegistrationNumber,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             // Submit form when done is pressed
@@ -618,23 +646,27 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Program Details",
+          AppLocalizations.of(context).sourceProgramDetails,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Additional information about your assistance program",
+          AppLocalizations.of(
+            context,
+          ).sourceAdditionalInfoAboutAssistanceProgram,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
         Text(
-          "Program reference number",
+          AppLocalizations.of(context).sourceProgramReferenceNumber,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         MyAccountTextField(
           focusNode: programRefFocusNode,
-          labelText: "Enter your program reference number",
+          labelText: AppLocalizations.of(
+            context,
+          ).sourceEnterYourProgramReferenceNumber,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             // Submit form when done is pressed
@@ -653,23 +685,25 @@ class _Step3SourceOfIncomeViewState extends State<Step3SourceOfIncomeView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Student Information",
+          AppLocalizations.of(context).sourceStudentInformation,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         Text(
-          "Additional details about your student status",
+          AppLocalizations.of(context).sourceAdditionalDetailsAboutStudentStatus,
           style: AppTextStyleSU.regular12(AppColors.lightText),
         ),
         16.verticalSpace,
         Text(
-          "Student ID number",
+          AppLocalizations.of(context).sourceStudentIdNumber,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
         16.verticalSpace,
         MyAccountTextField(
           focusNode: studentIdFocusNode,
-          labelText: "Enter your student ID number",
+          labelText: AppLocalizations.of(
+            context,
+          ).sourceEnterYourStudentIdNumber,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
             // Submit form when done is pressed

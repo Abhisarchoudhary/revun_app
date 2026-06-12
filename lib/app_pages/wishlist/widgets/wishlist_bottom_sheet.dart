@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_cubit.dart';
 import 'package:revun/app_pages/wishlist/cubit/wishlist_state.dart';
 import 'package:revun/app_pages/wishlist/widgets/property_saved_pop_up.dart';
@@ -113,7 +114,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                             ),
                             24.verticalSpace,
                             Text(
-                              "Property Saved",
+                              AppLocalizations.of(context).wishlistPropertySaved,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.textBlackColor,
                               ),
@@ -392,7 +393,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                                                           .primaryColor.withValues(alpha: 0.3),
                                                 ),
                                                 child: Text(
-                                                  'Create Wishlist',
+                                                  AppLocalizations.of(context).wishlistCreateWishlist,
                                                   style:
                                                       AppTextStyleSU.semiBold18(
                                                         AppColors
@@ -438,7 +439,7 @@ class _WishlistBottomSheetState extends State<WishlistBottomSheet> {
                             if (allProperties?.length != 1) 24.verticalSpace,
                             if (allProperties?.length != 1)
                               Text(
-                                "Add to your wishlist",
+                                AppLocalizations.of(context).wishlistAddToYourWishlist,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textBlackColor,
                                 ),

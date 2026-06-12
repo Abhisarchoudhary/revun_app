@@ -10,6 +10,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -42,7 +43,7 @@ class _DenPageState extends State<DenPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Detailed info",
+        title: AppLocalizations.of(context).addPropertyDetailedInfo,
         onBackPressed: () {
           // Update state when going back from den to the last bedroom
           context.read<AddPropertyCubit>().denBackPressed();
@@ -72,9 +73,11 @@ class _DenPageState extends State<DenPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Tell us more in '),
                         TextSpan(
-                          text: 'detail',
+                          text: AppLocalizations.of(context).addPropertyTellUsMoreIn,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).addPropertyDetail,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -107,7 +110,7 @@ class _DenPageState extends State<DenPage> {
                         children: [
                           16.verticalSpace,
                           Text(
-                            "Den",
+                            AppLocalizations.of(context).addPropertyDen,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                               textHeight: 24 / 18,
@@ -141,7 +144,7 @@ class _DenPageState extends State<DenPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Den as bedroom",
+                            AppLocalizations.of(context).addPropertyDenAsBedroom,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -166,7 +169,7 @@ class _DenPageState extends State<DenPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Flooring",
+                            AppLocalizations.of(context).addPropertyFlooring,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -191,7 +194,7 @@ class _DenPageState extends State<DenPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Closets",
+                            AppLocalizations.of(context).addPropertyClosets,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -216,7 +219,7 @@ class _DenPageState extends State<DenPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Fireplace",
+                            AppLocalizations.of(context).addPropertyFireplace,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -241,7 +244,7 @@ class _DenPageState extends State<DenPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Windows",
+                            AppLocalizations.of(context).addPropertyWindows,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -266,7 +269,7 @@ class _DenPageState extends State<DenPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Included furniture",
+                            AppLocalizations.of(context).addPropertyIncludedFurniture,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -331,7 +334,7 @@ class _DenPageState extends State<DenPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context.read<AddPropertyCubit>().denSkipClicked(
                               isEditMode: widget.isEditMode,
@@ -355,7 +358,7 @@ class _DenPageState extends State<DenPage> {
                                 state.denInfoState?.closets == null ||
                                 state.denInfoState?.denAsBedroom == null ||
                                 state.denInfoState?.hasWindow == null,
-                            text: "Save",
+                            text: AppLocalizations.of(context).save,
                             onPressed: () {
                               context.read<AddPropertyCubit>().denSaveClicked(
                                 isEditMode: widget.isEditMode,
@@ -409,7 +412,8 @@ class _DenPageState extends State<DenPage> {
       ),
       value: state.denInfoState?.denAsBedroom,
       hint: Text(
-        state.denInfoState?.denAsBedroom?.displayName ?? "Select",
+        state.denInfoState?.denAsBedroom?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -472,7 +476,8 @@ class _DenPageState extends State<DenPage> {
       ),
       value: state.denInfoState?.flooringType,
       hint: Text(
-        state.denInfoState?.flooringType?.displayName ?? "Select",
+        state.denInfoState?.flooringType?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -535,7 +540,8 @@ class _DenPageState extends State<DenPage> {
       ),
       value: state.denInfoState?.closets,
       hint: Text(
-        state.denInfoState?.closets?.displayName ?? "Select",
+        state.denInfoState?.closets?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -598,7 +604,8 @@ class _DenPageState extends State<DenPage> {
       ),
       value: state.denInfoState?.fireplaceType,
       hint: Text(
-        state.denInfoState?.fireplaceType?.displayName ?? "Select",
+        state.denInfoState?.fireplaceType?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -661,7 +668,8 @@ class _DenPageState extends State<DenPage> {
       ),
       value: state.denInfoState?.hasWindow,
       hint: Text(
-        state.denInfoState?.hasWindow?.displayName ?? "Select",
+        state.denInfoState?.hasWindow?.displayName ??
+            AppLocalizations.of(context).addPropertySelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

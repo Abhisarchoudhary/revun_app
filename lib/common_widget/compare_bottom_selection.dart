@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -96,7 +97,7 @@ class _CompareBottomSelectionState extends State<CompareBottomSelection> {
                               SizedBox(
                                 width: 145,
                                 child: Text(
-                                  'View selected',
+                                  AppLocalizations.of(context).commonViewSelected,
                                   style: AppTextStyleSU.semiBold18(AppColors.textWhiteColor,textHeight: 1.22),
                                 ),
                               ),
@@ -114,7 +115,7 @@ class _CompareBottomSelectionState extends State<CompareBottomSelection> {
                   onTap: () {
                     if (widget.propertiesList.length < 2) {
                       ShowAppMessage.showToast(
-                        "Please select at least 2 items to do this action",
+                        AppLocalizations.of(context).commonSelectAtLeastTwoItems,
                         type: ToastType.error,
                       );
                       return;
@@ -145,7 +146,7 @@ class _CompareBottomSelectionState extends State<CompareBottomSelection> {
                       children: [
                         SvgPicture.asset(ImagePath.compareIcon,colorFilter: ColorFilter.mode(widget.propertiesList.isNotEmpty ? Colors.white : AppColors.activeBorderColor, BlendMode.srcIn),height: 24,width: 24,),
                         Text(
-                          'Compare',
+                          AppLocalizations.of(context).commonCompare,
                           style: AppTextStyleSU.semiBold16(widget.propertiesList.isNotEmpty ? AppColors.textWhiteColor : AppColors.activeBorderColor),
                         ),
                       ],

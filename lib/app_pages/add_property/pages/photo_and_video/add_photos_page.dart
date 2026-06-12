@@ -9,6 +9,7 @@ import 'package:revun/app_pages/add_property/pages/photo_and_video/property_came
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -26,7 +27,9 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add Photo"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyAddPhotoTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           final hasPhotos =
@@ -49,9 +52,13 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                             textHeight: 32 / 24,
                           ),
                           children: [
-                            const TextSpan(text: 'Uploaded all photos '),
                             TextSpan(
-                              text: 'here',
+                              text: AppLocalizations.of(
+                                context,
+                              ).addPropertyUploadedAllPhotos,
+                            ),
+                            TextSpan(
+                              text: AppLocalizations.of(context).addPropertyHere,
                               style: AppTextStyleSU.semiBold24(
                                 const Color(0xFF0055FF),
                                 textHeight: 32 / 24,
@@ -62,7 +69,9 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                       ),
                       12.verticalSpace,
                       Text(
-                        "Please upload at least 5 pictures of your property.",
+                        AppLocalizations.of(
+                          context,
+                        ).addPropertyUploadAtLeastFivePictures,
                         style: AppTextStyleSU.regular14(
                           AppColors.lightText,
                           textHeight: 14 / 14,
@@ -85,7 +94,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                       AppCommonButtonContainer(
                         height: 50.h,
                         isDisabled: !hasPhotos,
-                        text: "Next",
+                        text: AppLocalizations.of(context).next,
                         onPressed: () {
                           context.read<AddPropertyCubit>().addPhotosSaveClicked(
                             isEditMode: widget.isEditMode,
@@ -201,7 +210,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                   16.verticalSpace,
                   // Upload text
                   Text(
-                    "Upload your photos\nin .jpg or .png",
+                    AppLocalizations.of(context).addPropertyUploadPhotosFormat,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.primaryColor,
@@ -241,7 +250,9 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                           SvgIcon(assetPath: ImagePath.aiIcon, height: 22.h),
                           8.horizontalSpace,
                           Text(
-                            "Our AI will help you find & sort images.",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyAiSortImages,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                               textHeight: 22 / 16,
@@ -280,7 +291,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Uploaded Photos",
+                AppLocalizations.of(context).addPropertyUploadedPhotos,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
               GestureDetector(
@@ -297,7 +308,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
                   child: Row(
                     children: [
                       Text(
-                        "Add More",
+                        AppLocalizations.of(context).addPropertyAddMore,
                         style: AppTextStyleSU.semiBold14(
                           AppColors.textWhiteColor,
                           textHeight: 16 / 14,
@@ -375,7 +386,7 @@ class _AddPhotosPageState extends State<AddPhotosPage> {
               SvgIcon(assetPath: ImagePath.aiIcon, height: 22.h),
               8.horizontalSpace,
               Text(
-                "Our AI will help you find & sort images.",
+                AppLocalizations.of(context).addPropertyAiSortImages,
                 style: AppTextStyleSU.semiBold14(
                   AppColors.primaryText,
                   textHeight: 22 / 14,

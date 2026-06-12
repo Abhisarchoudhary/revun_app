@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -383,7 +384,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
                       color: AppColors.primaryColor,
                     ),
                     title: Text(
-                      'Take Photo',
+                      AppLocalizations.of(context).chatMediaTakePhoto,
                       style: AppTextStyleSU.medium16(AppColors.primaryText),
                     ),
                     onTap: () => Navigator.pop(context, 'camera'),
@@ -394,7 +395,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
                       color: AppColors.primaryColor,
                     ),
                     title: Text(
-                      'Choose from Gallery',
+                      AppLocalizations.of(context).chatMediaChooseFromGallery,
                       style: AppTextStyleSU.medium16(AppColors.primaryText),
                     ),
                     onTap: () => Navigator.pop(context, 'gallery'),
@@ -405,7 +406,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
                       color: AppColors.primaryColor,
                     ),
                     title: Text(
-                      'Record Video',
+                      AppLocalizations.of(context).chatMediaRecordVideo,
                       style: AppTextStyleSU.medium16(AppColors.primaryText),
                     ),
                     onTap: () => Navigator.pop(context, 'video_camera'),
@@ -416,7 +417,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
                       color: AppColors.primaryColor,
                     ),
                     title: Text(
-                      'Choose Video',
+                      AppLocalizations.of(context).chatMediaChooseVideo,
                       style: AppTextStyleSU.medium16(AppColors.primaryText),
                     ),
                     onTap: () => Navigator.pop(context, 'video_gallery'),
@@ -599,12 +600,13 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
 
   Widget _buildReplyPreview() {
     final quoted = widget.quotedMessage!;
-    final senderName = quoted.user?.name ?? 'Unknown';
+    final senderName =
+        quoted.user?.name ?? AppLocalizations.of(context).chatReplyUnknownSender;
     final previewText =
         quoted.text?.isNotEmpty == true
             ? quoted.text!
             : quoted.attachments.isNotEmpty
-            ? 'Attachment'
+            ? AppLocalizations.of(context).chatReplyAttachment
             : '';
 
     return Container(
@@ -681,7 +683,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Edit message',
+                  AppLocalizations.of(context).chatEditMessage,
                   style: AppTextStyleSU.semiBold12(AppColors.primaryColor),
                 ),
                 SizedBox(height: 2.h),
@@ -771,7 +773,7 @@ class _CustomMessageInputState extends State<CustomMessageInput> {
               textCapitalization: TextCapitalization.sentences,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
               decoration: InputDecoration(
-                hintText: 'Start typing...',
+                hintText: AppLocalizations.of(context).chatStartTyping,
                 hintStyle: AppTextStyleSU.regular13(AppColors.secondaryText),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.r),

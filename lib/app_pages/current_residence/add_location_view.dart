@@ -11,6 +11,7 @@ import 'package:revun/app_pages/current_residence/cubit/current_residence_state.
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -274,7 +275,7 @@ class _AddLocationViewState extends State<AddLocationView> {
         return Scaffold(
           // backgroundColor: const Color(0xFFF5F6FA),
           appBar: CommonAppbar(
-            title: "Current Residence",
+            title: AppLocalizations.of(context).currentResidenceTitle,
             onBackPressed: () => Navigator.of(context).maybePop(),
           ),
           body: SafeArea(
@@ -290,7 +291,7 @@ class _AddLocationViewState extends State<AddLocationView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Your location",
+                          AppLocalizations.of(context).currentResidenceYourLocationLabel,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -403,7 +404,7 @@ class _AddLocationViewState extends State<AddLocationView> {
                         SizedBox(height: 24.h),
                         if (shouldShowAptOrUnit) ...[
                           Text(
-                            "Apt/Unit number",
+                            AppLocalizations.of(context).currentResidenceAptUnitNumberLabel,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor2,
                             ),
@@ -486,7 +487,7 @@ class _AddLocationViewState extends State<AddLocationView> {
                         onPressed: _onSavePressed,
                         isDisabled: !isSaveEnabled,
                         backgroundColor: AppColors.newPrimaryColor,
-                        text: "Next",
+                        text: AppLocalizations.of(context).currentResidenceNextButton,
                         fontStyle: AppTextStyleSU.semiBold18(
                           isSaveEnabled
                               ? AppColors.textWhiteColor

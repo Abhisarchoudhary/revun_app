@@ -16,6 +16,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -166,7 +167,9 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     try {
       final chatState = context.read<ChatCubit>().state;
       if (!chatState.isConnected || chatState.client == null) {
-        Fluttertoast.showToast(msg: 'Chat is not connected');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).requestFundsChatNotConnected,
+        );
         return;
       }
       final response = await ChatService.getOrCreateOneToOneChannel(
@@ -174,7 +177,9 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
         otherUserType: 'user',
       );
       if (response == null || response.data == null) {
-        Fluttertoast.showToast(msg: 'Failed to open chat');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).requestFundsFailedToOpenChat,
+        );
         return;
       }
       final channelData = response.data!;
@@ -226,7 +231,11 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
       );
     } catch (e) {
       debugPrint('Failed to open chat: $e');
-      Fluttertoast.showToast(msg: 'Failed to open chat');
+      if (mounted) {
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).requestFundsFailedToOpenChat,
+        );
+      }
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -242,7 +251,9 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     if (result == null || !result.quit) return false;
     if (result.saveDraft) {
       // saveDraft hook for future persistence; currently a no-op.
-      ShowAppMessage.showToast('Fund request saved');
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).requestFundsRequestSaved,
+      );
     }
     return true;
   }
@@ -260,7 +271,10 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
         backgroundColor: Colors.white,
         resizeToAvoidBottomInset: true,
         appBar: CommonAppbar(
-          title: widget._isSend ? 'Send Funds' : 'Request Funds',
+          title:
+              widget._isSend
+                  ? AppLocalizations.of(context).requestFundsSendFunds
+                  : AppLocalizations.of(context).requestFundsRequestFunds,
           onBackPressed: () async {
             final shouldQuit = await _confirmQuit();
             if (shouldQuit && mounted) Navigator.of(context).pop();
@@ -296,7 +310,9 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     child: Row(
       children: [
         Text(
-          widget._isSend ? 'Send to' : 'Request from',
+          widget._isSend
+              ? AppLocalizations.of(context).requestFundsSendTo
+              : AppLocalizations.of(context).requestFundsRequestFrom,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         const Spacer(),
@@ -314,7 +330,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
     children: [
       Center(
         child: Text(
-          'Enter Amount',
+          AppLocalizations.of(context).requestFundsEnterAmount,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
       ),
@@ -368,7 +384,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
       12.verticalSpace,
       if (!widget._isSend)
         Text(
-          'Once paid, the amount will be added to their Wallet.',
+          AppLocalizations.of(context).requestFundsAmountAddedToWallet,
           textAlign: TextAlign.center,
           style: AppTextStyleSU.regular14(AppColors.secondaryText),
         ),
@@ -381,7 +397,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Reason for request (Optional)',
+          AppLocalizations.of(context).requestFundsReasonLabel,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         8.verticalSpace,
@@ -398,7 +414,7 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
             maxLength: _reasonMaxChars,
             style: AppTextStyleSU.regular16(AppColors.primaryText),
             decoration: InputDecoration(
-              hintText: 'E.g. "Monthly rent share"',
+              hintText: AppLocalizations.of(context).requestFundsReasonHint,
               hintStyle: AppTextStyleSU.regular16(AppColors.textPlaceholder),
               border: InputBorder.none,
               focusedBorder: InputBorder.none,
@@ -432,7 +448,10 @@ class _RequestFundsScreenState extends State<RequestFundsScreen> {
           padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 24.h),
           child: AppCommonButton(
             width: double.infinity,
-            text: widget._isSend ? 'Pay' : 'Request',
+            text:
+                widget._isSend
+                    ? AppLocalizations.of(context).requestFundsPay
+                    : AppLocalizations.of(context).requestFundsRequest,
             isDisabled: !_canSubmit,
             isLoading: _submitting,
             onPressed: _onSubmit,

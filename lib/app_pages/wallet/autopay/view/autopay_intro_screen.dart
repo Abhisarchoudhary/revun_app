@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/wallet/autopay/view/setup_autopay_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -53,7 +54,7 @@ class AutoPayIntroScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'AutoPay'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).autoPayAppBarTitle),
       body: Column(
         children: [
           Expanded(
@@ -63,14 +64,14 @@ class AutoPayIntroScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 8.h),
                   child: Text(
-                    'Automate Payments',
+                    AppLocalizations.of(context).autoPayIntroAutomatePayments,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                 ),
                 Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
                   child: Text(
-                    'Enabling AutoPay will help you relax and not\nworry about the deadlines!',
+                    AppLocalizations.of(context).autoPayIntroSubtitle,
                     style: AppTextStyleSU.regular16(
                       AppColors.secondaryText,
                     ).copyWith(height: 1.3),
@@ -78,21 +79,22 @@ class AutoPayIntroScreen extends StatelessWidget {
                 ),
                 _benefit(
                   iconSvg: _zapIcon,
-                  title: 'Instant, Frictionless Transfers',
+                  title:
+                      AppLocalizations.of(context).autoPayIntroInstantTransfersTitle,
                   body:
-                      'Your bills are settled from your secure Wallet the second they’re due.\nNo waiting, No long processing',
+                      AppLocalizations.of(context).autoPayIntroInstantTransfersBody,
                 ),
                 _benefit(
                   iconSvg: _shieldIcon,
-                  title: 'Security & Transparent',
+                  title:
+                      AppLocalizations.of(context).autoPayIntroSecureTransparentTitle,
                   body:
-                      'Every transaction is encrypted. Receive a transaction receipt after every AutoPayment with a breakdown.',
+                      AppLocalizations.of(context).autoPayIntroSecureTransparentBody,
                 ),
                 _benefit(
                   iconSvg: _dollarIcon,
-                  title: 'Say goodbye to Late Fees!',
-                  body:
-                      'It is your financial assistant, ensuring your charges are paid on time, protecting your credit score and peace.',
+                  title: AppLocalizations.of(context).autoPayIntroNoLateFeesTitle,
+                  body: AppLocalizations.of(context).autoPayIntroNoLateFeesBody,
                 ),
                 20.verticalSpace,
                 Padding(
@@ -100,7 +102,7 @@ class AutoPayIntroScreen extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        'How AutoPay works',
+                        AppLocalizations.of(context).autoPayIntroHowItWorks,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.newPrimaryColor,
                         ),
@@ -116,7 +118,7 @@ class AutoPayIntroScreen extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        'Read terms & conditions',
+                        AppLocalizations.of(context).autoPayIntroReadTerms,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.newPrimaryColor,
                         ),
@@ -138,7 +140,7 @@ class AutoPayIntroScreen extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Enable AutoPay',
+              text: AppLocalizations.of(context).autoPayIntroEnableButton,
               onPressed: () {
                 Navigator.push(
                   context,

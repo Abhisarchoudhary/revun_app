@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -53,7 +54,8 @@ class _SignedDocumentViewerState extends State<SignedDocumentViewer> {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Review ",
+                    text:
+                        "${AppLocalizations.of(context).signedDocumentReview} ",
                     style: AppTextStyleSU.semiBold23(AppColors.primaryText),
                   ),
                   TextSpan(
@@ -110,7 +112,7 @@ class _SignedDocumentViewerState extends State<SignedDocumentViewer> {
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            "Show more",
+                            AppLocalizations.of(context).signedDocumentShowMore,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                             ),

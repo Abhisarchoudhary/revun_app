@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:video_player/video_player.dart';
 
@@ -199,7 +200,7 @@ class _FlutterFlowVideoPlayerState extends State<FlutterFlowVideoPlayer>
               ? Chewie(controller: _chewieController!)
               : (_chewieController != null &&
                       _chewieController!.videoPlayerController.value.hasError)
-                  ? Text('Error playing video')
+                  ? Text(AppLocalizations.of(context).commonErrorPlayingVideo)
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -213,7 +214,7 @@ class _FlutterFlowVideoPlayerState extends State<FlutterFlowVideoPlayer>
                           ),
                         ),
                         const SizedBox(height: 20),
-                        const Text('Loading'),
+                        Text(AppLocalizations.of(context).commonLoading),
                       ],
                     ),
         ),

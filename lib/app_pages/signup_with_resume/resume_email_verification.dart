@@ -9,6 +9,7 @@ import 'package:revun/common_widget/app_common_dialog.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -94,13 +95,13 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
       barrierDismissible: false,
       barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (_) => AppCommonDialog(
-        title: "This email is already connected to an account",
+        title: AppLocalizations.of(context).signupResumeEmailAlreadyConnectedTitle,
         titleStyle: AppTextStyleSU.semiBold20(
           AppColors.primaryText,
         ).copyWith(height: 1.35),
-        description: "Do you want to login instead?",
-        primaryButtonText: "Go to login",
-        bottomText: 'Close',
+        description: AppLocalizations.of(context).signupResumeEmailLoginInsteadPrompt,
+        primaryButtonText: AppLocalizations.of(context).signupResumeGoToLogin,
+        bottomText: AppLocalizations.of(context).signupResumeClose,
         bottomTextStyle: AppTextStyleSU.semiBold18(AppColors.primaryText),
         onPrimaryPressed: () {
           Navigator.of(context).pop();
@@ -145,14 +146,14 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
                     children: [
                       20.verticalSpace,
                       Text(
-                        'Email verification',
+                        AppLocalizations.of(context).signupResumeEmailVerificationTitle,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.primaryColor,
                         ),
                       ),
                       32.verticalSpace,
                       Text(
-                        'Email',
+                        AppLocalizations.of(context).signupResumeEmailLabel,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -164,14 +165,14 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.done,
                         onSubmitted: (_) => _submitEmail(),
-                        hintText: 'Enter your email',
+                        hintText: AppLocalizations.of(context).signupResumeEmailHint,
                         borderColor: AppColors.fieldBorderColor,
                         focusedColor: AppColors.fieldBorderColor,
                         borderRadius: 8.r,
                       ),
                       12.verticalSpace,
                       Text(
-                        "You'll need to confirm this email later",
+                        AppLocalizations.of(context).signupResumeConfirmEmailLaterNote,
                         style: AppTextStyleSU.regular14(
                           AppColors.secondaryText,
                         ),
@@ -185,7 +186,7 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
               KeyboardToolbar(
                 focusNodes: [_emailFocusNode],
                 onDone: _submitEmail,
-                doneLabel: 'Done',
+                doneLabel: AppLocalizations.of(context).signupResumeDone,
               )
             else
               Padding(
@@ -200,7 +201,7 @@ class _ResumeEmailVerificationState extends State<ResumeEmailVerification> {
                         return AppCommonButton(
                           width: double.infinity,
                           height: 50.h,
-                          text: 'Verify',
+                          text: AppLocalizations.of(context).signupResumeVerify,
                           isLoading: state.isLoading,
                           onPressed: () {
                             if (!tappable) return;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/services/secure_storage_service.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -59,8 +60,8 @@ class _AppLockVerifyScreenState extends State<AppLockVerifyScreen> {
         _isWrongPin = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Incorrect PIN. Try again.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).appLockIncorrectPinTryAgain),
           backgroundColor: AppColors.errorColor,
         ),
       );
@@ -104,7 +105,7 @@ class _AppLockVerifyScreenState extends State<AppLockVerifyScreen> {
               if (_isWrongPin) ...[
                 12.verticalSpace,
                 Text(
-                  'Incorrect PIN',
+                  AppLocalizations.of(context).appLockIncorrectPin,
                   style: AppTextStyleSU.regular14(AppColors.errorColor),
                 ),
               ],

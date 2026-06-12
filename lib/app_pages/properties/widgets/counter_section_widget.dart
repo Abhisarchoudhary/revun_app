@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -28,7 +29,9 @@ class CounterSectionWidget extends StatelessWidget {
 
     // Show "All" if value is 0 or less, otherwise show 2-digit format
     String displayValue =
-        (currentValue <= 0) ? "All" : currentValue.toString().padLeft(2, '0');
+        (currentValue <= 0)
+            ? AppLocalizations.of(context).counterAll
+            : currentValue.toString().padLeft(2, '0');
 
     return Row(
       children: [
@@ -101,7 +104,7 @@ class BedroomBathroomParkingSectionWidget extends StatelessWidget {
         return Column(
           children: [
             CounterSectionWidget(
-              title: "Bedrooms",
+              title: AppLocalizations.of(context).counterBedrooms,
               value: state.data?.bedrooms ?? '',
               onChanged:
                   (value) => context
@@ -110,7 +113,7 @@ class BedroomBathroomParkingSectionWidget extends StatelessWidget {
             ),
             24.verticalSpace,
             CounterSectionWidget(
-              title: "Bathrooms",
+              title: AppLocalizations.of(context).counterBathrooms,
               value: state.data?.bathrooms ?? '',
               onChanged:
                   (value) => context
@@ -119,7 +122,7 @@ class BedroomBathroomParkingSectionWidget extends StatelessWidget {
             ),
             24.verticalSpace,
             CounterSectionWidget(
-              title: "Parking",
+              title: AppLocalizations.of(context).counterParking,
               value: state.data?.parking ?? '',
               onChanged:
                   (value) => context

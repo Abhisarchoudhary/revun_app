@@ -9,6 +9,7 @@ import 'package:revun/app_pages/documents/pages/direct_deposit_from/direct_depos
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -129,7 +130,7 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      'Select bank',
+                      AppLocalizations.of(sheetContext).bankDetailsSelectBank,
                       style: AppTextStyleSU.semiBold(AppColors.primaryText, 18),
                     ),
                   ),
@@ -179,39 +180,53 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
       builder: (context, state) {
         return Scaffold(
           backgroundColor: Colors.white,
-          appBar: CommonAppbar(title: 'Bank Details'),
+          appBar: CommonAppbar(
+            title: AppLocalizations.of(context).bankDetailsTitle,
+          ),
           body: Column(
             children: [
               Expanded(
                 child: ListView(
                   padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
                   children: [
-                    _label('Account holder full name'),
+                    _label(
+                      AppLocalizations.of(context).bankDetailsAccountHolderName,
+                    ),
                     4.verticalSpace,
                     _textField(
                       controller: _nameController,
                       focusNode: _nameFocus,
-                      hint: 'John Don Doe',
+                      hint: AppLocalizations.of(
+                        context,
+                      ).bankDetailsAccountHolderNameHint,
                       muted: true,
                     ),
                     24.verticalSpace,
-                    _label('Bank name'),
+                    _label(AppLocalizations.of(context).bankDetailsBankName),
                     4.verticalSpace,
                     _bankDropdown(),
                     24.verticalSpace,
-                    _label('Institution number (A 3-digit bank number)'),
+                    _label(
+                      AppLocalizations.of(context).bankDetailsInstitutionNumber,
+                    ),
                     4.verticalSpace,
                     _readOnlyField(
                       _selectedBank?.institutionNumber ?? '',
-                      hint: '123',
+                      hint: AppLocalizations.of(
+                        context,
+                      ).bankDetailsInstitutionNumberHint,
                     ),
                     24.verticalSpace,
-                    _label('Transit number (A 5-digit branch number)'),
+                    _label(
+                      AppLocalizations.of(context).bankDetailsTransitNumber,
+                    ),
                     4.verticalSpace,
                     _textField(
                       controller: _transitController,
                       focusNode: _transitFocus,
-                      hint: '123 45',
+                      hint: AppLocalizations.of(
+                        context,
+                      ).bankDetailsTransitNumberHint,
                       keyboardType: TextInputType.number,
                       formatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -219,12 +234,16 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
                       ],
                     ),
                     24.verticalSpace,
-                    _label('Account number'),
+                    _label(
+                      AppLocalizations.of(context).bankDetailsAccountNumber,
+                    ),
                     4.verticalSpace,
                     _textField(
                       controller: _accountController,
                       focusNode: _accountFocus,
-                      hint: '849 844 989 849',
+                      hint: AppLocalizations.of(
+                        context,
+                      ).bankDetailsAccountNumberHint,
                       keyboardType: TextInputType.number,
                       formatters: [
                         FilteringTextInputFormatter.digitsOnly,
@@ -323,7 +342,8 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
           children: [
             Expanded(
               child: Text(
-                _selectedBank?.name ?? 'Select bank',
+                _selectedBank?.name ??
+                    AppLocalizations.of(context).bankDetailsSelectBank,
                 style: AppTextStyleSU.regular18(
                   _selectedBank == null
                       ? AppColors.textPlaceholder
@@ -363,7 +383,7 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
             12.horizontalSpace,
             Expanded(
               child: Text(
-                'Direct deposit form',
+                AppLocalizations.of(context).bankDetailsDirectDepositForm,
                 style: AppTextStyleSU.regular(AppColors.primaryText, 18),
               ),
             ),
@@ -400,7 +420,7 @@ class _BankDetailsScreenState extends State<BankDetailsScreen> {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
       child: AppCommonButton(
         width: double.infinity,
-        text: 'Save',
+        text: AppLocalizations.of(context).save,
         isDisabled: !_canSave(state),
         onPressed: _onSave,
       ),

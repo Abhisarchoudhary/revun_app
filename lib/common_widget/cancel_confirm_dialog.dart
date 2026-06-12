@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/your_tour/widgets/tour_list_widget.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart' show Tour;
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -56,13 +57,13 @@ class CancelConfirmDialog extends StatelessWidget {
                       24.horizontalSpace,
                       RichText(
                         text: TextSpan(
-                          text: "Tour ",
+                          text: AppLocalizations.of(context).commonTourPrefix,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
                           children: [
                             TextSpan(
-                              text: "Canceled",
+                              text: AppLocalizations.of(context).commonCanceled,
                               style: AppTextStyleSU.semiBold24(
                                 AppColors.errorColor,
                               ),
@@ -90,7 +91,7 @@ class CancelConfirmDialog extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8.0),
                     child: Text(
-                      "Your tour has been canceled. You can reschedule anytime.",
+                      AppLocalizations.of(context).commonTourCanceledRescheduleMessage,
                       textAlign: TextAlign.center,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
@@ -109,7 +110,7 @@ class CancelConfirmDialog extends StatelessWidget {
                     children: [
                       Expanded(
                         child: AppCommonTextButton(
-                          text: "Browse more listings",
+                          text: AppLocalizations.of(context).commonBrowseMoreListings,
                           onPressed: secondButtonTap,
                           fontStyle: AppTextStyleSU.semiBold16(
                             AppColors.newPrimaryColor,

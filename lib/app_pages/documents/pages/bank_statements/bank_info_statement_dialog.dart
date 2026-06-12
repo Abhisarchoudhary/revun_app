@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -46,7 +47,7 @@ class BankInfoStatementDialog extends StatelessWidget {
                         const SizedBox(width: 24), // placeholder to balance the close icon
                         Expanded(
                           child: Text(
-                            "Bank Statements",
+                            AppLocalizations.of(context).bankStatementsTitle,
                             textAlign: TextAlign.center, // ensures text stays centered
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
@@ -71,17 +72,17 @@ class BankInfoStatementDialog extends StatelessWidget {
                           textHeight: 24 / 16,
                         ),
                         children: [
-                          const TextSpan(text: "Upload your bank statements for the last "),
+                          TextSpan(text: AppLocalizations.of(context).bankInfoUploadPrefix),
                           TextSpan(
-                            text: "last 30, 60 and 90 days",
+                            text: AppLocalizations.of(context).bankInfoUploadHighlight,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
-                          const TextSpan(
+                          TextSpan(
                               text:
-                              " to verify your financial details."),
+                              AppLocalizations.of(context).bankInfoUploadSuffix),
                         ],
                       ),
                     ),
@@ -95,34 +96,34 @@ class BankInfoStatementDialog extends StatelessWidget {
                           textHeight: 24 / 16,
                         ),
                         children: [
-                          const TextSpan(text: "Accepted format: "),
+                          TextSpan(text: AppLocalizations.of(context).bankInfoAcceptedFormatPrefix),
                           TextSpan(
-                            text: "PDF bank statements or official transaction documents ",
+                            text: AppLocalizations.of(context).bankInfoAcceptedFormatHighlight,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
-                          const TextSpan(
+                          TextSpan(
                               text:
-                              " (no screenshots)."),
+                              AppLocalizations.of(context).bankInfoAcceptedFormatSuffix),
                         ],
                       ),
                     ),
 
                     24.verticalSpace,
                     Text(
-                      "Your statements must clearly show:",
+                      AppLocalizations.of(context).bankInfoMustShow,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 16,
                       ),
                     ),
                     2.verticalSpace,
-                    _buildBullet("• Your full name"),
-                    _buildBullet("• Bank name and logo"),
-                    _buildBullet("• Account number (partially visible)"),
-                    _buildBullet("• Complete transaction history for the\n  selected period"),
+                    _buildBullet("• ${AppLocalizations.of(context).bankInfoBulletFullName}"),
+                    _buildBullet("• ${AppLocalizations.of(context).bankInfoBulletBankName}"),
+                    _buildBullet("• ${AppLocalizations.of(context).bankInfoBulletAccountNumber}"),
+                    _buildBullet("• ${AppLocalizations.of(context).bankInfoBulletTransactionHistory}"),
 
                   ],
                 ),

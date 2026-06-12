@@ -25,6 +25,7 @@ import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -168,7 +169,9 @@ class _DocumentsViewState extends State<DocumentsView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Documents Vault"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).documentsVaultTitle,
+        ),
         body: Center(child: AppLoader()),
       );
     }
@@ -176,7 +179,9 @@ class _DocumentsViewState extends State<DocumentsView> {
       preferencesKey: PreferencesKeys.documentsOnboardingSeen,
       pages: _documentsOnboardingPages(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Documents Vault"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).documentsVaultTitle,
+        ),
         body: BlocBuilder<DocumentsCubit, DocumentsState>(
           builder: (context, state) {
             // Calculate document counts
@@ -207,7 +212,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Personal",
+                          AppLocalizations.of(context).documentsPersonal,
                           style: AppTextStyleSU.semiBold24(
                             AppColors.primaryText,
                           ),
@@ -226,7 +231,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Government ID",
+                          title: AppLocalizations.of(context).documentsGovernmentId,
                           onTileTap: () {
                             showDownloadOption = true;
                             isGovernmentIdTileTapped = true;
@@ -249,7 +254,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Immigration",
+                          title: AppLocalizations.of(context).documentsImmigration,
                           onTileTap: () {
                             NavigationService.navigateTo(
                               AppRoutes.immigrationPage,
@@ -282,7 +287,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               governmentIdCount == 4
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Credit Report",
+                          title: AppLocalizations.of(context).documentsCreditReport,
                           onTileTap: () async {
                             // A screening already exists (from the init poll):
                             // COMPLETE → open the report, PENDING → reopen the
@@ -325,7 +330,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               incomeVerificationCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Income Verification Letter",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsIncomeVerificationLetter,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -365,7 +372,7 @@ class _DocumentsViewState extends State<DocumentsView> {
                               payStubsCount == 6
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Pay Stubs",
+                          title: AppLocalizations.of(context).documentsPayStubs,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -406,7 +413,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               vehicleCount == 2
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Ownership of Vehicle",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsOwnershipOfVehicle,
                           onIconTap: () {
                             // Navigator.push(
                             //   context,
@@ -447,7 +456,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Bank Statements",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsBankStatements,
                           onTileTap: () {
                             // Navigator.push(
                             //   context,
@@ -487,7 +498,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                               bankStatementsCount == 3
                                   ? DocumentStatus.verified
                                   : DocumentStatus.required,
-                          title: "Direct Deposit Form",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsDirectDepositForm,
                           onTileTap: () {
                             Navigator.push(
                               context,
@@ -522,7 +535,9 @@ class _DocumentsViewState extends State<DocumentsView> {
                           children: [
                             RichText(
                               text: TextSpan(
-                                text: "Corporate",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).documentsCorporate,
                                 style: AppTextStyleSU.semiBold24(
                                   AppColors.activeBorderColor,
                                 ),
@@ -655,13 +670,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                               AppColors.activeBorderColor,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: " Articles of Incorporation",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsArticlesOfIncorporation,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -676,9 +695,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -705,13 +726,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 1,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: " HST/Tax Number",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsHstTaxNumber,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -726,9 +751,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -755,13 +782,17 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 2,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: "Financial Statements",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsFinancialStatements,
                           onIconTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -776,9 +807,11 @@ class _DocumentsViewState extends State<DocumentsView> {
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color
@@ -805,14 +838,18 @@ class _DocumentsViewState extends State<DocumentsView> {
                           totalSteps: 3,
                           status: DocumentStatus.required,
                           showEditWhenFilled: false,
-                          title: " Bank Statements",
+                          title: AppLocalizations.of(
+                            context,
+                          ).documentsBankStatementsCorporate,
                           onIconTap: () {},
                           onTileTap: () {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  "This feature is under development",
-                                  style: TextStyle(color: Colors.white),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsFeatureUnderDevelopment,
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                                 backgroundColor: Colors.black,
                                 // you can change color

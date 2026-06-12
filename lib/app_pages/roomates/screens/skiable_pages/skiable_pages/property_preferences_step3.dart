@@ -12,6 +12,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -156,7 +157,7 @@ class _PropertyPreferencesStep3PageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Property Preferences",
+        title: AppLocalizations.of(context).propertyPreferencesTitle,
 
         actions: [
           TextButton(
@@ -171,7 +172,7 @@ class _PropertyPreferencesStep3PageState
               );
             },
             child: Text(
-              "Skip",
+              AppLocalizations.of(context).skip,
               style: AppTextStyleSU.regular14(
                 AppColors.primaryColor,
                 isUnderline: true,
@@ -208,7 +209,7 @@ class _PropertyPreferencesStep3PageState
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: MyStaysPropertyFeatures(
                 propertyFeatures: propertyFeatures,
-                title: "Property Features",
+                title: AppLocalizations.of(context).propertyFeaturesTitle,
               ),
             ),
 
@@ -259,7 +260,7 @@ class _PropertyPreferencesStep3PageState
                           state.isSavingPreferences
                               ? const LoadingIndicator()
                               : Text(
-                                "Save & Next",
+                                AppLocalizations.of(context).roommateSaveAndNext,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.textWhiteColor,
                                 ),

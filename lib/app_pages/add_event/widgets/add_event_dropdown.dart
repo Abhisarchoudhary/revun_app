@@ -19,7 +19,7 @@ class AddEventDropDown extends StatelessWidget {
       onChanged: onChanged,
       options: options,
       selectedValue: selectedValue,
-      hintText: hintText ?? "Select",
+      hintText: hintText ?? AppLocalizations.of(context).addEventSelect,
       height: 40.h,
       spacer: true,
       itemBuilder: (value, isSelected) {

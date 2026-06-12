@@ -6,6 +6,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/date_picker_field.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -112,7 +113,9 @@ class _PropertyPreferencesStep2PageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Property Preferences"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).roommatePropertyPreferences,
+      ),
       body: SingleChildScrollView(
         // padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -152,7 +155,7 @@ class _PropertyPreferencesStep2PageState
 
                   // Bedrooms
                   _buildCounterField(
-                    label: "Bedrooms",
+                    label: AppLocalizations.of(context).roommateBedrooms,
                     showAny: true,
                     value: bedroomCount,
                     onIncrement: () {
@@ -173,7 +176,7 @@ class _PropertyPreferencesStep2PageState
 
                   // Bathrooms
                   _buildCounterField(
-                    label: "Bathrooms",
+                    label: AppLocalizations.of(context).roommateBathrooms,
                     value: bathroomCount,
                     onIncrement: () {
                       setState(() {
@@ -196,7 +199,7 @@ class _PropertyPreferencesStep2PageState
 
                   // Parking
                   _buildCounterField(
-                    label: "Parking",
+                    label: AppLocalizations.of(context).roommateParking,
                     value: parkingCount,
                     onIncrement: () {
                       setState(() {
@@ -280,7 +283,7 @@ class _PropertyPreferencesStep2PageState
                       state.isSavingPreferences
                           ? const LoadingIndicator()
                           : Text(
-                            "Save & Next",
+                            AppLocalizations.of(context).roommateSaveAndNext,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.textWhiteColor,
                             ),
@@ -392,7 +395,7 @@ class _PropertyPreferencesStep2PageState
       children: [
         // Label
         Text(
-          "Move-In Date",
+          AppLocalizations.of(context).roommateMoveInDate,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
 
@@ -508,7 +511,7 @@ class _PropertyPreferencesStep2PageState
       children: [
         // Label
         Text(
-          "Lease Duration",
+          AppLocalizations.of(context).roommateLeaseDuration,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
 
@@ -575,7 +578,7 @@ class _PropertyPreferencesStep2PageState
               ),
             ),
             hint: Text(
-              'Select',
+              AppLocalizations.of(context).roommateSelect,
               style: AppTextStyleSU.regular16(AppColors.lightText),
             ),
             items:
@@ -629,7 +632,9 @@ class _PropertyPreferencesStep2PageState
     bool showAny = false,
   }) {
     String displayValue =
-        showAny && value == 0 ? "Any" : value.toString().padLeft(2, '0');
+        showAny && value == 0
+            ? AppLocalizations.of(context).roommateAny
+            : value.toString().padLeft(2, '0');
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

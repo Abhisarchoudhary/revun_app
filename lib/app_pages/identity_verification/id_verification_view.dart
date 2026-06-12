@@ -313,6 +313,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:revun/app_pages/identity_verification/cubit/identity_cubit.dart';
 import 'package:revun/common_widget/common_cropper_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -635,7 +636,13 @@ class _IDVerificationViewState extends State<IDVerificationView>
                         ),
                         const Spacer(),
                         Text(
-                          widget.isFrontSide ? 'Front of ID' : 'Back of ID',
+                          widget.isFrontSide
+                              ? AppLocalizations.of(
+                                context,
+                              ).identityVerificationFrontOfId
+                              : AppLocalizations.of(
+                                context,
+                              ).identityVerificationBackOfId,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.textWhiteColor,
                           ),
@@ -668,7 +675,9 @@ class _IDVerificationViewState extends State<IDVerificationView>
                               children: [
                                 20.horizontalSpace,
                                 Text(
-                                  "Tips For Clear Photo",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).identityVerificationTipsForClearPhoto,
                                   textAlign: TextAlign.center,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
@@ -696,8 +705,12 @@ class _IDVerificationViewState extends State<IDVerificationView>
                             ),
                             8.verticalSpace,
                             ...[
-                              "Use a well-lit area and avoid glare—natural light works best. Turn off your flash if possible.",
-                              "Choose a solid background that contrasts with your ID to ensure clarity and readability.",
+                              AppLocalizations.of(
+                                context,
+                              ).identityVerificationTipWellLit,
+                              AppLocalizations.of(
+                                context,
+                              ).identityVerificationTipSolidBackground,
                             ].map(
                               (tip) => Padding(
                                 padding: const EdgeInsets.only(bottom: 16),
@@ -748,7 +761,9 @@ class _IDVerificationViewState extends State<IDVerificationView>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "Your ID Isn't Fully Visible",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).identityVerificationIdNotFullyVisible,
                                     textAlign: TextAlign.center,
                                     style: AppTextStyleSU.semiBold16(
                                       AppColors.textBlackColor,
@@ -756,7 +771,9 @@ class _IDVerificationViewState extends State<IDVerificationView>
                                   ),
                                   8.verticalSpace,
                                   Text(
-                                    "Try again with your ID centered in the frame",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).identityVerificationCenterIdInFrame,
                                     textAlign: TextAlign.center,
                                     style: AppTextStyleSU.regular14(
                                       AppColors.textBlackColor,
@@ -793,8 +810,12 @@ class _IDVerificationViewState extends State<IDVerificationView>
                                   SizedBox(width: 8),
                                   Text(
                                     widget.isFrontSide
-                                        ? "Front Side"
-                                        : "Back Side",
+                                        ? AppLocalizations.of(
+                                          context,
+                                        ).identityVerificationFrontSide
+                                        : AppLocalizations.of(
+                                          context,
+                                        ).identityVerificationBackSide,
                                     style: AppTextStyleSU.semiBold16(
                                       AppColors.textBlackColor,
                                     ),
@@ -811,15 +832,18 @@ class _IDVerificationViewState extends State<IDVerificationView>
                               // ),
                               RichText(
                                 text: TextSpan(
-                                  text:
-                                      "Place your ID in the center of the frame, ensure good lighting, and tap ",
+                                  text: AppLocalizations.of(
+                                    context,
+                                  ).identityVerificationPlaceIdAndTap,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryText,
                                     textHeight: 1.5,
                                   ),
                                   children: [
                                     TextSpan(
-                                      text: "Capture.",
+                                      text: AppLocalizations.of(
+                                        context,
+                                      ).identityVerificationCapture,
                                       style: AppTextStyleSU.semiBold16(
                                         AppColors.primaryColor,
                                         textHeight: 1.5,

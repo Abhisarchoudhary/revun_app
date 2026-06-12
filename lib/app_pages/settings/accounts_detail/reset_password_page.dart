@@ -6,6 +6,7 @@ import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -124,18 +125,20 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             // Optionally refresh from API to keep user data fully in sync.
             authCubit.getMeData();
           } catch (_) {}
-          ShowAppMessage.showToast('Password changed successfully');
+          ShowAppMessage.showToast(
+            AppLocalizations.of(context).resetPasswordChangedSuccess,
+          );
           Navigator.pop(context);
         }
       } else {
         final message =
             response?['message'] as String? ??
-            'Failed to change password. Please try again.';
+            AppLocalizations.of(context).resetPasswordChangeFailed;
         ShowAppMessage.showToast(message, type: ToastType.error);
       }
     } catch (_) {
       ShowAppMessage.showToast(
-        'Something went wrong. Please try again.',
+        AppLocalizations.of(context).resetPasswordSomethingWentWrong,
         type: ToastType.error,
       );
     } finally {
@@ -151,7 +154,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Change password"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).resetPasswordChangePassword,
+      ),
       body: Stack(
         children: [
           SafeArea(
@@ -169,7 +174,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       children: [
                         // --- New Password ---
                         Text(
-                          'New Password',
+                          AppLocalizations.of(context).resetPasswordNewPassword,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -198,17 +203,41 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           runSpacing: 8.0, // Vertical gap
                           children: [
                             _buildValidationTag(
-                              "8-25 Characters only",
+                              AppLocalizations.of(
+                                context,
+                              ).resetPasswordRuleLength,
                               _lengthValid,
                             ),
-                            _buildValidationTag("1 Number", _numberValid),
-                            _buildValidationTag("1 Uppercase", _upperValid),
                             _buildValidationTag(
-                              "Special character",
+                              AppLocalizations.of(
+                                context,
+                              ).resetPasswordRuleNumber,
+                              _numberValid,
+                            ),
+                            _buildValidationTag(
+                              AppLocalizations.of(
+                                context,
+                              ).resetPasswordRuleUppercase,
+                              _upperValid,
+                            ),
+                            _buildValidationTag(
+                              AppLocalizations.of(
+                                context,
+                              ).resetPasswordRuleSpecial,
                               _specialValid,
                             ),
-                            _buildValidationTag("No space", _noSpaceValid),
-                            _buildValidationTag("1 Lowercase", _lowerValid),
+                            _buildValidationTag(
+                              AppLocalizations.of(
+                                context,
+                              ).resetPasswordRuleNoSpace,
+                              _noSpaceValid,
+                            ),
+                            _buildValidationTag(
+                              AppLocalizations.of(
+                                context,
+                              ).resetPasswordRuleLowercase,
+                              _lowerValid,
+                            ),
                           ],
                         ),
 
@@ -216,7 +245,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
                         // --- Confirm Password ---
                         Text(
-                          'Confirm Password',
+                          AppLocalizations.of(
+                            context,
+                          ).resetPasswordConfirmPassword,
                           style: AppTextStyleSU.regular16(
                             AppColors.subTextColor2,
                           ),
@@ -277,7 +308,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                                   ),
                                 )
                                 : Text(
-                                  'Set new password',
+                                  AppLocalizations.of(
+                                    context,
+                                  ).resetPasswordSetNewPassword,
                                   style: AppTextStyleSU.semiBold16(
                                     _isFormValid
                                         ? AppColors.textWhiteColor

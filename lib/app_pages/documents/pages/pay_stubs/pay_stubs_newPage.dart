@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -70,7 +71,9 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Pay Stubs"),
+        appBar: CommonAppbar(
+          title: AppLocalizations.of(context).payStubsTitle,
+        ),
         body: Center(child: AppLoader()),
       );
     }
@@ -90,7 +93,7 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
         ),
         centerTitle: true,
         title: Text(
-          "Pay Stubs",
+          AppLocalizations.of(context).payStubsTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -101,7 +104,7 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
           if (payStubsList.isEmpty) {
             return Center(
               child: Text(
-                'No pay stubs found',
+                AppLocalizations.of(context).payStubsNoneFound,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );
@@ -180,7 +183,10 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                       children: [
                         if (_isExpanded) ...[
                           TextSpan(
-                            text: "Please upload proof of your income ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsUploadProofPrefix,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w400,
@@ -190,7 +196,10 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                             ),
                           ),
                           TextSpan(
-                            text: "from your last 3 payments",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsLastThreePayments,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w700,
@@ -201,7 +210,9 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                           ),
                           TextSpan(
                             text:
-                                ". This can be your pay stubs, payment slips, or any document that shows how much you were paid. We need the last 3 times you were paid, whether you are paid monthly, bi-weekly, or semi-monthly.",
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsUploadProofDetails,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w400,
@@ -212,7 +223,10 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                           ),
                         ] else ...[
                           TextSpan(
-                            text: "Please upload proof of your income ",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsUploadProofPrefix,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w400,
@@ -222,7 +236,10 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                             ),
                           ),
                           TextSpan(
-                            text: "from your last 3 payments",
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                ).payStubsLastThreePayments,
                             style: TextStyle(
                               fontFamily: 'Helvetica',
                               fontWeight: FontWeight.w700,
@@ -256,7 +273,9 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
                       child: Padding(
                         padding: EdgeInsets.only(top: 8.h),
                         child: Text(
-                          _isExpanded ? "Read less" : "Read more",
+                          _isExpanded
+                              ? AppLocalizations.of(context).payStubsReadLess
+                              : AppLocalizations.of(context).payStubsReadMore,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             isUnderline: true,
@@ -274,7 +293,7 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  "Please select the company below for which you want to upload your proof of income.",
+                  AppLocalizations.of(context).payStubsSelectCompanyPrompt,
                   style: AppTextStyleSU.regular16(
                     AppColors.primaryText,
                     textHeight: 24 / 16,
@@ -288,7 +307,8 @@ class _PayStubsNewPageViewState extends State<PayStubsNewPageView> {
               ...payStubsList.asMap().entries.map((entry) {
                 final index = entry.key;
                 final payStubs = entry.value;
-                final title = payStubs.title ?? "Pay Stub";
+                final title =
+                    payStubs.title ?? AppLocalizations.of(context).payStubsItem;
                 final progress = _calculateProgress(payStubs);
 
                 return InkWell(

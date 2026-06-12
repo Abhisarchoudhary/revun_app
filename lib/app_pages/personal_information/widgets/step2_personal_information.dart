@@ -181,7 +181,7 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                 children: [
                   20.verticalSpace,
                   Text(
-                    "Gender",
+                    AppLocalizations.of(context).personalInformationGenderLabel,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                   8.verticalSpace,
@@ -212,7 +212,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                           focusedErrorBorder: border,
                         ),
                         hint: Text(
-                          'Select',
+                          AppLocalizations.of(
+                            context,
+                          ).personalInformationSelectHint,
                           style: AppTextStyleSU.regular18(AppColors.lightText),
                         ),
                         value: state.selectedGender,
@@ -241,7 +243,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                                 .toList(),
                         validator: (value) {
                           if (value == null) {
-                            return 'Please select gender.';
+                            return AppLocalizations.of(
+                              context,
+                            ).personalInformationGenderValidator;
                           }
                           return null;
                         },
@@ -293,7 +297,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Marital status",
+                    AppLocalizations.of(
+                      context,
+                    ).personalInformationMaritalStatusLabel,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                   8.verticalSpace,
@@ -324,7 +330,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                           focusedErrorBorder: border,
                         ),
                         hint: Text(
-                          'Select',
+                          AppLocalizations.of(
+                            context,
+                          ).personalInformationSelectHint,
                           style: AppTextStyleSU.regular16(AppColors.lightText),
                         ),
                         value: state.selectedMaritalStatus,
@@ -350,7 +358,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                                 .toList(),
                         validator: (value) {
                           if (value == null) {
-                            return 'Please select gender.';
+                            return AppLocalizations.of(
+                              context,
+                            ).personalInformationGenderValidator;
                           }
                           return null;
                         },
@@ -402,7 +412,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                   ),
                   24.verticalSpace,
                   Text(
-                    "Date of birth",
+                    AppLocalizations.of(
+                      context,
+                    ).personalInformationDateOfBirthLabel,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                   8.verticalSpace,
@@ -963,7 +975,7 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                       state.isLoading
                           ? LoadingIndicator()
                           : Text(
-                            'Save',
+                            AppLocalizations.of(context).personalInformationSaveButton,
                             style: AppTextStyleSU.semiBold18(
                               isFormValid
                                   ? AppColors.textWhiteColor
@@ -1024,7 +1036,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'Age must be at least 18 years old',
+                        AppLocalizations.of(
+                          context,
+                        ).personalInformationMinimumAgeError,
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -1057,7 +1071,9 @@ class _Step2PersonalInformationState extends State<Step2PersonalInformation> {
                     child: Text(
                       state.dateOfBirth != null
                           ? '${state.dateOfBirth!.day.toString().padLeft(2, '0')}/${state.dateOfBirth!.month.toString().padLeft(2, '0')}/${state.dateOfBirth!.year}'
-                          : 'Choose date',
+                          : AppLocalizations.of(
+                            context,
+                          ).personalInformationChooseDate,
                       style: AppTextStyleSU.regular18(
                         state.dateOfBirth != null
                             ? AppColors.primaryText

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -18,27 +19,27 @@ class TourStatusLabel extends StatelessWidget {
       case PropertyScheduleStatus.confirmed:
         return _tourStatusLabel(
           backgroundColor: AppColors.verifyColor.withValues(alpha: 0.64),
-          text: "Confirmed Tour",
+          text: AppLocalizations.of(context).tourStatusConfirmed,
         );
       case PropertyScheduleStatus.pending:
         return _tourStatusLabel(
           backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
-          text: "Scheduled Tour",
+          text: AppLocalizations.of(context).tourStatusScheduled,
         );
       case PropertyScheduleStatus.cancelled:
         return _tourStatusLabel(
           backgroundColor: AppColors.errorColor.withValues(alpha: 0.64),
-          text: "Cancelled Tour",
+          text: AppLocalizations.of(context).tourStatusCancelled,
         );
       case PropertyScheduleStatus.completed:
         return _tourStatusLabel(
           backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
-          text: "Completed Tour",
+          text: AppLocalizations.of(context).tourStatusCompleted,
         );
       case PropertyScheduleStatus.started:
         return _tourStatusLabel(
           backgroundColor: AppColors.newSurfaceColor.withValues(alpha: 0.3),
-          text: "Started Tour",
+          text: AppLocalizations.of(context).tourStatusStarted,
         );
     }
   }

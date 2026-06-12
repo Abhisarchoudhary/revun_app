@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/delete_dialog.dart' show DeleteDialog;
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -53,12 +54,12 @@ class BankStatementSingleDialog extends StatelessWidget {
                   final bankStatement =
                       state.bankStatementsList?[bankStatementIndex];
                   if (bankStatement == null) {
-                    return Center(child: Text('No document found'));
+                    return Center(child: Text(AppLocalizations.of(context).bankStatementNoDocumentFound));
                   }
                   final String? documentUrl = bankStatement.bankStatementDoc;
                   final bool hasDocument =
                       documentUrl != null && documentUrl.isNotEmpty;
-                  final String title = bankStatement.title ?? 'Bank Statement';
+                  final String title = bankStatement.title ?? AppLocalizations.of(context).bankStatementSingleTitle;
 
                   return Material(
                     child: Column(
@@ -101,7 +102,7 @@ class BankStatementSingleDialog extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'This feature is under development.',
+                                    AppLocalizations.of(context).bankStatementFeatureUnderDevelopment,
                                   ),
                                   backgroundColor: AppColors.primaryColor,
                                   duration: Duration(seconds: 2),
@@ -160,7 +161,7 @@ class _BankStatementDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onReplace,
-                    text: "Replace",
+                    text: AppLocalizations.of(context).bankStatementReplace,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor: Colors.transparent,
                     textColor:
@@ -188,7 +189,7 @@ class _BankStatementDocCard extends StatelessWidget {
                   child: AppCommonButtonContainer(
                     height: 50.h,
                     onPressed: onDownload,
-                    text: "Download",
+                    text: AppLocalizations.of(context).bankStatementDownload,
                     borderRadius: BorderRadius.circular(16.r),
                     backgroundColor:
                         hasDocument
@@ -264,12 +265,12 @@ class _BankStatementDocCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Upload Bank Statement",
+                      AppLocalizations.of(context).bankStatementUpload,
                       style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                     ),
                     8.verticalSpace,
                     Text(
-                      "PDF, JPEG or PNG only",
+                      AppLocalizations.of(context).bankStatementFileFormats,
                       style: AppTextStyleSU.regular14(AppColors.primaryText),
                     ),
                   ],
@@ -351,10 +352,10 @@ class _BankStatementDocCard extends StatelessWidget {
       builder: (dialogContext) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
+          title: AppLocalizations.of(context).bankStatementDeleteTitle,
           subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+              AppLocalizations.of(context).bankStatementDeleteSubtitle,
+          btn2Text: AppLocalizations.of(context).bankStatementReplace,
           btn2Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             Navigator.pop(context); // Close the bank statement dialog
@@ -363,7 +364,7 @@ class _BankStatementDocCard extends StatelessWidget {
               bankStatement,
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).bankStatementDelete,
           btn1Click: () {
             Navigator.pop(dialogContext); // Close delete dialog
             // context.read<DocumentsCubit>().deleteBankStatement(

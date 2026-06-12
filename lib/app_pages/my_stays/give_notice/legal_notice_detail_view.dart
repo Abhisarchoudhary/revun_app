@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
@@ -57,12 +58,12 @@ class _LegalNoticeDetailViewState extends State<LegalNoticeDetailView> {
                 text: TextSpan(
                   style: AppTextStyleSU.regular14(AppColors.primaryText),
                   children: [
-                    TextSpan(text: "Click "),
+                    TextSpan(text: AppLocalizations.of(context).legalNoticeClickPrefix),
                     TextSpan(
-                      text: "Send Reminder",
+                      text: AppLocalizations.of(context).legalNoticeSendReminderEmphasis,
                       style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                     ),
-                    TextSpan(text: " to remind all parties to sign."),
+                    TextSpan(text: AppLocalizations.of(context).legalNoticeRemindAllParties),
                   ],
                 ),
               ),
@@ -91,7 +92,7 @@ class _LegalNoticeDetailViewState extends State<LegalNoticeDetailView> {
                       ),
                       12.horizontalSpace,
                       Text(
-                        "Send reminder",
+                        AppLocalizations.of(context).legalNoticeSendReminder,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),

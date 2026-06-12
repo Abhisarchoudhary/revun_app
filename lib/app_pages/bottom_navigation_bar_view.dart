@@ -23,6 +23,7 @@ import 'package:revun/common_widget/tour_starting_soon_popup.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
+import 'package:revun/services/push_notification_service.dart';
 import 'package:revun/utils/constants.dart';
 import 'package:revun/utils/navigation.dart';
 
@@ -75,6 +76,7 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
     pagesList.addAll(_getPages());
     context.read<AuthCubit>().getMeData();
     context.read<ChatCubit>().initializeChat(context);
+    _registerForPushNotifications();
     super.initState();
 
     if (widget.onPageLoadDialog != null) {
@@ -88,6 +90,16 @@ class _BottomNavigationBarViewState extends State<BottomNavigationBarView> {
       _checkUpcomingTours();
       _showAgreementBanner();
     });
+  }
+
+  /// Ask for notification permission + FCM token once the user is logged in.
+  /// The backend registration call is left as a TODO inside the service until
+  /// the device-register API is available.
+  void _registerForPushNotifications() {
+    if (token == null) {
+      return;
+    }
+    PushNotificationService.requestPermissionAndGetToken();
   }
 
   List<Widget> _getPages() {

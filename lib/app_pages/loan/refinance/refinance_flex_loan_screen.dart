@@ -6,6 +6,7 @@ import 'package:revun/app_pages/loan/refinance/refinance_success_screen.dart';
 import 'package:revun/app_pages/loan/refinance/widgets/swipe_to_refinance.dart';
 import 'package:revun/app_pages/loan/widgets/stop_marker_track_shape.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -90,7 +91,7 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          'Refinance Flex loan',
+          AppLocalizations.of(context).loanRefinanceFlexLoanTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -103,25 +104,27 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Refinance',
+                    AppLocalizations.of(context).loanRefinanceHeading,
                     style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   ),
                   10.verticalSpace,
                   Text(
-                    'By refinancing, you can adjust your loan terms to better '
-                    'fit your needs, and installments will be recalculated '
-                    'accordingly.',
+                    AppLocalizations.of(context).loanRefinanceDescription,
                     style: AppTextStyleSU.regular14(AppColors.subTextColor)
                         .copyWith(height: 1.4),
                   ),
                   20.verticalSpace,
                   _sliderRow(),
                   20.verticalSpace,
-                  _freqRow(LoanFrequency.weekly, 'Weekly', _weeklyInstallment),
+                  _freqRow(
+                    LoanFrequency.weekly,
+                    AppLocalizations.of(context).loanRefinanceFrequencyWeekly,
+                    _weeklyInstallment,
+                  ),
                   18.verticalSpace,
                   _freqRow(
                     LoanFrequency.biWeekly,
-                    'Bi-weekly',
+                    AppLocalizations.of(context).loanRefinanceFrequencyBiWeekly,
                     _biWeeklyInstallment,
                   ),
                   20.verticalSpace,
@@ -256,19 +259,28 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'You current loan details',
+            AppLocalizations.of(context).loanRefinanceCurrentLoanDetailsTitle,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
           ),
           14.verticalSpace,
-          _summaryRow('Loan amount', _money(s.loanAmount)),
           _summaryRow(
-            'Repaid',
+            AppLocalizations.of(context).loanRefinanceLoanAmountLabel,
+            _money(s.loanAmount),
+          ),
+          _summaryRow(
+            AppLocalizations.of(context).loanRefinanceRepaidLabel,
             '${_money(s.repaid)}  (${s.repaidPct.toStringAsFixed(0)}%)',
           ),
-          _summaryRow('Weekly installment', _money(s.weeklyInstallment)),
-          _summaryRow('Installments paid', '${s.installmentsPaid}'),
           _summaryRow(
-            'Credit score',
+            AppLocalizations.of(context).loanRefinanceWeeklyInstallmentLabel,
+            _money(s.weeklyInstallment),
+          ),
+          _summaryRow(
+            AppLocalizations.of(context).loanRefinanceInstallmentsPaidLabel,
+            '${s.installmentsPaid}',
+          ),
+          _summaryRow(
+            AppLocalizations.of(context).loanRefinanceCreditScoreLabel,
             '${s.creditScore}',
             trailing: Padding(
               padding: EdgeInsets.only(left: 8.w),
@@ -319,11 +331,10 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
 
   Widget _importantInfoCard() {
     final bullets = [
-      'Refinance can be done once in a month.',
-      'Eligibility for the loan amount increase in refinancing depends on '
-          'your Punctuality Score.',
-      'Flexible payment schedules available to match your pay frequency',
-      'Early repayment accepted with no penalties',
+      AppLocalizations.of(context).loanRefinanceInfoOncePerMonth,
+      AppLocalizations.of(context).loanRefinanceInfoEligibilityPunctuality,
+      AppLocalizations.of(context).loanRefinanceInfoFlexibleSchedules,
+      AppLocalizations.of(context).loanRefinanceInfoEarlyRepayment,
     ];
     return Container(
       padding: EdgeInsets.all(16.w),
@@ -336,7 +347,7 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Important information',
+            AppLocalizations.of(context).loanRefinanceImportantInfoTitle,
             style: AppTextStyleSU.semiBold18(AppColors.primaryText),
           ),
           14.verticalSpace,
@@ -398,9 +409,11 @@ class _RefinanceFlexLoanScreenState extends State<RefinanceFlexLoanScreen> {
               style: AppTextStyleSU.regular14(AppColors.primaryText)
                   .copyWith(height: 1.4),
               children: [
-                const TextSpan(text: "I've read and agree to RYPM's "),
                 TextSpan(
-                  text: 'Terms & Conditions',
+                  text: AppLocalizations.of(context).loanRefinanceTermsAgreePrefix,
+                ),
+                TextSpan(
+                  text: AppLocalizations.of(context).loanRefinanceTermsAndConditions,
                   style: AppTextStyleSU.regular14(AppColors.newPrimaryColor)
                       .copyWith(decoration: TextDecoration.underline),
                 ),

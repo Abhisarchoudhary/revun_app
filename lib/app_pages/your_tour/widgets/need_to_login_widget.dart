@@ -14,7 +14,7 @@ class NeedToLoginWidget extends StatelessWidget {
           SvgIcon(assetPath: ImagePath.logoIcon, height: 110.h),
           24.verticalSpace,
           Text(
-            "Log in to Revun",
+            AppLocalizations.of(context).tourLoginToRevunTitle,
             style: AppTextStyleSU.semiBold18(AppColors.textBlackColor),
           ),
           16.verticalSpace,
@@ -22,7 +22,7 @@ class NeedToLoginWidget extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 74.w),
             child: Text(
               description ??
-                  "You need to be logged in to see your scheduled tours and consultations.",
+                  AppLocalizations.of(context).tourLoginRequiredDescription,
               textAlign: TextAlign.center,
               style: AppTextStyleSU.regular14(
                 AppColors.lightText,
@@ -37,7 +37,7 @@ class NeedToLoginWidget extends StatelessWidget {
               onPressed: () {
                 NavigationService.navigateTo(AppRoutes.loginView);
               },
-              text: "Log in to continue",
+              text: AppLocalizations.of(context).tourLoginToContinueButton,
               borderRadius: BorderRadius.circular(16.r),
             ),
           ),
@@ -50,9 +50,11 @@ class NeedToLoginWidget extends StatelessWidget {
                 textHeight: 20 / 14,
               ),
               children: [
-                const TextSpan(text: "Don't have an account? "),
                 TextSpan(
-                  text: "Sign up",
+                  text: AppLocalizations.of(context).tourNoAccountPrompt,
+                ),
+                TextSpan(
+                  text: AppLocalizations.of(context).tourSignUpLink,
                   style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
                   recognizer:
                       TapGestureRecognizer()

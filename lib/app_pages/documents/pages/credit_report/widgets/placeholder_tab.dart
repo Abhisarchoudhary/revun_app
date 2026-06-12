@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -15,7 +16,7 @@ class PlaceholderTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Text(
-        '$title\nComing Soon',
+        '$title\n${AppLocalizations.of(context).creditReportComingSoon}',
         textAlign: TextAlign.center,
         style: AppTextStyleSU.regular16(AppColors.textSecondary),
       ),

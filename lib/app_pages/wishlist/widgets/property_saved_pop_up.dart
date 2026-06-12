@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/all_wishlist_model.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -81,7 +82,9 @@ class PropertySavedPopUp extends StatelessWidget {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: "Property saved to",
+                              text: AppLocalizations.of(
+                                context,
+                              ).wishlistPropertySavedTo,
                               style: AppTextStyleSU.regular16(
                                 AppColors.textWhiteColor,
                                 textHeight: 1.25,
@@ -103,7 +106,7 @@ class PropertySavedPopUp extends StatelessWidget {
                           AppColors.textWhiteColor,
                         ),
                         padding: EdgeInsets.symmetric(vertical: 12.h),
-                        text: "View",
+                        text: AppLocalizations.of(context).wishlistView,
                         onPressed: () {
                           onPressedView?.call();
                         },

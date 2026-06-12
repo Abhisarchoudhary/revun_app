@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/custom_dialogs.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -42,7 +43,7 @@ class _LikedListPageState extends State<LikedListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: "Liked list"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).likedListTitle),
       body: _likedProfiles.isEmpty ? _buildEmptyState() : _buildLikedList(),
     );
   }
@@ -114,7 +115,7 @@ class _LikedListPageState extends State<LikedListPage> {
                   Icon(Icons.clear, color: AppColors.primaryColor, size: 24.w),
                   10.horizontalSpace,
                   Text(
-                    "Dislike",
+                    AppLocalizations.of(context).likedListDislike,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
                   ),
                 ],
@@ -135,7 +136,7 @@ class _LikedListPageState extends State<LikedListPage> {
     // Show success message
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text("Removed from liked list"),
+        content: Text(AppLocalizations.of(context).likedListRemovedFromList),
         backgroundColor: AppColors.primaryColor,
         duration: Duration(seconds: 2),
       ),
@@ -149,7 +150,7 @@ class _LikedListPageState extends State<LikedListPage> {
         children: [
           16.verticalSpace,
           Text(
-            "No liked list yet to show",
+            AppLocalizations.of(context).likedListEmpty,
             style: AppTextStyleSU.regular14(AppColors.lightWhiteTextColor),
           ),
         ],

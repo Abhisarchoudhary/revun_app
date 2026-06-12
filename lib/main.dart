@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/app_locales.dart';
+import 'package:revun/l10n/cubit/locale_cubit.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart';
 import 'package:revun/app_pages/add_event/cubit/add_event_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
@@ -37,6 +40,8 @@ import 'package:revun/common_widget/voice_search_button.dart';
 import 'package:revun/config/preferences_manager.dart';
 import 'package:revun/firebase_options.dart';
 import 'package:revun/routes/app_pages.dart';
+import 'package:revun/services/branch_service.dart';
+import 'package:revun/services/push_notification_service.dart';
 import 'package:revun/services/secure_storage_service.dart';
 import 'package:revun/theme/app_theme.dart';
 import 'package:revun/utils/constants.dart';
@@ -132,6 +137,14 @@ Future<void> main() async {
       }
 
       auth = FirebaseAuth.instanceFor(app: app);
+
+      // 🔔 Register FCM channels + foreground/background/tap listeners.
+      // Token + permission are requested on the home screen after login.
+      await PushNotificationService.init();
+
+      // 🔗 Branch.io: init SDK + listen for property deep links.
+      await BranchService.init();
+      BranchService.listenDeepLinks();
 
       PreferencesManager.init().then((value) {
         // PreferencesManager.clear();
@@ -288,6 +301,7 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider<IncomingCallCubit>(create: (_) => IncomingCallCubit()),
           BlocProvider<ChatCubit>(create: (_) => ChatCubit()),
+          BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
         ],
         child: ScreenUtilInit(
           // designSize: const Size(360, 690),
@@ -304,16 +318,26 @@ class MyApp extends StatelessWidget {
                 data: StreamChatConfigurationData(),
                 child: StreamChatTheme(
                   data: StreamChatThemeData(),
-                  child: MaterialApp(
-                    useInheritedMediaQuery: true,
-                    title: 'Revun',
-                    theme: appThemeData,
-                    debugShowCheckedModeBanner: false,
-                    onGenerateRoute: AppPages.generateRoute,
-                    initialRoute: AppRoutes.initialRoute,
-                    navigatorKey: NavigationService.navigatorKey,
-                    navigatorObservers: [NavigationService.routeObserver],
-                    // defaultTransition: Transition.fade,
+                  child: BlocBuilder<LocaleCubit, Locale>(
+                    builder: (context, locale) {
+                      return MaterialApp(
+                        useInheritedMediaQuery: true,
+                        title: 'Revun',
+                        theme: appThemeData,
+                        debugShowCheckedModeBanner: false,
+                        onGenerateRoute: AppPages.generateRoute,
+                        initialRoute: AppRoutes.initialRoute,
+                        navigatorKey: NavigationService.navigatorKey,
+                        navigatorObservers: [NavigationService.routeObserver],
+                        // Localization: active locale comes from LocaleCubit so
+                        // the whole app rebuilds when the language changes.
+                        locale: locale,
+                        supportedLocales: AppLocales.supportedLocales,
+                        localizationsDelegates:
+                            AppLocalizations.localizationsDelegates,
+                        // defaultTransition: Transition.fade,
+                      );
+                    },
                   ),
                 ),
               ),

@@ -11,6 +11,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart';
@@ -76,7 +77,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Property Status"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).propertyStatusTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Form(
@@ -90,12 +93,14 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                     children: [
                       8.verticalSpace,
                       Text(
-                        "Who is occupyings?",
+                        AppLocalizations.of(context).propertyStatusWhoOccupies,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       12.verticalSpace,
                       Text(
-                        "Select an occupant type",
+                        AppLocalizations.of(
+                          context,
+                        ).propertyStatusSelectOccupantType,
                         style: AppTextStyleSU.regular14(AppColors.lightText),
                       ),
                       4.verticalSpace,
@@ -130,7 +135,7 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                               focusedErrorBorder: border,
                             ),
                             hint: Text(
-                              'Select',
+                              AppLocalizations.of(context).propertyStatusSelect,
                               style: AppTextStyleSU.regular16(
                                 AppColors.lightText,
                               ),
@@ -190,12 +195,16 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                       ),
                       24.verticalSpace,
                       Text(
-                        "How much notice to occupants?",
+                        AppLocalizations.of(
+                          context,
+                        ).propertyStatusHowMuchNotice,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       12.verticalSpace,
                       Text(
-                        "Select notice period for occupants before tours",
+                        AppLocalizations.of(
+                          context,
+                        ).propertyStatusSelectNoticePeriod,
                         style: AppTextStyleSU.regular14(AppColors.lightText),
                       ),
                       4.verticalSpace,
@@ -230,7 +239,7 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                               focusedErrorBorder: border,
                             ),
                             hint: Text(
-                              'Select',
+                              AppLocalizations.of(context).propertyStatusSelect,
                               style: AppTextStyleSU.regular16(
                                 AppColors.lightText,
                               ),
@@ -300,7 +309,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "Tenant name",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).propertyStatusTenantName,
                                     style: AppTextStyleSU.semiBold18(
                                       AppColors.primaryText,
                                     ),
@@ -313,7 +324,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                     onSubmitted: (p0) {
                                       lastNameFocusNode.requestFocus();
                                     },
-                                    labelText: "Enter First name Here",
+                                    labelText: AppLocalizations.of(
+                                      context,
+                                    ).propertyStatusEnterFirstName,
                                     labelTextSize: 14.sp,
                                     onChanged: (value) {
                                       context
@@ -342,7 +355,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                     textInputAction: TextInputAction.next,
                                     onSubmitted: (_) =>
                                         phoneFocusNode.requestFocus(),
-                                    labelText: "Enter last name Here",
+                                    labelText: AppLocalizations.of(
+                                      context,
+                                    ).propertyStatusEnterLastName,
                                     labelTextSize: 14.sp,
                                     onChanged: (value) {
                                       context
@@ -357,14 +372,18 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                         ),
                         24.verticalSpace,
                         Text(
-                          "Mobile number",
+                          AppLocalizations.of(
+                            context,
+                          ).propertyStatusMobileNumber,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.primaryText,
                           ),
                         ),
                         12.verticalSpace,
                         Text(
-                          "Enter phone number here",
+                          AppLocalizations.of(
+                            context,
+                          ).propertyStatusEnterPhoneNumber,
                           style: AppTextStyleSU.regular14(AppColors.lightText),
                         ),
                         4.verticalSpace,
@@ -410,7 +429,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                                     .tenantPhoneNumberChanged(phone);
                               },
                               decoration: InputDecoration(
-                                hintText: 'Phone Number',
+                                hintText: AppLocalizations.of(
+                                  context,
+                                ).propertyStatusPhoneNumberHint,
                                 hintStyle: AppTextStyleSU.regular14(
                                   AppColors.lightText,
                                 ),
@@ -431,7 +452,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                         ),
                         24.verticalSpace,
                         Text(
-                          "Email address",
+                          AppLocalizations.of(
+                            context,
+                          ).propertyStatusEmailAddress,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.primaryText,
                           ),
@@ -441,7 +464,9 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                           controller: emailController,
                           focusNode: emailFocusNode,
                           textInputAction: TextInputAction.done,
-                          labelText: "Enter email address here",
+                          labelText: AppLocalizations.of(
+                            context,
+                          ).propertyStatusEnterEmailAddress,
                           labelTextSize: 14.sp,
                           keyboardType: TextInputType.emailAddress,
                           onChanged: (value) {
@@ -463,7 +488,7 @@ class _PropertyStatusDetailsPageState extends State<PropertyStatusDetailsPage> {
                       child: Column(
                         children: [
                           AppCommonButtonContainer(
-                            text: "Save",
+                            text: AppLocalizations.of(context).save,
                             isDisabled:
                                 state.propertyStatusData?.selectedOccupantType ==
                                     null ||

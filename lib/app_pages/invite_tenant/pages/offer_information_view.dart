@@ -19,6 +19,7 @@ import 'package:revun/app_pages/my_stays/view/tenant_profile_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
 import 'package:revun/extensions/screen_dimensions.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/offer/offer.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/routes/app_pages.dart';
@@ -80,7 +81,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Lease Information"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).offerInfoLeaseInformation,
+      ),
       extendBody: widget.buttonshow == true,
       bottomNavigationBar: widget.buttonshow == true ? _buildActionBar() : null,
       body: Column(
@@ -111,9 +114,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           padding: const EdgeInsets.only(top: 8.0),
                           child: Text(
                             [
-                              'Information',
-                              'Documents',
-                              'People & Pets',
+                              AppLocalizations.of(context).offerInfoTabInformation,
+                              AppLocalizations.of(context).offerInfoTabDocuments,
+                              AppLocalizations.of(context).offerInfoTabPeoplePets,
                             ][index],
                             style:
                                 _tabController.index == index
@@ -157,7 +160,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                     children: [
                       32.verticalSpace,
                       Text(
-                        "Lease Summery",
+                        AppLocalizations.of(context).offerInfoLeaseSummary,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -167,7 +170,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Monthly rent",
+                                AppLocalizations.of(context).offerInfoMonthlyRent,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -185,7 +188,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Additional prepaid rent",
+                                AppLocalizations.of(
+                                  context,
+                                ).offerInfoAdditionalPrepaidRent,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -203,7 +208,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Lease no.",
+                                AppLocalizations.of(context).offerInfoLeaseNo,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -221,13 +226,15 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Monthly rent due",
+                                AppLocalizations.of(
+                                  context,
+                                ).offerInfoMonthlyRentDue,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
                               ),
                               Text(
-                                "On the 1st",
+                                AppLocalizations.of(context).offerInfoOnThe1st,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                 ),
@@ -239,7 +246,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Move-In-date",
+                                AppLocalizations.of(context).offerInfoMoveInDate,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -257,7 +264,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Lease end date",
+                                AppLocalizations.of(
+                                  context,
+                                ).offerInfoLeaseEndDate,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
@@ -275,13 +284,17 @@ class _OfferInformationViewState extends State<OfferInformationView>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Renewable terms",
+                                AppLocalizations.of(
+                                  context,
+                                ).offerInfoRenewableTerms,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.subTextColor,
                                 ),
                               ),
                               Text(
-                                "Month to month",
+                                AppLocalizations.of(
+                                  context,
+                                ).offerInfoMonthToMonth,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryText,
                                 ),
@@ -292,7 +305,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       ),
                       32.verticalSpace,
                       Text(
-                        "Deposits & Pre-payments",
+                        AppLocalizations.of(
+                          context,
+                        ).offerInfoDepositsPrepayments,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -300,7 +315,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Last months rent",
+                            AppLocalizations.of(context).offerInfoLastMonthsRent,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -318,7 +333,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Key Deposit",
+                            AppLocalizations.of(context).offerInfoKeyDeposit,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -336,7 +351,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Pre-payment of rent",
+                            AppLocalizations.of(
+                              context,
+                            ).offerInfoPrepaymentOfRent,
                             style: AppTextStyleSU.regular16(
                               AppColors.subTextColor,
                             ),
@@ -351,7 +368,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       ),
                       24.verticalSpace,
                       Text(
-                        "Parking and Storage",
+                        AppLocalizations.of(context).offerInfoParkingAndStorage,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -373,7 +390,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                 16.horizontalSpace,
                                 Expanded(
                                   child: Text(
-                                    "Parking",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).offerInfoParking,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.primaryText,
                                     ),
@@ -398,7 +417,9 @@ class _OfferInformationViewState extends State<OfferInformationView>
                                 16.horizontalSpace,
                                 Expanded(
                                   child: Text(
-                                    "Storage/locker",
+                                    AppLocalizations.of(
+                                      context,
+                                    ).offerInfoStorageLocker,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.primaryText,
                                     ),
@@ -418,7 +439,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       32.verticalSpace,
 
                       Text(
-                        "Included Utilities",
+                        AppLocalizations.of(context).offerInfoIncludedUtilities,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
@@ -428,37 +449,37 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           children: [
                             _buildUtilityRow(
                               "assets/my_stays/electricity.png",
-                              'Electricity',
+                              AppLocalizations.of(context).offerInfoElectricity,
                               85,
                               'Toronto hydro',
                             ),
                             _buildUtilityRow(
                               "assets/my_stays/water.png",
-                              'Water',
+                              AppLocalizations.of(context).offerInfoWater,
                               50,
                               'City of Toronto',
                             ),
                             _buildUtilityRow(
                               "assets/my_stays/gas.png",
-                              'Gas',
+                              AppLocalizations.of(context).offerInfoGas,
                               60,
                               'Enbridge',
                             ),
                             _buildUtilityRow(
                               "assets/my_stays/hotwater.png",
-                              'Hot water tank',
+                              AppLocalizations.of(context).offerInfoHotWaterTank,
                               80,
                               'Reliance',
                             ),
                             _buildUtilityRow(
                               "assets/my_stays/wifi.png",
-                              'Internet',
+                              AppLocalizations.of(context).offerInfoInternet,
                               100,
                               'Rogers',
                             ),
                             _buildUtilityRow(
                               "assets/my_stays/tv.png",
-                              'Cable TV',
+                              AppLocalizations.of(context).offerInfoCableTv,
                               00,
                               'Rogers',
                             ),
@@ -468,12 +489,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                       32.verticalSpace,
 
                       Text(
-                        "Contingencies",
+                        AppLocalizations.of(context).offerInfoContingencies,
                         style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                       ),
                       24.verticalSpace,
                       Text(
-                        "Blinds must be installed in all rooms, and the property should be professionally cleaned.",
+                        AppLocalizations.of(context).offerInfoContingenciesDesc,
                         style: AppTextStyleSU.regular16(
                           AppColors.subTextColor,
                         ).copyWith(height: 1.3),
@@ -498,7 +519,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Tenants",
+                              AppLocalizations.of(context).offerInfoTenants,
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryText,
                               ),
@@ -653,7 +674,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Occupants",
+                              AppLocalizations.of(context).offerInfoOccupants,
                               style: AppTextStyleSU.semiBold20(
                                 AppColors.primaryText,
                               ),
@@ -755,7 +776,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
 
                         32.verticalSpace,
                         Text(
-                          "Pets",
+                          AppLocalizations.of(context).offerInfoPets,
                           style: AppTextStyleSU.semiBold20(
                             AppColors.primaryText,
                           ),
@@ -845,7 +866,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Lease Documents",
+          AppLocalizations.of(context).offerInfoLeaseDocuments,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         24.verticalSpace,
@@ -856,7 +877,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
 <path d="M9.33594 19.9974H14.6693M9.33594 14.6641H20.0026M19.3359 2.66406H10.0026C10.0026 4.5494 10.0026 5.49206 10.5893 6.0774C11.1733 6.66406 12.1159 6.66406 14.0026 6.66406H15.3359C17.2213 6.66406 18.1639 6.66406 18.7493 6.0774C19.3359 5.49206 19.3359 4.5494 19.3359 2.66406ZM20.9853 28.8681L18.6693 29.3307L19.1319 27.0147C19.2253 26.5441 19.4573 26.1134 19.7973 25.7747L25.2173 20.3534C25.33 20.2405 25.4638 20.151 25.6112 20.0899C25.7585 20.0288 25.9164 19.9973 26.0759 19.9973C26.2354 19.9973 26.3934 20.0288 26.5407 20.0899C26.6881 20.151 26.8219 20.2405 26.9346 20.3534L27.6466 21.0654C27.7595 21.1781 27.849 21.3119 27.9101 21.4593C27.9712 21.6066 28.0027 21.7646 28.0027 21.9241C28.0027 22.0836 27.9712 22.2415 27.9101 22.3889C27.849 22.5362 27.7595 22.67 27.6466 22.7827L22.2266 28.2027C21.8887 28.5437 21.4563 28.7754 20.9853 28.8681Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 '''),
-          title: "Lease Agreements",
+          title: AppLocalizations.of(context).offerInfoLeaseAgreements,
           onTap: () {
             Navigator.push(
               context,
@@ -875,7 +896,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
 <path d="M8.18917 22.3549L9.90346 24.0692C10.1286 24.2943 10.3958 24.4729 10.69 24.5947C10.9841 24.7166 11.2994 24.7793 11.6177 24.7793C11.9361 24.7793 12.2514 24.7166 12.5455 24.5947C12.8396 24.4729 13.1069 24.2943 13.332 24.0692C13.5572 23.8441 13.7357 23.5768 13.8576 23.2827C13.9794 22.9885 14.0421 22.6733 14.0421 22.3549C14.0421 22.0365 13.9794 21.7213 13.8576 21.4271C13.7357 21.133 13.5572 20.8657 13.332 20.6406L10.6715 17.9801C9.81435 17.1227 8.65178 16.6409 7.43946 16.6406H1.33203" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 '''),
-          title: "Tenant Insurance",
+          title: AppLocalizations.of(context).offerInfoTenantInsurance,
           showRequired: true,
           onTap: () {
             Navigator.push(
@@ -888,7 +909,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.electricityIcon),
-          title: "Electricity",
+          title: AppLocalizations.of(context).offerInfoElectricity,
           showRequired: true,
           onTap:
               () => Navigator.push(
@@ -898,7 +919,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitWaterIcon),
-          title: "Water",
+          title: AppLocalizations.of(context).offerInfoWater,
           showRequired: true,
           onTap:
               () => Navigator.push(
@@ -908,7 +929,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitGasIcon),
-          title: "Gas",
+          title: AppLocalizations.of(context).offerInfoGas,
           showRequired: true,
           onTap:
               () => Navigator.push(
@@ -918,7 +939,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
-          title: "Hot Water Tank",
+          title: AppLocalizations.of(context).offerInfoHotWaterTank,
           showRequired: true,
           onTap:
               () => Navigator.push(
@@ -936,7 +957,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Lease Documents",
+          AppLocalizations.of(context).offerInfoLeaseDocuments,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         24.verticalSpace,
@@ -947,7 +968,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
 <path d="M9.33594 19.9974H14.6693M9.33594 14.6641H20.0026M19.3359 2.66406H10.0026C10.0026 4.5494 10.0026 5.49206 10.5893 6.0774C11.1733 6.66406 12.1159 6.66406 14.0026 6.66406H15.3359C17.2213 6.66406 18.1639 6.66406 18.7493 6.0774C19.3359 5.49206 19.3359 4.5494 19.3359 2.66406ZM20.9853 28.8681L18.6693 29.3307L19.1319 27.0147C19.2253 26.5441 19.4573 26.1134 19.7973 25.7747L25.2173 20.3534C25.33 20.2405 25.4638 20.151 25.6112 20.0899C25.7585 20.0288 25.9164 19.9973 26.0759 19.9973C26.2354 19.9973 26.3934 20.0288 26.5407 20.0899C26.6881 20.151 26.8219 20.2405 26.9346 20.3534L27.6466 21.0654C27.7595 21.1781 27.849 21.3119 27.9101 21.4593C27.9712 21.6066 28.0027 21.7646 28.0027 21.9241C28.0027 22.0836 27.9712 22.2415 27.9101 22.3889C27.849 22.5362 27.7595 22.67 27.6466 22.7827L22.2266 28.2027C21.8887 28.5437 21.4563 28.7754 20.9853 28.8681Z" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 '''),
-          title: "Lease Agreements",
+          title: AppLocalizations.of(context).offerInfoLeaseAgreements,
           onTap: () {
             Navigator.push(
               context,
@@ -965,7 +986,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
             width: 32.w,
             height: 32.h,
           ),
-          title: "Legal Notices",
+          title: AppLocalizations.of(context).offerInfoLegalNotices,
           onTap: () {
             Navigator.push(
               context,
@@ -980,7 +1001,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
 <path d="M8.18917 22.3549L9.90346 24.0692C10.1286 24.2943 10.3958 24.4729 10.69 24.5947C10.9841 24.7166 11.2994 24.7793 11.6177 24.7793C11.9361 24.7793 12.2514 24.7166 12.5455 24.5947C12.8396 24.4729 13.1069 24.2943 13.332 24.0692C13.5572 23.8441 13.7357 23.5768 13.8576 23.2827C13.9794 22.9885 14.0421 22.6733 14.0421 22.3549C14.0421 22.0365 13.9794 21.7213 13.8576 21.4271C13.7357 21.133 13.5572 20.8657 13.332 20.6406L10.6715 17.9801C9.81435 17.1227 8.65178 16.6409 7.43946 16.6406H1.33203" stroke="#001D3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 '''),
-          title: "Tenant Insurance",
+          title: AppLocalizations.of(context).offerInfoTenantInsurance,
           showRequired: false,
           onTap: () {
             Navigator.push(
@@ -993,22 +1014,22 @@ class _OfferInformationViewState extends State<OfferInformationView>
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.electricityIcon),
-          title: "Electricity",
+          title: AppLocalizations.of(context).offerInfoElectricity,
           onTap: () {},
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitWaterIcon),
-          title: "Water",
+          title: AppLocalizations.of(context).offerInfoWater,
           onTap: () {},
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitGasIcon),
-          title: "Gas",
+          title: AppLocalizations.of(context).offerInfoGas,
           onTap: () {},
         ),
         _buildLeaseDocRow(
           icon: SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
-          title: "Hot Water Tank",
+          title: AppLocalizations.of(context).offerInfoHotWaterTank,
           onTap: () {},
         ),
       ],
@@ -1039,7 +1060,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
               ),
               if (showRequired) ...[
                 Text(
-                  "Required",
+                  AppLocalizations.of(context).offerInfoRequired,
                   style: AppTextStyleSU.regular12(
                     AppColors.errorTextColor,
                   ).copyWith(fontStyle: FontStyle.italic),
@@ -1060,7 +1081,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Lease documents",
+          AppLocalizations.of(context).offerInfoLeaseDocuments,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         32.verticalSpace,
@@ -1083,7 +1104,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
 '''),
               12.horizontalSpace,
               Text(
-                "Lease Agreements",
+                AppLocalizations.of(context).offerInfoLeaseAgreements,
                 style: AppTextStyleSU.regular18(AppColors.primaryText),
               ),
               Spacer(),
@@ -1115,12 +1136,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
 '''),
                     12.horizontalSpace,
                     Text(
-                      "Lease Agreement",
+                      AppLocalizations.of(context).offerInfoLeaseAgreement,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     Spacer(),
                     Text(
-                      "Required",
+                      AppLocalizations.of(context).offerInfoRequired,
                       style: AppTextStyleSU.regular12(AppColors.errorTextColor),
                     ),
                     8.horizontalSpace,
@@ -1148,12 +1169,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
 '''),
                     12.horizontalSpace,
                     Text(
-                      "Tenant Insurance",
+                      AppLocalizations.of(context).offerInfoTenantInsurance,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     Spacer(),
                     Text(
-                      "Required",
+                      AppLocalizations.of(context).offerInfoRequired,
                       style: AppTextStyleSU.regular12(AppColors.errorTextColor),
                     ),
                     8.horizontalSpace,
@@ -1166,7 +1187,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text("This will be working after Integration"),
+                      content: Text(
+                        AppLocalizations.of(
+                          context,
+                        ).offerInfoWorkingAfterIntegration,
+                      ),
                     ),
                   );
                 },
@@ -1175,12 +1200,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                     SvgPicture.asset(ImagePath.electricityIcon),
                     12.horizontalSpace,
                     Text(
-                      "Electricity",
+                      AppLocalizations.of(context).offerInfoElectricity,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     Spacer(),
                     Text(
-                      "Required",
+                      AppLocalizations.of(context).offerInfoRequired,
                       style: AppTextStyleSU.regular12(AppColors.errorTextColor),
                     ),
                     8.horizontalSpace,
@@ -1193,7 +1218,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text("This will be working after Integration"),
+                      content: Text(
+                        AppLocalizations.of(
+                          context,
+                        ).offerInfoWorkingAfterIntegration,
+                      ),
                     ),
                   );
                 },
@@ -1202,12 +1231,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                     SvgPicture.asset(ImagePath.unitWaterIcon),
                     12.horizontalSpace,
                     Text(
-                      "Water",
+                      AppLocalizations.of(context).offerInfoWater,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     Spacer(),
                     Text(
-                      "Required",
+                      AppLocalizations.of(context).offerInfoRequired,
                       style: AppTextStyleSU.regular12(AppColors.errorTextColor),
                     ),
                     8.horizontalSpace,
@@ -1220,7 +1249,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text("This will be working after Integration"),
+                      content: Text(
+                        AppLocalizations.of(
+                          context,
+                        ).offerInfoWorkingAfterIntegration,
+                      ),
                     ),
                   );
                 },
@@ -1229,12 +1262,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                     SvgPicture.asset(ImagePath.unitGasIcon),
                     12.horizontalSpace,
                     Text(
-                      "Gas",
+                      AppLocalizations.of(context).offerInfoGas,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     Spacer(),
                     Text(
-                      "Required",
+                      AppLocalizations.of(context).offerInfoRequired,
                       style: AppTextStyleSU.regular12(AppColors.errorTextColor),
                     ),
                     8.horizontalSpace,
@@ -1247,7 +1280,11 @@ class _OfferInformationViewState extends State<OfferInformationView>
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text("This will be working after Integration"),
+                      content: Text(
+                        AppLocalizations.of(
+                          context,
+                        ).offerInfoWorkingAfterIntegration,
+                      ),
                     ),
                   );
                 },
@@ -1256,12 +1293,12 @@ class _OfferInformationViewState extends State<OfferInformationView>
                     SvgPicture.asset(ImagePath.unitHotWaterTankIcon),
                     12.horizontalSpace,
                     Text(
-                      "Hot water tank",
+                      AppLocalizations.of(context).offerInfoHotWaterTank,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                     Spacer(),
                     Text(
-                      "Required",
+                      AppLocalizations.of(context).offerInfoRequired,
                       style: AppTextStyleSU.regular12(AppColors.errorTextColor),
                     ),
                     8.horizontalSpace,
@@ -1273,7 +1310,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
           ),
         42.verticalSpace,
         Text(
-          "Tenant Documents",
+          AppLocalizations.of(context).offerInfoTenantDocuments,
           style: AppTextStyleSU.semiBold20(AppColors.primaryText),
         ),
         12.verticalSpace,
@@ -1284,16 +1321,17 @@ class _OfferInformationViewState extends State<OfferInformationView>
             ).copyWith(letterSpacing: 0.32, height: 22 / 16),
             children: [
               TextSpan(
-                text:
-                    "Each tenant must upload their required documents for review. ",
+                text: AppLocalizations.of(context).offerInfoUploadDocsReview,
               ),
               TextSpan(
-                text: "Tap Notify ",
+                text: AppLocalizations.of(context).offerInfoTapNotify,
                 style: AppTextStyleSU.semiBold16(
                   AppColors.subTextColor,
                 ).copyWith(letterSpacing: 0.32, height: 22 / 16),
               ),
-              TextSpan(text: "to send a reminder."),
+              TextSpan(
+                text: AppLocalizations.of(context).offerInfoToSendReminder,
+              ),
             ],
           ),
         ),
@@ -1435,7 +1473,7 @@ class _OfferInformationViewState extends State<OfferInformationView>
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          "Decline",
+                          AppLocalizations.of(context).offerInfoDecline,
                           style: AppTextStyleSU.semiBold18(
                             AppColors.textWhiteColor,
                           ),

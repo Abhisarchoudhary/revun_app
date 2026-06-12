@@ -13,6 +13,7 @@ import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/payment_view.dart';
 import 'package:revun/app_pages/schedule_tour/schedule_tour_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -72,7 +73,7 @@ class ReviewEventView extends StatelessWidget {
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
             titleWidget: Text(
-              "Schedule",
+              AppLocalizations.of(context).orderKeysScheduleTitle,
               style: AppTextStyleSU.semiBold16(_primary),
             ),
           ),
@@ -94,11 +95,13 @@ class ReviewEventView extends StatelessWidget {
                           ),
                           children: [
                             TextSpan(
-                              text: "Review & Confirm Your ",
+                              text: AppLocalizations.of(
+                                context,
+                              ).orderKeysReviewConfirmYour,
                               style: TextStyle(color: _primary),
                             ),
                             TextSpan(
-                              text: "Event",
+                              text: AppLocalizations.of(context).orderKeysEvent,
                               style: TextStyle(color: _blue),
                             ),
                           ],
@@ -111,7 +114,7 @@ class ReviewEventView extends StatelessWidget {
 <path d="M9.00038 9C10.8643 9 12.3754 7.48896 12.3754 5.625C12.3754 3.76104 10.8643 2.25 9.00038 2.25C7.13642 2.25 5.62538 3.76104 5.62538 5.625C5.62538 7.48896 7.13642 9 9.00038 9Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                        "In-Person Work Order",
+                        AppLocalizations.of(context).orderKeysInPersonWorkOrder,
                       ),
                       6.verticalSpace,
                       _iconRow(
@@ -143,7 +146,7 @@ class ReviewEventView extends StatelessWidget {
                       _keysImage(),
                       20.verticalSpace,
                       Text(
-                        "Location Details:",
+                        AppLocalizations.of(context).orderKeysLocationDetails,
                         style: AppTextStyleSU.semiBold18(_primary),
                       ),
                       10.verticalSpace,
@@ -160,7 +163,9 @@ class ReviewEventView extends StatelessWidget {
                           8.horizontalSpace,
                           Expanded(
                             child: Text(
-                              "1241-123 Main Street,\nNiagara falls, Ontario, Canada",
+                              AppLocalizations.of(
+                                context,
+                              ).orderKeysSampleAddress,
                               style: AppTextStyleSU.regular16(
                                 _primary,
                               ).copyWith(height: 22 / 16),
@@ -170,7 +175,7 @@ class ReviewEventView extends StatelessWidget {
                       ),
                       20.verticalSpace,
                       Text(
-                        "Meeting With:",
+                        AppLocalizations.of(context).orderKeysMeetingWith,
                         style: AppTextStyleSU.semiBold18(_primary),
                       ),
                       10.verticalSpace,
@@ -208,7 +213,7 @@ class ReviewEventView extends StatelessWidget {
                               ),
                               4.verticalSpace,
                               Text(
-                                "Plumber",
+                                AppLocalizations.of(context).orderKeysPlumber,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.subTextColor,
                                 ),
@@ -344,7 +349,7 @@ class ReviewEventView extends StatelessWidget {
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Text(
-              "Confirm Event",
+              AppLocalizations.of(context).orderKeysConfirmEvent,
               style: AppTextStyleSU.semiBold18(Colors.white),
             ),
           ),

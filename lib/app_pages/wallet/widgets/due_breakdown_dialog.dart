@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -90,7 +91,7 @@ class DueBreakdownDialog extends StatelessWidget {
                 36.verticalSpace,
                 AppCommonButton(
                   width: double.infinity,
-                  text: 'Close',
+                  text: AppLocalizations.of(context).close,
                   backgroundColor: Colors.transparent,
                   borderColor: Colors.transparent,
                   fontStyle: AppTextStyleSU.regular16(AppColors.primaryColor),

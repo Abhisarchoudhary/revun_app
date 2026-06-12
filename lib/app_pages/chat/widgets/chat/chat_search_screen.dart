@@ -10,6 +10,7 @@ import 'package:revun/app_pages/chat/model/call_log_entry.dart';
 import 'package:revun/app_pages/chat/model/contact_model.dart';
 import 'package:revun/app_pages/chat/utils.dart';
 import 'package:revun/app_pages/chat/widgets/contacts/contact_list_screen.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
@@ -95,7 +96,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
         onChanged: _onSearchChanged,
         style: AppTextStyleSU.regular14(AppColors.primaryText),
         decoration: InputDecoration(
-          hintText: 'Search',
+          hintText: AppLocalizations.of(context).search,
           hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
           prefixIcon: Icon(
             Icons.search,
@@ -184,20 +185,32 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            _buildFilterChip('All', ChatSearchFilter.all, state.filter),
-            SizedBox(width: 8.w),
-            _buildFilterChip('Calls', ChatSearchFilter.calls, state.filter),
-            SizedBox(width: 8.w),
-            _buildFilterChip('Chats', ChatSearchFilter.chats, state.filter),
+            _buildFilterChip(
+              AppLocalizations.of(context).chatSearchFilterAll,
+              ChatSearchFilter.all,
+              state.filter,
+            ),
             SizedBox(width: 8.w),
             _buildFilterChip(
-              'Contacts',
+              AppLocalizations.of(context).chatSearchFilterCalls,
+              ChatSearchFilter.calls,
+              state.filter,
+            ),
+            SizedBox(width: 8.w),
+            _buildFilterChip(
+              AppLocalizations.of(context).chatSearchFilterChats,
+              ChatSearchFilter.chats,
+              state.filter,
+            ),
+            SizedBox(width: 8.w),
+            _buildFilterChip(
+              AppLocalizations.of(context).chatSearchFilterContacts,
               ChatSearchFilter.contacts,
               state.filter,
             ),
             SizedBox(width: 8.w),
             _buildFilterChip(
-              'Transcripts',
+              AppLocalizations.of(context).chatSearchFilterTranscripts,
               ChatSearchFilter.transcripts,
               state.filter,
             ),
@@ -254,7 +267,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     if (state.status == ChatSearchStatus.error) {
       return Center(
         child: Text(
-          'Something went wrong',
+          AppLocalizations.of(context).somethingWentWrong,
           style: AppTextStyleSU.regular14(AppColors.secondaryText),
         ),
       );
@@ -263,7 +276,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     if (!state.hasResults) {
       return Center(
         child: Text(
-          'No results found',
+          AppLocalizations.of(context).chatSearchNoResults,
           style: AppTextStyleSU.regular14(AppColors.secondaryText),
         ),
       );
@@ -315,7 +328,9 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
         text: TextSpan(
           style: AppTextStyleSU.regular14(AppColors.secondaryText),
           children: [
-            const TextSpan(text: 'Search results for '),
+            TextSpan(
+              text: AppLocalizations.of(context).chatSearchResultsFor,
+            ),
             TextSpan(
               text: '"${state.query}"',
               style: AppTextStyleSU.semiBold14(AppColors.primaryText),
@@ -356,7 +371,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
           Icon(Icons.search, size: 64.sp, color: AppColors.lightText),
           SizedBox(height: 16.h),
           Text(
-            'Search for chats, contacts, and more',
+            AppLocalizations.of(context).chatSearchEmptyHint,
             style: AppTextStyleSU.regular14(AppColors.secondaryText),
           ),
         ],
@@ -394,7 +409,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Load more',
+              AppLocalizations.of(context).chatSearchLoadMore,
               style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
             ),
           ],
@@ -417,7 +432,10 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(title: 'Calls', count: total),
+        _buildSectionHeader(
+          title: AppLocalizations.of(context).chatSearchFilterCalls,
+          count: total,
+        ),
         ...state.callResults.take(visible).map((call) => _buildCallTile(call)),
         if (showLoadMore)
           _buildLoadMoreButton(
@@ -431,7 +449,8 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
 
   Widget _buildCallTile(CallLogEntry call) {
     final otherUser = call.otherParticipant;
-    final name = otherUser?.name ?? 'Unknown';
+    final name =
+        otherUser?.name ?? AppLocalizations.of(context).chatSearchUnknown;
     final imageUrl = otherUser?.image;
     final initials = getInitials(name);
     final isMissed = call.isMissed || call.isRejected;
@@ -489,11 +508,12 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
   }
 
   String _callStatusText(CallLogEntry call) {
-    if (call.isMissed) return 'Missed call';
-    if (call.isRejected) return 'Declined';
-    if (call.isOngoing) return 'Ongoing';
-    if (call.isVideo) return 'Video call';
-    return 'Voice call';
+    final l10n = AppLocalizations.of(context);
+    if (call.isMissed) return l10n.chatSearchMissedCall;
+    if (call.isRejected) return l10n.chatSearchDeclined;
+    if (call.isOngoing) return l10n.chatSearchOngoing;
+    if (call.isVideo) return l10n.chatSearchVideoCall;
+    return l10n.chatSearchVoiceCall;
   }
 
   // ─── Chats section ────────────────────────────────────────────────────
@@ -510,7 +530,10 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(title: 'Chats', count: total),
+        _buildSectionHeader(
+          title: AppLocalizations.of(context).chatSearchFilterChats,
+          count: total,
+        ),
         ...state.chatResults
             .take(visible)
             .map((channel) => _buildChatTile(channel)),
@@ -537,7 +560,8 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     final avatarUrl = _getChannelAvatarUrl(channel, otherMembers);
     final initials = getInitials(displayName);
     final lastMessage = channelState?.lastMessage;
-    final lastMessageText = lastMessage?.text ?? 'No messages yet';
+    final lastMessageText =
+        lastMessage?.text ?? AppLocalizations.of(context).chatSearchNoMessages;
 
     return InkWell(
       onTap: () => _navigateToChannel(channel),
@@ -596,7 +620,10 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(title: 'Contacts', count: total),
+        _buildSectionHeader(
+          title: AppLocalizations.of(context).chatSearchFilterContacts,
+          count: total,
+        ),
         ...state.contactResults
             .take(visible)
             .map((contact) => _buildContactTile(contact)),
@@ -655,7 +682,10 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(title: 'Transcripts', count: total),
+        _buildSectionHeader(
+          title: AppLocalizations.of(context).chatSearchFilterTranscripts,
+          count: total,
+        ),
         ...state.transcriptResults
             .take(visible)
             .map((response) => _buildTranscriptTile(response)),
@@ -795,7 +825,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
     if (diff == 0) {
       return DateFormat('h:mm a').format(dateTime);
     } else if (diff == 1) {
-      return 'Yesterday';
+      return AppLocalizations.of(context).chatSearchYesterday;
     } else if (diff < 7) {
       return DateFormat('EEEE').format(dateTime);
     } else {
@@ -804,19 +834,20 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
   }
 
   String _getChannelDisplayName(Channel channel, List<Member> otherMembers) {
+    final l10n = AppLocalizations.of(context);
     final channelName = channel.extraData['name'] as String?;
     if (channelName != null && channelName.isNotEmpty) return channelName;
 
     if (otherMembers.length == 1) {
       final user = otherMembers.first.user;
-      return user?.name ?? user?.id ?? 'Unknown';
+      return user?.name ?? user?.id ?? l10n.chatSearchUnknown;
     }
 
     if (otherMembers.isNotEmpty) {
       final names =
           otherMembers
               .take(2)
-              .map((m) => m.user?.name ?? m.user?.id ?? 'Unknown')
+              .map((m) => m.user?.name ?? m.user?.id ?? l10n.chatSearchUnknown)
               .toList();
       if (otherMembers.length > 2) {
         return '${names.join(', ')}, & +${otherMembers.length - 2}';
@@ -824,7 +855,7 @@ class _ChatSearchScreenState extends State<ChatSearchScreen> {
       return names.join(', ');
     }
 
-    return 'Unknown Chat';
+    return l10n.chatSearchUnknownChat;
   }
 
   String? _getChannelAvatarUrl(Channel channel, List<Member> otherMembers) {

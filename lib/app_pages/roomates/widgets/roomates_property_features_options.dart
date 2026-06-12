@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_cubit.dart';
 import 'package:revun/app_pages/roomates/cubit/roommate_profile_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -119,7 +120,9 @@ class RoomatesFeatureCategoryWidget extends StatelessWidget {
                         );
                   },
                   child: Text(
-                    showAll ? "Show Less" : "Show More",
+                    showAll
+                        ? AppLocalizations.of(context).roommateShowLess
+                        : AppLocalizations.of(context).roommateShowMore,
                     style: AppTextStyleSU.bold14(AppColors.primaryColor),
                   ),
                 ),

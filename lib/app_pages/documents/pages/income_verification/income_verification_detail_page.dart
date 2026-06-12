@@ -18,6 +18,7 @@ import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/common_widget/custom_confirmation_dialog.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -42,9 +43,12 @@ class IncomeVerificationDetailPageView extends StatelessWidget {
       context: context,
       builder:
           (context) => CustomConfirmDialog(
-            title: "Replace This Item?",
-            description: "Are you sure you want to replace this item?",
-            confirmText: "Replace",
+            title: AppLocalizations.of(context).incomeVerificationReplaceTitle,
+            description:
+                AppLocalizations.of(
+                  context,
+                ).incomeVerificationReplaceDescription,
+            confirmText: AppLocalizations.of(context).incomeVerificationReplace,
             confirmTextColor: AppColors.primaryColor,
             onConfirm: () {
               Navigator.pop(context);
@@ -55,7 +59,7 @@ class IncomeVerificationDetailPageView extends StatelessWidget {
                     incomeVerification,
                   );
             },
-            cancelText: "Cancel",
+            cancelText: AppLocalizations.of(context).cancel,
             onCancel: () => Navigator.pop(context),
           ),
     );
@@ -78,7 +82,7 @@ class IncomeVerificationDetailPageView extends StatelessWidget {
         ),
         centerTitle: true,
         title: Text(
-          "Income Verification Letter",
+          AppLocalizations.of(context).incomeVerificationLetterTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -182,7 +186,7 @@ class _IncomeVerificationSection extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Replace",
+                          AppLocalizations.of(context).incomeVerificationReplace,
                           style: AppTextStyleSU.regular18(
                             AppColors.primaryColor,
                           ),
@@ -243,7 +247,9 @@ class _IncomeVerificationSection extends StatelessWidget {
                 // Upload or scan text
                 Center(
                   child: Text(
-                    "Upload or scan verification letter",
+                    AppLocalizations.of(
+                      context,
+                    ).incomeVerificationUploadOrScan,
                     style: AppTextStyleSU.semiBold16(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
@@ -254,7 +260,7 @@ class _IncomeVerificationSection extends StatelessWidget {
                 // PDF, JPEG or PNG only text
                 Center(
                   child: Text(
-                    "PDF, JPEG or PNG only",
+                    AppLocalizations.of(context).incomeVerificationFileFormats,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                     textAlign: TextAlign.center,
                   ),
@@ -293,7 +299,7 @@ class _IncomeVerificationSection extends StatelessWidget {
                         ),
                         8.horizontalSpace,
                         Text(
-                          "Replace",
+                          AppLocalizations.of(context).incomeVerificationReplace,
                           style: AppTextStyleSU.regular18(AppColors.lightText),
                         ),
                       ],
@@ -325,7 +331,7 @@ class _IncomeVerificationSection extends StatelessWidget {
                       ),
                       12.horizontalSpace,
                       Text(
-                        "Upload",
+                        AppLocalizations.of(context).incomeVerificationUpload,
                         style: AppTextStyleSU.semiBold18(
                           AppColors.newPrimaryColor,
                         ),
@@ -606,10 +612,10 @@ class _DownloadIncomeVerificationButtonState
         log('📄 Sharing PDF document...');
         await Share.shareXFiles([
           XFile(filePath),
-        ], text: 'Income Verification Document');
+        ], text: AppLocalizations.of(context).incomeVerificationDocumentShareText);
         log('✅ PDF shared successfully');
         ShowAppMessage.showToast(
-          "PDF shared successfully",
+          AppLocalizations.of(context).incomeVerificationPdfShared,
           type: ToastType.success,
         );
       } else {
@@ -619,13 +625,13 @@ class _DownloadIncomeVerificationButtonState
         if (saved) {
           log('✅ Image saved successfully');
           ShowAppMessage.showToast(
-            "Image saved to Photos",
+            AppLocalizations.of(context).incomeVerificationImageSaved,
             type: ToastType.success,
           );
         } else {
           log('❌ Failed to save image (returned false)');
           ShowAppMessage.showToast(
-            "Failed to save image",
+            AppLocalizations.of(context).incomeVerificationImageSaveFailed,
             type: ToastType.error,
           );
         }
@@ -722,7 +728,7 @@ class _DownloadIncomeVerificationButtonState
             ),
             12.horizontalSpace,
             Text(
-              "Download",
+              AppLocalizations.of(context).incomeVerificationDownload,
               style: AppTextStyleSU.semiBold18(AppColors.primaryText),
             ),
           ],

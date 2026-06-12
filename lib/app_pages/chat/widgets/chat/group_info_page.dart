@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -188,7 +189,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
         children: [
           _buildActionButton(
             icon: ImagePath.callIcon,
-            label: 'Call',
+            label: AppLocalizations.of(context).groupInfoCall,
             onTap: () {
               // TODO: Start group call
             },
@@ -196,7 +197,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
           SizedBox(width: 24.w),
           _buildActionButton(
             icon: ImagePath.calendar15,
-            label: 'Schedule',
+            label: AppLocalizations.of(context).groupInfoSchedule,
             onTap: () {
               // TODO: Schedule
             },
@@ -204,7 +205,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
           SizedBox(width: 24.w),
           _buildActionButton(
             icon: ImagePath.searchIcon,
-            label: 'Search',
+            label: AppLocalizations.of(context).search,
             onTap: () {
               // TODO: Search in group
             },
@@ -243,14 +244,14 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
       children: [
         _buildMenuItem(
           icon: ImagePath.document,
-          label: 'Documents & media',
+          label: AppLocalizations.of(context).groupInfoDocumentsMedia,
           onTap: () {
             // TODO: Navigate to documents & media
           },
         ),
         _buildMenuItem(
           icon: ImagePath.starOutLineIcon,
-          label: 'Starred messages',
+          label: AppLocalizations.of(context).groupInfoStarredMessages,
           onTap: () {
             // TODO: Navigate to starred messages
           },
@@ -258,14 +259,14 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
         SizedBox(height: 8.h),
         _buildMenuItem(
           icon: ImagePath.bellRinging,
-          label: 'Sounds and notifications',
+          label: AppLocalizations.of(context).groupInfoSoundsNotifications,
           onTap: () {
             // TODO: Navigate to notification settings
           },
         ),
         _buildToggleMenuItem(
           icon: Icons.translate,
-          label: 'Translate chat',
+          label: AppLocalizations.of(context).groupInfoTranslateChat,
           value: channel.extraData['translate'] == true,
           onChanged: (value) {
             // TODO: Toggle translate
@@ -341,7 +342,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
           child: Row(
             children: [
               Text(
-                'Members',
+                AppLocalizations.of(context).groupInfoMembers,
                 style: AppTextStyleSU.semiBold16(AppColors.primaryText),
               ),
               const Spacer(),
@@ -355,7 +356,9 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
         ...allMembers.map((member) {
           final isCurrentUser = member.userId == currentUser?.id;
           final isOwner = channel.createdBy?.id == currentUser?.id;
-          final name = member.user?.name ?? member.userId ?? 'Unknown';
+          final name = member.user?.name ??
+              member.userId ??
+              AppLocalizations.of(context).groupInfoUnknown;
           final image = member.user?.image;
           final initials = getInitials(name);
 
@@ -383,13 +386,15 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
                   child: Row(
                     children: [
                       Text(
-                        isCurrentUser ? 'You' : name,
+                        isCurrentUser
+                            ? AppLocalizations.of(context).groupInfoYou
+                            : name,
                         style: AppTextStyleSU.regular16(AppColors.primaryText),
                       ),
                       if (isOwner) ...[
                         SizedBox(width: 8.w),
                         Text(
-                          '(Admin)',
+                          AppLocalizations.of(context).groupInfoAdmin,
                           style: AppTextStyleSU.regular14(
                             AppColors.secondaryText,
                           ),
@@ -426,7 +431,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
                 ),
                 SizedBox(width: 12.w),
                 Text(
-                  'Add members',
+                  AppLocalizations.of(context).groupInfoAddMembers,
                   style: AppTextStyleSU.regular16(AppColors.primaryColor),
                 ),
               ],
@@ -442,14 +447,14 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
       children: [
         _buildIconAction(
           icon: Icons.logout,
-          label: 'Export chat',
+          label: AppLocalizations.of(context).groupInfoExportChat,
           onTap: () {
             // TODO: Export chat
           },
         ),
         _buildIconAction(
           svgPath: ImagePath.delete,
-          label: 'Delete chat',
+          label: AppLocalizations.of(context).groupInfoDeleteChat,
           onTap: () => _handleDeleteChat(),
         ),
       ],
@@ -500,7 +505,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Text(
-                  'Report group',
+                  AppLocalizations.of(context).groupInfoReportGroup,
                   style: AppTextStyleSU.medium16(AppColors.errorColor),
                   textAlign: TextAlign.center,
                 ),
@@ -513,7 +518,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: Text(
-                  'Exit group',
+                  AppLocalizations.of(context).groupInfoExitGroup,
                   style: AppTextStyleSU.medium16(AppColors.primaryColor),
                   textAlign: TextAlign.center,
                 ),
@@ -536,12 +541,16 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
     try {
       await channel.hide(clearHistory: true);
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Chat deleted');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).groupInfoChatDeleted,
+        );
         Navigator.pop(context);
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to delete chat');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).groupInfoFailedDeleteChat,
+        );
       }
     }
   }
@@ -554,17 +563,17 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
       context: context,
       builder:
           (ctx) => AlertDialog(
-            title: const Text('Exit Group'),
-            content: const Text('Are you sure you want to exit this group?'),
+            title: Text(AppLocalizations.of(ctx).groupInfoExitGroupTitle),
+            content: Text(AppLocalizations.of(ctx).groupInfoExitGroupConfirm),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(ctx).cancel),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
-                  'Exit',
+                  AppLocalizations.of(ctx).groupInfoExit,
                   style: TextStyle(color: AppColors.errorColor),
                 ),
               ),
@@ -577,12 +586,16 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
     try {
       await channel.removeMembers([currentUser.id]);
       if (mounted) {
-        Fluttertoast.showToast(msg: 'You left the group');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).groupInfoLeftGroup,
+        );
         Navigator.pop(context);
       }
     } catch (e) {
       if (mounted) {
-        Fluttertoast.showToast(msg: 'Failed to exit group');
+        Fluttertoast.showToast(
+          msg: AppLocalizations.of(context).groupInfoFailedExitGroup,
+        );
       }
     }
   }
@@ -597,7 +610,10 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
       final names =
           otherMembers
               .take(2)
-              .map((m) => m.user?.name ?? m.user?.id ?? 'Unknown')
+              .map((m) =>
+                  m.user?.name ??
+                  m.user?.id ??
+                  AppLocalizations.of(context).groupInfoUnknown)
               .toList();
 
       if (otherMembers.length > 2) {
@@ -606,7 +622,7 @@ class _GroupInfoPageState extends State<GroupInfoPage> {
       return names.join(', ');
     }
 
-    return 'Group';
+    return AppLocalizations.of(context).groupInfoGroup;
   }
 
   String? _getAvatarUrl(Channel channel, List<Member> otherMembers) {

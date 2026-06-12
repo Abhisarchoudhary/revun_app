@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_cubit.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/raise_ticket/cubit/support_ticket_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -44,7 +45,9 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Support Request'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).ticketDetailAppBarTitle,
+      ),
       body: BlocConsumer<SupportTicketCubit, SupportTicketState>(
         listener: (context, state) {
           if (state.errorMessage != null && state.errorMessage!.isNotEmpty) {
@@ -62,18 +65,20 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
           if (ticket == null) {
             return Center(
               child: Text(
-                'Ticket not found',
+                AppLocalizations.of(context).ticketDetailNotFound,
                 style: AppTextStyleSU.regular16(AppColors.subTextColor),
               ),
             );
           }
 
-          final title = ticket.description ?? 'No description';
+          final title =
+              ticket.description ??
+              AppLocalizations.of(context).ticketDetailNoDescription;
           final shortTitle =
               title.length > 50 ? '${title.substring(0, 50)}...' : title;
           final statusLabel =
               ticket.status == 'pending' || ticket.status == 'in_progress'
-                  ? 'Waiting for the support team\'s reply'
+                  ? AppLocalizations.of(context).ticketDetailWaitingForReply
                   : ticket.statusDisplay;
 
           return ListView(
@@ -98,9 +103,9 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                   text: TextSpan(
                     style: AppTextStyleSU.regular14(AppColors.subTextColor2),
                     children: [
-                      const TextSpan(
-                        text: 'Status: ',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                      TextSpan(
+                        text: AppLocalizations.of(context).ticketDetailStatusLabel,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       TextSpan(text: statusLabel),
                     ],
@@ -136,7 +141,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                             ),
                           ),
                           child: Text(
-                            'Cancel ticket',
+                            AppLocalizations.of(context).ticketDetailCancelTicket,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                             ).copyWith(
@@ -172,7 +177,9 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                             ),
                           ),
                           child: Text(
-                            'Mark as resolved',
+                            AppLocalizations.of(
+                              context,
+                            ).ticketDetailMarkAsResolved,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                             ).copyWith(
@@ -200,8 +207,10 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'You',
-                          style: AppTextStyleSU.semiBold14(AppColors.primaryColor),
+                          AppLocalizations.of(context).ticketDetailYou,
+                          style: AppTextStyleSU.semiBold14(
+                            AppColors.primaryColor,
+                          ),
                         ),
                         Text(
                           '${ticket.replyCount ?? 0}',
@@ -236,8 +245,10 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                     if (ticket.imageUrls.isNotEmpty) ...[
                       16.verticalSpace,
                       Text(
-                        'Attachments',
-                        style: AppTextStyleSU.semiBold14(AppColors.subTextColor2),
+                        AppLocalizations.of(context).ticketDetailAttachments,
+                        style: AppTextStyleSU.semiBold14(
+                          AppColors.subTextColor2,
+                        ),
                       ),
                       16.verticalSpace,
                       Wrap(

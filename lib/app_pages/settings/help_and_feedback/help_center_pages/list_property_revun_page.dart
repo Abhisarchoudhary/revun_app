@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -11,76 +12,75 @@ class ListPropertyRevunPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqs),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildBreadcrumb(
-              "Help center > Property Management > ",
-              "How do I list a new property on Revun?",
+              AppLocalizations.of(context).listPropertyBreadcrumbPrefix,
+              AppLocalizations.of(context).listPropertyTitle,
             ),
             const SizedBox(height: 20),
             Text(
-              "How do I list a new property on Revun?",
+              AppLocalizations.of(context).listPropertyTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             const SizedBox(height: 28),
             Text(
-              "Steps",
+              AppLocalizations.of(context).listPropertySteps,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Tap the "),
+            _buildNumberedStep(1, [
+              TextSpan(text: AppLocalizations.of(context).listPropertyStep1Prefix),
               TextSpan(
-                text: "Profile",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).listPropertyProfile,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " icon in the bottom navigation bar."),
+              TextSpan(text: AppLocalizations.of(context).listPropertyStep1Suffix),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Tap on "),
+            _buildNumberedStep(2, [
+              TextSpan(text: AppLocalizations.of(context).listPropertyStep2Prefix),
               TextSpan(
-                text: "List a property",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).listPropertyListAProperty,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: "."),
+              TextSpan(text: AppLocalizations.of(context).listPropertyStep2Suffix),
             ]),
-            _buildNumberedStep(3, const [
+            _buildNumberedStep(3, [
               TextSpan(
-                  text:
-                      "Follow easy steps: Select type of property, add location, add basic information of your property, and select a listing option."),
+                  text: AppLocalizations.of(context).listPropertyStep3),
             ]),
-            _buildNumberedStep(4, const [
-              TextSpan(text: "Tap "),
+            _buildNumberedStep(4, [
+              TextSpan(text: AppLocalizations.of(context).listPropertyStep4Prefix),
               TextSpan(
-                text: "Save",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).save,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " to save your property."),
+              TextSpan(text: AppLocalizations.of(context).listPropertyStep4Suffix),
             ]),
             const SizedBox(height: 20),
             Text(
-              "It generally takes around 5 days to verify the property and onboard.",
+              AppLocalizations.of(context).listPropertyVerifyNote,
               style: AppTextStyleSU.regular16(AppColors.primaryText)
                   .copyWith(height: 1.4),
             ),
             const SizedBox(height: 24),
-            _buildActionLink("Go to My profile"),
+            _buildActionLink(AppLocalizations.of(context).listPropertyGoToMyProfile),
             const SizedBox(height: 40),
             Text(
-              "Related topics",
+              AppLocalizations.of(context).listPropertyRelatedTopics,
               style: AppTextStyleSU.semiBold16(AppColors.subTextColor2)
                   .copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 16),
-            _buildRelatedLink("What are the property listing options?"),
+            _buildRelatedLink(AppLocalizations.of(context).listPropertyRelatedListingOptions),
             const SizedBox(height: 12),
-            _buildRelatedLink("How do I change my phone number?"),
+            _buildRelatedLink(AppLocalizations.of(context).listPropertyRelatedChangePhone),
             const SizedBox(height: 12),
-            _buildRelatedLink("What type of password is considered strong?"),
+            _buildRelatedLink(AppLocalizations.of(context).listPropertyRelatedStrongPassword),
             const SizedBox(height: 40),
             _buildFooterSupport(context),
             const SizedBox(height: 30),
@@ -170,7 +170,7 @@ class ListPropertyRevunPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -184,7 +184,7 @@ class ListPropertyRevunPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -206,7 +206,7 @@ class ListPropertyRevunPage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpRaiseATicket,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor)
                   .copyWith(fontSize: 16),
             ),

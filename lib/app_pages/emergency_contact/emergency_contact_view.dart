@@ -8,6 +8,7 @@ import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart
 import 'package:revun/app_pages/personal_information/personal_information_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -261,7 +262,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
-        title: "Emergency Contact",
+        title: AppLocalizations.of(context).emergencyContactTitle,
 
         // actions: [
         //   TextButton(
@@ -323,7 +324,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                           children: [
                             20.verticalSpace,
                             Text(
-                              "Relationship",
+                              AppLocalizations.of(context).emergencyContactRelationship,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
@@ -369,7 +370,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                             ? state.relationship
                                             : null,
                                     hint: Text(
-                                      'Select',
+                                      AppLocalizations.of(context).emergencyContactSelectHint,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -415,7 +416,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                             .toList(),
                                     validator: (value) {
                                       if (value == null) {
-                                        return 'Please select relationship.';
+                                        return AppLocalizations.of(context).emergencyContactSelectRelationshipError;
                                       }
                                       return null;
                                     },
@@ -461,7 +462,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                       state.firstName?.isEmpty == true),
                               controller: firstnameController,
                               focusNode: firstnameFocusNode,
-                              labelText: "First name",
+                              labelText: AppLocalizations.of(context).emergencyContactFirstName,
                               labelTextSize: 16.sp,
                               textInputAction: TextInputAction.next,
                               onSubmitted: (_) {
@@ -484,7 +485,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                       state.surname?.isEmpty == true),
                               controller: surnameController,
                               focusNode: surnameFocusNode,
-                              labelText: "Last name",
+                              labelText: AppLocalizations.of(context).emergencyContactLastName,
                               labelTextSize: 16.sp,
                               textInputAction: TextInputAction.next,
                               onSubmitted: (_) {
@@ -522,7 +523,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                               },
                               labelWidget: RichText(
                                 text: TextSpan(
-                                  text: "Email",
+                                  text: AppLocalizations.of(context).emergencyContactEmail,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.subTextColor2,
                                   ),
@@ -543,7 +544,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                 ),
                                 children: [
                                   TextSpan(
-                                    text: 'Phone number',
+                                    text: AppLocalizations.of(context).emergencyContactPhoneNumber,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
@@ -601,7 +602,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                       isButtonEnabled: isTenDigits && isValid,
                                       showError:
                                           isTenDigits && !isValid
-                                              ? 'Invalid mobile number. Try Again!'
+                                              ? AppLocalizations.of(context).emergencyContactInvalidMobileNumber
                                               : null,
                                     );
                               },
@@ -628,7 +629,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                             24.verticalSpace,
 
                             Text(
-                              "Time known",
+                              AppLocalizations.of(context).emergencyContactTimeKnown,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                               ),
@@ -674,7 +675,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                             ? state.timeKnown
                                             : null,
                                     hint: Text(
-                                      'Select',
+                                      AppLocalizations.of(context).emergencyContactSelectHint,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.lightText,
                                       ),
@@ -780,7 +781,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
                                 state.isLoading
                                     ? LoadingIndicator()
                                     : Text(
-                                      'Save',
+                                      AppLocalizations.of(context).emergencyContactSave,
                                       style: AppTextStyleSU.semiBold18(
                                         context
                                                 .read<EmergencyContactCubit>()

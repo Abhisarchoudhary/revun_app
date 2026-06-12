@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/wallet/request_funds/models/request_fund_payload.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/wallet/request_funds/widgets/flex_loan_promo_card.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -116,7 +117,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            'Repay by',
+                            AppLocalizations.of(context).requestFundRepayBy,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
                             ),
@@ -139,7 +140,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            'Declined',
+                            AppLocalizations.of(context).requestFundDeclinedLabel,
                             style: AppTextStyleSU.regular16(
                               AppColors.secondaryText,
                             ),
@@ -194,7 +195,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
                         borderRadius: BorderRadius.circular(16.r),
                         child: Center(
                           child: Text(
-                            'Make payment',
+                            AppLocalizations.of(context).requestFundMakePayment,
                             style: AppTextStyleSU.semiBold16(
                               const Color(0xFFFB2C36),
                             ),
@@ -214,7 +215,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'Cancel payment',
+                          AppLocalizations.of(context).requestFundCancelPayment,
                           style: AppTextStyleSU.semiBold(
                             AppColors.textWhiteColor,
                             18,
@@ -239,7 +240,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
                     height: 32.h,
                     child: Center(
                       child: Text(
-                        'Repay',
+                        AppLocalizations.of(context).requestFundRepay,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.newPrimaryColor,
                         ),
@@ -272,14 +273,14 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
     final actions = <Widget>[];
     final viewBtn = Expanded(
       child: _CardButton(
-        label: 'View',
+        label: AppLocalizations.of(context).requestFundView,
         color: AppColors.newPrimaryColor,
         onTap: onView,
       ),
     );
     final cancelBtn = Expanded(
       child: _CardButton(
-        label: 'Cancel',
+        label: AppLocalizations.of(context).cancel,
         color: const Color(0xFFFB2C36),
         onTap: onCancel,
       ),
@@ -287,7 +288,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
     final declineBtn = Expanded(
       flex: 2,
       child: _CardButton(
-        label: 'Decline',
+        label: AppLocalizations.of(context).requestFundDecline,
         color: const Color(0xFFFB2C36),
         onTap: onDecline,
       ),
@@ -295,7 +296,7 @@ class _RequestFundMessageCardState extends State<RequestFundMessageCard> {
     final sendFundsBtn = Expanded(
       flex: 3,
       child: _CardButton(
-        label: 'Send funds',
+        label: AppLocalizations.of(context).requestFundSendFunds,
         bg: AppColors.newPrimaryColor,
         color: AppColors.textWhiteColor,
         onTap: onSendFunds,

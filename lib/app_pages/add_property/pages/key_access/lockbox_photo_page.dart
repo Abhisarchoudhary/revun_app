@@ -10,6 +10,7 @@ import 'package:revun/app_pages/add_property/pages/key_access/lockbox_camera_pag
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -34,7 +35,9 @@ class _LockboxPhotoPageState extends State<LockboxPhotoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Keys Provided"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyKeysProvided,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Column(
@@ -42,7 +45,7 @@ class _LockboxPhotoPageState extends State<LockboxPhotoPage> {
           children: [
             24.verticalSpace,
             Text(
-              "Upload your Lockbox photo here",
+              AppLocalizations.of(context).addPropertyUploadLockboxPhoto,
               style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             16.verticalSpace,
@@ -138,12 +141,12 @@ class _LockboxPhotoPageState extends State<LockboxPhotoPage> {
             ),
             32.verticalSpace,
             Text(
-              "Upload a zoomed out photo of Lockbox",
+              AppLocalizations.of(context).addPropertyUploadZoomedLockboxPhoto,
               style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
             ),
             12.verticalSpace,
             Text(
-              "The lockbox will be located on the front door, attached to the handle for easy access.",
+              AppLocalizations.of(context).addPropertyLockboxLocationHint,
               style: AppTextStyleSU.regular14(
                 AppColors.primaryColor,
                 textHeight: 1.2,
@@ -252,7 +255,7 @@ class _LockboxPhotoPageState extends State<LockboxPhotoPage> {
             BlocBuilder<AddPropertyCubit, AddPropertyState>(
               builder: (context, state) {
                 return AppCommonButtonContainer(
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   isDisabled:
                       state.keyAccessState?.lockboxZoomedPhotoURL == null ||
                       state.keyAccessState?.lockboxPhotoURL == null,

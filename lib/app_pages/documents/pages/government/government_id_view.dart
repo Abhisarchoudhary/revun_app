@@ -10,6 +10,7 @@ import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/government/id_preview_page_view.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -42,7 +43,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
             null) {
       return Scaffold(
         appBar: CommonAppbar(
-          title: "Government ID's",
+          title: AppLocalizations.of(context).documentsGovernmentIdsTitle,
           leading: InkWell(
             onTap: () {
               Navigator.pop(context);
@@ -66,7 +67,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
           child: Column(
             children: [
               Text(
-                "Required 2 government ID's",
+                AppLocalizations.of(context).documentsRequiredTwoGovernmentIds,
                 style: AppTextStyleSU.regular14(
                   AppColors.errorColor,
                 ).copyWith(fontStyle: FontStyle.italic),
@@ -103,7 +104,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                           ),
                           10.horizontalSpace,
                           Text(
-                            "Add government ID",
+                            AppLocalizations.of(context).documentsAddGovernmentId,
                             style: AppTextStyleSU.semiBold14(
                               AppColors.primaryText,
                             ),
@@ -122,7 +123,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    text: "Done",
+                    text: AppLocalizations.of(context).done,
                     fontStyle: AppTextStyleSU.semiBold18(
                       AppColors.textWhiteColor,
                     ),
@@ -139,7 +140,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
 
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Government ID",
+        title: AppLocalizations.of(context).documentsGovernmentIdTitle,
         leading: InkWell(
           onTap: () {
             Navigator.pop(context);
@@ -170,7 +171,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
             child: Row(
               children: [
                 Text(
-                  "Canadian ID",
+                  AppLocalizations.of(context).documentsCanadianId,
                   style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                 ),
                 8.horizontalSpace,
@@ -278,14 +279,16 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Upload ID",
+                                AppLocalizations.of(context).documentsUploadId,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.primaryText,
                                 ),
                               ),
                               8.verticalSpace,
                               Text(
-                                "PDF, JPEG or PNG only",
+                                AppLocalizations.of(
+                                  context,
+                                ).documentsPdfJpegPngOnly,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                 ),
@@ -306,7 +309,10 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                 scrollDirection: Axis.horizontal,
                 children: [
                   _CardView(
-                    title: "Government ID (Front side) -1",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).documentsGovernmentIdFrontOne,
                     fileImagePath:
                         context
                             .read<DocumentsCubit>()
@@ -316,7 +322,10 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                   ),
                   6.horizontalSpace,
                   _CardView(
-                    title: "Government ID (Back side) -2",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).documentsGovernmentIdBackTwo,
                     fileImagePath:
                         context
                             .read<DocumentsCubit>()
@@ -334,7 +343,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
             child: Row(
               children: [
                 Text(
-                  "Secondary ID",
+                  AppLocalizations.of(context).documentsSecondaryId,
                   style: AppTextStyleSU.semiBold14(AppColors.primaryText),
                 ),
                 8.horizontalSpace,
@@ -443,14 +452,16 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Upload ID",
+                                AppLocalizations.of(context).documentsUploadId,
                                 style: AppTextStyleSU.semiBold14(
                                   AppColors.primaryText,
                                 ),
                               ),
                               8.verticalSpace,
                               Text(
-                                "PDF, JPEG or PNG only",
+                                AppLocalizations.of(
+                                  context,
+                                ).documentsPdfJpegPngOnly,
                                 style: AppTextStyleSU.regular14(
                                   AppColors.primaryText,
                                 ),
@@ -471,7 +482,10 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                 scrollDirection: Axis.horizontal,
                 children: [
                   _CardView(
-                    title: "Government ID (Front side) -1",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).documentsGovernmentIdFrontOne,
                     fileImagePath:
                         context
                             .read<DocumentsCubit>()
@@ -481,7 +495,10 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                   ),
                   6.horizontalSpace,
                   _CardView(
-                    title: "Government ID (Back side) -1",
+                    title:
+                        AppLocalizations.of(
+                          context,
+                        ).documentsGovernmentIdBackOne,
                     fileImagePath:
                         context
                             .read<DocumentsCubit>()
@@ -498,14 +515,15 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: RichText(
               text: TextSpan(
-                text: 'Your info is handled according to our ',
+                text: AppLocalizations.of(context).documentsInfoHandledPrefix,
                 style: AppTextStyleSU.regular14(
                   AppColors.primaryText,
                   textHeight: 22 / 14,
                 ),
                 children: [
                   TextSpan(
-                    text: 'Privacy Policy.\n',
+                    text:
+                        '${AppLocalizations.of(context).documentsPrivacyPolicy}\n',
                     style: AppTextStyleSU.semiBold14(
                       AppColors.primaryColor,
                       isUnderline: true,
@@ -517,9 +535,12 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
                             // Implement navigation to Privacy Policy
                           },
                   ),
-                  TextSpan(text: 'learn more about '),
                   TextSpan(
-                    text: 'Identity Verification.',
+                    text: AppLocalizations.of(context).documentsLearnMoreAbout,
+                  ),
+                  TextSpan(
+                    text:
+                        AppLocalizations.of(context).documentsIdentityVerification,
                     style: AppTextStyleSU.semiBold14(
                       AppColors.primaryColor,
                       isUnderline: true,
@@ -549,7 +570,7 @@ class _GovernmentIdViewState extends State<GovernmentIdView> {
 
                 Navigator.pop(context);
               },
-              text: "Done",
+              text: AppLocalizations.of(context).done,
               borderRadius: BorderRadius.circular(16.r),
             ),
           ),
@@ -612,7 +633,10 @@ class _CardView extends StatelessWidget {
                           ),
                           8.horizontalSpace,
                           Text(
-                            title ?? "Government ID (front side)",
+                            title ??
+                                AppLocalizations.of(
+                                  context,
+                                ).documentsGovernmentIdFrontSide,
                             style: AppTextStyleSU.semiBold14(
                               AppColors.textWhiteColor,
                             ),

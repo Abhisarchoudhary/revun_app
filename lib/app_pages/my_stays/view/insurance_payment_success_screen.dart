@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -47,7 +48,7 @@ class _InsurancePaymentSuccessScreenState
               ),
               20.verticalSpace,
               Text(
-                "Payment\nSuccessful",
+                AppLocalizations.of(context).insurancePaymentSuccessTitle,
                 style: AppTextStyleSU.semiBold20(
                   const Color(0xFF5EA500),
                   textHeight: 26 / 20,
@@ -56,7 +57,7 @@ class _InsurancePaymentSuccessScreenState
               ),
               12.verticalSpace,
               Text(
-                "No further action is required from you.",
+                AppLocalizations.of(context).insurancePaymentSuccessNoAction,
                 style: AppTextStyleSU.regular16(
                   const Color(0xFF5EA500),
                   textHeight: 22 / 16,

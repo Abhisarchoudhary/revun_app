@@ -8,6 +8,7 @@ import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/app_pages/add_property/pages/included_furniture/included_furniture_page.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -36,7 +37,7 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Detailed info",
+        title: AppLocalizations.of(context).addPropertyBathroomDetailedInfo,
         onBackPressed: () {
           // Handle back press for en-suite bathroom page
           context.read<AddPropertyCubit>().bathroomBackPressed();
@@ -60,9 +61,15 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Tell us more in '),
                         TextSpan(
-                          text: 'detail',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomTellUsMorePrefix,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomTellUsMoreDetail,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF2972F5),
                             textHeight: 32 / 24,
@@ -95,7 +102,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         children: [
                           16.verticalSpace,
                           Text(
-                            "Bathroom",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyBathroomTitle,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                               textHeight: 24 / 18,
@@ -123,7 +132,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Shower/bath type",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomShowerBathType,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -148,7 +159,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Countertops",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomCountertops,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -173,7 +186,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Last renovated",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomLastRenovated,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -198,7 +213,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Windows",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomWindows,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -225,7 +242,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                           ),
                           12.horizontalSpace,
                           Text(
-                            "Window covering",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyBathroomWindowCovering,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryColor,
                               textHeight: 1.6,
@@ -251,7 +270,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                         ),
                         12.horizontalSpace,
                         Text(
-                          "Included furniture",
+                          AppLocalizations.of(
+                            context,
+                          ).addPropertyBathroomIncludedFurnitureLabel,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryColor,
                             textHeight: 1.6,
@@ -343,7 +364,9 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                                   ?.bathroomInfoState
                                   ?.lastRenovatedYear ==
                               null,
-                      text: widget.isEditMode ? "Save" : "Next",
+                      text: widget.isEditMode
+                          ? AppLocalizations.of(context).save
+                          : AppLocalizations.of(context).next,
                       onPressed: () {
                         context
                             .read<AddPropertyCubit>()
@@ -390,7 +413,7 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
       value: state.bedroomInfoState?.bathroomInfoState?.showerType,
       hint: Text(
         state.bedroomInfoState?.bathroomInfoState?.showerType?.displayName ??
-            "Select",
+            AppLocalizations.of(context).addPropertyBathroomSelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -454,7 +477,7 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
       value: state.bedroomInfoState?.bathroomInfoState?.counterTop,
       hint: Text(
         state.bedroomInfoState?.bathroomInfoState?.counterTop?.displayName ??
-            "Select",
+            AppLocalizations.of(context).addPropertyBathroomSelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -517,7 +540,7 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
       ),
       value: state.bedroomInfoState?.bathroomInfoState?.lastRenovatedYear,
       hint: Text(
-        "${state.bedroomInfoState?.bathroomInfoState?.lastRenovatedYear ?? "Select year"}",
+        "${state.bedroomInfoState?.bathroomInfoState?.lastRenovatedYear ?? AppLocalizations.of(context).addPropertyBathroomSelectYear}",
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -583,7 +606,7 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
       value: state.bedroomInfoState?.bathroomInfoState?.hasWindow,
       hint: Text(
         state.bedroomInfoState?.bathroomInfoState?.hasWindow?.displayName ??
-            "Select",
+            AppLocalizations.of(context).addPropertyBathroomSelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -651,7 +674,7 @@ class _EnSuiteBathroomPageState extends State<EnSuiteBathroomPage> {
                 ?.bathroomInfoState
                 ?.windowCovering
                 ?.displayName ??
-            "Select",
+            AppLocalizations.of(context).addPropertyBathroomSelect,
         style: AppTextStyleSU.regular14(AppColors.lightText),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

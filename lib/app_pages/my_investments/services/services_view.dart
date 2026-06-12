@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_investments/services/services_slider.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -28,7 +29,9 @@ class _ServicesViewState extends State<ServicesView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: widget.showAppBar ? CommonAppbar(title: "Services") : null,
+      appBar: widget.showAppBar
+          ? CommonAppbar(title: AppLocalizations.of(context).servicesTitle)
+          : null,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -38,23 +41,23 @@ class _ServicesViewState extends State<ServicesView> {
               children: [
                 24.verticalSpace,
                 Text(
-                  "Featured Services",
+                  AppLocalizations.of(context).servicesFeaturedTitle,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
                 _featuredServices(),
                 32.verticalSpace,
-        
+
                 Text(
-                  "Property Essentials",
+                  AppLocalizations.of(context).servicesPropertyEssentialsTitle,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
                 _propertyEssentials(),
                 32.verticalSpace,
-        
+
                 Text(
-                  "Setup & Moving",
+                  AppLocalizations.of(context).servicesSetupAndMovingTitle,
                   style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                 ),
                 16.verticalSpace,
@@ -75,20 +78,20 @@ class _ServicesViewState extends State<ServicesView> {
         ServicesSlider([
           ServiceSliderModel(
             "assets/images/services/tenant_placement.jpg",
-            "Tenant Placement",
-            "Find your perfect tenant",
+            AppLocalizations.of(context).servicesTenantPlacementTitle,
+            AppLocalizations.of(context).servicesTenantPlacementSubtitle,
             "Popular",
           ),
           ServiceSliderModel(
             "assets/images/services/property.jpg",
-            "Tenant Placement",
-            "Find your perfect tenant",
+            AppLocalizations.of(context).servicesTenantPlacementTitle,
+            AppLocalizations.of(context).servicesTenantPlacementSubtitle,
             "Popular",
           ),
           ServiceSliderModel(
             "assets/images/services/maintanance.png",
-            "Tenant Placement",
-            "Find your perfect tenant",
+            AppLocalizations.of(context).servicesTenantPlacementTitle,
+            AppLocalizations.of(context).servicesTenantPlacementSubtitle,
             "Popular",
           ),
         ]),
@@ -96,14 +99,14 @@ class _ServicesViewState extends State<ServicesView> {
         ServicesSlider([
           ServiceSliderModel(
             "assets/images/services/property.jpg",
-            "Property Management",
-            "Hassle-free property care",
+            AppLocalizations.of(context).servicesPropertyManagementTitle,
+            AppLocalizations.of(context).servicesPropertyManagementSubtitle,
             "Recommended",
           ),
           ServiceSliderModel(
             "assets/images/services/maintanance.png",
-            "Property Management",
-            "Hassle-free property care",
+            AppLocalizations.of(context).servicesPropertyManagementTitle,
+            AppLocalizations.of(context).servicesPropertyManagementSubtitle,
             "Recommended",
           ),
         ]),
@@ -111,8 +114,8 @@ class _ServicesViewState extends State<ServicesView> {
         ServicesSlider([
           ServiceSliderModel(
             "assets/images/services/maintanance.png",
-            "Maintenance",
-            "Home upkeep essentials",
+            AppLocalizations.of(context).servicesMaintenanceTitle,
+            AppLocalizations.of(context).servicesMaintenanceSubtitle,
             null,
           ),
         ]),
@@ -132,7 +135,7 @@ class _ServicesViewState extends State<ServicesView> {
 <path d="M27.4167 17.4167V15.1783C27.4167 13.815 27.4167 13.135 27.1633 12.5217C26.91 11.91 26.4283 11.4283 25.4633 10.4633L17.57 2.57C16.7383 1.73833 16.3233 1.32333 15.8067 1.07667C15.6997 1.0253 15.5901 0.97968 15.4783 0.94C14.94 0.75 14.3517 0.75 13.1767 0.75C7.76833 0.75 5.06333 0.75 3.23167 2.22667C2.86181 2.5249 2.5249 2.86181 2.22667 3.23167C0.75 5.065 0.75 7.76833 0.75 13.1767V20.75C0.75 27.035 0.75 30.1783 2.70333 32.13C4.65667 34.0817 7.79833 34.085 14.0833 34.085M15.75 1.585V2.41833C15.75 7.13167 15.75 9.49 17.215 10.9533C18.6783 12.4183 21.0367 12.4183 25.75 12.4183H26.5833" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M27.4167 26.7852V23.5019C27.415 23.2549 27.3269 23.0163 27.1677 22.8276C27.0085 22.6388 26.7881 22.5118 26.545 22.4685C24.9938 22.1747 23.498 21.6405 22.1117 20.8852C21.9497 20.7965 21.768 20.75 21.5833 20.75C21.3987 20.75 21.217 20.7965 21.055 20.8852C19.6686 21.6405 18.1728 22.1747 16.6217 22.4685C16.3785 22.5118 16.1582 22.6388 15.999 22.8276C15.8397 23.0163 15.7516 23.2549 15.75 23.5019V26.7852C15.75 31.0719 19.9867 33.4085 21.24 34.0069C21.46 34.1119 21.7067 34.1119 21.9267 34.0069C23.18 33.4085 27.4167 31.0735 27.4167 26.7852Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round"/>
 </svg>''',
-                title: "Insurance",
+                title: AppLocalizations.of(context).servicesInsurance,
                 badge: null,
                 onTap: () {},
               ),
@@ -146,7 +149,7 @@ class _ServicesViewState extends State<ServicesView> {
 <path d="M28.5533 13.5533L15.75 0.75L0.75 15.75H4.08333V27.4167C4.08333 28.3007 4.43452 29.1486 5.05964 29.7737C5.68477 30.3988 6.53261 30.75 7.41667 30.75H15.75" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M33.25 21C33.25 28.3333 28.3393 32 26.375 32C24.4107 32 19.5 28.3333 19.5 21C21.4643 21 24.4107 20.0833 26.375 18.25C28.3393 20.0833 31.2857 21 33.25 21Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-                title: "Rental Guarantee",
+                title: AppLocalizations.of(context).servicesRentalGuarantee,
                 badge: null,
                 onTap: () {},
               ),
@@ -162,7 +165,7 @@ class _ServicesViewState extends State<ServicesView> {
                     '''<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M35.8333 14.9167V31.5833M9.16667 14.9167V31.5833M4.16667 14.9167V31.5833M30.8333 14.9167V31.5833M3.33333 34.9167H36.6667M0 39.0833H40M20 18.25H18.3333C17.8913 18.25 17.4674 18.4256 17.1548 18.7382C16.8423 19.0507 16.6667 19.4746 16.6667 19.9167V20.5417C16.6667 20.9023 16.7836 21.2532 17 21.5417C17.2164 21.8302 17.5205 22.0407 17.8667 22.1417L22.1333 23.3867C22.4795 23.4876 22.7836 23.6982 23 23.9867C23.2164 24.2752 23.3333 24.6261 23.3333 24.9867V26.5833C23.3333 27.0254 23.1577 27.4493 22.8452 27.7618C22.5326 28.0744 22.1087 28.25 21.6667 28.25H20M20 18.25H21.6667C22.1087 18.25 22.5326 18.4256 22.8452 18.7382C23.1577 19.0507 23.3333 19.4746 23.3333 19.9167V20.75M20 18.25V14.9167M20 28.25H18.3333C17.8913 28.25 17.4674 28.0744 17.1548 27.7618C16.8423 27.4493 16.6667 27.0254 16.6667 26.5833V25.75M20 28.25V31.5833M39.1667 10.3333V11.5833H0.833333V10.3333C9.16667 7.41667 14.1667 4.91667 19.5833 0.75H20.4167C25.8333 4.91667 30.8333 7.41667 39.1667 10.3333Z" stroke="#001D3D" stroke-width="1.5"/>
 </svg>''',
-                title: "Financing",
+                title: AppLocalizations.of(context).servicesFinancing,
                 badge: null,
                 onTap: () {},
               ),
@@ -175,7 +178,7 @@ class _ServicesViewState extends State<ServicesView> {
 <path d="M17.4167 7.41667C19.2577 7.41667 20.75 5.92428 20.75 4.08333C20.75 2.24238 19.2577 0.75 17.4167 0.75C15.5758 0.75 14.0834 2.24238 14.0834 4.08333C14.0834 5.92428 15.5758 7.41667 17.4167 7.41667Z" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M14.0833 4.08594H4.08333M20.75 4.08594H30.75M25.75 30.7526H9.08333M17.4167 7.41927V30.7526M34.0833 19.0859C34.0833 20.412 33.5566 21.6838 32.6189 22.6215C31.6812 23.5592 30.4094 24.0859 29.0833 24.0859C27.7573 24.0859 26.4855 23.5592 25.5478 22.6215C24.6101 21.6838 24.0833 20.412 24.0833 19.0859M34.0833 19.0859L29.9167 9.08594H28.25L24.0833 19.0859M34.0833 19.0859H24.0833M10.75 19.0859C10.75 20.412 10.2232 21.6838 9.28553 22.6215C8.34785 23.5592 7.07608 24.0859 5.75 24.0859C4.42392 24.0859 3.15215 23.5592 2.21447 22.6215C1.27678 21.6838 0.75 20.412 0.75 19.0859M10.75 19.0859L6.58333 9.08594H4.91667L0.75 19.0859M10.75 19.0859H0.75" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-                title: "Legal",
+                title: AppLocalizations.of(context).servicesLegal,
                 badge: null,
                 onTap: () {},
               ),
@@ -243,8 +246,8 @@ class _ServicesViewState extends State<ServicesView> {
 <path d="M18.3335 28.3307H25.0002M22.5002 11.6641H24.0718C26.2552 11.6641 27.3485 11.6641 28.2735 12.1891C29.2002 12.7124 29.8168 13.6807 31.0518 15.6157C31.9185 16.9724 32.8252 17.9591 34.1035 18.8341C35.3902 19.7174 36.0035 20.1491 36.3418 20.8407C36.6668 21.5041 36.6668 22.2891 36.6668 23.8591C36.6668 25.9307 36.6668 26.9657 36.0852 27.6241L36.0085 27.7057C35.3968 28.3307 34.4318 28.3307 32.5052 28.3307H31.6668" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M21.6668 11.6641L23.3235 15.8074C24.1352 17.8357 24.5402 18.8507 25.3885 19.4241C26.2352 19.9974 27.3268 19.9974 29.5135 19.9974H35.0002M21.6668 11.6641C21.6668 9.30573 21.6668 8.1274 20.9668 7.3974C20.2668 6.66406 19.1385 6.66406 16.8835 6.66406H8.11683C5.86183 6.66406 4.7335 6.66573 4.0335 7.3974C3.3335 8.12906 3.3335 9.3074 3.3335 11.6641V23.3307C3.3335 25.6891 3.3335 26.8674 4.0335 27.5974C4.7335 28.3307 5.86183 28.3307 8.11683 28.3307M21.6668 11.6641V28.3307H14.4935" stroke="#001D3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>''',
-          title: "Movers",
-          subTitle: "Professional moving services",
+          title: AppLocalizations.of(context).servicesMovers,
+          subTitle: AppLocalizations.of(context).servicesMoversSubtitle,
           onTap: () {},
         ),
         20.verticalSpace,

@@ -11,6 +11,8 @@ import 'package:revun/app_pages/onboarding/choose_user_type.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/app_locales.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/svg_icon.dart';
 
@@ -57,21 +59,25 @@ class _LoginViewState extends State<LoginView> {
     }
   }
 
-  ({String label, String icon}) _currentLanguage() {
-    switch (PreferencesManager.getPreferredLanguage()) {
-      case 'es':
-        return (label: 'Spanish', icon: ImagePath.spanishLanguageIcon);
-      case 'fr':
-        return (label: 'French', icon: ImagePath.frenchLanguageIcon);
-      case 'de':
-        return (label: 'German', icon: ImagePath.germanLanguageIcon);
-      case 'zh':
-        return (label: 'Chinese', icon: ImagePath.chineseLanguageIcon);
-      case 'ja':
-        return (label: 'Japanese', icon: ImagePath.japaneseLanguageIcon);
-      default:
-        return (label: 'English', icon: ImagePath.englishLanguageIcon);
+  /// Active language from the central [AppLocales] registry so the chip covers
+  /// every supported locale (not just the six with PNG icons) and never drifts
+  /// from the picker.
+  AppLanguage _currentLanguage() =>
+      AppLocales.languageFromCode(PreferencesManager.getPreferredLanguage());
+
+  /// Leading flag for the chip: PNG asset when one exists, otherwise the
+  /// emoji-flag fallback (mirrors the picker in `choose_language_view.dart`).
+  Widget _languageFlag(AppLanguage lang) {
+    if (lang.assetIcon != null) {
+      return Image.asset(lang.assetIcon!, height: 24.h, width: 24.w);
     }
+    return SizedBox(
+      height: 24.h,
+      width: 24.w,
+      child: Center(
+        child: Text(lang.emojiFlag ?? '🏳️', style: TextStyle(fontSize: 20.sp)),
+      ),
+    );
   }
 
   void _openLanguagePicker() {
@@ -127,7 +133,7 @@ class _LoginViewState extends State<LoginView> {
                 builder: (context, state) {
                   return KeyboardToolbar(
                     focusNodes: [phoneFocusNode],
-                    doneLabel: "Continue",
+                    doneLabel: AppLocalizations.of(context).continueButton,
                     onDone: () {
                       _continue(state.isButtonEnabled, state.isLoading);
                     },
@@ -201,7 +207,7 @@ class _LoginViewState extends State<LoginView> {
                         AppRoutes.bottomNavigationBarView,
                       ),
                   child: AppUnderlinedText(
-                    text: 'Skip',
+                    text: AppLocalizations.of(context).skip,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
                       isUnderline: true,
@@ -216,7 +222,7 @@ class _LoginViewState extends State<LoginView> {
             22.verticalSpace,
             RichText(
               text: TextSpan(
-                text: 'Sign in to ',
+                text: AppLocalizations.of(context).authSignInTo,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
@@ -231,7 +237,7 @@ class _LoginViewState extends State<LoginView> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Phone number',
+                AppLocalizations.of(context).authPhoneNumberLabel,
                 style: AppTextStyleSU.regular16(
                   AppColors.secondaryText,
                 ).copyWith(letterSpacing: .32),
@@ -268,7 +274,7 @@ class _LoginViewState extends State<LoginView> {
                               color: AppColors.fieldBorderColor,
                             ),
                           ),
-                          hintText: 'Search',
+                          hintText: AppLocalizations.of(context).search,
                           hintStyle: AppTextStyleSU.regular18(
                             AppColors.primaryText.withOpacity(.3),
                           ),
@@ -334,7 +340,9 @@ class _LoginViewState extends State<LoginView> {
                               isTenDigits && isValid, // or keep previous state
                           showError:
                               isTenDigits && !isValid
-                                  ? 'Invalid mobile number. Try Again!'
+                                  ? AppLocalizations.of(
+                                    context,
+                                  ).authInvalidMobileNumber
                                   : null,
                         );
                       },
@@ -358,7 +366,9 @@ class _LoginViewState extends State<LoginView> {
                           isButtonEnabled: isTenDigits && isValid,
                           showError:
                               isTenDigits && !isValid
-                                  ? 'Invalid mobile number. Try Again!'
+                                  ? AppLocalizations.of(
+                                    context,
+                                  ).authInvalidMobileNumber
                                   : null,
                         );
                       },
@@ -425,7 +435,9 @@ class _LoginViewState extends State<LoginView> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              'We will send you code to confirm your phone number.',
+                              AppLocalizations.of(
+                                context,
+                              ).authPhoneConfirmHelper,
                               textAlign: TextAlign.start,
                               style: AppTextStyleSU.regular14(
                                 AppColors.subTextColor,
@@ -444,7 +456,7 @@ class _LoginViewState extends State<LoginView> {
                       width: double.infinity,
                       height: 50.h,
                       child: AppCommonButton(
-                        text: 'Continue',
+                        text: AppLocalizations.of(context).continueButton,
                         elevation: 0,
                         onPressed: () {
                           _continue(state.isButtonEnabled, state.isLoading);
@@ -487,7 +499,7 @@ class _LoginViewState extends State<LoginView> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        "OR",
+                        AppLocalizations.of(context).authOrDivider,
                         style: AppTextStyleSU.regular12(AppColors.subTextColor),
                       ),
                     ),
@@ -504,7 +516,7 @@ class _LoginViewState extends State<LoginView> {
                   width: double.infinity,
                   height: 50.h,
                   child: AppCommonButton(
-                    text: 'Sign Up With Resume',
+                    text: AppLocalizations.of(context).authSignUpWithResume,
                     elevation: 0,
                     onPressed: () async {
                       NavigationService.navigateTo(AppRoutes.signUpWithResume);
@@ -529,7 +541,7 @@ class _LoginViewState extends State<LoginView> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        "OR",
+                        AppLocalizations.of(context).authOrDivider,
                         style: AppTextStyleSU.regular12(AppColors.subTextColor),
                       ),
                     ),
@@ -624,15 +636,23 @@ class _LoginViewState extends State<LoginView> {
                                             AppTextStyleSU.regular14(
                                               AppColors.primaryText,
                                             ),
-                                        title: Text("Facebook Signin"),
+                                        title: Text(
+                                          AppLocalizations.of(
+                                            context,
+                                          ).authFacebookSigninTitle,
+                                        ),
                                         content: Text(
-                                          "This feature will work once app is live on Appstore.",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).authFacebookSigninMessage,
                                         ),
                                         actions: [
                                           TextButton(
                                             onPressed:
                                                 () => NavigationService.goBack,
-                                            child: Text("OK"),
+                                            child: Text(
+                                              AppLocalizations.of(context).ok,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -721,10 +741,10 @@ class _LoginViewState extends State<LoginView> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(lang.icon, height: 24.h, width: 24.w),
+            _languageFlag(lang),
             8.horizontalSpace,
             Text(
-              lang.label,
+              lang.name,
               style: AppTextStyleSU.regular16(AppColors.primaryText),
             ),
           ],
@@ -770,7 +790,7 @@ class _LoginViewState extends State<LoginView> {
                         AppRoutes.bottomNavigationBarView,
                       ),
                   child: AppUnderlinedText(
-                    text: 'Skip',
+                    text: AppLocalizations.of(context).skip,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
                       isUnderline: true,
@@ -785,7 +805,7 @@ class _LoginViewState extends State<LoginView> {
             22.verticalSpace,
             RichText(
               text: TextSpan(
-                text: 'Sign in to ',
+                text: AppLocalizations.of(context).authSignInTo,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
@@ -800,7 +820,7 @@ class _LoginViewState extends State<LoginView> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Phone number',
+                AppLocalizations.of(context).authPhoneNumberLabel,
                 style: AppTextStyleSU.regular16(
                   AppColors.secondaryText,
                 ).copyWith(letterSpacing: .32),
@@ -837,7 +857,7 @@ class _LoginViewState extends State<LoginView> {
                               color: AppColors.fieldBorderColor,
                             ),
                           ),
-                          hintText: 'Search',
+                          hintText: AppLocalizations.of(context).search,
                           hintStyle: AppTextStyleSU.regular18(
                             AppColors.primaryText.withOpacity(.3),
                           ),
@@ -903,7 +923,9 @@ class _LoginViewState extends State<LoginView> {
                               isTenDigits && isValid, // or keep previous state
                           showError:
                               isTenDigits && !isValid
-                                  ? 'Invalid mobile number. Try Again!'
+                                  ? AppLocalizations.of(
+                                    context,
+                                  ).authInvalidMobileNumber
                                   : null,
                         );
                       },
@@ -927,7 +949,9 @@ class _LoginViewState extends State<LoginView> {
                           isButtonEnabled: isTenDigits && isValid,
                           showError:
                               isTenDigits && !isValid
-                                  ? 'Invalid mobile number. Try Again!'
+                                  ? AppLocalizations.of(
+                                    context,
+                                  ).authInvalidMobileNumber
                                   : null,
                         );
                       },
@@ -994,7 +1018,9 @@ class _LoginViewState extends State<LoginView> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              'We will send you code to confirm your phone number.',
+                              AppLocalizations.of(
+                                context,
+                              ).authPhoneConfirmHelper,
                               textAlign: TextAlign.start,
                               style: AppTextStyleSU.regular14(
                                 AppColors.lightText,
@@ -1014,7 +1040,7 @@ class _LoginViewState extends State<LoginView> {
                       width: double.infinity,
                       height: 50.h,
                       child: AppCommonButton(
-                        text: 'Continue',
+                        text: AppLocalizations.of(context).continueButton,
                         elevation: 0,
                         onPressed: () async {
                           if (isActive && !state.isLoading) {
@@ -1064,7 +1090,7 @@ class _LoginViewState extends State<LoginView> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        "OR",
+                        AppLocalizations.of(context).authOrDivider,
                         style: AppTextStyleSU.regular12(AppColors.subTextColor),
                       ),
                     ),
@@ -1159,15 +1185,23 @@ class _LoginViewState extends State<LoginView> {
                                             AppTextStyleSU.regular14(
                                               AppColors.primaryText,
                                             ),
-                                        title: Text("Facebook Signin"),
+                                        title: Text(
+                                          AppLocalizations.of(
+                                            context,
+                                          ).authFacebookSigninTitle,
+                                        ),
                                         content: Text(
-                                          "This feature will work once app is live on Appstore.",
+                                          AppLocalizations.of(
+                                            context,
+                                          ).authFacebookSigninMessage,
                                         ),
                                         actions: [
                                           TextButton(
                                             onPressed:
                                                 () => NavigationService.goBack,
-                                            child: Text("OK"),
+                                            child: Text(
+                                              AppLocalizations.of(context).ok,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -1244,14 +1278,14 @@ class _LoginViewState extends State<LoginView> {
                   },
                   child: Text.rich(
                     TextSpan(
-                      text: "Don't have an account? ",
+                      text: AppLocalizations.of(context).authDontHaveAccount,
                       style: AppTextStyleSU.regular16(
                         AppColors.secondaryText,
                         textHeight: 1.20,
                       ).copyWith(letterSpacing: .32),
                       children: [
                         TextSpan(
-                          text: "Sign Up",
+                          text: AppLocalizations.of(context).authSignUp,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.newPrimaryColor,
                             textHeight: 1.20,

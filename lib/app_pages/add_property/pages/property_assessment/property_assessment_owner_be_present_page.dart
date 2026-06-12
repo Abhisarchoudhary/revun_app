@@ -8,6 +8,7 @@ import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/app_textfield.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -53,7 +54,9 @@ class _PropertyAssessmentOwnerBePresentPageState
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CommonAppbar(title: "Property Assessment"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyPropertyAssessment,
+      ),
       body: Stack(
         children: [
           Padding(
@@ -63,7 +66,7 @@ class _PropertyAssessmentOwnerBePresentPageState
               children: [
             8.verticalSpace,
             Text(
-              "Schedule Event",
+              AppLocalizations.of(context).addPropertyScheduleEvent,
               style: AppTextStyleSU.semiBold16(
                 AppColors.lightText,
                 textHeight: 18 / 16,
@@ -71,7 +74,7 @@ class _PropertyAssessmentOwnerBePresentPageState
             ),
             8.verticalSpace,
             Text(
-              "Will the owner be present at the property?",
+              AppLocalizations.of(context).addPropertyOwnerPresentQuestion,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryText,
                 textHeight: 32 / 24,
@@ -118,7 +121,7 @@ class _PropertyAssessmentOwnerBePresentPageState
                               ?.ownerAvailableOrNot
                               ?.name
                               .tocapitalizeFirstLetter() ??
-                          "Select",
+                          AppLocalizations.of(context).addPropertySelect,
                       style: AppTextStyleSU.regular14(AppColors.lightText),
                     ),
                     items:
@@ -137,7 +140,9 @@ class _PropertyAssessmentOwnerBePresentPageState
                             .toList(),
                     validator: (value) {
                       if (value == null) {
-                        return 'Please select number of locker/storage';
+                        return AppLocalizations.of(
+                          context,
+                        ).addPropertySelectLockerStorage;
                       }
                       return null;
                     },
@@ -171,7 +176,9 @@ class _PropertyAssessmentOwnerBePresentPageState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Property Keys Location",
+                      AppLocalizations.of(
+                        context,
+                      ).addPropertyPropertyKeysLocation,
                       style: AppTextStyleSU.semiBold18(AppColors.primaryText),
                     ),
                     16.verticalSpace,
@@ -196,7 +203,9 @@ class _PropertyAssessmentOwnerBePresentPageState
                               ),
                               12.horizontalSpace,
                               Text(
-                                "Keys Location",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyKeysLocation,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.primaryColor,
                                   textHeight: 1.6,
@@ -254,7 +263,9 @@ class _PropertyAssessmentOwnerBePresentPageState
                                             .propertyAssessmentData
                                             ?.keyLocation
                                             ?.displayName ??
-                                        "Select",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertySelect,
                                     style: AppTextStyleSU.regular14(
                                       AppColors.lightText,
                                     ),
@@ -277,7 +288,9 @@ class _PropertyAssessmentOwnerBePresentPageState
                                           .toList(),
                                   validator: (value) {
                                     if (value == null) {
-                                      return 'Please select a key location';
+                                      return AppLocalizations.of(
+                                        context,
+                                      ).addPropertySelectKeyLocation;
                                     }
                                     return null;
                                   },
@@ -330,8 +343,12 @@ class _PropertyAssessmentOwnerBePresentPageState
                                 Text(
                                   state.propertyAssessmentData?.keyLocation ==
                                           KeyLocation.doorCode
-                                      ? "Door Code"
-                                      : "Lockbox Code",
+                                      ? AppLocalizations.of(
+                                        context,
+                                      ).addPropertyDoorCode
+                                      : AppLocalizations.of(
+                                        context,
+                                      ).addPropertyLockboxCode,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryColor,
                                     textHeight: 1.6,
@@ -349,7 +366,10 @@ class _PropertyAssessmentOwnerBePresentPageState
                                 return SizedBox(
                                   height: 40.h,
                                   child: AppTextField(
-                                    hintText: "Enter",
+                                    hintText:
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyEnter,
                                     keyboardType: TextInputType.number,
                                     focusNode: _lockerCodeFocusNode,
                                     textInputAction: TextInputAction.done,
@@ -383,7 +403,7 @@ class _PropertyAssessmentOwnerBePresentPageState
                 BlocBuilder<AddPropertyCubit, AddPropertyState>(
                   builder: (context, state) {
                     return AppCommonButtonContainer(
-                      text: "Save",
+                      text: AppLocalizations.of(context).save,
                       onPressed: () {
                         context
                             .read<AddPropertyCubit>()

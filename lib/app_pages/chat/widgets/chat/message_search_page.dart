@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/chat/utils.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
@@ -93,7 +94,7 @@ class _MessageSearchPageState extends State<MessageSearchPage> {
           onChanged: _onSearchChanged,
           style: AppTextStyleSU.regular14(AppColors.primaryText),
           decoration: InputDecoration(
-            hintText: 'Search Term',
+            hintText: AppLocalizations.of(context).messageSearchSearchTerm,
             hintStyle: AppTextStyleSU.regular14(AppColors.secondaryText),
             prefixIcon: Icon(
               Icons.search,
@@ -133,7 +134,7 @@ class _MessageSearchPageState extends State<MessageSearchPage> {
   Widget _buildEmptyState() {
     return Center(
       child: Text(
-        'Search for messages',
+        AppLocalizations.of(context).messageSearchSearchForMessages,
         style: AppTextStyleSU.regular14(AppColors.secondaryText),
       ),
     );
@@ -158,7 +159,7 @@ class _MessageSearchPageState extends State<MessageSearchPage> {
       emptyBuilder:
           (_) => Center(
             child: Text(
-              'No results found',
+              AppLocalizations.of(context).messageSearchNoResultsFound,
               style: AppTextStyleSU.regular14(AppColors.secondaryText),
             ),
           ),
@@ -166,7 +167,7 @@ class _MessageSearchPageState extends State<MessageSearchPage> {
       errorBuilder:
           (_, __) => Center(
             child: Text(
-              'Something went wrong',
+              AppLocalizations.of(context).somethingWentWrong,
               style: AppTextStyleSU.regular14(AppColors.secondaryText),
             ),
           ),
@@ -195,7 +196,7 @@ class _MessageSearchPageState extends State<MessageSearchPage> {
       final displayHour = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
       timeLabel = '$displayHour:$minute $period';
     } else if (diff == 1) {
-      timeLabel = 'Yesterday';
+      timeLabel = AppLocalizations.of(context).messageSearchYesterday;
     } else {
       timeLabel = '${time.day}/${time.month}/${time.year}';
     }

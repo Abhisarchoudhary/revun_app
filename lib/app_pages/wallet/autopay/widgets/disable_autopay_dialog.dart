@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -12,7 +13,7 @@ class DisableAutoPayDialog extends StatelessWidget {
     return showGeneralDialog<bool>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Disable AutoPay',
+      barrierLabel: AppLocalizations.of(context).disableAutopayBarrierLabel,
       barrierColor: AppColors.primaryColor.withOpacity(0.5),
       pageBuilder: (_, __, ___) => const DisableAutoPayDialog(),
       transitionBuilder: (_, animation, __, child) {
@@ -43,13 +44,13 @@ class DisableAutoPayDialog extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'Disable AutoPay?',
+                    AppLocalizations.of(context).disableAutopayTitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.bold(AppColors.primaryText, 20),
                   ),
                   16.verticalSpace,
                   Text(
-                    'All your AutoPay settings will be deleted, but can set up again the next time.',
+                    AppLocalizations.of(context).disableAutopayDescription,
                     textAlign: TextAlign.center,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
@@ -69,7 +70,7 @@ class DisableAutoPayDialog extends StatelessWidget {
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         child: Text(
-                          'Cancel',
+                          AppLocalizations.of(context).cancel,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
@@ -84,7 +85,7 @@ class DisableAutoPayDialog extends StatelessWidget {
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 14.h),
                         child: Text(
-                          'Disable',
+                          AppLocalizations.of(context).disableAutopayConfirm,
                           textAlign: TextAlign.center,
                           style: AppTextStyleSU.semiBold16(
                             const Color(0xFFFB2C36),

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_cubit.dart';
 import 'package:revun/app_pages/properties/cubit/rental_preferences_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -16,7 +17,7 @@ class FurnishedSectionWidget extends StatelessWidget {
         return Row(
           children: [
             Text(
-              "Furnished",
+              AppLocalizations.of(context).furnishedLabel,
               style: AppTextStyleSU.regular18(AppColors.primaryText),
             ),
             Spacer(),

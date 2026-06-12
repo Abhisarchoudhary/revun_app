@@ -11,6 +11,7 @@ import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/loading_indicator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -225,7 +226,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           appBar: CommonAppbar(
-            title: "Current Residence",
+            title: AppLocalizations.of(context).currentResidenceTitle,
             leading: InkWell(
               onTap: () {
                 NavigationService.goBack();
@@ -274,7 +275,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                               // text-secondary (#6E7787). Use labelWidget so the
                               // color matches the phone/email labels.
                               labelWidget: Text(
-                                "Landlord first name",
+                                AppLocalizations.of(context).currentResidenceLandlordFirstName,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.textSecondary,
                                 ),
@@ -300,7 +301,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                               // Figma label spec: Helvetica 400, 16px,
                               // text-secondary (#6E7787).
                               labelWidget: Text(
-                                "Landlord last name",
+                                AppLocalizations.of(context).currentResidenceLandlordLastName,
                                 style: AppTextStyleSU.regular16(
                                   AppColors.textSecondary,
                                 ),
@@ -328,7 +329,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Landlord's phone number",
+                                    text: AppLocalizations.of(context).currentResidenceLandlordPhoneNumber,
                                     style: AppTextStyleSU.regular16(
                                       AppColors.textSecondary,
                                     ),
@@ -399,7 +400,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                     emailFocusNode.requestFocus();
                                   },
                                   decoration: InputDecoration(
-                                    hintText: '(XXX) XXX-XXXX',
+                                    hintText: AppLocalizations.of(context).currentResidencePhoneHint,
                                     hintStyle: AppTextStyleSU.regular16(
                                       AppColors.lightText,
                                     ),
@@ -436,7 +437,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                 text: TextSpan(
                                   children: [
                                     TextSpan(
-                                      text: "Landlord's email",
+                                      text: AppLocalizations.of(context).currentResidenceLandlordEmail,
                                       style: AppTextStyleSU.regular16(
                                         AppColors.textSecondary,
                                       ),
@@ -534,7 +535,7 @@ class _CurrentResidenceView2State extends State<CurrentResidenceView2> {
                                   state.isLoading
                                       ? LoadingIndicator()
                                       : Text(
-                                        'Save',
+                                        AppLocalizations.of(context).currentResidenceSave,
                                         style: AppTextStyleSU.semiBold18(
                                           _isFormValid(state)
                                               ? AppColors.textWhiteColor

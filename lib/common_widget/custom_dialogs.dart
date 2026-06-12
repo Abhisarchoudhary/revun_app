@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -267,21 +268,24 @@ class CustomDialogs {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: "You've chosen ",
+                          text: AppLocalizations.of(context).commonYouveChosen,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
                           ),
                         ),
                         TextSpan(
-                          text: "not to connect",
+                          text:
+                              AppLocalizations.of(context).commonNotToConnect,
                           style: AppTextStyleSU.semiBold16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
                           ),
                         ),
                         TextSpan(
-                          text: " with this profile as a roommate.",
+                          text: AppLocalizations.of(
+                            context,
+                          ).commonWithThisProfileAsARoommate,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -302,14 +306,17 @@ class CustomDialogs {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: "This profile will now appear in your \n",
+                            text: AppLocalizations.of(
+                              context,
+                            ).commonThisProfileWillNowAppearInYour,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 20 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: "Disliked List.",
+                            text:
+                                AppLocalizations.of(context).commonDislikedList,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 20 / 16,
@@ -476,8 +483,9 @@ class CustomDialogs {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text:
-                              "You’ve shown interest in this profile as a potential roommate.",
+                          text: AppLocalizations.of(
+                            context,
+                          ).commonYouveShownInterestRoommate,
                           style: AppTextStyleSU.regular16(
                             AppColors.primaryText,
                             textHeight: 20 / 16,
@@ -498,14 +506,16 @@ class CustomDialogs {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: "This profile is now saved in your ",
+                            text: AppLocalizations.of(
+                              context,
+                            ).commonThisProfileIsNowSavedInYour,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 20 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: "Liked List.",
+                            text: AppLocalizations.of(context).commonLikedList,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 20 / 16,
@@ -619,7 +629,7 @@ class ShowLikedDialog extends StatelessWidget {
                   Column(
                     children: [
                       Text(
-                        "Swiped left",
+                        AppLocalizations.of(context).commonSwipedLeft,
                         style: AppTextStyleSU.regular20(
                           AppColors.textBlackColor,
                         ),
@@ -627,7 +637,7 @@ class ShowLikedDialog extends StatelessWidget {
                       ),
                       4.verticalSpace,
                       Text(
-                        "Not interested",
+                        AppLocalizations.of(context).commonNotInterested,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -675,21 +685,23 @@ class ShowLikedDialog extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "You've chosen ",
+                      text: AppLocalizations.of(context).commonYouveChosen,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                     ),
                     TextSpan(
-                      text: "not to connect",
+                      text: AppLocalizations.of(context).commonNotToConnect,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                     ),
                     TextSpan(
-                      text: " with this profile as a roommate.",
+                      text: AppLocalizations.of(
+                        context,
+                      ).commonWithThisProfileAsARoommate,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -704,14 +716,16 @@ class ShowLikedDialog extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "This profile will now appear in your \n",
+                      text: AppLocalizations.of(
+                        context,
+                      ).commonThisProfileWillNowAppearInYour,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                     ),
                     TextSpan(
-                      text: "Disliked List.",
+                      text: AppLocalizations.of(context).commonDislikedList,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -738,7 +752,7 @@ class ShowLikedDialog extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            "Disliked List",
+                            AppLocalizations.of(context).commonDislikedListLabel,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                             ),
@@ -794,7 +808,7 @@ class ShowLikedDialog extends StatelessWidget {
                             ),
                             8.horizontalSpace,
                             Text(
-                              "Dislike",
+                              AppLocalizations.of(context).commonDislike,
                               style: AppTextStyleSU.semiBold16(Colors.white),
                             ),
                           ],
@@ -844,7 +858,7 @@ class ShowDislikedDialog extends StatelessWidget {
                   Column(
                     children: [
                       Text(
-                        "Swiped right",
+                        AppLocalizations.of(context).commonSwipedRight,
                         style: AppTextStyleSU.regular20(
                           AppColors.textBlackColor,
                         ),
@@ -852,7 +866,7 @@ class ShowDislikedDialog extends StatelessWidget {
                       ),
                       4.verticalSpace,
                       Text(
-                        "Interested",
+                        AppLocalizations.of(context).commonInterested,
                         style: AppTextStyleSU.semiBold20(
                           AppColors.textBlackColor,
                         ),
@@ -922,8 +936,9 @@ class ShowDislikedDialog extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text:
-                          "You’ve shown interest in this profile as a potential roommate.",
+                      text: AppLocalizations.of(
+                        context,
+                      ).commonYouveShownInterestRoommate,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -938,14 +953,16 @@ class ShowDislikedDialog extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "This profile is now saved in your ",
+                      text: AppLocalizations.of(
+                        context,
+                      ).commonThisProfileIsNowSavedInYour,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
                       ),
                     ),
                     TextSpan(
-                      text: "Liked List.",
+                      text: AppLocalizations.of(context).commonLikedList,
                       style: AppTextStyleSU.semiBold16(
                         AppColors.primaryText,
                         textHeight: 20 / 16,
@@ -972,7 +989,7 @@ class ShowDislikedDialog extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            "Liked List",
+                            AppLocalizations.of(context).commonLikedListLabel,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryColor,
                             ),
@@ -1036,7 +1053,7 @@ class ShowDislikedDialog extends StatelessWidget {
                             Padding(
                               padding: EdgeInsets.only(top: 6.h),
                               child: Text(
-                                "Like",
+                                AppLocalizations.of(context).commonLike,
                                 style: AppTextStyleSU.semiBold16(Colors.white),
                               ),
                             ),

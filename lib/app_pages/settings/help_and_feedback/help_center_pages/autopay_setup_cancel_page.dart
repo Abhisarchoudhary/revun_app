@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/wallet_add_withdraw_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -12,112 +13,115 @@ class AutoPaySetupCancelPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).faqsTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildBreadcrumb(
-              "Help center > Wallet & Payments > ",
-              "How do I set up or cancel AutoPay for my rent?",
+              AppLocalizations.of(context).autopayBreadcrumbPrefix,
+              AppLocalizations.of(context).autopayBreadcrumbCurrent,
             ),
             const SizedBox(height: 20),
             Text(
-              "How do I set up or cancel AutoPay for my rent?",
+              AppLocalizations.of(context).autopayTitle,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             const SizedBox(height: 20),
             Text(
-              "AutoPay ensures you never miss a payment and helps protect your credit score.",
+              AppLocalizations.of(context).autopayIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             const SizedBox(height: 28),
             Text(
-              "To set up AutoPay",
+              AppLocalizations.of(context).autopayToSetUp,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Go to "),
+            _buildNumberedStep(1, [
+              TextSpan(text: AppLocalizations.of(context).autopayStepGoTo),
               TextSpan(
-                text: "My Finances > Wallet > AutoPay.",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).autopayPathFinancesWallet,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Tap on "),
+            _buildNumberedStep(2, [
+              TextSpan(text: AppLocalizations.of(context).autopayStepTapOn),
               TextSpan(
-                text: "Enable",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).autopayEnable,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " to start the set up."),
-            ]),
-            _buildNumberedStep(3, const [
               TextSpan(
-                text:
-                    "Choose AutoPay instantly or manual method. If you haven't added bank details, you'll be prompted to add them. Complete the AutoPayment setup with your preferred method.",
+                text: AppLocalizations.of(context).autopayToStartSetup,
               ),
             ]),
-            _buildNumberedStep(4, const [
+            _buildNumberedStep(3, [
               TextSpan(
-                text: "Select the items",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).autopayStepChooseMethod,
               ),
-              TextSpan(text: " you want to AutoPay against."),
             ]),
-            _buildNumberedStep(5, const [
-              TextSpan(text: "Lastly, "),
+            _buildNumberedStep(4, [
               TextSpan(
-                text: "authorize Revun",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).autopaySelectItems,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               TextSpan(
-                text:
-                    " to make payments on your behalf based on the AutoPay settings you make.",
+                text: AppLocalizations.of(context).autopayYouWantToPayAgainst,
+              ),
+            ]),
+            _buildNumberedStep(5, [
+              TextSpan(text: AppLocalizations.of(context).autopayLastly),
+              TextSpan(
+                text: AppLocalizations.of(context).autopayAuthorizeRevun,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              TextSpan(
+                text: AppLocalizations.of(
+                  context,
+                ).autopayMakePaymentsOnBehalf,
               ),
             ]),
             const SizedBox(height: 20),
-            _buildActionLink("Enable AutoPay"),
+            _buildActionLink(AppLocalizations.of(context).autopayEnableLink),
             const SizedBox(height: 28),
             Text(
-              "To cancel AutoPay",
+              AppLocalizations.of(context).autopayToCancel,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Go to "),
+            _buildNumberedStep(1, [
+              TextSpan(text: AppLocalizations.of(context).autopayStepGoTo),
               TextSpan(
-                text: "My Finances > Wallet > AutoPay.",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).autopayPathFinancesWallet,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Tap on the "),
+            _buildNumberedStep(2, [
+              TextSpan(text: AppLocalizations.of(context).autopayStepTapOnThe),
               TextSpan(
-                text: "Disable AutoPay",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                text: AppLocalizations.of(context).autopayDisable,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " button."),
+              TextSpan(text: AppLocalizations.of(context).autopayButton),
             ]),
-            _buildNumberedStep(3, const [
+            _buildNumberedStep(3, [
               TextSpan(
-                text:
-                    "Enter password for verification, and your AutoPay will be disabled.",
+                text: AppLocalizations.of(context).autopayStepEnterPassword,
               ),
             ]),
             const SizedBox(height: 16),
             Text(
-              "You can always enable AutoPay again.",
+              AppLocalizations.of(context).autopayCanEnableAgain,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             const SizedBox(height: 40),
             Text(
-              "Related topics",
+              AppLocalizations.of(context).helpCenterRelatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
@@ -125,7 +129,7 @@ class AutoPaySetupCancelPage extends StatelessWidget {
             const SizedBox(height: 16),
             _buildRelatedLink(
               context,
-              "How do I add or withdraw money from my Wallet?",
+              AppLocalizations.of(context).autopayRelatedWallet,
             ),
             const SizedBox(height: 40),
             _buildFooterSupport(context),
@@ -231,7 +235,7 @@ class AutoPaySetupCancelPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpCenterWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -246,7 +250,7 @@ class AutoPaySetupCancelPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -265,7 +269,7 @@ class AutoPaySetupCancelPage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpCenterRaiseATicket,
               style: AppTextStyleSU.semiBold16(
                 AppColors.primaryColor,
               ).copyWith(fontSize: 16),

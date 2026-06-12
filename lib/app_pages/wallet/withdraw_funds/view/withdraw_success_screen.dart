@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class WithdrawSuccessScreen extends StatefulWidget {
@@ -63,7 +64,7 @@ class _WithdrawSuccessScreenState extends State<WithdrawSuccessScreen> {
                 ),
                 20.verticalSpace,
                 Text(
-                  'Withdrawal successful',
+                  AppLocalizations.of(context).withdrawSuccessTitle,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.semiBold20(
                     WithdrawSuccessScreen._success,
@@ -71,7 +72,7 @@ class _WithdrawSuccessScreenState extends State<WithdrawSuccessScreen> {
                 ),
                 12.verticalSpace,
                 Text(
-                  'No further action is required from you.',
+                  AppLocalizations.of(context).withdrawSuccessSubtitle,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular16(
                     WithdrawSuccessScreen._success,

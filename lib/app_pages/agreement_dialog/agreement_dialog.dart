@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/api/api_service/auth_services.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -60,14 +61,14 @@ class AgreementRequiredDialog extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Agreement required',
+                              AppLocalizations.of(context).agreementRequiredTitle,
                               style: AppTextStyleSU.semiBold18(
                                 AppColors.primaryColor,
                               ),
                             ),
                             12.verticalSpace,
                             Text(
-                              'Term of Use',
+                              AppLocalizations.of(context).agreementTermOfUse,
                               style: AppTextStyleSU.regular16(
                                 AppColors.secondaryText,
                               ),
@@ -82,7 +83,7 @@ class AgreementRequiredDialog extends StatelessWidget {
                   24.verticalSpace,
                   // Body text
                   Text(
-                    'Real estate boards require you to accept term of use to see the full use of the property.',
+                    AppLocalizations.of(context).agreementRequiredBody,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryColor,
                       textHeight: 1.5,
@@ -104,7 +105,7 @@ class AgreementRequiredDialog extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: Text(
-                        'Accept',
+                        AppLocalizations.of(context).agreementAccept,
                         style: AppTextStyleSU.bold16(AppColors.blueSegment),
                       ),
                     ),
@@ -171,11 +172,11 @@ class AgreementDialog extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: 'Toronto Regional Real Estate Board ',
+                      text: AppLocalizations.of(context).agreementTrrebBoardName,
                       style: AppTextStyleSU.bold16(AppColors.primaryColor),
                     ),
                     TextSpan(
-                      text: '(TRREB)',
+                      text: AppLocalizations.of(context).agreementTrrebAbbreviation,
                       style: AppTextStyleSU.bold16(AppColors.newPrimaryColor),
                     ),
                   ],
@@ -183,7 +184,7 @@ class AgreementDialog extends StatelessWidget {
               ),
               16.verticalSpace,
               Text(
-                'Term of Use',
+                AppLocalizations.of(context).agreementTermOfUse,
                 style: AppTextStyleSU.regular16(AppColors.secondaryText),
               ),
               32.verticalSpace,
@@ -191,11 +192,7 @@ class AgreementDialog extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   child: Text(
-                    'You are agreeing to comply and be bound by the following terms of service and use.\n\n'
-                    'Acknowledges TREB\u2019s ownership of, and the validity of TREB\u2019s proprietary rights and copyright in the MLS\u00AE database, MLS\u00AE data, TREB\u2019s MLS\u00AE System, and Listing Information.\n\n'
-                    'Agree not to directly or indirectly, display, post, disseminate, distribute, publish, broadcast, transfer, sell or sublicense any Listing Information to another individual or entity. The prohibited uses expressly include \u201Cscraping\u201D (including \u201Cscreen scraping\u201D and \u201Cdatabase scraping\u201D), \u201Cdata mining\u201D or any other activity intended to collect, store, re-organize, summarize or manipulate any Listing Information or any related data.\n\n'
-                    'TREB, and other TREB Members or their duly authorized representatives might access the VOW for the purposes of verifying compliance with MLS\u00AE Rules and Policies (including the VOW Rules) and monitoring the display of Members\u2019 Listings by the VOW.\n\n'
-                    'Information is deemed reliable but is not guaranteed accurate by TREB.',
+                    AppLocalizations.of(context).agreementTrrebTermsBody,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryColor,
                       textHeight: 1.375,
@@ -217,7 +214,7 @@ class AgreementDialog extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'Reject',
+                          AppLocalizations.of(context).agreementReject,
                           style: AppTextStyleSU.bold16(
                             AppColors.newPrimaryColor,
                           ),
@@ -241,7 +238,7 @@ class AgreementDialog extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'Accept',
+                          AppLocalizations.of(context).agreementAccept,
                           style: AppTextStyleSU.bold16(Colors.white),
                         ),
                       ),

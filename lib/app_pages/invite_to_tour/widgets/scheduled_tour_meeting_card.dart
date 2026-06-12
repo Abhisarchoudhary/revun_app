@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -50,7 +51,7 @@ class ScheduledTourMeetingCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
-                children: [_buildContent(), _buildJoinButton()],
+                children: [_buildContent(context), _buildJoinButton(context)],
               ),
             ),
           ),
@@ -59,7 +60,7 @@ class ScheduledTourMeetingCard extends StatelessWidget {
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 16.h, bottom: 8.h),
       decoration: BoxDecoration(
@@ -70,19 +71,31 @@ class ScheduledTourMeetingCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Scheduled Tour Meeting',
+            AppLocalizations.of(context).inviteToTourScheduledTourMeeting,
             style: AppTextStyleSU.bold18(AppColors.primaryText),
           ),
           20.verticalSpace,
-          _buildInfoRow('Description', description),
+          _buildInfoRow(
+            AppLocalizations.of(context).inviteToTourDescriptionLabel,
+            description,
+          ),
           18.verticalSpace,
-          _buildInfoRow('Format', format),
+          _buildInfoRow(
+            AppLocalizations.of(context).inviteToTourFormatLabel,
+            format,
+          ),
           18.verticalSpace,
-          _buildInfoRow('Date', date),
+          _buildInfoRow(
+            AppLocalizations.of(context).inviteToTourDateLabel,
+            date,
+          ),
           18.verticalSpace,
-          _buildInfoRow('Time', time),
+          _buildInfoRow(
+            AppLocalizations.of(context).inviteToTourTimeLabel,
+            time,
+          ),
           18.verticalSpace,
-          _buildParticipantsRow(),
+          _buildParticipantsRow(context),
           13.verticalSpace,
         ],
       ),
@@ -109,12 +122,12 @@ class ScheduledTourMeetingCard extends StatelessWidget {
     );
   }
 
-  Widget _buildParticipantsRow() {
+  Widget _buildParticipantsRow(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: Text(
-            'Participants',
+            AppLocalizations.of(context).inviteToTourParticipantsLabel,
             style: AppTextStyleSU.regular14(AppColors.secondaryText),
           ),
         ),
@@ -147,7 +160,7 @@ class ScheduledTourMeetingCard extends StatelessWidget {
     );
   }
 
-  Widget _buildJoinButton() {
+  Widget _buildJoinButton(BuildContext context) {
     return GestureDetector(
       onTap: onJoinTour,
       child: Container(
@@ -164,7 +177,10 @@ class ScheduledTourMeetingCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
         ),
         alignment: Alignment.center,
-        child: Text('Join Tour', style: AppTextStyleSU.bold16(Colors.white)),
+        child: Text(
+          AppLocalizations.of(context).inviteToTourJoinTour,
+          style: AppTextStyleSU.bold16(Colors.white),
+        ),
       ),
     );
   }

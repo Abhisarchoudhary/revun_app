@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/app_pages/add_property/pages/key_access/keys_camera_page.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
@@ -29,7 +30,9 @@ class _UploadImageForKeysPageState extends State<UploadImageForKeysPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Keys Provided"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyKeysProvided,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Padding(
@@ -39,7 +42,7 @@ class _UploadImageForKeysPageState extends State<UploadImageForKeysPage> {
               children: [
                 8.verticalSpace,
                 Text(
-                  "Upload images for your keys",
+                  AppLocalizations.of(context).addPropertyUploadKeyImages,
                   style: AppTextStyleSU.semiBold24(
                     AppColors.primaryColor,
                     textHeight: 32 / 24,
@@ -135,7 +138,7 @@ class _UploadImageForKeysPageState extends State<UploadImageForKeysPage> {
                 ),
                 16.verticalSpace,
                 AppCommonButtonContainer(
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   isDisabled:
                       state.keyAccessState?.keysProvided
                           ?.where((element) => element?.photoURL != null)
@@ -237,7 +240,9 @@ class KeyProvidedImageDialog extends StatelessWidget {
                         children: [
                           Expanded(
                             child: AppCommonButtonContainer(
-                              text: "Delete",
+                              text: AppLocalizations.of(
+                                context,
+                              ).addPropertyDelete,
                               onPressed: () {
                                 context.read<AddPropertyCubit>().updateKeyImage(
                                   index,
@@ -254,7 +259,9 @@ class KeyProvidedImageDialog extends StatelessWidget {
                           16.horizontalSpace,
                           Expanded(
                             child: AppCommonButtonContainer(
-                              text: "Replace",
+                              text: AppLocalizations.of(
+                                context,
+                              ).addPropertyReplace,
                               onPressed: () async {
                                 Navigator.of(context).pop();
                                 Navigator.push(

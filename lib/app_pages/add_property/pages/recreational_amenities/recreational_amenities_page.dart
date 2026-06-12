@@ -7,6 +7,7 @@ import 'package:revun/app_pages/add_property/add_property_state.dart';
 
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/page_step_navigator.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -35,7 +36,9 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'Property Features'),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyFeaturesTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Column(
@@ -58,9 +61,15 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                         textHeight: 32 / 24,
                       ),
                       children: [
-                        const TextSpan(text: 'Additional property '),
                         TextSpan(
-                          text: 'features',
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyAdditionalFeaturesPrefix,
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(
+                            context,
+                          ).addPropertyAdditionalFeaturesHighlight,
                           style: AppTextStyleSU.semiBold24(
                             const Color(0xFF0055FF), // Blue highlight
                             textHeight: 32 / 24,
@@ -94,7 +103,9 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                         children: [
                           16.horizontalSpace,
                           Text(
-                            "Recreational Amenities",
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyRecreationalAmenities,
                             style: AppTextStyleSU.semiBold18(
                               AppColors.primaryColor,
                             ),
@@ -220,7 +231,7 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                         AppCommonButtonContainer(
                           height: 50.h,
                           width: 102.w,
-                          text: "Skip",
+                          text: AppLocalizations.of(context).skip,
                           onPressed: () {
                             context
                                 .read<AddPropertyCubit>()
@@ -246,7 +257,9 @@ class _RecreationalAmenitiesPageState extends State<RecreationalAmenitiesPage> {
                                         ?.totalSelectedItems ??
                                     0) ==
                                 0,
-                            text: widget.isEditMode ? "Save" : "Next",
+                            text: widget.isEditMode
+                                ? AppLocalizations.of(context).save
+                                : AppLocalizations.of(context).next,
                             onPressed: () {
                               context
                                   .read<AddPropertyCubit>()

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -48,7 +49,7 @@ class VehicleInfoDialog extends StatelessWidget {
                         ), // placeholder to balance the close icon
                         Expanded(
                           child: Text(
-                            "Ownership of Vehicle",
+                            AppLocalizations.of(context).documentsOwnershipOfVehicle,
                             textAlign:
                                 TextAlign.center, // ensures text stays centered
                             style: AppTextStyleSU.semiBold16(
@@ -72,29 +73,36 @@ class VehicleInfoDialog extends StatelessWidget {
                     40.verticalSpace,
                     RichText(
                       text: TextSpan(
-                        text: "A government-issued document that proves the ",
+                        text: AppLocalizations.of(
+                          context,
+                        ).documentsVehicleOwnershipDescPart1,
                         style: AppTextStyleSU.regular16(
                           AppColors.primaryText,
                           textHeight: 24 / 16,
                         ),
                         children: [
                           TextSpan(
-                            text: "legal ownership of a vehicle, ",
+                            text: AppLocalizations.of(
+                              context,
+                            ).documentsVehicleOwnershipDescPart2,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text: "such as a ",
+                            text: AppLocalizations.of(
+                              context,
+                            ).documentsVehicleOwnershipDescPart3,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                "registration certificate or title certificate.",
+                            text: AppLocalizations.of(
+                              context,
+                            ).documentsVehicleOwnershipDescPart4,
                             style: AppTextStyleSU.semiBold16(
                               AppColors.primaryText,
                               textHeight: 24 / 16,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 
@@ -15,7 +16,7 @@ class KeysPhotosView extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Photos & Videos",
+          AppLocalizations.of(context).keysPhotosTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -26,7 +27,10 @@ class KeysPhotosView extends StatelessWidget {
           children: [
             _heroVideo(),
             32.verticalSpace,
-            Text("Lockbox", style: AppTextStyleSU.semiBold20(_primary)),
+            Text(
+              AppLocalizations.of(context).keysPhotosLockbox,
+              style: AppTextStyleSU.semiBold20(_primary),
+            ),
             16.verticalSpace,
             _largeImage(ImagePath.propertyTempImage3),
             8.verticalSpace,
@@ -38,7 +42,10 @@ class KeysPhotosView extends StatelessWidget {
               ],
             ),
             32.verticalSpace,
-            Text("Keys", style: AppTextStyleSU.semiBold20(_primary)),
+            Text(
+              AppLocalizations.of(context).keysPhotosKeys,
+              style: AppTextStyleSU.semiBold20(_primary),
+            ),
             16.verticalSpace,
             _largeImage(ImagePath.propertyTempImage2),
             8.verticalSpace,

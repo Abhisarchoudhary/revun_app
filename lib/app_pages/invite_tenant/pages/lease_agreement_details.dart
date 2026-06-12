@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_tenant/pages/offer_reservation_view.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/models/offer/offer.dart';
@@ -18,7 +19,7 @@ class LeaseAgreementDetails extends StatelessWidget {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          "Offer to Lease",
+          AppLocalizations.of(context).inviteTenantOfferToLeaseTitle,
           style: AppTextStyleSU.semiBold16(AppColors.primaryText),
         ),
       ),
@@ -30,7 +31,7 @@ class LeaseAgreementDetails extends StatelessWidget {
             Image.asset(ImagePath.leaseAgreementImage),
             24.verticalSpace,
             Text(
-              "Thank you for completing and signing your offer to lease documents.",
+              AppLocalizations.of(context).inviteTenantLeaseAgreementThankYou,
               style: AppTextStyleSU.semiBold18(
                 AppColors.primaryText,
                 textHeight: 24 / 18,
@@ -43,14 +44,14 @@ class LeaseAgreementDetails extends StatelessWidget {
               textAlign: TextAlign.start,
               text: TextSpan(
                 text:
-                    "Your offer to lease documents have been sent to the next party for signing. You can view this offer anytime in ",
+                    AppLocalizations.of(context).inviteTenantLeaseSentToNextParty,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryText,
                   textHeight: 20 / 16,
                 ),
                 children: [
                   TextSpan(
-                    text: 'My Stays',
+                    text: AppLocalizations.of(context).inviteTenantMyStays,
                     style: AppTextStyleSU.semiBold16(
                       AppColors.primaryText,
                       textHeight: 20 / 16,
@@ -62,7 +63,7 @@ class LeaseAgreementDetails extends StatelessWidget {
             36.verticalSpace,
             AppCommonButton(
               width: double.infinity,
-              text: "Done",
+              text: AppLocalizations.of(context).done,
               backgroundColor: AppColors.newPrimaryColor,
               onPressed: () {
                 Navigator.pushAndRemoveUntil(

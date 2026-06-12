@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -190,7 +191,7 @@ class _FeatureOnboardingOverlayState extends State<FeatureOnboardingOverlay> {
                             return GestureDetector(
                               onTap: widget.allowDismiss ? _dismiss : _skipToEnd,
                               child: Text(
-                                'Skip',
+                                AppLocalizations.of(context).commonSkip,
                                 style: AppTextStyleSU.regular16(Colors.grey),
                               ),
                             );
@@ -385,7 +386,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Text(
-                          'Skip',
+                          AppLocalizations.of(context).commonSkip,
                           style: AppTextStyleSU.regular16(Colors.grey),
                         ),
                       ),
@@ -470,7 +471,7 @@ class _OnboardingViewerPageState extends State<OnboardingViewerPage> {
                         ),
                       ),
                       child: Text(
-                        'Get Started',
+                        AppLocalizations.of(context).commonGetStarted,
                         style: AppTextStyleSU.semiBold18(Colors.white),
                       ),
                     ),

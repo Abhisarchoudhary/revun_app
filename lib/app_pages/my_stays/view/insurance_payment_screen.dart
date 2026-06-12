@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/my_stays/view/insurance_payment_success_screen.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -16,12 +17,12 @@ class InsurancePaymentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Payment"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).insurancePaymentTitle),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.fromLTRB(16, 16, 16, 42),
         child: AppCommonButton(
           width: double.infinity,
-          text: "Complete Payment",
+          text: AppLocalizations.of(context).insurancePaymentCompletePayment,
           onPressed: () {
             Navigator.push(
               context,
@@ -40,11 +41,11 @@ class InsurancePaymentScreen extends StatelessWidget {
             24.verticalSpace,
             RichText(
               text: TextSpan(
-                text: "Select Payment ",
+                text: AppLocalizations.of(context).insurancePaymentSelectPaymentPrefix,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: "frequency",
+                    text: AppLocalizations.of(context).insurancePaymentFrequency,
                     style: AppTextStyleSU.semiBold24(AppColors.blueSegment),
                   ),
                 ],
@@ -54,7 +55,7 @@ class InsurancePaymentScreen extends StatelessWidget {
             _frequencySelector(),
             24.verticalSpace,
             Text(
-              "Payment Methods",
+              AppLocalizations.of(context).insurancePaymentMethods,
               style: AppTextStyleSU.semiBold20(
                 AppColors.primaryText,
                 textHeight: 24 / 20,
@@ -76,7 +77,7 @@ class InsurancePaymentScreen extends StatelessWidget {
           children: [
             Expanded(
               child: _frequencyOption(
-                label: "Monthly",
+                label: AppLocalizations.of(context).insurancePaymentMonthly,
                 price: "\$28.99",
                 isSelected: selected == 0,
                 onTap: () => _selectedFrequency.value = 0,
@@ -85,11 +86,11 @@ class InsurancePaymentScreen extends StatelessWidget {
             15.horizontalSpace,
             Expanded(
               child: _frequencyOption(
-                label: "Annual",
+                label: AppLocalizations.of(context).insurancePaymentAnnual,
                 price: "\$325.99",
                 isSelected: selected == 1,
                 onTap: () => _selectedFrequency.value = 1,
-                badge: "Save 10%",
+                badge: AppLocalizations.of(context).insurancePaymentSave10Percent,
               ),
             ),
           ],
@@ -216,7 +217,7 @@ class InsurancePaymentScreen extends StatelessWidget {
                             children: [
                               SvgPicture.string(_applePaySvg, height: 22.h),
                               Text(
-                                "Recommended",
+                                AppLocalizations.of(context).insurancePaymentRecommended,
                                 style: TextStyle(
                                   fontFamily: 'Helvetica',
                                   fontStyle: FontStyle.italic,

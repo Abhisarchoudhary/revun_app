@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/add_property/add_property_cubit.dart';
 import 'package:revun/app_pages/add_property/add_property_state.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/step_indicator.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -23,7 +24,9 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Add More Details"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).addPropertyAddMoreDetailsTitle,
+      ),
       body: BlocBuilder<AddPropertyCubit, AddPropertyState>(
         builder: (context, state) {
           return Padding(
@@ -38,9 +41,14 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                       textHeight: 32 / 24,
                     ),
                     children: [
-                      const TextSpan(text: "Add more details of your "),
                       TextSpan(
-                        text: "unit",
+                        text:
+                            AppLocalizations.of(
+                              context,
+                            ).addPropertyAddMoreDetailsHeadingPrefix,
+                      ),
+                      TextSpan(
+                        text: AppLocalizations.of(context).addPropertyUnit,
                         style: AppTextStyleSU.semiBold24(
                           const Color(0xFF2972F5),
                           textHeight: 32 / 24,
@@ -107,7 +115,9 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Fill in details now",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyFillInDetailsNow,
                                 style: AppTextStyleSU.semiBold18(
                                   AppColors.primaryText,
                                   textHeight: 1.2,
@@ -125,7 +135,9 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                                   12.horizontalSpace,
                                   Expanded(
                                     child: Text(
-                                      "Add room-by-room info (bedrooms, living room, bathrooms, etc.)",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).addPropertyRoomByRoomInfo,
                                       style: AppTextStyleSU.regular14(
                                         AppColors.primaryText,
                                         textHeight: 20 / 14,
@@ -148,7 +160,9 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                                   12.horizontalSpace,
                                   Expanded(
                                     child: Text(
-                                      "Add property features like parking, outdoor amenities, and more",
+                                      AppLocalizations.of(
+                                        context,
+                                      ).addPropertyFeaturesLikeParking,
                                       style: AppTextStyleSU.regular14(
                                         AppColors.primaryText,
                                         textHeight: 20 / 14,
@@ -167,15 +181,21 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                                     children: [
                                       _buildImageThumbnail(
                                         ImagePath.bedroomImage,
-                                        "Bedroom",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyBedroom,
                                       ),
                                       _buildImageThumbnail(
                                         ImagePath.bathroomImage,
-                                        "Bathroom",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyBathroom,
                                       ),
                                       _buildImageThumbnail(
                                         ImagePath.kitchenImage,
-                                        "Kitchen",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyKitchen,
                                       ),
                                     ],
                                   ),
@@ -186,15 +206,21 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                                     children: [
                                       _buildImageThumbnail(
                                         ImagePath.hvacImage,
-                                        "HVAC",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyHvac,
                                       ),
                                       _buildImageThumbnail(
                                         ImagePath.featuresImage,
-                                        "Features",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyFeatures,
                                       ),
                                       _buildImageThumbnail(
                                         ImagePath.amenitiesImage,
-                                        "Amenities",
+                                        AppLocalizations.of(
+                                          context,
+                                        ).addPropertyAmenities,
                                       ),
                                     ],
                                   ),
@@ -264,7 +290,9 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Skip & finish later",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertySkipAndFinishLater,
                                 style: AppTextStyleSU.semiBold18(
                                   const Color(0xFF20364D),
                                   textHeight: 1.2,
@@ -272,7 +300,9 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                               ),
                               14.verticalSpace,
                               Text(
-                                "You can list your property now and update details anytime",
+                                AppLocalizations.of(
+                                  context,
+                                ).addPropertyListNowUpdateLater,
                                 style: AppTextStyleSU.regular16(
                                   const Color(0xFF6A7282),
                                   textHeight: 22 / 16,
@@ -288,7 +318,7 @@ class _AddMoreDetailsPageState extends State<AddMoreDetailsPage> {
                 Spacer(),
                 16.verticalSpace,
                 AppCommonButtonContainer(
-                  text: "Save",
+                  text: AppLocalizations.of(context).save,
                   onPressed: () {
                     context
                         .read<AddPropertyCubit>()

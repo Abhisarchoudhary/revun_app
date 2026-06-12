@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_tenant/pages/add_tenants/addtetants_sourceIncome.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
@@ -31,13 +32,13 @@ class _SourceOfIncomeSelectionPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CommonAppbar(
-        title: "Source of ",
+        title: AppLocalizations.of(context).inviteTenantSourceOfIncomeTitle,
         actions: [SvgIcon(assetPath: ImagePath.deleteIcon), 16.horizontalSpace],
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 42),
         child: AppCommonButton(
-          text: "Save & Next",
+          text: AppLocalizations.of(context).inviteTenantSaveAndNext,
           onPressed: () {
             NavigationService.navigateTo(
               AppRoutes.inviteTenantView,
@@ -100,7 +101,7 @@ class _SourceOfIncomeSelectionPageState
                     NavigationService.navigateTo(AppRoutes.sourceOfIncomeView);
                   },
                   borderRadius: BorderRadius.circular(16.r),
-                  text: 'Additional Income',
+                  text: AppLocalizations.of(context).inviteTenantAdditionalIncome,
                   width: 211.w,
                   height: 40.h,
                   borderWidth: 1.5,

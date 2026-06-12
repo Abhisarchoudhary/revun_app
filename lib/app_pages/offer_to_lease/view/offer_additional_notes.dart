@@ -5,6 +5,7 @@ import 'package:revun/app_pages/offer_to_lease/cubit/reserve_cubit.dart';
 import 'package:revun/common_widget/app_bar_common.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -51,7 +52,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
     return Scaffold(
       appBar: AppBarCommon(
         assetPath: ImagePath.backThemeIcon,
-        titleText: "Offer to Lease",
+        titleText: AppLocalizations.of(context).offerToLeaseTitle,
         iconHeight: 40,
       ),
       bottomNavigationBar:
@@ -73,7 +74,10 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                               ),
                             );
                           },
-                          text: "Skip & Continue",
+                          text:
+                              AppLocalizations.of(
+                                context,
+                              ).offerToLeaseSkipAndContinue,
                           height: 50.h,
                           backgroundColor: Colors.transparent,
                           borderColor: Colors.transparent,
@@ -104,7 +108,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                               ),
                             );
                           },
-                          text: "Confirm",
+                          text: AppLocalizations.of(context).offerToLeaseConfirm,
                           height: 50.h,
                           isDisabled: !hasValue,
                           borderRadius: BorderRadius.circular(16.r),
@@ -128,11 +132,14 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
               padding: EdgeInsets.all(16),
               child: RichText(
                 text: TextSpan(
-                  text: "Additional ",
+                  text: AppLocalizations.of(context).offerToLeaseAdditionalPrefix,
                   style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                   children: [
                     TextSpan(
-                      text: "Notes",
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          ).offerToLeaseNotesHighlight,
                       style: AppTextStyleSU.semiBold24(
                         AppColors.newPrimaryColor,
                       ),
@@ -150,7 +157,7 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
             Padding(
               padding: EdgeInsets.fromLTRB(16.w, 32.h, 16.w, 0),
               child: Text(
-                "Requests",
+                AppLocalizations.of(context).offerToLeaseRequests,
                 style: AppTextStyleSU.semiBold18(AppColors.primaryText),
               ),
             ),
@@ -180,7 +187,9 @@ class _OfferAdditionalNotesState extends State<OfferAdditionalNotes> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     hintText:
-                        "Add any requests or details (optional).\n\nExample: paint the walls, clean the home, add new blinds, or fix small items.",
+                        AppLocalizations.of(
+                          context,
+                        ).offerToLeaseRequestsHint,
                     hintStyle: AppTextStyleSU.regular16(
                       AppColors.activeBorderColor,
                       textHeight: 20 / 16,

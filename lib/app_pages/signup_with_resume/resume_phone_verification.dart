@@ -10,6 +10,7 @@ import 'package:revun/app_pages/signup_with_resume/resume_parsed_data_store.dart
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -141,14 +142,15 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                     children: [
                       20.verticalSpace,
                       Text(
-                        'Phone number verification',
+                        AppLocalizations.of(context)
+                            .signupResumePhoneNumberVerification,
                         style: AppTextStyleSU.semiBold24(
                           AppColors.primaryColor,
                         ),
                       ),
                       32.verticalSpace,
                       Text(
-                        'Phone number',
+                        AppLocalizations.of(context).signupResumePhoneNumber,
                         style: AppTextStyleSU.regular16(
                           AppColors.secondaryText,
                         ),
@@ -181,7 +183,8 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                                     color: AppColors.fieldBorderColor,
                                   ),
                                 ),
-                                hintText: 'Search',
+                                hintText:
+                                    AppLocalizations.of(context).signupResumeSearch,
                                 hintStyle: AppTextStyleSU.regular18(
                                   AppColors.primaryText.withValues(alpha: 0.3),
                                 ),
@@ -246,7 +249,8 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                                 isButtonEnabled: isTenDigits && isValid,
                                 showError:
                                     isTenDigits && !isValid
-                                        ? 'Invalid mobile number. Try Again!'
+                                        ? AppLocalizations.of(context)
+                                            .signupResumeInvalidMobileNumber
                                         : null,
                               );
                             },
@@ -268,7 +272,8 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                                 isButtonEnabled: isTenDigits && isValid,
                                 showError:
                                     isTenDigits && !isValid
-                                        ? 'Invalid mobile number. Try Again!'
+                                        ? AppLocalizations.of(context)
+                                            .signupResumeInvalidMobileNumber
                                         : null,
                               );
                             },
@@ -336,7 +341,8 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                                 Align(
                                   alignment: Alignment.centerLeft,
                                   child: Text(
-                                    "You'll need to confirm this phone number later",
+                                    AppLocalizations.of(context)
+                                        .signupResumeConfirmPhoneLater,
                                     style: AppTextStyleSU.regular14(
                                       AppColors.secondaryText,
                                     ),
@@ -355,7 +361,7 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
               KeyboardToolbar(
                 focusNodes: [_phoneFocusNode],
                 onDone: _submitPhone,
-                doneLabel: 'Done',
+                doneLabel: AppLocalizations.of(context).signupResumeDone,
               )
             else
               Padding(
@@ -366,7 +372,7 @@ class _ResumePhoneVerificationState extends State<ResumePhoneVerification> {
                     return AppCommonButton(
                       width: double.infinity,
                       height: 50.h,
-                      text: 'Verify',
+                      text: AppLocalizations.of(context).signupResumeVerify,
                       isLoading: state.isLoading,
                       onPressed: () {
                         if (isActive && !state.isLoading) {

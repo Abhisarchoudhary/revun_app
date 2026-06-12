@@ -11,6 +11,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/keyboard_toolbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/constants.dart' as constants;
@@ -102,7 +103,8 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
         );
       } else if (mounted) {
         ShowAppMessage.showToast(
-          cubit.state.otpMessage ?? 'Failed to send OTP',
+          cubit.state.otpMessage ??
+              AppLocalizations.of(context).updatePhoneFailedToSendOtp,
           type: ToastType.error,
         );
       }
@@ -132,7 +134,8 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
         );
       } else if (mounted) {
         ShowAppMessage.showToast(
-          cubit.state.otpMessage ?? 'Failed to send OTP',
+          cubit.state.otpMessage ??
+              AppLocalizations.of(context).updatePhoneFailedToSendOtp,
           type: ToastType.error,
         );
       }
@@ -145,7 +148,10 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CommonAppbar(
-        title: isRecovery ? 'Change recovery number' : 'Change number',
+        title:
+            isRecovery
+                ? AppLocalizations.of(context).updatePhoneChangeRecoveryNumber
+                : AppLocalizations.of(context).updatePhoneChangeNumber,
       ),
       body: Stack(
         children: [
@@ -155,7 +161,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              isRecovery ? 'New recovery phone number' : 'New Phone Number',
+              isRecovery
+                  ? AppLocalizations.of(context).updatePhoneNewRecoveryPhone
+                  : AppLocalizations.of(context).updatePhoneNewPhone,
               style: AppTextStyleSU.regular16(AppColors.subTextColor2),
             ),
             16.verticalSpace,
@@ -189,7 +197,7 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                               color: AppColors.fieldBorderColor,
                             ),
                           ),
-                          hintText: 'Search',
+                          hintText: AppLocalizations.of(context).search,
                           hintStyle: AppTextStyleSU.regular18(
                             AppColors.primaryText.withOpacity(.3),
                           ),
@@ -253,7 +261,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                                 isButtonEnabled: isTenDigits && isValid,
                                 showError:
                                     isTenDigits && !isValid
-                                        ? 'Invalid mobile number. Try Again!'
+                                        ? AppLocalizations.of(
+                                          context,
+                                        ).updatePhoneInvalidNumber
                                         : null,
                               );
                         } else {
@@ -264,7 +274,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                             isButtonEnabled: isTenDigits && isValid,
                             showError:
                                 isTenDigits && !isValid
-                                    ? 'Invalid mobile number. Try Again!'
+                                    ? AppLocalizations.of(
+                                      context,
+                                    ).updatePhoneInvalidNumber
                                     : null,
                           );
                         }
@@ -287,7 +299,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                                 isButtonEnabled: isTenDigits && isValid,
                                 showError:
                                     isTenDigits && !isValid
-                                        ? 'Invalid mobile number. Try Again!'
+                                        ? AppLocalizations.of(
+                                          context,
+                                        ).updatePhoneInvalidNumber
                                         : null,
                               );
                         } else {
@@ -298,7 +312,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                             isButtonEnabled: isTenDigits && isValid,
                             showError:
                                 isTenDigits && !isValid
-                                    ? 'Invalid mobile number. Try Again!'
+                                    ? AppLocalizations.of(
+                                      context,
+                                    ).updatePhoneInvalidNumber
                                     : null,
                           );
                         }
@@ -344,7 +360,9 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                       validator: (value) {
                         if (value?.number.isEmpty == true) {
-                          return 'Please enter phone number';
+                          return AppLocalizations.of(
+                            context,
+                          ).updatePhoneEnterPhoneNumber;
                         }
                         return null;
                       },
@@ -391,7 +409,7 @@ class _UpdatePhoneNumberState extends State<UpdatePhoneNumber> {
                     width: double.infinity,
                     height: 50.h,
                     child: AppCommonButton(
-                      text: 'Continue',
+                      text: AppLocalizations.of(context).continueButton,
                       elevation: 0,
                       onPressed: _onContinuePressed,
                       isDisabled: !canContinue,

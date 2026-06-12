@@ -14,6 +14,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/app_common_outline_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/tour_and_task/tour_and_task.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -55,7 +56,7 @@ class _RunningLateViewState extends State<RunningLateView> {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         ShowAppMessage.showToast(
-          "Location permission is denied",
+          AppLocalizations.of(context).runningLateLocationPermissionDenied,
           type: ToastType.error,
         );
         return; // Permission denied
@@ -82,7 +83,9 @@ class _RunningLateViewState extends State<RunningLateView> {
 
     if (position != null) {
       NavigationService.goBack;
-      ShowAppMessage.showToast("Location retrieve successfully!");
+      ShowAppMessage.showToast(
+        AppLocalizations.of(context).runningLateLocationRetrieved,
+      );
     }
   }
 
@@ -95,7 +98,9 @@ class _RunningLateViewState extends State<RunningLateView> {
           return time;
         });
         return Scaffold(
-          appBar: CommonAppbar(title: "Running late?"),
+          appBar: CommonAppbar(
+            title: AppLocalizations.of(context).runningLateTitle,
+          ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -270,7 +275,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                                   borderRadius: BorderRadius.circular(16.r),
                                 ),
                                 child: Text(
-                                  "Tour",
+                                  AppLocalizations.of(context).runningLateTourBadge,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.textWhiteColor,
                                   ),
@@ -292,7 +297,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                   children: [
                     20.verticalSpace,
                     Text(
-                      "What time will you arrive?",
+                      AppLocalizations.of(context).runningLateArrivalQuestion,
                       style: AppTextStyleSU.semiBold18(
                         AppColors.primaryText,
                         textHeight: 1.15,
@@ -300,7 +305,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                     ),
                     12.verticalSpace,
                     Text(
-                      "You can extend your arrival time by 15 minutes.",
+                      AppLocalizations.of(context).runningLateExtendInfo,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 20 / 14,
@@ -385,7 +390,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                             ),
                             8.horizontalSpace,
                             Text(
-                              "Share location",
+                              AppLocalizations.of(context).runningLateShareLocation,
                               style: AppTextStyleSU.semiBold15(
                                 AppColors.newPrimaryColor,
                               ),
@@ -402,7 +407,7 @@ class _RunningLateViewState extends State<RunningLateView> {
                         width: double.infinity,
                         backgroundColor: AppColors.newPrimaryColor,
                         borderColor: AppColors.newPrimaryColor,
-                        text: "Confirm",
+                        text: AppLocalizations.of(context).runningLateConfirm,
                         onPressed: () {
                           if (state.runningLateSelectedTime != null) {
                             context.read<YourTourCubit>().runningLateTourUpdate(
@@ -412,7 +417,11 @@ class _RunningLateViewState extends State<RunningLateView> {
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text("Please select a time slot"),
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).runningLateSelectTimeSlot,
+                                ),
                                 backgroundColor: AppColors.primaryColor,
                               ),
                             );

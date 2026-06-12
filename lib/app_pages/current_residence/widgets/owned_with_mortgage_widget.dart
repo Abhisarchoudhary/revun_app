@@ -125,9 +125,13 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
                       ),
                     ),
                   ),
-                  hintText: "Choose date",
+                  hintText:
+                      AppLocalizations.of(context).currentResidenceChooseDate,
                   labelTextSize: 16.sp,
-                  labelText: "Living Here Since",
+                  labelText:
+                      AppLocalizations.of(
+                        context,
+                      ).currentResidenceLivingHereSince,
                   initialValue:
                       state.livingSinceDate != null
                           ? DateFormat(
@@ -151,7 +155,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
             MyAccountTextField(
               controller: rentAmountController,
               focusNode: rentAmountFocusNode,
-              labelText: "Current rent",
+              labelText: AppLocalizations.of(context).currentResidenceCurrentRent,
               hintText: '\$0',
               labelTextSize: 16.sp,
               keyboardType: TextInputType.number,
@@ -191,7 +195,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
             // ),
             // 12.verticalSpace,
             Text(
-              "Payment obligation",
+              AppLocalizations.of(context).currentResidencePaymentObligation,
 
               style: AppTextStyleSU.regular16(
                 AppColors.subTextColor2,
@@ -242,7 +246,7 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
                     focusedErrorBorder: errorBorder,
                   ),
                   hint: Text(
-                    'Select',
+                    AppLocalizations.of(context).currentResidenceSelect,
                     // style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                   selectedItemBuilder: (context) {
@@ -269,7 +273,9 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
                           .toList(),
                   validator: (value) {
                     if (value == null) {
-                      return 'Please select an option.';
+                      return AppLocalizations.of(
+                        context,
+                      ).currentResidencePleaseSelectOption;
                     }
                     return null;
                   },
@@ -302,7 +308,9 @@ class _OwnedWithMortgageWidgetState extends State<OwnedWithMortgageWidget> {
             6.verticalSpace,
 
             Text(
-              "Will you still need to pay mortgage after the new\ntenancy starts?",
+              AppLocalizations.of(
+                context,
+              ).currentResidenceMortgageAfterTenancyQuestion,
 
               style: AppTextStyleSU.regular14(
                 AppColors.subTextColor2,

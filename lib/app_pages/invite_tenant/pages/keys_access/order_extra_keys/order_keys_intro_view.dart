@@ -7,6 +7,7 @@ import 'package:revun/app_pages/event_scheduling/cubit/event_scheduling_state.da
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/order_keys_models.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/order_extra_keys/select_keys_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
 class OrderKeysIntroView extends StatefulWidget {
@@ -39,7 +40,7 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
           backgroundColor: Colors.white,
           appBar: CommonAppbar(
             titleWidget: Text(
-              "Order New Keys",
+              AppLocalizations.of(context).orderKeysIntroOrderNewKeys,
               style: AppTextStyleSU.semiBold16(_primary),
             ),
             actions: [
@@ -73,11 +74,15 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
                                 ),
                                 children: [
                                   TextSpan(
-                                    text: "Key Concierge ",
+                                    text: AppLocalizations.of(
+                                      context,
+                                    ).orderKeysIntroKeyConcierge,
                                     style: TextStyle(color: _primary),
                                   ),
                                   TextSpan(
-                                    text: "Service",
+                                    text: AppLocalizations.of(
+                                      context,
+                                    ).orderKeysIntroService,
                                     style: TextStyle(color: _blue),
                                   ),
                                 ],
@@ -100,14 +105,16 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
                       ),
                       16.verticalSpace,
                       Text(
-                        "We arrange the full process for you, including pickup of the original key, professional duplication, and secure return.",
+                        AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroWeArrangeFullProcess,
                         style: AppTextStyleSU.regular16(
                           _subtext,
                         ).copyWith(height: 22 / 16),
                       ),
                       24.verticalSpace,
                       Text(
-                        "Service Details",
+                        AppLocalizations.of(context).orderKeysIntroServiceDetails,
                         style: AppTextStyleSU.semiBold18(
                           _primary,
                         ).copyWith(height: 28 / 18),
@@ -120,8 +127,12 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
 <path d="M13.1408 6.83612C12.9608 6.07612 12.0442 5.39029 10.9433 5.90279C9.8425 6.41695 9.6675 8.06779 11.3325 8.24279C12.085 8.32195 12.5758 8.15112 13.0242 8.63529C13.4742 9.11945 13.5575 10.467 12.4092 10.8303C11.2608 11.1936 10.1242 10.6261 10 9.82029M11.6533 5.00195V5.72695M11.6533 10.942V11.6686" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                        boldText: "Pricing: ",
-                        body: "\$19.99 per key + \$149.99 service fee + HST",
+                        boldText: AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroPricingLabel,
+                        body: AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroPricingBody,
                       ),
                       16.verticalSpace,
                       _detailRow(
@@ -131,9 +142,12 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
 <path d="M9.99602 11.666H10.0027M9.99602 14.9993H10.0027M13.3252 11.666H13.3327M6.66602 11.666H6.67352M6.66602 14.9993H6.67352" stroke="#001D3D" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 ''',
-                        boldText: "How It Works: ",
-                        body:
-                            "A maintenance technician will attend the property, retrieve the original key, coordinate the duplication, and return both the original key and the new copy securely.",
+                        boldText: AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroHowItWorksLabel,
+                        body: AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroHowItWorksBody,
                       ),
                       16.verticalSpace,
                       _detailRow(
@@ -143,9 +157,12 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
 <path d="M11.8737 9.15036V7.65786C11.8737 6.6487 11.0345 5.83203 9.9987 5.83203C8.96286 5.83203 8.1237 6.6487 8.1237 7.65703V9.15036M9.9987 14.1654C8.38786 14.1654 7.08203 12.8937 7.08203 11.3262C7.08203 9.7587 8.38786 8.4862 9.9987 8.4862C11.6095 8.4862 12.9154 9.75786 12.9154 11.3262C12.9154 12.8945 11.6095 14.1654 9.9987 14.1654Z" stroke="#001D3D" stroke-width="1.25" stroke-linecap="round"/>
 </svg>
 ''',
-                        boldText: "Quality Assurance: ",
-                        body:
-                            "Each key is professionally cut and checked before being returned.",
+                        boldText: AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroQualityAssuranceLabel,
+                        body: AppLocalizations.of(
+                          context,
+                        ).orderKeysIntroQualityAssuranceBody,
                       ),
                       16.verticalSpace,
                       Container(
@@ -165,14 +182,17 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
                             ).copyWith(height: 20 / 14),
                             children: [
                               TextSpan(
-                                text: "Important Note: ",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).orderKeysIntroImportantNoteLabel,
                                 style: AppTextStyleSU.semiBold14(
                                   _subtext,
                                 ).copyWith(height: 20 / 14),
                               ),
-                              const TextSpan(
-                                text:
-                                    "The service fee covers pickup, secure handling, coordination, duplication, and return of the original key. Please ensure the original key is available at the scheduled time to avoid a \$49 missed visit fee.",
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).orderKeysIntroImportantNoteBody,
                               ),
                             ],
                           ),
@@ -251,7 +271,10 @@ class _OrderKeysIntroViewState extends State<OrderKeysIntroView> {
               color: _blue,
               borderRadius: BorderRadius.circular(16.r),
             ),
-            child: Text("Next", style: AppTextStyleSU.semiBold18(Colors.white)),
+            child: Text(
+              AppLocalizations.of(context).next,
+              style: AppTextStyleSU.semiBold18(Colors.white),
+            ),
           ),
         ),
       ),

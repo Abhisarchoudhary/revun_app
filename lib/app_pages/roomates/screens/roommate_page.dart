@@ -7,6 +7,7 @@ import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
 import 'package:revun/config/preferences_manager.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -22,7 +23,7 @@ class FindARoomate extends StatelessWidget {
       preferencesKey: PreferencesKeys.roommatesOnboardingSeen,
       pages: _roommatesOnboardingPages(),
       child: Scaffold(
-        appBar: CommonAppbar(title: "Find a roommate"),
+        appBar: CommonAppbar(title: AppLocalizations.of(context).roommateFindARoommate),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
@@ -30,12 +31,12 @@ class FindARoomate extends StatelessWidget {
             children: [
               24.verticalSpace,
               Text(
-                "Find your perfect roommate",
+                AppLocalizations.of(context).roommateFindYourPerfect,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
               ),
               24.verticalSpace,
               Text(
-                "Answer a few quick questions so we can match you with the best roommates.",
+                AppLocalizations.of(context).roommateAnswerQuickQuestions,
                 style: AppTextStyleSU.regular16(
                   AppColors.primaryText,
                   textHeight: 20 / 16,
@@ -56,7 +57,7 @@ class FindARoomate extends StatelessWidget {
                   SvgIcon(assetPath: ImagePath.findAroomate),
                   8.horizontalSpace,
                   Text(
-                    "Match with tenants who share your lifestyle",
+                    AppLocalizations.of(context).roommateMatchTenantsLifestyle,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ],
@@ -67,7 +68,7 @@ class FindARoomate extends StatelessWidget {
                   SvgIcon(assetPath: ImagePath.message),
                   8.horizontalSpace,
                   Text(
-                    "Send & receive roommate invites",
+                    AppLocalizations.of(context).roommateSendReceiveInvites,
                     style: AppTextStyleSU.regular16(AppColors.primaryText),
                   ),
                 ],

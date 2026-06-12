@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:revun/app_pages/source_of_income/cubit/source_of_income_state.dart';
 import 'package:revun/app_pages/source_of_income/source_of_income_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/constants.dart';
 
 import '../../../api/base_service.dart';
@@ -323,7 +324,8 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
         log('Failed to save income data: $response');
         emit(
           state.copyWith(
-            errorMessage: 'Failed to save data. Please try again.',
+            errorMessage:
+                AppLocalizations.of(context).sourceFailedToSaveData,
           ),
         );
         return false;
@@ -404,7 +406,8 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
           emit(
             state.copyWith(
               isLoading: false,
-              errorMessage: 'Failed to delete income sources',
+              errorMessage:
+                  AppLocalizations.of(context).sourceFailedToDeleteIncomeSources,
             ),
           );
           return false;
@@ -419,7 +422,8 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
       emit(
         state.copyWith(
           isLoading: false,
-          errorMessage: 'Failed to delete income sources',
+          errorMessage:
+              AppLocalizations.of(context).sourceFailedToDeleteIncomeSources,
         ),
       );
       return false;
@@ -974,8 +978,10 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
         print("Current pet saved successfully");
         context.read<AccountDetailsCubit>().fetchAccountInformation();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Data added successfully"),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).sourceDataAddedSuccessfully,
+            ),
             backgroundColor: Colors.green,
           ),
         );
@@ -1039,26 +1045,26 @@ class SourceOfIncomeCubit extends Cubit<SourceOfIncomeState> {
 
       builder:
           (_) => AppCommonBulletDialog(
-            title: "Have you included all your tax and government benefits?",
+            title: AppLocalizations.of(context).sourceTaxBenefitsDialogTitle,
 
             description:
-                "To ensure accurate review of your application, include any additional income you regularly receive.",
+                AppLocalizations.of(context).sourceTaxBenefitsDialogDescription,
 
             bulletPoints: [
-              "Provincial or Territorial Benefits",
-              "Canada Child Benefit",
-              "Canada Workers Benefit",
-              "Climate Action Incentive Payment",
-              "Disability Tax Credit",
-              "Employment Insurance",
-              "GST/HST Credit",
-              "Old Age Security",
-              "Guaranteed Income Supplement",
+              AppLocalizations.of(context).sourceBenefitProvincialTerritorial,
+              AppLocalizations.of(context).sourceBenefitCanadaChild,
+              AppLocalizations.of(context).sourceBenefitCanadaWorkers,
+              AppLocalizations.of(context).sourceBenefitClimateAction,
+              AppLocalizations.of(context).sourceBenefitDisabilityTaxCredit,
+              AppLocalizations.of(context).sourceBenefitEmploymentInsurance,
+              AppLocalizations.of(context).sourceBenefitGstHstCredit,
+              AppLocalizations.of(context).sourceBenefitOldAgeSecurity,
+              AppLocalizations.of(context).sourceBenefitGuaranteedIncomeSupplement,
             ],
 
             addition: true,
-            primaryButtonText: "Additional income",
-            secondaryButtonText: "Skip",
+            primaryButtonText: AppLocalizations.of(context).sourceAdditionalIncome,
+            secondaryButtonText: AppLocalizations.of(context).sourceSkip,
             onPrimaryPressed: () {
               Navigator.pop(context);
               Navigator.pop(context);

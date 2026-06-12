@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:revun/app_pages/my_stays/services/utility_image_editor_view.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -435,7 +436,9 @@ class _UtilityCameraViewState extends State<UtilityCameraView>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Your document isn't fully visible",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).utilityCameraDocumentNotVisibleTitle,
                                   style: AppTextStyleSU.semiBold16(
                                     AppColors.primaryText,
                                   ),
@@ -445,15 +448,18 @@ class _UtilityCameraViewState extends State<UtilityCameraView>
                                   text: TextSpan(
                                     children: [
                                       TextSpan(
-                                        text:
-                                            'Place your document in the center of the\nframe, ensure good lighting, then ',
+                                        text: AppLocalizations.of(
+                                          context,
+                                        ).utilityCameraDocumentNotVisibleBody,
                                         style: AppTextStyleSU.regular16(
                                           AppColors.primaryText,
                                           textHeight: 20 / 16,
                                         ),
                                       ),
                                       TextSpan(
-                                        text: 'Capture',
+                                        text: AppLocalizations.of(
+                                          context,
+                                        ).utilityCameraCapture,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,
                                           textHeight: 20 / 16,
@@ -486,7 +492,9 @@ class _UtilityCameraViewState extends State<UtilityCameraView>
                                     children: [
                                       16.horizontalSpace,
                                       Text(
-                                        'Tips For Clear Photo',
+                                        AppLocalizations.of(
+                                          context,
+                                        ).utilityCameraTipsTitle,
                                         textAlign: TextAlign.center,
                                         style: AppTextStyleSU.semiBold16(
                                           AppColors.primaryText,
@@ -507,9 +515,13 @@ class _UtilityCameraViewState extends State<UtilityCameraView>
                                     ],
                                   ),
                                   20.verticalSpace,
-                                  ...const [
-                                    'Start with good lighting. Avoid glare by using a well-lit space and no flash.',
-                                    'Set your document on a flat surface — a solid color that contrasts with your document.',
+                                  ...[
+                                    AppLocalizations.of(
+                                      context,
+                                    ).utilityCameraTipLighting,
+                                    AppLocalizations.of(
+                                      context,
+                                    ).utilityCameraTipFlatSurface,
                                   ].map(
                                     (tip) => Padding(
                                       padding:

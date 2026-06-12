@@ -18,6 +18,7 @@ import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
 import 'package:revun/utils/navigation.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/utils/svg_icon.dart';
 
 import '../../../../common_widget/loading_indicator.dart';
@@ -302,14 +303,14 @@ class _GovernmentIdImageEditorViewState
           context: context,
           builder:
               (context) => AlertDialog(
-                title: Text('Error'),
+                title: Text(AppLocalizations.of(context).errorTitle),
                 content: Text(
-                  'An error occurred while processing the image. Please try again.',
+                  AppLocalizations.of(context).documentsImageProcessingError,
                 ),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: Text('OK'),
+                    child: Text(AppLocalizations.of(context).ok),
                   ),
                 ],
               ),
@@ -324,8 +325,8 @@ class _GovernmentIdImageEditorViewState
       appBar: CommonAppbar(
         title:
             widget.documentSide == DocumentSide.front
-                ? "Front of ID"
-                : "Back of ID",
+                ? AppLocalizations.of(context).documentsFrontOfId
+                : AppLocalizations.of(context).documentsBackOfId,
         leading: InkWell(
           onTap: () {
             NavigationService.goBack;
@@ -439,11 +440,17 @@ class _GovernmentIdImageEditorViewState
                           context: context,
                           builder: (context) {
                             return DeleteDialog(
-                              title: "Delete This Photo?",
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsDeletePhotoTitle,
                               subtitle:
-                                  "Are you sure you want to Delete This Photo?",
-                              btn2Text: "Delete",
-                              btn1Text: "Cancel",
+                                  AppLocalizations.of(
+                                    context,
+                                  ).documentsDeletePhotoSubtitle,
+                              btn2Text:
+                                  AppLocalizations.of(context).documentsDelete,
+                              btn1Text: AppLocalizations.of(context).cancel,
                               btn2Click: () {
                                 // Navigator.of(context).pop();
                                 Navigator.of(context).pop(); // Close dialog
@@ -502,7 +509,7 @@ class _GovernmentIdImageEditorViewState
                 ),
                 8.verticalSpace,
                 Text(
-                  "Please adjust the corners to ensure the document fits perfectly within the lines for an accurate capture.",
+                  AppLocalizations.of(context).documentsAdjustCornersHint,
                   textAlign: TextAlign.center,
                   style: AppTextStyleSU.regular14(
                     AppColors.textgroundGrey,
@@ -512,10 +519,10 @@ class _GovernmentIdImageEditorViewState
                 16.verticalSpace,
                 Builder(
                   builder: (context) {
-                    String buttonText = "Upload";
+                    String buttonText = AppLocalizations.of(context).upload;
                     if (selectedAction == ImageEditAction.crop &&
                         widget.imagePath != null) {
-                      buttonText = "Done";
+                      buttonText = AppLocalizations.of(context).done;
                     }
                     return AppCommonButtonContainer(
                       text: "",

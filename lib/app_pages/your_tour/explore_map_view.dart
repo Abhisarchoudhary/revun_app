@@ -6,6 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:revun/app_pages/properties/cubit/map_cubit.dart';
 import 'package:revun/app_pages/your_tour/cubit/your_tour_cubit.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/properties_list_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -308,7 +309,7 @@ class _ExploreMapViewState extends State<ExploreMapView> {
           Positioned(
             top: 27.h + kToolbarHeight,
             child: Text(
-              "Explore More Units",
+              AppLocalizations.of(context).exploreMapExploreMoreUnits,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor),
             ),
           ),
@@ -591,7 +592,8 @@ class _Tile extends StatelessWidget {
                     4.horizontalSpace,
                     Expanded(
                       child: Text(
-                        property?.address ?? 'Property Location',
+                        property?.address ??
+                            AppLocalizations.of(context).exploreMapPropertyLocation,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyleSU.regular16(AppColors.primaryColor),
@@ -611,7 +613,7 @@ class _Tile extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        "View Details",
+                        AppLocalizations.of(context).exploreMapViewDetails,
                         style: AppTextStyleSU.semiBold16(
                           AppColors.primaryColor,
                         ),

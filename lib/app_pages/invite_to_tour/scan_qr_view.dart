@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/app_pages/invite_to_tour/hole_clipper.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -51,7 +52,7 @@ class _ScanQrViewState extends State<ScanQrView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: 'Scan QR'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).inviteToTourScanQr),
       body: Stack(
         children: [
           // Camera placeholder
@@ -80,7 +81,7 @@ class _ScanQrViewState extends State<ScanQrView> {
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: Text(
-                  'Scan a QR code',
+                  AppLocalizations.of(context).inviteToTourScanAQrCode,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
               ),
@@ -106,7 +107,7 @@ class _ScanQrViewState extends State<ScanQrView> {
                   ),
                   child: Center(
                     child: Text(
-                      'Show my QR code',
+                      AppLocalizations.of(context).inviteToTourShowMyQrCode,
                       style: AppTextStyleSU.regular18(AppColors.primaryText),
                     ),
                   ),
@@ -169,7 +170,7 @@ class _ScanQrDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Scan a QR code',
+              AppLocalizations.of(context).inviteToTourScanAQrCode,
               style: AppTextStyleSU.bold20(AppColors.primaryText),
             ),
             24.verticalSpace,
@@ -180,7 +181,7 @@ class _ScanQrDialog extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 14.h),
                 child: Text(
-                  'Scan',
+                  AppLocalizations.of(context).inviteToTourScan,
                   style: AppTextStyleSU.regular16(AppColors.primaryText),
                 ),
               ),

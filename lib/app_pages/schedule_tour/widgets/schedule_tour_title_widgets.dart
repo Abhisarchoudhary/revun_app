@@ -11,11 +11,11 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 2:
             return RichText(
               text: TextSpan(
-                text: "Choose Your Tour",
+                text: AppLocalizations.of(context).scheduleTourChooseYourTour,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " Date",
+                    text: AppLocalizations.of(context).scheduleTourDateSuffix,
                     style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
@@ -24,11 +24,11 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 3:
             return RichText(
               text: TextSpan(
-                text: "Preferred Move-In",
+                text: AppLocalizations.of(context).scheduleTourPreferredMoveIn,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " Date",
+                    text: AppLocalizations.of(context).scheduleTourDateSuffix,
                     style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
@@ -37,11 +37,11 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           case 4:
             return RichText(
               text: TextSpan(
-                text: "Review & Confirm Your",
+                text: AppLocalizations.of(context).scheduleTourReviewAndConfirmYour,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " Tour",
+                    text: AppLocalizations.of(context).scheduleTourTourSuffix,
                     style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],
@@ -51,11 +51,11 @@ class ScheduleTourTitleWidget extends StatelessWidget {
           default:
             return RichText(
               text: TextSpan(
-                text: "How Would You Like To",
+                text: AppLocalizations.of(context).scheduleTourHowWouldYouLikeTo,
                 style: AppTextStyleSU.semiBold24(AppColors.primaryText),
                 children: [
                   TextSpan(
-                    text: " Tour?",
+                    text: AppLocalizations.of(context).scheduleTourTourQuestionSuffix,
                     style: AppTextStyleSU.semiBold24(AppColors.newPrimaryColor),
                   ),
                 ],

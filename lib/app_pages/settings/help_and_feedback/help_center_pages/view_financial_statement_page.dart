@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -11,55 +12,58 @@ class ViewFinancialStatementPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).helpCenterFaqsTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildBreadcrumb(
-              "Help center > Property Management > ",
-              "How do I view my property's financial statement?",
+              AppLocalizations.of(context).helpCenterBreadcrumbPropertyManagement,
+              AppLocalizations.of(context).financialStatementQuestion,
             ),
             const SizedBox(height: 20),
             Text(
-              "How do I view my property's financial statement?",
+              AppLocalizations.of(context).financialStatementQuestion,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             const SizedBox(height: 20),
             Text(
-              "Owners can track their portfolio's performance in real-time.",
+              AppLocalizations.of(context).financialStatementIntro,
               style: AppTextStyleSU.regular16(AppColors.primaryText)
                   .copyWith(height: 1.4),
             ),
             const SizedBox(height: 28),
             Text(
-              "Steps",
+              AppLocalizations.of(context).financialStatementSteps,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
-            _buildNumberedStep(1, const [
-              TextSpan(text: "Navigate to "),
+            _buildNumberedStep(1, [
               TextSpan(
-                text: "My Finances.",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                  text: AppLocalizations.of(context).financialStatementStep1Prefix),
+              TextSpan(
+                text: AppLocalizations.of(context).financialStatementStep1MyFinances,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ]),
-            _buildNumberedStep(2, const [
-              TextSpan(text: "Switch to the "),
+            _buildNumberedStep(2, [
               TextSpan(
-                text: "My Investment",
-                style: TextStyle(fontWeight: FontWeight.w700),
+                  text: AppLocalizations.of(context).financialStatementStep2Prefix),
+              TextSpan(
+                text:
+                    AppLocalizations.of(context).financialStatementStep2MyInvestment,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: " tab."),
-            ]),
-            _buildNumberedStep(3, const [
               TextSpan(
-                  text:
-                      "There you can find your portfolio, by default set to \"All portfolios.\" You can select individual portfolios according to your requirements."),
+                  text: AppLocalizations.of(context).financialStatementStep2Suffix),
+            ]),
+            _buildNumberedStep(3, [
+              TextSpan(text: AppLocalizations.of(context).financialStatementStep3),
             ]),
             const SizedBox(height: 24),
-            _buildActionLink("Go to My Finances"),
+            _buildActionLink(
+                AppLocalizations.of(context).financialStatementGoToMyFinances),
             const SizedBox(height: 40),
             _buildFooterSupport(context),
             const SizedBox(height: 30),
@@ -135,7 +139,7 @@ class ViewFinancialStatementPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpCenterDidNotFindWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -149,7 +153,7 @@ class ViewFinancialStatementPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -171,7 +175,7 @@ class ViewFinancialStatementPage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpCenterRaiseTicket,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor)
                   .copyWith(fontSize: 16),
             ),

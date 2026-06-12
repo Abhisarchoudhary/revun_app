@@ -94,6 +94,9 @@ class ApiUrl {
   /// -------------------------  Notification Settings -------------------------
   static String get notificationSettingsUrl => '/notification-settings';
 
+  /// -------------------------  Push Notifications -------------------------
+  static String get deviceTokenUrl => '/notifications/device-token';
+
   /// -------------------------  Media Settings -------------------------
   static String get mediaSettingsUrl => '/media-settings';
 

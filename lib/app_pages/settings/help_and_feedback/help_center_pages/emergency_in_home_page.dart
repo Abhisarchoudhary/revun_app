@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/how_to_report_harassment_page.dart';
 import 'package:revun/app_pages/settings/help_and_feedback/help_center_pages/stay_safe_meeting_roommate_page.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -14,7 +15,7 @@ class EmergencyInHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).helpCenterFaqsTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
@@ -25,14 +26,13 @@ class EmergencyInHomePage extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: "Help center > Safety & Security > ",
+                    text: AppLocalizations.of(context).emergencyInHomeBreadcrumb,
                     style: AppTextStyleSU.regular14(
                       AppColors.subTextColor2,
                     ).copyWith(height: 1.4),
                   ),
                   TextSpan(
-                    text:
-                        "What should I do in case of an emergency in my home?",
+                    text: AppLocalizations.of(context).emergencyInHomeTitle,
                     style: AppTextStyleSU.regular14(
                       AppColors.blueSegment,
                     ).copyWith(height: 1.4),
@@ -44,14 +44,14 @@ class EmergencyInHomePage extends StatelessWidget {
 
             // --- MAIN TITLE ---
             Text(
-              "What should I do in case of an emergency in my home?",
+              AppLocalizations.of(context).emergencyInHomeTitle,
               style: AppTextStyleSU.semiBold24(
                 AppColors.primaryColor,
               ).copyWith(height: 1.4),
             ),
             const SizedBox(height: 20),
             Text(
-              "Your safety is our absolute priority.",
+              AppLocalizations.of(context).emergencyInHomeSafetyPriority,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -59,7 +59,7 @@ class EmergencyInHomePage extends StatelessWidget {
             8.verticalSpace,
             // --- INTRO PARAGRAPH ---
             Text(
-              "Your safety is our absolute priority. It is important to distinguish between a life-threatening emergency and a property emergency:",
+              AppLocalizations.of(context).emergencyInHomeIntro,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -68,25 +68,28 @@ class EmergencyInHomePage extends StatelessWidget {
 
             // --- LIFE-THREATENING EMERGENCIES ---
             Text(
-              "Life-Threatening Emergencies",
+              AppLocalizations.of(context).emergencyInHomeLifeThreateningTitle,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 20),
             Text.rich(
               TextSpan(
                 children: [
-                  const TextSpan(
-                    text:
-                        "If there is a fire, medical emergency, or immediate threat to your safety, ",
+                  TextSpan(
+                    text: AppLocalizations.of(
+                      context,
+                    ).emergencyInHomeLifeThreateningPart1,
                   ),
                   TextSpan(
-                    text: "call 911",
+                    text: AppLocalizations.of(context).emergencyInHomeCall911,
                     style: AppTextStyleSU.regular16(
                       AppColors.primaryText,
                     ).copyWith(height: 1.4, fontWeight: FontWeight.w700),
                   ),
-                  const TextSpan(
-                    text: " immediately before using the Revun app.",
+                  TextSpan(
+                    text: AppLocalizations.of(
+                      context,
+                    ).emergencyInHomeLifeThreateningPart2,
                   ),
                 ],
                 style: AppTextStyleSU.regular16(
@@ -95,35 +98,41 @@ class EmergencyInHomePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            _buildActionLink(context, "Open Caller"),
+            _buildActionLink(
+              context,
+              AppLocalizations.of(context).emergencyInHomeOpenCaller,
+            ),
 
             const SizedBox(height: 28),
 
             // --- PROPERTY EMERGENCIES ---
             Text(
-              "Property Emergencies",
+              AppLocalizations.of(context).emergencyInHomePropertyEmergenciesTitle,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 20),
             Text(
-              "For urgent issues like a burst pipe, total power loss, or a broken lock, go to your \"My Stays\" tab and use the \"Emergency Maintenance\" toggle. This alerts your property manager instantly outside of standard business hours.",
+              AppLocalizations.of(context).emergencyInHomePropertyEmergenciesBody,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
             ),
             const SizedBox(height: 16),
-            _buildActionLink(context, "Emergency maintenance"),
+            _buildActionLink(
+              context,
+              AppLocalizations.of(context).emergencyInHomeEmergencyMaintenance,
+            ),
 
             const SizedBox(height: 28),
 
             // --- SMELL OF GAS ---
             Text(
-              "Smell of Gas",
+              AppLocalizations.of(context).emergencyInHomeSmellOfGasTitle,
               style: AppTextStyleSU.semiBold20(AppColors.primaryColor),
             ),
             const SizedBox(height: 12),
             Text(
-              "If you smell gas, leave the building immediately and call your local gas utility provider's emergency line. Do not use your phone or any electrical switches inside the unit.",
+              AppLocalizations.of(context).emergencyInHomeSmellOfGasBody,
               style: AppTextStyleSU.regular16(
                 AppColors.primaryText,
               ).copyWith(height: 1.4),
@@ -132,7 +141,7 @@ class EmergencyInHomePage extends StatelessWidget {
 
             // --- RELATED TOPICS ---
             Text(
-              "Related topics",
+              AppLocalizations.of(context).helpCenterRelatedTopics,
               style: AppTextStyleSU.semiBold16(
                 AppColors.subTextColor2,
               ).copyWith(fontWeight: FontWeight.w700),
@@ -140,12 +149,12 @@ class EmergencyInHomePage extends StatelessWidget {
             const SizedBox(height: 16),
             _buildRelatedLink(
               context,
-              "How do I report harassment or inappropriate behavior?",
+              AppLocalizations.of(context).emergencyInHomeRelatedHarassment,
             ),
             const SizedBox(height: 12),
             _buildRelatedLink(
               context,
-              "How can I stay safe when meeting a potential roommate?",
+              AppLocalizations.of(context).emergencyInHomeRelatedStaySafe,
             ),
 
             const SizedBox(height: 40),
@@ -162,7 +171,7 @@ class EmergencyInHomePage extends StatelessWidget {
   Widget _buildActionLink(BuildContext context, String text) {
     return GestureDetector(
       onTap: () {
-        if (text == "Open Caller") {
+        if (text == AppLocalizations.of(context).emergencyInHomeOpenCaller) {
           // launchUrl for tel:911
         }
       },
@@ -185,14 +194,16 @@ class EmergencyInHomePage extends StatelessWidget {
   Widget _buildRelatedLink(BuildContext context, String text) {
     return GestureDetector(
       onTap: () {
-        if (text.contains("harassment")) {
+        if (text ==
+            AppLocalizations.of(context).emergencyInHomeRelatedHarassment) {
           Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => const HowToReportHarassmentPage(),
             ),
           );
-        } else if (text.contains("stay safe")) {
+        } else if (text ==
+            AppLocalizations.of(context).emergencyInHomeRelatedStaySafe) {
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -218,7 +229,7 @@ class EmergencyInHomePage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpCenterDidNotFindAnswerWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -233,7 +244,7 @@ class EmergencyInHomePage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -252,7 +263,7 @@ class EmergencyInHomePage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpCenterRaiseATicket,
               style: AppTextStyleSU.semiBold16(
                 AppColors.primaryColor,
               ).copyWith(fontSize: 16),

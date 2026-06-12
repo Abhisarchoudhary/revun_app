@@ -8,6 +8,7 @@ import 'package:revun/app_pages/my_stays/payment/bank_deposit/bank_deposit_detai
 import 'package:revun/app_pages/my_stays/payment/bank_deposit/bank_deposit_payload.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -73,7 +74,9 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CommonAppbar(title: widget.appBarTitle ?? 'Bank Deposit'),
+      appBar: CommonAppbar(
+        title: widget.appBarTitle ?? AppLocalizations.of(context).bankDepositTitle,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -95,18 +98,28 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
                               AppColors.primaryText,
                             ).copyWith(height: 24 / 16),
                             children: [
-                              const TextSpan(text: 'Please make a '),
                               TextSpan(
-                                text: 'third-party bank deposit',
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankDepositInstructionPart1,
+                              ),
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankDepositInstructionThirdParty,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                 ).copyWith(height: 24 / 16),
                               ),
-                              const TextSpan(
-                                text: ' into the Revun bank account shown ',
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankDepositInstructionPart2,
                               ),
                               TextSpan(
-                                text: 'below on this',
+                                text: AppLocalizations.of(
+                                  context,
+                                ).bankDepositInstructionBelowOnThis,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                 ).copyWith(height: 24 / 16),
@@ -118,7 +131,9 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
                         if (_expanded) ...[
                           12.verticalSpace,
                           Text(
-                            'page. Once the deposit is made, upload the receipt with the matching amount, payment date, and reference ID so we can verify and post the payment to your account.',
+                            AppLocalizations.of(
+                              context,
+                            ).bankDepositInstructionExpanded,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                             ).copyWith(height: 24 / 16),
@@ -129,7 +144,9 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
                           child: InkWell(
                             onTap: () => setState(() => _expanded = !_expanded),
                             child: Text(
-                              _expanded ? 'Read less' : 'Read more',
+                              _expanded
+                                  ? AppLocalizations.of(context).bankDepositReadLess
+                                  : AppLocalizations.of(context).bankDepositReadMore,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryText,
                               ).copyWith(decoration: TextDecoration.underline),
@@ -141,13 +158,22 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
                   ),
                   32.verticalSpace,
                   Text(
-                    'Deposit Details',
+                    AppLocalizations.of(context).bankDepositDepositDetails,
                     style: AppTextStyleSU.semiBold20(AppColors.primaryText),
                   ),
                   16.verticalSpace,
-                  _detailRow('Bank Name', 'The Bank of Nova Scotia'),
-                  _detailRow('Transit Number', '74062'),
-                  _detailRow('Account Number', '0020516'),
+                  _detailRow(
+                    AppLocalizations.of(context).bankDepositBankName,
+                    'The Bank of Nova Scotia',
+                  ),
+                  _detailRow(
+                    AppLocalizations.of(context).bankDepositTransitNumber,
+                    '74062',
+                  ),
+                  _detailRow(
+                    AppLocalizations.of(context).bankDepositAccountNumber,
+                    '0020516',
+                  ),
                 ],
               ),
             ),
@@ -156,7 +182,7 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
             child: AppCommonButton(
               width: double.infinity,
-              text: 'Continue',
+              text: AppLocalizations.of(context).continueButton,
               onPressed: () async {
                 final payload = await Navigator.of(
                   context,
@@ -259,7 +285,7 @@ class _BankDepositInfoScreenState extends State<BankDepositInfoScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Sample',
+                      AppLocalizations.of(context).bankDepositSample,
                       style: AppTextStyleSU.semiBold16(Colors.white),
                     ),
                   ),

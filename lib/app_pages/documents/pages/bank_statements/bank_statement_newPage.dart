@@ -6,6 +6,7 @@ import 'package:revun/app_pages/documents/cubit/documents_cubit.dart';
 import 'package:revun/app_pages/documents/cubit/documents_state.dart';
 import 'package:revun/app_pages/documents/pages/bank_statements/bank_statements_dialog.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -54,7 +55,7 @@ class _BankStatementsNewPageViewState extends State<BankStatementsNewPageView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: CommonAppbar(title: "Bank Statements"),
+        appBar: CommonAppbar(title: AppLocalizations.of(context).bankStatementsTitle),
         body: Center(child: AppLoader()),
       );
     }
@@ -77,7 +78,7 @@ class _BankStatementsNewPageViewState extends State<BankStatementsNewPageView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Bank Statements",
+              AppLocalizations.of(context).bankStatementsTitle,
               style: AppTextStyleSU.semiBold16(AppColors.primaryText),
             ),
             SizedBox(width: 8),
@@ -101,7 +102,7 @@ class _BankStatementsNewPageViewState extends State<BankStatementsNewPageView> {
           if (bankStatementsList.isEmpty) {
             return Center(
               child: Text(
-                'No bank statements found',
+                AppLocalizations.of(context).bankStatementsEmpty,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );
@@ -124,7 +125,7 @@ class _BankStatementsNewPageViewState extends State<BankStatementsNewPageView> {
                     hasDocument
                         ? DocumentStatus.verified
                         : DocumentStatus.required,
-                title: bankStatement.title ?? "Bank Statement",
+                title: bankStatement.title ?? AppLocalizations.of(context).bankStatementSingleTitle,
                 onTileTap: () {
                   _openBankStatementDialog(index);
                 },

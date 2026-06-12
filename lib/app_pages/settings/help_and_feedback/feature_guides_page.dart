@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/feature_onboarding_overlay.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -11,13 +12,13 @@ class FeatureGuidesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Feature Guides"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).featureGuidesTitle),
       body: SingleChildScrollView(
         child: Column(
           children: [
             SizedBox(height: 20.h),
             Text(
-              "Browse common questions or explore features below.",
+              AppLocalizations.of(context).featureGuidesBrowseQuestions,
               style: AppTextStyleSU.regular16(AppColors.textSecondary),
             ),
             ListView(
@@ -27,50 +28,50 @@ class FeatureGuidesPage extends StatelessWidget {
               children: [
                 _buildSection(context, 'Tours and Events', [
                   _GuideItem(
-                    title: 'Schedule a Tour',
-                    subtitle: 'Choose a property, pick a time, and confirm.',
+                    title: AppLocalizations.of(context).featureGuidesScheduleTourTitle,
+                    subtitle: AppLocalizations.of(context).featureGuidesScheduleTourSubtitle,
                     pages: _toursPages(),
                   ),
                   _GuideItem(
-                    title: 'Property Tours',
+                    title: AppLocalizations.of(context).featureGuidesPropertyToursTitle,
                     subtitle:
-                        'Tours make exploring properties easy and stress-free.',
+                        AppLocalizations.of(context).featureGuidesPropertyToursSubtitle,
                     pages: _scheduleTourPages(),
                   ),
 
                   _GuideItem(
-                    title: 'Reserve a Property',
+                    title: AppLocalizations.of(context).featureGuidesReservePropertyTitle,
                     subtitle:
-                        'Ready to move forward? Submit a lease offer directly in the app.',
+                        AppLocalizations.of(context).featureGuidesReservePropertySubtitle,
                     pages: _reservePages(),
                   ),
                   _GuideItem(
-                    title: 'Manage Your Stay',
-                    subtitle: 'My Stays is your home base as a tenant.',
+                    title: AppLocalizations.of(context).featureGuidesManageStayTitle,
+                    subtitle: AppLocalizations.of(context).featureGuidesManageStaySubtitle,
                     pages: _myStaysPages(),
                   ),
                   _GuideItem(
-                    title: 'Events & Appointments',
+                    title: AppLocalizations.of(context).featureGuidesEventsAppointmentsTitle,
                     subtitle:
-                        'Events include tours, move-ins, inspections, and scheduled visits.',
+                        AppLocalizations.of(context).featureGuidesEventsAppointmentsSubtitle,
                     pages: _eventsOnboardingPages(),
                   ),
                   _GuideItem(
-                    title: 'Maintenance Requests',
+                    title: AppLocalizations.of(context).featureGuidesMaintenanceRequestsTitle,
                     subtitle:
-                        'Report an issue by describing the problem and adding photos or video when possible.',
+                        AppLocalizations.of(context).featureGuidesMaintenanceRequestsSubtitle,
                     pages: _maintenancePages(),
                   ),
                   _GuideItem(
-                    title: 'Chat & Communication',
+                    title: AppLocalizations.of(context).featureGuidesChatCommunicationTitle,
                     subtitle:
-                        'Message owners, tenants, agents, or support directly in the app.',
+                        AppLocalizations.of(context).featureGuidesChatCommunicationSubtitle,
                     pages: _chatPages(),
                   ),
                   _GuideItem(
-                    title: 'Documents & Records',
+                    title: AppLocalizations.of(context).featureGuidesDocumentsRecordsTitle,
                     subtitle:
-                        'Document Vault keeps your important files safe and accessible.',
+                        AppLocalizations.of(context).featureGuidesDocumentsRecordsSubtitle,
                     pages: _documentsPages(),
                   ),
                 ]),
@@ -81,8 +82,8 @@ class FeatureGuidesPage extends StatelessWidget {
                   //   pages: _investmentOnboardingPages(),
                   // ),
                   _GuideItem(
-                    title: 'Wallet Guide',
-                    subtitle: 'Wallet, payments and transactions',
+                    title: AppLocalizations.of(context).featureGuidesWalletGuideTitle,
+                    subtitle: AppLocalizations.of(context).featureGuidesWalletGuideSubtitle,
                     pages: _walletOnboardingPages(),
                   ),
                 ]),
@@ -96,8 +97,8 @@ class FeatureGuidesPage extends StatelessWidget {
                 // ]),
                 _buildSection(context, 'Offers & Leasing', [
                   _GuideItem(
-                    title: 'Offers Guide',
-                    subtitle: 'Review, counter & sign offers',
+                    title: AppLocalizations.of(context).featureGuidesOffersGuideTitle,
+                    subtitle: AppLocalizations.of(context).featureGuidesOffersGuideSubtitle,
                     pages: _offersPages(),
                   ),
                   // _GuideItem(
@@ -134,20 +135,20 @@ class FeatureGuidesPage extends StatelessWidget {
                 // ]),
                 _buildSection(context, 'Roommates', [
                   _GuideItem(
-                    title: 'Profile Verification',
+                    title: AppLocalizations.of(context).featureGuidesProfileVerificationTitle,
                     subtitle:
-                        'Verification helps Keep everyone safe and trusted.',
+                        AppLocalizations.of(context).featureGuidesProfileVerificationSubtitle,
                     pages: _getVerifiedPages(),
                   ),
                   _GuideItem(
-                    title: 'Find a Roommate',
-                    subtitle: 'Discover compatible roommates using matches.',
+                    title: AppLocalizations.of(context).featureGuidesFindRoommateTitle,
+                    subtitle: AppLocalizations.of(context).featureGuidesFindRoommateSubtitle,
                     pages: _roommatesPages(),
                   ),
                   _GuideItem(
-                    title: 'My Investments',
+                    title: AppLocalizations.of(context).featureGuidesMyInvestmentsTitle,
                     subtitle:
-                        ' My Investments give owners a clear view of how their properties are performing.',
+                        AppLocalizations.of(context).featureGuidesMyInvestmentsSubtitle,
                     pages: _investmentOnboardingPages(),
                   ),
                 ]),

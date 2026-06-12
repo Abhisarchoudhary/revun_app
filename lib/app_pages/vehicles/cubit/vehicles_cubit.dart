@@ -544,6 +544,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:revun/app_pages/personal_information/cubit/personal_information_state.dart';
 import 'package:revun/app_pages/vehicles/cubit/vehicles_state.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/utils/navigation.dart';
 
@@ -1029,7 +1030,11 @@ class VehiclesCubit extends Cubit<VehiclesState> {
   void onNextStep(BuildContext context) async {
     if (!validateVehicleForm()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill all required fields")),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).vehiclesPleaseFillAllRequiredFields,
+          ),
+        ),
       );
       return;
     }
@@ -1044,7 +1049,9 @@ class VehiclesCubit extends Cubit<VehiclesState> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("Failed to save vehicle data. Please try again."),
+          content: Text(
+            AppLocalizations.of(context).vehiclesFailedToSaveDataTryAgain,
+          ),
         ),
       );
     }
@@ -1074,7 +1081,9 @@ class VehiclesCubit extends Cubit<VehiclesState> {
         await loadAllVehicleData();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("Data added successfully ✅"),
+            content: Text(
+              AppLocalizations.of(context).vehiclesDataAddedSuccessfully,
+            ),
             backgroundColor: Colors.green,
           ),
         );

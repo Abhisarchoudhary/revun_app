@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:revun/app_pages/invite_tenant/pages/keys_access/report_issue/report_issue_status_view.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -76,50 +77,50 @@ class _ReportIssueViewState extends State<ReportIssueView> {
   String subtitleFor(ReportIssueType type) =>
       _options.firstWhere((o) => o.type == type).subtitle;
 
-  @override
-  void initState() {
-    _options = [
+  List<_IssueOption> _buildOptions(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return [
       _IssueOption(
         type: ReportIssueType.lockboxEmpty,
-        title: "Lockbox is Empty",
-        subtitle: "No keys found in lockbox",
+        title: l10n.reportIssueLockboxEmptyTitle,
+        subtitle: l10n.reportIssueLockboxEmptySubtitle,
         icon: _lockIcon,
       ),
       _IssueOption(
         type: ReportIssueType.lockboxMalfunction,
-        title: "Lockbox Malfunction",
-        subtitle: "Cannot open lockbox",
+        title: l10n.reportIssueLockboxMalfunctionTitle,
+        subtitle: l10n.reportIssueLockboxMalfunctionSubtitle,
         icon: _lockIcon,
       ),
       _IssueOption(
         type: ReportIssueType.keyDamaged,
-        title: "Key Snapped/Damaged",
-        subtitle: "Physical key damage or malfunction",
+        title: l10n.reportIssueKeyDamagedTitle,
+        subtitle: l10n.reportIssueKeyDamagedSubtitle,
         icon: _keySnapped,
       ),
       _IssueOption(
         type: ReportIssueType.lostKeys,
-        title: "Lost My Keys",
-        subtitle: "Keys misplaced or stolen",
+        title: l10n.reportIssueLostKeysTitle,
+        subtitle: l10n.reportIssueLostKeysSubtitle,
         icon: _keyIcon,
       ),
       _IssueOption(
         type: ReportIssueType.keysMismatch,
-        title: "Keys Mismatch",
-        subtitle: "Keys in lockbox doesn't match",
+        title: l10n.reportIssueKeysMismatchTitle,
+        subtitle: l10n.reportIssueKeysMismatchSubtitle,
         icon: _keyIcon,
       ),
     ];
-    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    _options = _buildOptions(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CommonAppbar(
         titleWidget: Text(
-          "Report an Issue",
+          AppLocalizations.of(context).reportIssueTitle,
           style: AppTextStyleSU.semiBold16(_primary),
         ),
       ),
@@ -134,7 +135,7 @@ class _ReportIssueViewState extends State<ReportIssueView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Select an Issue",
+                    AppLocalizations.of(context).reportIssueSelectAnIssue,
                     style: TextStyle(
                       fontFamily: 'Helvetica',
                       fontWeight: FontWeight.w700,
@@ -145,7 +146,7 @@ class _ReportIssueViewState extends State<ReportIssueView> {
                   ),
                   10.verticalSpace,
                   Text(
-                    "Select your issue below for immediate assistance",
+                    AppLocalizations.of(context).reportIssueSelectIssueSubtitle,
                     style: AppTextStyleSU.regular16(
                       _subtext,
                     ).copyWith(height: 22.4 / 16),

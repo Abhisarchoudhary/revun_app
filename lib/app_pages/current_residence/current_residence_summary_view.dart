@@ -5,6 +5,7 @@ import 'package:revun/app_pages/account_details/cubit/account_details_cubit.dart
 import 'package:revun/app_pages/current_residence/cubit/current_residence_cubit.dart';
 import 'package:revun/common_widget/app_common_button_container.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/account_details/account_information_model.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
@@ -61,7 +62,9 @@ class CurrentResidenceSummaryView extends StatelessWidget {
     final address = _formatAddress(residence);
 
     return Scaffold(
-      appBar: CommonAppbar(title: "Current Residence"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).currentResidenceTitle,
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -71,7 +74,7 @@ class CurrentResidenceSummaryView extends StatelessWidget {
                 children: [
                   24.verticalSpace,
                   Text(
-                    "Your current address",
+                    AppLocalizations.of(context).currentResidenceYourCurrentAddress,
                     style: AppTextStyleSU.regular16(AppColors.subTextColor2),
                   ),
                   8.verticalSpace,
@@ -98,7 +101,9 @@ class CurrentResidenceSummaryView extends StatelessWidget {
                           child: Text(
                             address.isNotEmpty
                                 ? address
-                                : "No address saved yet",
+                                : AppLocalizations.of(
+                                  context,
+                                ).currentResidenceNoAddressSaved,
                             style: AppTextStyleSU.regular16(
                               AppColors.primaryText,
                             ),
@@ -162,7 +167,7 @@ class CurrentResidenceSummaryView extends StatelessWidget {
                     NavigationService.navigateTo(AppRoutes.propertyStepOne);
                   }
                 },
-                text: "Update address",
+                text: AppLocalizations.of(context).currentResidenceUpdateAddress,
                 fontStyle: AppTextStyleSU.semiBold18(AppColors.textWhiteColor),
               ),
             ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:revun/app_pages/schedule_tour/video_meeting_screen.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -92,7 +93,7 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
         ),
         centerTitle: true,
         title: Text(
-          'Join Meeting',
+          AppLocalizations.of(context).scheduleTourJoinMeeting,
           style: AppTextStyleSU.bold16(AppColors.primaryText),
         ),
       ),
@@ -130,9 +131,9 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
       text: TextSpan(
         style: AppTextStyleSU.bold24(AppColors.primaryText),
         children: [
-          const TextSpan(text: 'Check Your '),
+          TextSpan(text: AppLocalizations.of(context).scheduleTourCheckYourPrefix),
           TextSpan(
-            text: 'Setup',
+            text: AppLocalizations.of(context).scheduleTourSetup,
             style: AppTextStyleSU.bold24(AppColors.newPrimaryColor),
           ),
         ],
@@ -144,7 +145,7 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Text(
-        'Make sure your camera and microphone are working before you start.',
+        AppLocalizations.of(context).scheduleTourCameraMicWorkingBeforeStart,
         style: AppTextStyleSU.regular16(
           AppColors.secondaryText,
         ).copyWith(height: 1.38),
@@ -177,7 +178,7 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
                                 ),
                                 8.verticalSpace,
                                 Text(
-                                  'Camera permission required',
+                                  AppLocalizations.of(context).scheduleTourCameraPermissionRequired,
                                   style: AppTextStyleSU.regular14(
                                     AppColors.secondaryText,
                                   ),
@@ -195,7 +196,7 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Test your mic',
+          AppLocalizations.of(context).scheduleTourTestYourMic,
           style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
         16.verticalSpace,
@@ -231,12 +232,12 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
       children: [
         Expanded(
           child: Text(
-            'Mic: Device Mic',
+            AppLocalizations.of(context).scheduleTourMicDeviceMic,
             style: AppTextStyleSU.regular16(AppColors.secondaryText),
           ),
         ),
         Text(
-          'Camera: System Camera',
+          AppLocalizations.of(context).scheduleTourCameraSystemCamera,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
       ],
@@ -266,7 +267,7 @@ class _MeetingPreparationScreenState extends State<MeetingPreparationScreen> {
               elevation: 0,
             ),
             child: Text(
-              'Join Meeting',
+              AppLocalizations.of(context).scheduleTourJoinMeeting,
               style: AppTextStyleSU.bold18(Colors.white),
             ),
           ),

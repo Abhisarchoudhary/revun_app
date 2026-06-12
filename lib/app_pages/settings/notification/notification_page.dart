@@ -5,6 +5,7 @@ import 'package:revun/app_pages/settings/notification/common_notification_page.d
 import 'package:revun/app_pages/settings/notification/cubit/notification_settings_cubit.dart';
 import 'package:revun/app_pages/settings/notification/cubit/notification_settings_state.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/models/settings/notification.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -36,7 +37,7 @@ class _NotificationPageState extends State<NotificationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Notifications"),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).notificationsTitle),
       body: BlocBuilder<NotificationSettingsCubit, NotificationSettingsState>(
         builder: (context, state) {
           if (state.isLoading && state.settings == null) {
@@ -49,7 +50,8 @@ class _NotificationPageState extends State<NotificationPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    state.errorMessage ?? 'Error loading notification settings',
+                    state.errorMessage ??
+                        AppLocalizations.of(context).notificationsLoadError,
                     style: TextStyle(color: Colors.red),
                   ),
                   const SizedBox(height: 16),
@@ -57,7 +59,7 @@ class _NotificationPageState extends State<NotificationPage> {
                     onPressed: () {
                       context.read<NotificationSettingsCubit>().fetchSettings();
                     },
-                    child: const Text('Retry'),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
@@ -89,7 +91,7 @@ class _NotificationPageState extends State<NotificationPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Notifications',
+                            AppLocalizations.of(context).notificationsTitle,
                             style: AppTextStyleSU.regular18(
                               AppColors.primaryColor,
                             ),
@@ -98,7 +100,7 @@ class _NotificationPageState extends State<NotificationPage> {
                           SizedBox(
                             width: 280.w,
                             child: Text(
-                              'By enabling the notifications, you will receive updates via email, sms, and push notifications. You can turn them off.',
+                              AppLocalizations.of(context).notificationsDescription,
                               style: AppTextStyleSU.regular16(
                                 AppColors.subTextColor2,
                                 textHeight: 1.4,
@@ -142,7 +144,7 @@ class _NotificationPageState extends State<NotificationPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        _buildBottomToggle('Email', emailNotification, (
+                        _buildBottomToggle(AppLocalizations.of(context).email, emailNotification, (
                           val,
                         ) async {
                           await context
@@ -152,7 +154,7 @@ class _NotificationPageState extends State<NotificationPage> {
                         const SizedBox(
                           width: 40,
                         ), // Space between the two toggles
-                        _buildBottomToggle('SMS', smsNotification, (val) async {
+                        _buildBottomToggle(AppLocalizations.of(context).notificationsSms, smsNotification, (val) async {
                           await context
                               .read<NotificationSettingsCubit>()
                               .toggleSetting('sms', null, val);
@@ -323,113 +325,110 @@ class _NotificationPageState extends State<NotificationPage> {
         if (title == 'Property search') {
           pageOptions = [
             NotificationOption(
-              title: "Match",
-              subtitle: "Get matching property suggestions.",
+              title: AppLocalizations.of(context).notificationsMatch,
+              subtitle: AppLocalizations.of(context).notificationsPropertySearchMatchSubtitle,
               value: settings?.propertySearch?.match ?? false,
             ),
             NotificationOption(
-              title: "Recommendations",
-              subtitle: "Get recommended property suggestions.",
+              title: AppLocalizations.of(context).notificationsRecommendations,
+              subtitle: AppLocalizations.of(context).notificationsPropertySearchRecommendationsSubtitle,
               value: settings?.propertySearch?.recommendations ?? false,
             ),
           ];
         } else if (title == 'Property wishlist') {
           pageOptions = [
             NotificationOption(
-              title: "Property Wishlist",
-              subtitle: "Get notified about your wishlist properties.",
+              title: AppLocalizations.of(context).notificationsPropertyWishlist,
+              subtitle: AppLocalizations.of(context).notificationsPropertyWishlistSubtitle,
               value: settings?.propertyWishlist ?? false,
             ),
           ];
         } else if (title == 'Roommates') {
           pageOptions = [
             NotificationOption(
-              title: "Match",
-              subtitle: "Get matching roommate suggestions.",
+              title: AppLocalizations.of(context).notificationsMatch,
+              subtitle: AppLocalizations.of(context).notificationsRoommatesMatchSubtitle,
               value: settings?.roommates?.match ?? false,
             ),
             NotificationOption(
-              title: "Recommendations",
-              subtitle: "Get recommended roommate suggestions.",
+              title: AppLocalizations.of(context).notificationsRecommendations,
+              subtitle: AppLocalizations.of(context).notificationsRoommatesRecommendationsSubtitle,
               value: settings?.roommates?.recommendations ?? false,
             ),
           ];
         } else if (title == 'My stays') {
           pageOptions = [
             NotificationOption(
-              title: "Payments",
-              subtitle: "Get transaction and payment related notifications.",
+              title: AppLocalizations.of(context).notificationsPayments,
+              subtitle: AppLocalizations.of(context).notificationsPaymentsSubtitle,
               value: settings?.myStays?.payments ?? false,
             ),
             NotificationOption(
-              title: "Rent due",
-              subtitle:
-                  "Get reminders for rent due. We recommend keeping this on.",
+              title: AppLocalizations.of(context).notificationsRentDue,
+              subtitle: AppLocalizations.of(context).notificationsMyStaysRentDueSubtitle,
               value: settings?.myStays?.rentDue ?? false,
             ),
             NotificationOption(
-              title: "Maintenance",
-              subtitle: "Get maintenance related notifications.",
+              title: AppLocalizations.of(context).notificationsMaintenance,
+              subtitle: AppLocalizations.of(context).notificationsMaintenanceSubtitle,
               value: settings?.myStays?.maintenance ?? false,
             ),
           ];
         } else if (title == 'My investments') {
           pageOptions = [
             NotificationOption(
-              title: "Payments",
-              subtitle: "Get transaction and payment related notifications.",
+              title: AppLocalizations.of(context).notificationsPayments,
+              subtitle: AppLocalizations.of(context).notificationsPaymentsSubtitle,
               value: settings?.myInvestment?.payments ?? false,
             ),
             NotificationOption(
-              title: "Rent due",
-              subtitle: "Get reminders for rent due.",
+              title: AppLocalizations.of(context).notificationsRentDue,
+              subtitle: AppLocalizations.of(context).notificationsMyInvestmentRentDueSubtitle,
               value: settings?.myInvestment?.rentDue ?? false,
             ),
             NotificationOption(
-              title: "Maintenance",
-              subtitle: "Get maintenance related notifications.",
+              title: AppLocalizations.of(context).notificationsMaintenance,
+              subtitle: AppLocalizations.of(context).notificationsMaintenanceSubtitle,
               value: settings?.myInvestment?.maintenance ?? false,
             ),
             NotificationOption(
-              title: "Schedules",
-              subtitle: "Get schedule related notifications.",
+              title: AppLocalizations.of(context).notificationsSchedules,
+              subtitle: AppLocalizations.of(context).notificationsSchedulesSubtitle,
               value: settings?.myInvestment?.schedules ?? false,
             ),
           ];
         } else if (title == 'Calendar') {
           pageOptions = [
             NotificationOption(
-              title: "Calendar",
-              subtitle: "Get calendar related notifications.",
+              title: AppLocalizations.of(context).notificationsCalendar,
+              subtitle: AppLocalizations.of(context).notificationsCalendarSubtitle,
               value: settings?.calendar ?? false,
             ),
           ];
         } else if (title == 'My details') {
           pageOptions = [
             NotificationOption(
-              title: "My Details",
-              subtitle: "Get notifications about your account details.",
+              title: AppLocalizations.of(context).notificationsMyDetails,
+              subtitle: AppLocalizations.of(context).notificationsMyDetailsSubtitle,
               value: settings?.myDetails ?? false,
             ),
           ];
         } else if (title == 'Chats') {
           pageOptions = [
             NotificationOption(
-              title: "Calls",
-              subtitle: "Get notified about calls.",
+              title: AppLocalizations.of(context).notificationsCalls,
+              subtitle: AppLocalizations.of(context).notificationsCallsSubtitle,
               value: settings?.chats?.calls ?? false,
             ),
             NotificationOption(
-              title: "Message",
-              subtitle:
-                  "You will still receive notifications of direct messages and group mentions.",
+              title: AppLocalizations.of(context).notificationsMessage,
+              subtitle: AppLocalizations.of(context).notificationsMessageSubtitle,
               value: settings?.chats?.message ?? false,
             ),
 
             NotificationOption(
-              title: "Support",
-              subtitle:
-                  "Get support related notifications, for e.g. support tickets, legal dispute case, etc.",
+              title: AppLocalizations.of(context).notificationsSupport,
+              subtitle: AppLocalizations.of(context).notificationsSupportSubtitle,
               value: settings?.chats?.support ?? false,
             ),
           ];
@@ -438,7 +437,7 @@ class _NotificationPageState extends State<NotificationPage> {
         else {
           pageOptions = [
             NotificationOption(
-              title: "General Updates",
+              title: AppLocalizations.of(context).notificationsGeneralUpdates,
               subtitle: "Receive updates regarding $title.",
               value: false,
             ),
@@ -451,7 +450,7 @@ class _NotificationPageState extends State<NotificationPage> {
           MaterialPageRoute(
             builder:
                 (context) => CommonNotificationPage(
-                  pageTitle: title,
+                  pageTitle: _localizedMenuTitle(context, title),
                   options: pageOptions,
                 ),
           ),
@@ -463,7 +462,7 @@ class _NotificationPageState extends State<NotificationPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              title,
+              _localizedMenuTitle(context, title),
               style: AppTextStyleSU.regular18(AppColors.primaryColor),
             ),
             Icon(
@@ -475,6 +474,31 @@ class _NotificationPageState extends State<NotificationPage> {
         ),
       ),
     );
+  }
+
+  // Maps the internal (comparison) menu key to its localized display label.
+  String _localizedMenuTitle(BuildContext context, String title) {
+    final l10n = AppLocalizations.of(context);
+    switch (title) {
+      case 'Property search':
+        return l10n.notificationsPropertySearch;
+      case 'Property wishlist':
+        return l10n.notificationsPropertyWishlist;
+      case 'Roommates':
+        return l10n.notificationsRoommates;
+      case 'My stays':
+        return l10n.notificationsMyStays;
+      case 'My investments':
+        return l10n.notificationsMyInvestments;
+      case 'Calendar':
+        return l10n.notificationsCalendar;
+      case 'My details':
+        return l10n.notificationsMyDetails;
+      case 'Chats':
+        return l10n.notificationsChats;
+      default:
+        return title;
+    }
   }
 
   // Helper widget for the bottom Email/SMS toggles

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 
@@ -25,7 +26,7 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
               children: [
                 SizedBox(height: 16.h),
                 Text(
-                  'Request Submitted',
+                  AppLocalizations.of(context).maintenanceRequestSubmittedTitle,
                   style: AppTextStyleSU.semiBold24(
                     AppColors.primaryText,
                     textHeight: 32 / 24,
@@ -33,7 +34,9 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'Your maintenance request has been successfully submitted and is now awaiting the owner\'s approval before a technician is scheduled.\n\nIf you prefer not to wait, you can choose to schedule a technician immediately at your own expense. In that case, you will be responsible for the service charges.',
+                  AppLocalizations.of(
+                    context,
+                  ).maintenanceRequestSubmittedDescription,
                   style: AppTextStyleSU.regular16(
                     AppColors.subTextColor,
                     textHeight: 20 / 16,
@@ -41,7 +44,7 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'What would you like to do next?',
+                  AppLocalizations.of(context).maintenanceWhatNext,
                   style: AppTextStyleSU.semiBold16(AppColors.subTextColor),
                 ),
               ],
@@ -54,7 +57,10 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
               children: [
                 _buildOutlinedButton(
                   context,
-                  label: 'Wait for Owner Approval',
+                  label:
+                      AppLocalizations.of(
+                        context,
+                      ).maintenanceWaitForOwnerApproval,
                   borderColor: AppColors.primaryText,
                   textColor: AppColors.primaryText,
                   onPressed: () => Navigator.pop(context),
@@ -62,7 +68,8 @@ class MaintenanceRequestSubmittedSheet extends StatelessWidget {
                 SizedBox(height: 16.h),
                 _buildOutlinedButton(
                   context,
-                  label: 'Schedule & Pay Now',
+                  label:
+                      AppLocalizations.of(context).maintenanceScheduleAndPayNow,
                   borderColor: AppColors.blueSegment,
                   textColor: AppColors.blueSegment,
                   onPressed: () {

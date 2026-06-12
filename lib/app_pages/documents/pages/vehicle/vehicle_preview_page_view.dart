@@ -16,6 +16,7 @@ import 'package:revun/app_pages/documents/pages/vehicle/vehicle_detail_page.dart
 import 'package:revun/common_widget/common_appbar.dart';
 import 'package:revun/common_widget/delete_dialog.dart';
 import 'package:revun/common_widget/show_app_message.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -51,10 +52,10 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
       builder: (context) {
         return DeleteDialog(
           showCloseButton: true,
-          title: "Are you sure you want\nto delete this item?",
+          title: AppLocalizations.of(context).documentsDeleteItemConfirmTitle,
           subtitle:
-              "If deleted, it will be permanently removed from the system. You can choose to replace it instead.",
-          btn2Text: "Replace",
+              AppLocalizations.of(context).documentsDeleteItemConfirmSubtitle,
+          btn2Text: AppLocalizations.of(context).documentsReplace,
           btn2Click: () {
             Navigator.pop(context);
             context.read<DocumentsCubit>().onClickVehicleDocUploadIcon(
@@ -62,7 +63,7 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
               vehicleDocs,
             );
           },
-          btn1Text: "Delete",
+          btn1Text: AppLocalizations.of(context).documentsDelete,
           btn1Click: () {
             context.read<DocumentsCubit>().deleteVehicleDocs(
               context,
@@ -175,14 +176,16 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: "Ownership of Vehicle"),
+      appBar: CommonAppbar(
+        title: AppLocalizations.of(context).documentsOwnershipOfVehicle,
+      ),
       body: BlocBuilder<DocumentsCubit, DocumentsState>(
         builder: (context, state) {
           List<VehicleDocs>? vehicleDocs = state.vehicleDocsList;
           if (vehicleDocs == null || vehicleDocs.isEmpty) {
             return Center(
               child: Text(
-                "No vehicles found",
+                AppLocalizations.of(context).documentsNoVehiclesFound,
                 style: AppTextStyleSU.regular16(AppColors.primaryText),
               ),
             );
@@ -212,17 +215,24 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
                             ),
                             children: [
                               TextSpan(
-                                text:
-                                    "A government-issued document that proves the ",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).documentsVehicleOwnershipDescPart1,
                               ),
                               TextSpan(
-                                text: "legal ownership of a vehicle",
+                                text: AppLocalizations.of(
+                                  context,
+                                ).documentsVehicleOwnershipDescLegal,
                                 style: AppTextStyleSU.semiBold16(
                                   AppColors.primaryText,
                                   textHeight: 24 / 16,
                                 ),
                               ),
-                              TextSpan(text: ", such as a "),
+                              TextSpan(
+                                text: AppLocalizations.of(
+                                  context,
+                                ).documentsVehicleOwnershipDescPart2,
+                              ),
                               TextSpan(
                                 text: "regi",
                                 style: AppTextStyleSU.semiBold16(
@@ -251,7 +261,9 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
                                   ),
                                 ),
                                 TextSpan(
-                                  text: "certificate or title certificate.",
+                                  text: AppLocalizations.of(
+                                    context,
+                                  ).documentsVehicleOwnershipDescCertificate,
                                   style: AppTextStyleSU.regular16(
                                     AppColors.primaryText,
                                     textHeight: 24 / 16,
@@ -272,7 +284,9 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
                               });
                             },
                             child: Text(
-                              _isExpanded ? "Read less" : "Read more",
+                              _isExpanded
+                                  ? AppLocalizations.of(context).documentsReadLess
+                                  : AppLocalizations.of(context).documentsReadMore,
                               style: AppTextStyleSU.regular16(
                                 AppColors.primaryColor,
                               ).copyWith(decoration: TextDecoration.underline),
@@ -286,7 +300,9 @@ class _VehiclePreviewPageViewState extends State<VehiclePreviewPageView> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      "Please select the vehicle below for which you want to upload your ownership document.",
+                      AppLocalizations.of(
+                        context,
+                      ).documentsSelectVehicleToUploadOwnership,
                       style: AppTextStyleSU.regular16(
                         AppColors.primaryText,
                         textHeight: 24 / 16,
@@ -451,10 +467,13 @@ class _DownloadVehicleButtonState extends State<DownloadVehicleButton> {
 
       if (isPdf) {
         log('📄 Sharing PDF document...');
-        await Share.shareXFiles([XFile(filePath)], text: 'Vehicle Document');
+        await Share.shareXFiles(
+          [XFile(filePath)],
+          text: AppLocalizations.of(context).documentsVehicleDocument,
+        );
         log('✅ PDF shared successfully');
         ShowAppMessage.showToast(
-          "PDF shared successfully",
+          AppLocalizations.of(context).documentsPdfSharedSuccessfully,
           type: ToastType.success,
         );
       } else {
@@ -464,13 +483,13 @@ class _DownloadVehicleButtonState extends State<DownloadVehicleButton> {
         if (saved) {
           log('✅ Image saved successfully');
           ShowAppMessage.showToast(
-            "Image saved to Photos",
+            AppLocalizations.of(context).documentsImageSavedToPhotos,
             type: ToastType.success,
           );
         } else {
           log('❌ Failed to save image (returned false)');
           ShowAppMessage.showToast(
-            "Failed to save image",
+            AppLocalizations.of(context).documentsFailedToSaveImage,
             type: ToastType.error,
           );
         }
@@ -563,7 +582,7 @@ class _DownloadVehicleButtonState extends State<DownloadVehicleButton> {
           ),
           8.horizontalSpace,
           Text(
-            "Download",
+            AppLocalizations.of(context).documentsDownload,
             style: AppTextStyleSU.semiBold18(AppColors.primaryColor),
           ),
         ],

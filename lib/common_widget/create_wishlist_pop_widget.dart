@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revun/common_widget/app_common_text_button.dart';
 import 'package:revun/common_widget/app_textfield.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/navigation.dart';
@@ -59,7 +60,7 @@ class _CreateWishlistPopWidgetState extends State<CreateWishlistPopWidget> {
                 child: Column(
                   children: [
                     Text(
-                      "Create Wishlist",
+                      AppLocalizations.of(context).commonCreateWishlist,
                       style: AppTextStyleSU.semiBold20(
                         AppColors.textBlackColor,
                       ),
@@ -67,7 +68,7 @@ class _CreateWishlistPopWidgetState extends State<CreateWishlistPopWidget> {
                     40.verticalSpace,
                     AppTextField(
                       controller: wishListNameController,
-                      hintText: 'Wishlist name',
+                      hintText: AppLocalizations.of(context).commonWishlistName,
                       borderColor: AppColors.backButtonBorderColor,
                       focusedColor: AppColors.backButtonBGColor,
                       fillColor: AppColors.textWhiteColor,
@@ -84,13 +85,13 @@ class _CreateWishlistPopWidgetState extends State<CreateWishlistPopWidget> {
                       children: [
                         Expanded(child: AppCommonTextButton(
                           borderRadius: BorderRadius.circular(16.r),
-                          text: "Cancel", onPressed: () => NavigationService.goBack,
+                          text: AppLocalizations.of(context).commonCancel, onPressed: () => NavigationService.goBack,
                           fontStyle: AppTextStyleSU.regular18(AppColors.primaryText),
                         )),
                         16.horizontalSpace,
                         Expanded(
                           child: AppCommonTextButton(
-                            text: "Create",
+                            text: AppLocalizations.of(context).commonCreate,
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
                                 widget.onCreatePressed(

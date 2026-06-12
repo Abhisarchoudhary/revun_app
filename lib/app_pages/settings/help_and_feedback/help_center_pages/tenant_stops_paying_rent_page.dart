@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/routes/app_pages.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
@@ -11,26 +12,24 @@ class TenantStopsPayingRentPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppbar(title: 'FAQs'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).helpCenterFaqsTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildBreadcrumb(
-              "Help center > Property Management > ",
-              "What happens if my tenant stops paying rent?",
+              AppLocalizations.of(context).helpCenterBreadcrumbPropertyManagement,
+              AppLocalizations.of(context).tenantStopsPayingRentQuestion,
             ),
             const SizedBox(height: 20),
             Text(
-              "What happens if my tenant stops paying rent?",
+              AppLocalizations.of(context).tenantStopsPayingRentQuestion,
               style: AppTextStyleSU.semiBold24(AppColors.primaryColor),
             ),
             const SizedBox(height: 20),
             Text(
-              "Royal York provides robust protection for owners. Our Automated Collections system notifies tenants if a payment is missed. "
-              "We initiate the Legal Eviction Process by filing the appropriate N4 notice. "
-              "Our Rent Guarantee Program ensures owners receive rent payments even if the tenant defaults, covering up to \$50,000 in lost rent and legal fees.",
+              AppLocalizations.of(context).tenantStopsPayingRentBody,
               style: AppTextStyleSU.regular16(AppColors.primaryText)
                   .copyWith(height: 1.4),
             ),
@@ -67,7 +66,7 @@ class TenantStopsPayingRentPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Did not find your answer? Write to us",
+          AppLocalizations.of(context).helpCenterDidNotFindWriteToUs,
           style: AppTextStyleSU.semiBold20(AppColors.subTextColor2),
         ),
         const SizedBox(height: 23),
@@ -81,7 +80,7 @@ class TenantStopsPayingRentPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          "Could not find your answer?",
+          AppLocalizations.of(context).helpCenterCouldNotFindAnswer,
           style: AppTextStyleSU.semiBold16(AppColors.subTextColor2),
         ),
         const SizedBox(height: 16),
@@ -103,7 +102,7 @@ class TenantStopsPayingRentPage extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Raise a ticket",
+              AppLocalizations.of(context).helpCenterRaiseTicket,
               style: AppTextStyleSU.semiBold16(AppColors.primaryColor)
                   .copyWith(fontSize: 16),
             ),

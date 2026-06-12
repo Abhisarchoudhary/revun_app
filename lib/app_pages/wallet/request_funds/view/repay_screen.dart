@@ -7,6 +7,7 @@ import 'package:revun/app_pages/wallet/request_funds/widgets/amount_numpad.dart'
 import 'package:revun/app_pages/wallet/request_funds/widgets/wallet_user_agreement_dialog.dart';
 import 'package:revun/common_widget/app_common_button.dart';
 import 'package:revun/common_widget/common_appbar.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -128,7 +129,7 @@ class _RepayScreenState extends State<RepayScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
-      appBar: CommonAppbar(title: 'Repay'),
+      appBar: CommonAppbar(title: AppLocalizations.of(context).repayTitle),
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: _dismissAll,
@@ -159,7 +160,7 @@ class _RepayScreenState extends State<RepayScreen> {
     child: Row(
       children: [
         Text(
-          'Send to',
+          AppLocalizations.of(context).repaySendTo,
           style: AppTextStyleSU.regular16(AppColors.secondaryText),
         ),
         const Spacer(),
@@ -167,7 +168,7 @@ class _RepayScreenState extends State<RepayScreen> {
         8.horizontalSpace,
         Text(
           widget.payload.recipientName.isEmpty
-              ? 'Recipient'
+              ? AppLocalizations.of(context).repayRecipient
               : widget.payload.recipientName,
           style: AppTextStyleSU.regular16(AppColors.primaryText),
         ),
@@ -208,7 +209,7 @@ class _RepayScreenState extends State<RepayScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Payment Methods',
+          AppLocalizations.of(context).repayPaymentMethods,
           style: AppTextStyleSU.semiBold(AppColors.primaryText, 20),
         ),
         12.verticalSpace,
@@ -313,7 +314,7 @@ class _RepayScreenState extends State<RepayScreen> {
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
       child: AppCommonButton(
         width: double.infinity,
-        text: 'Pay',
+        text: AppLocalizations.of(context).repayPayButton,
         isDisabled: !_canPay,
         onPressed: _onPay,
       ),

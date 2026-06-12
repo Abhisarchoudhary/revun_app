@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:revun/common_widget/app_common_button.dart';
+import 'package:revun/l10n/gen/app_localizations.dart';
 import 'package:revun/theme/app_colors.dart';
 import 'package:revun/utils/app_textstyle_su.dart';
 import 'package:revun/utils/image_path.dart';
@@ -31,14 +32,14 @@ class LocationPermissionWidget extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      'Your location',
+                      AppLocalizations.of(context).propertiesLocationPermissionTitle,
                       style: AppTextStyleSU.semiBold20(AppColors.textWhiteColor),
                     ),
                     20.verticalSpace,
                     Image.asset(ImagePath.locationPermissionImage,height: 60,width: 60,),
                     20.verticalSpace,
                     Text(
-                      'To center the map on your current location, update your settings to “always” or “while using”',
+                      AppLocalizations.of(context).propertiesLocationPermissionMessage,
                       style: AppTextStyleSU.regular16(AppColors.textWhiteColor,textHeight: 1.25),
                       textAlign: TextAlign.center,
                     ),
@@ -47,7 +48,7 @@ class LocationPermissionWidget extends StatelessWidget {
                       width: double.infinity,
                       borderRadius: BorderRadius.circular(16),
                       backgroundColor: Color(0xFF001D3D),
-                      text: "Go to settings",
+                      text: AppLocalizations.of(context).propertiesLocationPermissionGoToSettings,
                       onPressed: () async {
                         await Geolocator.openAppSettings();
                         Navigator.pop(context);
@@ -57,7 +58,7 @@ class LocationPermissionWidget extends StatelessWidget {
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      child: Text("No thanks",
+                      child: Text(AppLocalizations.of(context).propertiesLocationPermissionNoThanks,
                         style: AppTextStyleSU.semiBold14(AppColors.textWhiteColor)
                             .copyWith(
                           decoration: TextDecoration.underline,
