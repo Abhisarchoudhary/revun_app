@@ -155,7 +155,7 @@ class _InviteOccupantInfoViewState extends State<InviteOccupantInfoView> {
                 width: double.infinity,
                 padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 42.h),
                 child: AppCommonButton(
-                  isDisabled: !_isFormValid || _isSaving,
+                  isDisabled: !_isFormValid,
                   text: AppLocalizations.of(context).continueButton,
                   backgroundColor: AppColors.newPrimaryColor,
                   onPressed: () async {

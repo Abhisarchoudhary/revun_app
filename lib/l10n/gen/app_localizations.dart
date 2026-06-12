@@ -23674,19 +23674,19 @@ abstract class AppLocalizations {
   /// No description provided for @offerInfoTabDocuments.
   ///
   /// In en, this message translates to:
-  /// **'Info Tab Documents'**
+  /// **'Documents'**
   String get offerInfoTabDocuments;
 
   /// No description provided for @offerInfoTabInformation.
   ///
   /// In en, this message translates to:
-  /// **'People & Pets'**
+  /// **'Information'**
   String get offerInfoTabInformation;
 
   /// No description provided for @offerInfoTabPeoplePets.
   ///
   /// In en, this message translates to:
-  /// **'Info Tab People Pets'**
+  /// **'People & Pets'**
   String get offerInfoTabPeoplePets;
 
   /// No description provided for @offerInfoTapNotify.
@@ -23772,6 +23772,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will be working after Integration'**
   String get offerInfoWorkingAfterIntegration;
+
+  /// No description provided for @offerReservationMoveInServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Move-In Help & Services'**
+  String get offerReservationMoveInServices;
+
+  /// No description provided for @offerReservationDocumentUploadProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Upload Progress'**
+  String get offerReservationDocumentUploadProgress;
+
+  /// No description provided for @offerReservationUtilitiesDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities Documents'**
+  String get offerReservationUtilitiesDocuments;
+
+  /// No description provided for @offerReservationSignNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Now'**
+  String get offerReservationSignNow;
+
+  /// No description provided for @offerReservationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get offerReservationExpired;
+
+  /// No description provided for @maintenanceUploadPhotosSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting...'**
+  String get maintenanceUploadPhotosSubmitting;
 
   /// No description provided for @offerInformationAccept.
   ///

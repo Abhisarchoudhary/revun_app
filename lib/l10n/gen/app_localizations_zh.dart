@@ -11967,6 +11967,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get offerInfoWorkingAfterIntegration => '集成后此功能将可用';
 
   @override
+  String get offerReservationMoveInServices => 'Move-In Help & Services';
+
+  @override
+  String get offerReservationDocumentUploadProgress =>
+      'Document Upload Progress';
+
+  @override
+  String get offerReservationUtilitiesDocuments => 'Utilities Documents';
+
+  @override
+  String get offerReservationSignNow => 'Sign Now';
+
+  @override
+  String get offerReservationExpired => 'Expired';
+
+  @override
+  String get maintenanceUploadPhotosSubmitting => 'Submitting...';
+
+  @override
   String get offerInformationAccept => '接受';
 
   @override

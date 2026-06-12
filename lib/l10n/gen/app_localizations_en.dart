@@ -12516,13 +12516,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerInfoSummaryTitle => 'Month to month';
 
   @override
-  String get offerInfoTabDocuments => 'Info Tab Documents';
+  String get offerInfoTabDocuments => 'Documents';
 
   @override
-  String get offerInfoTabInformation => 'People & Pets';
+  String get offerInfoTabInformation => 'Information';
 
   @override
-  String get offerInfoTabPeoplePets => 'Info Tab People Pets';
+  String get offerInfoTabPeoplePets => 'People & Pets';
 
   @override
   String get offerInfoTapNotify => 'Tap Notify ';
@@ -12567,6 +12567,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offerInfoWorkingAfterIntegration =>
       'This will be working after Integration';
+
+  @override
+  String get offerReservationMoveInServices => 'Move-In Help & Services';
+
+  @override
+  String get offerReservationDocumentUploadProgress =>
+      'Document Upload Progress';
+
+  @override
+  String get offerReservationUtilitiesDocuments => 'Utilities Documents';
+
+  @override
+  String get offerReservationSignNow => 'Sign Now';
+
+  @override
+  String get offerReservationExpired => 'Expired';
+
+  @override
+  String get maintenanceUploadPhotosSubmitting => 'Submitting...';
 
   @override
   String get offerInformationAccept => 'Accept';

@@ -12487,6 +12487,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offerInfoWorkingAfterIntegration => 'سيعمل هذا بعد التكامل';
 
   @override
+  String get offerReservationMoveInServices => 'Move-In Help & Services';
+
+  @override
+  String get offerReservationDocumentUploadProgress =>
+      'Document Upload Progress';
+
+  @override
+  String get offerReservationUtilitiesDocuments => 'Utilities Documents';
+
+  @override
+  String get offerReservationSignNow => 'Sign Now';
+
+  @override
+  String get offerReservationExpired => 'Expired';
+
+  @override
+  String get maintenanceUploadPhotosSubmitting => 'Submitting...';
+
+  @override
   String get offerInformationAccept => 'قبول';
 
   @override

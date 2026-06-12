@@ -14,7 +14,6 @@ import 'package:revun/api/api_service/agent_services.dart';
 import 'package:revun/api/api_service/my_stays_service.dart';
 import 'package:revun/models/my_stays/leave_notice.dart';
 import 'package:revun/models/my_stays/occupant.dart';
-import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/common_widget/app_cache_image.dart';
 import 'package:revun/models/agent_search/agent_search_response.dart';
@@ -592,9 +591,9 @@ class _CurrentStayViewState extends State<CurrentStayView> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => AgentProfileScreen(
-                                      agentId: agentId,
-                                      agentName: _agent?.displayName,
+                                    builder: (context) => ProfileScreen(
+                                      userId: agentId,
+                                      userName: _agent?.displayName,
                                     ),
                                   ),
                                 );

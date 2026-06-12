@@ -14,7 +14,6 @@ import 'package:revun/models/my_stays/occupant_respond_request.dart';
 import 'package:revun/app_pages/auth/cubit/auth_cubit.dart';
 import 'package:revun/models/my_stays/occupant.dart';
 import 'package:revun/models/my_stays/reserve.dart';
-import 'package:revun/app_pages/agent_profile_view/agent_profile_view.dart';
 import 'package:revun/app_pages/profile_view/profile_screen.dart';
 import 'package:revun/app_pages/chat/cubit/chat/chat_cubit.dart';
 import 'package:revun/app_pages/chat/widgets/chat/channel_page.dart';
